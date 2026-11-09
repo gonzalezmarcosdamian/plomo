@@ -1,0 +1,110 @@
+{
+  "name": "161. Peak Time Sostenido · modelo 150 — 2h — 2026-11-08",
+  "duration_h": 2.0,
+  "bpm_range": [
+    100,
+    140
+  ],
+  "max_per_artist": 4,
+  "keep_order": true,
+  "_nota": "Como el 150 pero peak time y sostenido, con musica nueva: 7 lanzamientos desde agosto (bajados de Muzpa el 2026-11-08) y 11 temas propios que nunca pasaron por un set ni por una tanda. Todos pasan sonido_del_150 (graves, densidad, secciones, drop). La energia no se uso para ordenar: ni la de la base ni medidas de audio predicen la percibida (r~0.1 sobre 14 temas).",
+  "tracks": [
+    {
+      "artist": "D-Nox, Andre Moret",
+      "title": "Universe (Original Mix)",
+      "content_id": "inbox161:D-Nox, Andre Moret - Universe (Original Mix) [Vapour Recordings]",
+      "_pendiente": "bajado de Muzpa el 2026-11-08, en el Inbox; falta importar a Rekordbox (la sesion de Windows estaba bloqueada). Key de Muzpa hasta tener la de Rekordbox."
+    },
+    {
+      "artist": "Paul Thomas",
+      "title": "Celeste (Extended Mix)",
+      "content_id": "inbox161:Paul Thomas - Celeste (Extended Mix) [UV]",
+      "_pendiente": "bajado de Muzpa el 2026-11-08, en el Inbox; falta importar a Rekordbox (la sesion de Windows estaba bloqueada). Key de Muzpa hasta tener la de Rekordbox."
+    },
+    {
+      "artist": "Redspace, Al Park",
+      "title": "Trends (Original Mix)",
+      "content_id": "139110395"
+    },
+    {
+      "artist": "D-Nox, Elan Myles",
+      "title": "Everglades (Extended Mix)",
+      "content_id": "inbox161:D-Nox, Elan Myles - Everglades (Extended Mix) [Sprout]",
+      "_pendiente": "bajado de Muzpa el 2026-11-08, en el Inbox; falta importar a Rekordbox (la sesion de Windows estaba bloqueada). Key de Muzpa hasta tener la de Rekordbox."
+    },
+    {
+      "artist": "STEREO MUNK, Mind Echoes",
+      "title": "Field of Steel (Original Mix)",
+      "content_id": "112560082"
+    },
+    {
+      "artist": "Colyn, Read the News",
+      "title": "Funk (Original Mix)",
+      "content_id": "101786424"
+    },
+    {
+      "artist": "Tobi Amuchastegui",
+      "title": "Rish (Original Mix)",
+      "content_id": "83074531"
+    },
+    {
+      "artist": "Jonas Saalbach",
+      "title": "Second Surface (Original Mix)",
+      "content_id": "209805228"
+    },
+    {
+      "artist": "Matter, Dimuth K",
+      "title": "Exhale (Tom Pavicich Remix)",
+      "content_id": "inbox161:Matter, Dimuth K - Exhale (Tom Pavicich Remix) [onedotsixtwo]",
+      "_pendiente": "bajado de Muzpa el 2026-11-08, en el Inbox; falta importar a Rekordbox (la sesion de Windows estaba bloqueada). Key de Muzpa hasta tener la de Rekordbox."
+    },
+    {
+      "artist": "Henry Saiz, Mariano Mellino",
+      "title": "Communion (Original Mix)",
+      "content_id": "inbox161:Henry Saiz, Mariano Mellino - Communion (Original Mix) [Audioholics Records]",
+      "_pendiente": "bajado de Muzpa el 2026-11-08, en el Inbox; falta importar a Rekordbox (la sesion de Windows estaba bloqueada). Key de Muzpa hasta tener la de Rekordbox."
+    },
+    {
+      "artist": "Jamie Stevens, Zankee Gulati",
+      "title": "Ruthless (Original Mix)",
+      "content_id": "27749886"
+    },
+    {
+      "artist": "Nicolas Rada",
+      "title": "Moonrise (Original Mix)",
+      "content_id": "inbox161:Nicolas Rada - Moonrise (Original Mix) [Vapour Recordings]",
+      "_pendiente": "bajado de Muzpa el 2026-11-08, en el Inbox; falta importar a Rekordbox (la sesion de Windows estaba bloqueada). Key de Muzpa hasta tener la de Rekordbox."
+    },
+    {
+      "artist": "Mayro",
+      "title": "Pizzicato (Original Mix)",
+      "content_id": "79158920"
+    },
+    {
+      "artist": "Rocio Portillo, Unusual Soul",
+      "title": "Mirage III",
+      "content_id": "93105378"
+    },
+    {
+      "artist": "Simon Vuarambon",
+      "title": "Quiral",
+      "content_id": "7830412"
+    },
+    {
+      "artist": "Chicola",
+      "title": "Mr Pong (Original Mix)",
+      "content_id": "48269763"
+    },
+    {
+      "artist": "Kamilo Sanclemente",
+      "title": "Iceberg (HAFT Extended Remix)",
+      "content_id": "199367898"
+    },
+    {
+      "artist": "Gorkiz, Tavaresgui",
+      "title": "Velaris (Original Mix)",
+      "content_id": "inbox161:Gorkiz, Tavaresgui - Velaris (Original Mix) [Spiritual Enhancer]",
+      "_pendiente": "bajado de Muzpa el 2026-11-08, en el Inbox; falta importar a Rekordbox (la sesion de Windows estaba bloqueada). Key de Muzpa hasta tener la de Rekordbox."
+    }
+  ]
+}

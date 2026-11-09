@@ -1,0 +1,28 @@
+{
+ "_comentario": "Set 161: armado con ordenar_como_150.py sobre una lista corta, no con select_set. Este archivo deja el criterio y los numeros para repetirlo.",
+ "num": 161,
+ "name": "161. Peak Time Sostenido · modelo 150 — 2h — 2026-11-08",
+ "textual": "necesito hacer un set como el 150 pero peak time 2 horas, musica nueva y que tenga yo, sostenido, analiza y no erres / hace sync hace todo / fijate si necesitas bajar musica hacelo (el DJ, 2026-11-08)",
+ "_identidad": "El 150 en la hora pico: misma zona menor, mismo progressive de graves llenos y pocas secciones con drop largo, pero sostenido arriba de punta a punta y con musica que nunca sono en un set ni en una tanda del DJ.",
+ "musica_nueva": "Nunca en un set target (por titulo base, asi no entra otro remix) y nunca en djmdHistory, como el 152. El flag `usado` del pool no alcanza. Mas 7 lanzamientos desde 2026-08-01 bajados de Muzpa (data/batch_peak_161.txt, radar con data/radar_peak_161.txt).",
+ "filtros": {
+  "genero": [
+   "Progressive House",
+   "Melodic House & Techno"
+  ],
+  "bpm": [
+   122,
+   126
+  ],
+  "modo": "menor (A)",
+  "sonido_del_150": "graves >= 43.1, densidad 10.8-14.7, secciones <= 8, drop >= 15% (rules/curaduria.json)",
+  "ajenos": "afuera (data/mundo_propio.json)",
+  "vetos": "afuera (energia_percibida.json)",
+  "propios": "E_calc >= 5.0 (solo para sacar formas muy tranquilas; la E no se uso para ordenar)"
+ },
+ "lista_corta": "los 7 nuevos que pasan todo + los 21 propios mas parecidos en forma al estilo 150 (parecido_forma.py con los 18 del 150 y los de E percibida >= 7.5 como modelos)",
+ "orden": "ordenar_como_150.py --n 18, energia plana (7.0 para todos) y los 7 nuevos en --preferir: manda la rueda de a 1 y el BPM de a 2",
+ "_por_que_energia_plana": "Medido el 2026-11-08 sobre los 14 temas con E percibida: la E de la base correlaciona r=+0.08 con su oido, graves +0.12, densidad -0.23, y volumen/agudos/golpes del audio a lo sumo rho=0.37. Ordenar por un numero que no predice su oido es inventar una curva. Sostenido = sin curva.",
+ "resultado": "rueda 4A-3A-2A-3A-4A-5A-6A-7A-8A-7A-6A, ningun salto de 2; BPM 122-126, ningun salto > 2; ~1h54 tocado",
+ "pendiente": "importar los 7 nuevos a Rekordbox (la sesion de Windows estaba bloqueada), cambiar los content_id inbox161:* por los reales, verificar la key de Rekordbox contra la de Muzpa y recien ahi build_set 161."
+}
