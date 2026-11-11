@@ -1,0 +1,344 @@
+{
+ "num": 162,
+ "playlist": "0NJ9MNCR84ykI7ItBbGMjl",
+ "temas": [
+  {
+   "spotify_id": "3aQHeqiI9hllu2Qt9HMzMZ",
+   "artista": "Wailey, Taylan",
+   "titulo": "Droplets - Taylan Remix",
+   "album_id": "363Ls7f5qyaJthNTF0tZcO",
+   "artistas_ids": [
+    "5eXysWSzpsu2fcX1jfNFOa",
+    "155MbJrn0MCmFAgt8giNv9"
+   ],
+   "ms": 369836,
+   "content_id": "6719392",
+   "estado": "sin_escuchar",
+   "muzpa_id": 7067498,
+   "muzpa_nombre": "Wailey - Droplets (Taylan Remix)",
+   "bpm": 122.0,
+   "key": "4A",
+   "genero": "Melodic House/Techno",
+   "duracion": "6:10"
+  },
+  {
+   "spotify_id": "3mofyruXlQ1FSxkEcpZo89",
+   "artista": "André Moret",
+   "titulo": "One World - Extended Mix",
+   "album_id": "6NFfYFlYiUIGlyrircmQCQ",
+   "artistas_ids": [
+    "77TawwjtLlpegPo23bblci"
+   ],
+   "ms": 402295,
+   "content_id": "130869533",
+   "estado": "sin_escuchar",
+   "muzpa_id": 9150711,
+   "muzpa_nombre": "Andre Moret - One World (Extended Mix)",
+   "bpm": 122.0,
+   "key": "5A",
+   "genero": "Progressive",
+   "duracion": "6:42"
+  },
+  {
+   "spotify_id": "2AXiTHgHijAAT2TSsJcsmH",
+   "artista": "Matthew Sona",
+   "titulo": "Prismatik",
+   "album_id": "6zLui2UFn1YDt5JhKRMZfa",
+   "artistas_ids": [
+    "2o1I9nW0ZclBzCTWxJaoYS"
+   ],
+   "ms": 206443,
+   "content_id": "53801929",
+   "estado": "sin_escuchar",
+   "muzpa_id": 9304803,
+   "muzpa_nombre": "Matthew Sona - Prismatik (Original Mix)",
+   "bpm": 122.0,
+   "key": "6A",
+   "genero": "Progressive",
+   "duracion": "6:24"
+  },
+  {
+   "spotify_id": "5189IBInZEq2EXmpnnD6Ex",
+   "artista": "Praise (BR)",
+   "titulo": "Eclipse - Extended Mix",
+   "album_id": "5f7VPFlFLZ0hXDFPzNUqB0",
+   "artistas_ids": [
+    "4z0S0PR0HeDgaAaS9xcwWX"
+   ],
+   "ms": 429500,
+   "content_id": "7611765",
+   "estado": "sin_escuchar",
+   "muzpa_id": 8434396,
+   "muzpa_nombre": "Praise (BR) - Eclipse (Extended Mix)",
+   "bpm": 122.0,
+   "key": "6A",
+   "genero": "Progressive",
+   "duracion": "7:10"
+  },
+  {
+   "spotify_id": "2hiyoucNcZAx5Nbkih8wZe",
+   "artista": "Khen",
+   "titulo": "Out Of A Dream",
+   "album_id": "5r3mJ3c8Jyu1O8EVx0GFZN",
+   "artistas_ids": [
+    "7M7DUxK3f7hR03EwfwldZQ"
+   ],
+   "ms": 485511,
+   "content_id": "26535182",
+   "estado": "sin_escuchar",
+   "muzpa_id": 4074036,
+   "muzpa_nombre": "Khen - Out Of A Dream (Original Mix)",
+   "bpm": 121.0,
+   "key": "6A",
+   "genero": "Melodic House/Techno",
+   "duracion": "8:06"
+  },
+  {
+   "spotify_id": "5wvVnBJURlydgjJn0drGAn",
+   "artista": "GMJ, Matter",
+   "titulo": "Verticality",
+   "album_id": "6Fgnc2IS2kAf1Yl0OTZdDL",
+   "artistas_ids": [
+    "2jtEP3ZWQNoXeWQvjF86xU",
+    "477uzVK10OHa3NS2KXbnTh"
+   ],
+   "ms": 401333,
+   "content_id": "183361749",
+   "estado": "sin_escuchar",
+   "muzpa_id": 9064010,
+   "muzpa_nombre": "GMJ, Matter - Verticality (Original Mix)",
+   "bpm": 121.0,
+   "key": "7A",
+   "genero": "Progressive",
+   "duracion": "6:41"
+  },
+  {
+   "spotify_id": "6cnWHReGZO2oWEesxtBRUO",
+   "artista": "Death on the Balcony, Martin Fredes, Matthew Sona",
+   "titulo": "Quiet Storm - Martin Fredes & Matthew Sona Remix",
+   "album_id": "00RqPqr25YiRojY5kZKIC7",
+   "artistas_ids": [
+    "7cZsqiYF7SFQ0Ni24ly624",
+    "1xYkEl3sJDLqTrmS10RcaZ",
+    "2o1I9nW0ZclBzCTWxJaoYS"
+   ],
+   "ms": 470163,
+   "content_id": "112550325",
+   "estado": "sin_escuchar",
+   "muzpa_id": 8328414,
+   "muzpa_nombre": "Death on the Balcony - Quiet Storm (Martin Fredes & Matthew Sona Remix)",
+   "bpm": 122.0,
+   "key": "8A",
+   "genero": "Progressive",
+   "duracion": "7:50"
+  },
+  {
+   "spotify_id": "6MhHfV78SaDdqJwoYxT9Gs",
+   "artista": "Gorkiz, Mango, Analog Jungs",
+   "titulo": "Ipanema Twilight - Analog Jungs Remix",
+   "album_id": "2gx4GAR3EAMNEaVAHg45Dk",
+   "artistas_ids": [
+    "7EDjfJtTtUPNjcf4CmHDwc",
+    "5x6H8meBBWk6J8qcIWxW7w",
+    "7xsRDdsB4gzJqlbMiuowa1"
+   ],
+   "ms": 487869,
+   "content_id": "197567059",
+   "estado": "sin_escuchar",
+   "muzpa_id": 5578828,
+   "muzpa_nombre": "Gorkiz & Mango - Ipanema Twilight (Analog Jungs Remix)",
+   "bpm": 122.0,
+   "key": "9A",
+   "genero": "Progressive",
+   "duracion": "8:08"
+  },
+  {
+   "spotify_id": "7AxTohnGK2bfHojzBhDLAP",
+   "artista": "Ra Duh",
+   "titulo": "Ganymede",
+   "album_id": "7crXM4ZfEG0OaVmtpzfRJA",
+   "artistas_ids": [
+    "1KxU2lAsxDtFqt90LtFUoV"
+   ],
+   "ms": 507770,
+   "content_id": "233643423",
+   "estado": "sin_escuchar",
+   "muzpa_id": 7754421,
+   "muzpa_nombre": "Ra Duh - Ganymede (Original Mix)",
+   "bpm": 121.0,
+   "key": "10A",
+   "genero": "Progressive",
+   "duracion": "8:36"
+  },
+  {
+   "spotify_id": "14agNieCgnDdyzUZkxfZ1M",
+   "artista": "Ruben Karapetyan, Maze 28, The Wash",
+   "titulo": "Cosmic Dot - The Wash Remix",
+   "album_id": "1BVjJADo7MG1Q0Gq5rArFf",
+   "artistas_ids": [
+    "5KmhLgc4XjOToz8AwZkjPk",
+    "5YrzLLVRVAjHo7uwUSxelX",
+    "1mcSJNeQc8uwnTaZHtN1Q5"
+   ],
+   "ms": 481000,
+   "content_id": "123844472",
+   "estado": "sin_escuchar",
+   "muzpa_id": 7110862,
+   "muzpa_nombre": "Ruben Karapetyan, Maze 28 - Cosmic Dot (The Wash Remix)",
+   "bpm": 121.0,
+   "key": "9A",
+   "genero": "Progressive",
+   "duracion": "8:01"
+  },
+  {
+   "spotify_id": "57QlZU1KYXnoDNZLuvFK4e",
+   "artista": "Armen Miran, Nicolas Rada",
+   "titulo": "Pull",
+   "album_id": "2uQWzf9fy5RKdOcEozldYk",
+   "artistas_ids": [
+    "4qxDuHrnTYQkihZiJYLWdy",
+    "0Nc5Tlq6KSlVL6Dv0mmsc5"
+   ],
+   "ms": 510877,
+   "content_id": "137437468",
+   "estado": "sin_escuchar",
+   "muzpa_id": 5106369,
+   "muzpa_nombre": "Armen Miran & Nicolas Rada - Pull (Original Mix)",
+   "bpm": 122.0,
+   "key": "8A",
+   "genero": "Progressive",
+   "duracion": "8:31"
+  },
+  {
+   "spotify_id": "6V4cdz8SFRZuRueNdmvyyO",
+   "artista": "Tali Muss",
+   "titulo": "Interlocutor - Extended Mix",
+   "album_id": "1MMmJXiHLbroCvulDousmN",
+   "artistas_ids": [
+    "7nN9lArKMYDqZDX8YBM4oJ"
+   ],
+   "ms": 482439,
+   "content_id": "86959118",
+   "estado": "sin_escuchar",
+   "muzpa_id": 8092214,
+   "muzpa_nombre": "Tali Muss - Interlocutor (Extended Mix)",
+   "bpm": 122.0,
+   "key": "7A",
+   "genero": "Progressive",
+   "duracion": "8:02"
+  },
+  {
+   "spotify_id": "2Ro0Pd0Hn2QObiJNfpJG3L",
+   "artista": "Guy J",
+   "titulo": "Selector",
+   "album_id": "1ttqYPj5MWIX5CInTMeWz2",
+   "artistas_ids": [
+    "7Em4kWZ5atMYknHwSkp3gD"
+   ],
+   "ms": 456382,
+   "content_id": "127816138",
+   "estado": "sin_escuchar",
+   "muzpa_id": 8758681,
+   "muzpa_nombre": "Guy J - Selector (Original Mix)",
+   "bpm": 121.0,
+   "key": "7A",
+   "genero": "Progressive",
+   "duracion": "7:36"
+  },
+  {
+   "spotify_id": "2FbJd4qK2TEQyDmibWJ8RI",
+   "artista": "Julian Nates, Julieta Kühnle, Cendryma",
+   "titulo": "For Another Storm - Cendryma Extended Mix",
+   "album_id": "0fbAEplW8yiiqrwpaH38WG",
+   "artistas_ids": [
+    "7d4PEfFPHE4XkZMy2dNjn6",
+    "3q5V5nh60ZXK4ejyTALGNu",
+    "3ZeOmX1JKpW67oqgm0a9Of"
+   ],
+   "ms": 448326,
+   "content_id": "69309836",
+   "estado": "sin_escuchar",
+   "muzpa_id": 7666571,
+   "muzpa_nombre": "Julian Nates, Julieta Kühnle, Cendryma - For Another Storm (Cendryma Extended Mix)",
+   "bpm": 121.0,
+   "key": "7A",
+   "genero": "Progressive",
+   "duracion": "7:28"
+  },
+  {
+   "spotify_id": "07cdgNfp7GsG3zNccgxUeU",
+   "artista": "Cid Inc.",
+   "titulo": "Forgotten",
+   "album_id": "5SnS5ApOhE4fxXugAy0OiV",
+   "artistas_ids": [
+    "6pWibdpstk7c1dp0NVi9xJ"
+   ],
+   "ms": 460487,
+   "content_id": "72351175",
+   "estado": "sin_escuchar",
+   "muzpa_id": 3755953,
+   "muzpa_nombre": "Cid Inc. - Forgotten",
+   "bpm": 123.0,
+   "key": "7A",
+   "genero": "Progressive",
+   "duracion": "7:40"
+  },
+  {
+   "spotify_id": "5xDXheg1MwwgulWEFAcAVP",
+   "artista": "Guy J",
+   "titulo": "Surreal",
+   "album_id": "7ENofwwhQGA7OWxGr4hMUc",
+   "artistas_ids": [
+    "7Em4kWZ5atMYknHwSkp3gD"
+   ],
+   "ms": 486167,
+   "content_id": "192478729",
+   "estado": "sin_escuchar",
+   "muzpa_id": 8308431,
+   "muzpa_nombre": "Guy J - Surreal (Original Mix)",
+   "bpm": 121.0,
+   "key": "8A",
+   "genero": "Progressive",
+   "duracion": "8:06"
+  },
+  {
+   "spotify_id": "62JO2FZydLHGcS6tnNOF5Y",
+   "artista": "Kasper Koman",
+   "titulo": "Sinking Sky",
+   "album_id": "67pOjvjGAwCvVFLbMuaDba",
+   "artistas_ids": [
+    "2fjKKBOOCTqkDTRC7wH6dO"
+   ],
+   "ms": 488360,
+   "content_id": "77712466",
+   "estado": "sin_escuchar",
+   "muzpa_id": 6944376,
+   "muzpa_nombre": "Kasper Koman - Sinking Sky (Original Mix)",
+   "bpm": 122.0,
+   "key": "9A",
+   "genero": "Progressive",
+   "duracion": "8:08"
+  },
+  {
+   "spotify_id": "1bT69OSqmIj43HLInotNbn",
+   "artista": "Cid Inc.",
+   "titulo": "Citadel",
+   "album_id": "37FIlYdv4ivfjeG78B96mx",
+   "artistas_ids": [
+    "6pWibdpstk7c1dp0NVi9xJ"
+   ],
+   "ms": 474146,
+   "content_id": "66290210",
+   "estado": "sin_escuchar",
+   "muzpa_id": 4123321,
+   "muzpa_nombre": "Cid Inc. - Citadel (Original Mix)",
+   "bpm": 123.0,
+   "key": "8A",
+   "genero": "Progressive",
+   "duracion": "7:54"
+  }
+ ],
+ "cambiados": [],
+ "rondas": [],
+ "_que_es": "Borrador de la lista mientras se itera en Spotify (spotify_borrador.py). Al cerrarla: lo que no tiene content_id se baja de Muzpa e importa."
+}

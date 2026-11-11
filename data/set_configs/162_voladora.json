@@ -1,0 +1,18 @@
+{
+ "_comentario": "Set 162: armado con ordenar_como_150.py sobre una lista corta, no con select_set. Este archivo deja el criterio y los numeros para repetirlo.",
+ "num": 162,
+ "name": "162. Progressive Voladora — 2h — 2026-11-11",
+ "textual": "quiero hacer un set de musica bien voladora de progre armame en spoty para testear 2 horas (el DJ, 2026-11-11)",
+ "_identidad": "Progressive para volar: melodias que flotan arriba, breakdowns largos y una subida lenta que nunca se cae. No es el peak del 161: es el viaje, de Droplets a Citadel.",
+ "estado": "v1 en Spotify para escuchar; nada aprobado todavia. Rekordbox recien cuando se cierre la lista (feedback-iterar-en-spotify).",
+ "modelos_de_forma": "parecido_forma.py con 13 favoritos flotantes del DJ: Constant Daydream, Sinking Sky, Droplets, Prismatik, Crisopea, Ipanema Twilight, One World, Fogbows, Citadel, Silver Lily, Sephira, Evo (y Ganymede, que no esta indexado).",
+ "lista_corta": "data/pool_162_voladora.json: los favoritos que no estan en el 160 ni en el 161, mas los del top de parecido con genero Progressive / Melodic, 120-124 BPM y E >= 4.5, elegidos a mano por vibe (afuera lo que se parece en forma y no vuela: Franky Wah, Stereo MC's, Joplyn, Che Jose).",
+ "fuera": {
+  "sets_160_161": "Sephira y Evo estan en el 160; nada del 161 (0 repetidos con el set anterior)",
+  "tocados_hace_3_dias": "Maze 28 - Fogbows y Greg Ochman - The Silver Lily: se informa, no es veto; si los pide, entran",
+  "ajenos": "Messier - Kevlar (Hernan Cattaneo, Marcelo Vasami Remix), lo saco ordenar_como_150 por ajeno"
+ },
+ "orden": "ordenar_como_150.py --n 18 con la E de la base y los favoritos en --preferir: rueda de a 1, BPM de a 2, bajar energia cuesta 12 por punto",
+ "resultado": "rueda 4A-5A-6A-7A-8A-9A-10A-9A-8A-7A-8A-9A-8A, ningun salto de 2; BPM 121-123; E 5.2 -> 7.3; 137 min de archivos, ~2h tocado",
+ "spotify": "18/18, validado contra Rekordbox; Prismatik solo esta en edit (3:26 contra 6:23 del archivo)"
+}

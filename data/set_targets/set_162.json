@@ -1,0 +1,103 @@
+{
+  "name": "162. Progressive Voladora — 2h — 2026-11-11",
+  "duration_h": 2.0,
+  "bpm_range": [
+    100,
+    140
+  ],
+  "max_per_artist": 4,
+  "keep_order": true,
+  "_nota": "v1 para escuchar en Spotify. Progressive voladora: la forma de los favoritos mas flotantes del DJ (parecido_forma con Constant Daydream, Sinking Sky, Droplets, Prismatik, Crisopea, Ipanema Twilight, One World, Citadel, Fogbows, Sephira, Evo, Silver Lily), sin los temas del 160 y del 161 ni los dos tocados hace 3 dias (Fogbows, The Silver Lily). Ordenado con ordenar_como_150: rueda de a 1, BPM de a 2, energia que sube despacio.",
+  "tracks": [
+    {
+      "artist": "Wailey",
+      "title": "Droplets (Taylan Remix)",
+      "content_id": "6719392"
+    },
+    {
+      "artist": "Andre Moret",
+      "title": "One World (Extended Mix)",
+      "content_id": "130869533"
+    },
+    {
+      "artist": "Matthew Sona",
+      "title": "Prismatik (Original Mix)",
+      "content_id": "53801929"
+    },
+    {
+      "artist": "Praise (BR)",
+      "title": "Eclipse (Extended Mix)",
+      "content_id": "7611765"
+    },
+    {
+      "artist": "Khen",
+      "title": "Out Of A Dream (Original Mix)",
+      "content_id": "26535182"
+    },
+    {
+      "artist": "GMJ, Matter",
+      "title": "Verticality (Original Mix)",
+      "content_id": "183361749"
+    },
+    {
+      "artist": "Death on the Balcony",
+      "title": "Quiet Storm (Martin Fredes & Matthew Sona Remix)",
+      "content_id": "112550325"
+    },
+    {
+      "artist": "Gorkiz & Mango",
+      "title": "Ipanema Twilight (Analog Jungs Remix) ",
+      "content_id": "197567059"
+    },
+    {
+      "artist": "Ra Duh",
+      "title": "Ganymede (Original Mix) ",
+      "content_id": "233643423"
+    },
+    {
+      "artist": "Ruben Karapetyan, Maze 28",
+      "title": "Cosmic Dot (The Wash Remix)",
+      "content_id": "123844472"
+    },
+    {
+      "artist": "Armen Miran & Nicolas Rada",
+      "title": "Pull (Original Mix)",
+      "content_id": "137437468"
+    },
+    {
+      "artist": "Tali Muss",
+      "title": "Interlocutor (Extended Mix)",
+      "content_id": "86959118"
+    },
+    {
+      "artist": "Guy J",
+      "title": "Selector (Original Mix)",
+      "content_id": "127816138"
+    },
+    {
+      "artist": "Julian Nates, Julieta Kühnle, Cendryma",
+      "title": "For Another Storm (Cendryma Extended Mix)",
+      "content_id": "69309836"
+    },
+    {
+      "artist": "Cid Inc.",
+      "title": "Forgotten",
+      "content_id": "72351175"
+    },
+    {
+      "artist": "Guy J",
+      "title": "Surreal (Original Mix)",
+      "content_id": "192478729"
+    },
+    {
+      "artist": "Kasper Koman",
+      "title": "Sinking Sky",
+      "content_id": "77712466"
+    },
+    {
+      "artist": "Cid Inc.",
+      "title": "Citadel (Original Mix)",
+      "content_id": "66290210"
+    }
+  ]
+}
