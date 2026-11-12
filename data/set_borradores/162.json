@@ -3,6 +3,48 @@
  "playlist": "0NJ9MNCR84ykI7ItBbGMjl",
  "temas": [
   {
+   "spotify_id": "3lt1O5Sld6g20F3Of1e9Bj",
+   "artista": "ANUQRAM, Julian Nates",
+   "titulo": "Driftline - Extended Mix",
+   "album_id": "1WQB30Ql9a7YITTvvGQATs",
+   "artistas_ids": [
+    "05HPAdadViWOL8mwgYhet8",
+    "7d4PEfFPHE4XkZMy2dNjn6"
+   ],
+   "ms": 354000,
+   "content_id": null,
+   "estado": "nuevo",
+   "mg_spotify": "3NizZV8qwQIUT8XvvhjAWX",
+   "textual": "mg en Spotify, en el autoplay despues de terminar el set (2026-11-12)",
+   "muzpa_id": 9350168,
+   "muzpa_nombre": "Julian Nates, ANUQRAM - Driftline (Extended Mix)",
+   "bpm": 126,
+   "key": "3A",
+   "genero": "Progressive",
+   "duracion": "5:54"
+  },
+  {
+   "spotify_id": "2CsH1yOkiv411lT3sK3eeV",
+   "artista": "Jiminy Hop, Audiense",
+   "titulo": "Vibes of the Life",
+   "album_id": "4BMMKylQc1zm3Bby4t6fh0",
+   "artistas_ids": [
+    "5Y7PFR23gT0AAHcFgp67pY",
+    "5LwmjVtmsdrSn4ou9FLwLF"
+   ],
+   "ms": 244918,
+   "content_id": null,
+   "estado": "nuevo",
+   "mg_spotify": "2CsH1yOkiv411lT3sK3eeV",
+   "textual": "mg en Spotify, en el autoplay despues de terminar el set (2026-11-12)",
+   "muzpa_id": 9366321,
+   "muzpa_nombre": "Jiminy Hop, Audiense - Vibes of the Life (Extended)",
+   "bpm": 122,
+   "key": "4A",
+   "genero": "Organic House / Downtempo",
+   "duracion": "8:14"
+  },
+  {
    "spotify_id": "3aQHeqiI9hllu2Qt9HMzMZ",
    "artista": "Wailey, Taylan",
    "titulo": "Droplets - Taylan Remix",
@@ -20,6 +62,26 @@
    "key": "4A",
    "genero": "Melodic House/Techno",
    "duracion": "6:10"
+  },
+  {
+   "spotify_id": "0GSWEd1mi4sBJJvuIghDFS",
+   "artista": "Nora En Pure",
+   "titulo": "Big World - Extended Mix",
+   "album_id": "4vceLCk3xXL8DTpdWrE3ss",
+   "artistas_ids": [
+    "24DO0PijjITGIEWsO8XaPs"
+   ],
+   "ms": 388414,
+   "content_id": null,
+   "estado": "nuevo",
+   "mg_spotify": "0GSWEd1mi4sBJJvuIghDFS",
+   "textual": "mg en Spotify, en el autoplay despues de terminar el set (2026-11-12)",
+   "muzpa_id": 9367642,
+   "muzpa_nombre": "Nora En Pure - Big World (Extended Mix)",
+   "bpm": 123,
+   "key": "4A",
+   "genero": "Organic House / Downtempo",
+   "duracion": "6:28"
   },
   {
    "spotify_id": "3mofyruXlQ1FSxkEcpZo89",
@@ -58,56 +120,42 @@
    "duracion": "6:24"
   },
   {
-   "spotify_id": "5189IBInZEq2EXmpnnD6Ex",
-   "artista": "Praise (BR)",
-   "titulo": "Eclipse - Extended Mix",
-   "album_id": "5f7VPFlFLZ0hXDFPzNUqB0",
+   "spotify_id": "1VdK6i5UIiJMhHdT45AoK8",
+   "artista": "Rauschhaus, Shayan Pasha",
+   "titulo": "Ionized",
+   "album_id": "2DGK94gexzeNYwkF7JgD9X",
    "artistas_ids": [
-    "4z0S0PR0HeDgaAaS9xcwWX"
+    "5Mxbf9xF3V5bIL5l0xHdzM",
+    "6MlhhRoEYBA9PMFCOIqBuD"
    ],
-   "ms": 429500,
-   "content_id": "7611765",
-   "estado": "sin_escuchar",
-   "muzpa_id": 8434396,
-   "muzpa_nombre": "Praise (BR) - Eclipse (Extended Mix)",
-   "bpm": 122.0,
+   "ms": 462000,
+   "content_id": null,
+   "estado": "nuevo",
+   "mg_spotify": "1VdK6i5UIiJMhHdT45AoK8",
+   "textual": "mg en Spotify, en el autoplay despues de terminar el set (2026-11-12)",
+   "muzpa_id": 9364278,
+   "muzpa_nombre": "Rauschhaus, Shayan Pasha - Ionized (Original Mix)",
+   "bpm": 121,
    "key": "6A",
    "genero": "Progressive",
-   "duracion": "7:10"
+   "duracion": "7:42"
   },
   {
-   "spotify_id": "2hiyoucNcZAx5Nbkih8wZe",
-   "artista": "Khen",
-   "titulo": "Out Of A Dream",
-   "album_id": "5r3mJ3c8Jyu1O8EVx0GFZN",
+   "spotify_id": "42wsZFis11vOVw1sF4LtEf",
+   "artista": "Michael A",
+   "titulo": "Infusion",
+   "album_id": "5ax3PMwFEqirsKnamHYqi1",
    "artistas_ids": [
-    "7M7DUxK3f7hR03EwfwldZQ"
+    "3EHolmMj8aPKVOd3tXnCjb"
    ],
-   "ms": 485511,
-   "content_id": "26535182",
-   "estado": "sin_escuchar",
-   "muzpa_id": 4074036,
-   "muzpa_nombre": "Khen - Out Of A Dream (Original Mix)",
-   "bpm": 121.0,
-   "key": "6A",
-   "genero": "Melodic House/Techno",
-   "duracion": "8:06"
-  },
-  {
-   "spotify_id": "5wvVnBJURlydgjJn0drGAn",
-   "artista": "GMJ, Matter",
-   "titulo": "Verticality",
-   "album_id": "6Fgnc2IS2kAf1Yl0OTZdDL",
-   "artistas_ids": [
-    "2jtEP3ZWQNoXeWQvjF86xU",
-    "477uzVK10OHa3NS2KXbnTh"
-   ],
-   "ms": 401333,
-   "content_id": "183361749",
-   "estado": "sin_escuchar",
-   "muzpa_id": 9064010,
-   "muzpa_nombre": "GMJ, Matter - Verticality (Original Mix)",
-   "bpm": 121.0,
+   "ms": 401311,
+   "content_id": null,
+   "estado": "nuevo",
+   "mg_spotify": "42wsZFis11vOVw1sF4LtEf",
+   "textual": "mg en Spotify, en el autoplay despues de terminar el set (2026-11-12)",
+   "muzpa_id": 9366550,
+   "muzpa_nombre": "Michael A - Infusion (Original Mix)",
+   "bpm": 122,
    "key": "7A",
    "genero": "Progressive",
    "duracion": "6:41"
@@ -171,24 +219,24 @@
    "duracion": "8:36"
   },
   {
-   "spotify_id": "14agNieCgnDdyzUZkxfZ1M",
-   "artista": "Ruben Karapetyan, Maze 28, The Wash",
-   "titulo": "Cosmic Dot - The Wash Remix",
-   "album_id": "1BVjJADo7MG1Q0Gq5rArFf",
+   "spotify_id": "1ZHSpnuhe0NOpd8r6PX8Y9",
+   "artista": "Modd",
+   "titulo": "Cloud Dancer - Extended Mix",
+   "album_id": "2CAGbw5dy5sqtI5lE2VnKM",
    "artistas_ids": [
-    "5KmhLgc4XjOToz8AwZkjPk",
-    "5YrzLLVRVAjHo7uwUSxelX",
-    "1mcSJNeQc8uwnTaZHtN1Q5"
+    "57aX19q7mKEOq5Y6FrHoh2"
    ],
-   "ms": 481000,
-   "content_id": "123844472",
-   "estado": "sin_escuchar",
-   "muzpa_id": 7110862,
-   "muzpa_nombre": "Ruben Karapetyan, Maze 28 - Cosmic Dot (The Wash Remix)",
-   "bpm": 121.0,
+   "ms": 396694,
+   "content_id": null,
+   "estado": "nuevo",
+   "mg_spotify": "6KRh8pevWiJI2w0j6fLrMU",
+   "textual": "mg en Spotify, en el autoplay despues de terminar el set (2026-11-12)",
+   "muzpa_id": 9324235,
+   "muzpa_nombre": "Modd - Cloud Dancer (Extended Mix)",
+   "bpm": 121,
    "key": "9A",
    "genero": "Progressive",
-   "duracion": "8:01"
+   "duracion": "6:37"
   },
   {
    "spotify_id": "57QlZU1KYXnoDNZLuvFK4e",
@@ -208,42 +256,6 @@
    "key": "8A",
    "genero": "Progressive",
    "duracion": "8:31"
-  },
-  {
-   "spotify_id": "6V4cdz8SFRZuRueNdmvyyO",
-   "artista": "Tali Muss",
-   "titulo": "Interlocutor - Extended Mix",
-   "album_id": "1MMmJXiHLbroCvulDousmN",
-   "artistas_ids": [
-    "7nN9lArKMYDqZDX8YBM4oJ"
-   ],
-   "ms": 482439,
-   "content_id": "86959118",
-   "estado": "sin_escuchar",
-   "muzpa_id": 8092214,
-   "muzpa_nombre": "Tali Muss - Interlocutor (Extended Mix)",
-   "bpm": 122.0,
-   "key": "7A",
-   "genero": "Progressive",
-   "duracion": "8:02"
-  },
-  {
-   "spotify_id": "2Ro0Pd0Hn2QObiJNfpJG3L",
-   "artista": "Guy J",
-   "titulo": "Selector",
-   "album_id": "1ttqYPj5MWIX5CInTMeWz2",
-   "artistas_ids": [
-    "7Em4kWZ5atMYknHwSkp3gD"
-   ],
-   "ms": 456382,
-   "content_id": "127816138",
-   "estado": "sin_escuchar",
-   "muzpa_id": 8758681,
-   "muzpa_nombre": "Guy J - Selector (Original Mix)",
-   "bpm": 121.0,
-   "key": "7A",
-   "genero": "Progressive",
-   "duracion": "7:36"
   },
   {
    "spotify_id": "2FbJd4qK2TEQyDmibWJ8RI",
@@ -338,7 +350,96 @@
    "duracion": "7:54"
   }
  ],
- "cambiados": [],
- "rondas": [],
- "_que_es": "Borrador de la lista mientras se itera en Spotify (spotify_borrador.py). Al cerrarla: lo que no tiene content_id se baja de Muzpa e importa."
+ "cambiados": [
+  {
+   "spotify_id": "2hiyoucNcZAx5Nbkih8wZe",
+   "content_id": "26535182",
+   "artista": "Khen",
+   "titulo": "Out Of A Dream",
+   "textual": "saque algunos y marque como mg algunos que se pusieron lueego de terminar el set, lo podes iterar con esa nueva informacion?",
+   "fuente": "edicion del DJ en Spotify, sacado de la lista (2026-11-12)",
+   "_no_es_veto": "lo saco de ESTE set; no va a energia_percibida (feedback_veto_vs_cambio)"
+  }
+ ],
+ "rondas": [
+  {
+   "fecha": "2026-11-12",
+   "version": "v2",
+   "textual": [
+    "saque algunos y marque como mg algunos que se pusieron lueego de terminar el set, lo podes iterar con esa nueva informacion?"
+   ],
+   "sacado_por_el_dj": [
+    "26535182"
+   ],
+   "mg_del_autoplay": [
+    "3NizZV8qwQIUT8XvvhjAWX",
+    "2CsH1yOkiv411lT3sK3eeV",
+    "0GSWEd1mi4sBJJvuIghDFS",
+    "1VdK6i5UIiJMhHdT45AoK8",
+    "42wsZFis11vOVw1sF4LtEf",
+    "6KRh8pevWiJI2w0j6fLrMU"
+   ],
+   "al_banco": [
+    "7611765",
+    "183361749",
+    "86959118",
+    "127816138",
+    "123844472"
+   ],
+   "criterio": "se respeta el orden de la v1 que escucho; los 6 mg entran donde mezclan por rueda y BPM; salen 5 de los bloques de key repetida para quedar en 2h (133 min de archivos, la v1 tenia 137)"
+  }
+ ],
+ "_que_es": "Borrador de la lista mientras se itera en Spotify (spotify_borrador.py). Al cerrarla: lo que no tiene content_id se baja de Muzpa e importa.",
+ "banco": [
+  {
+   "spotify_id": "5189IBInZEq2EXmpnnD6Ex",
+   "content_id": "7611765",
+   "artista": "Praise (BR)",
+   "titulo": "Eclipse - Extended Mix",
+   "key": "6A",
+   "bpm": 122.0,
+   "por_que": "tercer 6A seguido con Ionized adentro",
+   "_no_es_cambio": "el DJ no lo saco: salio para hacer lugar a los mg y que siga en 2h"
+  },
+  {
+   "spotify_id": "5wvVnBJURlydgjJn0drGAn",
+   "content_id": "183361749",
+   "artista": "GMJ, Matter",
+   "titulo": "Verticality",
+   "key": "7A",
+   "bpm": 121.0,
+   "por_que": "el bloque 7A tenia 6 temas con Infusion; quedan 3",
+   "_no_es_cambio": "el DJ no lo saco: salio para hacer lugar a los mg y que siga en 2h"
+  },
+  {
+   "spotify_id": "6V4cdz8SFRZuRueNdmvyyO",
+   "content_id": "86959118",
+   "artista": "Tali Muss",
+   "titulo": "Interlocutor - Extended Mix",
+   "key": "7A",
+   "bpm": 122.0,
+   "por_que": "el bloque 7A tenia 6 temas con Infusion; quedan 3",
+   "_no_es_cambio": "el DJ no lo saco: salio para hacer lugar a los mg y que siga en 2h"
+  },
+  {
+   "spotify_id": "2Ro0Pd0Hn2QObiJNfpJG3L",
+   "content_id": "127816138",
+   "artista": "Guy J",
+   "titulo": "Selector",
+   "key": "7A",
+   "bpm": 121.0,
+   "por_que": "el bloque 7A tenia 6 temas con Infusion; quedan 3 (Guy J sigue con Surreal)",
+   "_no_es_cambio": "el DJ no lo saco: salio para hacer lugar a los mg y que siga en 2h"
+  },
+  {
+   "spotify_id": "14agNieCgnDdyzUZkxfZ1M",
+   "content_id": "123844472",
+   "artista": "Ruben Karapetyan, Maze 28, The Wash",
+   "titulo": "Cosmic Dot - The Wash Remix",
+   "key": "9A",
+   "bpm": 121.0,
+   "por_que": "Cloud Dancer ocupa su lugar: misma key 9A y BPM 121, entre Ganymede y Pull",
+   "_no_es_cambio": "el DJ no lo saco: salio para hacer lugar a los mg y que siga en 2h"
+  }
+ ]
 }

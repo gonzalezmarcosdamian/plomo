@@ -7,12 +7,30 @@
   ],
   "max_per_artist": 4,
   "keep_order": true,
-  "_nota": "v1 para escuchar en Spotify. Progressive voladora: la forma de los favoritos mas flotantes del DJ (parecido_forma con Constant Daydream, Sinking Sky, Droplets, Prismatik, Crisopea, Ipanema Twilight, One World, Citadel, Fogbows, Sephira, Evo, Silver Lily), sin los temas del 160 y del 161 ni los dos tocados hace 3 dias (Fogbows, The Silver Lily). Ordenado con ordenar_como_150: rueda de a 1, BPM de a 2, energia que sube despacio.",
+  "_nota": "v1 para escuchar en Spotify. Progressive voladora: la forma de los favoritos mas flotantes del DJ (parecido_forma con Constant Daydream, Sinking Sky, Droplets, Prismatik, Crisopea, Ipanema Twilight, One World, Citadel, Fogbows, Sephira, Evo, Silver Lily), sin los temas del 160 y del 161 ni los dos tocados hace 3 dias (Fogbows, The Silver Lily). Ordenado con ordenar_como_150: rueda de a 1, BPM de a 2, energia que sube despacio. | v2 (2026-11-12): el DJ saco Out Of A Dream en Spotify y marco 6 mg en el autoplay que siguio al set; entran los 6 donde mezclan por rueda y BPM, y salen 5 de los bloques de key repetida para quedar en 2h (al banco del borrador, no son cambios).",
   "tracks": [
+    {
+      "artist": "ANUQRAM, Julian Nates",
+      "title": "Driftline (Extended Mix)",
+      "content_id": "spotify:3lt1O5Sld6g20F3Of1e9Bj",
+      "_pendiente": "mg del DJ en el autoplay de Spotify (2026-11-12); no esta en la biblioteca. Muzpa: Julian Nates, ANUQRAM - Driftline (Extended Mix) 126 3A. Bajar e importar al cerrar la lista; key de Rekordbox manda sobre la de Muzpa."
+    },
+    {
+      "artist": "Jiminy Hop, Audiense",
+      "title": "Vibes of the Life (Extended)",
+      "content_id": "spotify:2CsH1yOkiv411lT3sK3eeV",
+      "_pendiente": "mg del DJ en el autoplay de Spotify (2026-11-12); no esta en la biblioteca. Muzpa: Jiminy Hop, Audiense - Vibes of the Life (Extended) 122 4A. Bajar e importar al cerrar la lista; key de Rekordbox manda sobre la de Muzpa."
+    },
     {
       "artist": "Wailey",
       "title": "Droplets (Taylan Remix)",
       "content_id": "6719392"
+    },
+    {
+      "artist": "Nora En Pure",
+      "title": "Big World (Extended Mix)",
+      "content_id": "spotify:0GSWEd1mi4sBJJvuIghDFS",
+      "_pendiente": "mg del DJ en el autoplay de Spotify (2026-11-12); no esta en la biblioteca. Muzpa: Nora En Pure - Big World (Extended Mix) 123 4A. Bajar e importar al cerrar la lista; key de Rekordbox manda sobre la de Muzpa."
     },
     {
       "artist": "Andre Moret",
@@ -25,19 +43,16 @@
       "content_id": "53801929"
     },
     {
-      "artist": "Praise (BR)",
-      "title": "Eclipse (Extended Mix)",
-      "content_id": "7611765"
+      "artist": "Rauschhaus, Shayan Pasha",
+      "title": "Ionized (Original Mix)",
+      "content_id": "spotify:1VdK6i5UIiJMhHdT45AoK8",
+      "_pendiente": "mg del DJ en el autoplay de Spotify (2026-11-12); no esta en la biblioteca. Muzpa: Rauschhaus, Shayan Pasha - Ionized (Original Mix) 121 6A. Bajar e importar al cerrar la lista; key de Rekordbox manda sobre la de Muzpa."
     },
     {
-      "artist": "Khen",
-      "title": "Out Of A Dream (Original Mix)",
-      "content_id": "26535182"
-    },
-    {
-      "artist": "GMJ, Matter",
-      "title": "Verticality (Original Mix)",
-      "content_id": "183361749"
+      "artist": "Michael A",
+      "title": "Infusion (Original Mix)",
+      "content_id": "spotify:42wsZFis11vOVw1sF4LtEf",
+      "_pendiente": "mg del DJ en el autoplay de Spotify (2026-11-12); no esta en la biblioteca. Muzpa: Michael A - Infusion (Original Mix) 122 7A. Bajar e importar al cerrar la lista; key de Rekordbox manda sobre la de Muzpa."
     },
     {
       "artist": "Death on the Balcony",
@@ -55,24 +70,15 @@
       "content_id": "233643423"
     },
     {
-      "artist": "Ruben Karapetyan, Maze 28",
-      "title": "Cosmic Dot (The Wash Remix)",
-      "content_id": "123844472"
+      "artist": "Modd",
+      "title": "Cloud Dancer (Extended Mix)",
+      "content_id": "spotify:1ZHSpnuhe0NOpd8r6PX8Y9",
+      "_pendiente": "mg del DJ en el autoplay de Spotify (2026-11-12); no esta en la biblioteca. Muzpa: Modd - Cloud Dancer (Extended Mix) 121 9A. Bajar e importar al cerrar la lista; key de Rekordbox manda sobre la de Muzpa."
     },
     {
       "artist": "Armen Miran & Nicolas Rada",
       "title": "Pull (Original Mix)",
       "content_id": "137437468"
-    },
-    {
-      "artist": "Tali Muss",
-      "title": "Interlocutor (Extended Mix)",
-      "content_id": "86959118"
-    },
-    {
-      "artist": "Guy J",
-      "title": "Selector (Original Mix)",
-      "content_id": "127816138"
     },
     {
       "artist": "Julian Nates, Julieta Kühnle, Cendryma",
