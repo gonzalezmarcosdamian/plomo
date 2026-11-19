@@ -4,7 +4,7 @@
  "name": "162. Progressive Voladora — 2h — 2026-11-11",
  "textual": "quiero hacer un set de musica bien voladora de progre armame en spoty para testear 2 horas (el DJ, 2026-11-11)",
  "_identidad": "Progressive para volar: melodias que flotan arriba, breakdowns largos y una subida lenta que nunca se cae. No es el peak del 161: es el viaje, de Droplets a Citadel.",
- "estado": "v2 en Spotify (2026-11-12); nada aprobado todavia. Rekordbox recien cuando se cierre la lista.",
+ "estado": "v2 en Spotify (2026-11-12) y en Rekordbox (2026-11-19, build_set 162); nada aprobado todavia.",
  "modelos_de_forma": "parecido_forma.py con 13 favoritos flotantes del DJ: Constant Daydream, Sinking Sky, Droplets, Prismatik, Crisopea, Ipanema Twilight, One World, Fogbows, Citadel, Silver Lily, Sephira, Evo (y Ganymede, que no esta indexado).",
  "lista_corta": "data/pool_162_voladora.json: los favoritos que no estan en el 160 ni en el 161, mas los del top de parecido con genero Progressive / Melodic, 120-124 BPM y E >= 4.5, elegidos a mano por vibe (afuera lo que se parece en forma y no vuela: Franky Wah, Stereo MC's, Joplyn, Che Jose).",
  "fuera": {
@@ -39,7 +39,7 @@
      "0GSWEd1mi4sBJJvuIghDFS": "Nora En Pure - Big World (Enormous Tunes)",
      "6KRh8pevWiJI2w0j6fLrMU": "Modd - Cloud Dancer (FSOE987); en la lista va la Extended Mix"
     },
-    "_mg": "me gusta en Spotify = le gusta (campo favorito). Se pasa a energia_percibida.json cuando entren a la biblioteca, con content_id; hoy no tienen.",
+    "_mg": "me gusta en Spotify = favorito: pasados a energia_percibida.json el 2026-11-19, con su content_id, al entrar a la biblioteca.",
     "lo_que_dice": "los 6 son lanzamientos del 28/10 al 6/11 de 2026: lo que lo engancho despues del set fue musica nueva",
     "al_banco": [
      "7611765",

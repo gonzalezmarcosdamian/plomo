@@ -9,6 +9,36 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-11-19 — set 163 de éxitos, y el 161 y el 162 entran a Rekordbox
+
+"armame un set de 3 horas de todos mis exitos modelo 150, sostenido... avisame para sync con todas
+los update... mira youtube spoty tendencias TODO, se lo mas pro posible."
+
+- **Exitos medidos con lo suyo.** El puntaje junta favoritos, estrellas, tandas reales de
+  djmdHistory, sets aprobados/publicados/tocados y me gusta de Spotify: 710 temas con alguna senal.
+- **Tendencias.** `data/research_tendencias_2026-11.json` tiene 120 temas que hoy tocan los pros,
+  sacados de trackid.net (678 sets), el Resident 781-810, 1001TL y playlists del nicho.
+  - Unos 70 ya estaban en la biblioteca, asi que para el 163 no hubo que bajar nada.
+  - Beatport quedo detras de Cloudflare.
+  - Las Sessions de YouTube tienen 167-640 vistas y ningun comentario nombra un tema. La
+    retencion por tema necesita el scope de Analytics, que el token no tiene.
+- **163.** Son 26 temas, unas 3 h, con 19 exitos probados de columna.
+  - El orden es el costo del 150 con energia plana, como el 161, y BPM 120 -> 126.
+  - Las lentes hernan y digweed movieron 6 cosas: Silver Lily abre, Prismatik adelante, entran
+    Aria (Gorkiz) y Sinking Sky (por Dodonpachi), Whiteroom al 23, Abundance antes que Sizer.
+  - Spotify 26/26 validado. Criterio en `data/set_configs/163_exitos.json`.
+- **Import.** Se bajaron los 6 me gusta del 162 y entro el Inbox entero, 31 temas, con cues,
+  energia e integridad ok.
+  - El primer intento corto por dos carteles nuevos de Rekordbox. Se agregaron a
+    `rekordbox_app.TITULOS_AVISO`; ver APRENDIZAJES.
+  - El 161 y el 162 tienen content_id reales, y la key de Rekordbox coincide con la de armado en
+    los 13.
+  - Los 6 me gusta pasaron a energia_percibida como favoritos.
+- **Rekordbox.** `backup.py`, `build_set.py 161 162 163`: los tres quedaron iguales a su receta.
+- **Falta** el sync al pen, que lo hace el DJ. Las tres listas son nuevas en el pen.
+
+---
+
 ## 2026-10-31 — el 159 baja de Spotify a Rekordbox, y el plan de la Session 05
 
 "Fijate como esta el set 159 en spoty empata rekor y hace sync y hace el plan para video

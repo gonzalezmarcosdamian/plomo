@@ -1,0 +1,33 @@
+{
+ "_comentario": "Set 163: exitos del DJ ordenados con el costo del 150. Este archivo deja el criterio y los numeros para repetirlo.",
+ "num": 163,
+ "name": "163. Éxitos · modelo 150 sostenido — 3h — 2026-11-19",
+ "textual": "armame un set de 3 horas de todos mis exitos modelo 150 , sostenido , no tenes limitaciones de temas asique usa los mejores y avisame para sync con todas los update, si tenes que bajar musica si o si hace un research , tambien mira youtube spoty tendencias TODO , se lo mas pro posible (el DJ, 2026-11-19)",
+ "_identidad": "Lo mejor de lo suyo en 3 horas que no se caen: el 150 entero de columna, los que toco en tandas reales una y otra vez, y los suyos que hoy suenan en los sets de Cattaneo, Guy J, D-Nox y Kamilo.",
+ "exito": {
+  "senales": "favorito/si en energia_percibida (3), estrellas de Rekordbox (5*=3, 4*=2), tandas reales en djmdHistory (1.5 c/u, tope 4), en el 150 (3) y en otros sets aprobados/publicados/tocados 148-153-157-159-139-140-141 (1.5 c/u), me gusta en Spotify (1.5), E percibida >= 7 (1)",
+  "no_tenes_limitaciones": "se levanta el 0 repetidos entre sets consecutivos y el uso previo: es un set de exitos. Quedan el veto global, el tope de 4 por artista y lo que el DJ dijo de cada tema.",
+  "fuera_por_lo_que_dijo": "Lazos ('muy abajo'), Happy Incident ('cambia el groove'), If I Win ('nada que ver') y Muse ('muy cambio de groove'), dichos en el 150: chocan con sostenido. Dodonpachi: 'cambia' dos veces en sets tipo 150 (148 y 150); entra Sinking Sky ('me gusta la eleccion', gastado solo para el 2026-10-02)."
+ },
+ "tendencias": {
+  "research": "data/research_tendencias_2026-11.json: 120 temas, trackid.net (678 sets de 41 DJs), Resident 781-810, 1001TL Most Heard, playlists del nicho. Beatport bloqueado por Cloudflare; YouTube sin conteos.",
+  "cruce": "de los 120, ~70 ya estan en la biblioteca: no hizo falta bajar nada para el 163. Entran 5 suyos que tocan los pros (Prismatik: Cattaneo Resident 801 y Fayer; Piece of Hope, Looking For You, Attraction, ...) y Metro (Josh Wink, Vuarambon Rework: 8 sets en 3 meses) de la escena.",
+  "youtube_propio": "Sessions 01-05: 167 a 640 vistas, sin comentarios que nombren un tema. Retencion por tema necesita el scope yt-analytics.readonly, que el token no tiene.",
+  "spotify": "149 me gusta, 87 fuera de la biblioteca; ~25 de progressive de octubre, casi todos en Muzpa (BPM/key en el scratch de la sesion)."
+ },
+ "orden": "beam del 150 (rueda 2 = 15, BPM > 2 prohibido) con energia plana como el 161, BPM que baja 2 por BPM, premio 12 a los exitos probados, 6 a tuyo + escena, 4 a escena, 3 a tuyo tocado seguido.",
+ "critica": "lentes hernan y digweed (2026-11-19): abrir con Silver Lily; Keep My Letters afuera, Prismatik adelante; Aria (Gorkiz) en el 24; Whiteroom al 23 para que el tramo final no caiga 125-123-122; Abundance antes que Sizer como en el 150.",
+ "resultado": "rueda 5A-6A-7A-6A-5A-6A-7A-7A-7A-8A-9A-10A-10A-11A-11A-12A-1A-1A-2A-3A-4A-5A-5A-6A-7A-7A, ningun salto de 2; BPM 120 -> 126, ningun salto > 2; 193 min de archivos, ~3h tocado",
+ "a_escuchar": [
+  "Whiteroom: 'pierde el groove' (escucha del 143) y queda entre los ultimos 4",
+  "Metro: nunca tocado, sin nota",
+  "Looking For You: graves 36.4, debajo del piso del 150",
+  "los 3 primeros estan a 120: tocarlos a 122 (+1.7%)"
+ ],
+ "estado": "v1 en Spotify (2026-11-19); nada aprobado todavia",
+ "_escucha": {
+  "aprobados": [],
+  "cambiados": [],
+  "rondas": []
+ }
+}

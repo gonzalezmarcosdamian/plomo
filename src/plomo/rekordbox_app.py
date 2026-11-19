@@ -39,6 +39,11 @@ TITULO_PRINCIPAL = "rekordbox"
 TITULO_ACTUALIZADOR = "rekordbox update manager"
 TITULO_AGENTE = "rekordboxAgent"
 TITULO_DIALOGO = "Import Track"
+# Avisos de Rekordbox mismo que tapan Ctrl+O si quedan abiertos. Aparecieron el
+# 2026-11-19 y el import se corto por "el dialogo Import Track: no paso en 60 s":
+# "Guidance for..." (848x465) cede a WM_CLOSE; INFO (1018x806) salio con el.
+# Cerrarlos no instala ni cambia nada, igual que "Close" en el actualizador.
+TITULOS_AVISO = ("Guidance for Install the FirmwareUpdateManager", "INFO")
 CLASE_DIALOGO = "#32770"
 ID_CAJA_NOMBRE = "1148"
 # Ventanas que muestra mientras carga la coleccion: mientras haya una, no esta lista.
@@ -239,6 +244,9 @@ def cerrar_carteles() -> list[str]:
         elif proceso == PROCESO_AGENTE and titulo == TITULO_AGENTE:
             _pedir_cierre(ventana.handle)
             cerrados.append("novedades del agente")
+        elif proceso == PROCESO and titulo in TITULOS_AVISO:
+            _pedir_cierre(ventana.handle)
+            cerrados.append(titulo)
         elif (proceso == PROCESO and titulo == "" and principal_ is not None
               and ventana.handle != principal_.handle
               and r.width() > 500 and r.height() > 500):

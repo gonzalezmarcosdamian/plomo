@@ -8,6 +8,28 @@ peor que ninguno, porque se aplica con confianza.
 
 ---
 
+## Un timeout en una automatizacion de GUI es "algo tapa", hasta que se demuestre otra cosa
+
+**Que paso.** `importar.py` corto dos veces con "el dialogo Import Track: no paso en 60 s". La
+primera, el 2026-11-08 con el 161, se anoto como "la sesion de Windows estaba bloqueada" y el
+import quedo pendiente once dias. La segunda, el 2026-11-19, se miraron las ventanas de
+rekordbox.exe y la sesion no estaba bloqueada: LogonUI no corria. Lo que habia eran dos carteles
+nuevos de Rekordbox encima de la principal, "Guidance for Install the FirmwareUpdateManager" e
+"INFO". Se cerraron con WM_CLOSE y el import siguiente entro entero, 31 de 31.
+
+**Por que.** Ctrl+O va a la ventana que tiene el foco. Un cartel que la app no conoce se queda
+con las teclas y el dialogo nunca aparece. Desde afuera eso es igual a una sesion bloqueada, y
+"bloqueada" es una historia que cierra sin mirar nada.
+
+**Como se aplica.**
+- Ante un timeout de GUI, listar primero las ventanas visibles del proceso con titulo y tamano
+  (`rekordbox_app._ventanas`).
+- Recien despues pensar en la sesion: `LogonUI.exe` corriendo es la prueba de que esta bloqueada.
+- Si se encuentra un cartel nuevo, se agrega a `TITULOS_AVISO` con su fecha. Cerrarlo nunca
+  instala ni acepta nada.
+
+---
+
 ## El largo del plano se decide contra el largo del material
 
 **Qué pasó.** La Session 05 se planeó con planos de 32 compases, de 63 a 134 s con los fundidos,

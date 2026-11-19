@@ -24,5 +24,5 @@
  "orden": "ordenar_como_150.py --n 18, energia plana (7.0 para todos) y los 7 nuevos en --preferir: manda la rueda de a 1 y el BPM de a 2",
  "_por_que_energia_plana": "Medido el 2026-11-08 sobre los 14 temas con E percibida: la E de la base correlaciona r=+0.08 con su oido, graves +0.12, densidad -0.23, y volumen/agudos/golpes del audio a lo sumo rho=0.37. Ordenar por un numero que no predice su oido es inventar una curva. Sostenido = sin curva.",
  "resultado": "rueda 4A-3A-2A-3A-4A-5A-6A-7A-8A-7A-6A, ningun salto de 2; BPM 122-126, ningun salto > 2; ~1h54 tocado",
- "pendiente": "importar los 7 nuevos a Rekordbox (la sesion de Windows estaba bloqueada), cambiar los content_id inbox161:* por los reales, verificar la key de Rekordbox contra la de Muzpa y recien ahi build_set 161."
+ "pendiente": "HECHO 2026-11-19: los 7 nuevos importados (importar.py), content_id reales, key de Rekordbox igual a la de armado en los 7 (rueda sin saltos de 2, BPM sin saltos > 2) y build_set 161. Falta el sync al pen (el DJ)."
 }

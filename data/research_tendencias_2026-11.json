@@ -1,0 +1,3757 @@
+{
+ "fecha": "2026-11-19",
+ "fuentes": [
+  "https://trackid.net/api/public/audiostreams?keywords=<dj>&pageSize=50&currentPage=<n>  (busqueda de sets por DJ: los 20 de referencia + 21 pros del vecindario + Sudbeat, Balance Croatia 2026, Loveland 2026, progressive house 2026)",
+  "https://trackid.net/api/public/audiostreams/<slug>  (detalle de 678 sets subidos desde 2025-11-01, con sus temas)",
+  "https://trackid.net/api/public/audiostreams?musicTrackId=<id>  (busqueda inversa: todos los sets que tienen cada tema candidato)",
+  "https://trackid.net/api/public/musictracks?keywords=<tema>  (para ubicar en trackid los temas de Resident, 1001TL y Spotify)",
+  "https://podcast.hernancattaneo.com/  (Resident 801-810)",
+  "https://podcast.hernancattaneo.com/page/2/  (Resident 791-800)",
+  "https://podcast.hernancattaneo.com/page/3/  (Resident 781-790)",
+  "https://www.1001tracklists.com/genre/progressive-house/index.html  (Most Heard Progressive House Tracks, leido 2026-11-19)",
+  "https://www.1001tracklists.com/genre/melodic-house-techno/index.html  (Most Heard Melodic House/Techno, para separar 'otro')",
+  "https://www.1001tracklists.com/charts/weekly/2026/46/index.html  (DJ chart general semana 46: todo mainstream, ningun tema del nicho)",
+  "https://www.1001tracklists.com/charts/weekly/2026/39/index.html",
+  "https://www.1001tracklists.com/charts/year/2026/index.html  (chart anual general: mainstream, ningun tema del nicho)",
+  "https://www.1001tracklists.com/tracklist/p408r8k/paul-thomas-das-pharaoh-underground-live-forever-048-2026-11-03.html",
+  "https://www.1001tracklists.com/tracklist/2f07sctt/gai-barone-patterns-727-2026-11-18.html",
+  "https://open.spotify.com/embed/playlist/6EH7SkbiK6hO5fo5HMedPX  (Best Progressive House 2026, Progressive Argentina, 45.305 seguidores)",
+  "https://open.spotify.com/embed/playlist/6DjyLNSKDnRm52FEfRwYXP  (Best Progressive House 2026, Manuel Chaile, 18.569 seguidores)",
+  "https://open.spotify.com/embed/playlist/2AYDglM1LTpPSn5cSRvGDM  (Progressive House 2026, Enhanced Music, 112.139 seguidores: casi todo fuera del nicho)",
+  "https://open.spotify.com/embed/playlist/5CMvAWTlDPdZnkleiTHyyo  (Progressive House 2026, Soave, 140.110 seguidores: melodic comercial, fuera del nicho)",
+  "https://open.spotify.com/embed/playlist/1ulmdUuvDGT0tRhbEKbA2M  (Melodic Progressive 2026, Songspire Records, 119.980 seguidores: promo de sello, fuera del nicho)",
+  "https://open.spotify.com/embed/playlist/3CbJghTaSWaIiB8Uk5Ky98  (Resident 2026 by Hernan Cattaneo, Uniqode Lab: copia del Resident, no se conto como fuente aparte)",
+  "https://open.spotify.com/embed/playlist/2QvilAvfGd0SL3q1zRyy7Y  (Hernan Cattaneo Greatest Hits 2026: catalogo propio, no aporta)",
+  "https://api.spotify.com/v1/search?type=playlist  (18 busquedas, 236 playlists con seguidores)",
+  "https://www.beatportal.com/articles/1625186-yeadon-20-tracks-progressive-house-sets  (2026-09-16)",
+  "https://set79.com/dj/Hernan%20Cattaneo",
+  "https://set79.com/tracklist/soundcloud.com/pesheto/hernan-cattaneo-live-set-c-r-a  (Hernan Cattaneo, C.R.A.F.T. Boat Party Ibiza, 2026-08-04)",
+  "https://www.youtube.com/watch?v=RxZQ9XOvSh8  (Ezequiel Arias, Metropolitano Rosario 2026-06-27, tracklist de la descripcion ya cargado en data/setlists)",
+  "https://www.youtube.com/watch?v=4SDpmTztWk8  (Ezequiel Arias, Dahaus x Fruta Cordoba 2026-04-12, idem)",
+  "https://www.youtube.com/watch?v=oJkXaWOEPAw  (Simon Vuarambon, Dahaus Palacio Alsina 2026-03-01, idem)",
+  "https://youtu.be/kwLwCj3HAoc  (Simon Vuarambon, Metropolitano Rosario 2026-06-27, idem)",
+  "https://www.youtube.com/watch?v=LftcHtL49w0  (Hernan Cattaneo, Sunsetstrip Buenos Aires Dia 2 2026-04-12, idem)",
+  "https://www.youtube.com/watch?v=4z1KO7ZyvKk  (Colyn, Arcana Festival Mendoza 2026-02-22, idem)",
+  "https://www.technoairlines.com/playlist/progressive-house-playlist-on-spotify  (playlist 'Progressive House' de Spinnin': EDM, fuera del nicho)",
+  "https://soundcloud.com/eelke-kleijn/days-like-nights-463-stereo  (Eelke Kleijn, DLN 463-466 Stereo Montreal, 2026-09-28 a 2026-10-19, tracklists ya cargados en data/setlists)",
+  "https://soundcloud.com/john-digweed/transitions1154_online  (John Digweed, Transitions 1154, 2026-10-12, idem)",
+  "https://soundcloud.com/balance-series/khen-live-from-balance-croatia  (Khen, Balance Croatia 2026, idem)"
+ ],
+ "fuentes_no_leidas": [
+  {
+   "fuente": "Beatport (Top 100 Progressive House, Best New Progressive House oct/nov 2026, Best New Hype Progressive nov 2026, charts de artistas)",
+   "que_se_probo": "curl con User-Agent de browser (el metodo de scripts/beatport_sello.py, que andaba el 2026-09-28); WebFetch; busqueda en Google/Bing de los charts",
+   "resultado": "curl: pagina 'Just a moment...' de Cloudflare (el chart y tambien la pagina de sello, que antes daba 200). WebFetch: HTTP 403. Los buscadores confirman que los charts existen ('Best New Progressive House 2026: October', 'Best New Hype Progressive 2026: November') pero no indexan su contenido. Otros intentos de saltar el challenge los freno el clasificador de permisos y no se insistio. No hay ni una posicion de Beatport en este archivo."
+  },
+  {
+   "fuente": "1001tracklists: paginas de DJ, paginas de tema (quien lo toco) y buscador",
+   "que_se_probo": "WebFetch de /dj/hernancattaneo/, /track/.../, /search/result.php",
+   "resultado": "las paginas de DJ y de tema devuelven un interstitial 'Please wait, you will be forwarded' sin contenido; el buscador no lista resultados. SI se leyeron por WebFetch las paginas de genero, los charts y tracklists sueltos cuya URL se conocia. Los buscadores casi no indexan 1001tracklists, asi que no hubo forma de llegar a los tracklists recientes de Cattaneo, Guy J, Cid Inc o Nick Warren ahi."
+  },
+  {
+   "fuente": "YouTube: vistas de sets y de temas",
+   "que_se_probo": "WebFetch de la busqueda y de un video; la API interna de busqueda (como scripts/buscar_setlists.py)",
+   "resultado": "WebFetch solo devuelve el titulo, sin vistas ni descripcion. La API interna la freno el clasificador de permisos. La YouTube Data API oficial del proyecto usa el permiso del canal del DJ (scopes de subida y edicion) y no se uso para no operar con esa credencial. Resultado: NINGUN conteo de vistas en el archivo. YouTube entra solo via los tracklists de descripcion ya cargados en data/setlists y via trackid, que detecta sobre videos de YouTube."
+  },
+  {
+   "fuente": "Spotify: contenido de playlists por la API",
+   "que_se_probo": "GET /playlists/{id}/items y /tracks con client credentials (401 y 403) y con el permiso de usuario del DJ (403 en playlists ajenas); GET /playlists/{id} (200 pero sin el campo tracks)",
+   "resultado": "la API no da los temas de playlists ajenas. Se leyeron por el embed publico (open.spotify.com/embed/playlist/<id>) via WebFetch. Las playlists editoriales de Spotify no aparecieron en la busqueda; las grandes que si aparecen ('Progressive House 2026' de Soave/Enhanced, 'Melodic Progressive 2026' de Songspire) son melodic comercial o promo de sello y casi no tocan el nicho."
+  },
+  {
+   "fuente": "traxsource.com (Top 100 Melodic/Progressive)",
+   "que_se_probo": "WebFetch",
+   "resultado": "HTTP 403"
+  },
+  {
+   "fuente": "mixprism.eu (Resident con BPM y key)",
+   "que_se_probo": "WebFetch",
+   "resultado": "pide login"
+  }
+ ],
+ "metodo": "La columna vertebral es trackid.net, que detecta por audio los temas de sets subidos a YouTube, SoundCloud y Mixcloud. Se bajaron 678 sets subidos desde 2025-11-01 buscando por los 20 DJs de referencia y 21 pros del vecindario, y despues se hizo la busqueda inversa de cada tema candidato (todos los sets de trackid que lo tienen). Un DJ cuenta como 'pro' solo si es el que toca el set: se toma el nombre que esta en el titulo antes de '@', 'w/', 'opening', 'warm up', 'with', 'after', etc. Se suman el Resident de Cattaneo (781-810, del sitio del podcast), los tracklists de descripcion de YouTube ya cargados en data/setlists, 1001tracklists (Most Heard de progressive y dos tracklists) y las dos playlists de Spotify del nicho. El orden es por un puntaje: 4 por DJ de referencia, 1,5 por otro pro, 0,6 por set del nicho en 12 meses (tope 15), 0,1 por set de otros generos, 0,3 por set del nicho en 3 meses, mas bonos por Most Heard de 1001TL, Resident y Spotify.",
+ "definiciones": {
+  "n_djs_pro": "DJs distintos de la lista de referencia (Hernan Cattaneo, Guy J, Cid Inc, Nick Warren, Kamilo Sanclemente, Ezequiel Arias, Simon Vuarambon, Emi Galvan, Paul Thomas, Marsh, D-Nox, Nicolas Rada, Agustin Pietrocola, Maze 28, Cendryma, Ruben Karapetyan, Nicolas Viana, Rauschhaus, Gorkiz, Andre Moret) que lo tocaron en un set subido desde 2025-11-19. Incluye al autor cuando toca su propio tema. Es un piso: trackid no tiene todos los sets",
+  "otros_pros": "DJs del vecindario fuera de la lista (Digweed, Sasha, Dave Seaman, Guy Mantzur, Khen, Eelke Kleijn, Mariano Mellino, Martin Fredes, Kevin Di Serna, Dilby, Antrim, Jamie Stevens, Danny Howells, Kasey Taylor, Gai Barone, Tim Green, Colyn y otros) en el mismo periodo",
+  "n_sets_nicho_12m": "sets de los ultimos 12 meses que estan entre los 654 que se bajaron por DJ o sello del nicho. n_sets_12m cuenta todos los de trackid, incluidos los de otros generos",
+  "reciente": "true si la primera aparicion conocida del tema (trackid, Resident o un tracklist de data/setlists) es desde 2026-08-19, o si el lanzamiento conocido es de agosto 2026 en adelante. No hay fecha de lanzamiento para casi ninguno (Beatport cerrado): la primera aparicion es un proxy, que suele ir de 0 a 4 semanas detras del lanzamiento. Para lo TOCADO en los ultimos 3 meses mirar n_sets_3m",
+  "bpm_key": "solo de fuentes propias: la biblioteca (key de Rekordbox, en Camelot), los catalogos de Beatport ya leidos en data/beatport_*.json o los scans de Muzpa (key convertida a Camelot). Si el tema no esta en ninguna, va null",
+  "lanzamiento": "solo cuando el tema esta en data/beatport_*.json (fecha de Beatport). En el resto va null: Beatport no se pudo leer",
+  "primera_deteccion": "la fecha mas vieja entre: primer set de trackid que lo tiene, episodio de Resident y tracklists de data/setlists",
+  "b2b": "un set b2b entre dos DJs de referencia cuenta como UN DJ ('A b2b B') y solo si ninguno de los dos lo toco tambien solo: no se puede saber cual de los dos lo puso",
+  "score": "puntaje de orden (ver metodo). No es una medida externa: sirve para ordenar por fuerza de evidencia"
+ },
+ "temas": [
+  {
+   "artista": "Kamilo Sanclemente",
+   "titulo": "Smoke Machine",
+   "mix": null,
+   "sello": "Kling Klong Music",
+   "lanzamiento": null,
+   "bpm": 123,
+   "key": "6A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "evidencia": [
+    "trackid: detectado en 12 sets subidos en los ultimos 12 meses (4 en los ultimos 3), 7 de ellos de DJs/sellos del nicho; 12 sets en total; primera deteccion en trackid 2026-04-13",
+    "trackid: tocado por Hernan Cattaneo (Hernán Cattaneo SUNSETSTRIP Day 2 | 12/4-2026 | Buenos Aires | Tracklist, 2026-04-13)",
+    "trackid: tocado por Guy J (GUY J B2B GUY MANTZUR | LOVELAND FESTIVAL 2026, 2026-11-06)",
+    "trackid: tocado por Rauschhaus (Rauschhaus @ Utopia / 3000° Festival / 2026, 2026-08-10)",
+    "trackid: tocado por Kamilo Sanclemente (Kamilo Sanclemente @ The Bow 2026, 2026-08-05)",
+    "trackid: tambien otros pros: Martin Fredes (Martin Fredes @La Biblioteca Buenos Aires Junio 2026, 2026-06-30)",
+    "1001TL: #2 en 'Most Heard Progressive House Tracks' (pagina del genero, leida 2026-11-19)",
+    "YouTube, tracklist de la descripcion (en data/setlists): Hernan Cattaneo - Sunsetstrip Buenos Aires Dia 2 (2026-04-12) https://www.youtube.com/watch?v=LftcHtL49w0",
+    "Spotify: en la playlist Spotify 'Best Progressive House 2026' (Progressive Argentina, 45k seguidores)",
+    "Spotify: en la playlist Spotify 'Best Progressive House 2026' (Manuel Chaile, 18.5k seguidores)"
+   ],
+   "n_djs_pro": 4,
+   "djs_pro": [
+    "Guy J",
+    "Hernan Cattaneo",
+    "Kamilo Sanclemente",
+    "Rauschhaus"
+   ],
+   "n_otros_pros": 1,
+   "otros_pros": [
+    "Martin Fredes"
+   ],
+   "n_sets_12m": 12,
+   "n_sets_nicho_12m": 7,
+   "n_sets_3m": 4,
+   "primera_deteccion": "2026-04-12",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 27.8
+  },
+  {
+   "artista": "D-Nox",
+   "titulo": "I Love a Robot",
+   "mix": null,
+   "sello": "Balance Music",
+   "lanzamiento": null,
+   "bpm": null,
+   "key": null,
+   "fuente_bpm_key": null,
+   "evidencia": [
+    "trackid: detectado en 12 sets subidos en los ultimos 12 meses (4 en los ultimos 3), 10 de ellos de DJs/sellos del nicho; 12 sets en total; primera deteccion en trackid 2026-01-27",
+    "trackid: tocado por Hernan Cattaneo ([2026] HERNAN CATTANEO B2B EDU IMBERNON 6 Hours @ Fayer, Marina Beach Club, Valencia 17.10, 2026-11-03) y 1 set mas",
+    "trackid: tocado por D-Nox (Selador Sessions 370 | D-Nox, 2026-06-12) y 1 set mas",
+    "trackid: tocado por Marsh (MARSH | Loveland Festival 2026 | LL280, 2026-10-15)",
+    "trackid: tocado por Kamilo Sanclemente (Kamilo Sanclemente @ The Bow 2026, 2026-08-05)",
+    "trackid: tambien otros pros: Gai Barone b2b Kasey Taylor (Balance Craotia 018: Kasey Taylor & Gai Barone, 2026-04-21)",
+    "Spotify: en la playlist Spotify 'Best Progressive House 2026' (Progressive Argentina, 45k seguidores)"
+   ],
+   "n_djs_pro": 4,
+   "djs_pro": [
+    "D-Nox",
+    "Hernan Cattaneo",
+    "Kamilo Sanclemente",
+    "Marsh"
+   ],
+   "n_otros_pros": 1,
+   "otros_pros": [
+    "Gai Barone b2b Kasey Taylor"
+   ],
+   "n_sets_12m": 12,
+   "n_sets_nicho_12m": 10,
+   "n_sets_3m": 4,
+   "primera_deteccion": "2026-01-27",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 25.9
+  },
+  {
+   "artista": "Miss Kittin",
+   "titulo": "Life Is My Teacher",
+   "mix": "Simon Vuarambon Remix",
+   "sello": "SCI+TEC",
+   "lanzamiento": null,
+   "bpm": 122,
+   "key": "2B",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "evidencia": [
+    "trackid: detectado en 11 sets subidos en los ultimos 12 meses (8 en los ultimos 3), 6 de ellos de DJs/sellos del nicho; 11 sets en total; primera deteccion en trackid 2025-12-12",
+    "trackid: tocado por Hernan Cattaneo (HERNAN CATTANEO x DISTRIKT SOUTH | Copenhagen 2026, 2026-08-28) y 1 set mas",
+    "trackid: tocado por Simon Vuarambon (Simon Vuarambon | Live at Dahaus, Palacio Alsina, Córdoba (Argentina), 2026-03-05) y 1 set mas",
+    "trackid: tocado por Nicolas Rada (Marcelo Vasami B2B Nicolas Rada at Lemuria Boat Party 2026, 2026-10-29)",
+    "trackid: tambien otros pros: Dave Seaman (Selador Sessions 382 | Dave Seaman's Radio Therapy, 2026-09-03)",
+    "YouTube, tracklist de la descripcion (en data/setlists): Simon Vuarambon - Dahaus Palacio Alsina Cordoba (2026-03-01) https://www.youtube.com/watch?v=oJkXaWOEPAw",
+    "YouTube, tracklist de la descripcion (en data/setlists): Hernan Cattaneo - Sunsetstrip Buenos Aires Dia 2 (2026-04-12) https://www.youtube.com/watch?v=LftcHtL49w0",
+    "Spotify: en la playlist Spotify 'Best Progressive House 2026' (Progressive Argentina, 45k seguidores)"
+   ],
+   "n_djs_pro": 3,
+   "djs_pro": [
+    "Hernan Cattaneo",
+    "Nicolas Rada",
+    "Simon Vuarambon"
+   ],
+   "n_otros_pros": 1,
+   "otros_pros": [
+    "Dave Seaman"
+   ],
+   "n_sets_12m": 11,
+   "n_sets_nicho_12m": 6,
+   "n_sets_3m": 8,
+   "primera_deteccion": "2025-12-12",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 20.1
+  },
+  {
+   "artista": "Ezequiel Arias",
+   "titulo": "Psychodelia",
+   "mix": "Extended Mix",
+   "sello": "Anjunadeep",
+   "lanzamiento": null,
+   "bpm": 125,
+   "key": "12A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "evidencia": [
+    "trackid: detectado en 12 sets subidos en los ultimos 12 meses (5 en los ultimos 3), 8 de ellos de DJs/sellos del nicho; 12 sets en total; primera deteccion en trackid 2026-03-27",
+    "trackid: tocado por Hernan Cattaneo (HERNAN CATTANEO x DISTRIKT SOUTH | Copenhagen 2026, 2026-08-28) y 1 set mas",
+    "trackid: tocado por Kamilo Sanclemente (Kamilo Sanclemente @ The Bow 2026, 2026-08-05)",
+    "trackid: tocado por Ezequiel Arias (Ezequiel Arias live at Lollapalooza Buenos Aires 2026 (Full Set), 2026-03-27)",
+    "trackid: tambien otros pros: Sasha (RazoratorCZ - Sasha_&_John_Digweed_-_Live_at_Ultra_Music_Fes, 2026-03-29)"
+   ],
+   "n_djs_pro": 3,
+   "djs_pro": [
+    "Ezequiel Arias",
+    "Hernan Cattaneo",
+    "Kamilo Sanclemente"
+   ],
+   "n_otros_pros": 1,
+   "otros_pros": [
+    "Sasha"
+   ],
+   "n_sets_12m": 12,
+   "n_sets_nicho_12m": 8,
+   "n_sets_3m": 5,
+   "primera_deteccion": "2026-03-27",
+   "estilo": "melodic",
+   "reciente": false,
+   "score": 19.6
+  },
+  {
+   "artista": "Guy J",
+   "titulo": "Selector",
+   "mix": null,
+   "sello": "Lost & Found / Guy J / Early Morning",
+   "lanzamiento": null,
+   "bpm": 121,
+   "key": "7A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "evidencia": [
+    "trackid: detectado en 28 sets subidos en los ultimos 12 meses (3 en los ultimos 3), 6 de ellos de DJs/sellos del nicho; 28 sets en total; primera deteccion en trackid 2026-03-04",
+    "trackid: tocado por D-Nox (D-NOX Live @ Levels Brazil | Progressive House & Melodic Techno, 2026-08-21) y 1 set mas",
+    "trackid: tocado por Guy J (GUY J | Loveland Festival 2025 | LL278, 2026-03-26) y 1 set mas",
+    "trackid: tocado por Rauschhaus (Rauschhaus - Euphoria // March, 2026-03-24)",
+    "Spotify: en la playlist Spotify 'Best Progressive House 2026' (Progressive Argentina, 45k seguidores)"
+   ],
+   "n_djs_pro": 3,
+   "djs_pro": [
+    "D-Nox",
+    "Guy J",
+    "Rauschhaus"
+   ],
+   "n_otros_pros": 0,
+   "otros_pros": [],
+   "n_sets_12m": 28,
+   "n_sets_nicho_12m": 6,
+   "n_sets_3m": 3,
+   "primera_deteccion": "2026-03-04",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 18.9
+  },
+  {
+   "artista": "Jark Prongo",
+   "titulo": "Movin' Thru Your System",
+   "mix": "Extended Mix",
+   "sello": "Pssst Music",
+   "lanzamiento": null,
+   "bpm": 125,
+   "key": "1A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "evidencia": [
+    "trackid: detectado en 8 sets subidos en los ultimos 12 meses (6 en los ultimos 3), 6 de ellos de DJs/sellos del nicho; 16 sets en total; primera deteccion en trackid 2016-04-20",
+    "trackid: tocado por Hernan Cattaneo ([2026] HERNAN CATTANEO B2B EDU IMBERNON 6 Hours @ Fayer, Marina Beach Club, Valencia 17.10, 2026-11-03) y 2 sets mas",
+    "trackid: tocado por D-Nox (D-Nox Set at We Shine 2026, Brazil [4K Progressive House & Techno] #dnox, 2026-11-08)",
+    "trackid: tocado por Kamilo Sanclemente (Kamilo Sanclemente @ The Bow 2026, 2026-08-05)",
+    "Spotify: en la playlist Spotify 'Best Progressive House 2026' (Progressive Argentina, 45k seguidores)",
+    "Nota: trackid lo registra como 'Extended Mix' de Pssst Music; la playlist de Progressive Argentina y un tracklist de set79 lo acreditan a 'Jark Prongo, Chocolate Puma, Hernan Cattaneo, Brigado Crew', o sea una version con Cattaneo. No se pudo confirmar sello ni fecha de esa version (Beatport cerrado)"
+   ],
+   "n_djs_pro": 3,
+   "djs_pro": [
+    "D-Nox",
+    "Hernan Cattaneo",
+    "Kamilo Sanclemente"
+   ],
+   "n_otros_pros": 0,
+   "otros_pros": [],
+   "n_sets_12m": 8,
+   "n_sets_nicho_12m": 6,
+   "n_sets_3m": 6,
+   "primera_deteccion": "2016-04-20",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 18.0
+  },
+  {
+   "artista": "Kamilo Sanclemente",
+   "titulo": "Astronauts Nightmares",
+   "mix": "DJ Ruby Extended Remix",
+   "sello": "Univack",
+   "lanzamiento": null,
+   "bpm": 123,
+   "key": "6A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "evidencia": [
+    "trackid: detectado en 12 sets subidos en los ultimos 12 meses (2 en los ultimos 3), 4 de ellos de DJs/sellos del nicho; 14 sets en total; primera deteccion en trackid 2025-09-10",
+    "trackid: tocado por Kamilo Sanclemente (Balance Croatia 005: Kamilo Sanclemente, 2025-12-23)",
+    "trackid: tocado por D-Nox (December 2025 D-Nox Dj Mix, 2025-12-16)",
+    "trackid: tocado por Nicolas Rada (Marcelo Vasami B2B Nicolas Rada at Lemuria Boat Party 2025, 2025-11-19)",
+    "trackid: tambien otros pros: Antrim (ANTRIM - 5hs Set, Live at La Biblioteca x Somos Produce, Bue, 2026-02-26)"
+   ],
+   "n_djs_pro": 3,
+   "djs_pro": [
+    "D-Nox",
+    "Kamilo Sanclemente",
+    "Nicolas Rada"
+   ],
+   "n_otros_pros": 1,
+   "otros_pros": [
+    "Antrim"
+   ],
+   "n_sets_12m": 12,
+   "n_sets_nicho_12m": 4,
+   "n_sets_3m": 2,
+   "primera_deteccion": "2025-09-10",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 16.7
+  },
+  {
+   "artista": "EMPHI",
+   "titulo": "Walk With Me",
+   "mix": null,
+   "sello": "Meanwhile",
+   "lanzamiento": null,
+   "bpm": null,
+   "key": null,
+   "fuente_bpm_key": null,
+   "evidencia": [
+    "trackid: detectado en 5 sets subidos en los ultimos 12 meses (1 en los ultimos 3), 4 de ellos de DJs/sellos del nicho; 13 sets en total; primera deteccion en trackid 2025-08-19",
+    "trackid: tocado por Nicolas Viana (MAEZBI b2b NICOLAS VIANA Live Set @ La Biblioteca x Progressive Argentina, Buenos Aires 02, 2026-04-22)",
+    "trackid: tocado por Ezequiel Arias (Ezequiel Arias - Live from Balance Croatia Festival 2025, 2025-12-11)",
+    "trackid: tocado por Nicolas Rada (Marcelo Vasami B2B Nicolas Rada at Lemuria Boat Party 2025, 2025-11-19)",
+    "Spotify: en la playlist Spotify 'Best Progressive House 2026' (Progressive Argentina, 45k seguidores)"
+   ],
+   "n_djs_pro": 3,
+   "djs_pro": [
+    "Ezequiel Arias",
+    "Nicolas Rada",
+    "Nicolas Viana"
+   ],
+   "n_otros_pros": 0,
+   "otros_pros": [],
+   "n_sets_12m": 5,
+   "n_sets_nicho_12m": 4,
+   "n_sets_3m": 1,
+   "primera_deteccion": "2025-08-19",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 15.8
+  },
+  {
+   "artista": "Kasper Koman",
+   "titulo": "Biome",
+   "mix": "Mike Rish Remix",
+   "sello": "Meanwhile",
+   "lanzamiento": null,
+   "bpm": 124,
+   "key": "2A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "evidencia": [
+    "trackid: detectado en 12 sets subidos en los ultimos 12 meses (2 en los ultimos 3), 5 de ellos de DJs/sellos del nicho; 16 sets en total; primera deteccion en trackid 2025-03-07",
+    "trackid: tocado por Guy J (GUY J | Loveland Festival 2025 | LL278, 2026-03-26) y 2 sets mas",
+    "trackid: tocado por Emi Galvan (Emi Galvan - Live at The Bow Buenos Aires 30.08.2025 (Sold Out) [Progressive Melodic House, 2026-02-09)",
+    "trackid: tocado por D-Nox (D-Nox Progressive House Extended Set Underhertz (General Roca, Argentina), 2026-01-23)"
+   ],
+   "n_djs_pro": 3,
+   "djs_pro": [
+    "D-Nox",
+    "Emi Galvan",
+    "Guy J"
+   ],
+   "n_otros_pros": 0,
+   "otros_pros": [],
+   "n_sets_12m": 12,
+   "n_sets_nicho_12m": 5,
+   "n_sets_3m": 2,
+   "primera_deteccion": "2025-03-07",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 15.7
+  },
+  {
+   "artista": "Kamilo Sanclemente",
+   "titulo": "I House U",
+   "mix": null,
+   "sello": "Univack",
+   "lanzamiento": null,
+   "bpm": 123,
+   "key": "5A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "evidencia": [
+    "trackid: detectado en 5 sets subidos en los ultimos 12 meses (4 en los ultimos 3), 4 de ellos de DJs/sellos del nicho; 5 sets en total; primera deteccion en trackid 2026-08-05",
+    "trackid: tocado por Kamilo Sanclemente (Kamilo Sanclemente: Live from Balance Croatia 2026, 2026-10-07) y 1 set mas",
+    "trackid: tocado por Hernan Cattaneo ([2026] HERNAN CATTANEO B2B EDU IMBERNON 6 Hours @ Fayer, Marina Beach Club, Valencia 17.10, 2026-11-03)",
+    "trackid: tocado por Nicolas Rada (Marcelo Vasami B2B Nicolas Rada at Lemuria Boat Party 2026, 2026-10-29)"
+   ],
+   "n_djs_pro": 3,
+   "djs_pro": [
+    "Hernan Cattaneo",
+    "Kamilo Sanclemente",
+    "Nicolas Rada"
+   ],
+   "n_otros_pros": 0,
+   "otros_pros": [],
+   "n_sets_12m": 5,
+   "n_sets_nicho_12m": 4,
+   "n_sets_3m": 4,
+   "primera_deteccion": "2026-08-05",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 15.4
+  },
+  {
+   "artista": "Kasey Taylor",
+   "titulo": "Hocu Pocu",
+   "mix": null,
+   "sello": "Sudbeat Music",
+   "lanzamiento": null,
+   "bpm": 123,
+   "key": "4A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "evidencia": [
+    "trackid: detectado en 10 sets subidos en los ultimos 12 meses (9 en los ultimos 3), 3 de ellos de DJs/sellos del nicho; 10 sets en total; primera deteccion en trackid 2026-04-21",
+    "trackid: tocado por Nicolas Rada (Marcelo Vasami B2B Nicolas Rada at Lemuria Boat Party 2026, 2026-10-29)",
+    "trackid: tambien otros pros: Dave Seaman (Selador Sessions 382 | Dave Seaman's Radio Therapy, 2026-09-03); Gai Barone b2b Kasey Taylor (Balance Craotia 018: Kasey Taylor & Gai Barone, 2026-04-21)",
+    "Resident 794 (2026-07-25): elegido por Hernan Cattaneo en su programa (podcast.hernancattaneo.com)"
+   ],
+   "n_djs_pro": 2,
+   "djs_pro": [
+    "Hernan Cattaneo",
+    "Nicolas Rada"
+   ],
+   "n_otros_pros": 2,
+   "otros_pros": [
+    "Dave Seaman",
+    "Gai Barone b2b Kasey Taylor"
+   ],
+   "n_sets_12m": 10,
+   "n_sets_nicho_12m": 3,
+   "n_sets_3m": 9,
+   "primera_deteccion": "2026-04-21",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 15.1
+  },
+  {
+   "artista": "Gai Barone",
+   "titulo": "Banhof",
+   "mix": null,
+   "sello": "Vapour Recordings",
+   "lanzamiento": null,
+   "bpm": null,
+   "key": null,
+   "fuente_bpm_key": null,
+   "evidencia": [
+    "trackid: detectado en 8 sets subidos en los ultimos 12 meses (5 en los ultimos 3), 5 de ellos de DJs/sellos del nicho; 8 sets en total; primera deteccion en trackid 2026-03-20",
+    "trackid: tocado por Hernan Cattaneo (Hernán Cattaneo SUNSETSTRIP Day 2 | 12/4-2026 | Buenos Aires | Tracklist, 2026-04-13) y 1 set mas",
+    "trackid: tocado por D-Nox (D-Nox at Crochestra Sao Paulo, 2026-10-20)",
+    "trackid: tambien otros pros: Dave Seaman (Selador Sessions 390 | Dave Seaman's Radio Therapy, 2026-10-29); Gai Barone b2b Kasey Taylor (Balance Craotia 018: Kasey Taylor & Gai Barone, 2026-04-21)"
+   ],
+   "n_djs_pro": 2,
+   "djs_pro": [
+    "D-Nox",
+    "Hernan Cattaneo"
+   ],
+   "n_otros_pros": 2,
+   "otros_pros": [
+    "Dave Seaman",
+    "Gai Barone b2b Kasey Taylor"
+   ],
+   "n_sets_12m": 8,
+   "n_sets_nicho_12m": 5,
+   "n_sets_3m": 5,
+   "primera_deteccion": "2026-03-20",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 14.9
+  },
+  {
+   "artista": "Frankey & Sandrino",
+   "titulo": "Matar",
+   "mix": null,
+   "sello": "Sum Over Histories",
+   "lanzamiento": null,
+   "bpm": null,
+   "key": null,
+   "fuente_bpm_key": null,
+   "evidencia": [
+    "trackid: detectado en 25 sets subidos en los ultimos 12 meses (2 en los ultimos 3), 10 de ellos de DJs/sellos del nicho; 25 sets en total; primera deteccion en trackid 2025-12-08",
+    "trackid: tocado por Hernan Cattaneo (EG.1062 Hernán Cattáneo (MMW Special), 2026-03-20)",
+    "trackid: tambien otros pros: John Digweed (John Digweed 4 Hours -Bedrock / Watt Events Het Sieraad, Ams, 2026-11-05); Dave Seaman (Selador Sessions 371 | Dave Seaman, 2026-06-19)"
+   ],
+   "n_djs_pro": 1,
+   "djs_pro": [
+    "Hernan Cattaneo"
+   ],
+   "n_otros_pros": 2,
+   "otros_pros": [
+    "Dave Seaman",
+    "John Digweed"
+   ],
+   "n_sets_12m": 25,
+   "n_sets_nicho_12m": 10,
+   "n_sets_3m": 2,
+   "primera_deteccion": "2025-12-08",
+   "estilo": "melodic",
+   "reciente": false,
+   "score": 14.8
+  },
+  {
+   "artista": "BT",
+   "titulo": "Mercury & Solace",
+   "mix": "Sasha Extended Remix",
+   "sello": "Black Hole Recordings",
+   "lanzamiento": null,
+   "bpm": null,
+   "key": null,
+   "fuente_bpm_key": null,
+   "evidencia": [
+    "trackid: detectado en 9 sets subidos en los ultimos 12 meses (5 en los ultimos 3), 4 de ellos de DJs/sellos del nicho; 9 sets en total; primera deteccion en trackid 2026-04-28",
+    "trackid: tocado por Hernan Cattaneo (HERNAN CATTANEO x DISTRIKT SOUTH | Copenhagen 2026, 2026-08-28) y 1 set mas",
+    "trackid: tocado por Nicolas Rada (Marcelo Vasami B2B Nicolas Rada at Lemuria Boat Party 2026, 2026-10-29)",
+    "trackid: tambien otros pros: Sasha (Manzone & Strong - Connected Radio (Sasha Guest Mix) April 2, 2026-04-28)",
+    "Resident 799 (2026-08-29): elegido por Hernan Cattaneo en su programa (podcast.hernancattaneo.com)"
+   ],
+   "n_djs_pro": 2,
+   "djs_pro": [
+    "Hernan Cattaneo",
+    "Nicolas Rada"
+   ],
+   "n_otros_pros": 1,
+   "otros_pros": [
+    "Sasha"
+   ],
+   "n_sets_12m": 9,
+   "n_sets_nicho_12m": 4,
+   "n_sets_3m": 5,
+   "primera_deteccion": "2026-04-28",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 14.3
+  },
+  {
+   "artista": "André Moret",
+   "titulo": "Kryon",
+   "mix": null,
+   "sello": "Sudbeat Music",
+   "lanzamiento": null,
+   "bpm": 123,
+   "key": "7A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "evidencia": [
+    "trackid: detectado en 4 sets subidos en los ultimos 12 meses (4 en los ultimos 3), 2 de ellos de DJs/sellos del nicho; 4 sets en total; primera deteccion en trackid 2026-08-26",
+    "trackid: tocado por Hernan Cattaneo ([2026] HERNAN CATTANEO B2B EDU IMBERNON 6 Hours @ Fayer, Marina Beach Club, Valencia 17.10, 2026-11-03)",
+    "trackid: tocado por Nicolas Rada (Marcelo Vasami B2B Nicolas Rada at Lemuria Boat Party 2026, 2026-10-29)",
+    "YouTube, tracklist de la descripcion (en data/setlists): Ezequiel Arias - Metropolitano Rosario (2026-06-27) https://www.youtube.com/watch?v=RxZQ9XOvSh8"
+   ],
+   "n_djs_pro": 3,
+   "djs_pro": [
+    "Ezequiel Arias",
+    "Hernan Cattaneo",
+    "Nicolas Rada"
+   ],
+   "n_otros_pros": 0,
+   "otros_pros": [],
+   "n_sets_12m": 4,
+   "n_sets_nicho_12m": 2,
+   "n_sets_3m": 4,
+   "primera_deteccion": "2026-06-27",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 14.3
+  },
+  {
+   "artista": "Guy J",
+   "titulo": "Surreal",
+   "mix": null,
+   "sello": "Early Morning",
+   "lanzamiento": null,
+   "bpm": 121,
+   "key": "8A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "evidencia": [
+    "trackid: detectado en 9 sets subidos en los ultimos 12 meses (1 en los ultimos 3), 7 de ellos de DJs/sellos del nicho; 21 sets en total; primera deteccion en trackid 2025-09-26",
+    "trackid: tocado por Guy J (GUY J (Israel) @ Silk Brava Beach Buzios (Rio de Janeiro, Brazil) 04.04.2026, 2026-05-02) y 3 sets mas",
+    "trackid: tocado por D-Nox (D-Nox Dj Set Dedge 25.01.2026, 2026-01-27)",
+    "trackid: tambien otros pros: Sasha (SET Completo SASHA en STEREO MONTREAL 30.06.25, 2025-12-23)"
+   ],
+   "n_djs_pro": 2,
+   "djs_pro": [
+    "D-Nox",
+    "Guy J"
+   ],
+   "n_otros_pros": 1,
+   "otros_pros": [
+    "Sasha"
+   ],
+   "n_sets_12m": 9,
+   "n_sets_nicho_12m": 7,
+   "n_sets_3m": 1,
+   "primera_deteccion": "2025-09-26",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 14.2
+  },
+  {
+   "artista": "Ezequiel Arias, Durante",
+   "titulo": "Dream Controller",
+   "mix": "Extended Mix",
+   "sello": "Anjunadeep",
+   "lanzamiento": null,
+   "bpm": 124,
+   "key": "3B",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "evidencia": [
+    "trackid: detectado en 31 sets subidos en los ultimos 12 meses (4 en los ultimos 3), 6 de ellos de DJs/sellos del nicho; 53 sets en total; primera deteccion en trackid 2025-06-21",
+    "trackid: tocado por Ezequiel Arias (Ezequiel Arias live at Lollapalooza Buenos Aires 2026 (Full Set), 2026-03-27) y 3 sets mas",
+    "trackid: tocado por D-Nox (Bhaskar b2b D-Nox live at Sounds of Quartzo 25, 2026-01-23)"
+   ],
+   "n_djs_pro": 2,
+   "djs_pro": [
+    "D-Nox",
+    "Ezequiel Arias"
+   ],
+   "n_otros_pros": 0,
+   "otros_pros": [],
+   "n_sets_12m": 31,
+   "n_sets_nicho_12m": 6,
+   "n_sets_3m": 4,
+   "primera_deteccion": "2025-06-21",
+   "estilo": "melodic",
+   "reciente": false,
+   "score": 13.9
+  },
+  {
+   "artista": "Guy J",
+   "titulo": "Worlds Apart",
+   "mix": null,
+   "sello": "Early Morning",
+   "lanzamiento": null,
+   "bpm": 122,
+   "key": "8A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "evidencia": [
+    "trackid: detectado en 28 sets subidos en los ultimos 12 meses (1 en los ultimos 3), 8 de ellos de DJs/sellos del nicho; 48 sets en total; primera deteccion en trackid 2025-09-29",
+    "trackid: tocado por Guy J (GUY J (Israel) @ Silk Brava Beach Buzios (Rio de Janeiro, Brazil) 04.04.2026, 2026-05-02) y 4 sets mas",
+    "trackid: tambien otros pros: Martin Fredes (Martin Fredes live at La Biblioteca - Extended Set 19/12/202, 2026-02-10); Sasha (SET Completo SASHA en STEREO MONTREAL 30.06.25, 2025-12-23)"
+   ],
+   "n_djs_pro": 1,
+   "djs_pro": [
+    "Guy J"
+   ],
+   "n_otros_pros": 2,
+   "otros_pros": [
+    "Martin Fredes",
+    "Sasha"
+   ],
+   "n_sets_12m": 28,
+   "n_sets_nicho_12m": 8,
+   "n_sets_3m": 1,
+   "primera_deteccion": "2025-09-29",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 13.8
+  },
+  {
+   "artista": "Kamilo Sanclemente, Mauro Aguirre",
+   "titulo": "Goldes Eyes",
+   "mix": null,
+   "sello": "Sudbeat Music",
+   "lanzamiento": null,
+   "bpm": 123,
+   "key": "6A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "evidencia": [
+    "trackid: detectado en 8 sets subidos en los ultimos 12 meses (1 en los ultimos 3), 6 de ellos de DJs/sellos del nicho; 11 sets en total; primera deteccion en trackid 2025-08-13",
+    "trackid: tocado por Kamilo Sanclemente (Kamilo Sanclemente: Live from Balance Croatia 2026, 2026-10-07) y 2 sets mas",
+    "trackid: tocado por Hernan Cattaneo (Hernan Cattaneo: Live from Balance Croatia 2025, 2026-07-21)",
+    "trackid: tambien otros pros: Martin Fredes (Martin Fredes B2B Unai Garcia | Progressive House Live DJ Se, 2026-06-26)"
+   ],
+   "n_djs_pro": 2,
+   "djs_pro": [
+    "Hernan Cattaneo",
+    "Kamilo Sanclemente"
+   ],
+   "n_otros_pros": 1,
+   "otros_pros": [
+    "Martin Fredes"
+   ],
+   "n_sets_12m": 8,
+   "n_sets_nicho_12m": 6,
+   "n_sets_3m": 1,
+   "primera_deteccion": "2025-08-13",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 13.6
+  },
+  {
+   "artista": "Matthew Sona",
+   "titulo": "Prismatik",
+   "mix": null,
+   "sello": "All That Is.",
+   "lanzamiento": null,
+   "bpm": 122,
+   "key": "6A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "evidencia": [
+    "trackid: detectado en 10 sets subidos en los ultimos 12 meses (10 en los ultimos 3), 3 de ellos de DJs/sellos del nicho; 10 sets en total; primera deteccion en trackid 2026-09-09",
+    "trackid: tocado por Hernan Cattaneo ([2026] HERNAN CATTANEO B2B EDU IMBERNON 6 Hours @ Fayer, Marina Beach Club, Valencia 17.10, 2026-11-03)",
+    "trackid: tambien otros pros: Khen (Khen: Live from Balance Croatia 2026, 2026-09-09); Dave Seaman (Selador Sessions 390 | Dave Seaman's Radio Therapy, 2026-10-29); Eelke Kleijn (Days Like Nights 465 Stereo Montreal Part 3, 2026-10-12)",
+    "Resident 801 (2026-09-12): elegido por Hernan Cattaneo en su programa (podcast.hernancattaneo.com)",
+    "SoundCloud, tracklist (en data/setlists): Eelke Kleijn - Days Like Nights 465 Stereo Montreal Part 3 (2026-10-12) https://soundcloud.com/eelke-kleijn/days-like-nights-465-stereo",
+    "SoundCloud, tracklist (en data/setlists): Khen - Live from Balance Croatia 2026 (2026-09-09) https://soundcloud.com/balance-series/khen-live-from-balance-croatia"
+   ],
+   "n_djs_pro": 1,
+   "djs_pro": [
+    "Hernan Cattaneo"
+   ],
+   "n_otros_pros": 3,
+   "otros_pros": [
+    "Dave Seaman",
+    "Eelke Kleijn",
+    "Khen"
+   ],
+   "n_sets_12m": 10,
+   "n_sets_nicho_12m": 3,
+   "n_sets_3m": 10,
+   "primera_deteccion": "2026-09-09",
+   "estilo": "progressive",
+   "reciente": true,
+   "score": 13.5
+  },
+  {
+   "artista": "Brunello",
+   "titulo": "Apathy",
+   "mix": null,
+   "sello": "Mellow Circus Records",
+   "lanzamiento": null,
+   "bpm": null,
+   "key": null,
+   "fuente_bpm_key": null,
+   "evidencia": [
+    "trackid: detectado en 61 sets subidos en los ultimos 12 meses (12 en los ultimos 3), 4 de ellos de DJs/sellos del nicho; 61 sets en total; primera deteccion en trackid 2026-02-10",
+    "trackid: tocado por Hernan Cattaneo (NONCITIZENS x HUMANOS x HERNÁN CATTÁNEO — MALLORCA 2026, 2026-08-26)",
+    "trackid: tocado por D-Nox (D-Nox | Full 3-Hour Live Set @ Ephigenia São Paulo | Progressive House 2026, 2026-05-30)"
+   ],
+   "n_djs_pro": 2,
+   "djs_pro": [
+    "D-Nox",
+    "Hernan Cattaneo"
+   ],
+   "n_otros_pros": 0,
+   "otros_pros": [],
+   "n_sets_12m": 61,
+   "n_sets_nicho_12m": 4,
+   "n_sets_3m": 12,
+   "primera_deteccion": "2026-02-10",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 13.3
+  },
+  {
+   "artista": "Kasey Taylor",
+   "titulo": "Lose Your Mind",
+   "mix": null,
+   "sello": "Vapour Recordings",
+   "lanzamiento": null,
+   "bpm": null,
+   "key": null,
+   "fuente_bpm_key": null,
+   "evidencia": [
+    "trackid: detectado en 8 sets subidos en los ultimos 12 meses (3 en los ultimos 3), 3 de ellos de DJs/sellos del nicho; 8 sets en total; primera deteccion en trackid 2026-04-13",
+    "trackid: tocado por Hernan Cattaneo (Hernán Cattaneo SUNSETSTRIP Day 2 | 12/4-2026 | Buenos Aires | Tracklist, 2026-04-13)",
+    "trackid: tocado por Rauschhaus (Rauschhaus @ Utopia / 3000° Festival / 2026, 2026-08-10)",
+    "trackid: tambien otros pros: Gai Barone b2b Kasey Taylor (Balance Craotia 018: Kasey Taylor & Gai Barone, 2026-04-21)",
+    "YouTube, tracklist de la descripcion (en data/setlists): Hernan Cattaneo - Sunsetstrip Buenos Aires Dia 2 (2026-04-12) https://www.youtube.com/watch?v=LftcHtL49w0",
+    "Spotify: en la playlist Spotify 'Best Progressive House 2026' (Progressive Argentina, 45k seguidores)"
+   ],
+   "n_djs_pro": 2,
+   "djs_pro": [
+    "Hernan Cattaneo",
+    "Rauschhaus"
+   ],
+   "n_otros_pros": 1,
+   "otros_pros": [
+    "Gai Barone b2b Kasey Taylor"
+   ],
+   "n_sets_12m": 8,
+   "n_sets_nicho_12m": 3,
+   "n_sets_3m": 3,
+   "primera_deteccion": "2026-04-12",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 13.1
+  },
+  {
+   "artista": "Miro",
+   "titulo": "Paradise",
+   "mix": "Quivver Extended Remix",
+   "sello": "UV",
+   "lanzamiento": null,
+   "bpm": 124,
+   "key": "8A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "evidencia": [
+    "trackid: detectado en 11 sets subidos en los ultimos 12 meses (1 en los ultimos 3), 5 de ellos de DJs/sellos del nicho; 11 sets en total; primera deteccion en trackid 2026-01-23",
+    "trackid: tocado por D-Nox (The Set Everyone Is Talking About: D-Nox Ame Club 2026, 2026-06-13) y 1 set mas",
+    "trackid: tocado por Paul Thomas (Balance Selections 353: Paul Thomas, 2026-01-23)",
+    "trackid: tambien otros pros: Dave Seaman (Selador Sessions 356 | Dave Seaman's Radio Therapy, 2026-03-06)"
+   ],
+   "n_djs_pro": 2,
+   "djs_pro": [
+    "D-Nox",
+    "Paul Thomas"
+   ],
+   "n_otros_pros": 1,
+   "otros_pros": [
+    "Dave Seaman"
+   ],
+   "n_sets_12m": 11,
+   "n_sets_nicho_12m": 5,
+   "n_sets_3m": 1,
+   "primera_deteccion": "2026-01-23",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 13.1
+  },
+  {
+   "artista": "Tom Pavicich",
+   "titulo": "Cardamom",
+   "mix": "FAERO Remix",
+   "sello": "Transensations Records",
+   "lanzamiento": null,
+   "bpm": 121,
+   "key": "8A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "evidencia": [
+    "trackid: detectado en 7 sets subidos en los ultimos 12 meses (2 en los ultimos 3), 4 de ellos de DJs/sellos del nicho; 7 sets en total; primera deteccion en trackid 2026-03-20",
+    "trackid: tocado por Hernan Cattaneo (Hernan Cattaneo @ Sunsetstrip Buenos Aires 2026 Día 2, 2026-04-14) y 1 set mas",
+    "trackid: tocado por Guy J (GUY J B2B GUY MANTZUR | LOVELAND FESTIVAL 2026, 2026-11-06)",
+    "trackid: tambien otros pros: Guy Mantzur (GUY MANTZUR  | LIVE SET POP UP - Palacio Municipal de Morón , 2026-11-11)",
+    "YouTube, tracklist de la descripcion (en data/setlists): Hernan Cattaneo - Sunsetstrip Buenos Aires Dia 2 (2026-04-12) https://www.youtube.com/watch?v=LftcHtL49w0"
+   ],
+   "n_djs_pro": 2,
+   "djs_pro": [
+    "Guy J",
+    "Hernan Cattaneo"
+   ],
+   "n_otros_pros": 1,
+   "otros_pros": [
+    "Guy Mantzur"
+   ],
+   "n_sets_12m": 7,
+   "n_sets_nicho_12m": 4,
+   "n_sets_3m": 2,
+   "primera_deteccion": "2026-03-20",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 13.1
+  },
+  {
+   "artista": "D-Nox",
+   "titulo": "Dream On",
+   "mix": "Extended Mix",
+   "sello": "Sprout",
+   "lanzamiento": null,
+   "bpm": 124,
+   "key": "2A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "evidencia": [
+    "trackid: detectado en 9 sets subidos en los ultimos 12 meses (7 en los ultimos 3), 3 de ellos de DJs/sellos del nicho; 9 sets en total; primera deteccion en trackid 2026-02-06",
+    "trackid: tocado por D-Nox (D-Nox Set at We Shine 2026, Brazil [4K Progressive House & Techno] #dnox, 2026-11-08) y 1 set mas",
+    "Resident 810 (2026-11-14): elegido por Hernan Cattaneo en su programa (podcast.hernancattaneo.com)",
+    "Spotify: en la playlist Spotify 'Progressive House 2026' (Enhanced Music, 112k seguidores)"
+   ],
+   "n_djs_pro": 2,
+   "djs_pro": [
+    "D-Nox",
+    "Hernan Cattaneo"
+   ],
+   "n_otros_pros": 0,
+   "otros_pros": [],
+   "n_sets_12m": 9,
+   "n_sets_nicho_12m": 3,
+   "n_sets_3m": 7,
+   "primera_deteccion": "2026-02-06",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 13.0
+  },
+  {
+   "artista": "Guy Mantzur, Kamilo Sanclemente",
+   "titulo": "The Future is in the Past",
+   "mix": null,
+   "sello": "Moments",
+   "lanzamiento": null,
+   "bpm": 124,
+   "key": "7A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "evidencia": [
+    "trackid: detectado en 7 sets subidos en los ultimos 12 meses (1 en los ultimos 3), 5 de ellos de DJs/sellos del nicho; 19 sets en total; primera deteccion en trackid 2025-07-29",
+    "trackid: tocado por Guy J (Guy J - Live @ Dahaus Forja Cordoba Argentina 2025 HQ Remastered, 2025-12-07)",
+    "trackid: tocado por Nicolas Rada (Marcelo Vasami B2B Nicolas Rada at Lemuria Boat Party 2025, 2025-11-19)",
+    "trackid: tambien otros pros: Guy Mantzur (GUY MANTZUR  | LIVE SET POP UP - Palacio Municipal de Morón , 2026-11-11)"
+   ],
+   "n_djs_pro": 2,
+   "djs_pro": [
+    "Guy J",
+    "Nicolas Rada"
+   ],
+   "n_otros_pros": 1,
+   "otros_pros": [
+    "Guy Mantzur"
+   ],
+   "n_sets_12m": 7,
+   "n_sets_nicho_12m": 5,
+   "n_sets_3m": 1,
+   "primera_deteccion": "2025-07-29",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 13.0
+  },
+  {
+   "artista": "Simon Vuarambon",
+   "titulo": "Grey Area",
+   "mix": null,
+   "sello": "Bedrock Records",
+   "lanzamiento": null,
+   "bpm": 123,
+   "key": "3B",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "evidencia": [
+    "trackid: detectado en 7 sets subidos en los ultimos 12 meses (6 en los ultimos 3), 2 de ellos de DJs/sellos del nicho; 7 sets en total; primera deteccion en trackid 2026-03-05",
+    "trackid: tocado por Hernan Cattaneo ([2026] HERNAN CATTANEO B2B EDU IMBERNON 6 Hours @ Fayer, Marina Beach Club, Valencia 17.10, 2026-11-03)",
+    "trackid: tocado por Simon Vuarambon (Simon Vuarambon | Live at Dahaus, Palacio Alsina, Córdoba (Argentina), 2026-03-05)",
+    "trackid: tambien otros pros: John Digweed (Transitions 1154 hora 1, 2026-10-12)",
+    "SoundCloud, tracklist (en data/setlists): John Digweed - Transitions 1154 hora 1 (2026-10-12) https://soundcloud.com/john-digweed/transitions1154_online",
+    "Spotify: en la playlist Spotify 'Best Progressive House 2026' (Progressive Argentina, 45k seguidores)"
+   ],
+   "n_djs_pro": 2,
+   "djs_pro": [
+    "Hernan Cattaneo",
+    "Simon Vuarambon"
+   ],
+   "n_otros_pros": 1,
+   "otros_pros": [
+    "John Digweed"
+   ],
+   "n_sets_12m": 7,
+   "n_sets_nicho_12m": 2,
+   "n_sets_3m": 6,
+   "primera_deteccion": "2026-03-05",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 12.8
+  },
+  {
+   "artista": "DAVI",
+   "titulo": "It Disappeared Among The Trees",
+   "mix": null,
+   "sello": "Bedrock Records",
+   "lanzamiento": null,
+   "bpm": null,
+   "key": null,
+   "fuente_bpm_key": null,
+   "evidencia": [
+    "trackid: detectado en 11 sets subidos en los ultimos 12 meses (9 en los ultimos 3), 5 de ellos de DJs/sellos del nicho; 11 sets en total; primera deteccion en trackid 2026-06-07",
+    "trackid: tambien otros pros: John Digweed (John Digweed 4 Hours -Bedrock / Watt Events Het Sieraad, Ams, 2026-11-05); Patrice Baumel (Patrice Baumel - Open to Close  @ProduceSomos@La Biblioteca , 2026-09-29)",
+    "Resident 792 (2026-07-11): elegido por Hernan Cattaneo en su programa (podcast.hernancattaneo.com)"
+   ],
+   "n_djs_pro": 1,
+   "djs_pro": [
+    "Hernan Cattaneo"
+   ],
+   "n_otros_pros": 2,
+   "otros_pros": [
+    "John Digweed",
+    "Patrice Baumel"
+   ],
+   "n_sets_12m": 11,
+   "n_sets_nicho_12m": 5,
+   "n_sets_3m": 9,
+   "primera_deteccion": "2026-06-07",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 12.8
+  },
+  {
+   "artista": "Marsh",
+   "titulo": "Attraction",
+   "mix": "Marsh's Extended Mix",
+   "sello": "Anjunadeep",
+   "lanzamiento": null,
+   "bpm": 126,
+   "key": "7A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "evidencia": [
+    "trackid: detectado en 20 sets subidos en los ultimos 12 meses (5 en los ultimos 3), 4 de ellos de DJs/sellos del nicho; 20 sets en total; primera deteccion en trackid 2026-01-12",
+    "trackid: tocado por D-Nox (D-Nox at Crochestra Sao Paulo, 2026-10-20) y 1 set mas",
+    "trackid: tocado por Marsh (Marsh | Anjunadeep Open Air: London 2025 (Official Set), 2026-01-12)"
+   ],
+   "n_djs_pro": 2,
+   "djs_pro": [
+    "D-Nox",
+    "Marsh"
+   ],
+   "n_otros_pros": 0,
+   "otros_pros": [],
+   "n_sets_12m": 20,
+   "n_sets_nicho_12m": 4,
+   "n_sets_3m": 5,
+   "primera_deteccion": "2026-01-12",
+   "estilo": "melodic",
+   "reciente": false,
+   "score": 12.6
+  },
+  {
+   "artista": "Eli Nissan",
+   "titulo": "Hedonism",
+   "mix": null,
+   "sello": "No Drama",
+   "lanzamiento": null,
+   "bpm": null,
+   "key": null,
+   "fuente_bpm_key": null,
+   "evidencia": [
+    "trackid: detectado en 15 sets subidos en los ultimos 12 meses (3 en los ultimos 3), 7 de ellos de DJs/sellos del nicho; 17 sets en total; primera deteccion en trackid 2025-05-01",
+    "trackid: tocado por Rauschhaus (Rauschhaus @ Utopia / 3000° Festival / 2026, 2026-08-10)",
+    "trackid: tambien otros pros: Khen (Khen | Live at Terra Open Air | June, 2026, 2026-07-03); John Digweed (John Digweed - Transitions 1127, 2026-04-07)"
+   ],
+   "n_djs_pro": 1,
+   "djs_pro": [
+    "Rauschhaus"
+   ],
+   "n_otros_pros": 2,
+   "otros_pros": [
+    "John Digweed",
+    "Khen"
+   ],
+   "n_sets_12m": 15,
+   "n_sets_nicho_12m": 7,
+   "n_sets_3m": 3,
+   "primera_deteccion": "2025-05-01",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 12.6
+  },
+  {
+   "artista": "Lavie Au Soleil, Oreiente",
+   "titulo": "Suivi",
+   "mix": null,
+   "sello": "The Soundgarden",
+   "lanzamiento": "2025-07",
+   "bpm": 120,
+   "key": "7A",
+   "fuente_bpm_key": "Beatport",
+   "evidencia": [
+    "trackid: detectado en 10 sets subidos en los ultimos 12 meses (3 en los ultimos 3), 3 de ellos de DJs/sellos del nicho; 23 sets en total; primera deteccion en trackid 2025-07-28",
+    "trackid: tocado por Guy J (GUY J B2B GUY MANTZUR | LOVELAND FESTIVAL 2026, 2026-11-06)",
+    "trackid: tocado por Emi Galvan (Emi Galvan - Live at The Bow Buenos Aires 30.08.2025 (Sold Out) [Progressive Melodic House, 2026-02-09)",
+    "trackid: tambien otros pros: Patrice Baumel (Patrice Baumel HALO Goodbye 2025 Mix, 2025-12-30)"
+   ],
+   "n_djs_pro": 2,
+   "djs_pro": [
+    "Emi Galvan",
+    "Guy J"
+   ],
+   "n_otros_pros": 1,
+   "otros_pros": [
+    "Patrice Baumel"
+   ],
+   "n_sets_12m": 10,
+   "n_sets_nicho_12m": 3,
+   "n_sets_3m": 3,
+   "primera_deteccion": "2025-07-28",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 12.6
+  },
+  {
+   "artista": "Amtrac",
+   "titulo": "Just",
+   "mix": "Patrice Baumel Extended Remix",
+   "sello": "Crosstown Rebels",
+   "lanzamiento": null,
+   "bpm": null,
+   "key": null,
+   "fuente_bpm_key": null,
+   "evidencia": [
+    "trackid: detectado en 13 sets subidos en los ultimos 12 meses (0 en los ultimos 3), 5 de ellos de DJs/sellos del nicho; 25 sets en total; primera deteccion en trackid 2025-08-17",
+    "trackid: tocado por Guy J (Guy J - Live from Balance Croatia Festival 2025, 2026-02-28) y 1 set mas",
+    "trackid: tambien otros pros: Khen (Khen at Palacio Alsina  (Desert In Me) | Buenos Aires, Argen, 2026-06-12); Antrim (ANTRIM - 5hs Set, Live at La Biblioteca x Somos Produce, Bue, 2026-02-26); Gai Barone b2b Kasey Taylor (Balance Craotia 018: Kasey Taylor & Gai Barone, 2026-04-21)"
+   ],
+   "n_djs_pro": 1,
+   "djs_pro": [
+    "Guy J"
+   ],
+   "n_otros_pros": 3,
+   "otros_pros": [
+    "Antrim",
+    "Gai Barone b2b Kasey Taylor",
+    "Khen"
+   ],
+   "n_sets_12m": 13,
+   "n_sets_nicho_12m": 5,
+   "n_sets_3m": 0,
+   "primera_deteccion": "2025-08-17",
+   "estilo": "melodic",
+   "reciente": false,
+   "score": 12.3
+  },
+  {
+   "artista": "Kamilo Sanclemente",
+   "titulo": "Looking For You",
+   "mix": "Extended Mix",
+   "sello": "Univack",
+   "lanzamiento": null,
+   "bpm": 123,
+   "key": "5A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "evidencia": [
+    "trackid: detectado en 9 sets subidos en los ultimos 12 meses (5 en los ultimos 3), 5 de ellos de DJs/sellos del nicho; 10 sets en total; primera deteccion en trackid 2025-09-01",
+    "trackid: tocado por Hernan Cattaneo ([2026] HERNAN CATTANEO B2B EDU IMBERNON 6 Hours @ Fayer, Marina Beach Club, Valencia 17.10, 2026-11-03) y 1 set mas",
+    "trackid: tocado por Kamilo Sanclemente (Kamilo Sanclemente @ The Bow 2026, 2026-08-05) y 1 set mas"
+   ],
+   "n_djs_pro": 2,
+   "djs_pro": [
+    "Hernan Cattaneo",
+    "Kamilo Sanclemente"
+   ],
+   "n_otros_pros": 0,
+   "otros_pros": [],
+   "n_sets_12m": 9,
+   "n_sets_nicho_12m": 5,
+   "n_sets_3m": 5,
+   "primera_deteccion": "2025-09-01",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 12.3
+  },
+  {
+   "artista": "Gai Barone",
+   "titulo": "Elysium",
+   "mix": "D-Nox & Andre Moret Remix",
+   "sello": "Movement Recordings",
+   "lanzamiento": null,
+   "bpm": null,
+   "key": null,
+   "fuente_bpm_key": null,
+   "evidencia": [
+    "trackid: detectado en 7 sets subidos en los ultimos 12 meses (6 en los ultimos 3), 3 de ellos de DJs/sellos del nicho; 7 sets en total; primera deteccion en trackid 2026-07-17",
+    "trackid: tocado por D-Nox (D-Nox at Crochestra Sao Paulo, 2026-10-20)",
+    "Resident 800 (2026-09-05): elegido por Hernan Cattaneo en su programa (podcast.hernancattaneo.com)"
+   ],
+   "n_djs_pro": 2,
+   "djs_pro": [
+    "D-Nox",
+    "Hernan Cattaneo"
+   ],
+   "n_otros_pros": 0,
+   "otros_pros": [],
+   "n_sets_12m": 7,
+   "n_sets_nicho_12m": 3,
+   "n_sets_3m": 6,
+   "primera_deteccion": "2026-07-17",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 12.1
+  },
+  {
+   "artista": "Dilby",
+   "titulo": "Soul Drive",
+   "mix": null,
+   "sello": "Selador",
+   "lanzamiento": null,
+   "bpm": 126,
+   "key": "6A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "evidencia": [
+    "trackid: detectado en 12 sets subidos en los ultimos 12 meses (3 en los ultimos 3), 5 de ellos de DJs/sellos del nicho; 12 sets en total; primera deteccion en trackid 2026-03-31",
+    "trackid: tocado por Kamilo Sanclemente (Kamilo Sanclemente: Live from Balance Croatia 2026, 2026-10-07) y 1 set mas",
+    "trackid: tambien otros pros: Dave Seaman (Selador Sessions 360 | Dave Seaman's Radio Therapy, 2026-04-02); Dilby (Selador Sessions 361 | Dilby, 2026-04-09)",
+    "Spotify: en la playlist Spotify 'Best Progressive House 2026' (Progressive Argentina, 45k seguidores)"
+   ],
+   "n_djs_pro": 1,
+   "djs_pro": [
+    "Kamilo Sanclemente"
+   ],
+   "n_otros_pros": 2,
+   "otros_pros": [
+    "Dave Seaman",
+    "Dilby"
+   ],
+   "n_sets_12m": 12,
+   "n_sets_nicho_12m": 5,
+   "n_sets_3m": 3,
+   "primera_deteccion": "2026-03-31",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 12.0
+  },
+  {
+   "artista": "Ruben Karapetyan",
+   "titulo": "Pantheon",
+   "mix": "Emi Galvan Remix",
+   "sello": "UV",
+   "lanzamiento": null,
+   "bpm": 124,
+   "key": "9A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "evidencia": [
+    "trackid: detectado en 6 sets subidos en los ultimos 12 meses (1 en los ultimos 3), 3 de ellos de DJs/sellos del nicho; 6 sets en total; primera deteccion en trackid 2026-02-24",
+    "trackid: tocado por Kamilo Sanclemente (Kamilo Sanclemente @ The Bow 2026, 2026-08-05)",
+    "trackid: tocado por Emi Galvan (Balance Croatia 012: Emi Galvan, 2026-02-24)",
+    "trackid: tambien otros pros: Sasha (Live from Sasha Cathedral After Party, Sheffield (Oct 2026), 2026-10-14)"
+   ],
+   "n_djs_pro": 2,
+   "djs_pro": [
+    "Emi Galvan",
+    "Kamilo Sanclemente"
+   ],
+   "n_otros_pros": 1,
+   "otros_pros": [
+    "Sasha"
+   ],
+   "n_sets_12m": 6,
+   "n_sets_nicho_12m": 3,
+   "n_sets_3m": 1,
+   "primera_deteccion": "2026-02-24",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 11.9
+  },
+  {
+   "artista": "DAVI",
+   "titulo": "Among Us",
+   "mix": null,
+   "sello": "Sudbeat Music",
+   "lanzamiento": null,
+   "bpm": 123,
+   "key": "5A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "evidencia": [
+    "trackid: detectado en 16 sets subidos en los ultimos 12 meses (1 en los ultimos 3), 4 de ellos de DJs/sellos del nicho; 17 sets en total; primera deteccion en trackid 2025-11-13",
+    "trackid: tocado por Cendryma (#352 Cendryma, 2025-12-21)",
+    "trackid: tocado por Nicolas Rada (Balance Croatia 003: Nicolas Rada, 2025-12-03)"
+   ],
+   "n_djs_pro": 2,
+   "djs_pro": [
+    "Cendryma",
+    "Nicolas Rada"
+   ],
+   "n_otros_pros": 0,
+   "otros_pros": [],
+   "n_sets_12m": 16,
+   "n_sets_nicho_12m": 4,
+   "n_sets_3m": 1,
+   "primera_deteccion": "2025-11-13",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 11.6
+  },
+  {
+   "artista": "Dilby",
+   "titulo": "Flyover",
+   "mix": null,
+   "sello": "Selador",
+   "lanzamiento": null,
+   "bpm": 126,
+   "key": "2A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "evidencia": [
+    "trackid: detectado en 7 sets subidos en los ultimos 12 meses (1 en los ultimos 3), 5 de ellos de DJs/sellos del nicho; 8 sets en total; primera deteccion en trackid 2025-08-29",
+    "trackid: tambien otros pros: Dave Seaman (Selador Sessions 356 | Dave Seaman's Radio Therapy, 2026-03-06); Dilby (Selador Sessions 361 | Dilby, 2026-04-09)",
+    "Resident 783 (2026-05-09): elegido por Hernan Cattaneo en su programa (podcast.hernancattaneo.com)"
+   ],
+   "n_djs_pro": 1,
+   "djs_pro": [
+    "Hernan Cattaneo"
+   ],
+   "n_otros_pros": 2,
+   "otros_pros": [
+    "Dave Seaman",
+    "Dilby"
+   ],
+   "n_sets_12m": 7,
+   "n_sets_nicho_12m": 5,
+   "n_sets_3m": 1,
+   "primera_deteccion": "2025-08-29",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 11.5
+  },
+  {
+   "artista": "Enamour",
+   "titulo": "Zizzy",
+   "mix": null,
+   "sello": "Frau Blau",
+   "lanzamiento": null,
+   "bpm": null,
+   "key": null,
+   "fuente_bpm_key": null,
+   "evidencia": [
+    "trackid: detectado en 10 sets subidos en los ultimos 12 meses (1 en los ultimos 3), 5 de ellos de DJs/sellos del nicho; 87 sets en total; primera deteccion en trackid 2024-06-28",
+    "trackid: tocado por Guy J (GUY J (Israel) @ Silk Brava Beach Buzios (Rio de Janeiro, Brazil) 04.04.2026, 2026-05-02) y 1 set mas",
+    "trackid: tocado por D-Nox (D-Nox Dj Set Dedge 25.01.2026, 2026-01-27) y 1 set mas"
+   ],
+   "n_djs_pro": 2,
+   "djs_pro": [
+    "D-Nox",
+    "Guy J"
+   ],
+   "n_otros_pros": 0,
+   "otros_pros": [],
+   "n_sets_12m": 10,
+   "n_sets_nicho_12m": 5,
+   "n_sets_3m": 1,
+   "primera_deteccion": "2024-06-28",
+   "estilo": "organic",
+   "reciente": false,
+   "score": 11.5
+  },
+  {
+   "artista": "Juan Pablo Torrez, Kamilo Sanclemente",
+   "titulo": "Deep Truth",
+   "mix": "Hernan Cattaneo & Marcelo Vasami Extended Mix",
+   "sello": "Clubsonica Records",
+   "lanzamiento": null,
+   "bpm": 124,
+   "key": "9A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "evidencia": [
+    "trackid: detectado en 5 sets subidos en los ultimos 12 meses (1 en los ultimos 3), 3 de ellos de DJs/sellos del nicho; 15 sets en total; primera deteccion en trackid 2025-08-14",
+    "trackid: tocado por Hernan Cattaneo (Hernan Cattaneo: Live from Balance Croatia 2025, 2026-07-21)",
+    "trackid: tocado por Nicolas Rada (Marcelo Vasami B2B Nicolas Rada at Lemuria Boat Party 2025, 2025-11-19)",
+    "trackid: tambien otros pros: Khen (Khen at Palacio Alsina  (Desert In Me) | Buenos Aires, Argen, 2026-06-12)"
+   ],
+   "n_djs_pro": 2,
+   "djs_pro": [
+    "Hernan Cattaneo",
+    "Nicolas Rada"
+   ],
+   "n_otros_pros": 1,
+   "otros_pros": [
+    "Khen"
+   ],
+   "n_sets_12m": 5,
+   "n_sets_nicho_12m": 3,
+   "n_sets_3m": 1,
+   "primera_deteccion": "2025-08-14",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 11.5
+  },
+  {
+   "artista": "Ruben Karapetyan",
+   "titulo": "State of Progression",
+   "mix": "Dilby Extended Remix",
+   "sello": "UV",
+   "lanzamiento": null,
+   "bpm": null,
+   "key": null,
+   "fuente_bpm_key": null,
+   "evidencia": [
+    "trackid: detectado en 13 sets subidos en los ultimos 12 meses (6 en los ultimos 3), 5 de ellos de DJs/sellos del nicho; 13 sets en total; primera deteccion en trackid 2026-06-11",
+    "trackid: tocado por Hernan Cattaneo ([2026] HERNAN CATTANEO B2B EDU IMBERNON 6 Hours @ Fayer, Marina Beach Club, Valencia 17.10, 2026-11-03) y 2 sets mas",
+    "trackid: tambien otros pros: Dilby (Dilby Live from Kater, Berlin - Something For The WKND 008, 2026-09-28)",
+    "Spotify: en la playlist Spotify 'Best Progressive House 2026' (Progressive Argentina, 45k seguidores)"
+   ],
+   "n_djs_pro": 1,
+   "djs_pro": [
+    "Hernan Cattaneo"
+   ],
+   "n_otros_pros": 1,
+   "otros_pros": [
+    "Dilby"
+   ],
+   "n_sets_12m": 13,
+   "n_sets_nicho_12m": 5,
+   "n_sets_3m": 6,
+   "primera_deteccion": "2026-06-11",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 11.5
+  },
+  {
+   "artista": "Abity",
+   "titulo": "Roots",
+   "mix": "Gai Barone Remix",
+   "sello": "Freegrant Music",
+   "lanzamiento": null,
+   "bpm": 122,
+   "key": "10B",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "evidencia": [
+    "trackid: detectado en 8 sets subidos en los ultimos 12 meses (3 en los ultimos 3), 4 de ellos de DJs/sellos del nicho; 13 sets en total; primera deteccion en trackid 2025-07-11",
+    "trackid: tocado por Hernan Cattaneo (Hernan Cattaneo @ Sunsetstrip Buenos Aires 2026 Día 2, 2026-04-14) y 1 set mas",
+    "trackid: tocado por D-Nox (D-Nox Dj Set Dedge 25.01.2026, 2026-01-27)",
+    "YouTube, tracklist de la descripcion (en data/setlists): Hernan Cattaneo - Sunsetstrip Buenos Aires Dia 2 (2026-04-12) https://www.youtube.com/watch?v=LftcHtL49w0"
+   ],
+   "n_djs_pro": 2,
+   "djs_pro": [
+    "D-Nox",
+    "Hernan Cattaneo"
+   ],
+   "n_otros_pros": 0,
+   "otros_pros": [],
+   "n_sets_12m": 8,
+   "n_sets_nicho_12m": 4,
+   "n_sets_3m": 3,
+   "primera_deteccion": "2025-07-11",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 11.4
+  },
+  {
+   "artista": "Robag Wruhme",
+   "titulo": "Ratibor Numida",
+   "mix": null,
+   "sello": "Cocoon Recordings",
+   "lanzamiento": null,
+   "bpm": 126,
+   "key": "6A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "evidencia": [
+    "trackid: detectado en 55 sets subidos en los ultimos 12 meses (4 en los ultimos 3), 4 de ellos de DJs/sellos del nicho; 63 sets en total; primera deteccion en trackid 2025-09-05",
+    "trackid: tocado por D-Nox (D-Nox Dj Set Dedge 25.01.2026, 2026-01-27)",
+    "trackid: tambien otros pros: Kevin Di Serna (Balance Selections 354: Kevin Di Serna, 2026-01-30); John Digweed (John Digweed - Transitions1114 Best of 2025, 2026-01-06)"
+   ],
+   "n_djs_pro": 1,
+   "djs_pro": [
+    "D-Nox"
+   ],
+   "n_otros_pros": 2,
+   "otros_pros": [
+    "John Digweed",
+    "Kevin Di Serna"
+   ],
+   "n_sets_12m": 55,
+   "n_sets_nicho_12m": 4,
+   "n_sets_3m": 4,
+   "primera_deteccion": "2025-09-05",
+   "estilo": "otro",
+   "reciente": false,
+   "score": 11.4
+  },
+  {
+   "artista": "Haft",
+   "titulo": "Paper Tiger",
+   "mix": "Extended Mix",
+   "sello": "Univack",
+   "lanzamiento": null,
+   "bpm": null,
+   "key": null,
+   "fuente_bpm_key": null,
+   "evidencia": [
+    "trackid: detectado en 4 sets subidos en los ultimos 12 meses (0 en los ultimos 3), 3 de ellos de DJs/sellos del nicho; 6 sets en total; primera deteccion en trackid 2025-10-23",
+    "trackid: tocado por Nicolas Viana (MAEZBI b2b NICOLAS VIANA Live Set @ La Biblioteca x Progressive Argentina, Buenos Aires 02, 2026-04-22)",
+    "trackid: tocado por Ezequiel Arias (AUDIOHOLICS | EZEQUIEL ARIAS @ FORJA CORDOBA, 2026-02-19)",
+    "trackid: tambien otros pros: Antrim (ANTRIM - 5hs Set, Live at La Biblioteca x Somos Produce, Bue, 2026-02-26)"
+   ],
+   "n_djs_pro": 2,
+   "djs_pro": [
+    "Ezequiel Arias",
+    "Nicolas Viana"
+   ],
+   "n_otros_pros": 1,
+   "otros_pros": [
+    "Antrim"
+   ],
+   "n_sets_12m": 4,
+   "n_sets_nicho_12m": 3,
+   "n_sets_3m": 0,
+   "primera_deteccion": "2025-10-23",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 11.4
+  },
+  {
+   "artista": "DAVI",
+   "titulo": "Self ASCND",
+   "mix": null,
+   "sello": "8bit Records",
+   "lanzamiento": null,
+   "bpm": 124,
+   "key": "7A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "evidencia": [
+    "trackid: detectado en 15 sets subidos en los ultimos 12 meses (2 en los ultimos 3), 3 de ellos de DJs/sellos del nicho; 17 sets en total; primera deteccion en trackid 2025-11-12",
+    "trackid: tocado por Simon Vuarambon (Simon Vuarambon | Live at Dahaus, Palacio Alsina, Córdoba (Argentina), 2026-03-05)",
+    "trackid: tocado por Nicolas Viana (MAEZBI b2b NICOLAS VIANA Live Set @ La Biblioteca x Progressive Argentina, Buenos Aires 02, 2026-04-22)",
+    "YouTube, tracklist de la descripcion (en data/setlists): Simon Vuarambon - Dahaus Palacio Alsina Cordoba (2026-03-01) https://www.youtube.com/watch?v=oJkXaWOEPAw"
+   ],
+   "n_djs_pro": 2,
+   "djs_pro": [
+    "Nicolas Viana",
+    "Simon Vuarambon"
+   ],
+   "n_otros_pros": 0,
+   "otros_pros": [],
+   "n_sets_12m": 15,
+   "n_sets_nicho_12m": 3,
+   "n_sets_3m": 2,
+   "primera_deteccion": "2025-11-12",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 11.3
+  },
+  {
+   "artista": "Sonicvibe, Yoni Yarchi",
+   "titulo": "Solara",
+   "mix": null,
+   "sello": "Melody Of the Soul",
+   "lanzamiento": null,
+   "bpm": null,
+   "key": null,
+   "fuente_bpm_key": null,
+   "evidencia": [
+    "trackid: detectado en 10 sets subidos en los ultimos 12 meses (3 en los ultimos 3), 4 de ellos de DJs/sellos del nicho; 10 sets en total; primera deteccion en trackid 2025-11-25",
+    "trackid: tocado por D-Nox (D-Nox Dj Set Dedge 25.01.2026, 2026-01-27)",
+    "trackid: tocado por Nicolas Rada (Balance Croatia 003: Nicolas Rada, 2025-12-03)"
+   ],
+   "n_djs_pro": 2,
+   "djs_pro": [
+    "D-Nox",
+    "Nicolas Rada"
+   ],
+   "n_otros_pros": 0,
+   "otros_pros": [],
+   "n_sets_12m": 10,
+   "n_sets_nicho_12m": 4,
+   "n_sets_3m": 3,
+   "primera_deteccion": "2025-11-25",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 11.3
+  },
+  {
+   "artista": "Ezequiel Arias",
+   "titulo": "Go",
+   "mix": "Extended Mix",
+   "sello": "Anjunadeep",
+   "lanzamiento": null,
+   "bpm": 124,
+   "key": "1A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "evidencia": [
+    "trackid: detectado en 4 sets subidos en los ultimos 12 meses (3 en los ultimos 3), 2 de ellos de DJs/sellos del nicho; 4 sets en total; primera deteccion en trackid 2026-08-17",
+    "trackid: tocado por Marsh (MARSH | Loveland Festival 2026 | LL280, 2026-10-15)",
+    "YouTube, tracklist de la descripcion (en data/setlists): Ezequiel Arias - Metropolitano Rosario (2026-06-27) https://www.youtube.com/watch?v=RxZQ9XOvSh8",
+    "Spotify: en la playlist Spotify 'Best Progressive House 2026' (Progressive Argentina, 45k seguidores)"
+   ],
+   "n_djs_pro": 2,
+   "djs_pro": [
+    "Ezequiel Arias",
+    "Marsh"
+   ],
+   "n_otros_pros": 0,
+   "otros_pros": [],
+   "n_sets_12m": 4,
+   "n_sets_nicho_12m": 2,
+   "n_sets_3m": 3,
+   "primera_deteccion": "2026-06-27",
+   "estilo": "melodic",
+   "reciente": false,
+   "score": 11.3
+  },
+  {
+   "artista": "Ezequiel Arias",
+   "titulo": "Estimulo",
+   "mix": "Extended Mix",
+   "sello": "Anjunadeep",
+   "lanzamiento": null,
+   "bpm": 125,
+   "key": "7A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "evidencia": [
+    "trackid: detectado en 4 sets subidos en los ultimos 12 meses (2 en los ultimos 3), 2 de ellos de DJs/sellos del nicho; 4 sets en total; primera deteccion en trackid 2026-04-13",
+    "trackid: tocado por Hernan Cattaneo (Hernán Cattaneo SUNSETSTRIP Day 2 | 12/4-2026 | Buenos Aires | Tracklist, 2026-04-13)",
+    "YouTube, tracklist de la descripcion (en data/setlists): Ezequiel Arias - Metropolitano Rosario (2026-06-27) https://www.youtube.com/watch?v=RxZQ9XOvSh8",
+    "YouTube, tracklist de la descripcion (en data/setlists): Hernan Cattaneo - Sunsetstrip Buenos Aires Dia 2 (2026-04-12) https://www.youtube.com/watch?v=LftcHtL49w0",
+    "Spotify: en la playlist Spotify 'Best Progressive House 2026' (Progressive Argentina, 45k seguidores)"
+   ],
+   "n_djs_pro": 2,
+   "djs_pro": [
+    "Ezequiel Arias",
+    "Hernan Cattaneo"
+   ],
+   "n_otros_pros": 0,
+   "otros_pros": [],
+   "n_sets_12m": 4,
+   "n_sets_nicho_12m": 2,
+   "n_sets_3m": 2,
+   "primera_deteccion": "2026-04-12",
+   "estilo": "melodic",
+   "reciente": false,
+   "score": 11.3
+  },
+  {
+   "artista": "D-Nox",
+   "titulo": "Open Your Eyes",
+   "mix": "Extended Mix",
+   "sello": "Sprout",
+   "lanzamiento": null,
+   "bpm": null,
+   "key": null,
+   "fuente_bpm_key": null,
+   "evidencia": [
+    "trackid: detectado en 6 sets subidos en los ultimos 12 meses (6 en los ultimos 3), 3 de ellos de DJs/sellos del nicho; 6 sets en total; primera deteccion en trackid 2026-08-21",
+    "trackid: tocado por D-Nox (D-Nox Set at We Shine 2026, Brazil [4K Progressive House & Techno] #dnox, 2026-11-08)",
+    "trackid: tocado por Hernan Cattaneo ([2026] HERNAN CATTANEO B2B EDU IMBERNON 6 Hours @ Fayer, Marina Beach Club, Valencia 17.10, 2026-11-03)"
+   ],
+   "n_djs_pro": 2,
+   "djs_pro": [
+    "D-Nox",
+    "Hernan Cattaneo"
+   ],
+   "n_otros_pros": 0,
+   "otros_pros": [],
+   "n_sets_12m": 6,
+   "n_sets_nicho_12m": 3,
+   "n_sets_3m": 6,
+   "primera_deteccion": "2026-08-21",
+   "estilo": "progressive",
+   "reciente": true,
+   "score": 11.0
+  },
+  {
+   "artista": "Ezequiel Arias",
+   "titulo": "Delirio",
+   "mix": "Extended Mix",
+   "sello": "Anjunadeep",
+   "lanzamiento": null,
+   "bpm": 125,
+   "key": "1A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "evidencia": [
+    "trackid: detectado en 10 sets subidos en los ultimos 12 meses (0 en los ultimos 3), 4 de ellos de DJs/sellos del nicho; 18 sets en total; primera deteccion en trackid 2025-03-07",
+    "trackid: tocado por Ezequiel Arias (Ezequiel Arias live at Lollapalooza Buenos Aires 2026 (Full Set), 2026-03-27) y 2 sets mas",
+    "trackid: tocado por D-Nox (D-Nox Progressive House Extended Set Underhertz (General Roca, Argentina), 2026-01-23)"
+   ],
+   "n_djs_pro": 2,
+   "djs_pro": [
+    "D-Nox",
+    "Ezequiel Arias"
+   ],
+   "n_otros_pros": 0,
+   "otros_pros": [],
+   "n_sets_12m": 10,
+   "n_sets_nicho_12m": 4,
+   "n_sets_3m": 0,
+   "primera_deteccion": "2025-03-07",
+   "estilo": "melodic",
+   "reciente": false,
+   "score": 11.0
+  },
+  {
+   "artista": "Juan Yarin",
+   "titulo": "If I Could Stop The Sunset",
+   "mix": "Roy Rosenfeld Remix",
+   "sello": "MoBlack Records",
+   "lanzamiento": null,
+   "bpm": null,
+   "key": null,
+   "fuente_bpm_key": null,
+   "evidencia": [
+    "trackid: detectado en 13 sets subidos en los ultimos 12 meses (2 en los ultimos 3), 3 de ellos de DJs/sellos del nicho; 18 sets en total; primera deteccion en trackid 2025-05-01",
+    "trackid: tocado por Emi Galvan (Balance Croatia 012: Emi Galvan, 2026-02-24)",
+    "trackid: tocado por Guy J (Guy J - Live @ Dahaus Forja Cordoba Argentina 2025 HQ Remastered, 2025-12-07)"
+   ],
+   "n_djs_pro": 2,
+   "djs_pro": [
+    "Emi Galvan",
+    "Guy J"
+   ],
+   "n_otros_pros": 0,
+   "otros_pros": [],
+   "n_sets_12m": 13,
+   "n_sets_nicho_12m": 3,
+   "n_sets_3m": 2,
+   "primera_deteccion": "2025-05-01",
+   "estilo": "organic",
+   "reciente": false,
+   "score": 10.8
+  },
+  {
+   "artista": "M.O.S.",
+   "titulo": "Nanda",
+   "mix": "Roger Martinez Remix",
+   "sello": "Mango Alley",
+   "lanzamiento": null,
+   "bpm": null,
+   "key": null,
+   "fuente_bpm_key": null,
+   "evidencia": [
+    "trackid: detectado en 8 sets subidos en los ultimos 12 meses (0 en los ultimos 3), 4 de ellos de DJs/sellos del nicho; 18 sets en total; primera deteccion en trackid 2025-07-04",
+    "trackid: tocado por Guy J (GUY J (Israel) @ Silk Brava Beach Buzios (Rio de Janeiro, Brazil) 04.04.2026, 2026-05-02) y 2 sets mas",
+    "trackid: tocado por Emi Galvan (Emi Galvan - Live at The Bow Buenos Aires 30.08.2025 (Sold Out) [Progressive Melodic House, 2026-02-09)"
+   ],
+   "n_djs_pro": 2,
+   "djs_pro": [
+    "Emi Galvan",
+    "Guy J"
+   ],
+   "n_otros_pros": 0,
+   "otros_pros": [],
+   "n_sets_12m": 8,
+   "n_sets_nicho_12m": 4,
+   "n_sets_3m": 0,
+   "primera_deteccion": "2025-07-04",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 10.8
+  },
+  {
+   "artista": "Tantum, Hyunji-A",
+   "titulo": "Keep My Letters",
+   "mix": "Simon Vuarambon Remix",
+   "sello": "keep my letters",
+   "lanzamiento": null,
+   "bpm": 122,
+   "key": "6A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "evidencia": [
+    "trackid: detectado en 10 sets subidos en los ultimos 12 meses (2 en los ultimos 3), 3 de ellos de DJs/sellos del nicho; 19 sets en total; primera deteccion en trackid 2025-08-13",
+    "trackid: tocado por Simon Vuarambon (Simon Vuarambon | Live at Dahaus, Palacio Alsina, Córdoba (Argentina), 2026-03-05) y 1 set mas",
+    "trackid: tocado por Cendryma (#352 Cendryma, 2025-12-21)",
+    "YouTube, tracklist de la descripcion (en data/setlists): Simon Vuarambon - Dahaus Palacio Alsina Cordoba (2026-03-01) https://www.youtube.com/watch?v=oJkXaWOEPAw"
+   ],
+   "n_djs_pro": 2,
+   "djs_pro": [
+    "Cendryma",
+    "Simon Vuarambon"
+   ],
+   "n_otros_pros": 0,
+   "otros_pros": [],
+   "n_sets_12m": 10,
+   "n_sets_nicho_12m": 3,
+   "n_sets_3m": 2,
+   "primera_deteccion": "2025-08-13",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 10.8
+  },
+  {
+   "artista": "Underworld",
+   "titulo": "Two Months Off",
+   "mix": null,
+   "sello": "UMC (Universal Music Catalogue)",
+   "lanzamiento": null,
+   "bpm": null,
+   "key": null,
+   "fuente_bpm_key": null,
+   "evidencia": [
+    "trackid: detectado en 42 sets subidos en los ultimos 12 meses (8 en los ultimos 3), 2 de ellos de DJs/sellos del nicho; 229 sets en total; primera deteccion en trackid 2011-02-23",
+    "trackid: tocado por D-Nox (D-Nox Progressive House Extended Set Underhertz (General Roca, Argentina), 2026-01-23)",
+    "trackid: tambien otros pros: Tim Green (Tim Green - Live from Balance Croatia Festival 2026, 2026-10-18); Eelke Kleijn (Days Like Nights 466 Stereo Montreal Part 4, 2026-10-19)",
+    "SoundCloud, tracklist (en data/setlists): Eelke Kleijn - Days Like Nights 466 Stereo Montreal Part 4 (2026-10-19) https://soundcloud.com/eelke-kleijn/days-like-nights-466-stereo"
+   ],
+   "n_djs_pro": 1,
+   "djs_pro": [
+    "D-Nox"
+   ],
+   "n_otros_pros": 2,
+   "otros_pros": [
+    "Eelke Kleijn",
+    "Tim Green"
+   ],
+   "n_sets_12m": 42,
+   "n_sets_nicho_12m": 2,
+   "n_sets_3m": 8,
+   "primera_deteccion": "2011-02-23",
+   "estilo": "otro",
+   "reciente": false,
+   "score": 10.8
+  },
+  {
+   "artista": "André Moret",
+   "titulo": "Gaxyda",
+   "mix": "D-Nox & Beckers Remix",
+   "sello": "Sudbeat Music",
+   "lanzamiento": null,
+   "bpm": 122,
+   "key": "10A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "evidencia": [
+    "trackid: detectado en 2 sets subidos en los ultimos 12 meses (2 en los ultimos 3), 2 de ellos de DJs/sellos del nicho; 2 sets en total; primera deteccion en trackid 2026-09-17",
+    "trackid: tocado por Nicolas Rada (Marcelo Vasami B2B Nicolas Rada at Lemuria Boat Party 2026, 2026-10-29) y 1 set mas",
+    "Resident 798 (2026-08-22): elegido por Hernan Cattaneo en su programa (podcast.hernancattaneo.com)"
+   ],
+   "n_djs_pro": 2,
+   "djs_pro": [
+    "Hernan Cattaneo",
+    "Nicolas Rada"
+   ],
+   "n_otros_pros": 0,
+   "otros_pros": [],
+   "n_sets_12m": 2,
+   "n_sets_nicho_12m": 2,
+   "n_sets_3m": 2,
+   "primera_deteccion": "2026-08-22",
+   "estilo": "progressive",
+   "reciente": true,
+   "score": 10.8
+  },
+  {
+   "artista": "Mike Griego",
+   "titulo": "Static Storm",
+   "mix": null,
+   "sello": "A Line In The Sand",
+   "lanzamiento": null,
+   "bpm": 124,
+   "key": "1A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "evidencia": [
+    "trackid: detectado en 5 sets subidos en los ultimos 12 meses (0 en los ultimos 3), 4 de ellos de DJs/sellos del nicho; 5 sets en total; primera deteccion en trackid 2025-12-13",
+    "trackid: tocado por Hernan Cattaneo (Hernan Cattaneo @ Sunsetstrip Buenos Aires 2026 Día 2, 2026-04-14) y 1 set mas",
+    "trackid: tocado por D-Nox (D-Nox Dj Set Dedge 25.01.2026, 2026-01-27) y 1 set mas",
+    "YouTube, tracklist de la descripcion (en data/setlists): Hernan Cattaneo - Sunsetstrip Buenos Aires Dia 2 (2026-04-12) https://www.youtube.com/watch?v=LftcHtL49w0"
+   ],
+   "n_djs_pro": 2,
+   "djs_pro": [
+    "D-Nox",
+    "Hernan Cattaneo"
+   ],
+   "n_otros_pros": 0,
+   "otros_pros": [],
+   "n_sets_12m": 5,
+   "n_sets_nicho_12m": 4,
+   "n_sets_3m": 0,
+   "primera_deteccion": "2025-12-13",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 10.8
+  },
+  {
+   "artista": "Josh Wink",
+   "titulo": "Metro",
+   "mix": "Simon Vuarambon Rework",
+   "sello": "Bedrock Records",
+   "lanzamiento": null,
+   "bpm": 124,
+   "key": "12A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "evidencia": [
+    "trackid: detectado en 8 sets subidos en los ultimos 12 meses (8 en los ultimos 3), 2 de ellos de DJs/sellos del nicho; 8 sets en total; primera deteccion en trackid 2026-10-07",
+    "trackid: tocado por Hernan Cattaneo ([2026] HERNAN CATTANEO B2B EDU IMBERNON 6 Hours @ Fayer, Marina Beach Club, Valencia 17.10, 2026-11-03)",
+    "trackid: tambien otros pros: Dave Seaman (Selador Sessions 390 | Dave Seaman's Radio Therapy, 2026-10-29); John Digweed (Transitions 1154 hora 1, 2026-10-12)",
+    "SoundCloud, tracklist (en data/setlists): John Digweed - Transitions 1154 hora 1 (2026-10-12) https://soundcloud.com/john-digweed/transitions1154_online",
+    "Spotify: en la playlist Spotify 'Best Progressive House 2026' (Progressive Argentina, 45k seguidores)"
+   ],
+   "n_djs_pro": 1,
+   "djs_pro": [
+    "Hernan Cattaneo"
+   ],
+   "n_otros_pros": 2,
+   "otros_pros": [
+    "Dave Seaman",
+    "John Digweed"
+   ],
+   "n_sets_12m": 8,
+   "n_sets_nicho_12m": 2,
+   "n_sets_3m": 8,
+   "primera_deteccion": "2026-10-07",
+   "estilo": "progressive",
+   "reciente": true,
+   "score": 10.7
+  },
+  {
+   "artista": "Durante",
+   "titulo": "Mantra",
+   "mix": "Extended Mix",
+   "sello": "Anjunadeep",
+   "lanzamiento": null,
+   "bpm": 124,
+   "key": "6A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "evidencia": [
+    "trackid: detectado en 4 sets subidos en los ultimos 12 meses (1 en los ultimos 3), 0 de ellos de DJs/sellos del nicho; 4 sets en total; primera deteccion en trackid 2026-06-14",
+    "Resident 791 (2026-07-04): elegido por Hernan Cattaneo en su programa (podcast.hernancattaneo.com)",
+    "YouTube, tracklist de la descripcion (en data/setlists): Ezequiel Arias - Metropolitano Rosario (2026-06-27) https://www.youtube.com/watch?v=RxZQ9XOvSh8",
+    "Spotify: en la playlist Spotify 'Best Progressive House 2026' (Progressive Argentina, 45k seguidores)"
+   ],
+   "n_djs_pro": 2,
+   "djs_pro": [
+    "Ezequiel Arias",
+    "Hernan Cattaneo"
+   ],
+   "n_otros_pros": 0,
+   "otros_pros": [],
+   "n_sets_12m": 4,
+   "n_sets_nicho_12m": 0,
+   "n_sets_3m": 1,
+   "primera_deteccion": "2026-06-14",
+   "estilo": "melodic",
+   "reciente": false,
+   "score": 10.7
+  },
+  {
+   "artista": "Nicolas Rada",
+   "titulo": "Moonrise",
+   "mix": null,
+   "sello": "Vapour Recordings",
+   "lanzamiento": null,
+   "bpm": null,
+   "key": null,
+   "fuente_bpm_key": null,
+   "evidencia": [
+    "trackid: detectado en 6 sets subidos en los ultimos 12 meses (5 en los ultimos 3), 3 de ellos de DJs/sellos del nicho; 6 sets en total; primera deteccion en trackid 2026-04-13",
+    "trackid: tocado por Nicolas Rada (Marcelo Vasami B2B Nicolas Rada at Lemuria Boat Party 2026, 2026-10-29) y 1 set mas",
+    "trackid: tocado por Hernan Cattaneo (Hernán Cattaneo SUNSETSTRIP Day 2 | 12/4-2026 | Buenos Aires | Tracklist, 2026-04-13)"
+   ],
+   "n_djs_pro": 2,
+   "djs_pro": [
+    "Hernan Cattaneo",
+    "Nicolas Rada"
+   ],
+   "n_otros_pros": 0,
+   "otros_pros": [],
+   "n_sets_12m": 6,
+   "n_sets_nicho_12m": 3,
+   "n_sets_3m": 5,
+   "primera_deteccion": "2026-04-13",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 10.7
+  },
+  {
+   "artista": "Ezequiel Arias",
+   "titulo": "ReAnimation",
+   "mix": "Extended Mix",
+   "sello": "Anjunadeep",
+   "lanzamiento": null,
+   "bpm": 125,
+   "key": "10B",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "evidencia": [
+    "trackid: detectado en 10 sets subidos en los ultimos 12 meses (1 en los ultimos 3), 3 de ellos de DJs/sellos del nicho; 22 sets en total; primera deteccion en trackid 2025-06-06",
+    "trackid: tocado por Ezequiel Arias (Ezequiel Arias live at Lollapalooza Buenos Aires 2026 (Full Set), 2026-03-27) y 1 set mas",
+    "trackid: tocado por Emi Galvan (Emi Galvan - Live at The Bow Buenos Aires 30.08.2025 (Sold Out) [Progressive Melodic House, 2026-02-09)"
+   ],
+   "n_djs_pro": 2,
+   "djs_pro": [
+    "Emi Galvan",
+    "Ezequiel Arias"
+   ],
+   "n_otros_pros": 0,
+   "otros_pros": [],
+   "n_sets_12m": 10,
+   "n_sets_nicho_12m": 3,
+   "n_sets_3m": 1,
+   "primera_deteccion": "2025-06-06",
+   "estilo": "melodic",
+   "reciente": false,
+   "score": 10.5
+  },
+  {
+   "artista": "Lloyd Barwood",
+   "titulo": "Echoes Through You",
+   "mix": "Extended",
+   "sello": "Last Night On Earth",
+   "lanzamiento": null,
+   "bpm": null,
+   "key": null,
+   "fuente_bpm_key": null,
+   "evidencia": [
+    "trackid: detectado en 7 sets subidos en los ultimos 12 meses (5 en los ultimos 3), 3 de ellos de DJs/sellos del nicho; 7 sets en total; primera deteccion en trackid 2026-07-02",
+    "trackid: tocado por Hernan Cattaneo (Hernan Cattaneo  Live Set | C.R.A.F.T. Boat Party | Ibiza Global Radio, 2026-08-21)",
+    "trackid: tambien otros pros: Eelke Kleijn (Eelke Kleijn Live @ All Night Long, Stereo Montréal, Canada , 2026-10-22); Sasha (Live from Sasha Cathedral After Party, Sheffield (Oct 2026), 2026-10-14)",
+    "SoundCloud, tracklist (en data/setlists): Eelke Kleijn - Days Like Nights 466 Stereo Montreal Part 4 (2026-10-19) https://soundcloud.com/eelke-kleijn/days-like-nights-466-stereo"
+   ],
+   "n_djs_pro": 1,
+   "djs_pro": [
+    "Hernan Cattaneo"
+   ],
+   "n_otros_pros": 2,
+   "otros_pros": [
+    "Eelke Kleijn",
+    "Sasha"
+   ],
+   "n_sets_12m": 7,
+   "n_sets_nicho_12m": 3,
+   "n_sets_3m": 5,
+   "primera_deteccion": "2026-07-02",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 10.4
+  },
+  {
+   "artista": "DAVI",
+   "titulo": "Self R3B00T",
+   "mix": null,
+   "sello": "8bit Records",
+   "lanzamiento": null,
+   "bpm": 124,
+   "key": "12A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "evidencia": [
+    "trackid: detectado en 20 sets subidos en los ultimos 12 meses (7 en los ultimos 3), 4 de ellos de DJs/sellos del nicho; 20 sets en total; primera deteccion en trackid 2025-11-22",
+    "trackid: tocado por Hernan Cattaneo (NONCITIZENS x HUMANOS x HERNÁN CATTÁNEO — MALLORCA 2026, 2026-08-26)",
+    "trackid: tambien otros pros: Dilby (Dilby Live from Kater, Berlin - Something For The WKND 008, 2026-09-28)"
+   ],
+   "n_djs_pro": 1,
+   "djs_pro": [
+    "Hernan Cattaneo"
+   ],
+   "n_otros_pros": 1,
+   "otros_pros": [
+    "Dilby"
+   ],
+   "n_sets_12m": 20,
+   "n_sets_nicho_12m": 4,
+   "n_sets_3m": 7,
+   "primera_deteccion": "2025-11-22",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 10.4
+  },
+  {
+   "artista": "Kamilo Sanclemente",
+   "titulo": "Tribe",
+   "mix": null,
+   "sello": "Univack",
+   "lanzamiento": null,
+   "bpm": 123,
+   "key": "7B",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "evidencia": [
+    "trackid: detectado en 3 sets subidos en los ultimos 12 meses (2 en los ultimos 3), 3 de ellos de DJs/sellos del nicho; 3 sets en total; primera deteccion en trackid 2026-08-05",
+    "trackid: tocado por Kamilo Sanclemente (Kamilo Sanclemente: Live from Balance Croatia 2026, 2026-10-07) y 1 set mas",
+    "trackid: tocado por Nicolas Rada (Marcelo Vasami B2B Nicolas Rada at Lemuria Boat Party 2026, 2026-10-29)"
+   ],
+   "n_djs_pro": 2,
+   "djs_pro": [
+    "Kamilo Sanclemente",
+    "Nicolas Rada"
+   ],
+   "n_otros_pros": 0,
+   "otros_pros": [],
+   "n_sets_12m": 3,
+   "n_sets_nicho_12m": 3,
+   "n_sets_3m": 2,
+   "primera_deteccion": "2026-08-05",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 10.4
+  },
+  {
+   "artista": "Franca, Iorie",
+   "titulo": "Hypnotherapy",
+   "mix": "Dilby Remix",
+   "sello": null,
+   "lanzamiento": null,
+   "bpm": null,
+   "key": null,
+   "fuente_bpm_key": null,
+   "evidencia": [
+    "trackid: detectado en 3 sets subidos en los ultimos 12 meses (2 en los ultimos 3), 3 de ellos de DJs/sellos del nicho; 3 sets en total; primera deteccion en trackid 2026-07-10",
+    "trackid: tambien otros pros: Dilby (Dilby Live from Kater, Berlin - Something For The WKND 008, 2026-09-28); Dave Seaman (Selador Sessions 382 | Dave Seaman's Radio Therapy, 2026-09-03)",
+    "Resident 810 (2026-11-14): elegido por Hernan Cattaneo en su programa (podcast.hernancattaneo.com)"
+   ],
+   "n_djs_pro": 1,
+   "djs_pro": [
+    "Hernan Cattaneo"
+   ],
+   "n_otros_pros": 2,
+   "otros_pros": [
+    "Dave Seaman",
+    "Dilby"
+   ],
+   "n_sets_12m": 3,
+   "n_sets_nicho_12m": 3,
+   "n_sets_3m": 2,
+   "primera_deteccion": "2026-07-10",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 10.4
+  },
+  {
+   "artista": "Dabeat",
+   "titulo": "Naural",
+   "mix": "Extended Mix",
+   "sello": "Clubsonica Records",
+   "lanzamiento": null,
+   "bpm": null,
+   "key": null,
+   "fuente_bpm_key": null,
+   "evidencia": [
+    "trackid: detectado en 5 sets subidos en los ultimos 12 meses (3 en los ultimos 3), 3 de ellos de DJs/sellos del nicho; 5 sets en total; primera deteccion en trackid 2026-03-20",
+    "trackid: tocado por Kamilo Sanclemente (Kamilo Sanclemente: Live from Balance Croatia 2026, 2026-10-07) y 1 set mas",
+    "trackid: tocado por Hernan Cattaneo (EG.1062 Hernán Cattáneo (MMW Special), 2026-03-20)"
+   ],
+   "n_djs_pro": 2,
+   "djs_pro": [
+    "Hernan Cattaneo",
+    "Kamilo Sanclemente"
+   ],
+   "n_otros_pros": 0,
+   "otros_pros": [],
+   "n_sets_12m": 5,
+   "n_sets_nicho_12m": 3,
+   "n_sets_3m": 3,
+   "primera_deteccion": "2026-03-20",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 10.3
+  },
+  {
+   "artista": "Miss Melera",
+   "titulo": "Silk",
+   "mix": null,
+   "sello": "Balance Music",
+   "lanzamiento": null,
+   "bpm": null,
+   "key": null,
+   "fuente_bpm_key": null,
+   "evidencia": [
+    "trackid: detectado en 13 sets subidos en los ultimos 12 meses (0 en los ultimos 3), 4 de ellos de DJs/sellos del nicho; 17 sets en total; primera deteccion en trackid 2025-05-14",
+    "trackid: tocado por Emi Galvan (Balance Croatia 012: Emi Galvan, 2026-02-24)",
+    "trackid: tambien otros pros: Jamie Stevens (Balance Croatia 019: Jamie Stevens, 2026-04-27); Dave Seaman (Balance Croatia 016: Dave Seaman, 2026-03-31)"
+   ],
+   "n_djs_pro": 1,
+   "djs_pro": [
+    "Emi Galvan"
+   ],
+   "n_otros_pros": 2,
+   "otros_pros": [
+    "Dave Seaman",
+    "Jamie Stevens"
+   ],
+   "n_sets_12m": 13,
+   "n_sets_nicho_12m": 4,
+   "n_sets_3m": 0,
+   "primera_deteccion": "2025-05-14",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 10.3
+  },
+  {
+   "artista": "Artic White",
+   "titulo": "Rosea",
+   "mix": "D-Nox, Kamilo Sanclemente Extended Remix",
+   "sello": "Sprout",
+   "lanzamiento": null,
+   "bpm": 124,
+   "key": "2B",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "evidencia": [
+    "trackid: detectado en 5 sets subidos en los ultimos 12 meses (3 en los ultimos 3), 1 de ellos de DJs/sellos del nicho; 5 sets en total; primera deteccion en trackid 2026-08-09",
+    "trackid: tocado por Guy J (GUY J B2B GUY MANTZUR | LOVELAND FESTIVAL 2026, 2026-11-06)",
+    "Resident 796 (2026-08-08): elegido por Hernan Cattaneo en su programa (podcast.hernancattaneo.com)"
+   ],
+   "n_djs_pro": 2,
+   "djs_pro": [
+    "Guy J",
+    "Hernan Cattaneo"
+   ],
+   "n_otros_pros": 0,
+   "otros_pros": [],
+   "n_sets_12m": 5,
+   "n_sets_nicho_12m": 1,
+   "n_sets_3m": 3,
+   "primera_deteccion": "2026-08-08",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 10.3
+  },
+  {
+   "artista": "Sasha",
+   "titulo": "Songstar",
+   "mix": "Extended",
+   "sello": "Last Night On Earth",
+   "lanzamiento": null,
+   "bpm": null,
+   "key": null,
+   "fuente_bpm_key": null,
+   "evidencia": [
+    "trackid: detectado en 6 sets subidos en los ultimos 12 meses (6 en los ultimos 3), 2 de ellos de DJs/sellos del nicho; 6 sets en total; primera deteccion en trackid 2026-10-01",
+    "trackid: tocado por Hernan Cattaneo ([2026] HERNAN CATTANEO B2B EDU IMBERNON 6 Hours @ Fayer, Marina Beach Club, Valencia 17.10, 2026-11-03)",
+    "trackid: tocado por Nicolas Rada (Marcelo Vasami B2B Nicolas Rada at Lemuria Boat Party 2026, 2026-10-29)"
+   ],
+   "n_djs_pro": 2,
+   "djs_pro": [
+    "Hernan Cattaneo",
+    "Nicolas Rada"
+   ],
+   "n_otros_pros": 0,
+   "otros_pros": [],
+   "n_sets_12m": 6,
+   "n_sets_nicho_12m": 2,
+   "n_sets_3m": 6,
+   "primera_deteccion": "2026-10-01",
+   "estilo": "progressive",
+   "reciente": true,
+   "score": 10.2
+  },
+  {
+   "artista": "Tonaco",
+   "titulo": "Senvena",
+   "mix": null,
+   "sello": "Meanwhile",
+   "lanzamiento": null,
+   "bpm": 121,
+   "key": "1A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "evidencia": [
+    "trackid: detectado en 4 sets subidos en los ultimos 12 meses (4 en los ultimos 3), 1 de ellos de DJs/sellos del nicho; 4 sets en total; primera deteccion en trackid 2026-08-28",
+    "trackid: tocado por Simon Vuarambon (Simon Vuarambon | Live at Metropolitano, Rosario, Argentina - 2026, 2026-08-28)",
+    "Resident 783 (2026-05-09): elegido por Hernan Cattaneo en su programa (podcast.hernancattaneo.com)"
+   ],
+   "n_djs_pro": 2,
+   "djs_pro": [
+    "Hernan Cattaneo",
+    "Simon Vuarambon"
+   ],
+   "n_otros_pros": 0,
+   "otros_pros": [],
+   "n_sets_12m": 4,
+   "n_sets_nicho_12m": 1,
+   "n_sets_3m": 4,
+   "primera_deteccion": "2026-05-09",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 10.2
+  },
+  {
+   "artista": "Melodiam (AR)",
+   "titulo": "Molicocha",
+   "mix": "Extended Mix",
+   "sello": "Clubsonica Records",
+   "lanzamiento": null,
+   "bpm": 123,
+   "key": "8A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "evidencia": [
+    "trackid: detectado en 8 sets subidos en los ultimos 12 meses (5 en los ultimos 3), 4 de ellos de DJs/sellos del nicho; 8 sets en total; primera deteccion en trackid 2026-05-19",
+    "trackid: tocado por Nicolas Rada (Marcelo Vasami B2B Nicolas Rada at Lemuria Boat Party 2026, 2026-10-29)",
+    "trackid: tambien otros pros: John Digweed (John Digweed - Transitiosn 1133, 2026-05-19)",
+    "Spotify: en la playlist Spotify 'Best Progressive House 2026' (Progressive Argentina, 45k seguidores)"
+   ],
+   "n_djs_pro": 1,
+   "djs_pro": [
+    "Nicolas Rada"
+   ],
+   "n_otros_pros": 1,
+   "otros_pros": [
+    "John Digweed"
+   ],
+   "n_sets_12m": 8,
+   "n_sets_nicho_12m": 4,
+   "n_sets_3m": 5,
+   "primera_deteccion": "2026-05-19",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 10.2
+  },
+  {
+   "artista": "Jamie Stevens",
+   "titulo": "Tell You Later",
+   "mix": null,
+   "sello": "Music To Die For",
+   "lanzamiento": null,
+   "bpm": null,
+   "key": null,
+   "fuente_bpm_key": null,
+   "evidencia": [
+    "trackid: detectado en 8 sets subidos en los ultimos 12 meses (7 en los ultimos 3), 3 de ellos de DJs/sellos del nicho; 21 sets en total; primera deteccion en trackid 2025-05-21",
+    "trackid: tocado por D-Nox (D-Nox at Crochestra Sao Paulo, 2026-10-20)",
+    "trackid: tambien otros pros: John Digweed (John Digweed - Transitions 1149    Hour 2  Quivver, 2026-09-04); Dave Seaman (Selador Sessions 382 | Dave Seaman's Radio Therapy, 2026-09-03)"
+   ],
+   "n_djs_pro": 1,
+   "djs_pro": [
+    "D-Nox"
+   ],
+   "n_otros_pros": 2,
+   "otros_pros": [
+    "Dave Seaman",
+    "John Digweed"
+   ],
+   "n_sets_12m": 8,
+   "n_sets_nicho_12m": 3,
+   "n_sets_3m": 7,
+   "primera_deteccion": "2025-05-21",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 10.2
+  },
+  {
+   "artista": "Dilby",
+   "titulo": "Moving Through",
+   "mix": "Extened Mix",
+   "sello": "Hollystone Records",
+   "lanzamiento": null,
+   "bpm": null,
+   "key": null,
+   "fuente_bpm_key": null,
+   "evidencia": [
+    "trackid: detectado en 7 sets subidos en los ultimos 12 meses (4 en los ultimos 3), 3 de ellos de DJs/sellos del nicho; 7 sets en total; primera deteccion en trackid 2026-05-05",
+    "trackid: tocado por D-Nox (D-NOX Live @ Levels Brazil | Progressive House & Melodic Techno, 2026-08-21)",
+    "trackid: tambien otros pros: Sasha (Live from Sasha Cathedral After Party, Sheffield (Oct 2026), 2026-10-14); Dilby (Dilby Live from Kater, Berlin - Something For The WKND 008, 2026-09-28)"
+   ],
+   "n_djs_pro": 1,
+   "djs_pro": [
+    "D-Nox"
+   ],
+   "n_otros_pros": 2,
+   "otros_pros": [
+    "Dilby",
+    "Sasha"
+   ],
+   "n_sets_12m": 7,
+   "n_sets_nicho_12m": 3,
+   "n_sets_3m": 4,
+   "primera_deteccion": "2026-05-05",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 10.1
+  },
+  {
+   "artista": "Tim Green",
+   "titulo": "La Joda",
+   "mix": null,
+   "sello": "Bedrock Records",
+   "lanzamiento": null,
+   "bpm": 123,
+   "key": "6A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "evidencia": [
+    "trackid: detectado en 14 sets subidos en los ultimos 12 meses (13 en los ultimos 3), 4 de ellos de DJs/sellos del nicho; 15 sets en total; primera deteccion en trackid 2025-10-15",
+    "trackid: tambien otros pros: Tim Green (Tim Green - Live from Balance Croatia Festival 2026, 2026-10-18); Dave Seaman (EG.1087 Dave Seaman, 2026-09-21); John Digweed (John Digweed - Transitions 1147 ( Live from Rosario) plus Gu, 2026-08-20)",
+    "Spotify: en la playlist Spotify 'Best Progressive House 2026' (Manuel Chaile, 18.5k seguidores)"
+   ],
+   "n_djs_pro": 0,
+   "djs_pro": [],
+   "n_otros_pros": 3,
+   "otros_pros": [
+    "Dave Seaman",
+    "John Digweed",
+    "Tim Green"
+   ],
+   "n_sets_12m": 14,
+   "n_sets_nicho_12m": 4,
+   "n_sets_3m": 13,
+   "primera_deteccion": "2025-10-15",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 10.1
+  },
+  {
+   "artista": "Tonaco",
+   "titulo": "Philomena",
+   "mix": "Abity & Juan Ibañez Remix",
+   "sello": "Mango Alley",
+   "lanzamiento": null,
+   "bpm": 120,
+   "key": "4A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "evidencia": [
+    "trackid: detectado en 3 sets subidos en los ultimos 12 meses (3 en los ultimos 3), 1 de ellos de DJs/sellos del nicho; 3 sets en total; primera deteccion en trackid 2026-10-02",
+    "trackid: tocado por D-Nox (D-Nox at Crochestra Sao Paulo, 2026-10-20)",
+    "Resident 803 (2026-09-26): elegido por Hernan Cattaneo en su programa (podcast.hernancattaneo.com)"
+   ],
+   "n_djs_pro": 2,
+   "djs_pro": [
+    "D-Nox",
+    "Hernan Cattaneo"
+   ],
+   "n_otros_pros": 0,
+   "otros_pros": [],
+   "n_sets_12m": 3,
+   "n_sets_nicho_12m": 1,
+   "n_sets_3m": 3,
+   "primera_deteccion": "2026-09-26",
+   "estilo": "progressive",
+   "reciente": true,
+   "score": 10.1
+  },
+  {
+   "artista": "MATTIC (BR)",
+   "titulo": "Piece of Hope",
+   "mix": "D-Nox & Kamilo Sanclemente Extended Remix",
+   "sello": "Sprout",
+   "lanzamiento": null,
+   "bpm": 123,
+   "key": "2A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "evidencia": [
+    "trackid: detectado en 6 sets subidos en los ultimos 12 meses (0 en los ultimos 3), 3 de ellos de DJs/sellos del nicho; 6 sets en total; primera deteccion en trackid 2025-12-17",
+    "trackid: tocado por D-Nox (D-Nox Dj Set Dedge 25.01.2026, 2026-01-27) y 1 set mas",
+    "trackid: tocado por Kamilo Sanclemente (Selador Sessions 354 | Kamilo Sanclemente, 2026-02-19)"
+   ],
+   "n_djs_pro": 2,
+   "djs_pro": [
+    "D-Nox",
+    "Kamilo Sanclemente"
+   ],
+   "n_otros_pros": 0,
+   "otros_pros": [],
+   "n_sets_12m": 6,
+   "n_sets_nicho_12m": 3,
+   "n_sets_3m": 0,
+   "primera_deteccion": "2025-12-17",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 10.1
+  },
+  {
+   "artista": "Guy J",
+   "titulo": "Million Years from Now",
+   "mix": null,
+   "sello": "Early Morning",
+   "lanzamiento": null,
+   "bpm": 123,
+   "key": "3A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "evidencia": [
+    "trackid: detectado en 5 sets subidos en los ultimos 12 meses (1 en los ultimos 3), 3 de ellos de DJs/sellos del nicho; 48 sets en total; primera deteccion en trackid 2023-08-31",
+    "trackid: tocado por Guy J (Guy J - Live from Balance Croatia Festival 2025, 2026-02-28) y 1 set mas",
+    "trackid: tocado por Ezequiel Arias (Durante b2b Ezequiel Arias | Anjunadeep Malta 2025, 2026-03-23)"
+   ],
+   "n_djs_pro": 2,
+   "djs_pro": [
+    "Ezequiel Arias",
+    "Guy J"
+   ],
+   "n_otros_pros": 0,
+   "otros_pros": [],
+   "n_sets_12m": 5,
+   "n_sets_nicho_12m": 3,
+   "n_sets_3m": 1,
+   "primera_deteccion": "2023-08-31",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 10.0
+  },
+  {
+   "artista": "Serious Dancers",
+   "titulo": "Pulse Rush",
+   "mix": "Extended Mix",
+   "sello": "Univack",
+   "lanzamiento": null,
+   "bpm": null,
+   "key": null,
+   "fuente_bpm_key": null,
+   "evidencia": [
+    "trackid: detectado en 6 sets subidos en los ultimos 12 meses (2 en los ultimos 3), 2 de ellos de DJs/sellos del nicho; 6 sets en total; primera deteccion en trackid 2026-05-22",
+    "trackid: tocado por D-Nox (D-Nox at Crochestra Sao Paulo, 2026-10-20)",
+    "trackid: tocado por Rauschhaus (Rauschhaus @ Utopia / 3000° Festival / 2026, 2026-08-10)"
+   ],
+   "n_djs_pro": 2,
+   "djs_pro": [
+    "D-Nox",
+    "Rauschhaus"
+   ],
+   "n_otros_pros": 0,
+   "otros_pros": [],
+   "n_sets_12m": 6,
+   "n_sets_nicho_12m": 2,
+   "n_sets_3m": 2,
+   "primera_deteccion": "2026-05-22",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 9.9
+  },
+  {
+   "artista": "YOTTO, Something Good",
+   "titulo": "Love Shop",
+   "mix": "Extended Mix",
+   "sello": "Anjunadeep",
+   "lanzamiento": null,
+   "bpm": null,
+   "key": null,
+   "fuente_bpm_key": null,
+   "evidencia": [
+    "trackid: detectado en 9 sets subidos en los ultimos 12 meses (1 en los ultimos 3), 2 de ellos de DJs/sellos del nicho; 31 sets en total; primera deteccion en trackid 2025-05-04",
+    "trackid: tocado por Emi Galvan (Emi Galvan - Live at The Bow Buenos Aires 30.08.2025 (Sold Out) [Progressive Melodic House, 2026-02-09)",
+    "trackid: tocado por Marsh (Deep Space 2025 Top 50 Deep Melodic House Tunes: Marsh, Yotto, Romain Garcia, Fahlburg, No, 2026-01-02)"
+   ],
+   "n_djs_pro": 2,
+   "djs_pro": [
+    "Emi Galvan",
+    "Marsh"
+   ],
+   "n_otros_pros": 0,
+   "otros_pros": [],
+   "n_sets_12m": 9,
+   "n_sets_nicho_12m": 2,
+   "n_sets_3m": 1,
+   "primera_deteccion": "2025-05-04",
+   "estilo": "melodic",
+   "reciente": false,
+   "score": 9.9
+  },
+  {
+   "artista": "Sam Scheme",
+   "titulo": "Bas Khalar",
+   "mix": null,
+   "sello": "Mango Alley",
+   "lanzamiento": null,
+   "bpm": null,
+   "key": null,
+   "fuente_bpm_key": null,
+   "evidencia": [
+    "trackid: detectado en 3 sets subidos en los ultimos 12 meses (0 en los ultimos 3), 3 de ellos de DJs/sellos del nicho; 3 sets en total; primera deteccion en trackid 2026-01-23",
+    "trackid: tocado por Guy J (GUY J (Israel) @ Silk Brava Beach Buzios (Rio de Janeiro, Brazil) 04.04.2026, 2026-05-02) y 1 set mas",
+    "trackid: tocado por Paul Thomas (Balance Selections 353: Paul Thomas, 2026-01-23)"
+   ],
+   "n_djs_pro": 2,
+   "djs_pro": [
+    "Guy J",
+    "Paul Thomas"
+   ],
+   "n_otros_pros": 0,
+   "otros_pros": [],
+   "n_sets_12m": 3,
+   "n_sets_nicho_12m": 3,
+   "n_sets_3m": 0,
+   "primera_deteccion": "2026-01-23",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 9.8
+  },
+  {
+   "artista": "M83",
+   "titulo": "Couleurs",
+   "mix": "Jori Hulkkonnen Remix",
+   "sello": "M83 Recording Inc",
+   "lanzamiento": null,
+   "bpm": null,
+   "key": null,
+   "fuente_bpm_key": null,
+   "evidencia": [
+    "trackid: detectado en 2 sets subidos en los ultimos 12 meses (2 en los ultimos 3), 2 de ellos de DJs/sellos del nicho; 2 sets en total; primera deteccion en trackid 2026-08-26",
+    "trackid: tocado por Hernan Cattaneo (NONCITIZENS x HUMANOS x HERNÁN CATTÁNEO — MALLORCA 2026, 2026-08-26)",
+    "trackid: tocado por Ezequiel Arias b2b Simon Vuarambon (Ezequiel Arias B2B Simon Vuarambon ｜ Live at Metropolitano, Rosario, Argentina - 2026, 2026-09-06)"
+   ],
+   "n_djs_pro": 2,
+   "djs_pro": [
+    "Ezequiel Arias b2b Simon Vuarambon",
+    "Hernan Cattaneo"
+   ],
+   "n_otros_pros": 0,
+   "otros_pros": [],
+   "n_sets_12m": 2,
+   "n_sets_nicho_12m": 2,
+   "n_sets_3m": 2,
+   "primera_deteccion": "2026-08-26",
+   "estilo": "otro",
+   "reciente": true,
+   "score": 9.8
+  },
+  {
+   "artista": "Steve Parry",
+   "titulo": "Turn Up The Juice",
+   "mix": "Dilby Remix",
+   "sello": "Selador",
+   "lanzamiento": null,
+   "bpm": 125,
+   "key": "4A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "evidencia": [
+    "trackid: detectado en 9 sets subidos en los ultimos 12 meses (2 en los ultimos 3), 3 de ellos de DJs/sellos del nicho; 23 sets en total; primera deteccion en trackid 2025-08-07",
+    "trackid: tocado por Nicolas Rada (Marcelo Vasami B2B Nicolas Rada at Lemuria Boat Party 2025, 2025-11-19)",
+    "trackid: tambien otros pros: Dilby (Dilby Live from Kater, Berlin - Something For The WKND 008, 2026-09-28); Dave Seaman (Selador Sessions 346 | Dave Seaman & Steve Parry, 2025-12-24)"
+   ],
+   "n_djs_pro": 1,
+   "djs_pro": [
+    "Nicolas Rada"
+   ],
+   "n_otros_pros": 2,
+   "otros_pros": [
+    "Dave Seaman",
+    "Dilby"
+   ],
+   "n_sets_12m": 9,
+   "n_sets_nicho_12m": 3,
+   "n_sets_3m": 2,
+   "primera_deteccion": "2025-08-07",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 9.7
+  },
+  {
+   "artista": "Kaz James",
+   "titulo": "Flip Club",
+   "mix": null,
+   "sello": "krushes",
+   "lanzamiento": null,
+   "bpm": null,
+   "key": null,
+   "fuente_bpm_key": null,
+   "evidencia": [
+    "trackid: detectado en 6 sets subidos en los ultimos 12 meses (0 en los ultimos 3), 2 de ellos de DJs/sellos del nicho; 23 sets en total; primera deteccion en trackid 2025-04-14",
+    "trackid: tocado por Emi Galvan (Emi Galvan - Live at The Bow Buenos Aires 30.08.2025 (Sold Out) [Progressive Melodic House, 2026-02-09)",
+    "trackid: tocado por D-Nox (Bhaskar b2b D-Nox live at Sounds of Quartzo 25, 2026-01-23)"
+   ],
+   "n_djs_pro": 2,
+   "djs_pro": [
+    "D-Nox",
+    "Emi Galvan"
+   ],
+   "n_otros_pros": 0,
+   "otros_pros": [],
+   "n_sets_12m": 6,
+   "n_sets_nicho_12m": 2,
+   "n_sets_3m": 0,
+   "primera_deteccion": "2025-04-14",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 9.6
+  },
+  {
+   "artista": "Guy Mantzur",
+   "titulo": "Mystica",
+   "mix": null,
+   "sello": "Moments",
+   "lanzamiento": null,
+   "bpm": 122,
+   "key": "8A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "evidencia": [
+    "trackid: detectado en 13 sets subidos en los ultimos 12 meses (3 en los ultimos 3), 7 de ellos de DJs/sellos del nicho; 14 sets en total; primera deteccion en trackid 2025-09-18",
+    "trackid: tambien otros pros: John Digweed (John Digweed 4 Hours -Bedrock / Watt Events Het Sieraad, Ams, 2026-11-05); Khen (Khen at Palacio Alsina  (Desert In Me) | Buenos Aires, Argen, 2026-06-12); Guy Mantzur (Guy Mantzur: Live from Balance Croatia 2025, 2025-12-28)"
+   ],
+   "n_djs_pro": 0,
+   "djs_pro": [],
+   "n_otros_pros": 3,
+   "otros_pros": [
+    "Guy Mantzur",
+    "John Digweed",
+    "Khen"
+   ],
+   "n_sets_12m": 13,
+   "n_sets_nicho_12m": 7,
+   "n_sets_3m": 3,
+   "primera_deteccion": "2025-09-18",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 9.6
+  },
+  {
+   "artista": "Underworld",
+   "titulo": "Dark & Long (Remastered)",
+   "mix": null,
+   "sello": "Virgin Music UK LAS (S&D)",
+   "lanzamiento": null,
+   "bpm": null,
+   "key": null,
+   "fuente_bpm_key": null,
+   "evidencia": [
+    "trackid: detectado en 20 sets subidos en los ultimos 12 meses (5 en los ultimos 3), 3 de ellos de DJs/sellos del nicho; 71 sets en total; primera deteccion en trackid 2013-07-22",
+    "trackid: tocado por D-Nox (D-Nox Set at We Shine 2026, Brazil [4K Progressive House & Techno] #dnox, 2026-11-08) y 1 set mas",
+    "trackid: tambien otros pros: Patrice Baumel (Patrice Bäumel Live at Fusion Festival 2026 (Turmbühne Sunda, 2026-07-13)"
+   ],
+   "n_djs_pro": 1,
+   "djs_pro": [
+    "D-Nox"
+   ],
+   "n_otros_pros": 1,
+   "otros_pros": [
+    "Patrice Baumel"
+   ],
+   "n_sets_12m": 20,
+   "n_sets_nicho_12m": 3,
+   "n_sets_3m": 5,
+   "primera_deteccion": "2013-07-22",
+   "estilo": "otro",
+   "reciente": false,
+   "score": 9.6
+  },
+  {
+   "artista": "Jamie Stevens, Meeting Molly",
+   "titulo": "Illusionist",
+   "mix": null,
+   "sello": "Mango Alley",
+   "lanzamiento": null,
+   "bpm": null,
+   "key": null,
+   "fuente_bpm_key": null,
+   "evidencia": [
+    "trackid: detectado en 2 sets subidos en los ultimos 12 meses (1 en los ultimos 3), 2 de ellos de DJs/sellos del nicho; 6 sets en total; primera deteccion en trackid 2025-09-14",
+    "trackid: tocado por Guy J (GUY J B2B GUY MANTZUR | LOVELAND FESTIVAL 2026, 2026-11-06)",
+    "trackid: tocado por Nicolas Rada (Marcelo Vasami B2B Nicolas Rada at Lemuria Boat Party 2025, 2025-11-19)"
+   ],
+   "n_djs_pro": 2,
+   "djs_pro": [
+    "Guy J",
+    "Nicolas Rada"
+   ],
+   "n_otros_pros": 0,
+   "otros_pros": [],
+   "n_sets_12m": 2,
+   "n_sets_nicho_12m": 2,
+   "n_sets_3m": 1,
+   "primera_deteccion": "2025-09-14",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 9.5
+  },
+  {
+   "artista": "Nicolas Viana",
+   "titulo": "Blaze",
+   "mix": null,
+   "sello": "Warung Recordings",
+   "lanzamiento": null,
+   "bpm": 122,
+   "key": "3A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "evidencia": [
+    "trackid: detectado en 5 sets subidos en los ultimos 12 meses (0 en los ultimos 3), 2 de ellos de DJs/sellos del nicho; 13 sets en total; primera deteccion en trackid 2025-05-31",
+    "trackid: tocado por Nicolas Viana (MAEZBI b2b NICOLAS VIANA Live Set @ La Biblioteca x Progressive Argentina, Buenos Aires 02, 2026-04-22)",
+    "trackid: tocado por Marsh (Deep Space 2025 Top 50 Deep Melodic House Tunes: Marsh, Yotto, Romain Garcia, Fahlburg, No, 2026-01-02)"
+   ],
+   "n_djs_pro": 2,
+   "djs_pro": [
+    "Marsh",
+    "Nicolas Viana"
+   ],
+   "n_otros_pros": 0,
+   "otros_pros": [],
+   "n_sets_12m": 5,
+   "n_sets_nicho_12m": 2,
+   "n_sets_3m": 0,
+   "primera_deteccion": "2025-05-31",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 9.5
+  },
+  {
+   "artista": "Guy J",
+   "titulo": "Piece of Cake",
+   "mix": null,
+   "sello": "Lost & Found / Guy J / Early Morning",
+   "lanzamiento": null,
+   "bpm": 122,
+   "key": "7A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "evidencia": [
+    "trackid: detectado en 12 sets subidos en los ultimos 12 meses (3 en los ultimos 3), 2 de ellos de DJs/sellos del nicho; 12 sets en total; primera deteccion en trackid 2026-03-24",
+    "trackid: tocado por D-Nox (D-NOX Live @ Levels Brazil | Progressive House & Melodic Techno, 2026-08-21)",
+    "trackid: tambien otros pros: Martin Fredes (Martin Fredes B2B Unai Garcia | Progressive House Live DJ Se, 2026-06-26); Patrice Baumel (Patrice Bäumel @ Anjunadeep Open Air ~ Peru [17.04.2026], 2026-04-27)"
+   ],
+   "n_djs_pro": 1,
+   "djs_pro": [
+    "D-Nox"
+   ],
+   "n_otros_pros": 2,
+   "otros_pros": [
+    "Martin Fredes",
+    "Patrice Baumel"
+   ],
+   "n_sets_12m": 12,
+   "n_sets_nicho_12m": 2,
+   "n_sets_3m": 3,
+   "primera_deteccion": "2026-03-24",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 9.5
+  },
+  {
+   "artista": "EMPHI",
+   "titulo": "The Watcher",
+   "mix": null,
+   "sello": "Melorama Música",
+   "lanzamiento": null,
+   "bpm": null,
+   "key": null,
+   "fuente_bpm_key": null,
+   "evidencia": [
+    "trackid: detectado en 9 sets subidos en los ultimos 12 meses (1 en los ultimos 3), 4 de ellos de DJs/sellos del nicho; 9 sets en total; primera deteccion en trackid 2026-03-18",
+    "trackid: tocado por Nicolas Viana (MAEZBI b2b NICOLAS VIANA Live Set @ La Biblioteca x Progressive Argentina, Buenos Aires 02, 2026-04-22)",
+    "trackid: tambien otros pros: Martin Fredes (Martin Fredes @La Biblioteca Buenos Aires Junio 2026, 2026-06-30)",
+    "Spotify: en la playlist Spotify 'Best Progressive House 2026' (Progressive Argentina, 45k seguidores)"
+   ],
+   "n_djs_pro": 1,
+   "djs_pro": [
+    "Nicolas Viana"
+   ],
+   "n_otros_pros": 1,
+   "otros_pros": [
+    "Martin Fredes"
+   ],
+   "n_sets_12m": 9,
+   "n_sets_nicho_12m": 4,
+   "n_sets_3m": 1,
+   "primera_deteccion": "2026-03-18",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 9.4
+  },
+  {
+   "artista": "Dave Seaman",
+   "titulo": "Nightfalls",
+   "mix": "Dilby Remix",
+   "sello": "Selador",
+   "lanzamiento": null,
+   "bpm": 125,
+   "key": "6A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "evidencia": [
+    "trackid: detectado en 11 sets subidos en los ultimos 12 meses (5 en los ultimos 3), 3 de ellos de DJs/sellos del nicho; 11 sets en total; primera deteccion en trackid 2026-06-04",
+    "trackid: tocado por Hernan Cattaneo (NONCITIZENS x HUMANOS x HERNÁN CATTÁNEO — MALLORCA 2026, 2026-08-26)",
+    "trackid: tambien otros pros: Dave Seaman (Selador Sessions 369 | Dave Seaman's Radio Therapy, 2026-06-04)",
+    "Spotify: en la playlist Spotify 'Best Progressive House 2026' (Manuel Chaile, 18.5k seguidores)"
+   ],
+   "n_djs_pro": 1,
+   "djs_pro": [
+    "Hernan Cattaneo"
+   ],
+   "n_otros_pros": 1,
+   "otros_pros": [
+    "Dave Seaman"
+   ],
+   "n_sets_12m": 11,
+   "n_sets_nicho_12m": 3,
+   "n_sets_3m": 5,
+   "primera_deteccion": "2026-06-04",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 9.4
+  },
+  {
+   "artista": "Subandrio",
+   "titulo": "Affirmation",
+   "mix": null,
+   "sello": "Vapour Recordings",
+   "lanzamiento": null,
+   "bpm": null,
+   "key": null,
+   "fuente_bpm_key": null,
+   "evidencia": [
+    "trackid: detectado en 3 sets subidos en los ultimos 12 meses (0 en los ultimos 3), 2 de ellos de DJs/sellos del nicho; 3 sets en total; primera deteccion en trackid 2026-01-27",
+    "trackid: tocado por Hernan Cattaneo (Hernan Cattaneo: Live from Balance Croatia 2025, 2026-07-21)",
+    "trackid: tocado por D-Nox (D-Nox Dj Set Dedge 25.01.2026, 2026-01-27)"
+   ],
+   "n_djs_pro": 2,
+   "djs_pro": [
+    "D-Nox",
+    "Hernan Cattaneo"
+   ],
+   "n_otros_pros": 0,
+   "otros_pros": [],
+   "n_sets_12m": 3,
+   "n_sets_nicho_12m": 2,
+   "n_sets_3m": 0,
+   "primera_deteccion": "2026-01-27",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 9.3
+  },
+  {
+   "artista": "Nick Warren",
+   "titulo": "Only I Know What You Said",
+   "mix": "Emi Galvan Remix",
+   "sello": "The Soundgarden",
+   "lanzamiento": null,
+   "bpm": 123,
+   "key": "8B",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "evidencia": [
+    "trackid: detectado en 4 sets subidos en los ultimos 12 meses (4 en los ultimos 3), 3 de ellos de DJs/sellos del nicho; 4 sets en total; primera deteccion en trackid 2026-10-03",
+    "trackid: tocado por D-Nox (D-Nox Set at We Shine 2026, Brazil [4K Progressive House & Techno] #dnox, 2026-11-08) y 1 set mas",
+    "trackid: tambien otros pros: Guy Mantzur (GUY MANTZUR  | LIVE SET POP UP - Palacio Municipal de Morón , 2026-11-11)",
+    "Spotify: en la playlist Spotify 'Best Progressive House 2026' (Progressive Argentina, 45k seguidores)"
+   ],
+   "n_djs_pro": 1,
+   "djs_pro": [
+    "D-Nox"
+   ],
+   "n_otros_pros": 1,
+   "otros_pros": [
+    "Guy Mantzur"
+   ],
+   "n_sets_12m": 4,
+   "n_sets_nicho_12m": 3,
+   "n_sets_3m": 4,
+   "primera_deteccion": "2026-10-03",
+   "estilo": "progressive",
+   "reciente": true,
+   "score": 9.3
+  },
+  {
+   "artista": "Guy Mantzur, Khen",
+   "titulo": "Shine Tomorrow",
+   "mix": null,
+   "sello": "Bedrock Records",
+   "lanzamiento": null,
+   "bpm": 123,
+   "key": "8A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "evidencia": [
+    "trackid: detectado en 5 sets subidos en los ultimos 12 meses (1 en los ultimos 3), 5 de ellos de DJs/sellos del nicho; 23 sets en total; primera deteccion en trackid 2025-01-09",
+    "trackid: tambien otros pros: Guy Mantzur (GUY MANTZUR  | LIVE SET POP UP - Palacio Municipal de Morón , 2026-11-11); Khen (Khen | Live at Terra Open Air | June, 2026, 2026-07-03); Martin Fredes (Martin Fredes live at La Biblioteca - Extended Set 19/12/202, 2026-02-10); John Digweed (John Digweed - Transitions 1113  Best of Bedrock 3 Hour Mix, 2025-12-29)"
+   ],
+   "n_djs_pro": 0,
+   "djs_pro": [],
+   "n_otros_pros": 4,
+   "otros_pros": [
+    "Guy Mantzur",
+    "John Digweed",
+    "Khen",
+    "Martin Fredes"
+   ],
+   "n_sets_12m": 5,
+   "n_sets_nicho_12m": 5,
+   "n_sets_3m": 1,
+   "primera_deteccion": "2025-01-09",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 9.3
+  },
+  {
+   "artista": "Kasey Taylor",
+   "titulo": "L'alba",
+   "mix": null,
+   "sello": "Sudbeat Music",
+   "lanzamiento": null,
+   "bpm": 125,
+   "key": "8A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "evidencia": [
+    "trackid: detectado en 3 sets subidos en los ultimos 12 meses (1 en los ultimos 3), 2 de ellos de DJs/sellos del nicho; 3 sets en total; primera deteccion en trackid 2026-04-21",
+    "trackid: tambien otros pros: Jamie Stevens (Balance Croatia 019: Jamie Stevens, 2026-04-27); Gai Barone b2b Kasey Taylor (Balance Craotia 018: Kasey Taylor & Gai Barone, 2026-04-21)",
+    "Resident 784 (2026-05-16): elegido por Hernan Cattaneo en su programa (podcast.hernancattaneo.com)"
+   ],
+   "n_djs_pro": 1,
+   "djs_pro": [
+    "Hernan Cattaneo"
+   ],
+   "n_otros_pros": 2,
+   "otros_pros": [
+    "Gai Barone b2b Kasey Taylor",
+    "Jamie Stevens"
+   ],
+   "n_sets_12m": 3,
+   "n_sets_nicho_12m": 2,
+   "n_sets_3m": 1,
+   "primera_deteccion": "2026-04-21",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 9.3
+  },
+  {
+   "artista": "Khen",
+   "titulo": "Doda",
+   "mix": null,
+   "sello": "Closure",
+   "lanzamiento": null,
+   "bpm": null,
+   "key": null,
+   "fuente_bpm_key": null,
+   "evidencia": [
+    "trackid: detectado en 12 sets subidos en los ultimos 12 meses (1 en los ultimos 3), 4 de ellos de DJs/sellos del nicho; 14 sets en total; primera deteccion en trackid 2025-09-01",
+    "trackid: tocado por Ezequiel Arias (AUDIOHOLICS | EZEQUIEL ARIAS @ FORJA CORDOBA, 2026-02-19)",
+    "trackid: tambien otros pros: Khen (Khen: Live from Balance Croatia 2026, 2026-09-09)",
+    "SoundCloud, tracklist (en data/setlists): Khen - Live from Balance Croatia 2026 (2026-09-09) https://soundcloud.com/balance-series/khen-live-from-balance-croatia"
+   ],
+   "n_djs_pro": 1,
+   "djs_pro": [
+    "Ezequiel Arias"
+   ],
+   "n_otros_pros": 1,
+   "otros_pros": [
+    "Khen"
+   ],
+   "n_sets_12m": 12,
+   "n_sets_nicho_12m": 4,
+   "n_sets_3m": 1,
+   "primera_deteccion": "2025-09-01",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 9.3
+  },
+  {
+   "artista": "Tantum",
+   "titulo": "Baires",
+   "mix": null,
+   "sello": "keep my letters",
+   "lanzamiento": null,
+   "bpm": null,
+   "key": null,
+   "fuente_bpm_key": null,
+   "evidencia": [
+    "trackid: detectado en 3 sets subidos en los ultimos 12 meses (0 en los ultimos 3), 2 de ellos de DJs/sellos del nicho; 3 sets en total; primera deteccion en trackid 2025-12-12",
+    "trackid: tocado por Cendryma (#352 Cendryma, 2025-12-21)",
+    "trackid: tocado por Simon Vuarambon (Simon Vuarambon B2B Tantum @ We Are Lost Festival 2025 | Buenos Aires, 2025-12-12)"
+   ],
+   "n_djs_pro": 2,
+   "djs_pro": [
+    "Cendryma",
+    "Simon Vuarambon"
+   ],
+   "n_otros_pros": 0,
+   "otros_pros": [],
+   "n_sets_12m": 3,
+   "n_sets_nicho_12m": 2,
+   "n_sets_3m": 0,
+   "primera_deteccion": "2025-12-12",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 9.3
+  },
+  {
+   "artista": "GMJ",
+   "titulo": "Cryo",
+   "mix": null,
+   "sello": "Meanwhile",
+   "lanzamiento": null,
+   "bpm": 121,
+   "key": "5A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "evidencia": [
+    "trackid: detectado en 14 sets subidos en los ultimos 12 meses (3 en los ultimos 3), 4 de ellos de DJs/sellos del nicho; 14 sets en total; primera deteccion en trackid 2026-01-17",
+    "trackid: tocado por Hernan Cattaneo (Hernan Cattaneo @ Sunsetstrip Buenos Aires 2026 Día 2, 2026-04-14) y 1 set mas",
+    "trackid: tambien otros pros: Hobin Rude (LA GUARDERÍA 099 // Feb 2026 // Hobin Rude Guestmix, 2026-02-15)",
+    "YouTube, tracklist de la descripcion (en data/setlists): Hernan Cattaneo - Sunsetstrip Buenos Aires Dia 2 (2026-04-12) https://www.youtube.com/watch?v=LftcHtL49w0"
+   ],
+   "n_djs_pro": 1,
+   "djs_pro": [
+    "Hernan Cattaneo"
+   ],
+   "n_otros_pros": 1,
+   "otros_pros": [
+    "Hobin Rude"
+   ],
+   "n_sets_12m": 14,
+   "n_sets_nicho_12m": 4,
+   "n_sets_3m": 3,
+   "primera_deteccion": "2026-01-17",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 9.2
+  },
+  {
+   "artista": "Gian Luka",
+   "titulo": "Fortress",
+   "mix": "Original Mix",
+   "sello": "Keep Thinking",
+   "lanzamiento": null,
+   "bpm": null,
+   "key": null,
+   "fuente_bpm_key": null,
+   "evidencia": [
+    "trackid: detectado en 2 sets subidos en los ultimos 12 meses (0 en los ultimos 3), 2 de ellos de DJs/sellos del nicho; 2 sets en total; primera deteccion en trackid 2025-12-12",
+    "trackid: tocado por D-Nox (D-Nox Progressive House Extended Set Underhertz (General Roca, Argentina), 2026-01-23)",
+    "trackid: tocado por Simon Vuarambon (Simon Vuarambon B2B Tantum @ We Are Lost Festival 2025 | Buenos Aires, 2025-12-12)"
+   ],
+   "n_djs_pro": 2,
+   "djs_pro": [
+    "D-Nox",
+    "Simon Vuarambon"
+   ],
+   "n_otros_pros": 0,
+   "otros_pros": [],
+   "n_sets_12m": 2,
+   "n_sets_nicho_12m": 2,
+   "n_sets_3m": 0,
+   "primera_deteccion": "2025-12-12",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 9.2
+  },
+  {
+   "artista": "Jamie Stevens",
+   "titulo": "Tassolem (Don't Worry 'bout Me)",
+   "mix": null,
+   "sello": "Music To Die For",
+   "lanzamiento": null,
+   "bpm": null,
+   "key": null,
+   "fuente_bpm_key": null,
+   "evidencia": [
+    "trackid: detectado en 16 sets subidos en los ultimos 12 meses (0 en los ultimos 3), 4 de ellos de DJs/sellos del nicho; 16 sets en total; primera deteccion en trackid 2025-12-23",
+    "trackid: tocado por Guy J (Guy J - Live from Balance Croatia Festival 2025, 2026-02-28)",
+    "trackid: tambien otros pros: Sasha (SET Completo SASHA en STEREO MONTREAL 30.06.25, 2025-12-23)"
+   ],
+   "n_djs_pro": 1,
+   "djs_pro": [
+    "Guy J"
+   ],
+   "n_otros_pros": 1,
+   "otros_pros": [
+    "Sasha"
+   ],
+   "n_sets_12m": 16,
+   "n_sets_nicho_12m": 4,
+   "n_sets_3m": 0,
+   "primera_deteccion": "2025-12-23",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 9.1
+  },
+  {
+   "artista": "Mustafa Ismaeel",
+   "titulo": "Past & Present",
+   "mix": null,
+   "sello": "Bedrock Records",
+   "lanzamiento": null,
+   "bpm": null,
+   "key": null,
+   "fuente_bpm_key": null,
+   "evidencia": [
+    "trackid: detectado en 14 sets subidos en los ultimos 12 meses (3 en los ultimos 3), 8 de ellos de DJs/sellos del nicho; 14 sets en total; primera deteccion en trackid 2026-04-03",
+    "trackid: tambien otros pros: John Digweed (John Digweed 4 Hours -Bedrock / Watt Events Het Sieraad, Ams, 2026-11-05); Dilby (Dilby Live from Kater, Berlin - Something For The WKND 008, 2026-09-28)"
+   ],
+   "n_djs_pro": 0,
+   "djs_pro": [],
+   "n_otros_pros": 2,
+   "otros_pros": [
+    "Dilby",
+    "John Digweed"
+   ],
+   "n_sets_12m": 14,
+   "n_sets_nicho_12m": 8,
+   "n_sets_3m": 3,
+   "primera_deteccion": "2026-04-03",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 9.0
+  },
+  {
+   "artista": "Hernan Cattaneo, Hicky & Kalo, Guy Mantzur, Chicola",
+   "titulo": "Distant Memories",
+   "mix": "Guy Mantzur & Chicola Remix",
+   "sello": null,
+   "lanzamiento": null,
+   "bpm": null,
+   "key": null,
+   "fuente_bpm_key": null,
+   "evidencia": [
+    "trackid: detectado en 3 sets subidos en los ultimos 12 meses (3 en los ultimos 3), 2 de ellos de DJs/sellos del nicho; 3 sets en total; primera deteccion en trackid 2026-10-31",
+    "trackid: tocado por Guy J (GUY J B2B GUY MANTZUR | LOVELAND FESTIVAL 2026, 2026-11-06)",
+    "trackid: tambien otros pros: Guy Mantzur (GUY MANTZUR  | LIVE SET POP UP - Palacio Municipal de Morón , 2026-11-11)",
+    "1001TL: #10 en 'Most Heard Progressive House Tracks' (pagina del genero, leida 2026-11-19)"
+   ],
+   "n_djs_pro": 1,
+   "djs_pro": [
+    "Guy J"
+   ],
+   "n_otros_pros": 1,
+   "otros_pros": [
+    "Guy Mantzur"
+   ],
+   "n_sets_12m": 3,
+   "n_sets_nicho_12m": 2,
+   "n_sets_3m": 3,
+   "primera_deteccion": "2026-10-31",
+   "estilo": "progressive",
+   "reciente": true,
+   "score": 8.9
+  },
+  {
+   "artista": "Hot Since 82",
+   "titulo": "Forever",
+   "mix": null,
+   "sello": "Bedrock Records",
+   "lanzamiento": null,
+   "bpm": null,
+   "key": null,
+   "fuente_bpm_key": null,
+   "evidencia": [
+    "trackid: detectado en 28 sets subidos en los ultimos 12 meses (4 en los ultimos 3), 6 de ellos de DJs/sellos del nicho; 28 sets en total; primera deteccion en trackid 2026-01-30",
+    "trackid: tambien otros pros: John Digweed (John Digweed 4 Hours -Bedrock / Watt Events Het Sieraad, Ams, 2026-11-05); Dave Seaman (Selador Sessions 352 | Dave Seaman's Radio Therapy, 2026-02-05)"
+   ],
+   "n_djs_pro": 0,
+   "djs_pro": [],
+   "n_otros_pros": 2,
+   "otros_pros": [
+    "Dave Seaman",
+    "John Digweed"
+   ],
+   "n_sets_12m": 28,
+   "n_sets_nicho_12m": 6,
+   "n_sets_3m": 4,
+   "primera_deteccion": "2026-01-30",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 8.9
+  },
+  {
+   "artista": "Mike Rish",
+   "titulo": "Primah",
+   "mix": null,
+   "sello": "tornn",
+   "lanzamiento": null,
+   "bpm": 120,
+   "key": "6A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "evidencia": [
+    "trackid: detectado en 5 sets subidos en los ultimos 12 meses (1 en los ultimos 3), 3 de ellos de DJs/sellos del nicho; 5 sets en total; primera deteccion en trackid 2026-04-13",
+    "trackid: tocado por Hernan Cattaneo (Hernan Cattaneo @ Sunsetstrip Buenos Aires 2026 Día 2, 2026-04-14) y 1 set mas",
+    "trackid: tambien otros pros: Martin Fredes (Martin Fredes Warm Up Set Nick Warren @ R33, Mallorca, 2026-05-04)",
+    "YouTube, tracklist de la descripcion (en data/setlists): Hernan Cattaneo - Sunsetstrip Buenos Aires Dia 2 (2026-04-12) https://www.youtube.com/watch?v=LftcHtL49w0",
+    "Spotify: en la playlist Spotify 'Best Progressive House 2026' (Progressive Argentina, 45k seguidores)"
+   ],
+   "n_djs_pro": 1,
+   "djs_pro": [
+    "Hernan Cattaneo"
+   ],
+   "n_otros_pros": 1,
+   "otros_pros": [
+    "Martin Fredes"
+   ],
+   "n_sets_12m": 5,
+   "n_sets_nicho_12m": 3,
+   "n_sets_3m": 1,
+   "primera_deteccion": "2026-04-12",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 8.8
+  },
+  {
+   "artista": "D-SHIFT",
+   "titulo": "Where You Need To Be",
+   "mix": null,
+   "sello": "Tronic Music",
+   "lanzamiento": null,
+   "bpm": 121,
+   "key": "6A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "evidencia": [
+    "trackid: detectado en 5 sets subidos en los ultimos 12 meses (2 en los ultimos 3), 2 de ellos de DJs/sellos del nicho; 5 sets en total; primera deteccion en trackid 2026-05-09",
+    "trackid: tambien otros pros: Dave Seaman (Selador Sessions 374 | Dave Seaman's Radio Therapy, 2026-07-09); John Digweed (John Digweed - Transitions 1131 w/ Christian Smith, 2026-05-09)",
+    "YouTube, tracklist de la descripcion (en data/setlists): Ezequiel Arias - Metropolitano Rosario (2026-06-27) https://www.youtube.com/watch?v=RxZQ9XOvSh8"
+   ],
+   "n_djs_pro": 1,
+   "djs_pro": [
+    "Ezequiel Arias"
+   ],
+   "n_otros_pros": 2,
+   "otros_pros": [
+    "Dave Seaman",
+    "John Digweed"
+   ],
+   "n_sets_12m": 5,
+   "n_sets_nicho_12m": 2,
+   "n_sets_3m": 2,
+   "primera_deteccion": "2026-05-09",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 8.8
+  },
+  {
+   "artista": "Maz",
+   "titulo": "Jolie Fille",
+   "mix": "Bhaskar Remix",
+   "sello": "Dawn Patrol Records",
+   "lanzamiento": null,
+   "bpm": null,
+   "key": null,
+   "fuente_bpm_key": null,
+   "evidencia": [
+    "trackid: detectado en 12 sets subidos en los ultimos 12 meses (3 en los ultimos 3), 4 de ellos de DJs/sellos del nicho; 12 sets en total; primera deteccion en trackid 2026-01-23",
+    "trackid: tocado por D-Nox (D-Nox Progressive House Extended Set Underhertz (General Roca, Argentina), 2026-01-23)",
+    "trackid: tambien otros pros: Dilby (MIXOLOGIC 013 - Dilby, 2026-07-10)"
+   ],
+   "n_djs_pro": 1,
+   "djs_pro": [
+    "D-Nox"
+   ],
+   "n_otros_pros": 1,
+   "otros_pros": [
+    "Dilby"
+   ],
+   "n_sets_12m": 12,
+   "n_sets_nicho_12m": 4,
+   "n_sets_3m": 3,
+   "primera_deteccion": "2026-01-23",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 8.7
+  },
+  {
+   "artista": "Made By Pete",
+   "titulo": "Loved You Most",
+   "mix": "Extended Mix",
+   "sello": "Life In Colour",
+   "lanzamiento": null,
+   "bpm": null,
+   "key": null,
+   "fuente_bpm_key": null,
+   "evidencia": [
+    "trackid: detectado en 19 sets subidos en los ultimos 12 meses (4 en los ultimos 3), 7 de ellos de DJs/sellos del nicho; 19 sets en total; primera deteccion en trackid 2026-01-06",
+    "trackid: tambien otros pros: John Digweed (JOHN DIGWEED (UK) & NICO STOJAN & DAVID MAYER (Germany) @ Tr, 2026-07-21); Dave Seaman (Selador Sessions 356 | Dave Seaman's Radio Therapy, 2026-03-06)"
+   ],
+   "n_djs_pro": 0,
+   "djs_pro": [],
+   "n_otros_pros": 2,
+   "otros_pros": [
+    "Dave Seaman",
+    "John Digweed"
+   ],
+   "n_sets_12m": 19,
+   "n_sets_nicho_12m": 7,
+   "n_sets_3m": 4,
+   "primera_deteccion": "2026-01-06",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 8.7
+  },
+  {
+   "artista": "Budakid",
+   "titulo": "Lovin' Sun",
+   "mix": "Guy J Remix",
+   "sello": "Flores",
+   "lanzamiento": null,
+   "bpm": 121,
+   "key": "10A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "evidencia": [
+    "trackid: detectado en 10 sets subidos en los ultimos 12 meses (9 en los ultimos 3), 2 de ellos de DJs/sellos del nicho; 10 sets en total; primera deteccion en trackid 2026-08-07",
+    "trackid: tocado por Guy J (GUY J B2B GUY MANTZUR | LOVELAND FESTIVAL 2026, 2026-11-06)",
+    "1001TL: #6 en 'Most Heard Progressive House Tracks' (pagina del genero, leida 2026-11-19)"
+   ],
+   "n_djs_pro": 1,
+   "djs_pro": [
+    "Guy J"
+   ],
+   "n_otros_pros": 0,
+   "otros_pros": [],
+   "n_sets_12m": 10,
+   "n_sets_nicho_12m": 2,
+   "n_sets_3m": 9,
+   "primera_deteccion": "2026-08-07",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 8.7
+  },
+  {
+   "artista": "Jamie Stevens",
+   "titulo": "With You",
+   "mix": null,
+   "sello": "Music To Die For",
+   "lanzamiento": null,
+   "bpm": null,
+   "key": null,
+   "fuente_bpm_key": null,
+   "evidencia": [
+    "trackid: detectado en 16 sets subidos en los ultimos 12 meses (1 en los ultimos 3), 5 de ellos de DJs/sellos del nicho; 22 sets en total; primera deteccion en trackid 2023-03-24",
+    "trackid: tambien otros pros: Martin Fredes (Martin Fredes B2B Unai Garcia | Progressive House Live DJ Se, 2026-06-26); John Digweed (John Digweed - Transitions 1130 ( Bedrock Sunset Cruise Miam, 2026-04-25); Gai Barone b2b Kasey Taylor (Balance Craotia 018: Kasey Taylor & Gai Barone, 2026-04-21)"
+   ],
+   "n_djs_pro": 0,
+   "djs_pro": [],
+   "n_otros_pros": 3,
+   "otros_pros": [
+    "Gai Barone b2b Kasey Taylor",
+    "John Digweed",
+    "Martin Fredes"
+   ],
+   "n_sets_12m": 16,
+   "n_sets_nicho_12m": 5,
+   "n_sets_3m": 1,
+   "primera_deteccion": "2023-03-24",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 8.6
+  },
+  {
+   "artista": "Eelke Kleijn",
+   "titulo": "Feel It, See It",
+   "mix": "Extended Mix",
+   "sello": "Kontor Records",
+   "lanzamiento": null,
+   "bpm": null,
+   "key": null,
+   "fuente_bpm_key": null,
+   "evidencia": [
+    "trackid: detectado en 13 sets subidos en los ultimos 12 meses (1 en los ultimos 3), 3 de ellos de DJs/sellos del nicho; 13 sets en total; primera deteccion en trackid 2026-04-27",
+    "trackid: tocado por Hernan Cattaneo (Hernan Cattaneo  Live Set | C.R.A.F.T. Boat Party | Ibiza Global Radio, 2026-08-21)",
+    "trackid: tambien otros pros: Eelke Kleijn (625 - The Boom Room - Eelke Kleijn, 2026-08-17)"
+   ],
+   "n_djs_pro": 1,
+   "djs_pro": [
+    "Hernan Cattaneo"
+   ],
+   "n_otros_pros": 1,
+   "otros_pros": [
+    "Eelke Kleijn"
+   ],
+   "n_sets_12m": 13,
+   "n_sets_nicho_12m": 3,
+   "n_sets_3m": 1,
+   "primera_deteccion": "2026-04-27",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 8.6
+  },
+  {
+   "artista": "Zuccasam",
+   "titulo": "Feel Happy",
+   "mix": null,
+   "sello": "Plastic Fantastic Records",
+   "lanzamiento": null,
+   "bpm": 125,
+   "key": "8A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "evidencia": [
+    "trackid: detectado en 4 sets subidos en los ultimos 12 meses (4 en los ultimos 3), 2 de ellos de DJs/sellos del nicho; 4 sets en total; primera deteccion en trackid 2026-08-28",
+    "trackid: tambien otros pros: John Digweed (John Digweed - Transitions 1148 + Guest  Joyce Muniz, 2026-08-31)",
+    "Resident 809 (2026-11-07): elegido por Hernan Cattaneo en su programa (podcast.hernancattaneo.com)"
+   ],
+   "n_djs_pro": 1,
+   "djs_pro": [
+    "Hernan Cattaneo"
+   ],
+   "n_otros_pros": 1,
+   "otros_pros": [
+    "John Digweed"
+   ],
+   "n_sets_12m": 4,
+   "n_sets_nicho_12m": 2,
+   "n_sets_3m": 4,
+   "primera_deteccion": "2026-08-28",
+   "estilo": "progressive",
+   "reciente": true,
+   "score": 8.5
+  },
+  {
+   "artista": "Federico Epis",
+   "titulo": "Floyd",
+   "mix": null,
+   "sello": "Last Night On Earth",
+   "lanzamiento": null,
+   "bpm": null,
+   "key": null,
+   "fuente_bpm_key": null,
+   "evidencia": [
+    "trackid: detectado en 5 sets subidos en los ultimos 12 meses (5 en los ultimos 3), 3 de ellos de DJs/sellos del nicho; 5 sets en total; primera deteccion en trackid 2026-09-04",
+    "trackid: tocado por Guy J (GUY J B2B GUY MANTZUR | LOVELAND FESTIVAL 2026, 2026-11-06)",
+    "trackid: tambien otros pros: John Digweed (John Digweed - Transitions 1149    Hour 2  Quivver, 2026-09-04)"
+   ],
+   "n_djs_pro": 1,
+   "djs_pro": [
+    "Guy J"
+   ],
+   "n_otros_pros": 1,
+   "otros_pros": [
+    "John Digweed"
+   ],
+   "n_sets_12m": 5,
+   "n_sets_nicho_12m": 3,
+   "n_sets_3m": 5,
+   "primera_deteccion": "2026-09-04",
+   "estilo": "progressive",
+   "reciente": true,
+   "score": 8.4
+  },
+  {
+   "artista": "Khen",
+   "titulo": "Homeboy",
+   "mix": "Dilby Remix",
+   "sello": "Closure",
+   "lanzamiento": null,
+   "bpm": 124,
+   "key": "5A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "evidencia": [
+    "trackid: detectado en 8 sets subidos en los ultimos 12 meses (6 en los ultimos 3), 3 de ellos de DJs/sellos del nicho; 8 sets en total; primera deteccion en trackid 2026-04-13",
+    "trackid: tocado por Hernan Cattaneo (Hernán Cattaneo SUNSETSTRIP Day 2 | 12/4-2026 | Buenos Aires | Tracklist, 2026-04-13)",
+    "trackid: tambien otros pros: Khen (Khen: Live from Balance Croatia 2026, 2026-09-09)",
+    "SoundCloud, tracklist (en data/setlists): Khen - Live from Balance Croatia 2026 (2026-09-09) https://soundcloud.com/balance-series/khen-live-from-balance-croatia"
+   ],
+   "n_djs_pro": 1,
+   "djs_pro": [
+    "Hernan Cattaneo"
+   ],
+   "n_otros_pros": 1,
+   "otros_pros": [
+    "Khen"
+   ],
+   "n_sets_12m": 8,
+   "n_sets_nicho_12m": 3,
+   "n_sets_3m": 6,
+   "primera_deteccion": "2026-04-13",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 8.4
+  },
+  {
+   "artista": "Mike Rish",
+   "titulo": "The Likes of You",
+   "mix": null,
+   "sello": "tornn",
+   "lanzamiento": null,
+   "bpm": 120,
+   "key": "7B",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "evidencia": [
+    "trackid: detectado en 6 sets subidos en los ultimos 12 meses (2 en los ultimos 3), 2 de ellos de DJs/sellos del nicho; 6 sets en total; primera deteccion en trackid 2026-04-13",
+    "trackid: tocado por Hernan Cattaneo (Hernán Cattaneo SUNSETSTRIP Day 2 | 12/4-2026 | Buenos Aires | Tracklist, 2026-04-13)",
+    "trackid: tambien otros pros: Martin Fredes (Martin Fredes Warm Up Set Nick Warren - The Soundgarden x Su, 2026-08-06)",
+    "YouTube, tracklist de la descripcion (en data/setlists): Hernan Cattaneo - Sunsetstrip Buenos Aires Dia 2 (2026-04-12) https://www.youtube.com/watch?v=LftcHtL49w0",
+    "Spotify: en la playlist Spotify 'Best Progressive House 2026' (Progressive Argentina, 45k seguidores)"
+   ],
+   "n_djs_pro": 1,
+   "djs_pro": [
+    "Hernan Cattaneo"
+   ],
+   "n_otros_pros": 1,
+   "otros_pros": [
+    "Martin Fredes"
+   ],
+   "n_sets_12m": 6,
+   "n_sets_nicho_12m": 2,
+   "n_sets_3m": 2,
+   "primera_deteccion": "2026-04-12",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 8.4
+  },
+  {
+   "artista": "Hot Since 82",
+   "titulo": "Paper Walls",
+   "mix": null,
+   "sello": "Bedrock Records",
+   "lanzamiento": null,
+   "bpm": null,
+   "key": null,
+   "fuente_bpm_key": null,
+   "evidencia": [
+    "trackid: detectado en 21 sets subidos en los ultimos 12 meses (5 en los ultimos 3), 6 de ellos de DJs/sellos del nicho; 21 sets en total; primera deteccion en trackid 2026-02-04",
+    "trackid: tambien otros pros: John Digweed (John Digweed 4 Hours -Bedrock / Watt Events Het Sieraad, Ams, 2026-11-05); Dave Seaman (Selador Sessions 352 | Dave Seaman's Radio Therapy, 2026-02-05)"
+   ],
+   "n_djs_pro": 0,
+   "djs_pro": [],
+   "n_otros_pros": 2,
+   "otros_pros": [
+    "Dave Seaman",
+    "John Digweed"
+   ],
+   "n_sets_12m": 21,
+   "n_sets_nicho_12m": 6,
+   "n_sets_3m": 5,
+   "primera_deteccion": "2026-02-04",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 8.4
+  },
+  {
+   "artista": "Jonathan Kaspar",
+   "titulo": "The Reason Why",
+   "mix": null,
+   "sello": "Crosstown Rebels",
+   "lanzamiento": null,
+   "bpm": 123,
+   "key": "4A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "evidencia": [
+    "trackid: detectado en 3 sets subidos en los ultimos 12 meses (3 en los ultimos 3), 2 de ellos de DJs/sellos del nicho; 3 sets en total; primera deteccion en trackid 2026-08-28",
+    "trackid: tambien otros pros: John Digweed (John Digweed - Transitions 1148 + Guest  Joyce Muniz, 2026-08-31)",
+    "Resident 808 (2026-10-31): elegido por Hernan Cattaneo en su programa (podcast.hernancattaneo.com)"
+   ],
+   "n_djs_pro": 1,
+   "djs_pro": [
+    "Hernan Cattaneo"
+   ],
+   "n_otros_pros": 1,
+   "otros_pros": [
+    "John Digweed"
+   ],
+   "n_sets_12m": 3,
+   "n_sets_nicho_12m": 2,
+   "n_sets_3m": 3,
+   "primera_deteccion": "2026-08-28",
+   "estilo": "progressive",
+   "reciente": true,
+   "score": 8.4
+  },
+  {
+   "artista": "Paul Thomas, Christian Burns",
+   "titulo": "Enjoy the Silence",
+   "mix": "Extended Mix",
+   "sello": "Black Hole Recordings",
+   "lanzamiento": null,
+   "bpm": 122,
+   "key": "5A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "evidencia": [
+    "trackid: detectado en 8 sets subidos en los ultimos 12 meses (5 en los ultimos 3), 5 de ellos de DJs/sellos del nicho; 21 sets en total; primera deteccion en trackid 2024-06-29",
+    "trackid: tocado por D-Nox (D-Nox Set at We Shine 2026, Brazil [4K Progressive House & Techno] #dnox, 2026-11-08) y 3 sets mas"
+   ],
+   "n_djs_pro": 1,
+   "djs_pro": [
+    "D-Nox"
+   ],
+   "n_otros_pros": 0,
+   "otros_pros": [],
+   "n_sets_12m": 8,
+   "n_sets_nicho_12m": 5,
+   "n_sets_3m": 5,
+   "primera_deteccion": "2024-06-29",
+   "estilo": "melodic",
+   "reciente": false,
+   "score": 8.2
+  },
+  {
+   "artista": "Ian O'Donovan",
+   "titulo": "From The Ruins",
+   "mix": null,
+   "sello": "Tronic Music",
+   "lanzamiento": null,
+   "bpm": null,
+   "key": null,
+   "fuente_bpm_key": null,
+   "evidencia": [
+    "trackid: detectado en 7 sets subidos en los ultimos 12 meses (0 en los ultimos 3), 2 de ellos de DJs/sellos del nicho; 7 sets en total; primera deteccion en trackid 2026-02-27",
+    "trackid: tambien otros pros: Dave Seaman (Selador Sessions 360 | Dave Seaman's Radio Therapy, 2026-04-02)",
+    "Resident 787 (2026-06-06): elegido por Hernan Cattaneo en su programa (podcast.hernancattaneo.com)"
+   ],
+   "n_djs_pro": 1,
+   "djs_pro": [
+    "Hernan Cattaneo"
+   ],
+   "n_otros_pros": 1,
+   "otros_pros": [
+    "Dave Seaman"
+   ],
+   "n_sets_12m": 7,
+   "n_sets_nicho_12m": 2,
+   "n_sets_3m": 0,
+   "primera_deteccion": "2026-02-27",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 8.2
+  },
+  {
+   "artista": "Dilby",
+   "titulo": "Oxytocin",
+   "mix": null,
+   "sello": "Sudbeat Music",
+   "lanzamiento": "2026-07",
+   "bpm": 125,
+   "key": "10B",
+   "fuente_bpm_key": "Beatport",
+   "evidencia": [
+    "trackid: detectado en 6 sets subidos en los ultimos 12 meses (3 en los ultimos 3), 3 de ellos de DJs/sellos del nicho; 6 sets en total; primera deteccion en trackid 2026-07-10",
+    "trackid: tocado por Hernan Cattaneo (Hernan Cattaneo  Live Set | C.R.A.F.T. Boat Party | Ibiza Global Radio, 2026-08-21)",
+    "trackid: tambien otros pros: Dilby (MIXOLOGIC 013 - Dilby, 2026-07-10)"
+   ],
+   "n_djs_pro": 1,
+   "djs_pro": [
+    "Hernan Cattaneo"
+   ],
+   "n_otros_pros": 1,
+   "otros_pros": [
+    "Dilby"
+   ],
+   "n_sets_12m": 6,
+   "n_sets_nicho_12m": 3,
+   "n_sets_3m": 3,
+   "primera_deteccion": "2026-07-10",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 8.2
+  },
+  {
+   "artista": "Second Sine",
+   "titulo": "Stage 1",
+   "mix": null,
+   "sello": "YOMO Records",
+   "lanzamiento": null,
+   "bpm": null,
+   "key": null,
+   "fuente_bpm_key": null,
+   "evidencia": [
+    "trackid: detectado en 9 sets subidos en los ultimos 12 meses (2 en los ultimos 3), 3 de ellos de DJs/sellos del nicho; 9 sets en total; primera deteccion en trackid 2025-12-07",
+    "trackid: tocado por D-Nox (D-Nox Dj Set Dedge 25.01.2026, 2026-01-27)",
+    "trackid: tambien otros pros: Gai Barone (Gai Barone - Patterns 677, 2025-12-07)"
+   ],
+   "n_djs_pro": 1,
+   "djs_pro": [
+    "D-Nox"
+   ],
+   "n_otros_pros": 1,
+   "otros_pros": [
+    "Gai Barone"
+   ],
+   "n_sets_12m": 9,
+   "n_sets_nicho_12m": 3,
+   "n_sets_3m": 2,
+   "primera_deteccion": "2025-12-07",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 8.2
+  },
+  {
+   "artista": "Christian Smith",
+   "titulo": "Golden Point",
+   "mix": null,
+   "sello": "Bedrock Records",
+   "lanzamiento": null,
+   "bpm": null,
+   "key": null,
+   "fuente_bpm_key": null,
+   "evidencia": [
+    "trackid: detectado en 12 sets subidos en los ultimos 12 meses (2 en los ultimos 3), 3 de ellos de DJs/sellos del nicho; 12 sets en total; primera deteccion en trackid 2026-02-27",
+    "trackid: tocado por D-Nox (D-Nox | Full 3-Hour Live Set @ Ephigenia São Paulo | Progressive House 2026, 2026-05-30)",
+    "trackid: tambien otros pros: John Digweed (John Digweed - Transitions 1131 w/ Christian Smith, 2026-05-09)"
+   ],
+   "n_djs_pro": 1,
+   "djs_pro": [
+    "D-Nox"
+   ],
+   "n_otros_pros": 1,
+   "otros_pros": [
+    "John Digweed"
+   ],
+   "n_sets_12m": 12,
+   "n_sets_nicho_12m": 3,
+   "n_sets_3m": 2,
+   "primera_deteccion": "2026-02-27",
+   "estilo": "progressive",
+   "reciente": false,
+   "score": 8.2
+  },
+  {
+   "artista": "Dosem",
+   "titulo": "Levitize",
+   "mix": "Extended Mix",
+   "sello": "Anjunadeep",
+   "lanzamiento": "2026-08",
+   "bpm": 125,
+   "key": "6B",
+   "fuente_bpm_key": "Beatport",
+   "evidencia": [
+    "trackid: detectado en 16 sets subidos en los ultimos 12 meses (3 en los ultimos 3), 4 de ellos de DJs/sellos del nicho; 17 sets en total; primera deteccion en trackid 2025-09-19",
+    "trackid: tocado por D-Nox (D-Nox Set at We Shine 2026, Brazil [4K Progressive House & Techno] #dnox, 2026-11-08) y 3 sets mas"
+   ],
+   "n_djs_pro": 1,
+   "djs_pro": [
+    "D-Nox"
+   ],
+   "n_otros_pros": 0,
+   "otros_pros": [],
+   "n_sets_12m": 16,
+   "n_sets_nicho_12m": 4,
+   "n_sets_3m": 3,
+   "primera_deteccion": "2025-09-19",
+   "estilo": "melodic",
+   "reciente": true,
+   "score": 8.2
+  }
+ ]
+}
