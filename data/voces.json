@@ -1754,6 +1754,222 @@
       "peso": 0.612,
       "etiqueta": "cantado",
       "medido": "familia_159.py, voces.separar + voces._voz"
+    },
+    "66270346": {
+      "artist": "Noraj Cue, John Woods",
+      "title": "The Youth Substance (Original Mix)",
+      "presencia": 0.003,
+      "peso": 0.002,
+      "etiqueta": "instrumental",
+      "medido": "familia_159.py, voces.separar + voces._voz"
+    },
+    "226428612": {
+      "artist": "Sebastien Leger",
+      "title": "Son of Sun (Original Mix)",
+      "presencia": 0.0,
+      "peso": 0.002,
+      "etiqueta": "instrumental",
+      "medido": "familia_159.py, voces.separar + voces._voz"
+    },
+    "72637273": {
+      "artist": "Lee Burridge, Lost Desert",
+      "title": "Ash & Ember (Extended Mix)",
+      "presencia": 0.54,
+      "peso": 0.104,
+      "etiqueta": "algo de voz",
+      "medido": "familia_159.py, voces.separar + voces._voz"
+    },
+    "127040310": {
+      "artist": "Lost Desert",
+      "title": "Aalam Waahid (Original Mix)",
+      "presencia": 0.187,
+      "peso": 0.055,
+      "etiqueta": "instrumental",
+      "medido": "familia_159.py, voces.separar + voces._voz"
+    },
+    "140988807": {
+      "artist": "Sebastien Leger",
+      "title": "Gaufrette (Original Mix)",
+      "presencia": 0.139,
+      "peso": 0.076,
+      "etiqueta": "instrumental",
+      "medido": "familia_159.py, voces.separar + voces._voz"
+    },
+    "262198258": {
+      "artist": "Nicolas Viana",
+      "title": "Blaze (Original Mix)",
+      "presencia": 0.104,
+      "peso": 0.012,
+      "etiqueta": "instrumental",
+      "medido": "familia_159.py, voces.separar + voces._voz"
+    },
+    "42002227": {
+      "artist": "Artic White",
+      "title": "Futuro Infinito (Extended Mix)",
+      "presencia": 0.0,
+      "peso": 0.001,
+      "etiqueta": "instrumental",
+      "medido": "familia_159.py, voces.separar + voces._voz"
+    },
+    "150493441": {
+      "artist": "PROFF",
+      "title": "Reverie",
+      "presencia": 0.0,
+      "peso": 0.004,
+      "etiqueta": "instrumental",
+      "medido": "familia_159.py, voces.separar + voces._voz"
+    },
+    "128791140": {
+      "artist": "Eli Nissan",
+      "title": "Snow Tiger (Original Mix) ",
+      "presencia": 0.022,
+      "peso": 0.005,
+      "etiqueta": "instrumental",
+      "medido": "familia_159.py, voces.separar + voces._voz"
+    },
+    "235017915": {
+      "artist": "Artic White",
+      "title": "Jungla Safari (Extended Mix)",
+      "presencia": 0.764,
+      "peso": 0.094,
+      "etiqueta": "cantado",
+      "medido": "familia_159.py, voces.separar + voces._voz"
+    },
+    "117375812": {
+      "artist": "Fernando Olaya",
+      "title": "Lost In Marrakesh (Extended Mix) ",
+      "presencia": 0.036,
+      "peso": 0.006,
+      "etiqueta": "instrumental",
+      "medido": "familia_159.py, voces.separar + voces._voz"
+    },
+    "133983297": {
+      "artist": "Sebastien Leger, Lost Miracle",
+      "title": "Mistily (Extended Mix)",
+      "presencia": 0.264,
+      "peso": 0.069,
+      "etiqueta": "instrumental",
+      "medido": "familia_159.py, voces.separar + voces._voz"
+    },
+    "268265765": {
+      "artist": "Roy Rosenfeld",
+      "title": "Skyhook (Original Mix)",
+      "presencia": 0.469,
+      "peso": 0.07,
+      "etiqueta": "algo de voz",
+      "medido": "familia_159.py, voces.separar + voces._voz"
+    },
+    "49087473": {
+      "artist": "Sebastien Leger",
+      "title": "Stevie (Original Mix)",
+      "presencia": 0.73,
+      "peso": 0.215,
+      "etiqueta": "cantado",
+      "medido": "familia_159.py, voces.separar + voces._voz"
+    },
+    "111591551": {
+      "artist": "Lost Desert & Hermanez",
+      "title": "Jinx (Volen Sentir Pure Magic Healing)",
+      "presencia": 0.529,
+      "peso": 0.132,
+      "etiqueta": "algo de voz",
+      "medido": "familia_159.py, voces.separar + voces._voz"
+    },
+    "100255710": {
+      "artist": "Kamilo Sanclemente",
+      "title": "Anagram (Original Mix)",
+      "presencia": 0.173,
+      "peso": 0.15,
+      "etiqueta": "instrumental",
+      "medido": "familia_159.py, voces.separar + voces._voz"
+    },
+    "78722462": {
+      "artist": "DAVI",
+      "title": "Self R3B00T (Original Mix)",
+      "presencia": 0.816,
+      "peso": 0.166,
+      "etiqueta": "cantado",
+      "medido": "familia_159.py, voces.separar + voces._voz"
+    },
+    "140594523": {
+      "artist": "Raw Main",
+      "title": "Acrobat Dreamer (Extended Mix) ",
+      "presencia": 0.543,
+      "peso": 0.085,
+      "etiqueta": "algo de voz",
+      "medido": "familia_159.py, voces.separar + voces._voz"
+    },
+    "13361161": {
+      "artist": "Hermanez",
+      "title": "Twenty Four",
+      "presencia": 0.702,
+      "peso": 0.191,
+      "etiqueta": "cantado",
+      "medido": "familia_159.py, voces.separar + voces._voz"
+    },
+    "219864095": {
+      "artist": "Digital Mess, Astral Base",
+      "title": "Updrafts (Extended Mix)",
+      "presencia": 0.35,
+      "peso": 0.05,
+      "etiqueta": "algo de voz",
+      "medido": "familia_159.py, voces.separar + voces._voz"
+    },
+    "28986214": {
+      "artist": "Roy Rosenfeld",
+      "title": "Toco",
+      "presencia": 0.0,
+      "peso": 0.001,
+      "etiqueta": "instrumental",
+      "medido": "familia_159.py, voces.separar + voces._voz"
+    },
+    "138173268": {
+      "artist": "Double Touch",
+      "title": "Gran Amigo (Original Mix)",
+      "presencia": 0.211,
+      "peso": 0.092,
+      "etiqueta": "instrumental",
+      "medido": "familia_159.py, voces.separar + voces._voz"
+    },
+    "31056601": {
+      "artist": "Nick Warren",
+      "title": "Loveland (Original Mix)",
+      "presencia": 1.0,
+      "peso": 0.275,
+      "etiqueta": "cantado",
+      "medido": "familia_159.py, voces.separar + voces._voz"
+    },
+    "94750243": {
+      "artist": "Sebastien Leger, Roy Rosenfeld, Lost Miracle",
+      "title": "Closer To You (Extended Mix)",
+      "presencia": 0.697,
+      "peso": 0.26,
+      "etiqueta": "cantado",
+      "medido": "familia_159.py, voces.separar + voces._voz"
+    },
+    "160848604": {
+      "artist": "Lost Desert",
+      "title": "When Sun Rises (Volen Sentir Extended Remix)",
+      "presencia": 0.053,
+      "peso": 0.005,
+      "etiqueta": "instrumental",
+      "medido": "familia_159.py, voces.separar + voces._voz"
+    },
+    "42533890": {
+      "artist": "PROFF, Khen, Volen Sentir",
+      "title": "Mirage (Extended Mix)",
+      "presencia": 0.571,
+      "peso": 0.196,
+      "etiqueta": "algo de voz",
+      "medido": "familia_159.py, voces.separar + voces._voz"
+    },
+    "30509667": {
+      "artist": "Andre Moret",
+      "title": "When Silence Wins (Extended Mix)",
+      "presencia": 0.285,
+      "peso": 0.069,
+      "etiqueta": "instrumental",
+      "medido": "familia_159.py, voces.separar + voces._voz"
     }
   },
   "_aviso_pesos_viejos": "Los valores medidos el 2026-09-30 comparaban el stem de voz --del 45% del tema-- contra el archivo original cargado desde los primeros 5 segundos, o sea el estribillo contra la intro. Satori llego a dar 343.9% de peso, que es imposible. Desde el 2026-10-01 se compara contra la SUMA DE LOS CUATRO STEMS, que son del mismo fragmento. Los pesos viejos estan inflados; las etiquetas 'cantado' e 'instrumental' se sostuvieron en los cinco que se remidieron, pero los numeros no son comparables."

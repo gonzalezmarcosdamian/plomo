@@ -9,6 +9,40 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-11-19 (3) — set 164, organic como el 159 para la Session 06 (v1 en Spotify)
+
+"revisemos organic como el 159 hagamos otra session, pero hace research copado de lo que podemos
+descargar, eminencias del genero, y todo."
+
+- **Research.** Queda en `data/research_organic_2026-11.json`: 278 temas, 224 en Muzpa, 66 ya en la
+  biblioteca.
+  - Sale de trackid.net, Lost Miracle Radio 088-099 y el Top 100 Organic de Beatport al 15/11, este
+    via BeatStats y solo de seis sellos.
+  - Eminencias con evidencia: Léger, Burridge, Roy Rosenfeld, Khen, Guy Mantzur, Kamilo, Eli Nissan
+    y Artic White.
+  - Sesgo: trackid tiene pocos sets del género, así que la órbita de Léger, Roy y Khen pesa de más.
+- **Medido antes de proponer.** Se bajaron 34 candidatos de Muzpa a una carpeta aparte, no a
+  Descargas, y se midieron igual que la biblioteca: receta, forma, groove, color y voz más capa
+  melódica con Demucs.
+  - Ocho salen por voz: To The Sun, Giv Me Luv, Tremor, Lying Clouds, Love Tonight, Lake Atitlan,
+    Mirage y Ash & Ember.
+  - Los más tocados de la escena quedan lejos del brillo del 159: Hedonism, Padua, Dubi y Your Vibe.
+- **Selección.** La familia son los 17 del 159, con el núcleo que el DJ nombró ("aura don don
+  pachi, omira") pesando el doble.
+  - Fuera todo lo que pidió cambiar en el 159: es el mismo sonido.
+  - Selección y orden a la vez: rueda de a 1, BPM de a 2, groove contra 1.25.
+- **v1.** 17 temas, 7 de ellos nuevos de Muzpa, unos 124 min de archivos; el salto de densidad
+  mediano da 0.5.
+  - Spotify: https://open.spotify.com/playlist/5YjmzI2WQfWKosW3OjVQMl. Guarana, Ramses y Rosea (el
+    remix de D-Nox y Kamilo) están en edit corto porque no hay otra versión.
+  - Criterio y números en `data/set_configs/164_organic_session06.json`.
+- **Pendiente.** Nada aprobado.
+  - Rekordbox y la importación de los 7 nuevos se hacen recién al cerrar la lista.
+  - Si se pierde el scratchpad, los nuevos se vuelven a bajar por `muzpa_id`, que está en el
+    borrador.
+
+---
+
 ## 2026-11-19 (2) — 163 v2: Grey Area, orden de intensidad como lo toca el DJ
 
 "grey area suma tambien, llevalo en orden de intensidad y sostener el groove, repasalo."
