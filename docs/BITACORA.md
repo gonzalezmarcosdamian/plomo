@@ -9,6 +9,24 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-11-19 (4) — los nuevos del research organic, todos en una lista de Spotify
+
+"haceme todos los nuevos en spoty."
+
+- **Lista.** "[POOL] Organic nuevos · research 2026-11-19"
+  (`3UeyjQ6ExzrWmdW3RJUs1n`, guardada como `spotify_pool` en `data/research_organic_2026-11.json`).
+  - Tiene 175 de los 212 temas del research que no están en la biblioteca; 156 de esos se bajan de
+    Muzpa.
+  - Orden: organic primero, después organic deep, progressive, sin clasificar y melodic/afro. Dentro
+    de cada grupo van por score, o sea por quién lo toca hoy.
+  - Cada tema del research lleva su `spotify_uri`; `null` es que no está o que el match era malo.
+- **Matches malos sacados a mano.** Spotify devolvió 16 temas equivocados con el mismo nombre o
+  parecido. Casi todos eran IDs sin editar de trackid, de Léger sobre todo (Ouvéa y Someday daban
+  Omira, Polarized daba As I Lay Dying).
+  - Electric Litany - Reciprocate encontró el original y no el remix de Roy: el buscador no reconoce
+    "RMX" como remix.
+  - Quedan 37 sin lista, en su mayoría IDs que no salieron a la venta.
+
 ## 2026-11-19 (3) — set 164, organic como el 159 para la Session 06 (v1 en Spotify)
 
 "revisemos organic como el 159 hagamos otra session, pero hace research copado de lo que podemos

@@ -341,7 +341,8 @@
    "muzpa_bpm": 122,
    "muzpa_key": "G",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:3pvtaaCvC4geNb1LFScdvU"
   },
   {
    "artista": "Guy Mantzur",
@@ -417,7 +418,8 @@
    "muzpa_bpm": 123,
    "muzpa_key": "Gm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:2gugGvmYWcJymjOdPM6PXZ"
   },
   {
    "artista": "Guy Gerber",
@@ -492,7 +494,8 @@
    "muzpa_bpm": 122,
    "muzpa_key": "Fm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:2oiRIs90uTstvR65HBsSdH"
   },
   {
    "artista": "Brunello, Connan",
@@ -528,7 +531,8 @@
    "muzpa_bpm": 127,
    "muzpa_key": "Bm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:4nCO6fJEjqZv7OJzV7LBEd"
   },
   {
    "artista": "Khen",
@@ -564,7 +568,8 @@
    "muzpa_bpm": 123,
    "muzpa_key": "Dm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:4ynZI78GIVCvObT8cqRWJV"
   },
   {
    "artista": "Khen",
@@ -674,7 +679,8 @@
    "muzpa_bpm": 122,
    "muzpa_key": "Gm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:2XUIESUG1LwuTbgqqfFtKK"
   },
   {
    "artista": "Lavie Au Soleil, Oreiente",
@@ -713,7 +719,8 @@
    "muzpa_bpm": 120,
    "muzpa_key": "Dm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:6B8dO1CEAIO7x1yPdDYu3B"
   },
   {
    "artista": "Kamilo Sanclemente",
@@ -824,7 +831,8 @@
    "muzpa_bpm": 120,
    "muzpa_key": "Am",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:2LABRbNpQWBpzG9frhJEOG"
   },
   {
    "artista": "Sébastien Léger, Lost Miracle",
@@ -859,7 +867,8 @@
    "muzpa_bpm": 121,
    "muzpa_key": "Gb",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:6G9jS3T3tiPFNBdSpVDpWY"
   },
   {
    "artista": "Notre Dame",
@@ -896,7 +905,8 @@
    "muzpa_bpm": 124,
    "muzpa_key": "Em",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:1Re64v11j6NhuJG9LAEiGR"
   },
   {
    "artista": "Dilby",
@@ -967,7 +977,8 @@
    "muzpa_bpm": 124,
    "muzpa_key": "Bbm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:1fyxlwH9VTDfUyuuxJr7JB"
   },
   {
    "artista": "Emanuel Satie",
@@ -1004,7 +1015,8 @@
    "muzpa_bpm": 127,
    "muzpa_key": "Dm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:1IPrjsTNfq2sMuMrDuiGBP"
   },
   {
    "artista": "Guy Mantzur, Khen",
@@ -1112,7 +1124,8 @@
    "muzpa_bpm": 122,
    "muzpa_key": "Gbm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:4pVFroUSyX75GbiQkkk0Zl"
   },
   {
    "artista": "Sam Shure",
@@ -1149,7 +1162,8 @@
    "muzpa_bpm": 125,
    "muzpa_key": "Em",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:4O0XsCmf5dQLgq8htoq2oD"
   },
   {
    "artista": "Tonaco",
@@ -1220,7 +1234,8 @@
    "muzpa_bpm": 122,
    "muzpa_key": "Am",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:62rCsX7xWzbgAQYgiIXYe5"
   },
   {
    "artista": "Dulus",
@@ -1254,7 +1269,8 @@
    "muzpa_bpm": 123,
    "muzpa_key": "Gm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:36YiqV8vqt1I9aKSmS4ekm"
   },
   {
    "artista": "Mita Gami",
@@ -1322,7 +1338,8 @@
    "muzpa_bpm": 123,
    "muzpa_key": "F",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:7AGt3PTtl9hJ4zwvLXjM6z"
   },
   {
    "artista": "Selim Sivade",
@@ -1360,7 +1377,8 @@
    "muzpa_bpm": 128,
    "muzpa_key": "Gm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:7IcMlCKNG7Zoja40uJiokW"
   },
   {
    "artista": "Made By Pete",
@@ -1398,7 +1416,8 @@
    "muzpa_bpm": 121,
    "muzpa_key": "Fm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:3aD9Pf7t8aCgQVCwckeJcw"
   },
   {
    "artista": "Kasper Koman",
@@ -1432,7 +1451,8 @@
    "muzpa_bpm": 122,
    "muzpa_key": "F",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:1lqil9aRHRTuoadZgSWV1b"
   },
   {
    "artista": "Lb Honne",
@@ -1466,7 +1486,8 @@
    "muzpa_bpm": 125,
    "muzpa_key": "Dm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:4AuglUcavMMM0Ylidd1WCz"
   },
   {
    "artista": "Roy Rosenfeld",
@@ -1500,7 +1521,8 @@
    "muzpa_bpm": 120,
    "muzpa_key": "Gm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:7kp6R6nHkTeWP9hEt0FeLH"
   },
   {
    "artista": "Yuvee",
@@ -1534,7 +1556,8 @@
    "muzpa_bpm": 122,
    "muzpa_key": "Gm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:1WEgNXF1ddKDQ7NGw1KaXN"
   },
   {
    "artista": "D-Nox",
@@ -1573,7 +1596,8 @@
    "muzpa_bpm": 124,
    "muzpa_key": "Abm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:5bOoRLgZvjw1jkvyrH7jM9"
   },
   {
    "artista": "DAVI",
@@ -1678,7 +1702,8 @@
    "muzpa_bpm": 123,
    "muzpa_key": "Gm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:1wgeQJocNK5sd1dCPY6zwN"
   },
   {
    "artista": "Mara Lakour",
@@ -1712,7 +1737,8 @@
    "muzpa_bpm": 127,
    "muzpa_key": "F#m",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:05wWJnmXSR2QTNZZDFjG1g"
   },
   {
    "artista": "EMPHI",
@@ -1746,7 +1772,8 @@
    "muzpa_bpm": 122,
    "muzpa_key": "Am",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:6Ejd34cHyu5eChN7fap0VZ"
   },
   {
    "artista": "Fedo",
@@ -1780,7 +1807,8 @@
    "muzpa_bpm": 126,
    "muzpa_key": "Bbm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:1YATRlImG1ZAWb6dnTXWs8"
   },
   {
    "artista": "EMPHI",
@@ -1814,7 +1842,8 @@
    "muzpa_bpm": 120,
    "muzpa_key": "Fm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:50nWHbxw9qtiW6TINbvmN5"
   },
   {
    "artista": "Roy Rosenfeld",
@@ -1849,7 +1878,8 @@
    "muzpa_key": null,
    "en_biblioteca": false,
    "content_id": null,
-   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['Wave.bsh - Hello (Extended Mix)']"
+   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['Wave.bsh - Hello (Extended Mix)']",
+   "spotify_uri": "spotify:track:638VJmYYaoTBK66xCLyHnB"
   },
   {
    "artista": "Greg Ochman",
@@ -1883,7 +1913,8 @@
    "muzpa_bpm": 123,
    "muzpa_key": "Dm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:0cwYgu5Ahe1r5KHu5k34Wv"
   },
   {
    "artista": "Guy J",
@@ -1952,7 +1983,8 @@
    "muzpa_key": null,
    "en_biblioteca": false,
    "content_id": null,
-   "muzpa_no_encontrado": "sin resultados"
+   "muzpa_no_encontrado": "sin resultados",
+   "spotify_uri": "spotify:track:0WkQSi9M7PZ8TVnj1o47Ud"
   },
   {
    "artista": "Chaim",
@@ -2021,7 +2053,8 @@
    "muzpa_bpm": 123,
    "muzpa_key": "Fm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:5Cf3iUDlvjsayl8UIHfIsi"
   },
   {
    "artista": "Last Pines",
@@ -2055,7 +2088,8 @@
    "muzpa_bpm": 126,
    "muzpa_key": "Fm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:0AiVuOaDsQwQXqTE2I4mk0"
   },
   {
    "artista": "VIZARE, Viken Arman, Cesar Merveille",
@@ -2089,7 +2123,8 @@
    "muzpa_bpm": 127,
    "muzpa_key": "Cm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:62FxhiJPJnRrPsdO4xciVF"
   },
   {
    "artista": "Eli Nissan",
@@ -2123,7 +2158,8 @@
    "muzpa_bpm": 122,
    "muzpa_key": "G",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:4DI3KO3iU4zbI1ZBpTDX2j"
   },
   {
    "artista": "Maze 28",
@@ -2191,7 +2227,8 @@
    "muzpa_bpm": 122,
    "muzpa_key": "Fm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:5cNsskCokNJcmktPX25REd"
   },
   {
    "artista": "ASKAR, Pippi Ciez",
@@ -2226,7 +2263,8 @@
    "muzpa_bpm": 120,
    "muzpa_key": "Cm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:5k8fdJgI9uRWURoBdxZSy8"
   },
   {
    "artista": "Axel Boman",
@@ -2261,7 +2299,8 @@
    "muzpa_bpm": null,
    "muzpa_key": null,
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:5jReC6fW8O2CEsPiLTa6vF"
   },
   {
    "artista": "Kamilo Sanclemente, Mauro Aguirre",
@@ -2367,7 +2406,8 @@
    "muzpa_bpm": null,
    "muzpa_key": "Amin",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:31EZ1Y4xi3P7Jshazs7jSh"
   },
   {
    "artista": "Silat Beksi, Fedo",
@@ -2401,7 +2441,8 @@
    "muzpa_bpm": 127,
    "muzpa_key": "Em",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:2qTfJT6PegZtYKvzt4I7J2"
   },
   {
    "artista": "Nandu",
@@ -2436,7 +2477,8 @@
    "muzpa_bpm": 124,
    "muzpa_key": "Fm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:1BqxSsZ3ZcA2UJMvLkSOXw"
   },
   {
    "artista": "Konvex (FR), Meloko, Garla",
@@ -2471,7 +2513,8 @@
    "muzpa_bpm": 124,
    "muzpa_key": "Em",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:2t7OYbIy8VAKophB8wJpN3"
   },
   {
    "artista": "DJ Koze",
@@ -2507,7 +2550,8 @@
    "muzpa_bpm": 120,
    "muzpa_key": "Gbm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:6Z4AJ6GVRjdjmbm4TK1Wca"
   },
   {
    "artista": "OMRI.",
@@ -2542,7 +2586,8 @@
    "muzpa_bpm": 128,
    "muzpa_key": "Am",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:0bc2eo4im4AUnYgE2Kdl9A"
   },
   {
    "artista": "Sébastien Léger",
@@ -2576,7 +2621,8 @@
    "muzpa_bpm": 123,
    "muzpa_key": "Em",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:6L36eXDileu2hRm3jgmCac"
   },
   {
    "artista": "AYYBO, Discip",
@@ -2611,7 +2657,8 @@
    "muzpa_bpm": 128,
    "muzpa_key": "Cm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:6cJwVvwYpMg8PlQpJY5RwS"
   },
   {
    "artista": "Khen",
@@ -2647,7 +2694,8 @@
    "muzpa_key": null,
    "en_biblioteca": false,
    "content_id": null,
-   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['Khen - Closing Doors', 'Khen - Burgundy', 'Khen - Closing Doors']"
+   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['Khen - Closing Doors', 'Khen - Burgundy', 'Khen - Closing Doors']",
+   "spotify_uri": "spotify:track:4HeuDriObrxb8mH1v2IgY9"
   },
   {
    "artista": "Khen",
@@ -2717,7 +2765,8 @@
    "muzpa_bpm": 123,
    "muzpa_key": "Dm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:6NSXJ96dk2c0y8LhAjv62p"
   },
   {
    "artista": "Lost Desert",
@@ -2787,7 +2836,8 @@
    "muzpa_bpm": 122,
    "muzpa_key": "Cm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:31yljlcH1pEm4Dz85D1KGC"
   },
   {
    "artista": "Dabeat",
@@ -2822,7 +2872,8 @@
    "muzpa_bpm": 123,
    "muzpa_key": "Fm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:6pkCCmKCOXpzDebyEtk5b8"
   },
   {
    "artista": "Kamilo Sanclemente",
@@ -2929,7 +2980,8 @@
    "muzpa_bpm": 124,
    "muzpa_key": "Cm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:7p3pgdwvXi87U1mJKi5dF5"
   },
   {
    "artista": "Sébastien Léger",
@@ -2962,7 +3014,8 @@
    "muzpa_bpm": 122,
    "muzpa_key": "Em",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:7bGrUcBFuNiE5YnlAniGds"
   },
   {
    "artista": "Brunello",
@@ -2998,7 +3051,8 @@
    "muzpa_bpm": 127,
    "muzpa_key": "Em",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:6XRk6rd9IhdtVfQd45JFdi"
   },
   {
    "artista": "Alex Wann",
@@ -3032,7 +3086,8 @@
    "muzpa_bpm": 123,
    "muzpa_key": "Cm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:09KxvuPZO0d6gxbkK9cE4j"
   },
   {
    "artista": "Peace Control",
@@ -3067,7 +3122,8 @@
    "muzpa_bpm": 125,
    "muzpa_key": "Am",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:1GgtTDKzi1rX4ojXqddLNr"
   },
   {
    "artista": "Bedouin",
@@ -3103,7 +3159,8 @@
    "muzpa_key": null,
    "en_biblioteca": false,
    "content_id": null,
-   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['Sweely - A1 Take One VINYL ONLY ', 'Sweely - B1 One Or Another VINYL ONLY ', 'Sweely - B2 Deep In Rythms VINYL ONLY ']"
+   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['Sweely - A1 Take One VINYL ONLY ', 'Sweely - B1 One Or Another VINYL ONLY ', 'Sweely - B2 Deep In Rythms VINYL ONLY ']",
+   "spotify_uri": "spotify:track:3eEdbkAYt1mYKDoHYzc4Ig"
   },
   {
    "artista": "Malikk",
@@ -3138,7 +3195,8 @@
    "muzpa_bpm": 127,
    "muzpa_key": "F#m",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:4B7wsdebcRiiTo5mmaW0xm"
   },
   {
    "artista": "Rooléh",
@@ -3172,7 +3230,8 @@
    "muzpa_bpm": 128,
    "muzpa_key": "Dbm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:03JFIC1mWhGPewQu08Sf46"
   },
   {
    "artista": "Notre Dame",
@@ -3206,7 +3265,8 @@
    "muzpa_bpm": 124,
    "muzpa_key": "Abm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:55CHDLmvvmU1WPKuHDYsFf"
   },
   {
    "artista": "Khen",
@@ -3380,7 +3440,8 @@
    "muzpa_bpm": 122,
    "muzpa_key": "Em",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:2GJSK2ggez2UR2fM8D3Wzj"
   },
   {
    "artista": "Sebastien Leger, Lost Miracle",
@@ -3448,7 +3509,8 @@
    "muzpa_bpm": 126,
    "muzpa_key": "Gm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:36jW2q55mtkvBC32pNGnEn"
   },
   {
    "artista": "JNJS",
@@ -3484,7 +3546,8 @@
    "muzpa_key": null,
    "en_biblioteca": false,
    "content_id": null,
-   "muzpa_no_encontrado": "sin resultados"
+   "muzpa_no_encontrado": "sin resultados",
+   "spotify_uri": "spotify:track:0Yd0qn4CnuSavwd8adDTQw"
   },
   {
    "artista": "Roy Rosenfeld",
@@ -3520,7 +3583,8 @@
    "muzpa_key": null,
    "en_biblioteca": false,
    "content_id": null,
-   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['Roy Rosenfeld - Hello (Extended)', 'Roy Rosenfeld - Forgotten (Extended)', 'Roy Rosenfeld - Hello (Extended)']"
+   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['Roy Rosenfeld - Hello (Extended)', 'Roy Rosenfeld - Forgotten (Extended)', 'Roy Rosenfeld - Hello (Extended)']",
+   "spotify_uri": "spotify:track:3VFqfvfMy72bf6F5S5GWeP"
   },
   {
    "artista": "Guy Mantzur, Kamilo Sanclemente",
@@ -3588,7 +3652,8 @@
    "muzpa_bpm": 114,
    "muzpa_key": "F#",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:08gMEJa6fEWjoI16gY9SrE"
   },
   {
    "artista": "Victor Aguero, Lee Onel, Christopher Rod",
@@ -3623,7 +3688,8 @@
    "muzpa_bpm": 125,
    "muzpa_key": "F#m",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:7gA5ZNRjJYBS8bAQkdQRiU"
   },
   {
    "artista": "Nicolas Viana",
@@ -3658,7 +3724,8 @@
    "muzpa_bpm": 122,
    "muzpa_key": "Gm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:167PdiMPxixL7ODfoUakaZ"
   },
   {
    "artista": "Kamilo Sanclemente",
@@ -3728,7 +3795,8 @@
    "muzpa_bpm": 123,
    "muzpa_key": "Dm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:6xPmOd3XTd11KT6geBaVMV"
   },
   {
    "artista": "The Good Men",
@@ -3763,7 +3831,8 @@
    "muzpa_bpm": 124,
    "muzpa_key": "F#m",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:51hFuz0vN2FWCaxwRMPqaA"
   },
   {
    "artista": "D-SHIFT",
@@ -3833,7 +3902,8 @@
    "muzpa_bpm": 123,
    "muzpa_key": "Cm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:4TrJ26masmo5masTy8qWKe"
   },
   {
    "artista": "Marc Houle",
@@ -3869,7 +3939,8 @@
    "muzpa_key": null,
    "en_biblioteca": false,
    "content_id": null,
-   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['Marc Houle - Borrowed Gear (Joris Voorn Remix)', 'Marc Houle - Borrowed Gear (Joris Voorn Remix)', 'Marc Houle - Borrowed Gear (Joris Voorn Remix)']"
+   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['Marc Houle - Borrowed Gear (Joris Voorn Remix)', 'Marc Houle - Borrowed Gear (Joris Voorn Remix)', 'Marc Houle - Borrowed Gear (Joris Voorn Remix)']",
+   "spotify_uri": "spotify:track:1FtmUdzco0akVCLf4qu6Uu"
   },
   {
    "artista": "MARIANO MELLINO",
@@ -3904,7 +3975,8 @@
    "muzpa_bpm": 123,
    "muzpa_key": "B",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:0CP9Yz6jFCQerFVXeyWsyv"
   },
   {
    "artista": "Amtrac",
@@ -3939,7 +4011,8 @@
    "muzpa_bpm": 125,
    "muzpa_key": "Fm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:2sbnC18l99P4oGS3bQapKI"
   },
   {
    "artista": "Gonçalo",
@@ -3974,7 +4047,8 @@
    "muzpa_bpm": 122,
    "muzpa_key": "Dm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:3oYbBLnGacIsnXOmlCVyIE"
   },
   {
    "artista": "Sébastien Léger, Lost Miracle",
@@ -4114,7 +4188,8 @@
    "muzpa_bpm": 124,
    "muzpa_key": "F#m",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:373jNR8NgtkzgsCsR7rmWP"
   },
   {
    "artista": "&ME, Rampa, Adam Port, Sevdaliza, Keinemusik",
@@ -4146,7 +4221,8 @@
    "muzpa_bpm": 120,
    "muzpa_key": "Ebm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:6brXmrMbY4TdC6vQTxyLNW"
   },
   {
    "artista": "Romain Dary",
@@ -4214,7 +4290,8 @@
    "muzpa_bpm": 128,
    "muzpa_key": "Gm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:5Qizlw34GcAayL5dlXrCjq"
   },
   {
    "artista": "OMRI.",
@@ -4248,7 +4325,8 @@
    "muzpa_bpm": 124,
    "muzpa_key": "Dbm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:7o3jM57QPtAg6kKnPccUoi"
   },
   {
    "artista": "Max Styler, Deomid",
@@ -4314,7 +4392,8 @@
    "muzpa_bpm": 124,
    "muzpa_key": "Cm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:6cwFDG3zFru9eCZgqMLAx3"
   },
   {
    "artista": "Lee Burridge",
@@ -4381,7 +4460,8 @@
    "muzpa_bpm": 130,
    "muzpa_key": "Am",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:15HHFfltYQLrQ54KnOuqi8"
   },
   {
    "artista": "Lee Burridge",
@@ -4414,7 +4494,8 @@
    "muzpa_bpm": 125,
    "muzpa_key": "Fm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:2uzszmTjPtppaAY79sFnqz"
   },
   {
    "artista": "Rafael",
@@ -4446,7 +4527,8 @@
    "muzpa_bpm": 124,
    "muzpa_key": "Dbm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:5JTrMnHjrIGuMw7J8SjyfZ"
   },
   {
    "artista": "Chico Rose (NL)",
@@ -4478,7 +4560,8 @@
    "muzpa_bpm": 129,
    "muzpa_key": "Fm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:21MLXf9dmt0bJpFQjeK7kK"
   },
   {
    "artista": "Reboot",
@@ -4512,7 +4595,8 @@
    "muzpa_bpm": 127,
    "muzpa_key": "Bm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:11yGoO3yHVQMSaZNJvwoFT"
   },
   {
    "artista": "Artic White",
@@ -4545,7 +4629,8 @@
    "muzpa_bpm": 123,
    "muzpa_key": "Abm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:3JDIeSSOERJrWgumbYzHG0"
   },
   {
    "artista": "MAXI MERAKI",
@@ -4579,7 +4664,8 @@
    "muzpa_bpm": 124,
    "muzpa_key": "Gm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:2F4WqK0TwnZVGjNivsOF3m"
   },
   {
    "artista": "Anton Ishutin",
@@ -4611,7 +4697,8 @@
    "muzpa_bpm": 124,
    "muzpa_key": "B",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:4bUfiPQSHbIoyb72VEVRIh"
   },
   {
    "artista": "Khen",
@@ -4676,7 +4763,8 @@
    "muzpa_bpm": 121,
    "muzpa_key": "Bb",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:4Rj0eW2ctHoMCeWJF4J9Gk"
   },
   {
    "artista": "Sainte Vie",
@@ -4710,7 +4798,8 @@
    "muzpa_bpm": 124,
    "muzpa_key": "Abm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:3bWGWA6EGpZKKfO10nTjxD"
   },
   {
    "artista": "DSF",
@@ -4742,7 +4831,8 @@
    "muzpa_bpm": 123,
    "muzpa_key": "C",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:0sw9kIhiTFpjjv7ajvFtIp"
   },
   {
    "artista": "HAFT",
@@ -4774,7 +4864,8 @@
    "muzpa_bpm": 124,
    "muzpa_key": "Gm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:3i5p13NpYt2wHtlsNfrGPu"
   },
   {
    "artista": "N-You-Up",
@@ -4807,7 +4898,8 @@
    "muzpa_key": null,
    "en_biblioteca": false,
    "content_id": null,
-   "muzpa_no_encontrado": "sin resultados"
+   "muzpa_no_encontrado": "sin resultados",
+   "spotify_uri": "spotify:track:2KWHivmiCVws2zWzA1SOlA"
   },
   {
    "artista": "Mike Rish",
@@ -4910,7 +5002,8 @@
    "muzpa_key": null,
    "en_biblioteca": false,
    "content_id": null,
-   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['Jay de Lys - Wild & Free (Original Mix)', 'Jay de Lys - Can’t Get Enough (Original Mix)', 'AJ Christou, Amal Nemer - Wild Mind (feat. Amal Nemer Original Mix)']"
+   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['Jay de Lys - Wild & Free (Original Mix)', 'Jay de Lys - Can’t Get Enough (Original Mix)', 'AJ Christou, Amal Nemer - Wild Mind (feat. Amal Nemer Original Mix)']",
+   "spotify_uri": "spotify:track:6Cm9NnEHrlNxPp8Iz2Lj7A"
   },
   {
    "artista": "Osunlade",
@@ -4945,7 +5038,8 @@
    "muzpa_key": null,
    "en_biblioteca": false,
    "content_id": null,
-   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['Stan Kolev & Aaron Suiss - Envision', \"Adam Pits, Space Cadets & Lisene - Warp Drive (Rudolf C's Psychedelic Envisionment)\", 'D Stone - Envision (Extended Mix)']"
+   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['Stan Kolev & Aaron Suiss - Envision', \"Adam Pits, Space Cadets & Lisene - Warp Drive (Rudolf C's Psychedelic Envisionment)\", 'D Stone - Envision (Extended Mix)']",
+   "spotify_uri": "spotify:track:7IXVjnFnFsGQ21qBV3Uo1T"
   },
   {
    "artista": "Nic Fanciulli",
@@ -4977,7 +5071,8 @@
    "muzpa_bpm": 127,
    "muzpa_key": "Em",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:4fJJtvWluwjFBWbPGmkgk3"
   },
   {
    "artista": "Artic White",
@@ -5044,7 +5139,8 @@
    "muzpa_bpm": 122,
    "muzpa_key": "Cm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:4tysectid6a19spBdhAm2D"
   },
   {
    "artista": "Supernova",
@@ -5078,7 +5174,8 @@
    "muzpa_bpm": 131,
    "muzpa_key": "Fm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:2YokWSBuVeZc38LKPs2yDM"
   },
   {
    "artista": "Booka Shade",
@@ -5110,7 +5207,8 @@
    "muzpa_bpm": 128,
    "muzpa_key": "B",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:6AXsoc1RFKAIOh456wtjls"
   },
   {
    "artista": "16BL, Nour",
@@ -5177,7 +5275,8 @@
    "content_id": null,
    "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['Celeste - Stop This Flame (VINCCI & Murotani Remix)', 'ANII, Celeste (FR), Andrea On off Music - Titanium (Extended Mix)', 'Adele - Set Fire To The Rain (Celeste VIP Edit)']",
    "voz": true,
-   "voz_fuente": "el credito dice 'feat. Nikki Lore' (cantante invitado)"
+   "voz_fuente": "el credito dice 'feat. Nikki Lore' (cantante invitado)",
+   "spotify_uri": "spotify:track:1HxVZjCj8JYKRylurrAG0Q"
   },
   {
    "artista": "mredrollo",
@@ -5306,7 +5405,8 @@
    "muzpa_bpm": 122,
    "muzpa_key": "Bm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:0cMI1KywzvWCGLe3Ij0Bsh"
   },
   {
    "artista": "Motip White, Schlepp Geist",
@@ -5338,7 +5438,8 @@
    "muzpa_bpm": 122,
    "muzpa_key": "F",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:2n53GgM3pTIl0uJsvEMzvi"
   },
   {
    "artista": "Kamilo Sanclemente",
@@ -5373,7 +5474,8 @@
    "content_id": null,
    "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['Dabeat, Kamilo Sanclemente - Seriously (Original Mix)', 'Juan Pablo Torrez, Kamilo Sanclemente - Ghost Train (Original Mix)', 'Guy Mantzur - Blackout Station (Original Mix)']",
    "voz": true,
-   "voz_fuente": "el credito dice 'feat. DaBeat' (cantante invitado)"
+   "voz_fuente": "el credito dice 'feat. DaBeat' (cantante invitado)",
+   "spotify_uri": "spotify:track:3nijcIH7jYpaDgSn38ijxe"
   },
   {
    "artista": "Dorian Craft",
@@ -5405,7 +5507,8 @@
    "muzpa_bpm": 122,
    "muzpa_key": "Abm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:56HdoMHLdDaRC4GCpN2fDx"
   },
   {
    "artista": "Betical",
@@ -5437,7 +5540,8 @@
    "muzpa_bpm": 122,
    "muzpa_key": "Em",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:78meGCiKB1nIzkfz7zm37u"
   },
   {
    "artista": "鈴木　良雄",
@@ -5470,7 +5574,8 @@
    "muzpa_key": null,
    "en_biblioteca": false,
    "content_id": null,
-   "muzpa_no_encontrado": "sin resultados"
+   "muzpa_no_encontrado": "sin resultados",
+   "spotify_uri": null
   },
   {
    "artista": "Kyle Walker",
@@ -5502,7 +5607,8 @@
    "muzpa_bpm": 128,
    "muzpa_key": "Gm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:1DeLIV2cLiRS0vxdEdXcdA"
   },
   {
    "artista": "Adam Ten, Rafael",
@@ -5566,7 +5672,8 @@
    "muzpa_bpm": 127,
    "muzpa_key": "Dbm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:1hhmi4I1FE3Nrm5qYJPfMC"
   },
   {
    "artista": "Didier Sinclair",
@@ -5598,7 +5705,8 @@
    "muzpa_bpm": 125,
    "muzpa_key": "Ebm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:2sZ3D4IIiGIoCo1hOx1gyd"
   },
   {
    "artista": "WhoMadeWho, Tripolism",
@@ -5632,7 +5740,8 @@
    "muzpa_bpm": 125,
    "muzpa_key": "Em",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:0GxkWCaowNJxbaCdrcAPFe"
   },
   {
    "artista": "AIKON",
@@ -5666,7 +5775,8 @@
    "muzpa_bpm": 122,
    "muzpa_key": "Ebm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:36kbTSh2gZMe2zaD4its1x"
   },
   {
    "artista": "Mylo, Miami Sound Machine",
@@ -5699,7 +5809,8 @@
    "muzpa_key": null,
    "en_biblioteca": false,
    "content_id": null,
-   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['Julian The Angel - Doctor Pressure (Original Mix)', 'Julian The Angel - Doctor Pressure (Original Mix)', 'Jape, DnB Doctor - Bassline Pressure (Original Mix)']"
+   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['Julian The Angel - Doctor Pressure (Original Mix)', 'Julian The Angel - Doctor Pressure (Original Mix)', 'Jape, DnB Doctor - Bassline Pressure (Original Mix)']",
+   "spotify_uri": null
   },
   {
    "artista": "Luke Alessi",
@@ -5731,7 +5842,8 @@
    "muzpa_bpm": 126,
    "muzpa_key": "Gm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:6w9hBIcFDUMb9Q0oSpVybl"
   },
   {
    "artista": "Arodes & Ewerseen",
@@ -5763,7 +5875,8 @@
    "muzpa_bpm": 123,
    "muzpa_key": "F#m",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:2P47oSY4wOA04R35miFEnn"
   },
   {
    "artista": "Radio Slave",
@@ -5795,7 +5908,8 @@
    "muzpa_bpm": 128,
    "muzpa_key": "Bbm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": null
   },
   {
    "artista": "Sébastien Léger, Roy Rosenfeld, Lost Miracle",
@@ -5862,7 +5976,8 @@
    "muzpa_key": null,
    "en_biblioteca": false,
    "content_id": null,
-   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['Planet Funk & Makebo - Chase the Sun (Makebo Remix - Extended Mix)', 'Planet Funk & Makebo - Chase the Sun (Makebo Remix)', 'Planet Funk - Chase The Sun (LAWZ Remix)']"
+   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['Planet Funk & Makebo - Chase the Sun (Makebo Remix - Extended Mix)', 'Planet Funk & Makebo - Chase the Sun (Makebo Remix)', 'Planet Funk - Chase The Sun (LAWZ Remix)']",
+   "spotify_uri": "spotify:track:59NiB53LKACMEXxcynTdwO"
   },
   {
    "artista": "Pavel Petrov",
@@ -5894,7 +6009,8 @@
    "muzpa_bpm": 127,
    "muzpa_key": "Fm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:0kNti1HDMWQcgHNB57bW9e"
   },
   {
    "artista": "Audiense",
@@ -5926,7 +6042,8 @@
    "muzpa_bpm": 122,
    "muzpa_key": "Gm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:2vFGjiMfJUl4ze2KLTQ64F"
   },
   {
    "artista": "Barbatuques",
@@ -5958,7 +6075,8 @@
    "muzpa_bpm": 125,
    "muzpa_key": "Dm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:5MVySO0P7Jmw7gCmyxQdRH"
   },
   {
    "artista": "Makebo",
@@ -6024,7 +6142,8 @@
    "muzpa_bpm": 125,
    "muzpa_key": "Dm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:64Uu2COo1lRo9eJx1ZxUyb"
   },
   {
    "artista": "Alar & Aga Boryn",
@@ -6056,7 +6175,8 @@
    "muzpa_bpm": 122,
    "muzpa_key": "G",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:5cFsZdJPl7C0Yh4vT0tMnG"
   },
   {
    "artista": "Phillosopher",
@@ -6088,7 +6208,8 @@
    "muzpa_bpm": 121,
    "muzpa_key": "Bm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:70Q56OTgpXNHpq9x9SQ6vg"
   },
   {
    "artista": "Julius Strieder",
@@ -6120,7 +6241,8 @@
    "muzpa_bpm": 128,
    "muzpa_key": "Abm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:5Siiw9wS2APhw4f35FDrw3"
   },
   {
    "artista": "Mike Rish",
@@ -6155,7 +6277,8 @@
    "muzpa_bpm": 122,
    "muzpa_key": "Ebm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:7GEMsI0ai4ILWKRNoD0uDa"
   },
   {
    "artista": "Facundo Navarro",
@@ -6190,7 +6313,8 @@
    "muzpa_bpm": 123,
    "muzpa_key": "C",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:5DkYrZkJeI4lcIBSngq7Xu"
   },
   {
    "artista": "Sébastien Léger",
@@ -6223,7 +6347,8 @@
    "muzpa_bpm": 121,
    "muzpa_key": "Fm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:6uT04Tb9jcSytcNcS2fSgH"
   },
   {
    "artista": "Artic White",
@@ -6319,7 +6444,8 @@
    "muzpa_bpm": 122,
    "muzpa_key": "Gm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:3ApdeUIGmpkYsC8WwNaW9u"
   },
   {
    "artista": "Shahin Shantiaei",
@@ -6351,7 +6477,8 @@
    "muzpa_bpm": 123,
    "muzpa_key": "Cm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:3lu4quCTQXdCyntPrLHYbe"
   },
   {
    "artista": "Dulus",
@@ -6384,7 +6511,8 @@
    "muzpa_bpm": 123,
    "muzpa_key": "F#m",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:1SQTnQiRwDEu1R5E63w5k5"
   },
   {
    "artista": "Artic White",
@@ -6448,7 +6576,8 @@
    "muzpa_bpm": 124,
    "muzpa_key": "Gm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:6pKPM3TJrYlf2Mgoe1ZhCg"
   },
   {
    "artista": "Makebo",
@@ -6480,7 +6609,8 @@
    "muzpa_bpm": 122,
    "muzpa_key": "Cm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:4AnuZk7q8PVK2lwzM9j6hD"
   },
   {
    "artista": "Dulus",
@@ -6512,7 +6642,8 @@
    "muzpa_bpm": 123,
    "muzpa_key": "Bb",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:2R5Nh8vgatbaAIUJPwppqZ"
   },
   {
    "artista": "Shai T",
@@ -6544,7 +6675,8 @@
    "muzpa_bpm": 124,
    "muzpa_key": "Dm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:2FDkm5KX45yYbBivdDwiTM"
   },
   {
    "artista": "Khen",
@@ -6576,7 +6708,8 @@
    "muzpa_bpm": 123,
    "muzpa_key": "Am",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:0b2KpFK0AdXb8e91yeWn42"
   },
   {
    "artista": "DP-6",
@@ -6608,7 +6741,8 @@
    "muzpa_bpm": 120,
    "muzpa_key": "Em",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:6aiedYK8wgaghO2G5pmQEF"
   },
   {
    "artista": "Paul James Nolan",
@@ -6640,7 +6774,8 @@
    "muzpa_bpm": 123,
    "muzpa_key": "Em",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:0YDCM1WeWH0bLyFbYdKst2"
   },
   {
    "artista": "Kyotto",
@@ -6704,7 +6839,8 @@
    "muzpa_bpm": 122,
    "muzpa_key": "Db",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:20ZKYAK6XL9EMrXpbpnrCD"
   },
   {
    "artista": "Sébastien Léger",
@@ -6737,7 +6873,8 @@
    "muzpa_key": null,
    "en_biblioteca": false,
    "content_id": null,
-   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['Calussa, Augusto Yepes - Bayamo (Original Mix)', 'Safar (FR) - The Lost Tribe (Original Mix)', 'Robin M - Ayee (Original Mix)']"
+   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['Calussa, Augusto Yepes - Bayamo (Original Mix)', 'Safar (FR) - The Lost Tribe (Original Mix)', 'Robin M - Ayee (Original Mix)']",
+   "spotify_uri": null
   },
   {
    "artista": "Tamir Regev",
@@ -6769,7 +6906,8 @@
    "muzpa_bpm": 124,
    "muzpa_key": "F#",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:5sAwyW2nh9jXeZ8ANKrkOt"
   },
   {
    "artista": "NIQLA",
@@ -6801,7 +6939,8 @@
    "muzpa_bpm": 122,
    "muzpa_key": "F",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:3qF7iA3UsOv70Pl1sW2FKo"
   },
   {
    "artista": "Ewan Rill",
@@ -6833,7 +6972,8 @@
    "muzpa_bpm": 123,
    "muzpa_key": "F",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:74iFdjwor7yq6aX8sHsYYY"
   },
   {
    "artista": "MakhmuriaN",
@@ -6866,7 +7006,8 @@
    "muzpa_key": null,
    "en_biblioteca": false,
    "content_id": null,
-   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['Kevin de Vries - Dance With Me', 'Kevin de Vries - Dance With Me (Kцlsch Remix)', 'Kevin de Vries - Dance with Me']"
+   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['Kevin de Vries - Dance With Me', 'Kevin de Vries - Dance With Me (Kцlsch Remix)', 'Kevin de Vries - Dance with Me']",
+   "spotify_uri": "spotify:track:1Z0HSieQsu5UJrUu23eMYe"
   },
   {
    "artista": "Tamir Regev",
@@ -6898,7 +7039,8 @@
    "muzpa_bpm": 124,
    "muzpa_key": "Em",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:6vKjZGjitcIOogkQt1cX45"
   },
   {
    "artista": "Michael A",
@@ -6930,7 +7072,8 @@
    "muzpa_bpm": 123,
    "muzpa_key": "Fm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:3ZycddwQUPIaUA98bAUC75"
   },
   {
    "artista": "Evegrem",
@@ -6962,7 +7105,8 @@
    "muzpa_bpm": 120,
    "muzpa_key": "F",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:1iVE10s69yTHfetfq12ctm"
   },
   {
    "artista": "Roy Rosenfeld",
@@ -6994,7 +7138,8 @@
    "muzpa_bpm": 120,
    "muzpa_key": "Em",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:0l2Ij9xvek36qhiRuesgRj"
   },
   {
    "artista": "HAFT",
@@ -7026,7 +7171,8 @@
    "muzpa_bpm": 122,
    "muzpa_key": "Fm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:7qgbyzvAwwy8WVkUkvFzzl"
   },
   {
    "artista": "Michael A",
@@ -7058,7 +7204,8 @@
    "muzpa_bpm": 118,
    "muzpa_key": "Em",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:47xSVaGbySekSlwSp1IYul"
   },
   {
    "artista": "Dulus",
@@ -7090,7 +7237,8 @@
    "muzpa_bpm": 123,
    "muzpa_key": "Am",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": null
   },
   {
    "artista": "Greg Ochman",
@@ -7122,7 +7270,8 @@
    "muzpa_bpm": 122,
    "muzpa_key": "Cm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:655b2vnUT4F00ZD89GwSwL"
   },
   {
    "artista": "Robbie Akbal",
@@ -7154,7 +7303,8 @@
    "muzpa_bpm": 124,
    "muzpa_key": "E",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:5egyKaX5hnHq3po3ugZJvi"
   },
   {
    "artista": "AÍRWAVÉ (SL)",
@@ -7186,7 +7336,8 @@
    "muzpa_bpm": 121,
    "muzpa_key": "Em",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:2C7eiGriIC3cTg4JoilKlj"
   },
   {
    "artista": "Lavie Au Soleil, Oreiente",
@@ -7218,7 +7369,8 @@
    "muzpa_bpm": 122,
    "muzpa_key": "Ebm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:1qdAKx1m17GEHPEP66hHDD"
   },
   {
    "artista": "Moe Turk",
@@ -7250,7 +7402,8 @@
    "muzpa_bpm": 120,
    "muzpa_key": "C",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:6VNhcjaPGWPsjeJzLS3Fz3"
   },
   {
    "artista": "Andy Woldman",
@@ -7314,7 +7467,8 @@
    "muzpa_bpm": 120,
    "muzpa_key": "Gm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:6adtTD5ziVPQJBNdEKjyTl"
   },
   {
    "artista": "Mati Yantorno",
@@ -7346,7 +7500,8 @@
    "muzpa_bpm": 120,
    "muzpa_key": "Gm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:25HlX2G5r1RRxeHYJIYvrW"
   },
   {
    "artista": "Soul Of Zoo",
@@ -7378,7 +7533,8 @@
    "muzpa_bpm": 123,
    "muzpa_key": "Fm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:3BzjnLvvzbpCXw5apfaJTh"
   },
   {
    "artista": "Roy Rosenfeld",
@@ -7411,7 +7567,8 @@
    "muzpa_key": null,
    "en_biblioteca": false,
    "content_id": null,
-   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['Imaani & Atjazz - Found My Light (Atjazz Galaxy Aart Remix)', 'Imaani & Atjazz - Found My Light (Atjazz Galaxy Aart Instrumental Remix)', 'Imaani & Atjazz - Found My Light (Atjazz Remix)']"
+   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['Imaani & Atjazz - Found My Light (Atjazz Galaxy Aart Remix)', 'Imaani & Atjazz - Found My Light (Atjazz Galaxy Aart Instrumental Remix)', 'Imaani & Atjazz - Found My Light (Atjazz Remix)']",
+   "spotify_uri": null
   },
   {
    "artista": "Roy Rosenfeld",
@@ -7444,7 +7601,8 @@
    "muzpa_key": null,
    "en_biblioteca": false,
    "content_id": null,
-   "muzpa_no_encontrado": "sin match; Muzpa devolvio: [\"BILLIE EILISH - L'AMOUR DE MA VIE (WINTERKND EDIT)\", 'BILLIE EILLISH - CHIHIRO (LOUIS EDIT)', 'Charli Xcx, Billie Eilish - Guess featuring Billie Eilish (Original Mix)']"
+   "muzpa_no_encontrado": "sin match; Muzpa devolvio: [\"BILLIE EILISH - L'AMOUR DE MA VIE (WINTERKND EDIT)\", 'BILLIE EILLISH - CHIHIRO (LOUIS EDIT)', 'Charli Xcx, Billie Eilish - Guess featuring Billie Eilish (Original Mix)']",
+   "spotify_uri": null
   },
   {
    "artista": "Khen & Makebo",
@@ -7477,7 +7635,8 @@
    "muzpa_key": null,
    "en_biblioteca": false,
    "content_id": null,
-   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['Acapella Vocalists - Show Me Love (Acapella Version As Made Famous By Robin S.)', \"Africanism Allstars feat. David Guetta, Joachim Garraud, Tim Deluxe, Bob Sinclar & Ben Onono - Summer Moon (F**k Me I'm Famous Mix)\", 'DJ Minx, Mr. V - We All Famous (Original Mix)']"
+   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['Acapella Vocalists - Show Me Love (Acapella Version As Made Famous By Robin S.)', \"Africanism Allstars feat. David Guetta, Joachim Garraud, Tim Deluxe, Bob Sinclar & Ben Onono - Summer Moon (F**k Me I'm Famous Mix)\", 'DJ Minx, Mr. V - We All Famous (Original Mix)']",
+   "spotify_uri": null
   },
   {
    "artista": "Malive, Carlita",
@@ -7510,7 +7669,8 @@
    "muzpa_key": null,
    "en_biblioteca": false,
    "content_id": null,
-   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['Malive, Carlita, jasper.wav - Solar Skin (Extended Mix)', 'Malive, Carlita, jasper.wav - Solar Skin (Extended Mix)', 'Carlita, Malive - Solar Skin (Extended Mix)']"
+   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['Malive, Carlita, jasper.wav - Solar Skin (Extended Mix)', 'Malive, Carlita, jasper.wav - Solar Skin (Extended Mix)', 'Carlita, Malive - Solar Skin (Extended Mix)']",
+   "spotify_uri": null
   },
   {
    "artista": "Sébastien Léger",
@@ -7543,7 +7703,8 @@
    "muzpa_key": null,
    "en_biblioteca": false,
    "content_id": null,
-   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['WhoMadeWho - Heads Above (Maceo Plex Remix)', 'WhoMadeWho - Hiding In Darkness (Mario Basanov Remix)', 'WhoMadeWho - Heads Above (Maceo Plex Dub)']"
+   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['WhoMadeWho - Heads Above (Maceo Plex Remix)', 'WhoMadeWho - Hiding In Darkness (Mario Basanov Remix)', 'WhoMadeWho - Heads Above (Maceo Plex Dub)']",
+   "spotify_uri": null
   },
   {
    "artista": "Roy Rosenfeld",
@@ -7609,7 +7770,8 @@
    "en_biblioteca": false,
    "content_id": null,
    "voz": true,
-   "voz_fuente": "Rhye es un proyecto vocal (Milosh canta)"
+   "voz_fuente": "Rhye es un proyecto vocal (Milosh canta)",
+   "spotify_uri": "spotify:track:0divWrAf5awgfmCGyWhZ3j"
   },
   {
    "artista": "Sébastien Léger",
@@ -7641,7 +7803,8 @@
    "muzpa_key": null,
    "en_biblioteca": false,
    "content_id": null,
-   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['Kozi Komatsu - Flux Capacitor (Original Mix)', 'Kozi Komatsu - Flux Capacitor (Original Mix)', 'Kozi Komatsu - Flux Capacitor (Original Mix)']"
+   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['Kozi Komatsu - Flux Capacitor (Original Mix)', 'Kozi Komatsu - Flux Capacitor (Original Mix)', 'Kozi Komatsu - Flux Capacitor (Original Mix)']",
+   "spotify_uri": null
   },
   {
    "artista": "PAMBOUK",
@@ -7673,7 +7836,8 @@
    "muzpa_key": null,
    "en_biblioteca": false,
    "content_id": null,
-   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['Kasper Koman - Fruit ', 'Kasper Koman - The Observer ', 'Kasper Koman - Fruit ']"
+   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['Kasper Koman - Fruit ', 'Kasper Koman - The Observer ', 'Kasper Koman - Fruit ']",
+   "spotify_uri": null
   },
   {
    "artista": "Khen & Yuvee",
@@ -7705,7 +7869,8 @@
    "muzpa_key": null,
    "en_biblioteca": false,
    "content_id": null,
-   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['Mathew Jonson - Diamond Eyes', 'Freedom Engine - Rain in Kyoto', 'Tom Noble & dreamcastmoe - Diamond Eyes']"
+   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['Mathew Jonson - Diamond Eyes', 'Freedom Engine - Rain in Kyoto', 'Tom Noble & dreamcastmoe - Diamond Eyes']",
+   "spotify_uri": null
   },
   {
    "artista": "Makebo",
@@ -7737,7 +7902,8 @@
    "muzpa_key": null,
    "en_biblioteca": false,
    "content_id": null,
-   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['Mandragora, Beltran (BR) - Moonlight ', 'Goom Gum - Moonlight (Extended Mix)', 'Magnus, Angel Sanchez, Space Motion - Moonlight feat. MAGNUS (Original Mix)']"
+   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['Mandragora, Beltran (BR) - Moonlight ', 'Goom Gum - Moonlight (Extended Mix)', 'Magnus, Angel Sanchez, Space Motion - Moonlight feat. MAGNUS (Original Mix)']",
+   "spotify_uri": "spotify:track:7pGGrcLjbX4Z03FyZ8dOHv"
   },
   {
    "artista": "Khen & Yuvee",
@@ -7769,7 +7935,8 @@
    "muzpa_key": null,
    "en_biblioteca": false,
    "content_id": null,
-   "muzpa_no_encontrado": "sin resultados"
+   "muzpa_no_encontrado": "sin resultados",
+   "spotify_uri": null
   },
   {
    "artista": "Sebastien Leger",
@@ -7801,7 +7968,8 @@
    "muzpa_key": null,
    "en_biblioteca": false,
    "content_id": null,
-   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['Luke Dean, Omar+ - Make Believe (Extended Mix)', 'Eli Brown - Believe', 'Eli Brown - Addicted']"
+   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['Luke Dean, Omar+ - Make Believe (Extended Mix)', 'Eli Brown - Believe', 'Eli Brown - Addicted']",
+   "spotify_uri": null
   },
   {
    "artista": "Khen & Yuvee",
@@ -7833,7 +8001,8 @@
    "muzpa_key": null,
    "en_biblioteca": false,
    "content_id": null,
-   "muzpa_no_encontrado": "sin resultados"
+   "muzpa_no_encontrado": "sin resultados",
+   "spotify_uri": null
   },
   {
    "artista": "Nick Curly",
@@ -7865,7 +8034,8 @@
    "muzpa_key": null,
    "en_biblioteca": false,
    "content_id": null,
-   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['SALOME DE BAHIA - OUTRO LUGAR (WISSEM BE EDIT)', 'Salome De Bahia - Outro Lugar (Bob Sinclar Extended Remix)', 'Nick Curly - Bahia (Original Mix)']"
+   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['SALOME DE BAHIA - OUTRO LUGAR (WISSEM BE EDIT)', 'Salome De Bahia - Outro Lugar (Bob Sinclar Extended Remix)', 'Nick Curly - Bahia (Original Mix)']",
+   "spotify_uri": null
   },
   {
    "artista": "Rhye",
@@ -7899,7 +8069,8 @@
    "content_id": null,
    "muzpa_no_encontrado": "sin match; Muzpa devolvio: [\"Mees Salomé - Fool's Paradise (feat. Celine Cairo [Joris Voorn Remix])\", 'Kamilo Sanclemente - Auriga Moon', 'Franco Leonardini, Gonzalo Sacc & Rodrigo Lapena - Medicine (Day Mix)']",
    "voz": true,
-   "voz_fuente": "Rhye es un proyecto vocal (Milosh canta)"
+   "voz_fuente": "Rhye es un proyecto vocal (Milosh canta)",
+   "spotify_uri": null
   },
   {
    "artista": "Eli Nissan",
@@ -7931,7 +8102,8 @@
    "muzpa_key": null,
    "en_biblioteca": false,
    "content_id": null,
-   "muzpa_no_encontrado": "sin resultados"
+   "muzpa_no_encontrado": "sin resultados",
+   "spotify_uri": null
   },
   {
    "artista": "Sébastien Léger",
@@ -7963,7 +8135,8 @@
    "muzpa_key": null,
    "en_biblioteca": false,
    "content_id": null,
-   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['Madmotormiquel, Amount - Ouvea ']"
+   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['Madmotormiquel, Amount - Ouvea ']",
+   "spotify_uri": null
   },
   {
    "artista": "Guy J",
@@ -8026,7 +8199,8 @@
    "muzpa_key": null,
    "en_biblioteca": false,
    "content_id": null,
-   "muzpa_no_encontrado": "sin resultados"
+   "muzpa_no_encontrado": "sin resultados",
+   "spotify_uri": null
   },
   {
    "artista": "Khen",
@@ -8058,7 +8232,8 @@
    "muzpa_key": null,
    "en_biblioteca": false,
    "content_id": null,
-   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['Autograf, Dr. Chaii, Marco Generani - Carolina (Extended Mix)', 'Clap! Clap!, Sunborn, Carolina Lelis - Vuvuzela Dourada (feat. Carolina Lelis)', 'The Black Carolina - Stronger (Afro House Mix)']"
+   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['Autograf, Dr. Chaii, Marco Generani - Carolina (Extended Mix)', 'Clap! Clap!, Sunborn, Carolina Lelis - Vuvuzela Dourada (feat. Carolina Lelis)', 'The Black Carolina - Stronger (Afro House Mix)']",
+   "spotify_uri": "spotify:track:3QkvgOX7C5QTEsz3T0ek93"
   },
   {
    "artista": "Sebastien Leger",
@@ -8090,7 +8265,8 @@
    "muzpa_key": null,
    "en_biblioteca": false,
    "content_id": null,
-   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['Ben Reymann - Feel The Funk (Original Mix)', 'Ben Reymann - Feel The Funk (Original Mix)', 'Jeff Ozmits, Miguel Ante - Polarized (Original Mix)']"
+   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['Ben Reymann - Feel The Funk (Original Mix)', 'Ben Reymann - Feel The Funk (Original Mix)', 'Jeff Ozmits, Miguel Ante - Polarized (Original Mix)']",
+   "spotify_uri": null
   },
   {
    "artista": "Sébastien Léger",
@@ -8122,7 +8298,8 @@
    "muzpa_key": null,
    "en_biblioteca": false,
    "content_id": null,
-   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['Sambo - Get Down (Original Mix)', 'Sambo - How Do You Feel (Original Mix)', 'Sambo - Afterglow (Original Mix)']"
+   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['Sambo - Get Down (Original Mix)', 'Sambo - How Do You Feel (Original Mix)', 'Sambo - Afterglow (Original Mix)']",
+   "spotify_uri": null
   },
   {
    "artista": "Sébastien Léger",
@@ -8154,7 +8331,8 @@
    "muzpa_key": null,
    "en_biblioteca": false,
    "content_id": null,
-   "muzpa_no_encontrado": "sin resultados"
+   "muzpa_no_encontrado": "sin resultados",
+   "spotify_uri": "spotify:track:4c0ttZtYGnmmSe0lBNavva"
   },
   {
    "artista": "Sebastien Leger",
@@ -8186,7 +8364,8 @@
    "muzpa_key": null,
    "en_biblioteca": false,
    "content_id": null,
-   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['Nico de Andrea, Baron (FR), D - Prezzy - Kingston Groove feat. D - Prezzy (CASSIMM Extended Remix)', 'SEAN KINGSTON - BEAUTIFUL GIRLS (FELIX REY EDIT)', 'Nico de Andrea, Baron (FR), D - Prezzy - Kingston Groove feat. D - Prezzy (CASSIMM Extended Remix)']"
+   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['Nico de Andrea, Baron (FR), D - Prezzy - Kingston Groove feat. D - Prezzy (CASSIMM Extended Remix)', 'SEAN KINGSTON - BEAUTIFUL GIRLS (FELIX REY EDIT)', 'Nico de Andrea, Baron (FR), D - Prezzy - Kingston Groove feat. D - Prezzy (CASSIMM Extended Remix)']",
+   "spotify_uri": null
   },
   {
    "artista": "Sebastien Leger, Roy Rosenfeld, Lost Miracle",
@@ -8218,7 +8397,8 @@
    "muzpa_key": null,
    "en_biblioteca": false,
    "content_id": null,
-   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['&ME - In Your Eyes (Original Mix)', '&ME - As Above As Below (Original Mix)', 'JUST2 - Close Your Eyes (Original Mix)']"
+   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['&ME - In Your Eyes (Original Mix)', '&ME - As Above As Below (Original Mix)', 'JUST2 - Close Your Eyes (Original Mix)']",
+   "spotify_uri": null
   },
   {
    "artista": "Storken, Gusteau",
@@ -8250,7 +8430,8 @@
    "muzpa_key": null,
    "en_biblioteca": false,
    "content_id": null,
-   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['Storken, Gusteau - Totoish (Jonas Rathsman Remix)', 'Storken, Gusteau - Totoish (Jonas Rathsman Remix)']"
+   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['Storken, Gusteau - Totoish (Jonas Rathsman Remix)', 'Storken, Gusteau - Totoish (Jonas Rathsman Remix)']",
+   "spotify_uri": null
   },
   {
    "artista": "Yuvé",
@@ -8282,7 +8463,8 @@
    "muzpa_key": null,
    "en_biblioteca": false,
    "content_id": null,
-   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['Yuvèe - Losing My Sanity (Extended Mix)', 'Yuvèe - Losing My Sanity (Extended Mix)', 'Yuvèe - Losing My Sanity (Extended Mix)']"
+   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['Yuvèe - Losing My Sanity (Extended Mix)', 'Yuvèe - Losing My Sanity (Extended Mix)', 'Yuvèe - Losing My Sanity (Extended Mix)']",
+   "spotify_uri": "spotify:track:74dqHPLQyEHQTyZ143usDu"
   },
   {
    "artista": "Volen Sentir, Marsh",
@@ -8314,7 +8496,8 @@
    "muzpa_key": null,
    "en_biblioteca": false,
    "content_id": null,
-   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['Audio Bullys, Michael Bibi, KinAhau - Different Side (Original Mix)', 'Butch - Same Like Dope But Different (Extended Mix)', 'Butch - No Worries (2022 Version)']"
+   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['Audio Bullys, Michael Bibi, KinAhau - Different Side (Original Mix)', 'Butch - Same Like Dope But Different (Extended Mix)', 'Butch - No Worries (2022 Version)']",
+   "spotify_uri": null
   },
   {
    "artista": "Jan Blomqvist",
@@ -8348,7 +8531,8 @@
    "content_id": null,
    "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['Edu Imbernón, Mordem - Underwater Breathtaking (Innellea Remix)', 'Bog, 1926 & Diana Miro - Underwater (Hernan Cattaneo & Marcelo Vasami Remix)', \"Sébastien Léger - Rocket To Lee's Little Cloud (Original Mix)\"]",
    "voz": true,
-   "voz_fuente": "Jan Blomqvist canta en sus propios temas"
+   "voz_fuente": "Jan Blomqvist canta en sus propios temas",
+   "spotify_uri": null
   },
   {
    "artista": "Sébastien Léger",
@@ -8380,7 +8564,8 @@
    "muzpa_key": null,
    "en_biblioteca": false,
    "content_id": null,
-   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['Jay de Lys - Blessed (Original Mix)', 'Jay de Lys - Someday (Original Mix)', 'Sonny Fodera, D.O.D - Somedays (Marten Hørger Extended Remix)']"
+   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['Jay de Lys - Blessed (Original Mix)', 'Jay de Lys - Someday (Original Mix)', 'Sonny Fodera, D.O.D - Somedays (Marten Hørger Extended Remix)']",
+   "spotify_uri": null
   },
   {
    "artista": "Queen VS Talemates",
@@ -8412,7 +8597,8 @@
    "muzpa_key": null,
    "en_biblioteca": false,
    "content_id": null,
-   "muzpa_no_encontrado": "sin resultados"
+   "muzpa_no_encontrado": "sin resultados",
+   "spotify_uri": null
   },
   {
    "artista": "Makebo",
@@ -8444,7 +8630,8 @@
    "muzpa_key": null,
    "en_biblioteca": false,
    "content_id": null,
-   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['Locklead, Chris Stussy, Across Boundaries - Daydreamer ', 'Locklead, Chris Stussy, Across Boundaries - Sense of Future ', 'Locklead, Chris Stussy, Across Boundaries - Nightcreeper ']"
+   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['Locklead, Chris Stussy, Across Boundaries - Daydreamer ', 'Locklead, Chris Stussy, Across Boundaries - Sense of Future ', 'Locklead, Chris Stussy, Across Boundaries - Nightcreeper ']",
+   "spotify_uri": null
   },
   {
    "artista": "Electric Litany",
@@ -8476,7 +8663,8 @@
    "muzpa_key": null,
    "en_biblioteca": false,
    "content_id": null,
-   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['Electric Litany - Reciprocate (Roy Rosenfeld Remix)', 'Danism feat. Arnold Jarvis - Reciprocated Love', 'Danism feat. Arnold Jarvis - Reciprocated Love (Deetron Remix)']"
+   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['Electric Litany - Reciprocate (Roy Rosenfeld Remix)', 'Danism feat. Arnold Jarvis - Reciprocated Love', 'Danism feat. Arnold Jarvis - Reciprocated Love (Deetron Remix)']",
+   "spotify_uri": null
   },
   {
    "artista": "Dj Rasoul",
@@ -8508,7 +8696,8 @@
    "muzpa_key": null,
    "en_biblioteca": false,
    "content_id": null,
-   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['Shakedown - At Night (Kid Creme Club Mix)', 'Richard Grey - At Night', 'Layton Giordani - Freaks at Night (Original Mix)']"
+   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['Shakedown - At Night (Kid Creme Club Mix)', 'Richard Grey - At Night', 'Layton Giordani - Freaks at Night (Original Mix)']",
+   "spotify_uri": null
   },
   {
    "artista": "TAYGA & Omer Eylon",
@@ -8539,7 +8728,8 @@
    "muzpa_bpm": 126,
    "muzpa_key": "Gm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:66oj6liDPKcFz6edryfKrb"
   },
   {
    "artista": "Joss Mcn",
@@ -8571,7 +8761,8 @@
    "muzpa_key": null,
    "en_biblioteca": false,
    "content_id": null,
-   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['Joss Mcn - Notta Spazziale ', 'Joss Mcn - Notta Spazziale (Original Mix)']"
+   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['Joss Mcn - Notta Spazziale ', 'Joss Mcn - Notta Spazziale (Original Mix)']",
+   "spotify_uri": null
   },
   {
    "artista": "Volen Sentir",
@@ -8603,7 +8794,8 @@
    "muzpa_key": null,
    "en_biblioteca": false,
    "content_id": null,
-   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['Hologram Teen - Actarus (Original Mix)', 'Sifa - Cobra ', 'Sifa - Actarus ']"
+   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['Hologram Teen - Actarus (Original Mix)', 'Sifa - Cobra ', 'Sifa - Actarus ']",
+   "spotify_uri": null
   },
   {
    "artista": "Basement Jaxx",
@@ -8635,7 +8827,8 @@
    "muzpa_key": null,
    "en_biblioteca": false,
    "content_id": null,
-   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['Basement Jaxx - Jump N Shout (Erik Hagleton Remix)', 'Divolly & Markward, Hugel - Jump & Shout (Extended Mix)', 'Basement Jaxx - Jump N Shout (Erik Hagleton Remix)']"
+   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['Basement Jaxx - Jump N Shout (Erik Hagleton Remix)', 'Divolly & Markward, Hugel - Jump & Shout (Extended Mix)', 'Basement Jaxx - Jump N Shout (Erik Hagleton Remix)']",
+   "spotify_uri": "spotify:track:0UXYnJiZckOUQmy1pOu02h"
   },
   {
    "artista": "Claude Vonstroke",
@@ -8667,7 +8860,8 @@
    "muzpa_key": null,
    "en_biblioteca": false,
    "content_id": null,
-   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['Claude VonStroke - Noche Clara (Original Mix)', 'Claude VonStroke, Honeycomb - Bam Bam (Original Mix)', 'Claude VonStroke - Noche Clara (Original Mix)']"
+   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['Claude VonStroke - Noche Clara (Original Mix)', 'Claude VonStroke, Honeycomb - Bam Bam (Original Mix)', 'Claude VonStroke - Noche Clara (Original Mix)']",
+   "spotify_uri": null
   },
   {
    "artista": "Trilucid, Brett Gould",
@@ -8698,7 +8892,8 @@
    "muzpa_bpm": 123,
    "muzpa_key": "Gm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:1ILLvwMJObn7pIwoXgFN5A"
   },
   {
    "artista": "Martin Solveig",
@@ -8730,7 +8925,8 @@
    "muzpa_key": null,
    "en_biblioteca": false,
    "content_id": null,
-   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['Oliver Poll - Rhythms of Bali', 'Oliver Poll - Hearts of Africa', 'Dj Kaz Bw - Heart Of Africa (Afro Bang Mix)']"
+   "muzpa_no_encontrado": "sin match; Muzpa devolvio: ['Oliver Poll - Rhythms of Bali', 'Oliver Poll - Hearts of Africa', 'Dj Kaz Bw - Heart Of Africa (Afro Bang Mix)']",
+   "spotify_uri": null
   },
   {
    "artista": "Emi Galvan",
@@ -8792,7 +8988,8 @@
    "muzpa_bpm": 124,
    "muzpa_key": "Dm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:294WMf9k32FGFYTn7NNmGE"
   },
   {
    "artista": "Mula (FR)",
@@ -8822,7 +9019,8 @@
    "muzpa_bpm": 110,
    "muzpa_key": "Gb",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:4TP0wtRpZf6K9HpP4mSJ70"
   },
   {
    "artista": "Tim Green",
@@ -8882,7 +9080,8 @@
    "muzpa_bpm": null,
    "muzpa_key": null,
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:3ZSINKOsHPDMp39Ttqqjee"
   },
   {
    "artista": "Artic White",
@@ -8912,7 +9111,8 @@
    "muzpa_bpm": 122,
    "muzpa_key": "Bm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:3RGPYOGNCMoGYWTdWw5hai"
   },
   {
    "artista": "Lee Burridge",
@@ -8972,7 +9172,8 @@
    "muzpa_bpm": 122,
    "muzpa_key": "Dm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:6hNs0n3aLMUJZnloBozzMo"
   },
   {
    "artista": "Haums",
@@ -9001,7 +9202,8 @@
    "muzpa_bpm": 123,
    "muzpa_key": "Gm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:5gpVySaPk6czJzuC3CeH6b"
   },
   {
    "artista": "Guy Mantzur, Yuvee",
@@ -9030,7 +9232,8 @@
    "muzpa_bpm": 122,
    "muzpa_key": "Am",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:5WiXpDu1pBRjgkOBl0rlD4"
   },
   {
    "artista": "Haums",
@@ -9059,7 +9262,8 @@
    "muzpa_bpm": 123,
    "muzpa_key": "Dm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:0nG2MCE2GG3MlsMnY7peCH"
   },
   {
    "artista": "Ariaty, ROVE",
@@ -9088,7 +9292,8 @@
    "muzpa_bpm": 122,
    "muzpa_key": "Ebm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:7qwijQiUg02gzrPO49Fiur"
   },
   {
    "artista": "Marian (AR)",
@@ -9117,7 +9322,8 @@
    "muzpa_bpm": 120,
    "muzpa_key": "Dbm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:7wC7s7WWcDMwF3yDax0zec"
   },
   {
    "artista": "Artic White",
@@ -9146,7 +9352,8 @@
    "muzpa_bpm": 123,
    "muzpa_key": "A",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:2o7KZOrDULFcWPZJexgiNl"
   },
   {
    "artista": "Artic White",
@@ -9236,7 +9443,8 @@
    "muzpa_bpm": 124,
    "muzpa_key": "Dbm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:00Yz7uv5opG3cacrDDENzL"
   },
   {
    "artista": "Makebo",
@@ -9388,7 +9596,8 @@
    "en_biblioteca": false,
    "content_id": null,
    "voz": true,
-   "voz_fuente": "el credito dice 'feat. Shawni' (cantante invitado)"
+   "voz_fuente": "el credito dice 'feat. Shawni' (cantante invitado)",
+   "spotify_uri": "spotify:track:7L8i0SN0jkJf6kE5Y9k7sQ"
   },
   {
    "artista": "Artic White",
@@ -9418,7 +9627,8 @@
    "muzpa_bpm": 122,
    "muzpa_key": "Bm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:1J5UnnzRdxehbinZfg8LhW"
   },
   {
    "artista": "Haums",
@@ -9447,7 +9657,8 @@
    "muzpa_bpm": 123,
    "muzpa_key": "Dm",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:6ecUQVDMLBHGa7yEPW9TiR"
   },
   {
    "artista": "Artic White",
@@ -9476,7 +9687,8 @@
    "muzpa_bpm": 123,
    "muzpa_key": "A",
    "en_biblioteca": false,
-   "content_id": null
+   "content_id": null,
+   "spotify_uri": "spotify:track:6tFYtzvTlLzjLQgvoV1cYm"
   },
   {
    "artista": "Kamilo Sanclemente, M.O.S., Andre Moret",
@@ -9565,5 +9777,6 @@
    "en_biblioteca": true,
    "content_id": "167407883"
   }
- ]
+ ],
+ "spotify_pool": "3UeyjQ6ExzrWmdW3RJUs1n"
 }
