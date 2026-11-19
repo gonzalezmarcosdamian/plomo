@@ -9,6 +9,26 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-11-19 (2) — 163 v2: Grey Area, orden de intensidad como lo toca el DJ
+
+"grey area suma tambien, llevalo en orden de intensidad y sostener el groove, repasalo."
+
+- **Grey Area.** Es Simon Vuarambon - Grey Area (3B). Hoy aparecieron 6 historiales nuevos
+  ("HISTORY 2026-11-19", 61 temas), con las tandas reales de estos dias. En una de ellas el DJ lo
+  paso entre Thrill y From Here, y ahi va.
+- **Intensidad.** Ninguna medida de audio predice su oido: la mejor da rho 0.22 sobre 14 temas.
+  El orden sale de sus 64 tandas (quien va antes de quien) y de sus pases reales.
+  - 13 de los 25 pases del set son suyos.
+  - Ver APRENDIZAJES: "La intensidad del DJ se lee en como toca".
+- **Groove.** El salto de densidad mediano es 1.07; el de los pros es 1.25.
+- **Cambios.** Salen Whiteroom ("pierde el groove") y Attraction (sin lugar sin Whiteroom). Entran
+  Grey Area y D-Nox - Your Love ("tremendo mal").
+- **Resultado.** 26 temas, unas 3 h.
+  - Spotify 26/26 validado.
+  - `backup.py` y `build_set.py 163`: Rekordbox igual a la receta, integridad ok.
+
+---
+
 ## 2026-11-19 — set 163 de éxitos, y el 161 y el 162 entran a Rekordbox
 
 "armame un set de 3 horas de todos mis exitos modelo 150, sostenido... avisame para sync con todas

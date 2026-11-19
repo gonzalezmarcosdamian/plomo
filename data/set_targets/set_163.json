@@ -7,37 +7,67 @@
   ],
   "max_per_artist": 4,
   "keep_order": true,
-  "_nota": "Tus exitos probados (150, Sessions, cumple Zorro, 4-8 tandas reales, favoritos) + 5 tuyos que hoy tocan los pros + Metro de la escena. Orden del 150 con energia plana (161) y BPM que sube 120 -> 126. Criterio en data/set_configs/163_exitos.json.",
+  "_nota": "v2 (2026-11-19): 'grey area suma tambien, llevalo en orden de intensidad y sostener el groove, repasalo'. Orden de intensidad = el orden en que el DJ los toca en sus tandas reales (djmdHistory, 64 tandas; ninguna medida de audio predice su oido); 13 de los 25 pases son pases que el toco. Groove: salto de densidad mediano 1.07 (pros 1.25). Criterio en data/set_configs/163_exitos.json.",
   "tracks": [
     {
-      "artist": "Greg Ochman",
-      "title": "The Silver Lily (Original Mix)",
-      "content_id": "80536228"
+      "artist": "HANA, Ezequiel Arias",
+      "title": "Go (Extended Mix)",
+      "content_id": "114323706"
+    },
+    {
+      "artist": "Meriva, MATTIC (BR)",
+      "title": "Piece of Hope (D-Nox & Kamilo Sanclemente Extended Remix)",
+      "content_id": "164056394"
+    },
+    {
+      "artist": "Boxer",
+      "title": "I'm Lighter With You (feat. GAALIA) (Extended Mix)",
+      "content_id": "6435521"
+    },
+    {
+      "artist": "Josh Wink, Simon Vuarambon",
+      "title": "Metro (Simon Vuarambon Rework)",
+      "content_id": "108314087"
+    },
+    {
+      "artist": "Paul Thomas, Maze 28",
+      "title": "Abundance (Original Mix)",
+      "content_id": "142322723"
+    },
+    {
+      "artist": "Agustin Pietrocola",
+      "title": "Sizer (Original Mix)",
+      "content_id": "74740589"
+    },
+    {
+      "artist": "Rabiee Ahmad, Hassan Tariq Khan",
+      "title": "In Another Time (Original Mix)",
+      "content_id": "221636509"
+    },
+    {
+      "artist": "Hobin Rude",
+      "title": "Fading Silhouettes (Pierre Sebastiano Remix)",
+      "content_id": "250703508"
+    },
+    {
+      "artist": "Kasper Koman",
+      "title": "Sinking Sky",
+      "content_id": "77712466"
     },
     {
       "artist": "Maze 28",
-      "title": "Mindloop (Original Mix)",
-      "content_id": "177299920"
+      "title": "Fogbows",
+      "content_id": "116807064"
+    },
+    {
+      "artist": "Ilias Katelanos, Plecta, Anonimat",
+      "title": "Coaster (Durante Remix)",
+      "content_id": "33761156"
     },
     {
       "artist": "Cendryma",
       "title": "Pure Junction (Berdu Remix)",
       "content_id": "37141460"
-    },
-    {
-      "artist": "Matthew Sona",
-      "title": "Prismatik (Original Mix)",
-      "content_id": "53801929"
-    },
-    {
-      "artist": "Sébastien Léger",
-      "title": "Blazing Ice",
-      "content_id": "198986596"
-    },
-    {
-      "artist": "Gonzalo Cotroneo",
-      "title": "Thrill (Extended Mix)",
-      "content_id": "5802991"
     },
     {
       "artist": "Cendryma",
@@ -55,64 +85,19 @@
       "content_id": "216766461"
     },
     {
-      "artist": "Maze 28",
-      "title": "Fogbows",
-      "content_id": "116807064"
+      "artist": "Andre Moret",
+      "title": "Aria (Gorkiz Remix)",
+      "content_id": "225441549"
     },
     {
-      "artist": "Kasper Koman",
-      "title": "Sinking Sky",
-      "content_id": "77712466"
+      "artist": "Greg Ochman",
+      "title": "The Silver Lily (Original Mix)",
+      "content_id": "80536228"
     },
     {
-      "artist": "Rabiee Ahmad, Hassan Tariq Khan",
-      "title": "In Another Time (Original Mix)",
-      "content_id": "221636509"
-    },
-    {
-      "artist": "Hobin Rude",
-      "title": "Fading Silhouettes (Pierre Sebastiano Remix)",
-      "content_id": "250703508"
-    },
-    {
-      "artist": "Paul Thomas, Maze 28",
-      "title": "Abundance (Original Mix)",
-      "content_id": "142322723"
-    },
-    {
-      "artist": "Agustin Pietrocola",
-      "title": "Sizer (Original Mix)",
-      "content_id": "74740589"
-    },
-    {
-      "artist": "Josh Wink, Simon Vuarambon",
-      "title": "Metro (Simon Vuarambon Rework)",
-      "content_id": "108314087"
-    },
-    {
-      "artist": "HANA, Ezequiel Arias",
-      "title": "Go (Extended Mix)",
-      "content_id": "114323706"
-    },
-    {
-      "artist": "Boxer",
-      "title": "I'm Lighter With You (feat. GAALIA) (Extended Mix)",
-      "content_id": "6435521"
-    },
-    {
-      "artist": "Meriva, MATTIC (BR)",
-      "title": "Piece of Hope (D-Nox & Kamilo Sanclemente Extended Remix)",
-      "content_id": "164056394"
-    },
-    {
-      "artist": "Marsh, Simon Doty",
-      "title": "Touch The Sky (Extended Mix)",
-      "content_id": "175806155"
-    },
-    {
-      "artist": "Wassu",
-      "title": "From Here (feat. MØØNE) (Extended Mix)",
-      "content_id": "54818175"
+      "artist": "Sébastien Léger",
+      "title": "Blazing Ice",
+      "content_id": "198986596"
     },
     {
       "artist": "Kamilo Sanclemente, Mauro Aguirre",
@@ -120,24 +105,39 @@
       "content_id": "89039390"
     },
     {
-      "artist": "Andy Moor & Adam White",
-      "title": "The Whiteroom (feat. Whiteroom) [Marsh Extended Mix]",
-      "content_id": "162072169"
+      "artist": "Matthew Sona",
+      "title": "Prismatik (Original Mix)",
+      "content_id": "53801929"
     },
     {
-      "artist": "Andre Moret",
-      "title": "Aria (Gorkiz Remix)",
-      "content_id": "225441549"
+      "artist": "Maze 28",
+      "title": "Mindloop (Original Mix)",
+      "content_id": "177299920"
     },
     {
-      "artist": "Ilias Katelanos, Plecta, Anonimat",
-      "title": "Coaster (Durante Remix)",
-      "content_id": "33761156"
+      "artist": "Gonzalo Cotroneo",
+      "title": "Thrill (Extended Mix)",
+      "content_id": "5802991"
     },
     {
-      "artist": "Ferry Corsten, Marsh",
-      "title": "Attraction (Marsh's Extended Mix)",
-      "content_id": "220272481"
+      "artist": "Simon Vuarambon",
+      "title": "Grey Area (Original Mix)",
+      "content_id": "237573926"
+    },
+    {
+      "artist": "Wassu",
+      "title": "From Here (feat. MØØNE) (Extended Mix)",
+      "content_id": "54818175"
+    },
+    {
+      "artist": "D-Nox",
+      "title": "Your Love (Extended Mix)",
+      "content_id": "208007595"
+    },
+    {
+      "artist": "Marsh, Simon Doty",
+      "title": "Touch The Sky (Extended Mix)",
+      "content_id": "175806155"
     }
   ]
 }

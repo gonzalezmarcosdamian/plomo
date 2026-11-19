@@ -8,6 +8,35 @@ peor que ninguno, porque se aplica con confianza.
 
 ---
 
+## La intensidad del DJ se lee en como toca, no en el audio ni en sus etiquetas
+
+**Que paso.** El 163 se pidio "en orden de intensidad y sosteniendo el groove". Se midieron 12
+medidas de las recetas contra las 14 energias que el DJ dijo de oido:
+- la mejor fue la E calculada, con rho 0.22;
+- LUFS dio 0.02;
+- sub dio 0.07;
+- la curva de energia dio -0.43, al reves de lo esperado.
+
+Sus etiquetas tambien contradecian lo que hace. Silver Lily esta marcado "warm" y lo pasa
+anteultimo. Fading esta marcado "el que siento mas polenta" y lo pasa cuarto.
+
+Lo que si dio un orden coherente fue djmdHistory: quien va antes de quien en 64 tandas de 5 o mas
+temas, y que pases hizo de verdad. Ahi aparecio la columna del 150, que baja por la rueda de 11A a
+3A y cierra siempre con Touch The Sky.
+
+**Por que.** La intensidad que el DJ ordena es relativa al vecino y al momento de la noche. No es
+una propiedad del archivo. El orden en que los toca ya tiene adentro su oido, el groove y el
+contexto. Un numero por tema no tiene nada de eso.
+
+**Como se aplica.**
+- Para ordenar por intensidad, partir de las precedencias y los pases de sus tandas
+  (`djmdHistory`, `TrackNo`). Un pase que toco vale aunque rompa la regla de rueda o de BPM.
+- Usar una medida de audio solo para lo que no toco nunca, y avisar que ahi es formula.
+- Ojo con una tanda que encadena dos sets: el 159 antes del 150 hizo que Blazing Ice "fuera antes"
+  que todo el 150. Eso es contexto, no intensidad.
+
+---
+
 ## Un timeout en una automatizacion de GUI es "algo tapa", hasta que se demuestre otra cosa
 
 **Que paso.** `importar.py` corto dos veces con "el dialogo Import Track: no paso en 60 s". La

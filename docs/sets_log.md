@@ -3679,30 +3679,30 @@ la cuota de la app (26/10 ~11:40) desde el borrador, mismo orden.
 
 | # | Artist | Title | BPM | E |
 |---|--------|-------|-----|---|
-| 1 | Greg Ochman | The Silver Lily (Original Mix) | 120 | 5.5 |
-| 2 | Maze 28 | Mindloop (Original Mix) | 120 | 5.8 |
-| 3 | Cendryma | Pure Junction (Berdu Remix) | 120 | 5.9 |
-| 4 | Matthew Sona | Prismatik (Original Mix) | 122 | 5.2 |
-| 5 | Sébastien Léger | Blazing Ice | 122 | 6.4 |
-| 6 | Gonzalo Cotroneo | Thrill (Extended Mix) | 122 | 7.2 |
-| 7 | Cendryma | Wakefeld (Original Mix) | 122 | 7.6 |
-| 8 | Tom Pavicich | Olimpo (Ignacio Berardi Remix) | 123 | 7.9 |
-| 9 | Rockka | Amnesia (Fuenka Remix) | 123 | 7.2 |
+| 1 | HANA, Ezequiel Arias | Go (Extended Mix) | 124 | 6.2 |
+| 2 | Meriva, MATTIC (BR) | Piece of Hope (D-Nox & Kamilo Sanclemente Extended Remix) | 123 | 6.6 |
+| 3 | Boxer | I'm Lighter With You (feat. GAALIA) (Extended Mix) | 123 | 5.7 |
+| 4 | Josh Wink, Simon Vuarambon | Metro (Simon Vuarambon Rework) | 124 | 5.4 |
+| 5 | Paul Thomas, Maze 28 | Abundance (Original Mix) | 123 | 7.1 |
+| 6 | Agustin Pietrocola | Sizer (Original Mix) | 123 | 5.2 |
+| 7 | Rabiee Ahmad, Hassan Tariq Khan | In Another Time (Original Mix) | 122 | 7.5 |
+| 8 | Hobin Rude | Fading Silhouettes (Pierre Sebastiano Remix) | 122 | 8.0 |
+| 9 | Kasper Koman | Sinking Sky | 122 | 7.0 |
 | 10 | Maze 28 | Fogbows | 122 | 6.3 |
-| 11 | Kasper Koman | Sinking Sky | 122 | 7.0 |
-| 12 | Rabiee Ahmad, Hassan Tariq Khan | In Another Time (Original Mix) | 122 | 7.5 |
-| 13 | Hobin Rude | Fading Silhouettes (Pierre Sebastiano Remix) | 122 | 8.0 |
-| 14 | Paul Thomas, Maze 28 | Abundance (Original Mix) | 123 | 7.1 |
-| 15 | Agustin Pietrocola | Sizer (Original Mix) | 123 | 5.2 |
-| 16 | Josh Wink, Simon Vuarambon | Metro (Simon Vuarambon Rework) | 124 | 5.4 |
-| 17 | HANA, Ezequiel Arias | Go (Extended Mix) | 124 | 6.2 |
-| 18 | Boxer | I'm Lighter With You (feat. GAALIA) (Extended Mix) | 123 | 5.7 |
-| 19 | Meriva, MATTIC (BR) | Piece of Hope (D-Nox & Kamilo Sanclemente Extended Remix) | 123 | 6.6 |
-| 20 | Marsh, Simon Doty | Touch The Sky (Extended Mix) | 124 | 6.8 |
-| 21 | Wassu | From Here (feat. MØØNE) (Extended Mix) | 124 | 7.0 |
-| 22 | Kamilo Sanclemente, Mauro Aguirre | Looking For You (Extended Mix) | 123 | 6.9 |
-| 23 | Andy Moor & Adam White | The Whiteroom (feat. Whiteroom) [Marsh Extended Mix] | 125 | 8.5 |
-| 24 | Andre Moret | Aria (Gorkiz Remix) | 125 | 5.8 |
-| 25 | Ilias Katelanos, Plecta, Anonimat | Coaster (Durante Remix) | 124 | 6.3 |
-| 26 | Ferry Corsten, Marsh | Attraction (Marsh's Extended Mix) | 126 | 7.6 |
+| 11 | Ilias Katelanos, Plecta, Anonimat | Coaster (Durante Remix) | 124 | 6.3 |
+| 12 | Cendryma | Pure Junction (Berdu Remix) | 120 | 5.9 |
+| 13 | Cendryma | Wakefeld (Original Mix) | 122 | 7.6 |
+| 14 | Tom Pavicich | Olimpo (Ignacio Berardi Remix) | 123 | 7.9 |
+| 15 | Rockka | Amnesia (Fuenka Remix) | 123 | 7.2 |
+| 16 | Andre Moret | Aria (Gorkiz Remix) | 125 | 5.8 |
+| 17 | Greg Ochman | The Silver Lily (Original Mix) | 120 | 5.5 |
+| 18 | Sébastien Léger | Blazing Ice | 122 | 6.4 |
+| 19 | Kamilo Sanclemente, Mauro Aguirre | Looking For You (Extended Mix) | 123 | 6.9 |
+| 20 | Matthew Sona | Prismatik (Original Mix) | 122 | 5.2 |
+| 21 | Maze 28 | Mindloop (Original Mix) | 120 | 5.8 |
+| 22 | Gonzalo Cotroneo | Thrill (Extended Mix) | 122 | 7.2 |
+| 23 | Simon Vuarambon | Grey Area (Original Mix) | 123 | 5.7 |
+| 24 | Wassu | From Here (feat. MØØNE) (Extended Mix) | 124 | 7.0 |
+| 25 | D-Nox | Your Love (Extended Mix) | 124 | 5.6 |
+| 26 | Marsh, Simon Doty | Touch The Sky (Extended Mix) | 124 | 6.8 |
 

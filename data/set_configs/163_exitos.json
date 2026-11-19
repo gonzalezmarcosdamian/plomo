@@ -24,10 +24,27 @@
   "Looking For You: graves 36.4, debajo del piso del 150",
   "los 3 primeros estan a 120: tocarlos a 122 (+1.7%)"
  ],
- "estado": "v1 en Spotify (2026-11-19); nada aprobado todavia",
+ "estado": "v2 en Spotify y Rekordbox (2026-11-19); nada aprobado todavia",
  "_escucha": {
   "aprobados": [],
   "cambiados": [],
   "rondas": []
+ },
+ "v2": {
+  "textual": "grey area suma tambien , llevalo en orden de intensidad y sostener el groove, repasalo (el DJ, 2026-11-19)",
+  "grey_area": "Simon Vuarambon - Grey Area (Original Mix) [Bedrock] 237573926, 3B. El DJ lo toco hoy entre Thrill y From Here (HISTORY 2026-11-19 (1)): va ahi.",
+  "intensidad": "No hay numero que mida su intensidad: 12 medidas de las recetas contra sus 14 E percibidas, la mejor E_calc rho 0.22, curva_p25 -0.43, LUFS 0.02. Se uso lo que el HACE: quien va antes de quien en sus 64 tandas de 5+ temas, y sus pases reales. Columna tocada: Abundance > Sizer > In Another Time > Fading > Fogbows > Coaster > Pure Junction > Wakefeld > Olimpo > Amnesia > Aria > Silver Lily > ... > Touch The Sky (su cierre: nunca lo toco antes de ninguno).",
+  "etiquetas_descartadas": "warm (Silver Lily, Mindloop, Pure Junction) y pico (Fading, In Another Time) contradicen como los toca: Silver Lily va anteultimo en sus tandas y Fading cuarto. Manda lo que hace.",
+  "groove": "salto de densidad entre temas (groove_index, el de reordenar_groove.py) contra 1.25, la mediana de 236 pares de setlists de pros. v2: mediano 1.07; los saltos > 3 son 5 y 4 de ellos son pases que el DJ toco.",
+  "rueda": "se afloja: el DJ no va de a 1 en vivo (I'm Lighter > In Another Time, Thrill > Grey Area, Sizer > Olimpo) y los pros tampoco (13-18%, lente hernan). Un pase que el toco vale aunque rompa rueda o BPM. Fuera de esos, ninguno salta mas de 1 ni mas de 2 BPM.",
+  "salen": {
+   "The Whiteroom": "'pierde el groove' (escucha del 143); con 'sostener el groove' no entra",
+   "Attraction (Marsh's)": "sin Whiteroom (su par en las tandas) no tiene lugar: 126 BPM, 7A, densidad 9.6 corta el groove de cualquier vecino"
+  },
+  "entran": {
+   "Grey Area": "lo pidio",
+   "D-Nox - Your Love": "'you love de dnox es tremendo mal'; el 3A que acompana a Grey Area y su pase a Touch The Sky (tanda del 2026-11-08)"
+  },
+  "resultado": "26 temas, 192 min; 18 tandas al reves (Blazing Ice 8: abria el bloque del 159 en la sesion del 8/11, es contexto y no intensidad), 13 pases suyos, rueda > 1 solo en los dos pases tocados de Grey Area"
  }
 }
