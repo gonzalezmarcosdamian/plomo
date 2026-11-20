@@ -1970,6 +1970,41 @@
       "peso": 0.069,
       "etiqueta": "instrumental",
       "medido": "familia_159.py, voces.separar + voces._voz"
+    },
+    "134416571": {
+      "presencia": 0.0,
+      "peso": 0.001,
+      "etiqueta": "instrumental"
+    },
+    "224889836": {
+      "presencia": 0.053,
+      "peso": 0.009,
+      "etiqueta": "instrumental"
+    },
+    "107226935": {
+      "presencia": 0.0,
+      "peso": 0.002,
+      "etiqueta": "instrumental"
+    },
+    "254106191": {
+      "presencia": 0.17,
+      "peso": 0.04,
+      "etiqueta": "instrumental"
+    },
+    "196269285": {
+      "presencia": 0.0,
+      "peso": 0.001,
+      "etiqueta": "instrumental"
+    },
+    "258562908": {
+      "presencia": 0.009,
+      "peso": 0.004,
+      "etiqueta": "instrumental"
+    },
+    "47750513": {
+      "presencia": 0.018,
+      "peso": 0.003,
+      "etiqueta": "instrumental"
     }
   },
   "_aviso_pesos_viejos": "Los valores medidos el 2026-09-30 comparaban el stem de voz --del 45% del tema-- contra el archivo original cargado desde los primeros 5 segundos, o sea el estribillo contra la intro. Satori llego a dar 343.9% de peso, que es imposible. Desde el 2026-10-01 se compara contra la SUMA DE LOS CUATRO STEMS, que son del mismo fragmento. Los pesos viejos estan inflados; las etiquetas 'cantado' e 'instrumental' se sostuvieron en los cinco que se remidieron, pero los numeros no son comparables."

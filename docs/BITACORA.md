@@ -9,6 +9,32 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-11-20 — el 164 entra a Rekordbox; 161-164 listos para el pen
+
+"dejame todo listo para sync y versiona."
+
+- **Import.** Los 7 nuevos del 164 se importaron con `importar.py`. Venían de la carpeta del scratch
+  donde se habían medido y pasaron por Descargas.
+  - Rekordbox los analizó, `post_import` les puso 10 markers (9 en Back In The Days), ninguno loop,
+    y energía. Después se archivaron en Nuevos/2026-11. Integridad de la DB: ok.
+  - El Maze 28 - Constant Daydream que estaba en Descargas desde el 1/10 ya está en la biblioteca, y
+    el import lo dejó donde estaba.
+- **La key de Rekordbox cambió el orden.** Ramses dio 11A y no 2B; Summer 98 dio 2B y no 1A. Manda
+  la de Rekordbox.
+  - Ramses quedaba a 3-5 pasos de Son of Sun y de When Silence Wins.
+  - El mejor orden de los mismos 17, con los mismos costos que la v1, resultó el arreglo mínimo:
+    Ramses abre (11A → Ango 10A) y Summer 98 pasa al 14, entre Son of Sun 3B y When Silence Wins 2A.
+    La rueda vuelve a ir de a 1 en todo el set.
+  - Se bajó hacia abajo: Spotify primero (17/17 en el orden nuevo), después el borrador (ronda del
+    20/11), la config (`orden_v2_rekordbox`), la receta `set_164.json` y Rekordbox.
+- **Rekordbox.** Se hizo `backup.py antes_build_set_164` y `build_set.py 164`. La playlist 164 quedó
+  con 17 temas, igual a la receta. 161, 162 y 163 también están iguales a las suyas, cada uno con
+  una sola lista y con todos los archivos en el disco.
+- Las medidas de voz y capa de los 7 nuevos pasaron a `voces.json` y `capa_melodica.json` con su
+  content_id.
+- Falta el sync al pen, que lo hace el DJ. Nada del 164 está aprobado: si cambia algo, se cambia en
+  Spotify y se baja.
+
 ## 2026-11-19 (4) — los nuevos del research organic, todos en una lista de Spotify
 
 "haceme todos los nuevos en spoty."

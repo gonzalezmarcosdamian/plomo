@@ -3706,3 +3706,30 @@ la cuota de la app (26/10 ~11:40) desde el borrador, mismo orden.
 | 25 | D-Nox | Your Love (Extended Mix) | 124 | 5.6 |
 | 26 | Marsh, Simon Doty | Touch The Sky (Extended Mix) | 124 | 6.8 |
 
+
+## Set 164. 164. Organic con brillo · Session 06 — 2h — 2026-11-19
+**Armado:** 2026-11-20  
+**Duracion:** 2.0h  
+**Tracks:** 17  
+**BPM range:** 100-140  
+
+| # | Artist | Title | BPM | E |
+|---|--------|-------|-----|---|
+| 1 | Sebastien Leger, Lost Miracle | Ramses (Extended Mix) | 121 | 6.7 |
+| 2 | Khen | Ango (Club Mix) | 123 | 5.2 |
+| 3 | Sébastien Léger, Dulus | A Million Cascades (Original Mix) | 123 | 6.4 |
+| 4 | Different Ray | Aurum (Original Mix)  | 121 | 5.9 |
+| 5 | Khen | Usual Madness (Original Mix) | 122 | 6.3 |
+| 6 | Mayro | Harvest (Original Mix) | 123 | 5.9 |
+| 7 | Khen | Doda (Original Mix) | 122 | 5.7 |
+| 8 | Yuvèe | Devine (Original Mix) | 122 | 5.7 |
+| 9 | Sebastien Leger, Roy Rosenfeld, Lost Miracle | Guarana (Extended Mix) | 122 | 6.3 |
+| 10 | Raw Main | Theory of Love (Extended Mix)  | 122 | 6.3 |
+| 11 | Khen | Back In The Days (Original Mix) | 122 | 5.5 |
+| 12 | Nicolas Viana | Blaze (Original Mix) | 122 | 6.6 |
+| 13 | Sebastien Leger | Son of Sun (Original Mix) | 121 | 6.9 |
+| 14 | Artic White | Summer 98 (Extended Mix) | 123 | 7.5 |
+| 15 | Andre Moret | When Silence Wins (Extended Mix) | 122 | 5.9 |
+| 16 | Noraj Cue, John Woods | The Youth Substance (Original Mix) | 122 | 7.4 |
+| 17 | Artic White | Rosea (D-Nox, Kamilo Sanclemente Extended Remix) | 124 | 7.0 |
+
