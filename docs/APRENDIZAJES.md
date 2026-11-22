@@ -8,6 +8,23 @@ peor que ninguno, porque se aplica con confianza.
 
 ---
 
+## Un dato que falta no aprueba un filtro
+
+**Que paso.** El filtro del 165 cortaba lo oscuro, lo flaco de graves y lo que tenia la densidad
+fuera de banda, con un "si falla, afuera". Gorkiz - Solar Wind no tenia receta: densidad y color
+vacios. Ningun corte lo rechazo y llego al tema 15 del set con E:1.4 (el bug de la formula) y seis
+markers rotos. Lo vio la revision de duraciones, no el filtro.
+
+**Por que.** Escrito como "rechazar si el valor esta fuera", un valor ausente no esta fuera de
+nada y pasa. El tema del que menos se sabe termina tratado como el que mejor cumple.
+
+**Como se aplica.**
+- Un filtro de calidad exige el dato: sin medida, el candidato queda afuera o se mide primero.
+- Contar cuantos pasan sin medir. Si son muchos, el filtro no esta filtrando.
+- Lo mismo para "ajeno", "tocado" o cualquier bandera: ausente no es "ok".
+
+---
+
 ## La intensidad del DJ se lee en como toca, no en el audio ni en sus etiquetas
 
 **Que paso.** El 163 se pidio "en orden de intensidad y sosteniendo el groove". Se midieron 12

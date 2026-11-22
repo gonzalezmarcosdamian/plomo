@@ -3733,3 +3733,38 @@ la cuota de la app (26/10 ~11:40) desde el borrador, mismo orden.
 | 16 | Noraj Cue, John Woods | The Youth Substance (Original Mix) | 122 | 7.4 |
 | 17 | Artic White | Rosea (D-Nox, Kamilo Sanclemente Extended Remix) | 124 | 7.0 |
 
+
+## Set 165. 165. After Bibi · Progressive bien arriba — 2h — 2026-11-22
+**Armado:** 2026-11-22  
+**Duracion:** 2.0h  
+**Tracks:** 18  
+**BPM range:** 100-140  
+
+| # | Artist | Title | BPM | E |
+|---|--------|-------|-----|---|
+| 1 | Kamilo Sanclemente | Astronauts Nightmares (DJ Ruby Extended Remix) | 123 | 7.4 |
+| 2 | Julian Nates | Simulator Reset (Original Mix) | 123 | 5.3 |
+| 3 | Melodiam (AR) | Molicocha (Extended Mix) | 123 | 6.1 |
+| 4 | Kasey Taylor, Stereo Underground | Lose Your Mind (Original Mix) | 123 | 5.6 |
+| 5 | Miro | Paradise (Quivver Extended Remix) | 124 | 5.4 |
+| 6 | D-Nox, Andre Moret | Shine (Extended Mix) | 124 | 7.4 |
+| 7 | Golan Zocher, Ojeni, NETAAA | Magma (COQUEIT Extended Mix) | 124 | 6.2 |
+| 8 | CamelPhat, Jem Cooke, Cristoph | Breathe (Original Mix) | 125 | 8.2 |
+| 9 | Mercurio, Sasha | Songstar (Original Mix) | 125 | 5.9 |
+| 10 | Rubmak | Fortuna (Extended Mix) | 125 | 6.4 |
+| 11 | Ruben Karapetyan | State of Progression (Dilby Extended Remix) | 125 | 5.6 |
+| 12 | Rauschhaus, Peer Kusiv | Breathe (Original Mix) | 125 | 5.3 |
+| 13 | Galestian, Claxy | Before the Sun (Galestian Remix) | 126 | 7.4 |
+| 14 | Cass (UK) | NotKansas (Baunder Remix) | 125 | 6.3 |
+| 15 | DAVI | Self CNTRL (Original Mix) | 125 | 6.6 |
+| 16 | Jark Prongo, Hernan Cattaneo, Chocolate Puma, Brigado Crew | Movin' Thru Your System (Extended Mix)  | 125 | 6.6 |
+| 17 | Maz (BR), Antdot, Ginton, Layefa | Jolie Fille (Bhaskar Remix) | 125 | 6.5 |
+| 18 | Marsh | Too High (Extended Mix) | 126 | 5.1 |
+
+**Para que:** after en lo de Bibi, progressive bien arriba. Textual: "research descargas todo, armado de set,
+bien arriba de progresive house de 2 horas para after bibi" / "armalo en spoty y en rekor" / "bien arriba acordate".
+**Spotify:** https://open.spotify.com/playlist/3fEprSiMFhjpqJ6EXUoKq8 (18/18 validado; Shine y Breathe alla solo en edit).
+**Nuevos (7, de Muzpa, research de pico):** Simulator Reset, Lose Your Mind, Magma, Songstar, State of Progression,
+NotKansas, Jolie Fille. **Pen:** sincronizado el 2026-11-22 (Sets Armados, 18/18 con audio).
+**Criterio:** `data/set_configs/165_after_bibi.json`. Nada aprobado: si cambia, se cambia en Spotify y se baja.
+

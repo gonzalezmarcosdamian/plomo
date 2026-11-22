@@ -1,0 +1,339 @@
+{
+ "_comentario": "Set 165 v1, 2026-11-22: after en lo de Bibi, progressive bien arriba, 2 h. Rekordbox y Spotify desde la misma receta (data/set_targets/set_165.json). Este archivo deja el pedido, el metodo y los numeros para iterarlo.",
+ "num": 165,
+ "name": "165. After Bibi · Progressive bien arriba — 2h — 2026-11-22",
+ "textual": "research descargas todo, armado de set, bien arriba de progresive house de 2 horas para after bibi / armalo en spoty y en rekor / tenes mi ok para todo incluso enchufe el pen / bien arriba acordate (el DJ, 2026-11-22)",
+ "_identidad": "Dos horas de after sin bajar nunca: lo que el DJ pasa en el ultimo tercio de sus tandas y lo que hoy tocan arriba Cattaneo, D-Nox, Kamilo, Guy J y Marsh, con 7 nuevos de Muzpa. Menor, con color, de 123 a 126 BPM, y cierra en lo mas alto con Marsh.",
+ "research": {
+  "archivo": "data/research_peak_2026-11.json",
+  "resumen": "118 temas de pico, todos con muzpa_id y version verificada; 52 no estaban en la biblioteca. 'Arriba' = un pro lo paso en el tramo alto de su set (posicion por minuto en trackid: cierre/after desde el 25%, club/festival en el ultimo tercio, radio desde el 60%, warm-up nunca) y al menos 40% de sus pasadas fueron altas.",
+  "parcial": "la PC se reinicio (0x133) a mitad del crawl: 38 de 73 terminos de busqueda, 20 de 120 temas de tendencias con busqueda inversa, radar sin busqueda inversa. Los nuevos de Artic White, Khen, Dave Walker y Cattaneo/Pavicich entraron sin ninguna deteccion (solo por el artista)."
+ },
+ "arriba_del_dj": {
+  "fuente": "djmdHistory, 64 tandas de 5+ temas: posicion relativa de cada tema; senal = paso en el ultimo tercio (>= 0.6) o E percibida >= 7",
+  "perfil_medido": "los 40 con mas senal (2+ pasadas altas o E percibida >= 7) contra el pool prog/melodic 122-127: menor 39 de 40, color p50 0.71 (pool 0.50), BPM 122-125, breakdown mas largo (mediana 32 compases contra 24.5) y LUFS -8.9 contra -9.1. O sea: arriba para el no es 'sin breakdown', es la forma heroica."
+ },
+ "medicion": {
+  "bajados": "50 de los 52 (Cold Blood: solo el Original; el Dub y el Vocal Remix quedaron afuera), por muzpa_id a una carpeta aparte, medidos con reverse_engineer.py igual que la biblioteca",
+  "filtro": "color >= 0.35 (percentil en la biblioteca), densidad 10.3-15.8, graves >= 36, BPM 122-126.5. El corte empezo en densidad 10.5 y graves 39 y se aflojo apenas para Open Your Mind (densidad 10.4), Songstar (graves 36.5) y Nothing Like It Was (graves 38.1): los tres tienen pasadas altas de pros",
+  "importados": [
+   "Mercurio, Sasha - Songstar (Original Mix)",
+   "Kasey Taylor, Stereo Underground - Lose Your Mind (Original Mix)",
+   "Dabeat, Mauro Aguirre - Your Face (Extended Mix)",
+   "Mayro - Want You (Original Mix)",
+   "Golan Zocher, Ojeni, NETAAA - Magma (COQUEIT Extended Mix)",
+   "D-Nox, Artic White - Open Your Mind (Extended Mix)",
+   "Julian Nates - Simulator Reset (Original Mix)",
+   "Hot Since 82, Kuuda - Forever (Original Mix)",
+   "Cass (UK) - NotKansas (Baunder Remix)",
+   "Maz (BR), Antdot, Ginton, Layefa - Jolie Fille (Bhaskar Remix)",
+   "Lloyd Barwood - Nothing Like It Was (Original Mix)",
+   "Hot Since 82 - Paper Walls (Original Mix)",
+   "Ruben Karapetyan - State of Progression (Dilby Extended Remix)",
+   "K Loveski, Ewan Rill - Creations (Original Mix)",
+   "Artic White - Sonora Stone (Extended Mix)",
+   "Artic White - Simmetry ",
+   "Khen - After Twenty Hours (Original Mix)",
+   "Khen - She's Like (Original Mix)",
+   "Khen - Babylon (Volen Sentir Remix)",
+   "Dave Walker, Luis Damora - Dark Heaven (Shayan Pasha & Rauschhaus Extended Remix)",
+   "Hernan Cattaneo, Tom Pavicich - Wink (Original Mix)"
+  ],
+  "fuera_por_medida": "29: oscuros (Dragonfly 0.11, Fortuna HAFT 0.15, Road Brain 0.10, Floyd 0.15, Golden Point, Feeling It, Inspo, Baires, For the People, Catch & Release, Turned, Arakeen, Follow the Stars, Seagull Sign, Bernoulli, Entropy), flacos de graves (Quantum Verse, All Night Long, Girl on Fire, Sensation, Cold Blood) y densidad fuera de banda (Unrestrained, Gravity, Come Back Baby, Tell You Later, Febo); Unja, Illusionist y Suddenly por BPM. No se importaron."
+ },
+ "seleccion": {
+  "pool": "biblioteca prog/melodic con senal de arriba (tandas, E percibida o research) + lo de 124-127 BPM con E_calc >= 6.3 y artista o sello de su mundo; nuevos medidos con deteccion de un pro. Fuera: vetos de energia_percibida, el 164 (set anterior), temas sin receta (Solar Wind tenia E:1.4 del bug y 6 markers rotos), BPM < 123 y E_calc < 4.5",
+  "costos": "rueda 0-1 = 0, 2 = 15, 3+ prohibido; BPM > 2 prohibido, 4 por BPM que baja; curva de tempo 123.5 -> 126 (3 por BPM debajo); groove 3 por punto de densidad sobre 1.25; mismo artista pegado 4; tope 2 por artista contando remixers y 3 por sello; 161/163 a lo sumo 3 y +2; tocado hace <= 7 dias +3; E_calc < 5.8 cobra 1.5 por punto; premio 3 x senal de arriba; posicion en sus tandas -> posicion en el set (4 x diferencia); al menos 7 nuevos; escalera de rueda (mas de 3 pasos seguidos en la misma direccion) 6 por paso de mas; bajon de E_calc mayor a 2 entre vecinos, 3 por punto de mas",
+  "por_que_mas_arriba": "la primera version (122 -> 125, 12 temas a 122-123) no era 'bien arriba'; el DJ lo recordo a mitad del armado. Se subio el piso a 123, se sumo la curva de tempo y lo de 124-127 de su mundo",
+  "a_mano": "nada",
+  "auditoria": "la primera escritura (2026-11-22 14:06) la marco audit_sets: Henry Saiz - We Are All (E 4.8) despues de Breathe (8.2), un bajon de 3.4, y una escalera de rueda de 6 pasos (8A -> 2A; los pros, a lo sumo 2 en 13 sets). Con los dos costos nuevos sale We Are All, entra Galestian - Before the Sun y la escalera mas larga queda en 3"
+ },
+ "orden_v1": [
+  {
+   "pos": 1,
+   "tema": "Kamilo Sanclemente - Astronauts Nightmares (DJ Ruby Extended Remix)",
+   "content_id": "117129270",
+   "muzpa_id": null,
+   "nuevo": false,
+   "bpm": 123.0,
+   "key": "6A",
+   "E_calc": 7.4,
+   "densidad": 14.085,
+   "color": 0.634,
+   "quien_lo_toca_arriba": [
+    "Antrim",
+    "D-Nox",
+    "Kamilo Sanclemente",
+    "Nicolas Rada b2b Marcelo Vasami"
+   ],
+   "por_medida": false
+  },
+  {
+   "pos": 2,
+   "tema": "Julian Nates - Simulator Reset (Original Mix)",
+   "content_id": "206315618",
+   "muzpa_id": 9170753,
+   "nuevo": true,
+   "bpm": 123.0,
+   "key": "7A",
+   "E_calc": 5.3,
+   "densidad": 14.81,
+   "color": 0.404,
+   "quien_lo_toca_arriba": [
+    "Guy J b2b Guy Mantzur"
+   ],
+   "por_medida": false
+  },
+  {
+   "pos": 3,
+   "tema": "Melodiam (AR) - Molicocha (Extended Mix)",
+   "content_id": "263165508",
+   "muzpa_id": null,
+   "nuevo": false,
+   "bpm": 123.0,
+   "key": "8A",
+   "E_calc": 6.1,
+   "densidad": 13.002,
+   "color": 0.889,
+   "quien_lo_toca_arriba": [
+    "Nicolas Rada b2b Marcelo Vasami"
+   ],
+   "por_medida": false
+  },
+  {
+   "pos": 4,
+   "tema": "Kasey Taylor, Stereo Underground - Lose Your Mind (Original Mix)",
+   "content_id": "32081699",
+   "muzpa_id": 9124360,
+   "nuevo": true,
+   "bpm": 123.0,
+   "key": "9A",
+   "E_calc": 5.6,
+   "densidad": 11.772,
+   "color": 0.794,
+   "quien_lo_toca_arriba": [
+    "Hernan Cattaneo",
+    "Kasey Taylor b2b Gai Barone"
+   ],
+   "por_medida": false
+  },
+  {
+   "pos": 5,
+   "tema": "Miro - Paradise (Quivver Extended Remix)",
+   "content_id": "7965423",
+   "muzpa_id": null,
+   "nuevo": false,
+   "bpm": 124.0,
+   "key": "8A",
+   "E_calc": 5.4,
+   "densidad": 11.694,
+   "color": 0.695,
+   "quien_lo_toca_arriba": [
+    "Dave Seaman",
+    "Paul Thomas"
+   ],
+   "por_medida": false
+  },
+  {
+   "pos": 6,
+   "tema": "D-Nox, Andre Moret - Shine (Extended Mix)",
+   "content_id": "112900288",
+   "muzpa_id": null,
+   "nuevo": false,
+   "bpm": 124.0,
+   "key": "8A",
+   "E_calc": 7.4,
+   "densidad": 12.456,
+   "color": 0.691,
+   "quien_lo_toca_arriba": null,
+   "por_medida": false
+  },
+  {
+   "pos": 7,
+   "tema": "Golan Zocher, Ojeni, NETAAA - Magma (COQUEIT Extended Mix)",
+   "content_id": "200451700",
+   "muzpa_id": 9292257,
+   "nuevo": true,
+   "bpm": 124.0,
+   "key": "9A",
+   "E_calc": 6.2,
+   "densidad": 13.69,
+   "color": 0.824,
+   "quien_lo_toca_arriba": [
+    "Hernan Cattaneo"
+   ],
+   "por_medida": false
+  },
+  {
+   "pos": 8,
+   "tema": "CamelPhat, Jem Cooke, Cristoph - Breathe (Original Mix)",
+   "content_id": "117179206",
+   "muzpa_id": null,
+   "nuevo": false,
+   "bpm": 125.0,
+   "key": "8A",
+   "E_calc": 8.2,
+   "densidad": 12.73,
+   "color": 0.811,
+   "quien_lo_toca_arriba": null,
+   "por_medida": false
+  },
+  {
+   "pos": 9,
+   "tema": "Mercurio, Sasha - Songstar (Original Mix)",
+   "content_id": "13259915",
+   "muzpa_id": 9279353,
+   "nuevo": true,
+   "bpm": 125.0,
+   "key": "8A",
+   "E_calc": 5.9,
+   "densidad": 10.471,
+   "color": 0.351,
+   "quien_lo_toca_arriba": [
+    "Hernan Cattaneo",
+    "Nicolas Rada b2b Marcelo Vasami"
+   ],
+   "por_medida": false
+  },
+  {
+   "pos": 10,
+   "tema": "Rubmak - Fortuna (Extended Mix)",
+   "content_id": "110614481",
+   "muzpa_id": null,
+   "nuevo": false,
+   "bpm": 125.0,
+   "key": "9A",
+   "E_calc": 6.4,
+   "densidad": 11.12,
+   "color": 0.735,
+   "quien_lo_toca_arriba": null,
+   "por_medida": true
+  },
+  {
+   "pos": 11,
+   "tema": "Ruben Karapetyan - State of Progression (Dilby Extended Remix)",
+   "content_id": "140508748",
+   "muzpa_id": 8982830,
+   "nuevo": true,
+   "bpm": 125.0,
+   "key": "10A",
+   "E_calc": 5.6,
+   "densidad": 11.647,
+   "color": 0.863,
+   "quien_lo_toca_arriba": [
+    "Hernan Cattaneo"
+   ],
+   "por_medida": false
+  },
+  {
+   "pos": 12,
+   "tema": "Rauschhaus, Peer Kusiv - Breathe (Original Mix)",
+   "content_id": "252803512",
+   "muzpa_id": null,
+   "nuevo": false,
+   "bpm": 125.0,
+   "key": "11A",
+   "E_calc": 5.3,
+   "densidad": 11.996,
+   "color": 0.449,
+   "quien_lo_toca_arriba": null,
+   "por_medida": false
+  },
+  {
+   "pos": 13,
+   "tema": "Galestian, Claxy - Before the Sun (Galestian Remix)",
+   "content_id": "225170045",
+   "muzpa_id": null,
+   "nuevo": false,
+   "bpm": 126.0,
+   "key": "11A",
+   "E_calc": 7.4,
+   "densidad": 12.862,
+   "color": 0.977,
+   "quien_lo_toca_arriba": null,
+   "por_medida": false
+  },
+  {
+   "pos": 14,
+   "tema": "Cass (UK) - NotKansas (Baunder Remix)",
+   "content_id": "87622262",
+   "muzpa_id": 8504082,
+   "nuevo": true,
+   "bpm": 125.0,
+   "key": "12A",
+   "E_calc": 6.3,
+   "densidad": 14.743,
+   "color": 0.881,
+   "quien_lo_toca_arriba": [
+    "Hernan Cattaneo"
+   ],
+   "por_medida": false
+  },
+  {
+   "pos": 15,
+   "tema": "DAVI - Self CNTRL (Original Mix)",
+   "content_id": "16489024",
+   "muzpa_id": null,
+   "nuevo": false,
+   "bpm": 125.0,
+   "key": "1A",
+   "E_calc": 6.6,
+   "densidad": 13.37,
+   "color": 0.744,
+   "quien_lo_toca_arriba": null,
+   "por_medida": true
+  },
+  {
+   "pos": 16,
+   "tema": "Jark Prongo, Hernan Cattaneo, Chocolate Puma, Brigado Crew - Movin' Thru Your System (Extended Mix) ",
+   "content_id": "149101778",
+   "muzpa_id": null,
+   "nuevo": false,
+   "bpm": 125.0,
+   "key": "1A",
+   "E_calc": 6.6,
+   "densidad": 11.561,
+   "color": 0.759,
+   "quien_lo_toca_arriba": [
+    "D-Nox",
+    "Hernan Cattaneo",
+    "Kamilo Sanclemente"
+   ],
+   "por_medida": false
+  },
+  {
+   "pos": 17,
+   "tema": "Maz (BR), Antdot, Ginton, Layefa - Jolie Fille (Bhaskar Remix)",
+   "content_id": "196404350",
+   "muzpa_id": 8879143,
+   "nuevo": true,
+   "bpm": 125.0,
+   "key": "2A",
+   "E_calc": 6.5,
+   "densidad": 11.913,
+   "color": 0.912,
+   "quien_lo_toca_arriba": [
+    "D-Nox"
+   ],
+   "por_medida": false
+  },
+  {
+   "pos": 18,
+   "tema": "Marsh - Too High (Extended Mix)",
+   "content_id": "42183128",
+   "muzpa_id": null,
+   "nuevo": false,
+   "bpm": 126.0,
+   "key": "1A",
+   "E_calc": 5.1,
+   "densidad": 10.302,
+   "color": 0.733,
+   "quien_lo_toca_arriba": [
+    "Ezequiel Arias b2b Marsh",
+    "Marsh"
+   ],
+   "por_medida": false
+  }
+ ],
+ "pendiente": "Nada esta aprobado: si cambia algo, se cambia en Spotify y se baja (Spotify manda)."
+}

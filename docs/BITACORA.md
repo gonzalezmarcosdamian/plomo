@@ -9,6 +9,55 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-11-22 — set 165, after en lo de Bibi, progressive bien arriba (Spotify, Rekordbox y pen)
+
+"research descargas todo, armado de set, bien arriba de progresive house de 2 horas para after bibi",
+"armalo en spoty y en rekor", "tenes mi ok para todo incluso enchufe el pen", "bien arriba acordate".
+
+- **Corte.** A las 12:59 la PC se colgo con una pantalla azul 0x133, la NVIDIA con el controlador
+  del BIOS, la misma de la memoria. No fue suspension, que ya estaba en "nunca".
+  - El guardian `mantener_nvidia.py` no arrancaba desde el 20/11: se lanzo a mano.
+  - Se dejo un proceso que mantiene la PC despierta 8 h.
+  - Hoy se cumple un anio de la instalacion de Windows (2025-11-22). Si la garantia es de un anio,
+    vence ahora.
+- **Research.** Queda en `data/research_peak_2026-11.json`: 118 temas de pico, todos con muzpa_id y
+  version verificada.
+  - "Arriba" = un pro lo paso en el tramo alto de su set. Sale del minuto de trackid dentro del set.
+  - 52 no estaban en la biblioteca.
+  - Es parcial: el corte freno el crawl en 38 de 73 terminos.
+- **Medido antes de entrar.**
+  - Se bajaron 50 por muzpa_id (no por busqueda) a una carpeta aparte y se midieron como la
+    biblioteca.
+  - 29 salieron oscuros, flacos de graves o fuera de banda y no se importaron.
+  - Entraron 21 con `importar.py`, 10 markers cada uno y sin loops.
+  - Mayro - Want You quedo con 6 de 10 cues por un choque de ID. Se rehicieron (backup antes) y se
+    arreglo la causa: `cue_engine.id_de_cue_libre`.
+- **Lo de arriba del DJ.** Sale de sus 64 tandas: lo que pasa en el ultimo tercio.
+  - Los 40 con mas senal son menores 39 de 40 y con mas color (p50 0.71 contra 0.50).
+  - Tienen breakdown mas largo (32 compases contra 24.5). Arriba para el es la forma heroica, no la
+    falta de breakdown.
+- **Seleccion y orden a la vez.**
+  - La primera version iba de 122 a 125, con 12 temas a 122-123. A mitad del armado: "bien arriba
+    acordate".
+  - Se subio el piso a 123 y se sumo una curva de tempo hasta 126. Entro lo de 124-127 de su mundo.
+  - La auditoria marco un bajon (We Are All, E 4.8, despues de Breathe 8.2) y una escalera de rueda
+    de 6. Se cobraron los dos y quedaron en 0 y 3.
+  - Solar Wind salio: no tenia receta y tenia la E del bug.
+- **Resultado.** 18 temas, 123 a 126 BPM sin bajar nunca salvo un 126 a 125. Rueda de a 1 y 7
+  nuevos. Cierra con Marsh - Too High.
+  - Salto de densidad mediano 0.96 (pros 1.25).
+  - Rekordbox: `backup.py` y `build_set.py 165`, una sola lista con 18, integridad ok.
+  - Spotify: https://open.spotify.com/playlist/3fEprSiMFhjpqJ6EXUoKq8, 18/18 validado.
+  - **Pen sincronizado** desde el Sync Manager: Rekordbox abierto sin carteles, se apreto SYNC y
+    despues se cerro. `read_pen_playlists.py` muestra el 165 en Sets Armados con los 18 en orden, y
+    los 18 archivos estan en el pen.
+- **Arreglos.**
+  - `muzpa_download.py --help` bajaba un tema a Descargas: un flag desconocido ahora muestra la
+    ayuda.
+  - Las recetas de los 21 nuevos pasaron al indice de forma, con `perfilar_gusto.py` regenerado.
+  - Tests: `tests/test_fallas_2026_11_22.py`, la suite pasa 167 de 167.
+- **Pendiente.** Nada aprobado: si el DJ cambia algo, se cambia en Spotify y se baja.
+
 ## 2026-11-20 — el 164 entra a Rekordbox; 161-164 listos para el pen
 
 "dejame todo listo para sync y versiona."

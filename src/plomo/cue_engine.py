@@ -307,6 +307,25 @@ def apply_cues_v8(db, content_id: str, cues: CueAnalysis) -> int:
     return len(new_objs)
 
 
+def id_de_cue_libre(con, usados: set[str] | None = None) -> str:
+    """Un ID de djmdCue al azar que no exista, ni dado de baja, ni ya usado en esta tanda.
+
+    El 2026-11-22 un ID al azar de 9 cifras choco con uno existente (UNIQUE
+    constraint failed: djmdCue.ID) y post_import dejo a Mayro - Want You con 6 de
+    sus 10 cues. Las filas dadas de baja (rb_local_deleted=1) siguen ocupando su
+    ID, asi que hay que preguntar sin filtrar por ese campo.
+    """
+    usados = usados if usados is not None else set()
+    while True:
+        candidato = str(random.randint(100_000_000, 999_999_999))
+        if candidato in usados:
+            continue
+        if con.execute("SELECT 1 FROM djmdCue WHERE ID=?", (candidato,)).fetchone():
+            continue
+        usados.add(candidato)
+        return candidato
+
+
 def apply_cues_v8_direct(con, content_id: int, cues: CueAnalysis) -> int:
     """Write v8 cues directly via sqlcipher3 — safe, no pyrekordbox writes.
 
@@ -335,13 +354,11 @@ def apply_cues_v8_direct(con, content_id: int, cues: CueAnalysis) -> int:
         (str(content_id),)
     )
 
-    def new_id() -> str:
-        return str(random.randint(100_000_000, 999_999_999))
-
     inserted = []
+    usados: set[str] = set()
 
     def insert_cue(in_msec, out_msec, kind, color, comment, active_loop=None, beat_loop_size=None):
-        cue_id = new_id()
+        cue_id = id_de_cue_libre(con, usados)
         cue_uuid = str(uuid_lib.uuid4())
         in_frame = int(in_msec * 0.150)
         out_frame = int(out_msec * 0.150) if out_msec >= 0 else 0

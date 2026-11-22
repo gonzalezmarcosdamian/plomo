@@ -1,0 +1,5410 @@
+{
+ "fecha": "2026-11-22",
+ "objetivo": "Set 165: after de 2 h, progressive house BIEN ARRIBA (peak-time, conducido, que empuja). Pedido del DJ 2026-11-22: 'research descargas todo, armado de set, bien arriba de progresive house de 2 horas para after bibi'. Temas de los ultimos ~12 meses con evidencia de que los pros los ponen en la parte alta de sus sets, mas lanzamientos de agosto-noviembre 2026, con su muzpa_id y si ya estan en la biblioteca.",
+ "estado": "cerrado por tope de tiempo del coordinador (2026-11-22): cobertura parcial, ver fuentes_no_leidas",
+ "fuentes": [
+  "https://trackid.net/api/public/audiostreams?keywords=<dj>&pageSize=50&currentPage=<n>  (paginas desde 0; busqueda por titulo del set, difusa: 'Berardi' trae 'Gerardi'). 73 terminos: los 20 DJs de referencia, 50 del vecindario y 'progressive house after', 'closing set progressive', 'afterhours progressive', 'La Biblioteca', 'Sudbeat', 'Balance'",
+  "https://trackid.net/api/public/audiostreams/<slug>  (detalle del set: SI trae los temas con startTime/endTime en detectionProcesses[].detectionProcessMusicTracks; de ahi sale la posicion de cada tema dentro del set)",
+  "https://trackid.net/api/public/musictracks?keywords=<artista titulo>  (para ubicar en trackid cada tema de tendencias y del radar)",
+  "https://trackid.net/api/public/audiostreams?musicTrackId=<id>  (busqueda inversa: todos los sets que tienen el tema, de cualquier DJ)",
+  "Muzpa, endpoint de busqueda de scripts/muzpa_download.py (search_raw en el scratchpad, sin descargar): muzpa_id, nombre, BPM, key, sello, genero y fecha de publicacion",
+  "Muzpa, radar por artista ordenado por fecha (scan_term de scripts/muzpa_new_releases.py) desde 2026-08-01 sobre 70 artistas del vecindario",
+  "Biblioteca: master.db de Rekordbox en SOLO LECTURA (sqlcipher3, mode=ro), exportada el 2026-11-22: 3219 temas. Key y BPM de Rekordbox mandan sobre los de Muzpa",
+  "data/research_tendencias_2026-11.json  (los 120 temas: se les midio la posicion en los sets y se incluyen los que son de pico)"
+ ],
+ "fuentes_no_leidas": [
+  {
+   "fuente": "Beatport (charts de progressive oct/nov 2026)",
+   "que_se_probo": "nada nuevo: el research del 2026-11-19 ya dio Cloudflare/403 en curl y WebFetch. Hoy solo una busqueda web 'beatportal best new progressive house november 2026'",
+   "resultado": "la busqueda devuelve solo las paginas indice de Beatport (sin temas) y confirma que existe 'Best New Hype Progressive 2026: November', sin contenido indexado. No hay ni una posicion de Beatport en el archivo"
+  },
+  {
+   "fuente": "1001tracklists (paginas de DJ, tema y buscador)",
+   "que_se_probo": "no se reintento: el 2026-11-19 dieron interstitial",
+   "resultado": "fuera. trackid cubre los sets de YouTube/SoundCloud/Mixcloud de los mismos DJs"
+  },
+  {
+   "fuente": "set79.com (tracklists ordenados)",
+   "que_se_probo": "WebFetch de https://set79.com/dj/Hernan%20Cattaneo",
+   "resultado": "anda y lista sets con orden, pero lo de 2026 que tiene (Sunsetstrip dia 1 y 2, C.R.A.F.T. Ibiza, Las Dalias warm up) son los mismos sets de SoundCloud que ya estan en trackid. No se sumo como fuente aparte: no agrega sets"
+  },
+  {
+   "fuente": "Audio de los temas (graves, forma, breakdowns)",
+   "que_se_probo": "nada: el encargo prohibe bajar audio",
+   "resultado": "'bajo que rueda' y 'pocas pausas largas' NO estan medidos. 'arriba' es evidencia de USO (donde lo ponen los DJs), no de forma. Hay que pasarles reverse_engineer.py despues de bajarlos"
+  },
+  {
+   "fuente": "cobertura completa de trackid",
+   "que_se_probo": "crawler de 73 terminos (sets de 12 meses de pros) + busqueda inversa de los 120 de tendencias y de 372 novedades del radar",
+   "resultado": "la PC se reinicio sola (0x133) a las 12:59 y despues hubo tope de tiempo. Se cortaron: la busqueda de sets en el termino 38 de 73 (faltaron Danny Howells, Kasey Taylor, Gai Barone, Tim Green, Colyn, Vasami, Navar, Lonya, Chicola y el resto del vecindario, mas los terminos after/closing/La Biblioteca/Sudbeat/Balance), la busqueda inversa de tendencias en 20 de 120 temas y la del radar no corrio. Se midio sobre 290 sets con detalle en cache (76 de pros como interpretes). Consecuencia: varios temas tienen UNA sola pasada alta y el set de 7,6 h de Marcelo Vasami b2b Nicolas Rada (Lemuria Boat Party 2026) pesa mucho. 39 novedades entran sin ninguna deteccion, solo por el historial de pico del artista. Para completar: correr crawl.py y lookup.py del scratchpad, que reanudan desde la cache"
+  }
+ ],
+ "metodo": "La columna vertebral es la POSICION de cada tema dentro de los sets de trackid, que trae el minuto de cada deteccion. Para cada pasada se calcula pos = (inicio+fin)/2 / duracion del set, y el tramo segun el tipo de set (sacado del titulo): set de cierre/after/ANL/peak/'N hours' -> alto si pos >= 0.25; warm up/opening -> nunca alto; programa de radio/podcast -> alto_radio si pos >= 0.6; set de club/festival de 1h30 o mas -> alto si pos >= 2/3; set corto -> alto_radio si pos >= 0.6. Un DJ cuenta como el que toca solo si su nombre esta en el titulo antes de '@', 'at', 'w/', 'with', 'after', 'for', 'opening', etc.; un b2b cuenta como una sola entrada ('A b2b B'). Tres canteras de candidatos: (1) los temas que los pros pusieron en tramo alto en sus sets de 12 meses, (2) los 120 de research_tendencias_2026-11 y (3) las novedades de Muzpa desde 2026-08-01 de 70 artistas del vecindario; para (2) y (3) se hizo la busqueda inversa (todos los sets de trackid que los tienen, de cualquier DJ) y se midio la posicion en cada uno. Entra como 'de pico' si un pro lo puso en tramo alto y al menos 40% de sus pasadas son en tramo alto, o si tiene 2+ pasadas altas de cualquiera con 50%+ altas. Las novedades sin ninguna deteccion entran solo si son Progressive de 123+ BPM y de un artista con 2+ pasadas de pros en tramo alto, y llevan puntaje bajo. Filtros de estilo: genero de Muzpa Progressive o Melodic House/Techno (este con 0,85 de castigo), BPM 121-127, publicado desde 2025-09 (o primera deteccion en 12 meses). Puntaje: por cada DJ pro (referencia 1, vecindario 0,6) el peso de su mejor pasada (alto 3, alto_radio 1,6, medio 0,8, bajo 0,3, warm 0,15) mas 0,35 por pasada extra (hasta 3); pasadas de otros DJs a 0,25 del peso (tope 3); todo por (0,5 + proporcion de pasadas altas); +1 si sono en los ultimos 3 meses, +1,5 si es novedad ago-nov 2026, hasta +1,5 por el score de tendencias. Muzpa: se acepta solo si coinciden titulo base, al menos un artista y la VERSION (remixer en el subtitulo; si se pidio el original, el resultado no puede ser remix ni edit); la fecha de lanzamiento es la mas vieja entre todas las ediciones de esa version. Biblioteca: misma regla de version contra el export de Rekordbox. En esta version solo entran temas con muzpa_id matcheado y lanzamiento en Muzpa desde 2025-09-01.",
+ "definiciones": {
+  "arriba": "por que es de pico, en evidencia de uso: quien lo puso en tramo alto, a que porcentaje del set y de cuantas horas, y cuantas de sus pasadas cayeron en tramo alto",
+  "tramo": "alto / alto_radio / medio / bajo / warm, segun posicion y tipo de set (ver metodo)",
+  "n_pasadas_12m": "pasadas en sets de trackid subidos desde 2025-11-01 (pros y no pros)",
+  "share_alto": "proporcion de pasadas en tramo alto o alto_radio",
+  "pos_media": "posicion media dentro del set (0 = arranque, 1 = final)",
+  "djs_pro": "DJs de la lista de referencia (los 20 de research_tendencias) que lo tocaron en cualquier tramo",
+  "otros_pros": "DJs del vecindario (Digweed, Sasha, Mellino, Hobin Rude, Dilby, Antrim, Khen, Mantzur, Fredes, Gai Barone...) que lo tocaron",
+  "djs_arriba": "pros (referencia o vecindario) que lo pusieron en tramo alto",
+  "key": "Camelot. La de Rekordbox si esta en la biblioteca (manda), si no la de Muzpa convertida",
+  "muzpa_key": "la key tal como la da Muzpa (notacion musical); muzpa_key_camelot es su conversion",
+  "lanzamiento": "fecha de publicacion en Muzpa (la mas vieja de esa version); suele coincidir con Beatport",
+  "novedad_ago_nov_2026": "publicado en Muzpa desde 2026-08-01",
+  "score": "puntaje de orden (ver metodo). No es medida externa: ordena por fuerza de evidencia de pico"
+ },
+ "resumen": {
+  "temas": 118,
+  "con_muzpa_id": 118,
+  "en_muzpa_y_no_en_biblioteca": 52,
+  "en_biblioteca": 66,
+  "novedades_ago_nov_2026": 77,
+  "de_tendencias": 36,
+  "sets_con_pasadas_medidas": 290
+ },
+ "temas": [
+  {
+   "artista": "Kamilo Sanclemente",
+   "titulo": "Astronauts Nightmares",
+   "mix": "DJ Ruby Extended Remix",
+   "sello": "Univack",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2025-09-12",
+   "bpm": 123,
+   "key": "6A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "muzpa_id": 8308657,
+   "muzpa_nombre": "Kamilo Sanclemente - Astronauts Nightmares (DJ Ruby Extended Remix)",
+   "muzpa_bpm": 123,
+   "muzpa_key": "Gm",
+   "muzpa_key_camelot": "6A",
+   "en_biblioteca": true,
+   "content_id": "117129270",
+   "arriba": "Nicolas Rada b2b Marcelo Vasami al 88% de 7:55 h (Marcelo Vasami B2B Nicolas Rada at Lemur, 2025-11-19); Kamilo Sanclemente al 82% de 1:31 h (Balance Croatia 005: Kamilo Sanclemente, 2025-12-23); D-Nox al 69% de 1:28 h (December 2025 D-Nox Dj Mix, 2025-12-16). 10 de 12 pasadas en el tramo alto, posicion media 0.66",
+   "evidencia": [
+    "trackid: Nicolas Rada b2b Marcelo Vasami lo puso al 88% (6:58 de 7:55 h) de 'Marcelo Vasami B2B Nicolas Rada at Lemuria Boat Party 2025' (2025-11-19), set de club/festival -> tramo alto",
+    "trackid: Kamilo Sanclemente lo puso al 82% (1:14 de 1:31 h) de 'Balance Croatia 005: Kamilo Sanclemente' (2025-12-23), set de club/festival -> tramo alto",
+    "trackid: D-Nox lo puso al 69% (1:01 de 1:28 h) de 'December 2025 D-Nox Dj Mix' (2025-12-16), set de club/festival -> tramo alto_radio",
+    "trackid: Antrim lo puso al 82% (4:03 de 4:58 h) de 'ANTRIM - 5hs Set, Live at La Biblioteca x Somos Produce, Buenos Aires | 11.10.25.' (2026-02-26), set de club/festival -> tramo alto",
+    "trackid: otro DJ lo puso al 68% (2:42 de 3:58 h) de 'GERA DZHIO @ EDEN GARDEN [Koh Phangan] 22``.`08.26' (2026-08-30), set de club/festival -> tramo alto",
+    "trackid: otro DJ lo puso al 85% (2:16 de 2:41 h) de 'ZAC  Space Miami  6-20-26' (2026-07-01), set de club/festival -> tramo alto",
+    "trackid: otro DJ lo puso al 76% (2:17 de 2:59 h) de 'ZAC LIVE FROM CLUB SPACE MIAMI [3 HOUR DJ SET]' (2026-07-23), set de club/festival -> tramo alto",
+    "trackid: otro DJ lo puso al 70% (0:42 de 1:00 h) de 'Electronic Devotion Episode 206 (11 September 2026) Part 2 | XIF' (2026-09-14), programa/radio -> tramo alto_radio",
+    "trackid: 4 pasadas mas en sets subidos desde 2025-11-01",
+    "research_tendencias_2026-11: score 16.7, 3 DJs de referencia (D-Nox, Kamilo Sanclemente, Nicolas Rada)"
+   ],
+   "djs_pro": [
+    "D-Nox",
+    "Kamilo Sanclemente",
+    "Nicolas Rada"
+   ],
+   "otros_pros": [
+    "Antrim",
+    "Marcelo Vasami"
+   ],
+   "djs_arriba": [
+    "Antrim",
+    "D-Nox",
+    "Kamilo Sanclemente",
+    "Nicolas Rada b2b Marcelo Vasami"
+   ],
+   "n_pasadas_12m": 12,
+   "n_alto": 6,
+   "n_alto_radio": 4,
+   "n_bajo_o_warm": 1,
+   "share_alto": 0.83,
+   "pos_media": 0.66,
+   "primera_deteccion": "2025-11-19",
+   "reciente": false,
+   "novedad_ago_nov_2026": false,
+   "en_tendencias": true,
+   "origen": [
+    "sets_pros",
+    "tendencias"
+   ],
+   "score": 18.49
+  },
+  {
+   "artista": "Jark Prongo",
+   "titulo": "Movin' Thru Your System",
+   "mix": null,
+   "sello": "Armada Electronic Elements",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-09-09",
+   "bpm": 125,
+   "key": "1A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "muzpa_id": 9233017,
+   "muzpa_nombre": "Jark Prongo, Hernan Cattaneo, Chocolate Puma, Brigado Crew - Movin' Thru Your System (Extended Mix)",
+   "muzpa_bpm": null,
+   "muzpa_key": null,
+   "muzpa_key_camelot": null,
+   "en_biblioteca": true,
+   "content_id": "149101778",
+   "arriba": "D-Nox al 90% de 3:08 h (D-Nox Set at We Shine 2026, Brazil [4K P, 2026-11-08); Hernan Cattaneo al 64% de 6:10 h ([2026] HERNAN CATTANEO B2B EDU IMBERNON, 2026-11-03); Kamilo Sanclemente al 80% de 4:31 h (Kamilo Sanclemente @ The Bow 2026, 2026-08-05). 6 de 10 pasadas en el tramo alto, posicion media 0.65",
+   "evidencia": [
+    "trackid: D-Nox lo puso al 90% (2:49 de 3:08 h) de 'D-Nox Set at We Shine 2026, Brazil [4K Progressive House & Techno] #dnox' (2026-11-08), set de club/festival -> tramo alto",
+    "trackid: Hernan Cattaneo lo puso al 64% (3:57 de 6:10 h) de '[2026] HERNAN CATTANEO B2B EDU IMBERNON 6 Hours @ Fayer, Marina Beach Club, Valencia 17.10' (2026-11-03), set de cierre/after -> tramo alto",
+    "trackid: Hernan Cattaneo lo puso al 92% (6:57 de 7:31 h) de 'Hernán Cattaneo SUNSETSTRIP Day 2 | 12/4-2026 | Buenos Aires | Tracklist' (2026-04-13), set de club/festival -> tramo alto",
+    "trackid: D-Nox lo puso al 88% (1:46 de 2:00 h) de 'DNOX @ BALANCE Festival Croatia 2026' (2026-08-21), set de club/festival -> tramo alto",
+    "trackid: Kamilo Sanclemente lo puso al 80% (3:37 de 4:31 h) de 'Kamilo Sanclemente @ The Bow 2026' (2026-08-05), set de club/festival -> tramo alto",
+    "trackid: Hernan Cattaneo lo puso al 56% (0:41 de 1:14 h) de 'HERNAN CATTANEO x DISTRIKT SOUTH | Copenhagen 2026' (2026-08-28), set de club/festival -> tramo medio",
+    "trackid: otro DJ lo puso al 62% (0:56 de 1:31 h) de '10th Anniversary Series | Episode 03: GUZY at Raeeth, Goa' (2026-09-22), programa/radio -> tramo alto_radio",
+    "trackid: otro DJ lo puso al 39% (0:24 de 1:01 h) de 'Franky Wah Presents: SHÈN Radio - Episode 026' (2026-09-10), programa/radio -> tramo medio",
+    "trackid: 2 pasadas mas en sets subidos desde 2025-11-01",
+    "research_tendencias_2026-11: score 18.0, 3 DJs de referencia (D-Nox, Hernan Cattaneo, Kamilo Sanclemente)",
+    "Muzpa: publicado 2026-09-09 en Armada Electronic Elements"
+   ],
+   "djs_pro": [
+    "D-Nox",
+    "Hernan Cattaneo",
+    "Kamilo Sanclemente"
+   ],
+   "otros_pros": [],
+   "djs_arriba": [
+    "D-Nox",
+    "Hernan Cattaneo",
+    "Kamilo Sanclemente"
+   ],
+   "n_pasadas_12m": 10,
+   "n_alto": 5,
+   "n_alto_radio": 1,
+   "n_bajo_o_warm": 1,
+   "share_alto": 0.6,
+   "pos_media": 0.65,
+   "primera_deteccion": "2025-11-13",
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": true,
+   "origen": [
+    "radar_muzpa",
+    "sets_pros",
+    "tendencias"
+   ],
+   "score": 17.07
+  },
+  {
+   "artista": "Guy J",
+   "titulo": "Worlds Apart",
+   "mix": null,
+   "sello": "Early Morning",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2025-09-26",
+   "bpm": 122,
+   "key": "8A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "muzpa_id": 8308432,
+   "muzpa_nombre": "Guy J - Worlds Apart (Original Mix)",
+   "muzpa_bpm": 122,
+   "muzpa_key": "Am",
+   "muzpa_key_camelot": "8A",
+   "en_biblioteca": true,
+   "content_id": "194919017",
+   "arriba": "Guy J al 92% de 3:06 h (Guy J | Extended Set | Silk 12 anos | Pr, 2026-04-22); Martin Fredes al 98% de 3:59 h (Martin Fredes live at La Biblioteca - Ex, 2026-02-10); Sasha al 86% de 5:55 h (SET Completo SASHA en STEREO MONTREAL 30, 2025-12-23). 18 de 36 pasadas en el tramo alto, posicion media 0.54",
+   "evidencia": [
+    "trackid: Guy J lo puso al 92% (2:51 de 3:06 h) de 'Guy J | Extended Set | Silk 12 anos | Praia Brava Búzios' (2026-04-22), set de cierre/after -> tramo alto",
+    "trackid: Guy J lo puso al 91% (2:49 de 3:06 h) de 'GUY J (Israel) @ Silk Brava Beach Buzios (Rio de Janeiro, Brazil) 04.04.2026' (2026-05-02), set de club/festival -> tramo alto",
+    "trackid: Guy J lo puso al 72% (1:11 de 1:38 h) de 'Guy J - Live from Balance Croatia Festival 2025' (2026-02-28), set de club/festival -> tramo alto",
+    "trackid: Guy J lo puso al 72% (1:11 de 1:38 h) de 'Guy J - Live from Balance Croatia Festival 2025' (2026-02-27), set de club/festival -> tramo alto",
+    "trackid: Guy J lo puso al 70% (1:13 de 1:45 h) de 'GUY J | Loveland Festival 2025 | LL278' (2026-03-26), set de club/festival -> tramo alto",
+    "trackid: Guy J lo puso al 69% (1:11 de 1:43 h) de 'GUY J | LOVELAND FESTIVAL 2025' (2026-03-26), set de club/festival -> tramo alto",
+    "trackid: Martin Fredes lo puso al 98% (3:55 de 3:59 h) de 'Martin Fredes live at La Biblioteca - Extended Set 19/12/2025' (2026-02-10), set de cierre/after -> tramo alto",
+    "trackid: Sasha lo puso al 86% (5:05 de 5:55 h) de 'SET Completo SASHA en STEREO MONTREAL 30.06.25' (2025-12-23), set de club/festival -> tramo alto",
+    "trackid: 28 pasadas mas en sets subidos desde 2025-11-01",
+    "research_tendencias_2026-11: score 13.8, 1 DJs de referencia (Guy J)"
+   ],
+   "djs_pro": [
+    "Guy J"
+   ],
+   "otros_pros": [
+    "Dave Seaman",
+    "John Digweed",
+    "Martin Fredes",
+    "Sasha"
+   ],
+   "djs_arriba": [
+    "Dave Seaman",
+    "Guy J",
+    "Martin Fredes",
+    "Sasha"
+   ],
+   "n_pasadas_12m": 36,
+   "n_alto": 12,
+   "n_alto_radio": 6,
+   "n_bajo_o_warm": 10,
+   "share_alto": 0.5,
+   "pos_media": 0.54,
+   "primera_deteccion": "2025-11-03",
+   "reciente": false,
+   "novedad_ago_nov_2026": false,
+   "en_tendencias": true,
+   "origen": [
+    "sets_pros",
+    "tendencias"
+   ],
+   "score": 15.78
+  },
+  {
+   "artista": "Kamilo Sanclemente",
+   "titulo": "I House U",
+   "mix": null,
+   "sello": "Univack",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-10-07",
+   "bpm": 123,
+   "key": "5A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "muzpa_id": 9298294,
+   "muzpa_nombre": "Kamilo Sanclemente - I House U (Original Mix)",
+   "muzpa_bpm": 123,
+   "muzpa_key": "C",
+   "muzpa_key_camelot": "8B",
+   "en_biblioteca": true,
+   "content_id": "100657729",
+   "arriba": "Kamilo Sanclemente al 76% de 2:02 h (Kamilo Sanclemente: Live from Balance Cr, 2026-10-07); Nicolas Rada b2b Marcelo Vasami al 69% de 7:38 h (Marcelo Vasami B2B Nicolas Rada at Lemur, 2026-10-29); Hernan Cattaneo al 35% de 6:10 h ([2026] HERNAN CATTANEO B2B EDU IMBERNON, 2026-11-03). 4 de 6 pasadas en el tramo alto, posicion media 0.61",
+   "evidencia": [
+    "trackid: Kamilo Sanclemente lo puso al 76% (1:34 de 2:02 h) de 'Kamilo Sanclemente: Live from Balance Croatia 2026' (2026-10-07), set de club/festival -> tramo alto",
+    "trackid: Kamilo Sanclemente lo puso al 76% (1:34 de 2:02 h) de 'Kamilo Sanclemente: Live from Balance Croatia 2026' (2026-10-07), set de club/festival -> tramo alto",
+    "trackid: Nicolas Rada b2b Marcelo Vasami lo puso al 69% (5:18 de 7:38 h) de 'Marcelo Vasami B2B Nicolas Rada at Lemuria Boat Party 2026' (2026-10-29), set de club/festival -> tramo alto",
+    "trackid: Hernan Cattaneo lo puso al 35% (2:09 de 6:10 h) de '[2026] HERNAN CATTANEO B2B EDU IMBERNON 6 Hours @ Fayer, Marina Beach Club, Valencia 17.10' (2026-11-03), set de cierre/after -> tramo alto",
+    "trackid: Kamilo Sanclemente lo puso al 64% (2:54 de 4:31 h) de 'Kamilo Sanclemente @ The Bow 2026' (2026-08-05), set de club/festival -> tramo medio",
+    "trackid: otro DJ lo puso al 47% (1:41 de 3:34 h) de 'Wassu - Live at Do Not Sit, Miami  - 09.06.26' (2026-09-07), set de club/festival -> tramo medio",
+    "research_tendencias_2026-11: score 15.4, 3 DJs de referencia (Hernan Cattaneo, Kamilo Sanclemente, Nicolas Rada)",
+    "Muzpa: publicado 2026-10-07 en Univack"
+   ],
+   "djs_pro": [
+    "Hernan Cattaneo",
+    "Kamilo Sanclemente",
+    "Nicolas Rada"
+   ],
+   "otros_pros": [
+    "Marcelo Vasami"
+   ],
+   "djs_arriba": [
+    "Hernan Cattaneo",
+    "Kamilo Sanclemente",
+    "Nicolas Rada b2b Marcelo Vasami"
+   ],
+   "n_pasadas_12m": 6,
+   "n_alto": 4,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 0.67,
+   "pos_media": 0.61,
+   "primera_deteccion": "2026-08-05",
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": true,
+   "origen": [
+    "radar_muzpa",
+    "sets_pros",
+    "tendencias"
+   ],
+   "score": 15.74
+  },
+  {
+   "artista": "Miss Kittin",
+   "titulo": "Life Is My Teacher",
+   "mix": "Simon Vuarambon Remix",
+   "sello": "SCI+TEC",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-09-06",
+   "bpm": 122,
+   "key": "2B",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "muzpa_id": 9229600,
+   "muzpa_nombre": "Miss Kittin - Life Is My Teacher (Simon Vuarambon Remix)",
+   "muzpa_bpm": 122,
+   "muzpa_key": "F#m",
+   "muzpa_key_camelot": "11A",
+   "en_biblioteca": true,
+   "content_id": "244018399",
+   "arriba": "Nicolas Rada b2b Marcelo Vasami al 86% de 7:38 h (Marcelo Vasami B2B Nicolas Rada at Lemur, 2026-10-29); Hernan Cattaneo al 88% de 7:31 h (Hernán Cattaneo SUNSETSTRIP Day 2 | 12/4, 2026-04-13); Simon Vuarambon al 85% de 4:01 h (Simon Vuarambon | Live at Dahaus, Palaci, 2026-03-05). 5 de 11 pasadas en el tramo alto, posicion media 0.61",
+   "evidencia": [
+    "trackid: Nicolas Rada b2b Marcelo Vasami lo puso al 86% (6:35 de 7:38 h) de 'Marcelo Vasami B2B Nicolas Rada at Lemuria Boat Party 2026' (2026-10-29), set de club/festival -> tramo alto",
+    "trackid: Hernan Cattaneo lo puso al 88% (6:39 de 7:31 h) de 'Hernán Cattaneo SUNSETSTRIP Day 2 | 12/4-2026 | Buenos Aires | Tracklist' (2026-04-13), set de club/festival -> tramo alto",
+    "trackid: Simon Vuarambon lo puso al 85% (3:26 de 4:01 h) de 'Simon Vuarambon | Live at Dahaus, Palacio Alsina, Córdoba (Argentina)' (2026-03-05), set de club/festival -> tramo alto",
+    "trackid: Simon Vuarambon lo puso al 70% (1:26 de 2:03 h) de 'Simon Vuarambon B2B Tantum @ We Are Lost Festival 2025 | Buenos Aires' (2025-12-12), set de club/festival -> tramo alto",
+    "trackid: Hernan Cattaneo lo puso al 48% (0:35 de 1:14 h) de 'HERNAN CATTANEO x DISTRIKT SOUTH | Copenhagen 2026' (2026-08-28), set de club/festival -> tramo medio",
+    "trackid: Dave Seaman lo puso al 59% (0:36 de 1:01 h) de 'Selador Sessions 382 | Dave Seaman's Radio Therapy' (2026-09-03), programa/radio -> tramo medio",
+    "trackid: otro DJ lo puso al 86% (0:55 de 1:04 h) de 'Selador Sessions 380 | Steve Parry' (2026-08-21), programa/radio -> tramo alto_radio",
+    "trackid: otro DJ lo puso al 56% (1:07 de 1:59 h) de 'Balance Selections 391: Greta Meier' (2026-11-06), set de club/festival -> tramo medio",
+    "trackid: 3 pasadas mas en sets subidos desde 2025-11-01",
+    "research_tendencias_2026-11: score 20.1, 3 DJs de referencia (Hernan Cattaneo, Nicolas Rada, Simon Vuarambon)",
+    "Muzpa: publicado 2026-09-06 en SCI+TEC"
+   ],
+   "djs_pro": [
+    "Hernan Cattaneo",
+    "Nicolas Rada",
+    "Simon Vuarambon"
+   ],
+   "otros_pros": [
+    "Dave Seaman",
+    "Marcelo Vasami"
+   ],
+   "djs_arriba": [
+    "Hernan Cattaneo",
+    "Nicolas Rada b2b Marcelo Vasami",
+    "Simon Vuarambon"
+   ],
+   "n_pasadas_12m": 11,
+   "n_alto": 4,
+   "n_alto_radio": 1,
+   "n_bajo_o_warm": 1,
+   "share_alto": 0.45,
+   "pos_media": 0.61,
+   "primera_deteccion": "2025-12-12",
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": true,
+   "origen": [
+    "radar_muzpa",
+    "sets_pros",
+    "tendencias"
+   ],
+   "score": 15.0
+  },
+  {
+   "artista": "Ezequiel Arias",
+   "titulo": "Psychodelia",
+   "mix": null,
+   "sello": "Anjunadeep",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-06-02",
+   "bpm": 125,
+   "key": "12A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "muzpa_id": 8975349,
+   "muzpa_nombre": "Ezequiel Arias - Psychodelia (Extended Mix)",
+   "muzpa_bpm": 125,
+   "muzpa_key": "Db",
+   "muzpa_key_camelot": "3B",
+   "en_biblioteca": true,
+   "content_id": "63212918",
+   "arriba": "Hernan Cattaneo al 90% de 7:31 h (Hernán Cattaneo SUNSETSTRIP Day 2 | 12/4, 2026-04-13); Ezequiel Arias b2b Marsh al 83% de 1:18 h (Ezequiel Arias b2b Marsh | Anjunadeep Op, 2026-10-07); John Digweed b2b Sasha al 87% de 1:29 h (Sasha & John Digweed - Ultra Miami 2026, 2026-04-20). 7 de 12 pasadas en el tramo alto, posicion media 0.66",
+   "evidencia": [
+    "trackid: Hernan Cattaneo lo puso al 90% (6:44 de 7:31 h) de 'Hernán Cattaneo SUNSETSTRIP Day 2 | 12/4-2026 | Buenos Aires | Tracklist' (2026-04-13), set de club/festival -> tramo alto",
+    "trackid: Ezequiel Arias b2b Marsh lo puso al 83% (1:05 de 1:18 h) de 'Ezequiel Arias b2b Marsh | Anjunadeep Open Air: London 2026' (2026-10-07), set de club/festival -> tramo alto_radio",
+    "trackid: Hernan Cattaneo lo puso al 38% (0:28 de 1:14 h) de 'HERNAN CATTANEO x DISTRIKT SOUTH | Copenhagen 2026' (2026-08-28), set de club/festival -> tramo medio",
+    "trackid: Ezequiel Arias b2b Simon Vuarambon lo puso al 34% (0:21 de 1:01 h) de 'Ezequiel Arias B2B Simon Vuarambon ｜ Live at Metropolitano, Rosario, Argentina - 2026' (2026-09-06), set de club/festival -> tramo medio",
+    "trackid: Kamilo Sanclemente lo puso al 63% (2:52 de 4:31 h) de 'Kamilo Sanclemente @ The Bow 2026' (2026-08-05), set de club/festival -> tramo medio",
+    "trackid: Ezequiel Arias lo puso al 58% (0:34 de 0:59 h) de 'Ezequiel Arias live at Lollapalooza Buenos Aires 2026 (Full Set)' (2026-03-27), set de club/festival -> tramo medio",
+    "trackid: John Digweed b2b Sasha lo puso al 87% (1:17 de 1:29 h) de 'Sasha & John Digweed - Ultra Miami 2026 Resistance Megastructure' (2026-04-20), set de club/festival -> tramo alto_radio",
+    "trackid: John Digweed b2b Sasha lo puso al 87% (1:18 de 1:29 h) de 'RazoratorCZ - Sasha_&_John_Digweed_-_Live_at_Ultra_Music_Festival_Miami_28-03-2026-Razorat' (2026-03-29), set de club/festival -> tramo alto_radio",
+    "trackid: 4 pasadas mas en sets subidos desde 2025-11-01",
+    "research_tendencias_2026-11: score 19.6, 3 DJs de referencia (Ezequiel Arias, Hernan Cattaneo, Kamilo Sanclemente)"
+   ],
+   "djs_pro": [
+    "Ezequiel Arias",
+    "Hernan Cattaneo",
+    "Kamilo Sanclemente",
+    "Marsh",
+    "Simon Vuarambon"
+   ],
+   "otros_pros": [
+    "John Digweed",
+    "Sasha"
+   ],
+   "djs_arriba": [
+    "Ezequiel Arias b2b Marsh",
+    "Hernan Cattaneo",
+    "John Digweed b2b Sasha"
+   ],
+   "n_pasadas_12m": 12,
+   "n_alto": 4,
+   "n_alto_radio": 3,
+   "n_bajo_o_warm": 1,
+   "share_alto": 0.58,
+   "pos_media": 0.66,
+   "primera_deteccion": "2026-03-27",
+   "reciente": false,
+   "novedad_ago_nov_2026": false,
+   "en_tendencias": true,
+   "origen": [
+    "sets_pros",
+    "tendencias"
+   ],
+   "score": 13.96
+  },
+  {
+   "artista": "D-Nox",
+   "titulo": "Open Your Eyes",
+   "mix": null,
+   "sello": "Sprout",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-10-10",
+   "bpm": 125,
+   "key": "6A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "muzpa_id": 9305733,
+   "muzpa_nombre": "D-Nox, Elan Myles - Open Your Eyes (Extended Mix)",
+   "muzpa_bpm": 125,
+   "muzpa_key": "Dm",
+   "muzpa_key_camelot": "7A",
+   "en_biblioteca": true,
+   "content_id": "46325483",
+   "arriba": "D-Nox al 81% de 3:08 h (D-Nox Set at We Shine 2026, Brazil [4K P, 2026-11-08); Hernan Cattaneo al 46% de 6:10 h ([2026] HERNAN CATTANEO B2B EDU IMBERNON, 2026-11-03); otro DJ al 57% de 4:00 h (Peter Makto - Tuesday Madness Closing •, 2026-10-04). 4 de 5 pasadas en el tramo alto, posicion media 0.56",
+   "evidencia": [
+    "trackid: D-Nox lo puso al 81% (2:32 de 3:08 h) de 'D-Nox Set at We Shine 2026, Brazil [4K Progressive House & Techno] #dnox' (2026-11-08), set de club/festival -> tramo alto",
+    "trackid: Hernan Cattaneo lo puso al 46% (2:49 de 6:10 h) de '[2026] HERNAN CATTANEO B2B EDU IMBERNON 6 Hours @ Fayer, Marina Beach Club, Valencia 17.10' (2026-11-03), set de cierre/after -> tramo alto",
+    "trackid: D-Nox lo puso al 74% (1:29 de 2:00 h) de 'DNOX @ BALANCE Festival Croatia 2026' (2026-08-21), set de club/festival -> tramo alto",
+    "trackid: otro DJ lo puso al 57% (2:17 de 4:00 h) de 'Peter Makto - Tuesday Madness Closing • 4hrs Live DJ Set (A38 Boat, 29 Sept 2026, Budapest' (2026-10-04), set de cierre/after -> tramo alto",
+    "trackid: otro DJ lo puso al 22% (1:02 de 4:36 h) de 'Peter Makto - Chakra Boogie 001 • Season Opening • 4,5hrs Live DJ Set (Budapest, 02 Oct 20' (2026-10-21), warm up -> tramo warm",
+    "research_tendencias_2026-11: score 11.0, 2 DJs de referencia (D-Nox, Hernan Cattaneo)",
+    "Muzpa: publicado 2026-10-10 en Sprout"
+   ],
+   "djs_pro": [
+    "D-Nox",
+    "Hernan Cattaneo"
+   ],
+   "otros_pros": [],
+   "djs_arriba": [
+    "D-Nox",
+    "Hernan Cattaneo"
+   ],
+   "n_pasadas_12m": 5,
+   "n_alto": 4,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 1,
+   "share_alto": 0.8,
+   "pos_media": 0.56,
+   "primera_deteccion": "2026-08-21",
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": true,
+   "origen": [
+    "radar_muzpa",
+    "sets_pros",
+    "tendencias"
+   ],
+   "score": 13.35
+  },
+  {
+   "artista": "Guy J",
+   "titulo": "Selector",
+   "mix": null,
+   "sello": "Early Morning",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-03-13",
+   "bpm": 121,
+   "key": "7A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "muzpa_id": 8758681,
+   "muzpa_nombre": "Guy J - Selector (Original Mix)",
+   "muzpa_bpm": 121,
+   "muzpa_key": "Gm",
+   "muzpa_key_camelot": "6A",
+   "en_biblioteca": true,
+   "content_id": "127816138",
+   "arriba": "Guy J al 84% de 1:43 h (GUY J | LOVELAND FESTIVAL 2025, 2026-03-26); Chicola al 70% de 1:02 h (Balance Croatia 015: Chicola, 2026-03-24); otro DJ al 91% de 1:56 h (Claudio Cornejo (AR) @ Live from Aldea A, 2026-05-05). 15 de 28 pasadas en el tramo alto, posicion media 0.62",
+   "evidencia": [
+    "trackid: Guy J lo puso al 84% (1:26 de 1:43 h) de 'GUY J | LOVELAND FESTIVAL 2025' (2026-03-26), set de club/festival -> tramo alto",
+    "trackid: Guy J lo puso al 82% (1:26 de 1:45 h) de 'GUY J | Loveland Festival 2025 | LL278' (2026-03-26), set de club/festival -> tramo alto",
+    "trackid: D-Nox lo puso al 44% (1:06 de 2:31 h) de 'D-NOX Live @ Levels Brazil | Progressive House & Melodic Techno' (2026-08-21), set de club/festival -> tramo medio",
+    "trackid: D-Nox lo puso al 35% (1:03 de 3:00 h) de 'The Set Everyone Is Talking About: D-Nox Ame Club 2026' (2026-06-13), set de club/festival -> tramo medio",
+    "trackid: Rauschhaus lo puso al 31% (0:19 de 0:59 h) de 'Rauschhaus - Euphoria // March' (2026-03-24), set de club/festival -> tramo medio",
+    "trackid: Chicola lo puso al 70% (0:44 de 1:02 h) de 'Balance Croatia 015: Chicola' (2026-03-24), set de club/festival -> tramo alto_radio",
+    "trackid: otro DJ lo puso al 91% (1:45 de 1:56 h) de 'Claudio Cornejo (AR) @ Live from Aldea Antigua, Cordoba (02-05-2026)' (2026-05-05), set de club/festival -> tramo alto",
+    "trackid: otro DJ lo puso al 81% (6:20 de 7:49 h) de 'Revibe Emotions 21.03.26 - Live Recording @ Bear Cave - special guest Marcus Stroud' (2026-03-24), set de club/festival -> tramo alto",
+    "trackid: 20 pasadas mas en sets subidos desde 2025-11-01",
+    "research_tendencias_2026-11: score 18.9, 3 DJs de referencia (D-Nox, Guy J, Rauschhaus)"
+   ],
+   "djs_pro": [
+    "D-Nox",
+    "Guy J",
+    "Rauschhaus"
+   ],
+   "otros_pros": [
+    "Chicola"
+   ],
+   "djs_arriba": [
+    "Chicola",
+    "Guy J"
+   ],
+   "n_pasadas_12m": 28,
+   "n_alto": 6,
+   "n_alto_radio": 9,
+   "n_bajo_o_warm": 3,
+   "share_alto": 0.54,
+   "pos_media": 0.62,
+   "primera_deteccion": "2026-03-04",
+   "reciente": false,
+   "novedad_ago_nov_2026": false,
+   "en_tendencias": true,
+   "origen": [
+    "sets_pros",
+    "tendencias"
+   ],
+   "score": 12.42
+  },
+  {
+   "artista": "Guy J",
+   "titulo": "Surreal",
+   "mix": null,
+   "sello": "Early Morning",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2025-09-26",
+   "bpm": 121,
+   "key": "8A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "muzpa_id": 8308431,
+   "muzpa_nombre": "Guy J - Surreal (Original Mix)",
+   "muzpa_bpm": 121,
+   "muzpa_key": "Dm",
+   "muzpa_key_camelot": "7A",
+   "en_biblioteca": true,
+   "content_id": "192478729",
+   "arriba": "Guy J al 80% de 3:06 h (Guy J | Extended Set | Silk 12 anos | Pr, 2026-04-22); Sasha al 80% de 5:55 h (SET Completo SASHA en STEREO MONTREAL 30, 2025-12-23); otro DJ al 78% de 1:57 h (Balance Selections 364: Paul James Nolan, 2026-04-03). 6 de 10 pasadas en el tramo alto, posicion media 0.62",
+   "evidencia": [
+    "trackid: Guy J lo puso al 80% (2:29 de 3:06 h) de 'Guy J | Extended Set | Silk 12 anos | Praia Brava Búzios' (2026-04-22), set de cierre/after -> tramo alto",
+    "trackid: Guy J lo puso al 80% (2:29 de 3:06 h) de 'GUY J (Israel) @ Silk Brava Beach Buzios (Rio de Janeiro, Brazil) 04.04.2026' (2026-05-02), set de club/festival -> tramo alto",
+    "trackid: D-Nox lo puso al 51% (2:02 de 4:01 h) de 'D-Nox Dj Set Dedge 25.01.2026' (2026-01-27), set de club/festival -> tramo medio",
+    "trackid: Guy J lo puso al 40% (0:41 de 1:43 h) de 'GUY J | LOVELAND FESTIVAL 2025' (2026-03-26), set de club/festival -> tramo medio",
+    "trackid: Guy J lo puso al 39% (0:41 de 1:45 h) de 'GUY J | Loveland Festival 2025 | LL278' (2026-03-26), set de club/festival -> tramo medio",
+    "trackid: Sasha lo puso al 80% (4:43 de 5:55 h) de 'SET Completo SASHA en STEREO MONTREAL 30.06.25' (2025-12-23), set de club/festival -> tramo alto",
+    "trackid: otro DJ lo puso al 78% (1:32 de 1:57 h) de 'Balance Selections 364: Paul James Nolan' (2026-04-03), set de club/festival -> tramo alto",
+    "trackid: otro DJ lo puso al 68% (0:41 de 1:01 h) de 'Odyssey w/ Will Flint - 11.09.26 [Bloop London Radio]' (2026-09-12), programa/radio -> tramo alto_radio",
+    "trackid: 2 pasadas mas en sets subidos desde 2025-11-01",
+    "research_tendencias_2026-11: score 14.2, 2 DJs de referencia (D-Nox, Guy J)"
+   ],
+   "djs_pro": [
+    "D-Nox",
+    "Guy J"
+   ],
+   "otros_pros": [
+    "Sasha"
+   ],
+   "djs_arriba": [
+    "Guy J",
+    "Sasha"
+   ],
+   "n_pasadas_12m": 10,
+   "n_alto": 4,
+   "n_alto_radio": 2,
+   "n_bajo_o_warm": 1,
+   "share_alto": 0.6,
+   "pos_media": 0.62,
+   "primera_deteccion": "2025-11-15",
+   "reciente": false,
+   "novedad_ago_nov_2026": false,
+   "en_tendencias": true,
+   "origen": [
+    "sets_pros",
+    "tendencias"
+   ],
+   "score": 11.57
+  },
+  {
+   "artista": "Simon Vuarambon",
+   "titulo": "Grey Area",
+   "mix": null,
+   "sello": "Bedrock",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-11-04",
+   "bpm": 123,
+   "key": "3B",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "muzpa_id": 9361253,
+   "muzpa_nombre": "Simon Vuarambon - Grey Area (Original Mix)",
+   "muzpa_bpm": 123,
+   "muzpa_key": "Db",
+   "muzpa_key_camelot": "3B",
+   "en_biblioteca": true,
+   "content_id": "237573926",
+   "arriba": "Hernan Cattaneo al 40% de 6:10 h ([2026] HERNAN CATTANEO B2B EDU IMBERNON, 2026-11-03); Simon Vuarambon al 90% de 4:01 h (Simon Vuarambon | Live at Dahaus, Palaci, 2026-03-05). 2 de 4 pasadas en el tramo alto, posicion media 0.64",
+   "evidencia": [
+    "trackid: Hernan Cattaneo lo puso al 40% (2:30 de 6:10 h) de '[2026] HERNAN CATTANEO B2B EDU IMBERNON 6 Hours @ Fayer, Marina Beach Club, Valencia 17.10' (2026-11-03), set de cierre/after -> tramo alto",
+    "trackid: Simon Vuarambon lo puso al 90% (3:37 de 4:01 h) de 'Simon Vuarambon | Live at Dahaus, Palacio Alsina, Córdoba (Argentina)' (2026-03-05), set de club/festival -> tramo alto",
+    "trackid: otro DJ lo puso al 64% (0:58 de 1:31 h) de 'Balance Selections 390: Gabriel & Dresden' (2026-10-30), set de club/festival -> tramo medio",
+    "trackid: otro DJ lo puso al 61% (1:12 de 1:59 h) de 'Balance Selections 391: Greta Meier' (2026-11-06), set de club/festival -> tramo medio",
+    "research_tendencias_2026-11: score 12.8, 2 DJs de referencia (Hernan Cattaneo, Simon Vuarambon)",
+    "Muzpa: publicado 2026-11-04 en Bedrock"
+   ],
+   "djs_pro": [
+    "Hernan Cattaneo",
+    "Simon Vuarambon"
+   ],
+   "otros_pros": [],
+   "djs_arriba": [
+    "Hernan Cattaneo",
+    "Simon Vuarambon"
+   ],
+   "n_pasadas_12m": 4,
+   "n_alto": 2,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 0.5,
+   "pos_media": 0.64,
+   "primera_deteccion": "2026-03-05",
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": true,
+   "origen": [
+    "radar_muzpa",
+    "sets_pros",
+    "tendencias"
+   ],
+   "score": 9.67
+  },
+  {
+   "artista": "Ezequiel Arias, Durante",
+   "titulo": "Dream Controller",
+   "mix": "Extended Mix",
+   "sello": "Anjunadeep",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2025-09-25",
+   "bpm": 124,
+   "key": "3B",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "muzpa_id": 8304623,
+   "muzpa_nombre": "Durante, Ezequiel Arias - Dream Controller (Extended Mix)",
+   "muzpa_bpm": 124,
+   "muzpa_key": "Db",
+   "muzpa_key_camelot": "3B",
+   "en_biblioteca": true,
+   "content_id": "7798318",
+   "arriba": "Ezequiel Arias al 89% de 1:58 h (Ezequiel Arias - Live from Balance Croat, 2025-12-11); otro DJ al 74% de 1:31 h (Balance Selections 390: Gabriel & Dresde, 2026-10-30). 12 de 26 pasadas en el tramo alto, posicion media 0.53",
+   "evidencia": [
+    "trackid: Ezequiel Arias lo puso al 89% (1:45 de 1:58 h) de 'Ezequiel Arias - Live from Balance Croatia Festival 2025' (2025-12-11), set de club/festival -> tramo alto",
+    "trackid: D-Nox lo puso al 57% (1:17 de 2:17 h) de 'Bhaskar b2b D-Nox live at Sounds of Quartzo 25' (2026-01-23), set de club/festival -> tramo medio",
+    "trackid: Ezequiel Arias lo puso al 50% (0:29 de 0:59 h) de 'Ezequiel Arias live at Lollapalooza Buenos Aires 2026 (Full Set)' (2026-03-27), set de club/festival -> tramo medio",
+    "trackid: Ezequiel Arias b2b Simon Vuarambon lo puso al 24% (0:15 de 1:01 h) de 'Ezequiel Arias B2B Simon Vuarambon ｜ Live at Metropolitano, Rosario, Argentina - 2026' (2026-09-06), set de club/festival -> tramo bajo",
+    "trackid: Ezequiel Arias b2b Mariano Mellino lo puso al 4% (0:03 de 1:04 h) de 'MARIANO MELLINO B2B EZEQUIEL ARIAS  CORDOBA - AUDIOHOLICS' (2026-01-19), set de club/festival -> tramo bajo",
+    "trackid: otro DJ lo puso al 74% (1:07 de 1:31 h) de 'Balance Selections 390: Gabriel & Dresden' (2026-10-30), set de club/festival -> tramo alto",
+    "trackid: otro DJ lo puso al 85% (1:51 de 2:11 h) de 'Echoes from the inner horizon' (2025-11-20), set de club/festival -> tramo alto",
+    "trackid: otro DJ lo puso al 76% (1:30 de 1:59 h) de 'Fabrication Live @ Fusion Festival, Turmbühne 2026' (2026-06-29), set de club/festival -> tramo alto",
+    "trackid: 18 pasadas mas en sets subidos desde 2025-11-01",
+    "research_tendencias_2026-11: score 13.9, 2 DJs de referencia (D-Nox, Ezequiel Arias)"
+   ],
+   "djs_pro": [
+    "D-Nox",
+    "Ezequiel Arias",
+    "Simon Vuarambon"
+   ],
+   "otros_pros": [
+    "Mariano Mellino"
+   ],
+   "djs_arriba": [
+    "Ezequiel Arias"
+   ],
+   "n_pasadas_12m": 26,
+   "n_alto": 11,
+   "n_alto_radio": 1,
+   "n_bajo_o_warm": 5,
+   "share_alto": 0.46,
+   "pos_media": 0.53,
+   "primera_deteccion": "2025-11-20",
+   "reciente": false,
+   "novedad_ago_nov_2026": false,
+   "en_tendencias": true,
+   "origen": [
+    "tendencias"
+   ],
+   "score": 9.21
+  },
+  {
+   "artista": "Marsh",
+   "titulo": "Too High",
+   "mix": null,
+   "sello": "Marshan Records",
+   "genero_muzpa": "Melodic House/Techno",
+   "lanzamiento": "2026-11-03",
+   "bpm": 126,
+   "key": "1A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "muzpa_id": 9361908,
+   "muzpa_nombre": "Marsh - Too High (Extended Mix)",
+   "muzpa_bpm": 126,
+   "muzpa_key": "Dbm",
+   "muzpa_key_camelot": "12A",
+   "en_biblioteca": true,
+   "content_id": "42183128",
+   "arriba": "Marsh al 97% de 1:56 h (MARSH | Loveland Festival 2026 | LL280, 2026-10-15); Ezequiel Arias b2b Marsh al 88% de 1:18 h (Ezequiel Arias b2b Marsh | Anjunadeep Op, 2026-10-07); otro DJ al 93% de 3:59 h (Lane 8 Fall 2026 Mixtape (Live from The, 2026-10-06). 3 de 3 pasadas en el tramo alto, posicion media 0.93",
+   "evidencia": [
+    "trackid: Marsh lo puso al 97% (1:53 de 1:56 h) de 'MARSH | Loveland Festival 2026 | LL280' (2026-10-15), set de club/festival -> tramo alto",
+    "trackid: Ezequiel Arias b2b Marsh lo puso al 88% (1:08 de 1:18 h) de 'Ezequiel Arias b2b Marsh | Anjunadeep Open Air: London 2026' (2026-10-07), set de club/festival -> tramo alto_radio",
+    "trackid: otro DJ lo puso al 93% (3:42 de 3:59 h) de 'Lane 8 Fall 2026 Mixtape (Live from The Castro Theatre, San Francisco CA)' (2026-10-06), set de club/festival -> tramo alto",
+    "Muzpa: publicado 2026-11-03 en Marshan Records"
+   ],
+   "djs_pro": [
+    "Ezequiel Arias",
+    "Marsh"
+   ],
+   "otros_pros": [],
+   "djs_arriba": [
+    "Ezequiel Arias b2b Marsh",
+    "Marsh"
+   ],
+   "n_pasadas_12m": 3,
+   "n_alto": 2,
+   "n_alto_radio": 1,
+   "n_bajo_o_warm": 0,
+   "share_alto": 1.0,
+   "pos_media": 0.93,
+   "primera_deteccion": "2026-10-06",
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": false,
+   "origen": [
+    "radar_muzpa",
+    "sets_pros"
+   ],
+   "score": 8.95
+  },
+  {
+   "artista": "Sasha",
+   "titulo": "Songstar",
+   "mix": null,
+   "sello": "Last Night On Earth",
+   "genero_muzpa": "Melodic House/Techno",
+   "lanzamiento": "2026-09-26",
+   "bpm": 125,
+   "key": "8A",
+   "fuente_bpm_key": "Muzpa (key convertida a Camelot)",
+   "muzpa_id": 9279353,
+   "muzpa_nombre": "Mercurio, Sasha - Songstar (Original Mix)",
+   "muzpa_bpm": 125,
+   "muzpa_key": "Am",
+   "muzpa_key_camelot": "8A",
+   "en_biblioteca": false,
+   "content_id": null,
+   "arriba": "Nicolas Rada b2b Marcelo Vasami al 76% de 7:38 h (Marcelo Vasami B2B Nicolas Rada at Lemur, 2026-10-29); Hernan Cattaneo al 47% de 6:10 h ([2026] HERNAN CATTANEO B2B EDU IMBERNON, 2026-11-03). 2 de 3 pasadas en el tramo alto, posicion media 0.55",
+   "evidencia": [
+    "trackid: Nicolas Rada b2b Marcelo Vasami lo puso al 76% (5:48 de 7:38 h) de 'Marcelo Vasami B2B Nicolas Rada at Lemuria Boat Party 2026' (2026-10-29), set de club/festival -> tramo alto",
+    "trackid: Hernan Cattaneo lo puso al 47% (2:54 de 6:10 h) de '[2026] HERNAN CATTANEO B2B EDU IMBERNON 6 Hours @ Fayer, Marina Beach Club, Valencia 17.10' (2026-11-03), set de cierre/after -> tramo alto",
+    "trackid: otro DJ lo puso al 41% (0:48 de 1:59 h) de 'Balance Selections 391: Greta Meier' (2026-11-06), set de club/festival -> tramo medio",
+    "research_tendencias_2026-11: score 10.2, 2 DJs de referencia (Hernan Cattaneo, Nicolas Rada)",
+    "Muzpa: publicado 2026-09-26 en Last Night On Earth"
+   ],
+   "djs_pro": [
+    "Hernan Cattaneo",
+    "Nicolas Rada"
+   ],
+   "otros_pros": [
+    "Marcelo Vasami"
+   ],
+   "djs_arriba": [
+    "Hernan Cattaneo",
+    "Nicolas Rada b2b Marcelo Vasami"
+   ],
+   "n_pasadas_12m": 3,
+   "n_alto": 2,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 0.67,
+   "pos_media": 0.55,
+   "primera_deteccion": "2026-10-29",
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": true,
+   "origen": [
+    "sets_pros",
+    "tendencias"
+   ],
+   "score": 8.81
+  },
+  {
+   "artista": "Kasey Taylor",
+   "titulo": "Lose Your Mind",
+   "mix": null,
+   "sello": "Vapour Recordings",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-06-20",
+   "bpm": 123,
+   "key": "9A",
+   "fuente_bpm_key": "Muzpa (key convertida a Camelot)",
+   "muzpa_id": 9124360,
+   "muzpa_nombre": "Kasey Taylor, Stereo Underground - Lose Your Mind (Original Mix)",
+   "muzpa_bpm": 123,
+   "muzpa_key": "Em",
+   "muzpa_key_camelot": "9A",
+   "en_biblioteca": false,
+   "content_id": null,
+   "arriba": "Hernan Cattaneo al 69% de 7:31 h (Hernán Cattaneo SUNSETSTRIP Day 2 | 12/4, 2026-04-13); Kasey Taylor b2b Gai Barone al 86% de 3:17 h (Balance Craotia 018: Kasey Taylor & Gai, 2026-04-21); otro DJ al 83% de 1:12 h (Zenebona Podcast 091 - Paul Galbur, 2026-09-14). 4 de 8 pasadas en el tramo alto, posicion media 0.63",
+   "evidencia": [
+    "trackid: Hernan Cattaneo lo puso al 69% (5:13 de 7:31 h) de 'Hernán Cattaneo SUNSETSTRIP Day 2 | 12/4-2026 | Buenos Aires | Tracklist' (2026-04-13), set de club/festival -> tramo alto",
+    "trackid: Rauschhaus lo puso al 53% (1:03 de 1:59 h) de 'Rauschhaus @ Utopia / 3000° Festival / 2026' (2026-08-10), set de club/festival -> tramo medio",
+    "trackid: Kasey Taylor b2b Gai Barone lo puso al 86% (2:49 de 3:17 h) de 'Balance Craotia 018: Kasey Taylor & Gai Barone' (2026-04-21), set de club/festival -> tramo alto",
+    "trackid: otro DJ lo puso al 83% (0:60 de 1:12 h) de 'Zenebona Podcast 091 - Paul Galbur' (2026-09-14), programa/radio -> tramo alto_radio",
+    "trackid: otro DJ lo puso al 68% (2:30 de 3:41 h) de 'JOHN COSANI - No Context – Live at Crobar  Episode 003' (2026-10-16), programa/radio -> tramo alto_radio",
+    "trackid: otro DJ lo puso al 40% (0:25 de 1:01 h) de '282 Guest Mix I Progressive Tales with John 00 Fleming' (2026-11-14), programa/radio -> tramo medio",
+    "trackid: otro DJ lo puso al 39% (0:35 de 1:30 h) de 'Balance Selections 374: Rolasoul' (2026-06-11), set de club/festival -> tramo medio",
+    "trackid: otro DJ lo puso al 67% (2:29 de 3:42 h) de 'Aidan Doherty Recorded live @ Warm Up Mid Summer Rave July 2026' (2026-07-22), warm up -> tramo warm",
+    "research_tendencias_2026-11: score 13.1, 2 DJs de referencia (Hernan Cattaneo, Rauschhaus)"
+   ],
+   "djs_pro": [
+    "Hernan Cattaneo",
+    "Rauschhaus"
+   ],
+   "otros_pros": [
+    "Gai Barone",
+    "Kasey Taylor"
+   ],
+   "djs_arriba": [
+    "Hernan Cattaneo",
+    "Kasey Taylor b2b Gai Barone"
+   ],
+   "n_pasadas_12m": 8,
+   "n_alto": 2,
+   "n_alto_radio": 2,
+   "n_bajo_o_warm": 1,
+   "share_alto": 0.5,
+   "pos_media": 0.63,
+   "primera_deteccion": "2026-04-13",
+   "reciente": false,
+   "novedad_ago_nov_2026": false,
+   "en_tendencias": true,
+   "origen": [
+    "sets_pros",
+    "tendencias"
+   ],
+   "score": 8.63
+  },
+  {
+   "artista": "Kamilo Sanclemente",
+   "titulo": "Tribe",
+   "mix": null,
+   "sello": "Univack",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-09-18",
+   "bpm": 123,
+   "key": "7B",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "muzpa_id": 9258459,
+   "muzpa_nombre": "Kamilo Sanclemente - Tribe (Original Mix)",
+   "muzpa_bpm": 123,
+   "muzpa_key": "Fm",
+   "muzpa_key_camelot": "4A",
+   "en_biblioteca": true,
+   "content_id": "246737613",
+   "arriba": "Kamilo Sanclemente al 67% de 2:02 h (Kamilo Sanclemente: Live from Balance Cr, 2026-10-07). 2 de 4 pasadas en el tramo alto, posicion media 0.58",
+   "evidencia": [
+    "trackid: Kamilo Sanclemente lo puso al 67% (1:22 de 2:02 h) de 'Kamilo Sanclemente: Live from Balance Croatia 2026' (2026-10-07), set de club/festival -> tramo alto",
+    "trackid: Kamilo Sanclemente lo puso al 67% (1:22 de 2:02 h) de 'Kamilo Sanclemente: Live from Balance Croatia 2026' (2026-10-07), set de club/festival -> tramo alto",
+    "trackid: Nicolas Rada b2b Marcelo Vasami lo puso al 46% (3:29 de 7:38 h) de 'Marcelo Vasami B2B Nicolas Rada at Lemuria Boat Party 2026' (2026-10-29), set de club/festival -> tramo medio",
+    "trackid: Kamilo Sanclemente lo puso al 52% (2:21 de 4:31 h) de 'Kamilo Sanclemente @ The Bow 2026' (2026-08-05), set de club/festival -> tramo medio",
+    "research_tendencias_2026-11: score 10.4, 2 DJs de referencia (Kamilo Sanclemente, Nicolas Rada)",
+    "Muzpa: publicado 2026-09-18 en Univack"
+   ],
+   "djs_pro": [
+    "Kamilo Sanclemente",
+    "Nicolas Rada"
+   ],
+   "otros_pros": [
+    "Marcelo Vasami"
+   ],
+   "djs_arriba": [
+    "Kamilo Sanclemente"
+   ],
+   "n_pasadas_12m": 4,
+   "n_alto": 2,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 0.5,
+   "pos_media": 0.58,
+   "primera_deteccion": "2026-08-05",
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": true,
+   "origen": [
+    "radar_muzpa",
+    "sets_pros",
+    "tendencias"
+   ],
+   "score": 8.25
+  },
+  {
+   "artista": "Emi Galvan",
+   "titulo": "Everlong",
+   "mix": null,
+   "sello": "Mango Alley",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-01-29",
+   "bpm": 124,
+   "key": "6B",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "muzpa_id": 8640744,
+   "muzpa_nombre": "Emi Galvan - Everlong (Original Mix)",
+   "muzpa_bpm": 124,
+   "muzpa_key": "Bb",
+   "muzpa_key_camelot": "6B",
+   "en_biblioteca": true,
+   "content_id": "219733407",
+   "arriba": "Emi Galvan al 80% de 4:00 h (Emi Galvan - Live at The Bow Buenos Aire, 2026-02-09); Martin Fredes al 94% de 2:53 h (Martin Fredes B2B Unai Garcia | Progress, 2026-06-26). 3 de 3 pasadas en el tramo alto, posicion media 0.88",
+   "evidencia": [
+    "trackid: Emi Galvan lo puso al 80% (3:12 de 4:00 h) de 'Emi Galvan - Live at The Bow Buenos Aires 30.08.2025 (Sold Out) [Progressive Melodic House' (2026-02-09), set de club/festival -> tramo alto",
+    "trackid: Martin Fredes lo puso al 94% (2:43 de 2:53 h) de 'Martin Fredes B2B Unai Garcia | Progressive House Live DJ Set @ Jodita | Guy J, Hernan Cat' (2026-06-26), set de club/festival -> tramo alto",
+    "trackid: Martin Fredes lo puso al 90% (2:47 de 3:05 h) de 'Martin Fredes @La Biblioteca Buenos Aires Junio 2026' (2026-06-30), set de club/festival -> tramo alto"
+   ],
+   "djs_pro": [
+    "Emi Galvan"
+   ],
+   "otros_pros": [
+    "Martin Fredes"
+   ],
+   "djs_arriba": [
+    "Emi Galvan",
+    "Martin Fredes"
+   ],
+   "n_pasadas_12m": 3,
+   "n_alto": 3,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 1.0,
+   "pos_media": 0.88,
+   "primera_deteccion": "2026-02-09",
+   "reciente": false,
+   "novedad_ago_nov_2026": false,
+   "en_tendencias": false,
+   "origen": [
+    "sets_pros"
+   ],
+   "score": 8.14
+  },
+  {
+   "artista": "Kostya Outta, Liam Garcia",
+   "titulo": "If I Win",
+   "mix": "Cosmonaut Extended Remix",
+   "sello": "Univack",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-08-30",
+   "bpm": 123,
+   "key": "12B",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "muzpa_id": 9205343,
+   "muzpa_nombre": "Kostya Outta, Liam Garcia - If I Win (Cosmonaut Extended Remix)",
+   "muzpa_bpm": 123,
+   "muzpa_key": "E",
+   "muzpa_key_camelot": "12B",
+   "en_biblioteca": true,
+   "content_id": "151391665",
+   "arriba": "D-Nox al 76% de 2:19 h (D-Nox at Crochestra Sao Paulo, 2026-10-20); otro DJ al 46% de 2:17 h (Aidan Doherty Recorded Live @ WUITW Sept, 2026-09-13). 2 de 2 pasadas en el tramo alto, posicion media 0.61",
+   "evidencia": [
+    "trackid: D-Nox lo puso al 76% (1:45 de 2:19 h) de 'D-Nox at Crochestra Sao Paulo' (2026-10-20), set de club/festival -> tramo alto",
+    "trackid: otro DJ lo puso al 46% (1:03 de 2:17 h) de 'Aidan Doherty Recorded Live @ WUITW Sept 2026 (Summer Closing)' (2026-09-13), set de cierre/after -> tramo alto",
+    "Muzpa: publicado 2026-08-30 en Univack"
+   ],
+   "djs_pro": [
+    "D-Nox"
+   ],
+   "otros_pros": [],
+   "djs_arriba": [
+    "D-Nox"
+   ],
+   "n_pasadas_12m": 2,
+   "n_alto": 2,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 1.0,
+   "pos_media": 0.61,
+   "primera_deteccion": "2026-09-13",
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": false,
+   "origen": [
+    "radar_muzpa"
+   ],
+   "score": 8.12
+  },
+  {
+   "artista": "Guy Mantzur",
+   "titulo": "Mystica",
+   "mix": null,
+   "sello": "Moments.",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2025-12-13",
+   "bpm": 122,
+   "key": "8A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "muzpa_id": 8571928,
+   "muzpa_nombre": "Guy Mantzur, Tamir Regev - Mystica (Original Mix)",
+   "muzpa_bpm": 122,
+   "muzpa_key": "A",
+   "muzpa_key_camelot": "11B",
+   "en_biblioteca": true,
+   "content_id": "48847382",
+   "arriba": "John Digweed al 56% de 4:05 h (John Digweed 4 Hours -Bedrock / Watt Eve, 2026-11-05); Guy Mantzur al 70% de 1:59 h (Guy Mantzur: Live from Balance Croatia 2, 2025-12-28); otro DJ al 51% de 8:10 h (Résidence 010 - Hicky & Kalo @ Stereo Mo, 2026-04-21). 3 de 3 pasadas en el tramo alto, posicion media 0.59",
+   "evidencia": [
+    "trackid: John Digweed lo puso al 56% (2:18 de 4:05 h) de 'John Digweed 4 Hours -Bedrock / Watt Events Het Sieraad, Amsterdam 29/11/2025 Multicam' (2026-11-05), set de cierre/after -> tramo alto",
+    "trackid: Guy Mantzur lo puso al 70% (1:24 de 1:59 h) de 'Guy Mantzur: Live from Balance Croatia 2025' (2025-12-28), set de club/festival -> tramo alto",
+    "trackid: otro DJ lo puso al 51% (4:09 de 8:10 h) de 'Résidence 010 - Hicky & Kalo @ Stereo Montreal (All Night Long, 18 April 2026)' (2026-04-21), set de cierre/after -> tramo alto",
+    "research_tendencias_2026-11: score 9.6, 0 DJs de referencia ()"
+   ],
+   "djs_pro": [],
+   "otros_pros": [
+    "Guy Mantzur",
+    "John Digweed"
+   ],
+   "djs_arriba": [
+    "Guy Mantzur",
+    "John Digweed"
+   ],
+   "n_pasadas_12m": 3,
+   "n_alto": 3,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 1.0,
+   "pos_media": 0.59,
+   "primera_deteccion": "2025-12-28",
+   "reciente": false,
+   "novedad_ago_nov_2026": false,
+   "en_tendencias": true,
+   "origen": [
+    "sets_pros",
+    "tendencias"
+   ],
+   "score": 8.1
+  },
+  {
+   "artista": "Kasey Taylor",
+   "titulo": "Hocu Pocu",
+   "mix": null,
+   "sello": "Sudbeat Music",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-08-28",
+   "bpm": 123,
+   "key": "4A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "muzpa_id": 9208674,
+   "muzpa_nombre": "Jamie Stevens, Kasey Taylor - Hocu Pocu (Original Mix)",
+   "muzpa_bpm": 123,
+   "muzpa_key": "Fm",
+   "muzpa_key_camelot": "4A",
+   "en_biblioteca": true,
+   "content_id": "90136304",
+   "arriba": "Kasey Taylor b2b Gai Barone al 67% de 3:17 h (Balance Craotia 018: Kasey Taylor & Gai, 2026-04-21); otro DJ al 50% de 2:17 h (Aidan Doherty Recorded Live @ WUITW Sept, 2026-09-13). 4 de 10 pasadas en el tramo alto, posicion media 0.51",
+   "evidencia": [
+    "trackid: Nicolas Rada b2b Marcelo Vasami lo puso al 42% (3:13 de 7:38 h) de 'Marcelo Vasami B2B Nicolas Rada at Lemuria Boat Party 2026' (2026-10-29), set de club/festival -> tramo medio",
+    "trackid: Kasey Taylor b2b Gai Barone lo puso al 67% (2:12 de 3:17 h) de 'Balance Craotia 018: Kasey Taylor & Gai Barone' (2026-04-21), set de club/festival -> tramo alto",
+    "trackid: Dave Seaman lo puso al 44% (0:27 de 1:01 h) de 'Selador Sessions 382 | Dave Seaman's Radio Therapy' (2026-09-03), programa/radio -> tramo medio",
+    "trackid: otro DJ lo puso al 50% (1:09 de 2:17 h) de 'Aidan Doherty Recorded Live @ WUITW Sept 2026 (Summer Closing)' (2026-09-13), set de cierre/after -> tramo alto",
+    "trackid: otro DJ lo puso al 94% (0:56 de 1:00 h) de 'UGENIUS Radio #189 with The Journey' (2026-09-01), programa/radio -> tramo alto_radio",
+    "trackid: otro DJ lo puso al 74% (0:46 de 1:02 h) de 'Michon Presents: Feelings Field Radio Show #085 (DI.FM)' (2026-10-06), programa/radio -> tramo alto_radio",
+    "trackid: otro DJ lo puso al 59% (0:38 de 1:04 h) de 'DIALEKT RADIO #353' (2026-11-08), programa/radio -> tramo medio",
+    "trackid: otro DJ lo puso al 43% (0:25 de 0:57 h) de 'Selador Sessions 384 - Tom Pavichich' (2026-09-17), programa/radio -> tramo medio",
+    "trackid: 2 pasadas mas en sets subidos desde 2025-11-01",
+    "research_tendencias_2026-11: score 15.1, 2 DJs de referencia (Hernan Cattaneo, Nicolas Rada)",
+    "Muzpa: publicado 2026-08-28 en Sudbeat Music"
+   ],
+   "djs_pro": [
+    "Nicolas Rada"
+   ],
+   "otros_pros": [
+    "Dave Seaman",
+    "Gai Barone",
+    "Kasey Taylor",
+    "Marcelo Vasami"
+   ],
+   "djs_arriba": [
+    "Kasey Taylor b2b Gai Barone"
+   ],
+   "n_pasadas_12m": 10,
+   "n_alto": 2,
+   "n_alto_radio": 2,
+   "n_bajo_o_warm": 2,
+   "share_alto": 0.4,
+   "pos_media": 0.51,
+   "primera_deteccion": "2026-04-21",
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": true,
+   "origen": [
+    "tendencias"
+   ],
+   "score": 8.07
+  },
+  {
+   "artista": "Josh Wink",
+   "titulo": "Metro",
+   "mix": "Simon Vuarambon Rework",
+   "sello": "Bedrock",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-11-14",
+   "bpm": 124,
+   "key": "12A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "muzpa_id": 9382079,
+   "muzpa_nombre": "Josh Wink, Simon Vuarambon - Metro (Simon Vuarambon Rework)",
+   "muzpa_bpm": 124,
+   "muzpa_key": "Dbm",
+   "muzpa_key_camelot": "12A",
+   "en_biblioteca": true,
+   "content_id": "108314087",
+   "arriba": "Hernan Cattaneo al 66% de 6:10 h ([2026] HERNAN CATTANEO B2B EDU IMBERNON, 2026-11-03); Dave Seaman al 95% de 1:00 h (Selador Sessions 390 | Dave Seaman's Rad, 2026-10-29). 2 de 3 pasadas en el tramo alto, posicion media 0.75",
+   "evidencia": [
+    "trackid: Hernan Cattaneo lo puso al 66% (4:03 de 6:10 h) de '[2026] HERNAN CATTANEO B2B EDU IMBERNON 6 Hours @ Fayer, Marina Beach Club, Valencia 17.10' (2026-11-03), set de cierre/after -> tramo alto",
+    "trackid: Dave Seaman lo puso al 95% (0:57 de 1:00 h) de 'Selador Sessions 390 | Dave Seaman's Radio Therapy' (2026-10-29), programa/radio -> tramo alto_radio",
+    "trackid: otro DJ lo puso al 65% (1:17 de 1:59 h) de 'Balance Selections 391: Greta Meier' (2026-11-06), set de club/festival -> tramo medio",
+    "research_tendencias_2026-11: score 10.7, 1 DJs de referencia (Hernan Cattaneo)",
+    "Muzpa: publicado 2026-11-14 en Bedrock"
+   ],
+   "djs_pro": [
+    "Hernan Cattaneo"
+   ],
+   "otros_pros": [
+    "Dave Seaman"
+   ],
+   "djs_arriba": [
+    "Dave Seaman",
+    "Hernan Cattaneo"
+   ],
+   "n_pasadas_12m": 3,
+   "n_alto": 1,
+   "n_alto_radio": 1,
+   "n_bajo_o_warm": 0,
+   "share_alto": 0.67,
+   "pos_media": 0.75,
+   "primera_deteccion": "2026-10-29",
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": true,
+   "origen": [
+    "radar_muzpa",
+    "sets_pros",
+    "tendencias"
+   ],
+   "score": 8.01
+  },
+  {
+   "artista": "Marsh",
+   "titulo": "Attraction",
+   "mix": "Marsh's Extended Mix",
+   "sello": "Anjunadeep",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-03-26",
+   "bpm": 126,
+   "key": "7A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "muzpa_id": 8790297,
+   "muzpa_nombre": "Ferry Corsten, Marsh - Attraction (Marsh's Extended Mix)",
+   "muzpa_bpm": 126,
+   "muzpa_key": "Dm",
+   "muzpa_key_camelot": "7A",
+   "en_biblioteca": true,
+   "content_id": "220272481",
+   "arriba": "D-Nox al 84% de 2:19 h (D-Nox at Crochestra Sao Paulo, 2026-10-20); otro DJ al 84% de 2:22 h (Peter Makto @ Daad Gathering 2026 | Cook, 2026-11-07). 3 de 4 pasadas en el tramo alto, posicion media 0.78",
+   "evidencia": [
+    "trackid: D-Nox lo puso al 84% (1:58 de 2:19 h) de 'D-Nox at Crochestra Sao Paulo' (2026-10-20), set de club/festival -> tramo alto",
+    "trackid: D-Nox lo puso al 62% (1:52 de 3:00 h) de 'The Set Everyone Is Talking About: D-Nox Ame Club 2026' (2026-06-13), set de club/festival -> tramo medio",
+    "trackid: otro DJ lo puso al 84% (1:60 de 2:22 h) de 'Peter Makto @ Daad Gathering 2026 | Cooking Groove' (2026-11-07), set de club/festival -> tramo alto",
+    "trackid: otro DJ lo puso al 82% (1:37 de 1:58 h) de 'Cristina Tosio: Live From Balance Croatia 2026' (2026-10-27), set de club/festival -> tramo alto",
+    "research_tendencias_2026-11: score 12.6, 2 DJs de referencia (D-Nox, Marsh)"
+   ],
+   "djs_pro": [
+    "D-Nox"
+   ],
+   "otros_pros": [],
+   "djs_arriba": [
+    "D-Nox"
+   ],
+   "n_pasadas_12m": 4,
+   "n_alto": 3,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 0.75,
+   "pos_media": 0.78,
+   "primera_deteccion": "2026-06-13",
+   "reciente": false,
+   "novedad_ago_nov_2026": false,
+   "en_tendencias": true,
+   "origen": [
+    "tendencias"
+   ],
+   "score": 7.73
+  },
+  {
+   "artista": "Hyunji-A",
+   "titulo": "Dragonfly",
+   "mix": null,
+   "sello": "keep my letters",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-09-25",
+   "bpm": 126,
+   "key": "3A",
+   "fuente_bpm_key": "Muzpa (key convertida a Camelot)",
+   "muzpa_id": 9276192,
+   "muzpa_nombre": "Hyunji-A - Dragonfly (Original Mix)",
+   "muzpa_bpm": 126,
+   "muzpa_key": "Bbm",
+   "muzpa_key_camelot": "3A",
+   "en_biblioteca": false,
+   "content_id": null,
+   "arriba": "Hernan Cattaneo al 27% de 6:10 h ([2026] HERNAN CATTANEO B2B EDU IMBERNON, 2026-11-03); otro DJ al 64% de 1:01 h (DIALEKT RADIO #345, 2026-09-18). 2 de 2 pasadas en el tramo alto, posicion media 0.45",
+   "evidencia": [
+    "trackid: Hernan Cattaneo lo puso al 27% (1:39 de 6:10 h) de '[2026] HERNAN CATTANEO B2B EDU IMBERNON 6 Hours @ Fayer, Marina Beach Club, Valencia 17.10' (2026-11-03), set de cierre/after -> tramo alto",
+    "trackid: otro DJ lo puso al 64% (0:39 de 1:01 h) de 'DIALEKT RADIO #345' (2026-09-18), programa/radio -> tramo alto_radio",
+    "Muzpa: publicado 2026-09-25 en keep my letters"
+   ],
+   "djs_pro": [
+    "Hernan Cattaneo"
+   ],
+   "otros_pros": [],
+   "djs_arriba": [
+    "Hernan Cattaneo"
+   ],
+   "n_pasadas_12m": 2,
+   "n_alto": 1,
+   "n_alto_radio": 1,
+   "n_bajo_o_warm": 0,
+   "share_alto": 1.0,
+   "pos_media": 0.45,
+   "primera_deteccion": "2026-09-18",
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": false,
+   "origen": [
+    "sets_pros"
+   ],
+   "score": 7.6
+  },
+  {
+   "artista": "Miro",
+   "titulo": "Paradise",
+   "mix": "Quivver Extended Remix",
+   "sello": "UV",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-02-13",
+   "bpm": 124,
+   "key": "8A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "muzpa_id": 8683092,
+   "muzpa_nombre": "Miro - Paradise (Quivver Extended Remix)",
+   "muzpa_bpm": 124,
+   "muzpa_key": "Am",
+   "muzpa_key_camelot": "8A",
+   "en_biblioteca": true,
+   "content_id": "7965423",
+   "arriba": "Paul Thomas al 80% de 1:01 h (Balance Selections 353: Paul Thomas, 2026-01-23); Dave Seaman al 95% de 1:00 h (Selador Sessions 356 | Dave Seaman's Rad, 2026-03-06); otro DJ al 81% de 3:03 h (DJ Ruby Live at Progressive Collective |, 2026-05-18). 6 de 11 pasadas en el tramo alto, posicion media 0.6",
+   "evidencia": [
+    "trackid: Paul Thomas lo puso al 80% (0:49 de 1:01 h) de 'Balance Selections 353: Paul Thomas' (2026-01-23), set de club/festival -> tramo alto_radio",
+    "trackid: D-Nox lo puso al 12% (0:21 de 3:00 h) de 'The Set Everyone Is Talking About: D-Nox Ame Club 2026' (2026-06-13), set de club/festival -> tramo bajo",
+    "trackid: D-Nox lo puso al 7% (0:12 de 3:04 h) de 'D-Nox | Full 3-Hour Live Set @ Ephigenia São Paulo | Progressive House 2026' (2026-05-30), set de club/festival -> tramo bajo",
+    "trackid: Dave Seaman lo puso al 95% (0:57 de 1:00 h) de 'Selador Sessions 356 | Dave Seaman's Radio Therapy' (2026-03-06), programa/radio -> tramo alto_radio",
+    "trackid: otro DJ lo puso al 81% (2:28 de 3:03 h) de 'DJ Ruby Live at Progressive Collective | Club CRKVA | Rijeka Croatia | 21.02.26 | Audio Se' (2026-05-18), set de club/festival -> tramo alto",
+    "trackid: otro DJ lo puso al 90% (0:56 de 1:02 h) de 'djsets4u - Config - Crossing Borderlines 237' (2026-11-14), set de club/festival -> tramo alto_radio",
+    "trackid: otro DJ lo puso al 81% (1:37 de 2:00 h) de 'Hausmore - The Dance Haus: EP3' (2026-03-10), programa/radio -> tramo alto_radio",
+    "trackid: otro DJ lo puso al 75% (0:45 de 1:01 h) de 'Dory Badawi - Club Tasty - CT258' (2026-02-23), set de club/festival -> tramo alto_radio",
+    "trackid: 3 pasadas mas en sets subidos desde 2025-11-01",
+    "research_tendencias_2026-11: score 13.1, 2 DJs de referencia (D-Nox, Paul Thomas)"
+   ],
+   "djs_pro": [
+    "D-Nox",
+    "Paul Thomas"
+   ],
+   "otros_pros": [
+    "Dave Seaman"
+   ],
+   "djs_arriba": [
+    "Dave Seaman",
+    "Paul Thomas"
+   ],
+   "n_pasadas_12m": 11,
+   "n_alto": 1,
+   "n_alto_radio": 5,
+   "n_bajo_o_warm": 4,
+   "share_alto": 0.55,
+   "pos_media": 0.6,
+   "primera_deteccion": "2026-01-23",
+   "reciente": false,
+   "novedad_ago_nov_2026": false,
+   "en_tendencias": true,
+   "origen": [
+    "tendencias"
+   ],
+   "score": 7.27
+  },
+  {
+   "artista": "Kamilo Sanclemente",
+   "titulo": "Spectre",
+   "mix": null,
+   "sello": "Clubsonica Records",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2025-12-12",
+   "bpm": 122,
+   "key": "5A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "muzpa_id": 8508912,
+   "muzpa_nombre": "Kamilo Sanclemente, Andre Moret - Spectre (Extended Mix)",
+   "muzpa_bpm": 122,
+   "muzpa_key": "Cm",
+   "muzpa_key_camelot": "5A",
+   "en_biblioteca": true,
+   "content_id": "10732368",
+   "arriba": "Kamilo Sanclemente al 71% de 4:31 h (Kamilo Sanclemente @ The Bow 2026, 2026-08-05); Martin Fredes al 75% de 3:59 h (Martin Fredes live at La Biblioteca - Ex, 2026-02-10). 2 de 2 pasadas en el tramo alto, posicion media 0.73",
+   "evidencia": [
+    "trackid: Kamilo Sanclemente lo puso al 71% (3:12 de 4:31 h) de 'Kamilo Sanclemente @ The Bow 2026' (2026-08-05), set de club/festival -> tramo alto",
+    "trackid: Martin Fredes lo puso al 75% (2:60 de 3:59 h) de 'Martin Fredes live at La Biblioteca - Extended Set 19/12/2025' (2026-02-10), set de cierre/after -> tramo alto"
+   ],
+   "djs_pro": [
+    "Kamilo Sanclemente"
+   ],
+   "otros_pros": [
+    "Martin Fredes"
+   ],
+   "djs_arriba": [
+    "Kamilo Sanclemente",
+    "Martin Fredes"
+   ],
+   "n_pasadas_12m": 2,
+   "n_alto": 2,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 1.0,
+   "pos_media": 0.73,
+   "primera_deteccion": "2026-02-10",
+   "reciente": false,
+   "novedad_ago_nov_2026": false,
+   "en_tendencias": false,
+   "origen": [
+    "sets_pros"
+   ],
+   "score": 7.2
+  },
+  {
+   "artista": "Dabeat",
+   "titulo": "Your Face",
+   "mix": null,
+   "sello": "Clubsonica Records",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-07-17",
+   "bpm": 123,
+   "key": "4A",
+   "fuente_bpm_key": "Muzpa (key convertida a Camelot)",
+   "muzpa_id": 9101066,
+   "muzpa_nombre": "Dabeat, Mauro Aguirre - Your Face (Extended Mix)",
+   "muzpa_bpm": 123,
+   "muzpa_key": "Fm",
+   "muzpa_key_camelot": "4A",
+   "en_biblioteca": false,
+   "content_id": null,
+   "arriba": "Kamilo Sanclemente al 90% de 2:02 h (Kamilo Sanclemente: Live from Balance Cr, 2026-10-07). 2 de 2 pasadas en el tramo alto, posicion media 0.9",
+   "evidencia": [
+    "trackid: Kamilo Sanclemente lo puso al 90% (1:51 de 2:02 h) de 'Kamilo Sanclemente: Live from Balance Croatia 2026' (2026-10-07), set de club/festival -> tramo alto",
+    "trackid: Kamilo Sanclemente lo puso al 90% (1:51 de 2:02 h) de 'Kamilo Sanclemente: Live from Balance Croatia 2026' (2026-10-07), set de club/festival -> tramo alto"
+   ],
+   "djs_pro": [
+    "Kamilo Sanclemente"
+   ],
+   "otros_pros": [],
+   "djs_arriba": [
+    "Kamilo Sanclemente"
+   ],
+   "n_pasadas_12m": 2,
+   "n_alto": 2,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 1.0,
+   "pos_media": 0.9,
+   "primera_deteccion": "2026-10-07",
+   "reciente": true,
+   "novedad_ago_nov_2026": false,
+   "en_tendencias": false,
+   "origen": [
+    "sets_pros"
+   ],
+   "score": 7.07
+  },
+  {
+   "artista": "Mayro",
+   "titulo": "Want You",
+   "mix": null,
+   "sello": "Sprout",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-11-07",
+   "bpm": 123,
+   "key": "4A",
+   "fuente_bpm_key": "Muzpa (key convertida a Camelot)",
+   "muzpa_id": 9367537,
+   "muzpa_nombre": "Mayro - Want You (Original Mix)",
+   "muzpa_bpm": 123,
+   "muzpa_key": "Fm",
+   "muzpa_key_camelot": "4A",
+   "en_biblioteca": false,
+   "content_id": null,
+   "arriba": "Hernan Cattaneo al 36% de 6:10 h ([2026] HERNAN CATTANEO B2B EDU IMBERNON, 2026-11-03). 1 de 1 pasadas en el tramo alto, posicion media 0.36",
+   "evidencia": [
+    "trackid: Hernan Cattaneo lo puso al 36% (2:14 de 6:10 h) de '[2026] HERNAN CATTANEO B2B EDU IMBERNON 6 Hours @ Fayer, Marina Beach Club, Valencia 17.10' (2026-11-03), set de cierre/after -> tramo alto",
+    "Muzpa: publicado 2026-11-07 en Sprout"
+   ],
+   "djs_pro": [
+    "Hernan Cattaneo"
+   ],
+   "otros_pros": [],
+   "djs_arriba": [
+    "Hernan Cattaneo"
+   ],
+   "n_pasadas_12m": 1,
+   "n_alto": 1,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 1.0,
+   "pos_media": 0.36,
+   "primera_deteccion": "2026-11-03",
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": false,
+   "origen": [
+    "sets_pros"
+   ],
+   "score": 7.0
+  },
+  {
+   "artista": "Golan Zocher",
+   "titulo": "Magma",
+   "mix": "COQUEIT Extended Mix",
+   "sello": "Clubsonica Records",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-10-02",
+   "bpm": 124,
+   "key": "9A",
+   "fuente_bpm_key": "Muzpa (key convertida a Camelot)",
+   "muzpa_id": 9292257,
+   "muzpa_nombre": "Golan Zocher, Ojeni, NETAAA - Magma (COQUEIT Extended Mix)",
+   "muzpa_bpm": 124,
+   "muzpa_key": "Em",
+   "muzpa_key_camelot": "9A",
+   "en_biblioteca": false,
+   "content_id": null,
+   "arriba": "Hernan Cattaneo al 45% de 6:10 h ([2026] HERNAN CATTANEO B2B EDU IMBERNON, 2026-11-03). 1 de 1 pasadas en el tramo alto, posicion media 0.45",
+   "evidencia": [
+    "trackid: Hernan Cattaneo lo puso al 45% (2:46 de 6:10 h) de '[2026] HERNAN CATTANEO B2B EDU IMBERNON 6 Hours @ Fayer, Marina Beach Club, Valencia 17.10' (2026-11-03), set de cierre/after -> tramo alto",
+    "Muzpa: publicado 2026-10-02 en Clubsonica Records"
+   ],
+   "djs_pro": [
+    "Hernan Cattaneo"
+   ],
+   "otros_pros": [],
+   "djs_arriba": [
+    "Hernan Cattaneo"
+   ],
+   "n_pasadas_12m": 1,
+   "n_alto": 1,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 1.0,
+   "pos_media": 0.45,
+   "primera_deteccion": "2026-11-03",
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": false,
+   "origen": [
+    "sets_pros"
+   ],
+   "score": 7.0
+  },
+  {
+   "artista": "Henry Saiz",
+   "titulo": "We Are All",
+   "mix": "Hernan Cattaneo & Kevin Di Serna",
+   "sello": "Natura Sonoris",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-09-11",
+   "bpm": 125,
+   "key": "8A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "muzpa_id": 9244368,
+   "muzpa_nombre": "Henry Saiz - We Are All (Hernan Cattaneo & Kevin Di Serna)",
+   "muzpa_bpm": 125,
+   "muzpa_key": "Am",
+   "muzpa_key_camelot": "8A",
+   "en_biblioteca": true,
+   "content_id": "73245568",
+   "arriba": "Hernan Cattaneo al 56% de 6:10 h ([2026] HERNAN CATTANEO B2B EDU IMBERNON, 2026-11-03). 1 de 1 pasadas en el tramo alto, posicion media 0.56",
+   "evidencia": [
+    "trackid: Hernan Cattaneo lo puso al 56% (3:25 de 6:10 h) de '[2026] HERNAN CATTANEO B2B EDU IMBERNON 6 Hours @ Fayer, Marina Beach Club, Valencia 17.10' (2026-11-03), set de cierre/after -> tramo alto",
+    "Muzpa: publicado 2026-09-11 en Natura Sonoris"
+   ],
+   "djs_pro": [
+    "Hernan Cattaneo"
+   ],
+   "otros_pros": [],
+   "djs_arriba": [
+    "Hernan Cattaneo"
+   ],
+   "n_pasadas_12m": 1,
+   "n_alto": 1,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 1.0,
+   "pos_media": 0.56,
+   "primera_deteccion": "2026-11-03",
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": false,
+   "origen": [
+    "radar_muzpa",
+    "sets_pros"
+   ],
+   "score": 7.0
+  },
+  {
+   "artista": "Artic White",
+   "titulo": "Open Your Mind",
+   "mix": null,
+   "sello": "The Soundgarden",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-10-31",
+   "bpm": 122,
+   "key": "8A",
+   "fuente_bpm_key": "Muzpa (key convertida a Camelot)",
+   "muzpa_id": 9352171,
+   "muzpa_nombre": "D-Nox, Artic White - Open Your Mind (Extended Mix)",
+   "muzpa_bpm": 122,
+   "muzpa_key": "Am",
+   "muzpa_key_camelot": "8A",
+   "en_biblioteca": false,
+   "content_id": null,
+   "arriba": "D-Nox al 78% de 3:08 h (D-Nox Set at We Shine 2026, Brazil [4K P, 2026-11-08). 1 de 1 pasadas en el tramo alto, posicion media 0.78",
+   "evidencia": [
+    "trackid: D-Nox lo puso al 78% (2:27 de 3:08 h) de 'D-Nox Set at We Shine 2026, Brazil [4K Progressive House & Techno] #dnox' (2026-11-08), set de club/festival -> tramo alto",
+    "Muzpa: publicado 2026-10-31 en The Soundgarden"
+   ],
+   "djs_pro": [
+    "D-Nox"
+   ],
+   "otros_pros": [],
+   "djs_arriba": [
+    "D-Nox"
+   ],
+   "n_pasadas_12m": 1,
+   "n_alto": 1,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 1.0,
+   "pos_media": 0.78,
+   "primera_deteccion": "2026-11-08",
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": false,
+   "origen": [
+    "sets_pros"
+   ],
+   "score": 7.0
+  },
+  {
+   "artista": "Julian Nates",
+   "titulo": "Simulator Reset",
+   "mix": null,
+   "sello": "Rude Resonance",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-08-14",
+   "bpm": 123,
+   "key": "7A",
+   "fuente_bpm_key": "Muzpa (key convertida a Camelot)",
+   "muzpa_id": 9170753,
+   "muzpa_nombre": "Julian Nates - Simulator Reset (Original Mix)",
+   "muzpa_bpm": 123,
+   "muzpa_key": "Dm",
+   "muzpa_key_camelot": "7A",
+   "en_biblioteca": false,
+   "content_id": null,
+   "arriba": "Guy J b2b Guy Mantzur al 73% de 1:54 h (GUY J B2B GUY MANTZUR | LOVELAND FESTIVA, 2026-11-06). 1 de 1 pasadas en el tramo alto, posicion media 0.73",
+   "evidencia": [
+    "trackid: Guy J b2b Guy Mantzur lo puso al 73% (1:24 de 1:54 h) de 'GUY J B2B GUY MANTZUR | LOVELAND FESTIVAL 2026' (2026-11-06), set de club/festival -> tramo alto",
+    "Muzpa: publicado 2026-08-14 en Rude Resonance"
+   ],
+   "djs_pro": [
+    "Guy J"
+   ],
+   "otros_pros": [
+    "Guy Mantzur"
+   ],
+   "djs_arriba": [
+    "Guy J b2b Guy Mantzur"
+   ],
+   "n_pasadas_12m": 1,
+   "n_alto": 1,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 1.0,
+   "pos_media": 0.73,
+   "primera_deteccion": "2026-11-06",
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": false,
+   "origen": [
+    "sets_pros"
+   ],
+   "score": 7.0
+  },
+  {
+   "artista": "Guy J",
+   "titulo": "My Existence",
+   "mix": null,
+   "sello": "Early Morning",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-10-07",
+   "bpm": 123,
+   "key": "5A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "muzpa_id": 9298597,
+   "muzpa_nombre": "Guy J - My Existence (Original Mix)",
+   "muzpa_bpm": 123,
+   "muzpa_key": "C",
+   "muzpa_key_camelot": "8B",
+   "en_biblioteca": true,
+   "content_id": "218750662",
+   "arriba": "Nicolas Rada b2b Marcelo Vasami al 68% de 7:38 h (Marcelo Vasami B2B Nicolas Rada at Lemur, 2026-10-29). 1 de 1 pasadas en el tramo alto, posicion media 0.68",
+   "evidencia": [
+    "trackid: Nicolas Rada b2b Marcelo Vasami lo puso al 68% (5:13 de 7:38 h) de 'Marcelo Vasami B2B Nicolas Rada at Lemuria Boat Party 2026' (2026-10-29), set de club/festival -> tramo alto",
+    "Muzpa: publicado 2026-10-07 en Early Morning"
+   ],
+   "djs_pro": [
+    "Nicolas Rada"
+   ],
+   "otros_pros": [
+    "Marcelo Vasami"
+   ],
+   "djs_arriba": [
+    "Nicolas Rada b2b Marcelo Vasami"
+   ],
+   "n_pasadas_12m": 1,
+   "n_alto": 1,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 1.0,
+   "pos_media": 0.68,
+   "primera_deteccion": "2026-10-29",
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": false,
+   "origen": [
+    "radar_muzpa",
+    "sets_pros"
+   ],
+   "score": 7.0
+  },
+  {
+   "artista": "Yves Eaux",
+   "titulo": "Fortuna",
+   "mix": "HAFT Remix",
+   "sello": "Movement Recordings",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-08-15",
+   "bpm": 125,
+   "key": "5A",
+   "fuente_bpm_key": "Muzpa (key convertida a Camelot)",
+   "muzpa_id": 9168975,
+   "muzpa_nombre": "Tash, Yves Eaux - Fortuna (HAFT Remix)",
+   "muzpa_bpm": 125,
+   "muzpa_key": "Cm",
+   "muzpa_key_camelot": "5A",
+   "en_biblioteca": false,
+   "content_id": null,
+   "arriba": "Nicolas Rada b2b Marcelo Vasami al 72% de 7:38 h (Marcelo Vasami B2B Nicolas Rada at Lemur, 2026-10-29). 1 de 1 pasadas en el tramo alto, posicion media 0.72",
+   "evidencia": [
+    "trackid: Nicolas Rada b2b Marcelo Vasami lo puso al 72% (5:31 de 7:38 h) de 'Marcelo Vasami B2B Nicolas Rada at Lemuria Boat Party 2026' (2026-10-29), set de club/festival -> tramo alto",
+    "Muzpa: publicado 2026-08-15 en Movement Recordings"
+   ],
+   "djs_pro": [
+    "Nicolas Rada"
+   ],
+   "otros_pros": [
+    "Marcelo Vasami"
+   ],
+   "djs_arriba": [
+    "Nicolas Rada b2b Marcelo Vasami"
+   ],
+   "n_pasadas_12m": 1,
+   "n_alto": 1,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 1.0,
+   "pos_media": 0.72,
+   "primera_deteccion": "2026-10-29",
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": false,
+   "origen": [
+    "sets_pros"
+   ],
+   "score": 7.0
+  },
+  {
+   "artista": "Hector Cortes",
+   "titulo": "Road Brain",
+   "mix": null,
+   "sello": "Intu Music",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-08-28",
+   "bpm": 122,
+   "key": "8A",
+   "fuente_bpm_key": "Muzpa (key convertida a Camelot)",
+   "muzpa_id": 9208351,
+   "muzpa_nombre": "Hector Cortes, Jaime Garza - Road Brain (Original Mix)",
+   "muzpa_bpm": 122,
+   "muzpa_key": "Am",
+   "muzpa_key_camelot": "8A",
+   "en_biblioteca": false,
+   "content_id": null,
+   "arriba": "Nicolas Rada b2b Marcelo Vasami al 73% de 7:38 h (Marcelo Vasami B2B Nicolas Rada at Lemur, 2026-10-29). 1 de 1 pasadas en el tramo alto, posicion media 0.73",
+   "evidencia": [
+    "trackid: Nicolas Rada b2b Marcelo Vasami lo puso al 73% (5:36 de 7:38 h) de 'Marcelo Vasami B2B Nicolas Rada at Lemuria Boat Party 2026' (2026-10-29), set de club/festival -> tramo alto",
+    "Muzpa: publicado 2026-08-28 en Intu Music"
+   ],
+   "djs_pro": [
+    "Nicolas Rada"
+   ],
+   "otros_pros": [
+    "Marcelo Vasami"
+   ],
+   "djs_arriba": [
+    "Nicolas Rada b2b Marcelo Vasami"
+   ],
+   "n_pasadas_12m": 1,
+   "n_alto": 1,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 1.0,
+   "pos_media": 0.73,
+   "primera_deteccion": "2026-10-29",
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": false,
+   "origen": [
+    "sets_pros"
+   ],
+   "score": 7.0
+  },
+  {
+   "artista": "Callecat",
+   "titulo": "Mutual Horizons",
+   "mix": "Rauschhaus Remix",
+   "sello": "Manual Music",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-09-05",
+   "bpm": 121,
+   "key": "10A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "muzpa_id": 9227710,
+   "muzpa_nombre": "Fabri Lopez, Callecat - Mutual Horizons (Rauschhaus Remix)",
+   "muzpa_bpm": 121,
+   "muzpa_key": "Bm",
+   "muzpa_key_camelot": "10A",
+   "en_biblioteca": true,
+   "content_id": "218114909",
+   "arriba": "Nicolas Rada b2b Marcelo Vasami al 85% de 7:38 h (Marcelo Vasami B2B Nicolas Rada at Lemur, 2026-10-29). 1 de 1 pasadas en el tramo alto, posicion media 0.85",
+   "evidencia": [
+    "trackid: Nicolas Rada b2b Marcelo Vasami lo puso al 85% (6:31 de 7:38 h) de 'Marcelo Vasami B2B Nicolas Rada at Lemuria Boat Party 2026' (2026-10-29), set de club/festival -> tramo alto",
+    "Muzpa: publicado 2026-09-05 en Manual Music"
+   ],
+   "djs_pro": [
+    "Nicolas Rada"
+   ],
+   "otros_pros": [
+    "Marcelo Vasami"
+   ],
+   "djs_arriba": [
+    "Nicolas Rada b2b Marcelo Vasami"
+   ],
+   "n_pasadas_12m": 1,
+   "n_alto": 1,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 1.0,
+   "pos_media": 0.85,
+   "primera_deteccion": "2026-10-29",
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": false,
+   "origen": [
+    "sets_pros"
+   ],
+   "score": 7.0
+  },
+  {
+   "artista": "Jou Nielsen",
+   "titulo": "Law Of One",
+   "mix": "Redspace, Niqla Extended Remix",
+   "sello": "Univack",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-08-21",
+   "bpm": 122,
+   "key": "10A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "muzpa_id": 9184453,
+   "muzpa_nombre": "Jou Nielsen, Paul Ikky - Law Of One (Redspace, NIQLA Extended Remix)",
+   "muzpa_bpm": 122,
+   "muzpa_key": "Bm",
+   "muzpa_key_camelot": "10A",
+   "en_biblioteca": true,
+   "content_id": "106838152",
+   "arriba": "Nicolas Rada b2b Marcelo Vasami al 87% de 7:38 h (Marcelo Vasami B2B Nicolas Rada at Lemur, 2026-10-29). 1 de 1 pasadas en el tramo alto, posicion media 0.87",
+   "evidencia": [
+    "trackid: Nicolas Rada b2b Marcelo Vasami lo puso al 87% (6:40 de 7:38 h) de 'Marcelo Vasami B2B Nicolas Rada at Lemuria Boat Party 2026' (2026-10-29), set de club/festival -> tramo alto",
+    "Muzpa: publicado 2026-08-21 en Univack"
+   ],
+   "djs_pro": [
+    "Nicolas Rada"
+   ],
+   "otros_pros": [
+    "Marcelo Vasami"
+   ],
+   "djs_arriba": [
+    "Nicolas Rada b2b Marcelo Vasami"
+   ],
+   "n_pasadas_12m": 1,
+   "n_alto": 1,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 1.0,
+   "pos_media": 0.87,
+   "primera_deteccion": "2026-10-29",
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": false,
+   "origen": [
+    "sets_pros"
+   ],
+   "score": 7.0
+  },
+  {
+   "artista": "Nicolas Rada",
+   "titulo": "Moonrise",
+   "mix": null,
+   "sello": "Vapour Recordings",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-09-06",
+   "bpm": 123,
+   "key": "8A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "muzpa_id": 9230712,
+   "muzpa_nombre": "Nicolas Rada - Moonrise (Original Mix)",
+   "muzpa_bpm": 123,
+   "muzpa_key": "Am",
+   "muzpa_key_camelot": "8A",
+   "en_biblioteca": true,
+   "content_id": "91857846",
+   "arriba": "Nicolas Rada b2b Marcelo Vasami al 80% de 7:38 h (Marcelo Vasami B2B Nicolas Rada at Lemur, 2026-10-29). 1 de 2 pasadas en el tramo alto, posicion media 0.62",
+   "evidencia": [
+    "trackid: Nicolas Rada b2b Marcelo Vasami lo puso al 80% (6:06 de 7:38 h) de 'Marcelo Vasami B2B Nicolas Rada at Lemuria Boat Party 2026' (2026-10-29), set de club/festival -> tramo alto",
+    "trackid: Hernan Cattaneo lo puso al 44% (3:19 de 7:31 h) de 'Hernán Cattaneo SUNSETSTRIP Day 2 | 12/4-2026 | Buenos Aires | Tracklist' (2026-04-13), set de club/festival -> tramo medio",
+    "research_tendencias_2026-11: score 10.7, 2 DJs de referencia (Hernan Cattaneo, Nicolas Rada)",
+    "Muzpa: publicado 2026-09-06 en Vapour Recordings"
+   ],
+   "djs_pro": [
+    "Hernan Cattaneo",
+    "Nicolas Rada"
+   ],
+   "otros_pros": [
+    "Marcelo Vasami"
+   ],
+   "djs_arriba": [
+    "Nicolas Rada b2b Marcelo Vasami"
+   ],
+   "n_pasadas_12m": 2,
+   "n_alto": 1,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 0.5,
+   "pos_media": 0.62,
+   "primera_deteccion": "2026-04-13",
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": true,
+   "origen": [
+    "radar_muzpa",
+    "sets_pros",
+    "tendencias"
+   ],
+   "score": 6.94
+  },
+  {
+   "artista": "Kasey Taylor",
+   "titulo": "L'alba",
+   "mix": null,
+   "sello": "Sudbeat Music",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-08-28",
+   "bpm": 125,
+   "key": "8A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "muzpa_id": 9208675,
+   "muzpa_nombre": "Jamie Stevens, Kasey Taylor - L'alba (Original Mix)",
+   "muzpa_bpm": 125,
+   "muzpa_key": "Am",
+   "muzpa_key_camelot": "8A",
+   "en_biblioteca": true,
+   "content_id": "103541754",
+   "arriba": "Kasey Taylor b2b Gai Barone al 95% de 3:17 h (Balance Craotia 018: Kasey Taylor & Gai, 2026-04-21); otro DJ al 34% de 2:17 h (Aidan Doherty Recorded Live @ WUITW Sept, 2026-09-13). 2 de 2 pasadas en el tramo alto, posicion media 0.64",
+   "evidencia": [
+    "trackid: Kasey Taylor b2b Gai Barone lo puso al 95% (3:07 de 3:17 h) de 'Balance Craotia 018: Kasey Taylor & Gai Barone' (2026-04-21), set de club/festival -> tramo alto",
+    "trackid: otro DJ lo puso al 34% (0:46 de 2:17 h) de 'Aidan Doherty Recorded Live @ WUITW Sept 2026 (Summer Closing)' (2026-09-13), set de cierre/after -> tramo alto",
+    "research_tendencias_2026-11: score 9.3, 1 DJs de referencia (Hernan Cattaneo)",
+    "Muzpa: publicado 2026-08-28 en Sudbeat Music"
+   ],
+   "djs_pro": [],
+   "otros_pros": [
+    "Gai Barone",
+    "Kasey Taylor"
+   ],
+   "djs_arriba": [
+    "Kasey Taylor b2b Gai Barone"
+   ],
+   "n_pasadas_12m": 2,
+   "n_alto": 2,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 1.0,
+   "pos_media": 0.64,
+   "primera_deteccion": "2026-04-21",
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": true,
+   "origen": [
+    "tendencias"
+   ],
+   "score": 6.88
+  },
+  {
+   "artista": "D-Nox",
+   "titulo": "Everglades",
+   "mix": null,
+   "sello": "Sprout",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-10-12",
+   "bpm": 124,
+   "key": "2A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "muzpa_id": 9311083,
+   "muzpa_nombre": "D-Nox, Elan Myles - Everglades (Extended Mix)",
+   "muzpa_bpm": 124,
+   "muzpa_key": "Ebm",
+   "muzpa_key_camelot": "2A",
+   "en_biblioteca": true,
+   "content_id": "235920832",
+   "arriba": "D-Nox al 98% de 2:31 h (D-NOX Live @ Levels Brazil | Progressive, 2026-08-21). 2 de 5 pasadas en el tramo alto, posicion media 0.58",
+   "evidencia": [
+    "trackid: D-Nox lo puso al 98% (2:28 de 2:31 h) de 'D-NOX Live @ Levels Brazil | Progressive House & Melodic Techno' (2026-08-21), set de club/festival -> tramo alto",
+    "trackid: D-Nox lo puso al 70% (1:24 de 2:00 h) de 'DNOX @ BALANCE Festival Croatia 2026' (2026-08-21), set de club/festival -> tramo alto",
+    "trackid: D-Nox lo puso al 28% (0:17 de 1:01 h) de 'Selador Sessions 370 | D-Nox' (2026-06-12), programa/radio -> tramo bajo",
+    "trackid: otro DJ lo puso al 45% (0:28 de 1:02 h) de 'Michon Presents: Feelings Field Radio Show #085 (DI.FM)' (2026-10-06), programa/radio -> tramo medio",
+    "trackid: otro DJ lo puso al 51% (2:22 de 4:36 h) de 'Peter Makto - Chakra Boogie 001 • Season Opening • 4,5hrs Live DJ Set (Budapest, 02 Oct 20' (2026-10-21), warm up -> tramo warm",
+    "Muzpa: publicado 2026-10-12 en Sprout"
+   ],
+   "djs_pro": [
+    "D-Nox"
+   ],
+   "otros_pros": [],
+   "djs_arriba": [
+    "D-Nox"
+   ],
+   "n_pasadas_12m": 5,
+   "n_alto": 2,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 2,
+   "share_alto": 0.4,
+   "pos_media": 0.58,
+   "primera_deteccion": "2026-06-12",
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": false,
+   "origen": [
+    "radar_muzpa",
+    "sets_pros"
+   ],
+   "score": 6.45
+  },
+  {
+   "artista": "Federico Epis",
+   "titulo": "Floyd",
+   "mix": null,
+   "sello": "Last Night On Earth",
+   "genero_muzpa": "Melodic House/Techno",
+   "lanzamiento": "2026-08-28",
+   "bpm": 123,
+   "key": "8A",
+   "fuente_bpm_key": "Muzpa (key convertida a Camelot)",
+   "muzpa_id": 9207858,
+   "muzpa_nombre": "Federico Epis - Floyd (Original Mix)",
+   "muzpa_bpm": 123,
+   "muzpa_key": "Am",
+   "muzpa_key_camelot": "8A",
+   "en_biblioteca": false,
+   "content_id": null,
+   "arriba": "Guy J b2b Guy Mantzur al 91% de 1:54 h (GUY J B2B GUY MANTZUR | LOVELAND FESTIVA, 2026-11-06). 1 de 1 pasadas en el tramo alto, posicion media 0.91",
+   "evidencia": [
+    "trackid: Guy J b2b Guy Mantzur lo puso al 91% (1:44 de 1:54 h) de 'GUY J B2B GUY MANTZUR | LOVELAND FESTIVAL 2026' (2026-11-06), set de club/festival -> tramo alto",
+    "research_tendencias_2026-11: score 8.4, 1 DJs de referencia (Guy J)",
+    "Muzpa: publicado 2026-08-28 en Last Night On Earth"
+   ],
+   "djs_pro": [
+    "Guy J"
+   ],
+   "otros_pros": [
+    "Guy Mantzur"
+   ],
+   "djs_arriba": [
+    "Guy J b2b Guy Mantzur"
+   ],
+   "n_pasadas_12m": 1,
+   "n_alto": 1,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 1.0,
+   "pos_media": 0.91,
+   "primera_deteccion": "2026-11-06",
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": true,
+   "origen": [
+    "sets_pros",
+    "tendencias"
+   ],
+   "score": 6.38
+  },
+  {
+   "artista": "Hernan Cattaneo, Hicky & Kalo, Guy Mantzur, Chicola",
+   "titulo": "Distant Memories",
+   "mix": "Guy Mantzur & Chicola Remix",
+   "sello": "Watergate Records",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-11-22",
+   "bpm": 123,
+   "key": "7A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "muzpa_id": 9396050,
+   "muzpa_nombre": "Hernan Cattaneo, Chicola, Guy Mantzur, Hicky & Kalo - Distant Memories (Guy Mantzur & Chicola Remix)",
+   "muzpa_bpm": 123,
+   "muzpa_key": "Dm",
+   "muzpa_key_camelot": "7A",
+   "en_biblioteca": true,
+   "content_id": "122576994",
+   "arriba": "Guy J b2b Guy Mantzur al 68% de 1:54 h (GUY J B2B GUY MANTZUR | LOVELAND FESTIVA, 2026-11-06). 1 de 2 pasadas en el tramo alto, posicion media 0.5",
+   "evidencia": [
+    "trackid: Guy J b2b Guy Mantzur lo puso al 68% (1:18 de 1:54 h) de 'GUY J B2B GUY MANTZUR | LOVELAND FESTIVAL 2026' (2026-11-06), set de club/festival -> tramo alto",
+    "trackid: Guy Mantzur lo puso al 32% (0:42 de 2:10 h) de 'GUY MANTZUR  | LIVE SET POP UP - Palacio Municipal de Morón - 01.10' (2026-11-11), set de club/festival -> tramo bajo",
+    "research_tendencias_2026-11: score 8.9, 1 DJs de referencia (Guy J)",
+    "Muzpa: publicado 2026-11-22 en Watergate Records"
+   ],
+   "djs_pro": [
+    "Guy J"
+   ],
+   "otros_pros": [
+    "Guy Mantzur"
+   ],
+   "djs_arriba": [
+    "Guy J b2b Guy Mantzur"
+   ],
+   "n_pasadas_12m": 2,
+   "n_alto": 1,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 1,
+   "share_alto": 0.5,
+   "pos_media": 0.5,
+   "primera_deteccion": "2026-11-06",
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": true,
+   "origen": [
+    "radar_muzpa",
+    "tendencias"
+   ],
+   "score": 6.21
+  },
+  {
+   "artista": "Melodiam (AR)",
+   "titulo": "Molicocha",
+   "mix": null,
+   "sello": "Clubsonica Records",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-08-22",
+   "bpm": 123,
+   "key": "8A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "muzpa_id": 9185148,
+   "muzpa_nombre": "Melodiam (AR) - Molicocha (Extended Mix)",
+   "muzpa_bpm": 123,
+   "muzpa_key": "Am",
+   "muzpa_key_camelot": "8A",
+   "en_biblioteca": true,
+   "content_id": "263165508",
+   "arriba": "Nicolas Rada b2b Marcelo Vasami al 82% de 7:38 h (Marcelo Vasami B2B Nicolas Rada at Lemur, 2026-10-29). 1 de 2 pasadas en el tramo alto, posicion media 0.43",
+   "evidencia": [
+    "trackid: Nicolas Rada b2b Marcelo Vasami lo puso al 82% (6:16 de 7:38 h) de 'Marcelo Vasami B2B Nicolas Rada at Lemuria Boat Party 2026' (2026-10-29), set de club/festival -> tramo alto",
+    "trackid: otro DJ lo puso al 4% (0:06 de 2:40 h) de 'FFS266: Kieran Muckle' (2026-09-08), set de club/festival -> tramo bajo",
+    "research_tendencias_2026-11: score 10.2, 1 DJs de referencia (Nicolas Rada)",
+    "Muzpa: publicado 2026-08-22 en Clubsonica Records"
+   ],
+   "djs_pro": [
+    "Nicolas Rada"
+   ],
+   "otros_pros": [
+    "Marcelo Vasami"
+   ],
+   "djs_arriba": [
+    "Nicolas Rada b2b Marcelo Vasami"
+   ],
+   "n_pasadas_12m": 2,
+   "n_alto": 1,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 1,
+   "share_alto": 0.5,
+   "pos_media": 0.43,
+   "primera_deteccion": "2026-09-08",
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": true,
+   "origen": [
+    "sets_pros",
+    "tendencias"
+   ],
+   "score": 6.18
+  },
+  {
+   "artista": "André Moret",
+   "titulo": "Gaxyda",
+   "mix": "D-Nox & Beckers Remix",
+   "sello": "Sudbeat Music",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-07-24",
+   "bpm": 122,
+   "key": "10A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "muzpa_id": 9113622,
+   "muzpa_nombre": "Beckers, D-Nox, Andre Moret - Gaxyda (D-Nox & Beckers Remix)",
+   "muzpa_bpm": 122,
+   "muzpa_key": "Bm",
+   "muzpa_key_camelot": "10A",
+   "en_biblioteca": true,
+   "content_id": "9917816",
+   "arriba": "Nicolas Rada b2b Marcelo Vasami al 88% de 7:38 h (Marcelo Vasami B2B Nicolas Rada at Lemur, 2026-10-29). 1 de 1 pasadas en el tramo alto, posicion media 0.88",
+   "evidencia": [
+    "trackid: Nicolas Rada b2b Marcelo Vasami lo puso al 88% (6:45 de 7:38 h) de 'Marcelo Vasami B2B Nicolas Rada at Lemuria Boat Party 2026' (2026-10-29), set de club/festival -> tramo alto",
+    "research_tendencias_2026-11: score 10.8, 2 DJs de referencia (Hernan Cattaneo, Nicolas Rada)"
+   ],
+   "djs_pro": [
+    "Nicolas Rada"
+   ],
+   "otros_pros": [
+    "Marcelo Vasami"
+   ],
+   "djs_arriba": [
+    "Nicolas Rada b2b Marcelo Vasami"
+   ],
+   "n_pasadas_12m": 1,
+   "n_alto": 1,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 1.0,
+   "pos_media": 0.88,
+   "primera_deteccion": "2026-10-29",
+   "reciente": true,
+   "novedad_ago_nov_2026": false,
+   "en_tendencias": true,
+   "origen": [
+    "sets_pros",
+    "tendencias"
+   ],
+   "score": 6.15
+  },
+  {
+   "artista": "Hot Since 82",
+   "titulo": "Forever",
+   "mix": null,
+   "sello": "Bedrock",
+   "genero_muzpa": "Melodic House/Techno",
+   "lanzamiento": "2026-02-06",
+   "bpm": 122,
+   "key": "11A",
+   "fuente_bpm_key": "Muzpa (key convertida a Camelot)",
+   "muzpa_id": 8665580,
+   "muzpa_nombre": "Hot Since 82, Kuuda - Forever (Original Mix)",
+   "muzpa_bpm": 122,
+   "muzpa_key": "F#m",
+   "muzpa_key_camelot": "11A",
+   "en_biblioteca": false,
+   "content_id": null,
+   "arriba": "John Digweed al 97% de 4:05 h (John Digweed 4 Hours -Bedrock / Watt Eve, 2026-11-05); otro DJ al 83% de 1:56 h (Various Artists - 21.02.26, 2026-02-24). 5 de 8 pasadas en el tramo alto, posicion media 0.7",
+   "evidencia": [
+    "trackid: John Digweed lo puso al 97% (3:58 de 4:05 h) de 'John Digweed 4 Hours -Bedrock / Watt Events Het Sieraad, Amsterdam 29/11/2025 Multicam' (2026-11-05), set de cierre/after -> tramo alto",
+    "trackid: John Digweed lo puso al 92% (1:55 de 2:05 h) de 'John Digweed - Monumento Nacional a la Bandera, Rosario, Argentina' (2026-08-12), set de club/festival -> tramo alto",
+    "trackid: John Digweed lo puso al 92% (1:55 de 2:06 h) de 'John Digweed Live at Monumento Nacional a la Bandera, Rosario' (2026-08-13), set de club/festival -> tramo alto",
+    "trackid: John Digweed lo puso al 92% (1:55 de 2:06 h) de 'John Digweed - Monumento Nacional a la Bandera, Rosario, Argentina Jan 30th 2026' (2026-08-12), set de club/festival -> tramo alto",
+    "trackid: Dave Seaman lo puso al 59% (0:36 de 1:01 h) de 'Selador Sessions 352 | Dave Seaman's Radio Therapy' (2026-02-05), programa/radio -> tramo medio",
+    "trackid: otro DJ lo puso al 83% (1:36 de 1:56 h) de 'Various Artists - 21.02.26' (2026-02-24), set de club/festival -> tramo alto",
+    "trackid: otro DJ lo puso al 27% (0:25 de 1:35 h) de 'EGE.417 Tomas Pablo' (2026-09-08), set de club/festival -> tramo bajo",
+    "trackid: otro DJ lo puso al 17% (0:10 de 1:01 h) de 'Dory Badawi - Club Tasty - CT258' (2026-02-23), set de club/festival -> tramo bajo",
+    "research_tendencias_2026-11: score 8.9, 0 DJs de referencia ()"
+   ],
+   "djs_pro": [],
+   "otros_pros": [
+    "Dave Seaman",
+    "John Digweed"
+   ],
+   "djs_arriba": [
+    "John Digweed"
+   ],
+   "n_pasadas_12m": 8,
+   "n_alto": 5,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 2,
+   "share_alto": 0.62,
+   "pos_media": 0.7,
+   "primera_deteccion": "2026-02-05",
+   "reciente": false,
+   "novedad_ago_nov_2026": false,
+   "en_tendencias": true,
+   "origen": [
+    "sets_pros",
+    "tendencias"
+   ],
+   "score": 6.13
+  },
+  {
+   "artista": "Christian Smith",
+   "titulo": "Golden Point",
+   "mix": null,
+   "sello": "Bedrock",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-04-24",
+   "bpm": 124,
+   "key": "6A",
+   "fuente_bpm_key": "Muzpa (key convertida a Camelot)",
+   "muzpa_id": 8865717,
+   "muzpa_nombre": "Christian Smith - Golden Point (Original Mix)",
+   "muzpa_bpm": 124,
+   "muzpa_key": "Gm",
+   "muzpa_key_camelot": "6A",
+   "en_biblioteca": false,
+   "content_id": null,
+   "arriba": "D-Nox al 67% de 3:04 h (D-Nox | Full 3-Hour Live Set @ Ephigenia, 2026-05-30); otro DJ al 31% de 8:10 h (Résidence 010 - Hicky & Kalo @ Stereo Mo, 2026-04-21). 2 de 2 pasadas en el tramo alto, posicion media 0.49",
+   "evidencia": [
+    "trackid: D-Nox lo puso al 67% (2:03 de 3:04 h) de 'D-Nox | Full 3-Hour Live Set @ Ephigenia São Paulo | Progressive House 2026' (2026-05-30), set de club/festival -> tramo alto",
+    "trackid: otro DJ lo puso al 31% (2:31 de 8:10 h) de 'Résidence 010 - Hicky & Kalo @ Stereo Montreal (All Night Long, 18 April 2026)' (2026-04-21), set de cierre/after -> tramo alto",
+    "research_tendencias_2026-11: score 8.2, 1 DJs de referencia (D-Nox)"
+   ],
+   "djs_pro": [
+    "D-Nox"
+   ],
+   "otros_pros": [],
+   "djs_arriba": [
+    "D-Nox"
+   ],
+   "n_pasadas_12m": 2,
+   "n_alto": 2,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 1.0,
+   "pos_media": 0.49,
+   "primera_deteccion": "2026-04-21",
+   "reciente": false,
+   "novedad_ago_nov_2026": false,
+   "en_tendencias": true,
+   "origen": [
+    "tendencias"
+   ],
+   "score": 6.12
+  },
+  {
+   "artista": "Cass (UK)",
+   "titulo": "NotKansas",
+   "mix": "Baunder Remix",
+   "sello": "Our Secret Lab Sounds",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2025-12-10",
+   "bpm": 125,
+   "key": "12A",
+   "fuente_bpm_key": "Muzpa (key convertida a Camelot)",
+   "muzpa_id": 8504082,
+   "muzpa_nombre": "Cass (UK) - NotKansas (Baunder Remix)",
+   "muzpa_bpm": 125,
+   "muzpa_key": "Dbm",
+   "muzpa_key_camelot": "12A",
+   "en_biblioteca": false,
+   "content_id": null,
+   "arriba": "Hernan Cattaneo al 71% de 3:01 h (Hernan Cattaneo: Live from Balance Croat, 2026-07-21). 2 de 2 pasadas en el tramo alto, posicion media 0.71",
+   "evidencia": [
+    "trackid: Hernan Cattaneo lo puso al 71% (2:09 de 3:01 h) de 'Hernan Cattaneo: Live from Balance Croatia 2025' (2026-07-21), set de club/festival -> tramo alto",
+    "trackid: Hernan Cattaneo lo puso al 70% (2:07 de 3:01 h) de 'Hernan Cattaneo: Live from Balance Croatia 2025' (2026-07-21), set de club/festival -> tramo alto"
+   ],
+   "djs_pro": [
+    "Hernan Cattaneo"
+   ],
+   "otros_pros": [],
+   "djs_arriba": [
+    "Hernan Cattaneo"
+   ],
+   "n_pasadas_12m": 2,
+   "n_alto": 2,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 1.0,
+   "pos_media": 0.71,
+   "primera_deteccion": "2026-07-21",
+   "reciente": false,
+   "novedad_ago_nov_2026": false,
+   "en_tendencias": false,
+   "origen": [
+    "sets_pros"
+   ],
+   "score": 6.07
+  },
+  {
+   "artista": "Gai Barone",
+   "titulo": "Learning to Say No",
+   "mix": null,
+   "sello": "Barra Uno",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2025-12-19",
+   "bpm": 122,
+   "key": "11A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "muzpa_id": 8538134,
+   "muzpa_nombre": "Gai Barone - Learning to Say No (Original Mix)",
+   "muzpa_bpm": 122,
+   "muzpa_key": "F#m",
+   "muzpa_key_camelot": "11A",
+   "en_biblioteca": true,
+   "content_id": "267317008",
+   "arriba": "Hernan Cattaneo al 80% de 7:28 h (Hernan Cattaneo @ Sunsetstrip Buenos Air, 2026-04-14). 2 de 2 pasadas en el tramo alto, posicion media 0.8",
+   "evidencia": [
+    "trackid: Hernan Cattaneo lo puso al 80% (5:57 de 7:28 h) de 'Hernan Cattaneo @ Sunsetstrip Buenos Aires 2026 Día 2' (2026-04-14), set de club/festival -> tramo alto",
+    "trackid: Hernan Cattaneo lo puso al 79% (5:58 de 7:31 h) de 'Hernán Cattaneo SUNSETSTRIP Day 2 | 12/4-2026 | Buenos Aires | Tracklist' (2026-04-13), set de club/festival -> tramo alto"
+   ],
+   "djs_pro": [
+    "Hernan Cattaneo"
+   ],
+   "otros_pros": [],
+   "djs_arriba": [
+    "Hernan Cattaneo"
+   ],
+   "n_pasadas_12m": 2,
+   "n_alto": 2,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 1.0,
+   "pos_media": 0.8,
+   "primera_deteccion": "2026-04-13",
+   "reciente": false,
+   "novedad_ago_nov_2026": false,
+   "en_tendencias": false,
+   "origen": [
+    "sets_pros"
+   ],
+   "score": 6.07
+  },
+  {
+   "artista": "Ezequiel Arias",
+   "titulo": "Go",
+   "mix": "Extended Mix",
+   "sello": "Anjunadeep",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-07-31",
+   "bpm": 124,
+   "key": "1A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "muzpa_id": 9207795,
+   "muzpa_nombre": "HANA, Ezequiel Arias - Go (Extended Mix)",
+   "muzpa_bpm": 124,
+   "muzpa_key": "Abm",
+   "muzpa_key_camelot": "1A",
+   "en_biblioteca": true,
+   "content_id": "114323706",
+   "arriba": "Marsh al 91% de 1:56 h (MARSH | Loveland Festival 2026 | LL280, 2026-10-15); otro DJ al 82% de 1:00 h (DAYS like NIGHTS 457, 2026-08-17). 2 de 3 pasadas en el tramo alto, posicion media 0.67",
+   "evidencia": [
+    "trackid: Marsh lo puso al 91% (1:46 de 1:56 h) de 'MARSH | Loveland Festival 2026 | LL280' (2026-10-15), set de club/festival -> tramo alto",
+    "trackid: Ezequiel Arias b2b Marsh lo puso al 27% (0:21 de 1:18 h) de 'Ezequiel Arias b2b Marsh | Anjunadeep Open Air: London 2026' (2026-10-07), set de club/festival -> tramo bajo",
+    "trackid: otro DJ lo puso al 82% (0:49 de 1:00 h) de 'DAYS like NIGHTS 457' (2026-08-17), set de club/festival -> tramo alto_radio",
+    "research_tendencias_2026-11: score 11.3, 2 DJs de referencia (Ezequiel Arias, Marsh)"
+   ],
+   "djs_pro": [
+    "Ezequiel Arias",
+    "Marsh"
+   ],
+   "otros_pros": [],
+   "djs_arriba": [
+    "Marsh"
+   ],
+   "n_pasadas_12m": 3,
+   "n_alto": 1,
+   "n_alto_radio": 1,
+   "n_bajo_o_warm": 1,
+   "share_alto": 0.67,
+   "pos_media": 0.67,
+   "primera_deteccion": "2026-08-17",
+   "reciente": false,
+   "novedad_ago_nov_2026": false,
+   "en_tendencias": true,
+   "origen": [
+    "tendencias"
+   ],
+   "score": 6.01
+  },
+  {
+   "artista": "Andre Moret",
+   "titulo": "Gaxyda",
+   "mix": null,
+   "sello": "Sudbeat Music",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-09-09",
+   "bpm": 122,
+   "key": "10A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "muzpa_id": 9232953,
+   "muzpa_nombre": "Andre Moret - Gaxyda (Original Mix)",
+   "muzpa_bpm": 122,
+   "muzpa_key": "Bm",
+   "muzpa_key_camelot": "10A",
+   "en_biblioteca": true,
+   "content_id": "134157388",
+   "arriba": "D-Nox al 33% de 3:27 h (D-Nox Progressive House Extended Set Und, 2026-01-23). 1 de 1 pasadas en el tramo alto, posicion media 0.33",
+   "evidencia": [
+    "trackid: D-Nox lo puso al 33% (1:09 de 3:27 h) de 'D-Nox Progressive House Extended Set Underhertz (General Roca, Argentina)' (2026-01-23), set de cierre/after -> tramo alto",
+    "Muzpa: publicado 2026-09-09 en Sudbeat Music"
+   ],
+   "djs_pro": [
+    "D-Nox"
+   ],
+   "otros_pros": [],
+   "djs_arriba": [
+    "D-Nox"
+   ],
+   "n_pasadas_12m": 1,
+   "n_alto": 1,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 1.0,
+   "pos_media": 0.33,
+   "primera_deteccion": "2026-01-23",
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": false,
+   "origen": [
+    "radar_muzpa"
+   ],
+   "score": 6.0
+  },
+  {
+   "artista": "Ezequiel Arias",
+   "titulo": "Eterno",
+   "mix": null,
+   "sello": "Anjunadeep",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-08-28",
+   "bpm": 124,
+   "key": "11A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "muzpa_id": 9207788,
+   "muzpa_nombre": "Ezequiel Arias - Eterno (Extended Mix)",
+   "muzpa_bpm": 124,
+   "muzpa_key": "Abm",
+   "muzpa_key_camelot": "1A",
+   "en_biblioteca": true,
+   "content_id": "266443766",
+   "arriba": "Hernan Cattaneo al 95% de 7:31 h (Hernán Cattaneo SUNSETSTRIP Day 2 | 12/4, 2026-04-13). 1 de 1 pasadas en el tramo alto, posicion media 0.95",
+   "evidencia": [
+    "trackid: Hernan Cattaneo lo puso al 95% (7:09 de 7:31 h) de 'Hernán Cattaneo SUNSETSTRIP Day 2 | 12/4-2026 | Buenos Aires | Tracklist' (2026-04-13), set de club/festival -> tramo alto",
+    "Muzpa: publicado 2026-08-28 en Anjunadeep"
+   ],
+   "djs_pro": [
+    "Hernan Cattaneo"
+   ],
+   "otros_pros": [],
+   "djs_arriba": [
+    "Hernan Cattaneo"
+   ],
+   "n_pasadas_12m": 1,
+   "n_alto": 1,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 1.0,
+   "pos_media": 0.95,
+   "primera_deteccion": "2026-04-13",
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": false,
+   "origen": [
+    "radar_muzpa"
+   ],
+   "score": 6.0
+  },
+  {
+   "artista": "Ivory (IT)",
+   "titulo": "Feeling It",
+   "mix": null,
+   "sello": "Exit Strategy",
+   "genero_muzpa": "Melodic House/Techno",
+   "lanzamiento": "2026-10-17",
+   "bpm": 124,
+   "key": "9A",
+   "fuente_bpm_key": "Muzpa (key convertida a Camelot)",
+   "muzpa_id": 9324566,
+   "muzpa_nombre": "Ivory (IT), Julia Linkogel - Feeling It (Original Mix)",
+   "muzpa_bpm": 124,
+   "muzpa_key": "Em",
+   "muzpa_key_camelot": "9A",
+   "en_biblioteca": false,
+   "content_id": null,
+   "arriba": "Hernan Cattaneo al 26% de 6:10 h ([2026] HERNAN CATTANEO B2B EDU IMBERNON, 2026-11-03). 1 de 1 pasadas en el tramo alto, posicion media 0.26",
+   "evidencia": [
+    "trackid: Hernan Cattaneo lo puso al 26% (1:35 de 6:10 h) de '[2026] HERNAN CATTANEO B2B EDU IMBERNON 6 Hours @ Fayer, Marina Beach Club, Valencia 17.10' (2026-11-03), set de cierre/after -> tramo alto",
+    "Muzpa: publicado 2026-10-17 en Exit Strategy"
+   ],
+   "djs_pro": [
+    "Hernan Cattaneo"
+   ],
+   "otros_pros": [],
+   "djs_arriba": [
+    "Hernan Cattaneo"
+   ],
+   "n_pasadas_12m": 1,
+   "n_alto": 1,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 1.0,
+   "pos_media": 0.26,
+   "primera_deteccion": "2026-11-03",
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": false,
+   "origen": [
+    "sets_pros"
+   ],
+   "score": 5.95
+  },
+  {
+   "artista": "Alexey Union",
+   "titulo": "Don't You Know",
+   "mix": null,
+   "sello": "Diynamic",
+   "genero_muzpa": "Melodic House/Techno",
+   "lanzamiento": "2026-08-28",
+   "bpm": 124,
+   "key": "9A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "muzpa_id": 9210531,
+   "muzpa_nombre": "Alexey Union, Luciano Scalioni - Don't You Know (Original Mix)",
+   "muzpa_bpm": 124,
+   "muzpa_key": "Em",
+   "muzpa_key_camelot": "9A",
+   "en_biblioteca": true,
+   "content_id": "191682420",
+   "arriba": "Hernan Cattaneo al 30% de 6:10 h ([2026] HERNAN CATTANEO B2B EDU IMBERNON, 2026-11-03). 1 de 1 pasadas en el tramo alto, posicion media 0.3",
+   "evidencia": [
+    "trackid: Hernan Cattaneo lo puso al 30% (1:50 de 6:10 h) de '[2026] HERNAN CATTANEO B2B EDU IMBERNON 6 Hours @ Fayer, Marina Beach Club, Valencia 17.10' (2026-11-03), set de cierre/after -> tramo alto",
+    "Muzpa: publicado 2026-08-28 en Diynamic"
+   ],
+   "djs_pro": [
+    "Hernan Cattaneo"
+   ],
+   "otros_pros": [],
+   "djs_arriba": [
+    "Hernan Cattaneo"
+   ],
+   "n_pasadas_12m": 1,
+   "n_alto": 1,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 1.0,
+   "pos_media": 0.3,
+   "primera_deteccion": "2026-11-03",
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": false,
+   "origen": [
+    "sets_pros"
+   ],
+   "score": 5.95
+  },
+  {
+   "artista": "ANUQRAM",
+   "titulo": "Driftline",
+   "mix": null,
+   "sello": "Anjunabeats",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-10-28",
+   "bpm": 126,
+   "key": "3A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "muzpa_id": 9350168,
+   "muzpa_nombre": "Julian Nates, ANUQRAM - Driftline (Extended Mix)",
+   "muzpa_bpm": 126,
+   "muzpa_key": "Bbm",
+   "muzpa_key_camelot": "3A",
+   "en_biblioteca": true,
+   "content_id": "220209023",
+   "arriba": "Hernan Cattaneo al 51% de 6:10 h ([2026] HERNAN CATTANEO B2B EDU IMBERNON, 2026-11-03). 1 de 2 pasadas en el tramo alto, posicion media 0.49",
+   "evidencia": [
+    "trackid: Hernan Cattaneo lo puso al 51% (3:08 de 6:10 h) de '[2026] HERNAN CATTANEO B2B EDU IMBERNON 6 Hours @ Fayer, Marina Beach Club, Valencia 17.10' (2026-11-03), set de cierre/after -> tramo alto",
+    "trackid: otro DJ lo puso al 47% (0:30 de 1:04 h) de 'DIALEKT RADIO #353' (2026-11-08), programa/radio -> tramo medio",
+    "Muzpa: publicado 2026-10-28 en Anjunabeats"
+   ],
+   "djs_pro": [
+    "Hernan Cattaneo"
+   ],
+   "otros_pros": [],
+   "djs_arriba": [
+    "Hernan Cattaneo"
+   ],
+   "n_pasadas_12m": 2,
+   "n_alto": 1,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 0.5,
+   "pos_media": 0.49,
+   "primera_deteccion": "2026-11-03",
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": false,
+   "origen": [
+    "sets_pros"
+   ],
+   "score": 5.7
+  },
+  {
+   "artista": "Gorkiz",
+   "titulo": "Solar Wind",
+   "mix": null,
+   "sello": "Spiritual Enhancer",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-08-07",
+   "bpm": 125,
+   "key": "8A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "muzpa_id": 9153157,
+   "muzpa_nombre": "Gorkiz, Tavaresgui - Solar Wind (Original Mix)",
+   "muzpa_bpm": 125,
+   "muzpa_key": "Am",
+   "muzpa_key_camelot": "8A",
+   "en_biblioteca": true,
+   "content_id": "4525148",
+   "arriba": "Hernan Cattaneo al 61% de 6:10 h ([2026] HERNAN CATTANEO B2B EDU IMBERNON, 2026-11-03). 1 de 2 pasadas en el tramo alto, posicion media 0.48",
+   "evidencia": [
+    "trackid: Hernan Cattaneo lo puso al 61% (3:45 de 6:10 h) de '[2026] HERNAN CATTANEO B2B EDU IMBERNON 6 Hours @ Fayer, Marina Beach Club, Valencia 17.10' (2026-11-03), set de cierre/after -> tramo alto",
+    "trackid: otro DJ lo puso al 36% (0:43 de 1:59 h) de 'Balance Selections 391: Greta Meier' (2026-11-06), set de club/festival -> tramo medio",
+    "Muzpa: publicado 2026-08-07 en Spiritual Enhancer"
+   ],
+   "djs_pro": [
+    "Hernan Cattaneo"
+   ],
+   "otros_pros": [],
+   "djs_arriba": [
+    "Hernan Cattaneo"
+   ],
+   "n_pasadas_12m": 2,
+   "n_alto": 1,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 0.5,
+   "pos_media": 0.48,
+   "primera_deteccion": "2026-11-03",
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": false,
+   "origen": [
+    "radar_muzpa",
+    "sets_pros"
+   ],
+   "score": 5.7
+  },
+  {
+   "artista": "Marsh",
+   "titulo": "Aloft",
+   "mix": null,
+   "sello": "Marshan Records",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-08-18",
+   "bpm": 126,
+   "key": "1A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "muzpa_id": 9183169,
+   "muzpa_nombre": "Marsh - Aloft (Original Mix)",
+   "muzpa_bpm": 126,
+   "muzpa_key": "B",
+   "muzpa_key_camelot": "1B",
+   "en_biblioteca": true,
+   "content_id": "252909816",
+   "arriba": "Marsh al 94% de 1:56 h (MARSH | Loveland Festival 2026 | LL280, 2026-10-15). 1 de 2 pasadas en el tramo alto, posicion media 0.71",
+   "evidencia": [
+    "trackid: Marsh lo puso al 94% (1:50 de 1:56 h) de 'MARSH | Loveland Festival 2026 | LL280' (2026-10-15), set de club/festival -> tramo alto",
+    "trackid: otro DJ lo puso al 48% (0:29 de 1:01 h) de 'DIALEKT RADIO #345' (2026-09-18), programa/radio -> tramo medio",
+    "Muzpa: publicado 2026-08-18 en Marshan Records"
+   ],
+   "djs_pro": [
+    "Marsh"
+   ],
+   "otros_pros": [],
+   "djs_arriba": [
+    "Marsh"
+   ],
+   "n_pasadas_12m": 2,
+   "n_alto": 1,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 0.5,
+   "pos_media": 0.71,
+   "primera_deteccion": "2026-09-18",
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": false,
+   "origen": [
+    "sets_pros"
+   ],
+   "score": 5.7
+  },
+  {
+   "artista": "Tantum, Hyunji-A",
+   "titulo": "Keep My Letters",
+   "mix": "Simon Vuarambon Remix",
+   "sello": "keep my letters",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2025-09-11",
+   "bpm": 122,
+   "key": "6A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "muzpa_id": 8296776,
+   "muzpa_nombre": "Tantum, Hyunji-A - Keep My Letters (Simon Vuarambon Remix)",
+   "muzpa_bpm": 122,
+   "muzpa_key": "Cm",
+   "muzpa_key_camelot": "5A",
+   "en_biblioteca": true,
+   "content_id": "43960039",
+   "arriba": "Simon Vuarambon al 97% de 2:03 h (Simon Vuarambon B2B Tantum @ We Are Lost, 2025-12-12). 2 de 3 pasadas en el tramo alto, posicion media 0.74",
+   "evidencia": [
+    "trackid: Simon Vuarambon lo puso al 97% (1:60 de 2:03 h) de 'Simon Vuarambon B2B Tantum @ We Are Lost Festival 2025 | Buenos Aires' (2025-12-12), set de club/festival -> tramo alto",
+    "trackid: Simon Vuarambon lo puso al 74% (2:59 de 4:01 h) de 'Simon Vuarambon | Live at Dahaus, Palacio Alsina, Córdoba (Argentina)' (2026-03-05), set de club/festival -> tramo alto",
+    "trackid: otro DJ lo puso al 51% (1:07 de 2:11 h) de 'Echoes from the inner horizon' (2025-11-20), set de club/festival -> tramo medio",
+    "research_tendencias_2026-11: score 10.8, 2 DJs de referencia (Cendryma, Simon Vuarambon)"
+   ],
+   "djs_pro": [
+    "Simon Vuarambon"
+   ],
+   "otros_pros": [],
+   "djs_arriba": [
+    "Simon Vuarambon"
+   ],
+   "n_pasadas_12m": 3,
+   "n_alto": 2,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 0.67,
+   "pos_media": 0.74,
+   "primera_deteccion": "2025-11-20",
+   "reciente": false,
+   "novedad_ago_nov_2026": false,
+   "en_tendencias": true,
+   "origen": [
+    "sets_pros",
+    "tendencias"
+   ],
+   "score": 5.62
+  },
+  {
+   "artista": "Mike Griego",
+   "titulo": "Static Storm",
+   "mix": null,
+   "sello": "A Line In The Sand",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2025-12-18",
+   "bpm": 124,
+   "key": "1A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "muzpa_id": 8527700,
+   "muzpa_nombre": "Mike Griego - Static Storm (Original Mix)",
+   "muzpa_bpm": 124,
+   "muzpa_key": "Abm",
+   "muzpa_key_camelot": "1A",
+   "en_biblioteca": true,
+   "content_id": "173896354",
+   "arriba": "Hernan Cattaneo al 82% de 7:28 h (Hernan Cattaneo @ Sunsetstrip Buenos Air, 2026-04-14). 2 de 4 pasadas en el tramo alto, posicion media 0.61",
+   "evidencia": [
+    "trackid: Hernan Cattaneo lo puso al 82% (6:07 de 7:28 h) de 'Hernan Cattaneo @ Sunsetstrip Buenos Aires 2026 Día 2' (2026-04-14), set de club/festival -> tramo alto",
+    "trackid: Hernan Cattaneo lo puso al 81% (6:06 de 7:31 h) de 'Hernán Cattaneo SUNSETSTRIP Day 2 | 12/4-2026 | Buenos Aires | Tracklist' (2026-04-13), set de club/festival -> tramo alto",
+    "trackid: D-Nox lo puso al 54% (0:48 de 1:28 h) de 'December 2025 D-Nox Dj Mix' (2025-12-16), set de club/festival -> tramo medio",
+    "trackid: D-Nox lo puso al 26% (1:01 de 4:01 h) de 'D-Nox Dj Set Dedge 25.01.2026' (2026-01-27), set de club/festival -> tramo bajo",
+    "research_tendencias_2026-11: score 10.8, 2 DJs de referencia (D-Nox, Hernan Cattaneo)"
+   ],
+   "djs_pro": [
+    "D-Nox",
+    "Hernan Cattaneo"
+   ],
+   "otros_pros": [],
+   "djs_arriba": [
+    "Hernan Cattaneo"
+   ],
+   "n_pasadas_12m": 4,
+   "n_alto": 2,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 1,
+   "share_alto": 0.5,
+   "pos_media": 0.61,
+   "primera_deteccion": "2025-12-16",
+   "reciente": false,
+   "novedad_ago_nov_2026": false,
+   "en_tendencias": true,
+   "origen": [
+    "sets_pros",
+    "tendencias"
+   ],
+   "score": 5.61
+  },
+  {
+   "artista": "Maz",
+   "titulo": "Jolie Fille",
+   "mix": "Bhaskar Remix",
+   "sello": "Dawn Patrol Records",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-04-04",
+   "bpm": 125,
+   "key": "5B",
+   "fuente_bpm_key": "Muzpa (key convertida a Camelot)",
+   "muzpa_id": 8879143,
+   "muzpa_nombre": "Maz (BR), Antdot, Ginton, Layefa - Jolie Fille (Bhaskar Remix)",
+   "muzpa_bpm": 125,
+   "muzpa_key": "Eb",
+   "muzpa_key_camelot": "5B",
+   "en_biblioteca": false,
+   "content_id": null,
+   "arriba": "D-Nox al 86% de 3:27 h (D-Nox Progressive House Extended Set Und, 2026-01-23); otro DJ al 62% de 1:24 h (Serious Dancers Dj Set @ Piraeus City St, 2026-10-03). 2 de 3 pasadas en el tramo alto, posicion media 0.57",
+   "evidencia": [
+    "trackid: D-Nox lo puso al 86% (2:59 de 3:27 h) de 'D-Nox Progressive House Extended Set Underhertz (General Roca, Argentina)' (2026-01-23), set de cierre/after -> tramo alto",
+    "trackid: otro DJ lo puso al 62% (0:52 de 1:24 h) de 'Serious Dancers Dj Set @ Piraeus City Street Party 2026' (2026-10-03), set de club/festival -> tramo alto_radio",
+    "trackid: otro DJ lo puso al 22% (0:14 de 1:07 h) de 'Quivver | Live from the Anjunakitchen' (2026-08-14), set de club/festival -> tramo bajo",
+    "research_tendencias_2026-11: score 8.7, 1 DJs de referencia (D-Nox)"
+   ],
+   "djs_pro": [
+    "D-Nox"
+   ],
+   "otros_pros": [],
+   "djs_arriba": [
+    "D-Nox"
+   ],
+   "n_pasadas_12m": 3,
+   "n_alto": 1,
+   "n_alto_radio": 1,
+   "n_bajo_o_warm": 1,
+   "share_alto": 0.67,
+   "pos_media": 0.57,
+   "primera_deteccion": "2026-01-23",
+   "reciente": false,
+   "novedad_ago_nov_2026": false,
+   "en_tendencias": true,
+   "origen": [
+    "tendencias"
+   ],
+   "score": 5.59
+  },
+  {
+   "artista": "Lloyd Barwood",
+   "titulo": "Nothing Like It Was",
+   "mix": null,
+   "sello": "Last Night On Earth",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-09-11",
+   "bpm": 125,
+   "key": "4A",
+   "fuente_bpm_key": "Muzpa (key convertida a Camelot)",
+   "muzpa_id": 9244637,
+   "muzpa_nombre": "Lloyd Barwood - Nothing Like It Was (Original Mix)",
+   "muzpa_bpm": 125,
+   "muzpa_key": "Fm",
+   "muzpa_key_camelot": "4A",
+   "en_biblioteca": false,
+   "content_id": null,
+   "arriba": "Hernan Cattaneo al 70% de 6:10 h ([2026] HERNAN CATTANEO B2B EDU IMBERNON, 2026-11-03). 1 de 2 pasadas en el tramo alto, posicion media 0.37",
+   "evidencia": [
+    "trackid: Hernan Cattaneo lo puso al 70% (4:20 de 6:10 h) de '[2026] HERNAN CATTANEO B2B EDU IMBERNON 6 Hours @ Fayer, Marina Beach Club, Valencia 17.10' (2026-11-03), set de cierre/after -> tramo alto",
+    "trackid: otro DJ lo puso al 3% (0:02 de 1:01 h) de 'DIALEKT RADIO #345' (2026-09-18), programa/radio -> tramo bajo",
+    "Muzpa: publicado 2026-09-11 en Last Night On Earth"
+   ],
+   "djs_pro": [
+    "Hernan Cattaneo"
+   ],
+   "otros_pros": [],
+   "djs_arriba": [
+    "Hernan Cattaneo"
+   ],
+   "n_pasadas_12m": 2,
+   "n_alto": 1,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 1,
+   "share_alto": 0.5,
+   "pos_media": 0.37,
+   "primera_deteccion": "2026-09-18",
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": false,
+   "origen": [
+    "sets_pros"
+   ],
+   "score": 5.57
+  },
+  {
+   "artista": "derderwandert",
+   "titulo": "Unrestrained",
+   "mix": null,
+   "sello": "Bedrock",
+   "genero_muzpa": "Melodic House/Techno",
+   "lanzamiento": "2026-02-20",
+   "bpm": 125,
+   "key": "10A",
+   "fuente_bpm_key": "Muzpa (key convertida a Camelot)",
+   "muzpa_id": 8699333,
+   "muzpa_nombre": "derderwandert - Unrestrained (Original Mix)",
+   "muzpa_bpm": 125,
+   "muzpa_key": "Bm",
+   "muzpa_key_camelot": "10A",
+   "en_biblioteca": false,
+   "content_id": null,
+   "arriba": "John Digweed al 93% de 4:05 h (John Digweed 4 Hours -Bedrock / Watt Eve, 2026-11-05). 4 de 4 pasadas en el tramo alto, posicion media 0.84",
+   "evidencia": [
+    "trackid: John Digweed lo puso al 93% (3:48 de 4:05 h) de 'John Digweed 4 Hours -Bedrock / Watt Events Het Sieraad, Amsterdam 29/11/2025 Multicam' (2026-11-05), set de cierre/after -> tramo alto",
+    "trackid: John Digweed lo puso al 81% (1:42 de 2:06 h) de 'John Digweed - Monumento Nacional a la Bandera, Rosario, Argentina Jan 30th 2026' (2026-08-12), set de club/festival -> tramo alto",
+    "trackid: John Digweed lo puso al 81% (1:41 de 2:05 h) de 'John Digweed - Monumento Nacional a la Bandera, Rosario, Argentina' (2026-08-12), set de club/festival -> tramo alto",
+    "trackid: John Digweed lo puso al 80% (1:41 de 2:06 h) de 'John Digweed Live at Monumento Nacional a la Bandera, Rosario' (2026-08-13), set de club/festival -> tramo alto"
+   ],
+   "djs_pro": [],
+   "otros_pros": [
+    "John Digweed"
+   ],
+   "djs_arriba": [
+    "John Digweed"
+   ],
+   "n_pasadas_12m": 4,
+   "n_alto": 4,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 1.0,
+   "pos_media": 0.84,
+   "primera_deteccion": "2026-08-12",
+   "reciente": false,
+   "novedad_ago_nov_2026": false,
+   "en_tendencias": false,
+   "origen": [
+    "sets_pros"
+   ],
+   "score": 5.55
+  },
+  {
+   "artista": "Hot Since 82",
+   "titulo": "Paper Walls",
+   "mix": null,
+   "sello": "Bedrock",
+   "genero_muzpa": "Melodic House/Techno",
+   "lanzamiento": "2026-02-06",
+   "bpm": 122,
+   "key": "11A",
+   "fuente_bpm_key": "Muzpa (key convertida a Camelot)",
+   "muzpa_id": 8665579,
+   "muzpa_nombre": "Hot Since 82 - Paper Walls (Original Mix)",
+   "muzpa_bpm": 122,
+   "muzpa_key": "F#m",
+   "muzpa_key_camelot": "11A",
+   "en_biblioteca": false,
+   "content_id": null,
+   "arriba": "John Digweed al 95% de 4:05 h (John Digweed 4 Hours -Bedrock / Watt Eve, 2026-11-05). 4 de 6 pasadas en el tramo alto, posicion media 0.67",
+   "evidencia": [
+    "trackid: John Digweed lo puso al 95% (3:52 de 4:05 h) de 'John Digweed 4 Hours -Bedrock / Watt Events Het Sieraad, Amsterdam 29/11/2025 Multicam' (2026-11-05), set de cierre/after -> tramo alto",
+    "trackid: John Digweed lo puso al 85% (1:47 de 2:05 h) de 'John Digweed - Monumento Nacional a la Bandera, Rosario, Argentina' (2026-08-12), set de club/festival -> tramo alto",
+    "trackid: John Digweed lo puso al 85% (1:47 de 2:06 h) de 'John Digweed Live at Monumento Nacional a la Bandera, Rosario' (2026-08-13), set de club/festival -> tramo alto",
+    "trackid: John Digweed lo puso al 85% (1:47 de 2:06 h) de 'John Digweed - Monumento Nacional a la Bandera, Rosario, Argentina Jan 30th 2026' (2026-08-12), set de club/festival -> tramo alto",
+    "trackid: Dave Seaman lo puso al 44% (0:27 de 1:01 h) de 'Selador Sessions 352 | Dave Seaman's Radio Therapy' (2026-02-05), programa/radio -> tramo medio",
+    "trackid: otro DJ lo puso al 6% (0:03 de 1:01 h) de 'Dory Badawi - Club Tasty - CT258' (2026-02-23), set de club/festival -> tramo bajo",
+    "research_tendencias_2026-11: score 8.4, 0 DJs de referencia ()"
+   ],
+   "djs_pro": [],
+   "otros_pros": [
+    "Dave Seaman",
+    "John Digweed"
+   ],
+   "djs_arriba": [
+    "John Digweed"
+   ],
+   "n_pasadas_12m": 6,
+   "n_alto": 4,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 1,
+   "share_alto": 0.67,
+   "pos_media": 0.67,
+   "primera_deteccion": "2026-02-05",
+   "reciente": false,
+   "novedad_ago_nov_2026": false,
+   "en_tendencias": true,
+   "origen": [
+    "sets_pros",
+    "tendencias"
+   ],
+   "score": 5.5
+  },
+  {
+   "artista": "Jelly For The Babies",
+   "titulo": "Unja",
+   "mix": "Greenage Remix",
+   "sello": "Warung Recordings",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-06-12",
+   "bpm": 121,
+   "key": "11A",
+   "fuente_bpm_key": "Muzpa (key convertida a Camelot)",
+   "muzpa_id": 9001867,
+   "muzpa_nombre": "Jelly For The Babies, flanerr - Unja (Greenage Remix)",
+   "muzpa_bpm": 121,
+   "muzpa_key": "F#m",
+   "muzpa_key_camelot": "11A",
+   "en_biblioteca": false,
+   "content_id": null,
+   "arriba": "Nicolas Rada b2b Marcelo Vasami al 93% de 7:38 h (Marcelo Vasami B2B Nicolas Rada at Lemur, 2026-10-29). 1 de 1 pasadas en el tramo alto, posicion media 0.93",
+   "evidencia": [
+    "trackid: Nicolas Rada b2b Marcelo Vasami lo puso al 93% (7:04 de 7:38 h) de 'Marcelo Vasami B2B Nicolas Rada at Lemuria Boat Party 2026' (2026-10-29), set de club/festival -> tramo alto"
+   ],
+   "djs_pro": [
+    "Nicolas Rada"
+   ],
+   "otros_pros": [
+    "Marcelo Vasami"
+   ],
+   "djs_arriba": [
+    "Nicolas Rada b2b Marcelo Vasami"
+   ],
+   "n_pasadas_12m": 1,
+   "n_alto": 1,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 1.0,
+   "pos_media": 0.93,
+   "primera_deteccion": "2026-10-29",
+   "reciente": true,
+   "novedad_ago_nov_2026": false,
+   "en_tendencias": false,
+   "origen": [
+    "sets_pros"
+   ],
+   "score": 5.5
+  },
+  {
+   "artista": "Dave Walker, Fordal",
+   "titulo": "Quantum Verse",
+   "mix": null,
+   "sello": "Forensic Records",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2025-10-21",
+   "bpm": 122,
+   "key": "4A",
+   "fuente_bpm_key": "Muzpa (key convertida a Camelot)",
+   "muzpa_id": 8395440,
+   "muzpa_nombre": "Dave Walker, Fordal - Quantum Verse (Original Mix)",
+   "muzpa_bpm": 122,
+   "muzpa_key": "Fm",
+   "muzpa_key_camelot": "4A",
+   "en_biblioteca": false,
+   "content_id": null,
+   "arriba": "Dave Seaman al 74% de 3:39 h (DAVE SEAMAN - Global Underground Cape To, 2025-11-03); Martin Fredes al 70% de 3:59 h (Martin Fredes live at La Biblioteca - Ex, 2026-02-10). 2 de 2 pasadas en el tramo alto, posicion media 0.72",
+   "evidencia": [
+    "trackid: Dave Seaman lo puso al 74% (2:42 de 3:39 h) de 'DAVE SEAMAN - Global Underground Cape Town '25 Anniversary mix (Live @ Halo)' (2025-11-03), set de club/festival -> tramo alto",
+    "trackid: Martin Fredes lo puso al 70% (2:46 de 3:59 h) de 'Martin Fredes live at La Biblioteca - Extended Set 19/12/2025' (2026-02-10), set de cierre/after -> tramo alto"
+   ],
+   "djs_pro": [],
+   "otros_pros": [
+    "Dave Seaman",
+    "Martin Fredes"
+   ],
+   "djs_arriba": [
+    "Dave Seaman",
+    "Martin Fredes"
+   ],
+   "n_pasadas_12m": 2,
+   "n_alto": 2,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 1.0,
+   "pos_media": 0.72,
+   "primera_deteccion": "2025-11-03",
+   "reciente": false,
+   "novedad_ago_nov_2026": false,
+   "en_tendencias": false,
+   "origen": [
+    "sets_pros"
+   ],
+   "score": 5.4
+  },
+  {
+   "artista": "Jamie Stevens, Meeting Molly",
+   "titulo": "Illusionist",
+   "mix": null,
+   "sello": "Mango Alley",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2025-09-04",
+   "bpm": 121,
+   "key": "10B",
+   "fuente_bpm_key": "Muzpa (key convertida a Camelot)",
+   "muzpa_id": 8256767,
+   "muzpa_nombre": "Jamie Stevens, Meeting Molly - Illusionist (Original Mix)",
+   "muzpa_bpm": 121,
+   "muzpa_key": "D",
+   "muzpa_key_camelot": "10B",
+   "en_biblioteca": false,
+   "content_id": null,
+   "arriba": "Guy J b2b Guy Mantzur al 78% de 1:54 h (GUY J B2B GUY MANTZUR | LOVELAND FESTIVA, 2026-11-06). 1 de 2 pasadas en el tramo alto, posicion media 0.67",
+   "evidencia": [
+    "trackid: Guy J b2b Guy Mantzur lo puso al 78% (1:28 de 1:54 h) de 'GUY J B2B GUY MANTZUR | LOVELAND FESTIVAL 2026' (2026-11-06), set de club/festival -> tramo alto",
+    "trackid: Nicolas Rada b2b Marcelo Vasami lo puso al 56% (4:26 de 7:55 h) de 'Marcelo Vasami B2B Nicolas Rada at Lemuria Boat Party 2025' (2025-11-19), set de club/festival -> tramo medio",
+    "research_tendencias_2026-11: score 9.5, 2 DJs de referencia (Guy J, Nicolas Rada)"
+   ],
+   "djs_pro": [
+    "Guy J",
+    "Nicolas Rada"
+   ],
+   "otros_pros": [
+    "Guy Mantzur",
+    "Marcelo Vasami"
+   ],
+   "djs_arriba": [
+    "Guy J b2b Guy Mantzur"
+   ],
+   "n_pasadas_12m": 2,
+   "n_alto": 1,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 0.5,
+   "pos_media": 0.67,
+   "primera_deteccion": "2025-11-19",
+   "reciente": false,
+   "novedad_ago_nov_2026": false,
+   "en_tendencias": true,
+   "origen": [
+    "sets_pros",
+    "tendencias"
+   ],
+   "score": 5.37
+  },
+  {
+   "artista": "Heard Right",
+   "titulo": "All Night Long",
+   "mix": null,
+   "sello": "Interstellar Recordings (Insomniac)",
+   "genero_muzpa": "Melodic House/Techno",
+   "lanzamiento": "2026-01-14",
+   "bpm": 124,
+   "key": "5A",
+   "fuente_bpm_key": "Muzpa (key convertida a Camelot)",
+   "muzpa_id": 8611830,
+   "muzpa_nombre": "Heard Right - All Night Long (Extended Mix)",
+   "muzpa_bpm": 124,
+   "muzpa_key": "Cm",
+   "muzpa_key_camelot": "5A",
+   "en_biblioteca": false,
+   "content_id": null,
+   "arriba": "D-Nox al 79% de 2:31 h (D-NOX Live @ Levels Brazil | Progressive, 2026-08-21). 2 de 2 pasadas en el tramo alto, posicion media 0.75",
+   "evidencia": [
+    "trackid: D-Nox lo puso al 79% (1:59 de 2:31 h) de 'D-NOX Live @ Levels Brazil | Progressive House & Melodic Techno' (2026-08-21), set de club/festival -> tramo alto",
+    "trackid: D-Nox lo puso al 72% (2:12 de 3:04 h) de 'D-Nox | Full 3-Hour Live Set @ Ephigenia São Paulo | Progressive House 2026' (2026-05-30), set de club/festival -> tramo alto"
+   ],
+   "djs_pro": [
+    "D-Nox"
+   ],
+   "otros_pros": [],
+   "djs_arriba": [
+    "D-Nox"
+   ],
+   "n_pasadas_12m": 2,
+   "n_alto": 2,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 1.0,
+   "pos_media": 0.75,
+   "primera_deteccion": "2026-05-30",
+   "reciente": false,
+   "novedad_ago_nov_2026": false,
+   "en_tendencias": false,
+   "origen": [
+    "sets_pros"
+   ],
+   "score": 5.16
+  },
+  {
+   "artista": "Zuccasam",
+   "titulo": "Inspo",
+   "mix": null,
+   "sello": "Plastic Fantastic Records",
+   "genero_muzpa": "Melodic House/Techno",
+   "lanzamiento": "2025-12-06",
+   "bpm": 125,
+   "key": "9A",
+   "fuente_bpm_key": "Muzpa (key convertida a Camelot)",
+   "muzpa_id": 8490962,
+   "muzpa_nombre": "Zuccasam - Inspo (Original Mix)",
+   "muzpa_bpm": 125,
+   "muzpa_key": "Em",
+   "muzpa_key_camelot": "9A",
+   "en_biblioteca": false,
+   "content_id": null,
+   "arriba": "Hernan Cattaneo al 79% de 3:01 h (Hernan Cattaneo: Live from Balance Croat, 2026-07-21). 2 de 2 pasadas en el tramo alto, posicion media 0.79",
+   "evidencia": [
+    "trackid: Hernan Cattaneo lo puso al 79% (2:23 de 3:01 h) de 'Hernan Cattaneo: Live from Balance Croatia 2025' (2026-07-21), set de club/festival -> tramo alto",
+    "trackid: Hernan Cattaneo lo puso al 79% (2:23 de 3:01 h) de 'Hernan Cattaneo: Live from Balance Croatia 2025' (2026-07-21), set de club/festival -> tramo alto"
+   ],
+   "djs_pro": [
+    "Hernan Cattaneo"
+   ],
+   "otros_pros": [],
+   "djs_arriba": [
+    "Hernan Cattaneo"
+   ],
+   "n_pasadas_12m": 2,
+   "n_alto": 2,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 1.0,
+   "pos_media": 0.79,
+   "primera_deteccion": "2026-07-21",
+   "reciente": false,
+   "novedad_ago_nov_2026": false,
+   "en_tendencias": false,
+   "origen": [
+    "sets_pros"
+   ],
+   "score": 5.16
+  },
+  {
+   "artista": "Robag Wruhme",
+   "titulo": "Ratibor Numida",
+   "mix": null,
+   "sello": "Cocoon Recordings",
+   "genero_muzpa": "Melodic House/Techno",
+   "lanzamiento": "2025-11-08",
+   "bpm": 126,
+   "key": "6A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "muzpa_id": 8412761,
+   "muzpa_nombre": "Robag Wruhme - Ratibor Numida (Original Mix)",
+   "muzpa_bpm": 126,
+   "muzpa_key": "Am",
+   "muzpa_key_camelot": "8A",
+   "en_biblioteca": true,
+   "content_id": "132140532",
+   "arriba": "D-Nox al 79% de 4:01 h (D-Nox Dj Set Dedge 25.01.2026, 2026-01-27); otro DJ al 95% de 2:41 h (JORGE MARTINS CLOSING SET @ WUITW FEBRUA, 2026-02-16). 3 de 4 pasadas en el tramo alto, posicion media 0.6",
+   "evidencia": [
+    "trackid: D-Nox lo puso al 79% (3:11 de 4:01 h) de 'D-Nox Dj Set Dedge 25.01.2026' (2026-01-27), set de club/festival -> tramo alto",
+    "trackid: otro DJ lo puso al 95% (2:33 de 2:41 h) de 'JORGE MARTINS CLOSING SET @ WUITW FEBRUARY 2026' (2026-02-16), set de cierre/after -> tramo alto",
+    "trackid: otro DJ lo puso al 61% (0:51 de 1:23 h) de 'PROGTECH7' (2026-02-12), set de club/festival -> tramo alto_radio",
+    "trackid: otro DJ lo puso al 3% (0:03 de 2:01 h) de 'Mira — Baan Bardo — Wonderfruit 2025' (2026-06-16), set de club/festival -> tramo bajo",
+    "research_tendencias_2026-11: score 11.4, 1 DJs de referencia (D-Nox)"
+   ],
+   "djs_pro": [
+    "D-Nox"
+   ],
+   "otros_pros": [],
+   "djs_arriba": [
+    "D-Nox"
+   ],
+   "n_pasadas_12m": 4,
+   "n_alto": 2,
+   "n_alto_radio": 1,
+   "n_bajo_o_warm": 1,
+   "share_alto": 0.75,
+   "pos_media": 0.6,
+   "primera_deteccion": "2026-01-27",
+   "reciente": false,
+   "novedad_ago_nov_2026": false,
+   "en_tendencias": true,
+   "origen": [
+    "tendencias"
+   ],
+   "score": 5.08
+  },
+  {
+   "artista": "Tantum",
+   "titulo": "Baires",
+   "mix": null,
+   "sello": "keep my letters",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2025-11-22",
+   "bpm": 122,
+   "key": "8B",
+   "fuente_bpm_key": "Muzpa (key convertida a Camelot)",
+   "muzpa_id": 8449439,
+   "muzpa_nombre": "Tantum - Baires (Original Mix)",
+   "muzpa_bpm": 122,
+   "muzpa_key": "C",
+   "muzpa_key_camelot": "8B",
+   "en_biblioteca": false,
+   "content_id": null,
+   "arriba": "Simon Vuarambon al 93% de 2:03 h (Simon Vuarambon B2B Tantum @ We Are Lost, 2025-12-12). 1 de 1 pasadas en el tramo alto, posicion media 0.93",
+   "evidencia": [
+    "trackid: Simon Vuarambon lo puso al 93% (1:55 de 2:03 h) de 'Simon Vuarambon B2B Tantum @ We Are Lost Festival 2025 | Buenos Aires' (2025-12-12), set de club/festival -> tramo alto",
+    "research_tendencias_2026-11: score 9.3, 2 DJs de referencia (Cendryma, Simon Vuarambon)"
+   ],
+   "djs_pro": [
+    "Simon Vuarambon"
+   ],
+   "otros_pros": [],
+   "djs_arriba": [
+    "Simon Vuarambon"
+   ],
+   "n_pasadas_12m": 1,
+   "n_alto": 1,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 1.0,
+   "pos_media": 0.93,
+   "primera_deteccion": "2025-12-12",
+   "reciente": false,
+   "novedad_ago_nov_2026": false,
+   "en_tendencias": true,
+   "origen": [
+    "tendencias"
+   ],
+   "score": 5.06
+  },
+  {
+   "artista": "Yahel",
+   "titulo": "For the People",
+   "mix": "Sasi Remix",
+   "sello": "Shamanic Tales",
+   "genero_muzpa": "Melodic House/Techno",
+   "lanzamiento": "2026-05-14",
+   "bpm": 124,
+   "key": "8A",
+   "fuente_bpm_key": "Muzpa (key convertida a Camelot)",
+   "muzpa_id": 8918176,
+   "muzpa_nombre": "Yahel, I.Zen - For the People (Sasi Remix)",
+   "muzpa_bpm": 124,
+   "muzpa_key": "Am",
+   "muzpa_key_camelot": "8A",
+   "en_biblioteca": false,
+   "content_id": null,
+   "arriba": "D-Nox al 72% de 2:19 h (D-Nox at Crochestra Sao Paulo, 2026-10-20). 1 de 1 pasadas en el tramo alto, posicion media 0.72",
+   "evidencia": [
+    "trackid: D-Nox lo puso al 72% (1:40 de 2:19 h) de 'D-Nox at Crochestra Sao Paulo' (2026-10-20), set de club/festival -> tramo alto"
+   ],
+   "djs_pro": [
+    "D-Nox"
+   ],
+   "otros_pros": [],
+   "djs_arriba": [
+    "D-Nox"
+   ],
+   "n_pasadas_12m": 1,
+   "n_alto": 1,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 1.0,
+   "pos_media": 0.72,
+   "primera_deteccion": "2026-10-20",
+   "reciente": true,
+   "novedad_ago_nov_2026": false,
+   "en_tendencias": false,
+   "origen": [
+    "sets_pros"
+   ],
+   "score": 4.67
+  },
+  {
+   "artista": "Alan Dixon",
+   "titulo": "Gravity",
+   "mix": null,
+   "sello": "Armada Music",
+   "genero_muzpa": "Melodic House/Techno",
+   "lanzamiento": "2026-04-19",
+   "bpm": 123,
+   "key": "5A",
+   "fuente_bpm_key": "Muzpa (key convertida a Camelot)",
+   "muzpa_id": 8883771,
+   "muzpa_nombre": "Alan Dixon, Mojave Grey - Gravity (Extended Mix)",
+   "muzpa_bpm": 123,
+   "muzpa_key": "Cm",
+   "muzpa_key_camelot": "5A",
+   "en_biblioteca": false,
+   "content_id": null,
+   "arriba": "Nicolas Rada b2b Marcelo Vasami al 70% de 7:38 h (Marcelo Vasami B2B Nicolas Rada at Lemur, 2026-10-29). 1 de 1 pasadas en el tramo alto, posicion media 0.7",
+   "evidencia": [
+    "trackid: Nicolas Rada b2b Marcelo Vasami lo puso al 70% (5:22 de 7:38 h) de 'Marcelo Vasami B2B Nicolas Rada at Lemuria Boat Party 2026' (2026-10-29), set de club/festival -> tramo alto"
+   ],
+   "djs_pro": [
+    "Nicolas Rada"
+   ],
+   "otros_pros": [
+    "Marcelo Vasami"
+   ],
+   "djs_arriba": [
+    "Nicolas Rada b2b Marcelo Vasami"
+   ],
+   "n_pasadas_12m": 1,
+   "n_alto": 1,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 1.0,
+   "pos_media": 0.7,
+   "primera_deteccion": "2026-10-29",
+   "reciente": true,
+   "novedad_ago_nov_2026": false,
+   "en_tendencias": false,
+   "origen": [
+    "sets_pros"
+   ],
+   "score": 4.67
+  },
+  {
+   "artista": "Dilby",
+   "titulo": "Girl on Fire",
+   "mix": null,
+   "sello": "Hollystone Records",
+   "genero_muzpa": "Melodic House/Techno",
+   "lanzamiento": "2026-05-04",
+   "bpm": 123,
+   "key": "8B",
+   "fuente_bpm_key": "Muzpa (key convertida a Camelot)",
+   "muzpa_id": 8965407,
+   "muzpa_nombre": "Dilby, Martin Ka - Girl on Fire (Extended Mix)",
+   "muzpa_bpm": 123,
+   "muzpa_key": "C",
+   "muzpa_key_camelot": "8B",
+   "en_biblioteca": false,
+   "content_id": null,
+   "arriba": "Nicolas Rada b2b Marcelo Vasami al 71% de 7:38 h (Marcelo Vasami B2B Nicolas Rada at Lemur, 2026-10-29). 1 de 1 pasadas en el tramo alto, posicion media 0.71",
+   "evidencia": [
+    "trackid: Nicolas Rada b2b Marcelo Vasami lo puso al 71% (5:26 de 7:38 h) de 'Marcelo Vasami B2B Nicolas Rada at Lemuria Boat Party 2026' (2026-10-29), set de club/festival -> tramo alto"
+   ],
+   "djs_pro": [
+    "Nicolas Rada"
+   ],
+   "otros_pros": [
+    "Marcelo Vasami"
+   ],
+   "djs_arriba": [
+    "Nicolas Rada b2b Marcelo Vasami"
+   ],
+   "n_pasadas_12m": 1,
+   "n_alto": 1,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 1.0,
+   "pos_media": 0.71,
+   "primera_deteccion": "2026-10-29",
+   "reciente": true,
+   "novedad_ago_nov_2026": false,
+   "en_tendencias": false,
+   "origen": [
+    "sets_pros"
+   ],
+   "score": 4.67
+  },
+  {
+   "artista": "UOAK",
+   "titulo": "Catch & Release",
+   "mix": "Bren Lock Extended Remix",
+   "sello": "Sekora",
+   "genero_muzpa": "Melodic House/Techno",
+   "lanzamiento": "2026-07-25",
+   "bpm": 122,
+   "key": "1A",
+   "fuente_bpm_key": "Muzpa (key convertida a Camelot)",
+   "muzpa_id": 9123352,
+   "muzpa_nombre": "UOAK, Can Aydin - Catch & Release (Bren Lock Extended Remix)",
+   "muzpa_bpm": 122,
+   "muzpa_key": "Abm",
+   "muzpa_key_camelot": "1A",
+   "en_biblioteca": false,
+   "content_id": null,
+   "arriba": "Nicolas Rada b2b Marcelo Vasami al 96% de 7:38 h (Marcelo Vasami B2B Nicolas Rada at Lemur, 2026-10-29). 1 de 1 pasadas en el tramo alto, posicion media 0.96",
+   "evidencia": [
+    "trackid: Nicolas Rada b2b Marcelo Vasami lo puso al 96% (7:18 de 7:38 h) de 'Marcelo Vasami B2B Nicolas Rada at Lemuria Boat Party 2026' (2026-10-29), set de club/festival -> tramo alto"
+   ],
+   "djs_pro": [
+    "Nicolas Rada"
+   ],
+   "otros_pros": [
+    "Marcelo Vasami"
+   ],
+   "djs_arriba": [
+    "Nicolas Rada b2b Marcelo Vasami"
+   ],
+   "n_pasadas_12m": 1,
+   "n_alto": 1,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 1.0,
+   "pos_media": 0.96,
+   "primera_deteccion": "2026-10-29",
+   "reciente": true,
+   "novedad_ago_nov_2026": false,
+   "en_tendencias": false,
+   "origen": [
+    "sets_pros"
+   ],
+   "score": 4.67
+  },
+  {
+   "artista": "Simon Vuarambon",
+   "titulo": "Diafana",
+   "mix": null,
+   "sello": "Moments.",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2025-11-08",
+   "bpm": 121,
+   "key": "10A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "muzpa_id": 8416270,
+   "muzpa_nombre": "Simon Vuarambon - Diafana (Original Mix)",
+   "muzpa_bpm": 121,
+   "muzpa_key": "Bm",
+   "muzpa_key_camelot": "10A",
+   "en_biblioteca": true,
+   "content_id": "75629027",
+   "arriba": "Simon Vuarambon al 82% de 2:03 h (Simon Vuarambon B2B Tantum @ We Are Lost, 2025-12-12). 2 de 4 pasadas en el tramo alto, posicion media 0.59",
+   "evidencia": [
+    "trackid: Simon Vuarambon lo puso al 82% (1:41 de 2:03 h) de 'Simon Vuarambon B2B Tantum @ We Are Lost Festival 2025 | Buenos Aires' (2025-12-12), set de club/festival -> tramo alto",
+    "trackid: Simon Vuarambon lo puso al 80% (3:13 de 4:01 h) de 'Simon Vuarambon | Live at Dahaus, Palacio Alsina, Córdoba (Argentina)' (2026-03-05), set de club/festival -> tramo alto",
+    "trackid: Guy Mantzur lo puso al 30% (0:36 de 1:59 h) de 'Guy Mantzur: Live from Balance Croatia 2025' (2025-12-28), set de club/festival -> tramo bajo",
+    "trackid: otro DJ lo puso al 45% (0:48 de 1:47 h) de 'ONE-107  | Marcus Schmahl' (2026-06-16), set de club/festival -> tramo medio"
+   ],
+   "djs_pro": [
+    "Simon Vuarambon"
+   ],
+   "otros_pros": [
+    "Guy Mantzur"
+   ],
+   "djs_arriba": [
+    "Simon Vuarambon"
+   ],
+   "n_pasadas_12m": 4,
+   "n_alto": 2,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 1,
+   "share_alto": 0.5,
+   "pos_media": 0.59,
+   "primera_deteccion": "2025-12-12",
+   "reciente": false,
+   "novedad_ago_nov_2026": false,
+   "en_tendencias": false,
+   "origen": [
+    "sets_pros"
+   ],
+   "score": 4.43
+  },
+  {
+   "artista": "Ruben Karapetyan",
+   "titulo": "State of Progression",
+   "mix": "Dilby Extended Remix",
+   "sello": "UV",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-06-06",
+   "bpm": 125,
+   "key": "1B",
+   "fuente_bpm_key": "Muzpa (key convertida a Camelot)",
+   "muzpa_id": 8982830,
+   "muzpa_nombre": "Ruben Karapetyan - State of Progression (Dilby Extended Remix)",
+   "muzpa_bpm": 125,
+   "muzpa_key": "B",
+   "muzpa_key_camelot": "1B",
+   "en_biblioteca": false,
+   "content_id": null,
+   "arriba": "Hernan Cattaneo al 84% de 2:59 h (Hernan Cattaneo  Live Set | C.R.A.F.T. B, 2026-08-21); otro DJ al 69% de 2:00 h (Braxton | Live at Anjunadeep Exploration, 2026-08-03). 2 de 5 pasadas en el tramo alto, posicion media 0.45",
+   "evidencia": [
+    "trackid: Hernan Cattaneo lo puso al 84% (2:30 de 2:59 h) de 'Hernan Cattaneo  Live Set | C.R.A.F.T. Boat Party | Ibiza Global Radio' (2026-08-21), programa/radio -> tramo alto_radio",
+    "trackid: Hernan Cattaneo lo puso al 23% (1:26 de 6:10 h) de '[2026] HERNAN CATTANEO B2B EDU IMBERNON 6 Hours @ Fayer, Marina Beach Club, Valencia 17.10' (2026-11-03), set de cierre/after -> tramo medio",
+    "trackid: Hernan Cattaneo lo puso al 1% (0:01 de 1:14 h) de 'HERNAN CATTANEO x DISTRIKT SOUTH | Copenhagen 2026' (2026-08-28), set de club/festival -> tramo bajo",
+    "trackid: otro DJ lo puso al 69% (1:23 de 2:00 h) de 'Braxton | Live at Anjunadeep Explorations 2026' (2026-08-03), set de club/festival -> tramo alto",
+    "trackid: otro DJ lo puso al 50% (0:53 de 1:47 h) de 'ONE-107  | Marcus Schmahl' (2026-06-16), set de club/festival -> tramo medio",
+    "research_tendencias_2026-11: score 11.5, 1 DJs de referencia (Hernan Cattaneo)"
+   ],
+   "djs_pro": [
+    "Hernan Cattaneo"
+   ],
+   "otros_pros": [],
+   "djs_arriba": [
+    "Hernan Cattaneo"
+   ],
+   "n_pasadas_12m": 5,
+   "n_alto": 1,
+   "n_alto_radio": 1,
+   "n_bajo_o_warm": 1,
+   "share_alto": 0.4,
+   "pos_media": 0.45,
+   "primera_deteccion": "2026-06-16",
+   "reciente": false,
+   "novedad_ago_nov_2026": false,
+   "en_tendencias": true,
+   "origen": [
+    "tendencias"
+   ],
+   "score": 4.34
+  },
+  {
+   "artista": "QuiQui, Thom Rich",
+   "titulo": "Victorious",
+   "mix": "Gai Barone Extended Remix",
+   "sello": "Polyptych Bundles",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-08-01",
+   "bpm": 123,
+   "key": "4A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "muzpa_id": 9139848,
+   "muzpa_nombre": "QuiQui, Thom Rich - Victorious (Gai Barone Extended Remix)",
+   "muzpa_bpm": 122,
+   "muzpa_key": "Fm",
+   "muzpa_key_camelot": "4A",
+   "en_biblioteca": true,
+   "content_id": "20688664",
+   "arriba": "otro DJ al 57% de 8:10 h (Résidence 010 - Hicky & Kalo @ Stereo Mo, 2026-04-21). 2 de 2 pasadas en el tramo alto, posicion media 0.76",
+   "evidencia": [
+    "trackid: otro DJ lo puso al 57% (4:42 de 8:10 h) de 'Résidence 010 - Hicky & Kalo @ Stereo Montreal (All Night Long, 18 April 2026)' (2026-04-21), set de cierre/after -> tramo alto",
+    "trackid: otro DJ lo puso al 95% (1:08 de 1:12 h) de 'Zenebona Podcast 091 - Paul Galbur' (2026-09-14), programa/radio -> tramo alto_radio",
+    "Muzpa: publicado 2026-08-01 en Polyptych Bundles"
+   ],
+   "djs_pro": [],
+   "otros_pros": [],
+   "djs_arriba": [],
+   "n_pasadas_12m": 2,
+   "n_alto": 1,
+   "n_alto_radio": 1,
+   "n_bajo_o_warm": 0,
+   "share_alto": 1.0,
+   "pos_media": 0.76,
+   "primera_deteccion": "2026-04-21",
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": false,
+   "origen": [
+    "radar_muzpa"
+   ],
+   "score": 4.22
+  },
+  {
+   "artista": "Applescal",
+   "titulo": "Turned",
+   "mix": null,
+   "sello": "Flores",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-05-28",
+   "bpm": 126,
+   "key": "6A",
+   "fuente_bpm_key": "Muzpa (key convertida a Camelot)",
+   "muzpa_id": 8955491,
+   "muzpa_nombre": "Applescal - Turned (Original Mix)",
+   "muzpa_bpm": 126,
+   "muzpa_key": "Gm",
+   "muzpa_key_camelot": "6A",
+   "en_biblioteca": false,
+   "content_id": null,
+   "arriba": "Nicolas Rada b2b Marcelo Vasami al 77% de 7:38 h (Marcelo Vasami B2B Nicolas Rada at Lemur, 2026-10-29). 1 de 2 pasadas en el tramo alto, posicion media 0.68",
+   "evidencia": [
+    "trackid: Nicolas Rada b2b Marcelo Vasami lo puso al 77% (5:52 de 7:38 h) de 'Marcelo Vasami B2B Nicolas Rada at Lemuria Boat Party 2026' (2026-10-29), set de club/festival -> tramo alto",
+    "trackid: otro DJ lo puso al 58% (1:14 de 2:07 h) de 'FIRST CUT SEPTEMBER  2026' (2026-09-27), set de club/festival -> tramo medio"
+   ],
+   "djs_pro": [
+    "Nicolas Rada"
+   ],
+   "otros_pros": [
+    "Marcelo Vasami"
+   ],
+   "djs_arriba": [
+    "Nicolas Rada b2b Marcelo Vasami"
+   ],
+   "n_pasadas_12m": 2,
+   "n_alto": 1,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 0.5,
+   "pos_media": 0.68,
+   "primera_deteccion": "2026-09-27",
+   "reciente": true,
+   "novedad_ago_nov_2026": false,
+   "en_tendencias": false,
+   "origen": [
+    "sets_pros"
+   ],
+   "score": 4.2
+  },
+  {
+   "artista": "YOTTO",
+   "titulo": "Come Back Baby",
+   "mix": null,
+   "sello": "Odd One Out",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-04-09",
+   "bpm": 125,
+   "key": "9A",
+   "fuente_bpm_key": "Muzpa (key convertida a Camelot)",
+   "muzpa_id": 8827496,
+   "muzpa_nombre": "YOTTO - Come Back Baby (Extended Mix)",
+   "muzpa_bpm": 125,
+   "muzpa_key": "Em",
+   "muzpa_key_camelot": "9A",
+   "en_biblioteca": false,
+   "content_id": null,
+   "arriba": "D-Nox al 95% de 3:08 h (D-Nox Set at We Shine 2026, Brazil [4K P, 2026-11-08). 1 de 2 pasadas en el tramo alto, posicion media 0.54",
+   "evidencia": [
+    "trackid: D-Nox lo puso al 95% (2:58 de 3:08 h) de 'D-Nox Set at We Shine 2026, Brazil [4K Progressive House & Techno] #dnox' (2026-11-08), set de club/festival -> tramo alto",
+    "trackid: D-Nox lo puso al 14% (0:17 de 2:00 h) de 'DNOX @ BALANCE Festival Croatia 2026' (2026-08-21), set de club/festival -> tramo bajo"
+   ],
+   "djs_pro": [
+    "D-Nox"
+   ],
+   "otros_pros": [],
+   "djs_arriba": [
+    "D-Nox"
+   ],
+   "n_pasadas_12m": 2,
+   "n_alto": 1,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 1,
+   "share_alto": 0.5,
+   "pos_media": 0.54,
+   "primera_deteccion": "2026-08-21",
+   "reciente": false,
+   "novedad_ago_nov_2026": false,
+   "en_tendencias": false,
+   "origen": [
+    "sets_pros"
+   ],
+   "score": 4.1
+  },
+  {
+   "artista": "K Loveski, Ewan Rill",
+   "titulo": "Creations",
+   "mix": null,
+   "sello": "WARPP",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-09-30",
+   "bpm": 123,
+   "key": "7B",
+   "fuente_bpm_key": "Muzpa (key convertida a Camelot)",
+   "muzpa_id": 9284664,
+   "muzpa_nombre": "K Loveski, Ewan Rill - Creations (Original Mix)",
+   "muzpa_bpm": 123,
+   "muzpa_key": "F",
+   "muzpa_key_camelot": "7B",
+   "en_biblioteca": false,
+   "content_id": null,
+   "arriba": "otro DJ al 70% de 1:04 h (LOST MIRACLE RADIO 097, 2026-09-01). 2 de 2 pasadas en el tramo alto, posicion media 0.83",
+   "evidencia": [
+    "trackid: otro DJ lo puso al 70% (0:44 de 1:04 h) de 'LOST MIRACLE RADIO 097' (2026-09-01), programa/radio -> tramo alto_radio",
+    "trackid: otro DJ lo puso al 95% (0:57 de 0:59 h) de 'Manual Movement May 2026: K Loveski' (2026-05-13), set de club/festival -> tramo alto_radio",
+    "Muzpa: publicado 2026-09-30 en WARPP"
+   ],
+   "djs_pro": [],
+   "otros_pros": [],
+   "djs_arriba": [],
+   "n_pasadas_12m": 2,
+   "n_alto": 0,
+   "n_alto_radio": 2,
+   "n_bajo_o_warm": 0,
+   "share_alto": 1.0,
+   "pos_media": 0.83,
+   "primera_deteccion": "2026-05-13",
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": false,
+   "origen": [
+    "radar_muzpa"
+   ],
+   "score": 3.7
+  },
+  {
+   "artista": "Jamie Stevens",
+   "titulo": "Endgame",
+   "mix": null,
+   "sello": "Bedrock",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-01-09",
+   "bpm": 124,
+   "key": "7A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "muzpa_id": 8596315,
+   "muzpa_nombre": "Jamie Stevens - Endgame (Original Mix)",
+   "muzpa_bpm": 124,
+   "muzpa_key": "Dm",
+   "muzpa_key_camelot": "7A",
+   "en_biblioteca": true,
+   "content_id": "44457847",
+   "arriba": "John Digweed al 31% de 4:05 h (John Digweed 4 Hours -Bedrock / Watt Eve, 2026-11-05); otro DJ al 74% de 2:00 h (Hausmore - The Dance Haus: EP3, 2026-03-10). 2 de 4 pasadas en el tramo alto, posicion media 0.42",
+   "evidencia": [
+    "trackid: John Digweed lo puso al 31% (1:17 de 4:05 h) de 'John Digweed 4 Hours -Bedrock / Watt Events Het Sieraad, Amsterdam 29/11/2025 Multicam' (2026-11-05), set de cierre/after -> tramo alto",
+    "trackid: otro DJ lo puso al 74% (1:29 de 2:00 h) de 'Hausmore - The Dance Haus: EP3' (2026-03-10), programa/radio -> tramo alto_radio",
+    "trackid: otro DJ lo puso al 36% (0:21 de 1:00 h) de 'Raw'Cast - 20' (2026-02-09), set de club/festival -> tramo medio",
+    "trackid: otro DJ lo puso al 26% (0:31 de 2:00 h) de 'OOMPH with Change Horizon (Ep11)' (2026-03-12), programa/radio -> tramo bajo"
+   ],
+   "djs_pro": [],
+   "otros_pros": [
+    "John Digweed"
+   ],
+   "djs_arriba": [
+    "John Digweed"
+   ],
+   "n_pasadas_12m": 4,
+   "n_alto": 1,
+   "n_alto_radio": 1,
+   "n_bajo_o_warm": 1,
+   "share_alto": 0.5,
+   "pos_media": 0.42,
+   "primera_deteccion": "2026-02-09",
+   "reciente": false,
+   "novedad_ago_nov_2026": false,
+   "en_tendencias": false,
+   "origen": [
+    "sets_pros"
+   ],
+   "score": 3.48
+  },
+  {
+   "artista": "Zankee Gulati",
+   "titulo": "Arakeen",
+   "mix": "Mike Griego Remix",
+   "sello": "Sudbeat Music",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-06-13",
+   "bpm": 124,
+   "key": "9A",
+   "fuente_bpm_key": "Muzpa (key convertida a Camelot)",
+   "muzpa_id": 9002413,
+   "muzpa_nombre": "Mike Griego, Zankee Gulati - Arakeen (Mike Griego Remix)",
+   "muzpa_bpm": 124,
+   "muzpa_key": "Em",
+   "muzpa_key_camelot": "9A",
+   "en_biblioteca": false,
+   "content_id": null,
+   "arriba": "Hernan Cattaneo al 76% de 7:31 h (Hernán Cattaneo SUNSETSTRIP Day 2 | 12/4, 2026-04-13). 1 de 2 pasadas en el tramo alto, posicion media 0.62",
+   "evidencia": [
+    "trackid: Hernan Cattaneo lo puso al 76% (5:44 de 7:31 h) de 'Hernán Cattaneo SUNSETSTRIP Day 2 | 12/4-2026 | Buenos Aires | Tracklist' (2026-04-13), set de club/festival -> tramo alto",
+    "trackid: otro DJ lo puso al 49% (1:39 de 3:24 h) de 'Live in Manchester for YTYKM // July 2026' (2026-07-27), set de club/festival -> tramo medio"
+   ],
+   "djs_pro": [
+    "Hernan Cattaneo"
+   ],
+   "otros_pros": [],
+   "djs_arriba": [
+    "Hernan Cattaneo"
+   ],
+   "n_pasadas_12m": 2,
+   "n_alto": 1,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 0.5,
+   "pos_media": 0.62,
+   "primera_deteccion": "2026-04-13",
+   "reciente": false,
+   "novedad_ago_nov_2026": false,
+   "en_tendencias": false,
+   "origen": [
+    "sets_pros"
+   ],
+   "score": 3.2
+  },
+  {
+   "artista": "Kamilo Sanclemente, Jossem",
+   "titulo": "Inner Motion",
+   "mix": null,
+   "sello": "FGComps",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-10-01",
+   "bpm": 123,
+   "key": "6A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "muzpa_id": 9289097,
+   "muzpa_nombre": "Kamilo Sanclemente, Jossem - Inner Motion (Original Mix)",
+   "muzpa_bpm": 123,
+   "muzpa_key": "Cm",
+   "muzpa_key_camelot": "5A",
+   "en_biblioteca": true,
+   "content_id": "205464452",
+   "arriba": "novedad sin detecciones todavia; entra por el artista: kamilosanclemente tiene 19 pasadas de pros en tramo alto en 12 meses",
+   "evidencia": [
+    "Muzpa: publicado 2026-10-01 en FGComps"
+   ],
+   "djs_pro": [],
+   "otros_pros": [],
+   "djs_arriba": [],
+   "n_pasadas_12m": 0,
+   "n_alto": 0,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 0.0,
+   "pos_media": null,
+   "primera_deteccion": null,
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": false,
+   "origen": [
+    "radar_muzpa"
+   ],
+   "score": 2.9
+  },
+  {
+   "artista": "Kamilo Sanclemente",
+   "titulo": "Get Down",
+   "mix": null,
+   "sello": "FGComps",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-11-14",
+   "bpm": 123,
+   "key": "5A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "muzpa_id": 9382085,
+   "muzpa_nombre": "Kamilo Sanclemente - Get Down (Original Mix)",
+   "muzpa_bpm": 123,
+   "muzpa_key": "Cm",
+   "muzpa_key_camelot": "5A",
+   "en_biblioteca": true,
+   "content_id": "174069173",
+   "arriba": "novedad sin detecciones todavia; entra por el artista: kamilosanclemente tiene 19 pasadas de pros en tramo alto en 12 meses",
+   "evidencia": [
+    "Muzpa: publicado 2026-11-14 en FGComps"
+   ],
+   "djs_pro": [],
+   "otros_pros": [],
+   "djs_arriba": [],
+   "n_pasadas_12m": 0,
+   "n_alto": 0,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 0.0,
+   "pos_media": null,
+   "primera_deteccion": null,
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": false,
+   "origen": [
+    "radar_muzpa"
+   ],
+   "score": 2.9
+  },
+  {
+   "artista": "Kamilo Sanclemente",
+   "titulo": "The Background",
+   "mix": null,
+   "sello": "Freegrant Music",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-10-23",
+   "bpm": 124,
+   "key": "6A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "muzpa_id": 9335626,
+   "muzpa_nombre": "Kamilo Sanclemente - The Background (Original Mix)",
+   "muzpa_bpm": 124,
+   "muzpa_key": "Gm",
+   "muzpa_key_camelot": "6A",
+   "en_biblioteca": true,
+   "content_id": "30559768",
+   "arriba": "novedad sin detecciones todavia; entra por el artista: kamilosanclemente tiene 19 pasadas de pros en tramo alto en 12 meses",
+   "evidencia": [
+    "Muzpa: publicado 2026-10-23 en Freegrant Music"
+   ],
+   "djs_pro": [],
+   "otros_pros": [],
+   "djs_arriba": [],
+   "n_pasadas_12m": 0,
+   "n_alto": 0,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 0.0,
+   "pos_media": null,
+   "primera_deteccion": null,
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": false,
+   "origen": [
+    "radar_muzpa"
+   ],
+   "score": 2.9
+  },
+  {
+   "artista": "Kamilo Sanclemente",
+   "titulo": "Jupiter Code",
+   "mix": null,
+   "sello": "Tronic",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-09-23",
+   "bpm": 123,
+   "key": "8A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "muzpa_id": 9267892,
+   "muzpa_nombre": "Kamilo Sanclemente - Jupiter Code (Original Mix)",
+   "muzpa_bpm": 123,
+   "muzpa_key": "Am",
+   "muzpa_key_camelot": "8A",
+   "en_biblioteca": true,
+   "content_id": "208917745",
+   "arriba": "novedad sin detecciones todavia; entra por el artista: kamilosanclemente tiene 19 pasadas de pros en tramo alto en 12 meses",
+   "evidencia": [
+    "Muzpa: publicado 2026-09-23 en Tronic"
+   ],
+   "djs_pro": [],
+   "otros_pros": [],
+   "djs_arriba": [],
+   "n_pasadas_12m": 0,
+   "n_alto": 0,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 0.0,
+   "pos_media": null,
+   "primera_deteccion": null,
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": false,
+   "origen": [
+    "radar_muzpa"
+   ],
+   "score": 2.9
+  },
+  {
+   "artista": "Kamilo Sanclemente",
+   "titulo": "Intense Delirium",
+   "mix": null,
+   "sello": "Future Romance",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-09-06",
+   "bpm": 123,
+   "key": "7A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "muzpa_id": 9230577,
+   "muzpa_nombre": "Kamilo Sanclemente - Intense Delirium (Original Mix)",
+   "muzpa_bpm": 123,
+   "muzpa_key": "D",
+   "muzpa_key_camelot": "10B",
+   "en_biblioteca": true,
+   "content_id": "248902437",
+   "arriba": "novedad sin detecciones todavia; entra por el artista: kamilosanclemente tiene 19 pasadas de pros en tramo alto en 12 meses",
+   "evidencia": [
+    "Muzpa: publicado 2026-09-06 en Future Romance"
+   ],
+   "djs_pro": [],
+   "otros_pros": [],
+   "djs_arriba": [],
+   "n_pasadas_12m": 0,
+   "n_alto": 0,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 0.0,
+   "pos_media": null,
+   "primera_deteccion": null,
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": false,
+   "origen": [
+    "radar_muzpa"
+   ],
+   "score": 2.9
+  },
+  {
+   "artista": "Kamilo Sanclemente",
+   "titulo": "Canon",
+   "mix": null,
+   "sello": "Tronic",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-08-14",
+   "bpm": 123,
+   "key": "9B",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "muzpa_id": 9170903,
+   "muzpa_nombre": "Kamilo Sanclemente - Canon (Original Mix)",
+   "muzpa_bpm": 123,
+   "muzpa_key": "Gm",
+   "muzpa_key_camelot": "6A",
+   "en_biblioteca": true,
+   "content_id": "250153001",
+   "arriba": "novedad sin detecciones todavia; entra por el artista: kamilosanclemente tiene 19 pasadas de pros en tramo alto en 12 meses",
+   "evidencia": [
+    "Muzpa: publicado 2026-08-14 en Tronic"
+   ],
+   "djs_pro": [],
+   "otros_pros": [],
+   "djs_arriba": [],
+   "n_pasadas_12m": 0,
+   "n_alto": 0,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 0.0,
+   "pos_media": null,
+   "primera_deteccion": null,
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": false,
+   "origen": [
+    "radar_muzpa"
+   ],
+   "score": 2.9
+  },
+  {
+   "artista": "D-Nox, Andre Moret",
+   "titulo": "Control",
+   "mix": null,
+   "sello": "Global Underground",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-08-23",
+   "bpm": 125,
+   "key": "9A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "muzpa_id": 9192574,
+   "muzpa_nombre": "D-Nox, Andre Moret - Control (Extended Mix)",
+   "muzpa_bpm": 125,
+   "muzpa_key": "Em",
+   "muzpa_key_camelot": "9A",
+   "en_biblioteca": true,
+   "content_id": "146440255",
+   "arriba": "novedad sin detecciones todavia; entra por el artista: dnox, andremoret tiene 15 pasadas de pros en tramo alto en 12 meses",
+   "evidencia": [
+    "Muzpa: publicado 2026-08-23 en Global Underground"
+   ],
+   "djs_pro": [],
+   "otros_pros": [],
+   "djs_arriba": [],
+   "n_pasadas_12m": 0,
+   "n_alto": 0,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 0.0,
+   "pos_media": null,
+   "primera_deteccion": null,
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": false,
+   "origen": [
+    "radar_muzpa"
+   ],
+   "score": 2.5
+  },
+  {
+   "artista": "D-Nox, M.O.S.",
+   "titulo": "Follow the Stars",
+   "mix": null,
+   "sello": "Sprout",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-09-11",
+   "bpm": 123,
+   "key": "9A",
+   "fuente_bpm_key": "Muzpa (key convertida a Camelot)",
+   "muzpa_id": 9244041,
+   "muzpa_nombre": "D-Nox, M.O.S. - Follow the Stars (Extended Mix)",
+   "muzpa_bpm": 123,
+   "muzpa_key": "Em",
+   "muzpa_key_camelot": "9A",
+   "en_biblioteca": false,
+   "content_id": null,
+   "arriba": "novedad sin detecciones todavia; entra por el artista: dnox, mos tiene 15 pasadas de pros en tramo alto en 12 meses",
+   "evidencia": [
+    "Muzpa: publicado 2026-09-11 en Sprout"
+   ],
+   "djs_pro": [],
+   "otros_pros": [],
+   "djs_arriba": [],
+   "n_pasadas_12m": 0,
+   "n_alto": 0,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 0.0,
+   "pos_media": null,
+   "primera_deteccion": null,
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": false,
+   "origen": [
+    "radar_muzpa"
+   ],
+   "score": 2.5
+  },
+  {
+   "artista": "Jamie Stevens, Christian Smith",
+   "titulo": "Hivemind",
+   "mix": null,
+   "sello": "Global Underground",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-10-07",
+   "bpm": 124,
+   "key": "6A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "muzpa_id": 9298006,
+   "muzpa_nombre": "Jamie Stevens, Christian Smith - Hivemind (Extended Mix)",
+   "muzpa_bpm": 124,
+   "muzpa_key": "Gm",
+   "muzpa_key_camelot": "6A",
+   "en_biblioteca": true,
+   "content_id": "177605121",
+   "arriba": "novedad sin detecciones todavia; entra por el artista: jamiestevens, christiansmith tiene 11 pasadas de pros en tramo alto en 12 meses",
+   "evidencia": [
+    "Muzpa: publicado 2026-10-07 en Global Underground"
+   ],
+   "djs_pro": [],
+   "otros_pros": [],
+   "djs_arriba": [],
+   "n_pasadas_12m": 0,
+   "n_alto": 0,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 0.0,
+   "pos_media": null,
+   "primera_deteccion": null,
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": false,
+   "origen": [
+    "radar_muzpa"
+   ],
+   "score": 2.1
+  },
+  {
+   "artista": "Jamie Stevens, Kasey Taylor",
+   "titulo": "Hocu Pocu",
+   "mix": null,
+   "sello": "Sudbeat Music",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-10-12",
+   "bpm": 123,
+   "key": "4A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "muzpa_id": 9311086,
+   "muzpa_nombre": "Jamie Stevens, Kasey Taylor - Hocu Pocu (Original Mix)",
+   "muzpa_bpm": 123,
+   "muzpa_key": "Fm",
+   "muzpa_key_camelot": "4A",
+   "en_biblioteca": true,
+   "content_id": "90136304",
+   "arriba": "novedad sin detecciones todavia; entra por el artista: jamiestevens, kaseytaylor tiene 11 pasadas de pros en tramo alto en 12 meses",
+   "evidencia": [
+    "Muzpa: publicado 2026-10-12 en Sudbeat Music"
+   ],
+   "djs_pro": [],
+   "otros_pros": [],
+   "djs_arriba": [],
+   "n_pasadas_12m": 0,
+   "n_alto": 0,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 0.0,
+   "pos_media": null,
+   "primera_deteccion": null,
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": false,
+   "origen": [
+    "radar_muzpa"
+   ],
+   "score": 2.1
+  },
+  {
+   "artista": "Jamie Stevens, M.O.S., Wilma (AU)",
+   "titulo": "Tell You Later feat. Wilma",
+   "mix": "AU M.O.S. Extended Remix",
+   "sello": "Music To Die For Recordings",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-09-25",
+   "bpm": 124,
+   "key": "9A",
+   "fuente_bpm_key": "Muzpa (key convertida a Camelot)",
+   "muzpa_id": 9278773,
+   "muzpa_nombre": "Jamie Stevens, M.O.S., Wilma (AU) - Tell You Later feat. Wilma (AU M.O.S. Extended Remix)",
+   "muzpa_bpm": 124,
+   "muzpa_key": "Em",
+   "muzpa_key_camelot": "9A",
+   "en_biblioteca": false,
+   "content_id": null,
+   "arriba": "novedad sin detecciones todavia; entra por el artista: jamiestevens, mos tiene 11 pasadas de pros en tramo alto en 12 meses",
+   "evidencia": [
+    "Muzpa: publicado 2026-09-25 en Music To Die For Recordings"
+   ],
+   "djs_pro": [],
+   "otros_pros": [],
+   "djs_arriba": [],
+   "n_pasadas_12m": 0,
+   "n_alto": 0,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 0.0,
+   "pos_media": null,
+   "primera_deteccion": null,
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": false,
+   "origen": [
+    "radar_muzpa"
+   ],
+   "score": 2.1
+  },
+  {
+   "artista": "Christian Smith, Jamie Stevens",
+   "titulo": "Hivemind",
+   "mix": null,
+   "sello": "Global Underground",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-09-17",
+   "bpm": 124,
+   "key": "6A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "muzpa_id": 9256753,
+   "muzpa_nombre": "Christian Smith, Jamie Stevens - Hivemind (Extended Mix)",
+   "muzpa_bpm": 124,
+   "muzpa_key": "Gm",
+   "muzpa_key_camelot": "6A",
+   "en_biblioteca": true,
+   "content_id": "177605121",
+   "arriba": "novedad sin detecciones todavia; entra por el artista: christiansmith, jamiestevens tiene 11 pasadas de pros en tramo alto en 12 meses",
+   "evidencia": [
+    "Muzpa: publicado 2026-09-17 en Global Underground"
+   ],
+   "djs_pro": [],
+   "otros_pros": [],
+   "djs_arriba": [],
+   "n_pasadas_12m": 0,
+   "n_alto": 0,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 0.0,
+   "pos_media": null,
+   "primera_deteccion": null,
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": false,
+   "origen": [
+    "radar_muzpa"
+   ],
+   "score": 2.1
+  },
+  {
+   "artista": "Jamie Stevens, Kasey Taylor",
+   "titulo": "L'alba",
+   "mix": null,
+   "sello": "Sudbeat Music",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-08-28",
+   "bpm": 125,
+   "key": "8A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "muzpa_id": 9208675,
+   "muzpa_nombre": "Jamie Stevens, Kasey Taylor - L'alba (Original Mix)",
+   "muzpa_bpm": 125,
+   "muzpa_key": "Am",
+   "muzpa_key_camelot": "8A",
+   "en_biblioteca": true,
+   "content_id": "103541754",
+   "arriba": "novedad sin detecciones todavia; entra por el artista: jamiestevens, kaseytaylor tiene 11 pasadas de pros en tramo alto en 12 meses",
+   "evidencia": [
+    "Muzpa: publicado 2026-08-28 en Sudbeat Music"
+   ],
+   "djs_pro": [],
+   "otros_pros": [],
+   "djs_arriba": [],
+   "n_pasadas_12m": 0,
+   "n_alto": 0,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 0.0,
+   "pos_media": null,
+   "primera_deteccion": null,
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": false,
+   "origen": [
+    "radar_muzpa"
+   ],
+   "score": 2.1
+  },
+  {
+   "artista": "Nick Warren, Artic White",
+   "titulo": "Sensation",
+   "mix": null,
+   "sello": "Global Underground",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-11-21",
+   "bpm": 123,
+   "key": "8B",
+   "fuente_bpm_key": "Muzpa (key convertida a Camelot)",
+   "muzpa_id": 9400370,
+   "muzpa_nombre": "Nick Warren, Artic White - Sensation (Extended Mix)",
+   "muzpa_bpm": 123,
+   "muzpa_key": "C",
+   "muzpa_key_camelot": "8B",
+   "en_biblioteca": false,
+   "content_id": null,
+   "arriba": "novedad sin detecciones todavia; entra por el artista: articwhite tiene 7 pasadas de pros en tramo alto en 12 meses",
+   "evidencia": [
+    "Muzpa: publicado 2026-11-21 en Global Underground"
+   ],
+   "djs_pro": [],
+   "otros_pros": [],
+   "djs_arriba": [],
+   "n_pasadas_12m": 0,
+   "n_alto": 0,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 0.0,
+   "pos_media": null,
+   "primera_deteccion": null,
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": false,
+   "origen": [
+    "radar_muzpa"
+   ],
+   "score": 1.7
+  },
+  {
+   "artista": "Artic White",
+   "titulo": "Sonora Stone",
+   "mix": null,
+   "sello": "The Soundgarden",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-10-31",
+   "bpm": 123,
+   "key": "8A",
+   "fuente_bpm_key": "Muzpa (key convertida a Camelot)",
+   "muzpa_id": 9352170,
+   "muzpa_nombre": "Artic White - Sonora Stone (Extended Mix)",
+   "muzpa_bpm": 123,
+   "muzpa_key": "Am",
+   "muzpa_key_camelot": "8A",
+   "en_biblioteca": false,
+   "content_id": null,
+   "arriba": "novedad sin detecciones todavia; entra por el artista: articwhite tiene 7 pasadas de pros en tramo alto en 12 meses",
+   "evidencia": [
+    "Muzpa: publicado 2026-10-31 en The Soundgarden"
+   ],
+   "djs_pro": [],
+   "otros_pros": [],
+   "djs_arriba": [],
+   "n_pasadas_12m": 0,
+   "n_alto": 0,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 0.0,
+   "pos_media": null,
+   "primera_deteccion": null,
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": false,
+   "origen": [
+    "radar_muzpa"
+   ],
+   "score": 1.7
+  },
+  {
+   "artista": "Artic White",
+   "titulo": "Simmetry ",
+   "mix": null,
+   "sello": "Zenebona",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-09-29",
+   "bpm": 123,
+   "key": "11B",
+   "fuente_bpm_key": "Muzpa (key convertida a Camelot)",
+   "muzpa_id": 9287877,
+   "muzpa_nombre": "Artic White - Simmetry ",
+   "muzpa_bpm": 123,
+   "muzpa_key": "A",
+   "muzpa_key_camelot": "11B",
+   "en_biblioteca": false,
+   "content_id": null,
+   "arriba": "novedad sin detecciones todavia; entra por el artista: articwhite tiene 7 pasadas de pros en tramo alto en 12 meses",
+   "evidencia": [
+    "Muzpa: publicado 2026-09-29 en Zenebona"
+   ],
+   "djs_pro": [],
+   "otros_pros": [],
+   "djs_arriba": [],
+   "n_pasadas_12m": 0,
+   "n_alto": 0,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 0.0,
+   "pos_media": null,
+   "primera_deteccion": null,
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": false,
+   "origen": [
+    "radar_muzpa"
+   ],
+   "score": 1.7
+  },
+  {
+   "artista": "Ezequiel Arias",
+   "titulo": "So Many Stars",
+   "mix": null,
+   "sello": "Anjunadeep",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-08-28",
+   "bpm": 123,
+   "key": "11A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "muzpa_id": 9207792,
+   "muzpa_nombre": "Ezequiel Arias - So Many Stars (Extended Mix)",
+   "muzpa_bpm": 123,
+   "muzpa_key": "B",
+   "muzpa_key_camelot": "1B",
+   "en_biblioteca": true,
+   "content_id": "243361136",
+   "arriba": "novedad sin detecciones todavia; entra por el artista: ezequielarias tiene 6 pasadas de pros en tramo alto en 12 meses",
+   "evidencia": [
+    "Muzpa: publicado 2026-08-28 en Anjunadeep"
+   ],
+   "djs_pro": [],
+   "otros_pros": [],
+   "djs_arriba": [],
+   "n_pasadas_12m": 0,
+   "n_alto": 0,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 0.0,
+   "pos_media": null,
+   "primera_deteccion": null,
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": false,
+   "origen": [
+    "radar_muzpa"
+   ],
+   "score": 1.6
+  },
+  {
+   "artista": "Ezequiel Arias, FJL",
+   "titulo": "Color Divino",
+   "mix": null,
+   "sello": "Anjunadeep",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-08-28",
+   "bpm": 124,
+   "key": "4A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "muzpa_id": 9207793,
+   "muzpa_nombre": "Ezequiel Arias, FJL - Color Divino (Extended Mix)",
+   "muzpa_bpm": 124,
+   "muzpa_key": "Fm",
+   "muzpa_key_camelot": "4A",
+   "en_biblioteca": true,
+   "content_id": "104119598",
+   "arriba": "novedad sin detecciones todavia; entra por el artista: ezequielarias tiene 6 pasadas de pros en tramo alto en 12 meses",
+   "evidencia": [
+    "Muzpa: publicado 2026-08-28 en Anjunadeep"
+   ],
+   "djs_pro": [],
+   "otros_pros": [],
+   "djs_arriba": [],
+   "n_pasadas_12m": 0,
+   "n_alto": 0,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 0.0,
+   "pos_media": null,
+   "primera_deteccion": null,
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": false,
+   "origen": [
+    "radar_muzpa"
+   ],
+   "score": 1.6
+  },
+  {
+   "artista": "HANA, Ezequiel Arias",
+   "titulo": "Go",
+   "mix": null,
+   "sello": "Anjunadeep",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-08-28",
+   "bpm": 124,
+   "key": "1A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "muzpa_id": 9207795,
+   "muzpa_nombre": "HANA, Ezequiel Arias - Go (Extended Mix)",
+   "muzpa_bpm": 124,
+   "muzpa_key": "Abm",
+   "muzpa_key_camelot": "1A",
+   "en_biblioteca": true,
+   "content_id": "114323706",
+   "arriba": "novedad sin detecciones todavia; entra por el artista: ezequielarias tiene 6 pasadas de pros en tramo alto en 12 meses",
+   "evidencia": [
+    "Muzpa: publicado 2026-08-28 en Anjunadeep"
+   ],
+   "djs_pro": [],
+   "otros_pros": [],
+   "djs_arriba": [],
+   "n_pasadas_12m": 0,
+   "n_alto": 0,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 0.0,
+   "pos_media": null,
+   "primera_deteccion": null,
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": false,
+   "origen": [
+    "radar_muzpa"
+   ],
+   "score": 1.6
+  },
+  {
+   "artista": "Gai Barone, Tiefstone",
+   "titulo": "Suddenly",
+   "mix": "Gorkiz Remix",
+   "sello": "Transensations Records",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-11-14",
+   "bpm": 127,
+   "key": "5A",
+   "fuente_bpm_key": "Muzpa (key convertida a Camelot)",
+   "muzpa_id": 9382047,
+   "muzpa_nombre": "Gai Barone, Tiefstone - Suddenly (Gorkiz Remix)",
+   "muzpa_bpm": 127,
+   "muzpa_key": "Cm",
+   "muzpa_key_camelot": "5A",
+   "en_biblioteca": false,
+   "content_id": null,
+   "arriba": "novedad sin detecciones todavia; entra por el artista: gaibarone tiene 5 pasadas de pros en tramo alto en 12 meses",
+   "evidencia": [
+    "Muzpa: publicado 2026-11-14 en Transensations Records"
+   ],
+   "djs_pro": [],
+   "otros_pros": [],
+   "djs_arriba": [],
+   "n_pasadas_12m": 0,
+   "n_alto": 0,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 0.0,
+   "pos_media": null,
+   "primera_deteccion": null,
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": false,
+   "origen": [
+    "radar_muzpa"
+   ],
+   "score": 1.5
+  },
+  {
+   "artista": "Gai Barone, Around Us",
+   "titulo": "Digital Dream feat. Gai Barone",
+   "mix": null,
+   "sello": "Suza Records",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-09-11",
+   "bpm": 123,
+   "key": "9A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "muzpa_id": 9244258,
+   "muzpa_nombre": "Gai Barone, Around Us - Digital Dream feat. Gai Barone (Original Mix)",
+   "muzpa_bpm": 123,
+   "muzpa_key": "Em",
+   "muzpa_key_camelot": "9A",
+   "en_biblioteca": true,
+   "content_id": "61053629",
+   "arriba": "novedad sin detecciones todavia; entra por el artista: gaibarone tiene 5 pasadas de pros en tramo alto en 12 meses",
+   "evidencia": [
+    "Muzpa: publicado 2026-09-11 en Suza Records"
+   ],
+   "djs_pro": [],
+   "otros_pros": [],
+   "djs_arriba": [],
+   "n_pasadas_12m": 0,
+   "n_alto": 0,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 0.0,
+   "pos_media": null,
+   "primera_deteccion": null,
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": false,
+   "origen": [
+    "radar_muzpa"
+   ],
+   "score": 1.5
+  },
+  {
+   "artista": "Andre Moret",
+   "titulo": "Cold Blood",
+   "mix": "Aubrey Fry Dub",
+   "sello": "Stripped Digital",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-11-19",
+   "bpm": 123,
+   "key": "4B",
+   "fuente_bpm_key": "Muzpa (key convertida a Camelot)",
+   "muzpa_id": 9393865,
+   "muzpa_nombre": "Andre Moret - Cold Blood (Aubrey Fry Dub)",
+   "muzpa_bpm": 123,
+   "muzpa_key": "Ab",
+   "muzpa_key_camelot": "4B",
+   "en_biblioteca": false,
+   "content_id": null,
+   "arriba": "novedad sin detecciones todavia; entra por el artista: andremoret tiene 4 pasadas de pros en tramo alto en 12 meses",
+   "evidencia": [
+    "Muzpa: publicado 2026-11-19 en Stripped Digital"
+   ],
+   "djs_pro": [],
+   "otros_pros": [],
+   "djs_arriba": [],
+   "n_pasadas_12m": 0,
+   "n_alto": 0,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 0.0,
+   "pos_media": null,
+   "primera_deteccion": null,
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": false,
+   "origen": [
+    "radar_muzpa"
+   ],
+   "score": 1.4
+  },
+  {
+   "artista": "Andre Moret",
+   "titulo": "Cold Blood",
+   "mix": "Aubrey Fry Vocal Remix",
+   "sello": "Stripped Digital",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-11-19",
+   "bpm": 123,
+   "key": "4B",
+   "fuente_bpm_key": "Muzpa (key convertida a Camelot)",
+   "muzpa_id": 9393866,
+   "muzpa_nombre": "Andre Moret - Cold Blood (Aubrey Fry Vocal Remix)",
+   "muzpa_bpm": 123,
+   "muzpa_key": "Ab",
+   "muzpa_key_camelot": "4B",
+   "en_biblioteca": false,
+   "content_id": null,
+   "arriba": "novedad sin detecciones todavia; entra por el artista: andremoret tiene 4 pasadas de pros en tramo alto en 12 meses",
+   "evidencia": [
+    "Muzpa: publicado 2026-11-19 en Stripped Digital"
+   ],
+   "djs_pro": [],
+   "otros_pros": [],
+   "djs_arriba": [],
+   "n_pasadas_12m": 0,
+   "n_alto": 0,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 0.0,
+   "pos_media": null,
+   "primera_deteccion": null,
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": false,
+   "origen": [
+    "radar_muzpa"
+   ],
+   "score": 1.4
+  },
+  {
+   "artista": "Andre Moret",
+   "titulo": "Cold Blood",
+   "mix": null,
+   "sello": "Stripped Digital",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-11-19",
+   "bpm": 123,
+   "key": "1A",
+   "fuente_bpm_key": "Muzpa (key convertida a Camelot)",
+   "muzpa_id": 9393867,
+   "muzpa_nombre": "Andre Moret - Cold Blood (Original Mix)",
+   "muzpa_bpm": 123,
+   "muzpa_key": "Abm",
+   "muzpa_key_camelot": "1A",
+   "en_biblioteca": false,
+   "content_id": null,
+   "arriba": "novedad sin detecciones todavia; entra por el artista: andremoret tiene 4 pasadas de pros en tramo alto en 12 meses",
+   "evidencia": [
+    "Muzpa: publicado 2026-11-19 en Stripped Digital"
+   ],
+   "djs_pro": [],
+   "otros_pros": [],
+   "djs_arriba": [],
+   "n_pasadas_12m": 0,
+   "n_alto": 0,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 0.0,
+   "pos_media": null,
+   "primera_deteccion": null,
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": false,
+   "origen": [
+    "radar_muzpa"
+   ],
+   "score": 1.4
+  },
+  {
+   "artista": "Andre Moret",
+   "titulo": "MoV",
+   "mix": null,
+   "sello": "Sprout",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-10-24",
+   "bpm": 123,
+   "key": "4A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "muzpa_id": 9337894,
+   "muzpa_nombre": "Andre Moret - MoV (Extended Mix)",
+   "muzpa_bpm": 123,
+   "muzpa_key": "Fm",
+   "muzpa_key_camelot": "4A",
+   "en_biblioteca": true,
+   "content_id": "151217863",
+   "arriba": "novedad sin detecciones todavia; entra por el artista: andremoret tiene 4 pasadas de pros en tramo alto en 12 meses",
+   "evidencia": [
+    "Muzpa: publicado 2026-10-24 en Sprout"
+   ],
+   "djs_pro": [],
+   "otros_pros": [],
+   "djs_arriba": [],
+   "n_pasadas_12m": 0,
+   "n_alto": 0,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 0.0,
+   "pos_media": null,
+   "primera_deteccion": null,
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": false,
+   "origen": [
+    "radar_muzpa"
+   ],
+   "score": 1.4
+  },
+  {
+   "artista": "Andre Moret",
+   "titulo": "Sephira",
+   "mix": null,
+   "sello": "Sprout",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-10-24",
+   "bpm": 123,
+   "key": "5A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "muzpa_id": 9337918,
+   "muzpa_nombre": "Andre Moret - Sephira (Extended Mix)",
+   "muzpa_bpm": 123,
+   "muzpa_key": "Cm",
+   "muzpa_key_camelot": "5A",
+   "en_biblioteca": true,
+   "content_id": "205833469",
+   "arriba": "novedad sin detecciones todavia; entra por el artista: andremoret tiene 4 pasadas de pros en tramo alto en 12 meses",
+   "evidencia": [
+    "Muzpa: publicado 2026-10-24 en Sprout"
+   ],
+   "djs_pro": [],
+   "otros_pros": [],
+   "djs_arriba": [],
+   "n_pasadas_12m": 0,
+   "n_alto": 0,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 0.0,
+   "pos_media": null,
+   "primera_deteccion": null,
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": false,
+   "origen": [
+    "radar_muzpa"
+   ],
+   "score": 1.4
+  },
+  {
+   "artista": "Khen",
+   "titulo": "After Twenty Hours",
+   "mix": null,
+   "sello": "Closure Recordings",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-11-22",
+   "bpm": 123,
+   "key": "9B",
+   "fuente_bpm_key": "Muzpa (key convertida a Camelot)",
+   "muzpa_id": 9396054,
+   "muzpa_nombre": "Khen - After Twenty Hours (Original Mix)",
+   "muzpa_bpm": 123,
+   "muzpa_key": "G",
+   "muzpa_key_camelot": "9B",
+   "en_biblioteca": false,
+   "content_id": null,
+   "arriba": "novedad sin detecciones todavia; entra por el artista: khen tiene 4 pasadas de pros en tramo alto en 12 meses",
+   "evidencia": [
+    "Muzpa: publicado 2026-11-22 en Closure Recordings"
+   ],
+   "djs_pro": [],
+   "otros_pros": [],
+   "djs_arriba": [],
+   "n_pasadas_12m": 0,
+   "n_alto": 0,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 0.0,
+   "pos_media": null,
+   "primera_deteccion": null,
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": false,
+   "origen": [
+    "radar_muzpa"
+   ],
+   "score": 1.4
+  },
+  {
+   "artista": "Khen",
+   "titulo": "She's Like",
+   "mix": null,
+   "sello": "Closure Recordings",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-11-14",
+   "bpm": 123,
+   "key": "5A",
+   "fuente_bpm_key": "Muzpa (key convertida a Camelot)",
+   "muzpa_id": 9387464,
+   "muzpa_nombre": "Khen - She's Like (Original Mix)",
+   "muzpa_bpm": 123,
+   "muzpa_key": "Cm",
+   "muzpa_key_camelot": "5A",
+   "en_biblioteca": false,
+   "content_id": null,
+   "arriba": "novedad sin detecciones todavia; entra por el artista: khen tiene 4 pasadas de pros en tramo alto en 12 meses",
+   "evidencia": [
+    "Muzpa: publicado 2026-11-14 en Closure Recordings"
+   ],
+   "djs_pro": [],
+   "otros_pros": [],
+   "djs_arriba": [],
+   "n_pasadas_12m": 0,
+   "n_alto": 0,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 0.0,
+   "pos_media": null,
+   "primera_deteccion": null,
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": false,
+   "origen": [
+    "radar_muzpa"
+   ],
+   "score": 1.4
+  },
+  {
+   "artista": "Khen",
+   "titulo": "Babylon",
+   "mix": "Volen Sentir Remix",
+   "sello": "Closure Recordings",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-10-07",
+   "bpm": 123,
+   "key": "11B",
+   "fuente_bpm_key": "Muzpa (key convertida a Camelot)",
+   "muzpa_id": 9298297,
+   "muzpa_nombre": "Khen - Babylon (Volen Sentir Remix)",
+   "muzpa_bpm": 123,
+   "muzpa_key": "A",
+   "muzpa_key_camelot": "11B",
+   "en_biblioteca": false,
+   "content_id": null,
+   "arriba": "novedad sin detecciones todavia; entra por el artista: khen tiene 4 pasadas de pros en tramo alto en 12 meses",
+   "evidencia": [
+    "Muzpa: publicado 2026-10-07 en Closure Recordings"
+   ],
+   "djs_pro": [],
+   "otros_pros": [],
+   "djs_arriba": [],
+   "n_pasadas_12m": 0,
+   "n_alto": 0,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 0.0,
+   "pos_media": null,
+   "primera_deteccion": null,
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": false,
+   "origen": [
+    "radar_muzpa"
+   ],
+   "score": 1.4
+  },
+  {
+   "artista": "Zuccasam",
+   "titulo": "Far Cry",
+   "mix": "Hernan Cattaneo & Mercurio Remix",
+   "sello": "Nightcolours",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-08-01",
+   "bpm": 125,
+   "key": "4A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "muzpa_id": 9132199,
+   "muzpa_nombre": "Zuccasam - Far Cry (Hernan Cattaneo & Mercurio Remix)",
+   "muzpa_bpm": 125,
+   "muzpa_key": "Fm",
+   "muzpa_key_camelot": "4A",
+   "en_biblioteca": true,
+   "content_id": "262426293",
+   "arriba": "novedad sin detecciones todavia; entra por el artista: zuccasam tiene 3 pasadas de pros en tramo alto en 12 meses",
+   "evidencia": [
+    "Muzpa: publicado 2026-08-01 en Nightcolours"
+   ],
+   "djs_pro": [],
+   "otros_pros": [],
+   "djs_arriba": [],
+   "n_pasadas_12m": 0,
+   "n_alto": 0,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 0.0,
+   "pos_media": null,
+   "primera_deteccion": null,
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": false,
+   "origen": [
+    "radar_muzpa"
+   ],
+   "score": 1.3
+  },
+  {
+   "artista": "Dave Walker, Luis Damora",
+   "titulo": "Dark Heaven",
+   "mix": "Shayan Pasha & Rauschhaus Extended Remix",
+   "sello": "Univack",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-11-14",
+   "bpm": 123,
+   "key": "5A",
+   "fuente_bpm_key": "Muzpa (key convertida a Camelot)",
+   "muzpa_id": 9387314,
+   "muzpa_nombre": "Dave Walker, Luis Damora - Dark Heaven (Shayan Pasha & Rauschhaus Extended Remix)",
+   "muzpa_bpm": 123,
+   "muzpa_key": "Cm",
+   "muzpa_key_camelot": "5A",
+   "en_biblioteca": false,
+   "content_id": null,
+   "arriba": "novedad sin detecciones todavia; entra por el artista: davewalker tiene 3 pasadas de pros en tramo alto en 12 meses",
+   "evidencia": [
+    "Muzpa: publicado 2026-11-14 en Univack"
+   ],
+   "djs_pro": [],
+   "otros_pros": [],
+   "djs_arriba": [],
+   "n_pasadas_12m": 0,
+   "n_alto": 0,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 0.0,
+   "pos_media": null,
+   "primera_deteccion": null,
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": false,
+   "origen": [
+    "radar_muzpa"
+   ],
+   "score": 1.3
+  },
+  {
+   "artista": "Quivver",
+   "titulo": "Brothers & Sisters",
+   "mix": "Cid Inc. Remix",
+   "sello": "Songspire Records",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-09-06",
+   "bpm": 123,
+   "key": "1A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "muzpa_id": 9230058,
+   "muzpa_nombre": "Quivver - Brothers & Sisters (Cid Inc. Remix)",
+   "muzpa_bpm": 123,
+   "muzpa_key": "Abm",
+   "muzpa_key_camelot": "1A",
+   "en_biblioteca": true,
+   "content_id": "256362366",
+   "arriba": "novedad sin detecciones todavia; entra por el artista: quivver tiene 2 pasadas de pros en tramo alto en 12 meses",
+   "evidencia": [
+    "Muzpa: publicado 2026-09-06 en Songspire Records"
+   ],
+   "djs_pro": [],
+   "otros_pros": [],
+   "djs_arriba": [],
+   "n_pasadas_12m": 0,
+   "n_alto": 0,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 0.0,
+   "pos_media": null,
+   "primera_deteccion": null,
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": false,
+   "origen": [
+    "radar_muzpa"
+   ],
+   "score": 1.2
+  },
+  {
+   "artista": "Dilby",
+   "titulo": "Can You Flow",
+   "mix": null,
+   "sello": "Narratives",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-08-06",
+   "bpm": 125,
+   "key": "6A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "muzpa_id": 9146170,
+   "muzpa_nombre": "Dilby - Can You Flow (Extended Mix)",
+   "muzpa_bpm": 125,
+   "muzpa_key": "D",
+   "muzpa_key_camelot": "10B",
+   "en_biblioteca": true,
+   "content_id": "223071666",
+   "arriba": "novedad sin detecciones todavia; entra por el artista: dilby tiene 2 pasadas de pros en tramo alto en 12 meses",
+   "evidencia": [
+    "Muzpa: publicado 2026-08-06 en Narratives"
+   ],
+   "djs_pro": [],
+   "otros_pros": [],
+   "djs_arriba": [],
+   "n_pasadas_12m": 0,
+   "n_alto": 0,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 0.0,
+   "pos_media": null,
+   "primera_deteccion": null,
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": false,
+   "origen": [
+    "radar_muzpa"
+   ],
+   "score": 1.2
+  },
+  {
+   "artista": "Hernan Cattaneo, Tom Pavicich",
+   "titulo": "Wink",
+   "mix": null,
+   "sello": "Fall From Grace Records",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-11-10",
+   "bpm": 124,
+   "key": "4A",
+   "fuente_bpm_key": "Muzpa (key convertida a Camelot)",
+   "muzpa_id": 9379803,
+   "muzpa_nombre": "Hernan Cattaneo, Tom Pavicich - Wink (Original Mix)",
+   "muzpa_bpm": 124,
+   "muzpa_key": "Fm",
+   "muzpa_key_camelot": "4A",
+   "en_biblioteca": false,
+   "content_id": null,
+   "arriba": "novedad sin detecciones todavia; entra por el artista: hernancattaneo tiene 2 pasadas de pros en tramo alto en 12 meses",
+   "evidencia": [
+    "Muzpa: publicado 2026-11-10 en Fall From Grace Records"
+   ],
+   "djs_pro": [],
+   "otros_pros": [],
+   "djs_arriba": [],
+   "n_pasadas_12m": 0,
+   "n_alto": 0,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 0.0,
+   "pos_media": null,
+   "primera_deteccion": null,
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": false,
+   "origen": [
+    "radar_muzpa"
+   ],
+   "score": 1.2
+  },
+  {
+   "artista": "Henry Saiz, Mariano Mellino",
+   "titulo": "Communion",
+   "mix": null,
+   "sello": "Audioholics Records",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-10-02",
+   "bpm": 123,
+   "key": "6A",
+   "fuente_bpm_key": "biblioteca (Rekordbox)",
+   "muzpa_id": 9292270,
+   "muzpa_nombre": "Henry Saiz, Mariano Mellino - Communion (Original Mix)",
+   "muzpa_bpm": 123,
+   "muzpa_key": "Gm",
+   "muzpa_key_camelot": "6A",
+   "en_biblioteca": true,
+   "content_id": "154893336",
+   "arriba": "novedad sin detecciones todavia; entra por el artista: henrysaiz tiene 2 pasadas de pros en tramo alto en 12 meses",
+   "evidencia": [
+    "Muzpa: publicado 2026-10-02 en Audioholics Records"
+   ],
+   "djs_pro": [],
+   "otros_pros": [],
+   "djs_arriba": [],
+   "n_pasadas_12m": 0,
+   "n_alto": 0,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 0.0,
+   "pos_media": null,
+   "primera_deteccion": null,
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": false,
+   "origen": [
+    "radar_muzpa"
+   ],
+   "score": 1.2
+  },
+  {
+   "artista": "Nicolas Rada",
+   "titulo": "Seagull Sign",
+   "mix": null,
+   "sello": "Global Underground",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-11-14",
+   "bpm": 126,
+   "key": "6A",
+   "fuente_bpm_key": "Muzpa (key convertida a Camelot)",
+   "muzpa_id": 9387612,
+   "muzpa_nombre": "Nicolas Rada - Seagull Sign (Extended Mix)",
+   "muzpa_bpm": 126,
+   "muzpa_key": "Gm",
+   "muzpa_key_camelot": "6A",
+   "en_biblioteca": false,
+   "content_id": null,
+   "arriba": "novedad sin detecciones todavia; entra por el artista: nicolasrada tiene 2 pasadas de pros en tramo alto en 12 meses",
+   "evidencia": [
+    "Muzpa: publicado 2026-11-14 en Global Underground"
+   ],
+   "djs_pro": [],
+   "otros_pros": [],
+   "djs_arriba": [],
+   "n_pasadas_12m": 0,
+   "n_alto": 0,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 0.0,
+   "pos_media": null,
+   "primera_deteccion": null,
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": false,
+   "origen": [
+    "radar_muzpa"
+   ],
+   "score": 1.2
+  },
+  {
+   "artista": "Nicolas Rada",
+   "titulo": "Bernoulli",
+   "mix": null,
+   "sello": "Global Underground",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-11-14",
+   "bpm": 123,
+   "key": "8A",
+   "fuente_bpm_key": "Muzpa (key convertida a Camelot)",
+   "muzpa_id": 9387610,
+   "muzpa_nombre": "Nicolas Rada - Bernoulli (Extended Mix)",
+   "muzpa_bpm": 123,
+   "muzpa_key": "Am",
+   "muzpa_key_camelot": "8A",
+   "en_biblioteca": false,
+   "content_id": null,
+   "arriba": "novedad sin detecciones todavia; entra por el artista: nicolasrada tiene 2 pasadas de pros en tramo alto en 12 meses",
+   "evidencia": [
+    "Muzpa: publicado 2026-11-14 en Global Underground"
+   ],
+   "djs_pro": [],
+   "otros_pros": [],
+   "djs_arriba": [],
+   "n_pasadas_12m": 0,
+   "n_alto": 0,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 0.0,
+   "pos_media": null,
+   "primera_deteccion": null,
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": false,
+   "origen": [
+    "radar_muzpa"
+   ],
+   "score": 1.2
+  },
+  {
+   "artista": "Nicolas Rada",
+   "titulo": "Febo",
+   "mix": null,
+   "sello": "Global Underground",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-11-14",
+   "bpm": 123,
+   "key": "5A",
+   "fuente_bpm_key": "Muzpa (key convertida a Camelot)",
+   "muzpa_id": 9387611,
+   "muzpa_nombre": "Nicolas Rada - Febo (Extended Mix)",
+   "muzpa_bpm": 123,
+   "muzpa_key": "Cm",
+   "muzpa_key_camelot": "5A",
+   "en_biblioteca": false,
+   "content_id": null,
+   "arriba": "novedad sin detecciones todavia; entra por el artista: nicolasrada tiene 2 pasadas de pros en tramo alto en 12 meses",
+   "evidencia": [
+    "Muzpa: publicado 2026-11-14 en Global Underground"
+   ],
+   "djs_pro": [],
+   "otros_pros": [],
+   "djs_arriba": [],
+   "n_pasadas_12m": 0,
+   "n_alto": 0,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 0.0,
+   "pos_media": null,
+   "primera_deteccion": null,
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": false,
+   "origen": [
+    "radar_muzpa"
+   ],
+   "score": 1.2
+  },
+  {
+   "artista": "Nicolas Rada",
+   "titulo": "Entropy",
+   "mix": null,
+   "sello": "Vapour Recordings",
+   "genero_muzpa": "Progressive",
+   "lanzamiento": "2026-09-06",
+   "bpm": 123,
+   "key": "9B",
+   "fuente_bpm_key": "Muzpa (key convertida a Camelot)",
+   "muzpa_id": 9230711,
+   "muzpa_nombre": "Nicolas Rada - Entropy (Original Mix)",
+   "muzpa_bpm": 123,
+   "muzpa_key": "G",
+   "muzpa_key_camelot": "9B",
+   "en_biblioteca": false,
+   "content_id": null,
+   "arriba": "novedad sin detecciones todavia; entra por el artista: nicolasrada tiene 2 pasadas de pros en tramo alto en 12 meses",
+   "evidencia": [
+    "Muzpa: publicado 2026-09-06 en Vapour Recordings"
+   ],
+   "djs_pro": [],
+   "otros_pros": [],
+   "djs_arriba": [],
+   "n_pasadas_12m": 0,
+   "n_alto": 0,
+   "n_alto_radio": 0,
+   "n_bajo_o_warm": 0,
+   "share_alto": 0.0,
+   "pos_media": null,
+   "primera_deteccion": null,
+   "reciente": true,
+   "novedad_ago_nov_2026": true,
+   "en_tendencias": false,
+   "origen": [
+    "radar_muzpa"
+   ],
+   "score": 1.2
+  }
+ ]
+}

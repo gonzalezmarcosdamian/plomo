@@ -332,7 +332,9 @@ def cmd_batch(path: str) -> None:
 
 
 def main() -> None:
-    if len(sys.argv) < 2:
+    # Un flag desconocido no es un artista: el 2026-11-22 `--help` se busco como
+    # artista y bajo a Descargas el primer tema que devolvio Muzpa.
+    if len(sys.argv) < 2 or (sys.argv[1].startswith("-") and sys.argv[1] not in ("--search", "--batch")):
         print(__doc__)
         return
 
