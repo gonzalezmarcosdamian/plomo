@@ -1,0 +1,376 @@
+{
+ "num": 165,
+ "playlist": "3fEprSiMFhjpqJ6EXUoKq8",
+ "temas": [
+  {
+   "spotify_id": "5c3iq8NNzRxw3GQyy5K3gG",
+   "artista": "Kamilo Sanclemente, DJ Ruby",
+   "titulo": "Astronauts Nightmares - DJ Ruby Extended Remix",
+   "album_id": "697CE2MxArSjh8NcYtZ5S4",
+   "artistas_ids": [
+    "2AYLgq9P1arichVXbNbjVy",
+    "20Su612Z5qcXYn1FdrFU5w"
+   ],
+   "ms": 416585,
+   "content_id": "117129270",
+   "estado": "aprobado",
+   "muzpa_id": 8308657,
+   "muzpa_nombre": "Kamilo Sanclemente - Astronauts Nightmares (DJ Ruby Extended Remix)",
+   "bpm": 123.0,
+   "key": "6A",
+   "genero": "Progressive",
+   "duracion": "6:57"
+  },
+  {
+   "spotify_id": "3PAIISvayfMzIfXlgeVVmv",
+   "artista": "Julian Nates",
+   "titulo": "Simulator Reset",
+   "album_id": "12hHCFQIUpwg6xvpfjrA5F",
+   "artistas_ids": [
+    "7d4PEfFPHE4XkZMy2dNjn6"
+   ],
+   "ms": 408780,
+   "content_id": "206315618",
+   "estado": "aprobado",
+   "muzpa_id": 9170753,
+   "muzpa_nombre": "Julian Nates - Simulator Reset (Original Mix)",
+   "bpm": 123.0,
+   "key": "7A",
+   "genero": "Progressive",
+   "duracion": "6:49"
+  },
+  {
+   "spotify_id": "5MxPNc9BC7PFxR3g3jGxfm",
+   "artista": "Melodiam (AR)",
+   "titulo": "Molicocha - Extended Mix",
+   "album_id": "0LMA9KriIXHFNVotHZRZ77",
+   "artistas_ids": [
+    "7704k1k4Jmo3EwRucuFOw5"
+   ],
+   "ms": 455217,
+   "content_id": "263165508",
+   "estado": "aprobado",
+   "muzpa_id": 9185148,
+   "muzpa_nombre": "Melodiam (AR) - Molicocha (Extended Mix)",
+   "bpm": 123.0,
+   "key": "8A",
+   "genero": "Progressive",
+   "duracion": "7:35"
+  },
+  {
+   "spotify_id": "3QOCOph56De2Yw8O6iC9BZ",
+   "content_id": "142322723",
+   "artista": "Paul Thomas, Maze 28",
+   "titulo": "Abundance (Original Mix)",
+   "estado": "sin_escuchar",
+   "vuelta": 2
+  },
+  {
+   "spotify_id": "6o5TUsnLbxaA9LVHB8fRsw",
+   "content_id": "92905250",
+   "artista": "84 Avenue, Jou Nielsen, Paul Ikky",
+   "titulo": "Black Mirage (Durante Extended Remix)",
+   "estado": "sin_escuchar",
+   "vuelta": 2
+  },
+  {
+   "spotify_id": "3o57e9tWZsNs51aN9jJPJL",
+   "artista": "D-Nox, André Moret",
+   "titulo": "Shine",
+   "album_id": "5236RXtKHfNiM3Ixb2pV6o",
+   "artistas_ids": [
+    "1TqcQwnBqloJrKkGs4l4LT",
+    "77TawwjtLlpegPo23bblci"
+   ],
+   "ms": 259354,
+   "content_id": "112900288",
+   "estado": "aprobado",
+   "muzpa_id": 8464592,
+   "muzpa_nombre": "D-Nox, Andre Moret - Shine (Extended Mix)",
+   "bpm": 124.0,
+   "key": "8A",
+   "genero": "Progressive",
+   "duracion": "7:35"
+  },
+  {
+   "spotify_id": "6L0ijCJZdfrB1aRi8vUbue",
+   "artista": "Golan Zocher, Ojeni, NETAAA, COQUEIT",
+   "titulo": "Magma - COQUEIT Extended Mix",
+   "album_id": "5JEvmHIbpBApAMGynepBr6",
+   "artistas_ids": [
+    "5qwSyQGcQpcNPuV7mj40cC",
+    "1swQACDhy9U0GoegUV7mAT",
+    "2XG464QnLGncKe8uWiuGce",
+    "1IYlnKmRhxRMvG2OQUDgZc"
+   ],
+   "ms": 395180,
+   "content_id": "200451700",
+   "estado": "aprobado",
+   "muzpa_id": 9292257,
+   "muzpa_nombre": "Golan Zocher, Ojeni, NETAAA - Magma (COQUEIT Extended Mix)",
+   "bpm": 124.0,
+   "key": "9A",
+   "genero": "Progressive",
+   "duracion": "6:35"
+  },
+  {
+   "spotify_id": "6RVhAN1MttWnoYU9uE6GQ7",
+   "content_id": "73245568",
+   "artista": "Henry Saiz",
+   "titulo": "We Are All (Hernan Cattaneo & Kevin Di Serna)",
+   "estado": "sin_escuchar",
+   "vuelta": 2
+  },
+  {
+   "spotify_id": "77C3AvXDVM7zUT719eDFJs",
+   "artista": "Sasha, Mercurio",
+   "titulo": "Songstar",
+   "album_id": "4W6WpCEtCFE0Vkiyjc3mqc",
+   "artistas_ids": [
+    "6u4jLGLPuarS3i2XWHVxoS",
+    "4J8apBMaUX5Ofyn2dbbpxG"
+   ],
+   "ms": 204484,
+   "content_id": "13259915",
+   "estado": "aprobado",
+   "muzpa_id": 9279353,
+   "muzpa_nombre": "Mercurio, Sasha - Songstar (Original Mix)",
+   "bpm": 125.0,
+   "key": "8A",
+   "genero": "Melodic House/Techno",
+   "duracion": "9:17"
+  },
+  {
+   "spotify_id": "5B3WvKA7ga5HTeganKqZdE",
+   "content_id": "189709057",
+   "artista": "Korolova & Monophase (IT)",
+   "titulo": "Reactive (Extended Mix)",
+   "estado": "sin_escuchar",
+   "vuelta": 2
+  },
+  {
+   "spotify_id": "1qx5pJHpWDXjMvcIRjFrsq",
+   "artista": "Ruben Karapetyan, Dilby",
+   "titulo": "State of Progression - Dilby Extended Remix",
+   "album_id": "1G5qOonOxikKZv3tROMKRL",
+   "artistas_ids": [
+    "5KmhLgc4XjOToz8AwZkjPk",
+    "7gOIcm4Mhn5wiKDUt7vY36"
+   ],
+   "ms": 433880,
+   "content_id": "140508748",
+   "estado": "aprobado",
+   "muzpa_id": 8982830,
+   "muzpa_nombre": "Ruben Karapetyan - State of Progression (Dilby Extended Remix)",
+   "bpm": 125.0,
+   "key": "10A",
+   "genero": "Progressive",
+   "duracion": "7:14"
+  },
+  {
+   "spotify_id": "6ToepSltPoUUVh89BPy11A",
+   "content_id": "105773649",
+   "artista": "Facundo Sval, Dion Paola (AUS)",
+   "titulo": "Pleyadian (Original Mix)",
+   "estado": "sin_escuchar",
+   "vuelta": 2
+  },
+  {
+   "spotify_id": "3dSDP2yNnykoxYZaCItQHM",
+   "content_id": "216766461",
+   "artista": "Rockka",
+   "titulo": "Amnesia (Fuenka Remix)",
+   "estado": "sin_escuchar",
+   "vuelta": 2
+  },
+  {
+   "spotify_id": "3fvVSkf2Z2vANxULMdqIMd",
+   "content_id": "34012266",
+   "artista": "Tom Pavicich",
+   "titulo": "Olimpo (Ignacio Berardi Remix)",
+   "estado": "sin_escuchar",
+   "vuelta": 2
+  },
+  {
+   "spotify_id": "12QVw9nSXs0olvjisK19i0",
+   "content_id": "225441549",
+   "artista": "Andre Moret",
+   "titulo": "Aria (Gorkiz Remix)",
+   "estado": "sin_escuchar",
+   "vuelta": 2
+  },
+  {
+   "spotify_id": "6dOi4hznhQIB8wQdyccH76",
+   "content_id": "231382469",
+   "artista": "Dave Seaman",
+   "titulo": "Nightfalls (Dilby Remix)",
+   "estado": "sin_escuchar",
+   "vuelta": 2
+  },
+  {
+   "spotify_id": "0IL1PotvjReSs3nWFGuqlu",
+   "content_id": "89377445",
+   "artista": "Andy Woldman",
+   "titulo": "Roots (Extended Mix)",
+   "estado": "sin_escuchar",
+   "vuelta": 2
+  },
+  {
+   "spotify_id": "3CSYzERH2FQ8SlIJr5ueHI",
+   "artista": "Etzu Mahkayah",
+   "titulo": "Pekovanye",
+   "album_id": "7vg9uhwLZtYxmnvTgYL62f",
+   "artistas_ids": [
+    "3S9ulh47DNRMbIzzp9E6OD"
+   ],
+   "ms": 400629,
+   "content_id": "spotify:3CSYzERH2FQ8SlIJr5ueHI",
+   "estado": "reordenado",
+   "textual": "4 pool 5 cambio o6 y 7 ok 8 cambio 9 ok 10 cambio 11 ok 12 cambio 13 cambio 14 cambio 15 16 pool 17 cambio 18 ok 19 reordenar, fijate spoty (el DJ, 2026-11-27)"
+  },
+  {
+   "spotify_id": "0HdXxQo6i3UZ48Rz5asTra",
+   "artista": "Marsh",
+   "titulo": "Too High - Extended Mix",
+   "album_id": "0GvduLbI6O99k6fywGtktR",
+   "artistas_ids": [
+    "1eucLGnPT27tdEh6MU29wp"
+   ],
+   "ms": 399325,
+   "content_id": "42183128",
+   "estado": "aprobado",
+   "muzpa_id": 9283560,
+   "muzpa_nombre": "Marsh - Too High (Extended Mix)",
+   "bpm": 126.0,
+   "key": "1A",
+   "genero": "Progressive",
+   "duracion": "6:39"
+  }
+ ],
+ "cambiados": [
+  {
+   "spotify_id": "0Qe7O158l5mEbEa1iIALs0",
+   "content_id": "32081699",
+   "artista": "Kasey Taylor, Stereo Underground",
+   "titulo": "Lose Your Mind",
+   "estado": "pool",
+   "textual": "4 pool 5 cambio o6 y 7 ok 8 cambio 9 ok 10 cambio 11 ok 12 cambio 13 cambio 14 cambio 15 16 pool 17 cambio 18 ok 19 reordenar, fijate spoty (el DJ, 2026-11-27)"
+  },
+  {
+   "spotify_id": "08YmPZDLsW95VV3eavpN5h",
+   "content_id": "7965423",
+   "artista": "Miro, Quivver",
+   "titulo": "Paradise - Quivver Extended Remix",
+   "estado": "cambio",
+   "textual": "4 pool 5 cambio o6 y 7 ok 8 cambio 9 ok 10 cambio 11 ok 12 cambio 13 cambio 14 cambio 15 16 pool 17 cambio 18 ok 19 reordenar, fijate spoty (el DJ, 2026-11-27)"
+  },
+  {
+   "spotify_id": "6TR0FGw4zhlGbQALN065AI",
+   "content_id": "117179206",
+   "artista": "CAMELPHAT, Cristoph, Jem Cooke",
+   "titulo": "Breathe",
+   "estado": "cambio",
+   "textual": "4 pool 5 cambio o6 y 7 ok 8 cambio 9 ok 10 cambio 11 ok 12 cambio 13 cambio 14 cambio 15 16 pool 17 cambio 18 ok 19 reordenar, fijate spoty (el DJ, 2026-11-27)"
+  },
+  {
+   "spotify_id": "2t075cn8xgiwqcGViYTXHh",
+   "content_id": "110614481",
+   "artista": "Rubmak",
+   "titulo": "Fortuna",
+   "estado": "cambio",
+   "textual": "4 pool 5 cambio o6 y 7 ok 8 cambio 9 ok 10 cambio 11 ok 12 cambio 13 cambio 14 cambio 15 16 pool 17 cambio 18 ok 19 reordenar, fijate spoty (el DJ, 2026-11-27)"
+  },
+  {
+   "spotify_id": "5E8UmFgGRcaqoB6xVsI2SM",
+   "content_id": "252803512",
+   "artista": "Peer Kusiv, Rauschhaus",
+   "titulo": "Breathe",
+   "estado": "cambio",
+   "textual": "4 pool 5 cambio o6 y 7 ok 8 cambio 9 ok 10 cambio 11 ok 12 cambio 13 cambio 14 cambio 15 16 pool 17 cambio 18 ok 19 reordenar, fijate spoty (el DJ, 2026-11-27)"
+  },
+  {
+   "spotify_id": "0aS1sml0aSoC9kbs5NKd4g",
+   "content_id": "225170045",
+   "artista": "Claxy, Galestian",
+   "titulo": "Before the Sun - Galestian Remix",
+   "estado": "cambio",
+   "textual": "4 pool 5 cambio o6 y 7 ok 8 cambio 9 ok 10 cambio 11 ok 12 cambio 13 cambio 14 cambio 15 16 pool 17 cambio 18 ok 19 reordenar, fijate spoty (el DJ, 2026-11-27)"
+  },
+  {
+   "spotify_id": "4un4NVuBwU4wjwYfNcJGkZ",
+   "content_id": "87622262",
+   "artista": "Cass, Baunder",
+   "titulo": "NotKansas - Baunder Remix",
+   "estado": "cambio",
+   "textual": "4 pool 5 cambio o6 y 7 ok 8 cambio 9 ok 10 cambio 11 ok 12 cambio 13 cambio 14 cambio 15 16 pool 17 cambio 18 ok 19 reordenar, fijate spoty (el DJ, 2026-11-27)"
+  },
+  {
+   "spotify_id": "0PHRAzi8qsDe3r82pmaudD",
+   "content_id": "16489024",
+   "artista": "DAVI",
+   "titulo": "Self CNTRL",
+   "estado": "pool",
+   "textual": "4 pool 5 cambio o6 y 7 ok 8 cambio 9 ok 10 cambio 11 ok 12 cambio 13 cambio 14 cambio 15 16 pool 17 cambio 18 ok 19 reordenar, fijate spoty (el DJ, 2026-11-27)"
+  },
+  {
+   "spotify_id": "3oNK6xDOwfIhYW0gWsF8NM",
+   "content_id": "149101778",
+   "artista": "Jark Prongo, Chocolate Puma, Hernan Cattaneo, Brigado Crew",
+   "titulo": "Movin' Thru Your System - Extended Mix",
+   "estado": "pool",
+   "textual": "4 pool 5 cambio o6 y 7 ok 8 cambio 9 ok 10 cambio 11 ok 12 cambio 13 cambio 14 cambio 15 16 pool 17 cambio 18 ok 19 reordenar, fijate spoty (el DJ, 2026-11-27)"
+  },
+  {
+   "spotify_id": "1ZQc3f1iFd01WJsmpuFPk2",
+   "content_id": "196404350",
+   "artista": "Maz, Antdot, Ginton, Bhaskar, Layefa",
+   "titulo": "Jolie Fille - Bhaskar Remix",
+   "estado": "cambio",
+   "textual": "4 pool 5 cambio o6 y 7 ok 8 cambio 9 ok 10 cambio 11 ok 12 cambio 13 cambio 14 cambio 15 16 pool 17 cambio 18 ok 19 reordenar, fijate spoty (el DJ, 2026-11-27)"
+  }
+ ],
+ "rondas": [
+  {
+   "textual": "los 3 primeros temas estan bien (el DJ, 2026-11-27; el after de Bibi es en Navidad, fecha core)",
+   "aprueba": [
+    "#1: Astronauts Nightmares - DJ Ruby Extended Remix",
+    "#2: Simulator Reset",
+    "#3: Molicocha - Extended Mix"
+   ]
+  },
+  {
+   "textual": "4 pool 5 cambio o6 y 7 ok 8 cambio 9 ok 10 cambio 11 ok 12 cambio 13 cambio 14 cambio 15 16 pool 17 cambio 18 ok 19 reordenar, fijate spoty (el DJ, 2026-11-27)",
+   "aprueba": [
+    "#6: Shine",
+    "#7: Magma - COQUEIT Extended Mix",
+    "#9: Songstar",
+    "#11: State of Progression - Dilby Extended Remix",
+    "#18: Too High - Extended Mix"
+   ]
+  },
+  {
+   "fecha": "2026-11-27",
+   "textual": "4 pool 5 cambio o6 y 7 ok 8 cambio 9 ok 10 cambio 11 ok 12 cambio 13 cambio 14 cambio 15 16 pool 17 cambio 18 ok 19 reordenar, fijate spoty (el DJ, 2026-11-27)",
+   "veredictos": {
+    "4": "pool",
+    "5": "cambio",
+    "8": "cambio",
+    "10": "cambio",
+    "12": "cambio",
+    "13": "cambio",
+    "14": "cambio",
+    "15": "pool",
+    "16": "pool",
+    "17": "cambio",
+    "19": "reordenar"
+   },
+   "nota": "cambio = cambio para este set, no veto; pool = sale del set y queda como reserva"
+  },
+  {
+   "fecha": "2026-11-27",
+   "textual": "cambia desert sunrise / cambia ultima sin / abundance comenzaba el otro set / loop con los pros",
+   "nota": "v2 publicada para escuchar entera"
+  }
+ ],
+ "_que_es": "Borrador de la lista mientras se itera en Spotify (spotify_borrador.py). Al cerrarla: lo que no tiene content_id se baja de Muzpa e importa."
+}

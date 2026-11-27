@@ -8,6 +8,25 @@ peor que ninguno, porque se aplica con confianza.
 
 ---
 
+## Un tema de otro set trae su lugar, no solo su sonido
+
+**Que paso.** Para estirar el 165 se sumaron temas del 150, que el DJ aprobo entero. Se los trato como "de la
+familia" con distancia 0 y sin la posicion en sus tandas. El buscador puso Abundance en el 13, Sizer en el 16 y
+Painting in the Sky en el 17. Abundance abre el 150 y el DJ la pasa al 19% de sus tandas; Sizer al 38%. Su
+respuesta: "abundance comenzaba el otro set ahora esta 13 es raro eso".
+
+**Por que.** Que un tema este aprobado dice que le gusta, no donde va. El lugar es parte de como lo oye, y su
+intensidad se lee en el orden en que toca, no en su etiqueta: Sizer esta marcado "pico" y lo pasa temprano. Dar
+familia 0 encima hizo que el set se llenara de temas del 150.
+
+**Como se aplica.**
+- Todo candidato con historia en `djmdHistory` lleva su posicion media. Paga la distancia a su lugar en el set,
+  y lo que el pasa antes del 40% no va despues del 60%.
+- Lo aprobado en otro set no es identico a lo de este: lleva su distancia real a lo que manda en este set (aca,
+  los 3 primeros) con descuento, y con tope de cantidad.
+
+---
+
 ## Un dato que falta no aprueba un filtro
 
 **Que paso.** El filtro del 165 cortaba lo oscuro, lo flaco de graves y lo que tenia la densidad

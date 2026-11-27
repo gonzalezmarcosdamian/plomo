@@ -1,1328 +1,1424 @@
 {
-  "74740589": {
-    "artist": "Agustin Pietrocola",
-    "title": "Sizer (Original Mix)",
-    "E_calc": 5.2,
-    "nota": "sizer muy bien",
-    "fuente": "escucha del 150, 2026-10-01",
-    "E": 7.7,
-    "groove_ok": true,
-    "nota_groove": "en mi oido sizer entra",
-    "fuente_groove": "escucha del 149, 2026-09-30",
-    "favorito": true
-  },
-  "175806155": {
-    "artist": "Marsh, Simon Doty",
-    "title": "Touch The Sky (Extended Mix)",
-    "E_calc": 6.8,
-    "nota": "energia parecida a Sizer",
-    "fuente": "escucha del set 139 (cumple Zorro), 2026-09-21",
-    "E": 7.5
-  },
-  "13512939": {
-    "artist": "Morttagua",
-    "title": "Imentet (Hernan Cattaneo & Marcelo Vasami Remix)",
-    "E_calc": 5.7,
-    "nota": "arranca mas tranqui que Sizer",
-    "fuente": "escucha del set 139 (cumple Zorro), 2026-09-21",
-    "E": 5.4
-  },
-  "214849857": {
-    "artist": "Cary Crank",
-    "title": "Open Sea (Ric Niels Remix)",
-    "E_calc": 6.1,
-    "nota": "menos energia que Imentet, un poco mas oscuro, mucho mas groove; me gusta",
-    "fuente": "escucha del set 139 (cumple Zorro), 2026-09-21",
-    "E": 5.2
-  },
-  "121401439": {
-    "artist": "Gai Barone, Aman Anand",
-    "title": "Low Era (Kebin Van Reeken Remix)",
-    "E_calc": 7.5,
-    "nota": "oscuro, baja energia",
-    "fuente": "escucha del set 139 (cumple Zorro), 2026-09-21",
-    "E": 5.0,
-    "veto": true
-  },
-  "95994954": {
-    "artist": "ECHO DAFT, Redspace",
-    "title": "A Story Retold",
-    "E_calc": 6.7,
-    "nota": "poca energia para entregar; quiero mas energia y mas voces",
-    "fuente": "escucha del set 139 (cumple Zorro), 2026-09-21",
-    "E": 5.5,
-    "veto": true
-  },
-  "18559665": {
-    "artist": "Adam Ten, Mita Gami",
-    "title": "High On",
-    "E_calc": 6.5,
-    "nota": "pasado de energia, muy tecnoso",
-    "fuente": "escucha del set 139 (cumple Zorro), 2026-09-21",
-    "E": 7.6,
-    "veto": true
-  },
-  "266913935": {
-    "artist": "Ezequiel Arias",
-    "title": "Inertia (Original Mix)",
-    "E_calc": 7.8,
-    "nota": "se cae en energia fortisimo (breakdown profundo): no sostiene un pico",
-    "fuente": "escucha del set 139 (cumple Zorro), 2026-09-21",
-    "veto": true
-  },
-  "45593537": {
-    "artist": "Juan Buitrago",
-    "title": "Anja",
-    "E_calc": 6.9,
-    "nota": "mas lento",
-    "fuente": "escucha del set 139 (cumple Zorro), 2026-09-21",
-    "veto": true
-  },
-  "6435521": {
-    "artist": "Boxer",
-    "title": "I'm Lighter With You (feat. GAALIA) (Extended Mix)",
-    "E_calc": 5.7,
-    "E": 7.8,
-    "nota": "clasificado por el DJ como 'Heroico: pico total, vocales, aplausos, captura a bailar'",
-    "fuente": "docs/MI_SONIDO.md, taxonomia escrita por el DJ"
-  },
-  "83535228": {
-    "artist": "Paul Thomas",
-    "title": "Jumbo (Jamie Stevens Remix)",
-    "E_calc": 6.1,
-    "E": 7.8,
-    "nota": "clasificado por el DJ como 'Heroico: pico total, vocales, aplausos, captura a bailar'",
-    "fuente": "docs/MI_SONIDO.md, taxonomia escrita por el DJ"
-  },
-  "75591601": {
-    "artist": "Guy J",
-    "title": "Placebo (Original Mix)",
-    "E_calc": 6.9,
-    "nota": "como cierre del 139 no esta bueno: quiere terminar mas arriba",
-    "fuente": "escucha del set 139 v4, 2026-09-22",
-    "veto": true
-  },
-  "104234166": {
-    "artist": "Kamilo Sanclemente",
-    "title": "Fragma (GORKIZ Remix)",
-    "E_calc": 7.5,
-    "nota": "tremendo tema, mi sonido totalmente | cambiar fragma (escuchando el 150)",
-    "favorito": true,
-    "fuente": "escucha del set 139 v4, 2026-09-22",
-    "momentos": [
-      "pico",
-      "cierre"
-    ],
-    "cambiado_en": "set 150",
-    "_no_es_veto": "pidio CAMBIARLO escuchando, no dijo nada de lo que el tema es. Sigue en el 151."
-  },
-  "136780130": {
-    "artist": "Simon Vuarambon",
-    "title": "Lazos (Original Mix)",
-    "E_calc": 6.4,
-    "nota": "temazo, mi sonido",
-    "favorito": true,
-    "fuente": "escucha del 150, 2026-10-01",
-    "momentos": [
-      "warm"
-    ],
-    "nota_150": "lazos muy abajo",
-    "veto": {
-      "alcance": "el set 150",
-      "fecha": "2026-10-01",
-      "textual": "lazos muy abajo"
-    }
-  },
-  "183767397": {
-    "artist": "Parra for Cuva",
-    "title": "Juri (Original Mix)",
-    "E_calc": 4.1,
-    "nota": "temazo",
-    "favorito": true,
-    "fuente": "escucha del set 140 (warm del cumple de Zorro), 2026-09-22",
-    "momentos": []
-  },
-  "177299920": {
-    "artist": "Maze 28",
-    "title": "Mindloop (Original Mix)",
-    "E_calc": 5.8,
-    "nota": "extremadamente bueno; el DJ quiere todo el warm en este flow",
-    "favorito": true,
-    "fuente": "escucha del set 140, 2026-09-22",
-    "momentos": [
-      "warm"
-    ]
-  },
-  "52738760": {
-    "artist": "Roy Rosenfeld",
-    "title": "Kala",
-    "E_calc": 5.8,
-    "nota": "se queda corto: no esta bueno para el warm",
-    "fuente": "escucha del set 140 v2 (warm), 2026-09-22",
-    "veto": true
-  },
-  "37141460": {
-    "artist": "Cendryma",
-    "title": "Pure Junction (Berdu Remix)",
-    "E_calc": 5.9,
-    "nota": "temazo mal",
-    "favorito": true,
-    "fuente": "escucha del set 140 v2 (warm), 2026-09-22",
-    "momentos": [
-      "warm"
-    ]
-  },
-  "49887591": {
-    "artist": "Grance & Soulmac",
-    "title": "Happy Incident (Ale Russo Remix)",
-    "E_calc": 6.9,
-    "nota": "muy bueno",
-    "favorito": true,
-    "fuente": "escucha del 150, 2026-10-01",
-    "momentos": [
-      "warm"
-    ],
-    "nota_150": "happy incidents cambia el groove",
-    "veto": {
-      "alcance": "el set 150",
-      "fecha": "2026-10-01",
-      "textual": "happy incidents cambia el groove"
-    }
-  },
-  "156983367": {
-    "artist": "Kasper Koman",
-    "title": "The Observer",
-    "E_calc": 6.1,
-    "nota": "flojo para esa altura: iria antes en el set",
-    "ubicacion": [
-      0.0,
-      0.45
-    ],
-    "fuente": "escucha del set 140 v3 (warm), 2026-09-22",
-    "nota_159": "The observer también muy oscuro para este set aprende cambia",
-    "fuente_159": "escucha del set 159, 2026-10-25. Cambio de ESTE set, no veto"
-  },
-  "12611861": {
-    "artist": "Freedo Mosho, JUNIOR (SL), Futura City",
-    "title": "Fading Away (Aman Anand & Futura City Rework)",
-    "E_calc": 4.4,
-    "nota": "muy abajo de energia para el warm",
-    "fuente": "escucha del set 140 v3 (warm), 2026-09-22",
-    "veto": true
-  },
-  "13560916": {
-    "artist": "Derrok, Rodrigo Gallardo",
-    "title": "Instantes (Original Mix)",
-    "E_calc": 5.8,
-    "nota": "malisimo",
-    "fuente": "escucha del set 140 v3 (warm), 2026-09-22",
-    "veto": true
-  },
-  "148323142": {
-    "artist": "Kiko Navarro, DJ Pippi, Willie Graff, QVLN, Pere Navarro",
-    "title": "Llego La Hora (Afrocuban Dub)",
-    "nota": "llego la hora es malisimo, lo saco; no quiero nada afro",
-    "fuente": "escucha del set 144, 2026-09-23",
-    "veto": true
-  },
-  "212256971": {
-    "artist": "Meduza",
-    "title": "Friends (Extended Mix)",
-    "nota": "es todo lo que no quiero, horrible",
-    "fuente": "escucha del set 143, 2026-09-23",
-    "veto": true
-  },
-  "104586787": {
-    "artist": "Bosknegra",
-    "title": "Primavera (Original Mix)",
-    "nota": "afro house; fuera por categoria, no por el tema en si",
-    "fuente": "regla vetos.generos, 2026-09-23",
-    "veto": true
-  },
-  "228808924": {
-    "artist": "Aaron Sevilla, RBOR, El Gato CHP",
-    "title": "Gitanos (Original Mix)",
-    "nota": "afro house; fuera por categoria, no por el tema en si",
-    "fuente": "regla vetos.generos, 2026-09-23",
-    "veto": true
-  },
-  "151391665": {
-    "artist": "Kostya Outta, Liam Garcia",
-    "title": "If I Win (Cosmonaut Extended Remix)",
-    "E_calc": 6.3,
-    "nota": "temazo total, mi musica",
-    "fuente": "escucha del 150, 2026-10-01",
-    "favorito": true,
-    "momentos": [
-      "warm",
-      "pico",
-      "cierre"
-    ],
-    "nota_150": "if i win, nada que ver",
-    "veto": {
-      "alcance": "el set 150",
-      "fecha": "2026-10-01",
-      "textual": "if i win, nada que ver"
-    }
-  },
-  "43250172": {
-    "artist": "Guy J",
-    "title": "Airborne (Original Mix)",
-    "E_calc": 5.5,
-    "nota": "baja toda la energia totalmente",
-    "E": 4.0,
-    "fuente": "escucha del set 143, 2026-09-23",
-    "veto": true
-  },
-  "125897635": {
-    "artist": "Tim Green",
-    "title": "Moho (Original Mix) ",
-    "E_calc": 5.6,
-    "nota": "arranca muy abajo",
-    "fuente": "escucha del set 143, 2026-09-23",
-    "veto": true,
-    "E": 4.2
-  },
-  "241228611": {
-    "artist": "Marcelo Vasami",
-    "title": "Shades Of Blue (Original Mix)",
-    "E_calc": 7.4,
-    "nota": "muy oscuro",
-    "fuente": "escucha del set 143, 2026-09-23",
-    "veto": true
-  },
-  "144808595": {
-    "artist": "Joris Voorn, Alex Kennon",
-    "title": "Blinding Lights (Joris Voorn Remix)",
-    "E_calc": 6.9,
-    "nota": "muy oscuro",
-    "fuente": "escucha del set 143, 2026-09-23",
-    "veto": true
-  },
-  "148342248": {
-    "artist": "Rauschhaus",
-    "title": "Faunus (Original Mix)",
-    "E_calc": 5.7,
-    "nota": "muy oscuro",
-    "fuente": "escucha del set 143, 2026-09-23",
-    "veto": true,
-    "E": 4.5
-  },
-  "67105990": {
-    "artist": "Spirit & The Guide",
-    "title": "Alafia (Golan Zocher Remix)",
-    "E_calc": 8.6,
-    "nota": "oscuro",
-    "fuente": "escucha del set 143, 2026-09-23",
-    "veto": true
-  },
-  "198323890": {
-    "artist": "Eric Lune & Juan Sapia",
-    "title": "Tension Release (Original Mix) ",
-    "E_calc": 6.9,
-    "nota": "poca energia",
-    "fuente": "escucha del set 143, 2026-09-23",
-    "veto": true
-  },
-  "245494571": {
-    "artist": "Sebastien Leger, Tim Green",
-    "title": "Embre (Original Mix) ",
-    "E_calc": 5.9,
-    "nota": "mas energia; lo puso de apertura",
-    "fuente": "escucha del set 143, 2026-09-24",
-    "veto": true,
-    "E": 4.4
-  },
-  "267191914": {
-    "artist": "Guy J",
-    "title": "Day Of Light (Original Mix)",
-    "E_calc": 5.8,
-    "nota": "mas groovero y colorido",
-    "fuente": "escucha del set 143, 2026-09-24",
-    "veto": true
-  },
-  "69012374": {
-    "artist": "Tobi Amuchastegui",
-    "title": "Spectral (Original Mix)",
-    "E_calc": 6.6,
-    "nota": "sacalo; mas colorido y fiestero, tipo Sebastien Leger",
-    "fuente": "escucha del set 143, 2026-09-24",
-    "veto": true
-  },
-  "221636509": {
-    "artist": "Rabiee Ahmad, Hassan Tariq Khan",
-    "title": "In Another Time (Original Mix)",
-    "E_calc": 7.5,
-    "nota": "in another time esta bien muy",
-    "fuente": "escucha del 150, 2026-10-01",
-    "favorito": true,
-    "momentos": [
-      "pico",
-      "cierre"
-    ],
-    "rol": "el momento emotivo"
-  },
-  "124748921": {
-    "artist": "Sébastien Léger, Lost Miracle",
-    "title": "Dodonpachi (Original Mix)",
-    "E_calc": 7.0,
-    "nota": "cambia don don pachi",
-    "fuente": "escucha del 148, 2026-10-01",
-    "favorito": true,
-    "momentos": [
-      "pico",
-      "cierre"
-    ],
-    "rol": "el cierre heroico",
-    "veto": {
-      "alcance": "el set 150",
-      "fecha": "2026-10-01",
-      "textual": "del 150 saca dondonpachi citadel mirages in space; perpetual tambien cambialo"
-    },
-    "nota_150": "el DJ lo saco del 150 el 2026-10-01"
-  },
-  "80536228": {
-    "artist": "Greg Ochman",
-    "title": "The Silver Lily (Original Mix)",
-    "E_calc": 5.5,
-    "nota": "lo nombro para mi sonido | el DJ lo pidio por nombre para el 150, en lugar de Pulse",
-    "fuente": "pedido del DJ, 2026-09-26",
-    "favorito": true,
-    "momentos": [
-      "warm"
-    ]
-  },
-  "178297946": {
-    "artist": "Ruben Karapetyan",
-    "title": "Rejuvenescence",
-    "E_calc": 6.5,
-    "nota": "lo nombro para mi sonido",
-    "fuente": "pedido del DJ, 2026-09-26",
-    "favorito": true,
-    "momentos": [
-      "warm",
-      "pico",
-      "cierre"
-    ]
-  },
-  "106407929": {
-    "artist": "Jamie Stevens, Zankee Gulati",
-    "title": "Running (Original Mix)",
-    "E_calc": 4.5,
-    "nota": "no lo puedo usar, lo va a usar un amigo",
-    "fuente": "2026-09-29",
-    "favorito": true,
-    "momentos": [],
-    "reservado_por_otro": true
-  },
-  "130869533": {
-    "artist": "Andre Moret",
-    "title": "One World (Extended Mix)",
-    "E_calc": 5.6,
-    "nota": "lo nombro para mi sonido",
-    "fuente": "pedido del DJ, 2026-09-26",
-    "favorito": true,
-    "momentos": [
-      "warm",
-      "pico"
-    ]
-  },
-  "116966407": {
-    "artist": "Braxton",
-    "title": "Torn (feat. Danni Wells) [Extended Mix]",
-    "E_calc": 6.3,
-    "nota": "afuera",
-    "fuente": "escucha del set 143, 2026-09-27 (whatsapp)",
-    "veto": true
-  },
-  "46652470": {
-    "artist": "Gorkiz & Tonaco",
-    "title": "Serenity",
-    "E_calc": 5.3,
-    "nota": "no va",
-    "fuente": "escucha del set 143, 2026-09-27 (whatsapp)",
-    "veto": true
-  },
-  "231028609": {
-    "artist": "Tim Green, Josefina Silveyra",
-    "title": "La Joda (Original Mix)",
-    "E_calc": 6.9,
-    "nota": "malisimo",
-    "fuente": "escucha de la tanda nueva, 2026-09-28",
-    "veto": true
-  },
-  "197567059": {
-    "artist": "Gorkiz & Mango",
-    "title": "Ipanema Twilight (Analog Jungs Remix) ",
-    "E_calc": 5.9,
-    "nota": "tiene el groove adecuado",
-    "fuente": "escucha del 148 v2, 2026-09-28",
-    "favorito": true,
-    "referencia_de": "groove",
-    "groove_ok": true
-  },
-  "182281408": {
-    "artist": "Emi Galvan & Albuquerque",
-    "title": "Don't Kill the Messenger",
-    "E_calc": 6.3,
-    "nota": "lo toque mucho",
-    "fuente": "escucha del 148 v2, 2026-09-28",
-    "gastado": {
-      "fecha": "2026-09-28",
-      "alcance": "la tanda del cumple, sets 139-148",
-      "vale_en_otra_fecha": true,
-      "por_que": "lo toque mucho"
-    }
-  },
-  "97553620": {
-    "artist": "Ruben Karapetyan, Maze 28",
-    "title": "Cosmic Dot",
-    "E_calc": 6.6,
-    "nota": "lo toque mucho",
-    "fuente": "escucha del 148 v2, 2026-09-28",
-    "gastado": {
-      "fecha": "2026-09-28",
-      "alcance": "la tanda del cumple, sets 139-148",
-      "vale_en_otra_fecha": true,
-      "por_que": "lo toque mucho"
-    }
-  },
-  "116807064": {
-    "artist": "Maze 28",
-    "title": "Fogbows",
-    "E_calc": 6.3,
-    "nota": "tiene el groove",
-    "fuente": "escucha del 148 v2, 2026-09-28",
-    "groove_ok": true,
-    "referencia_de": "groove",
-    "favorito": true
-  },
-  "42634301": {
-    "artist": "Paul Deep AR",
-    "title": "Milo",
-    "E_calc": 7.1,
-    "nota": "no tiene el groove",
-    "fuente": "escucha del 148 v2, 2026-09-28",
-    "groove_ok": false,
-    "referencia_de": "groove"
-  },
-  "_campos": {
-    "veto": "NO ENTRA EN ESE SET, SOLAMENTE. Textual del DJ, 2026-09-30: 'veto no entra en este set, solamente'. No es que el tema no le guste ni que no lo quiera nunca: es que ahi no va. Lleva el set o la fecha en `fuente`, y el alcance sale de ahi. Los `veto: true` anteriores al 2026-09-30 se anotaron creyendo que era global; hay que releerlos con su `fuente` antes de dar por perdido un tema.",
-    "gastado": "lo toco mucho y no lo quiere EN ESA TANDA. Se distingue del veto en el motivo --uso, no criterio-- no en el alcance: los dos son de esa fecha.",
-    "favorito": "le gusta. Un 'si' suyo sobre un tema cuenta como favorito.",
-    "groove_ok": "su veredicto sobre si el tema tiene el groove que busca. Independiente de si le gusta.",
-    "referencia_de": "el tema sirve de patron para medir a los demas en esa dimension: groove (Ipanema), polenta (Fading Silhouettes), pianitos y color (The Silver Lily).",
-    "E": "la energia que EL escucho, que pisa a la calculada.",
-    "_nota": "Estos campos salen de lo que el DJ dice, TEXTUAL. Si no dijo que si o que no sobre algo, no se anota nada de eso: no se supone.",
-    "rol": "la funcion que el DJ le da al tema DENTRO de un set, dicha por el: 'el momento emotivo', 'el cierre heroico'. No es que le guste ni que tenga groove: es para que sirve."
-  },
-  "66290210": {
-    "artist": "Cid Inc.",
-    "title": "Citadel (Original Mix)",
-    "E_calc": 7.3,
-    "favorito": true,
-    "nota": "cambia citadel",
-    "fuente": "escucha del 148, 2026-10-01",
-    "veto": {
-      "alcance": "el set 150",
-      "fecha": "2026-10-01",
-      "textual": "del 150 saca dondonpachi citadel mirages in space; perpetual tambien cambialo"
-    },
-    "nota_150": "el DJ lo saco del 150 el 2026-10-01"
-  },
-  "216766461": {
-    "artist": "Rockka",
-    "title": "Amnesia (Fuenka Remix)",
-    "E_calc": 7.2,
-    "favorito": true,
-    "nota": "si",
-    "fuente": "escucha del 148 v2, 2026-09-28"
-  },
-  "75106655": {
-    "artist": "Cendryma",
-    "title": "Wakefeld (Original Mix)",
-    "E_calc": 7.6,
-    "favorito": true,
-    "nota": "si",
-    "fuente": "escucha del 148 v2, 2026-09-28"
-  },
-  "71592299": {
-    "artist": "GMJ, Matter, Zankee Gulati",
-    "title": "Emerge (Original Mix)",
-    "E_calc": 5.3,
-    "nota": "muy oscuro",
-    "fuente": "escucha del 143, 2026-09-29",
-    "veto": true
-  },
-  "219225046": {
-    "artist": "Ignacio Hernandez",
-    "title": "Circle Of Lights (Claudio Cornejo (AR) Night Mix)",
-    "E_calc": 5.7,
-    "nota": "muy oscuro",
-    "fuente": "escucha del 143, 2026-09-29",
-    "veto": true
-  },
-  "6719392": {
-    "artist": "Wailey",
-    "title": "Droplets (Taylan Remix)",
-    "E_calc": 5.3,
-    "favorito": true,
-    "nota": "me gustaron ambos",
-    "fuente": "escucha del 143, 2026-09-29"
-  },
-  "103933571": {
-    "artist": "Ruben Karapetyan",
-    "title": "The Ways (Extended Mix)",
-    "E_calc": 5.5,
-    "favorito": true,
-    "nota": "me gustaron ambos",
-    "fuente": "escucha del 143, 2026-09-29"
-  },
-  "250703508": {
-    "artist": "Hobin Rude",
-    "title": "Fading Silhouettes (Pierre Sebastiano Remix)",
-    "E_calc": 8.0,
-    "favorito": true,
-    "nota": "el que siento mas polenta",
-    "fuente": "escucha del 143, 2026-09-29",
-    "referencia_de": "polenta"
-  },
-  "204313298": {
-    "artist": "Guy J",
-    "title": "Dizzy Moments",
-    "E_calc": 5.9,
-    "nota": "lo he tocado ya",
-    "fuente": "2026-09-29",
-    "gastado": {
-      "fecha": "2026-09-29",
-      "alcance": "la tanda del cumple, sets 139-148",
-      "vale_en_otra_fecha": true,
-      "por_que": "lo he tocado ya"
-    }
-  },
-  "13403926": {
-    "artist": "Emi Galvan",
-    "title": "Karma (Original Mix)",
-    "E_calc": 7.6,
-    "nota": "lo he tocado ya",
-    "fuente": "2026-09-29",
-    "gastado": {
-      "fecha": "2026-09-29",
-      "alcance": "la tanda del cumple, sets 139-148",
-      "vale_en_otra_fecha": true,
-      "por_que": "lo he tocado ya"
-    }
-  },
-  "21932826": {
-    "artist": "Rezident, Kate Morgan",
-    "title": "Muse feat. Kate Morgan (L.GU. Extended Mix)",
-    "E_calc": 7.1,
-    "favorito": true,
-    "nota": "TREMENDO TEMA, el mas tecnoso y linda frase",
-    "fuente": "escucha del 150, 2026-10-01",
-    "nota_150": "muse muy cambio de groove",
-    "veto": {
-      "alcance": "el set 150",
-      "fecha": "2026-10-01",
-      "textual": "muse muy cambio de groove"
-    }
-  },
-  "162072169": {
-    "artist": "Andy Moor & Adam White",
-    "title": "The Whiteroom (feat. Whiteroom) [Marsh Extended Mix]",
-    "E_calc": 8.5,
-    "nota": "pierde el groove",
-    "fuente": "escucha del 143, 2026-09-29",
-    "groove_ok": false
-  },
-  "219733407": {
-    "artist": "Emi Galvan",
-    "title": "Everlong (Original Mix)",
-    "E_calc": 6.9,
-    "nota": "vetado por uso",
-    "fuente": "2026-09-29",
-    "gastado": {
-      "fecha": "2026-09-29",
-      "alcance": "la tanda del cumple, sets 139-148",
-      "vale_en_otra_fecha": true,
-      "por_que": "vetado por uso"
-    }
-  },
-  "231529570": {
-    "artist": "Emi Galvan",
-    "title": "Mily (Original Mix)",
-    "E_calc": 5.9,
-    "favorito": true,
-    "nota": "me gusto mily",
-    "fuente": "escucha del 149, 2026-09-30"
-  },
-  "217307520": {
-    "artist": "Emi Galvan",
-    "title": "Trust (Original Mix)",
-    "E_calc": 6.4,
-    "nota": "trus vetado del set",
-    "fuente": "escucha del 149, 2026-09-30",
-    "veto": {
-      "alcance": "el set 149",
-      "fecha": "2026-09-30",
-      "textual": "trus vetado del set",
-      "confirmado_por_el_DJ": "veto no entra en este set, solamente"
-    }
-  },
-  "77435258": {
-    "artist": "Eli Nissan",
-    "title": "Karnaval (Original Mix) ",
-    "E_calc": 8.2,
-    "nota": "karnaval pierde el groove",
-    "groove_ok": false,
-    "fuente": "escucha del 149, 2026-09-30"
-  },
-  "33761156": {
-    "artist": "Ilias Katelanos, Plecta, Anonimat",
-    "title": "Coaster (Durante Remix)",
-    "E_calc": 6.3,
-    "nota": "coaster muy bien",
-    "favorito": true,
-    "fuente": "escucha del 149, 2026-09-30"
-  },
-  "64362623": {
-    "artist": "Emi Galvan",
-    "title": "Crabo (Original Mix)",
-    "E_calc": 6.2,
-    "nota": "crabo veto este set",
-    "fuente": "escucha del 149, 2026-09-30",
-    "veto": {
-      "alcance": "el set 149",
-      "fecha": "2026-09-30",
-      "textual": "crabo veto este set"
-    }
-  },
-  "225441549": {
-    "artist": "Andre Moret",
-    "title": "Aria (Gorkiz Remix)",
-    "E_calc": 5.8,
-    "nota": "aria tiene el groove",
-    "groove_ok": true,
-    "fuente": "escucha del 149, 2026-09-30"
-  },
-  "8109197": {
-    "artist": "Double Touch",
-    "title": "Pomelo (Original Mix) ",
-    "E_calc": 6.5,
-    "nota": "pomelo no me gusto cambialo",
-    "groove_ok": false,
-    "veto": {
-      "alcance": "el set 149",
-      "fecha": "2026-09-30",
-      "textual": "pomelo no me gusto cambialo"
-    },
-    "fuente": "escucha del 149, 2026-09-30"
-  },
-  "193615620": {
-    "artist": "Jonathan Cowan",
-    "title": "Sawyer (Original Mix)",
-    "E_calc": 5.6,
-    "nota": "sawyer muy duro",
-    "fuente": "escucha del 149, 2026-09-30",
-    "veto": {
-      "alcance": "el set 149",
-      "fecha": "2026-09-30",
-      "textual": "sawyer muy duro"
-    }
-  },
-  "190615690": {
-    "artist": "Rauschhaus",
-    "title": "If I Had Wings",
-    "E_calc": 6.8,
-    "nota": "if i had winds la baja un poco",
-    "fuente": "escucha del 149, 2026-09-30",
-    "E": 6.0,
-    "veto": {
-      "alcance": "el set 149",
-      "fecha": "2026-09-30",
-      "textual": "if i had winds la baja un poco"
-    }
-  },
-  "17713969": {
-    "artist": "Kamilo Sanclemente",
-    "title": "Orb (Original Mix)",
-    "E_calc": 7.0,
-    "nota": "orb sacalo tambien tiene un drop muy iglesia",
-    "fuente": "escucha del 149, 2026-09-30",
-    "veto": {
-      "alcance": "el set 149",
-      "fecha": "2026-09-30",
-      "textual": "orb sacalo tambien tiene un drop muy iglesia"
-    },
-    "ataque_medido": 8.5,
-    "_ojo": "el ataque melodico NO explica 'drop muy iglesia': Orb da 8.5, mas alto que Wakefeld (5.8) que el DJ aprueba. Ademas color_melodico mide al 45% del tema y no en el drop, asi que probablemente este mirando el lugar equivocado."
-  },
-  "134028327": {
-    "artist": "Kamilo Sanclemente",
-    "title": "Show Me the Stars (Original Mix)",
-    "E_calc": 6.5,
-    "nota": "show me the start tambien veto este set y cambio mas groove",
-    "groove_ok": false,
-    "fuente": "escucha del 149, 2026-09-30",
-    "veto": {
-      "alcance": "el set 149",
-      "fecha": "2026-09-30",
-      "textual": "show me the start tambien veto este set"
-    }
-  },
-  "11622300": {
-    "artist": "Sebastien Leger",
-    "title": "Ariana",
-    "E_calc": 6.9,
-    "nota": "no estan buenos esos que subiste",
-    "fuente": "escucha del 149, 2026-09-29",
-    "veto": {
-      "alcance": "el set 149",
-      "fecha": "2026-09-29",
-      "textual": "no estan buenos esos que subiste"
-    }
-  },
-  "98274423": {
-    "artist": "Guy Mantzur",
-    "title": "Moongazer",
-    "E_calc": 5.9,
-    "nota": "no estan buenos esos que subiste",
-    "fuente": "escucha del 149, 2026-09-29",
-    "veto": {
-      "alcance": "el set 149",
-      "fecha": "2026-09-29",
-      "textual": "no estan buenos esos que subiste"
-    }
-  },
-  "54818175": {
-    "artist": "Wassu",
-    "title": "From Here (feat. MØØNE) (Extended Mix)",
-    "referencia_de": "modelo del set 148",
-    "favorito": true,
-    "nota": "from here es modelo",
-    "fuente": "escucha del 148, 2026-10-01"
-  },
-  "92223153": {
-    "artist": "Supacooks",
-    "title": "Echo Groove (Extended Mix)",
-    "nota": "saca echo sound",
-    "fuente": "escucha del 148, 2026-10-01",
-    "veto": {
-      "alcance": "el set 148",
-      "fecha": "2026-10-01",
-      "textual": "saca echo sound"
-    }
-  },
-  "195537216": {
-    "artist": "Facundo Borras",
-    "title": "Whispers from Dawn (Ruben Karapetyan Remix)",
-    "nota": "saca wisper",
-    "fuente": "escucha del 148, 2026-10-01",
-    "veto": {
-      "alcance": "el set 148",
-      "fecha": "2026-10-01",
-      "textual": "saca wisper"
-    }
-  },
-  "185957804": {
-    "artist": "Analog Jungs feat. Abi Ferraresi",
-    "title": "Satori (Original Mix) ",
-    "E_calc": 7.5,
-    "nota": "lo saco de la lista en Spotify",
-    "groove_ok": true,
-    "fuente": "edicion del DJ en Spotify, 2026-10-01",
-    "veto": {
-      "alcance": "el set 148",
-      "fecha": "2026-10-01",
-      "textual": "saque temas",
-      "medido": "breakdown 47 compases, bajadas 23% del tema"
-    }
-  },
-  "148406361": {
-    "artist": "Zuccasam",
-    "title": "Feel Happy (Original Mix)",
-    "nota": "lo saco de la lista en Spotify",
-    "fuente": "edicion del DJ en Spotify, 2026-10-01",
-    "veto": {
-      "alcance": "el set 148",
-      "fecha": "2026-10-01",
-      "textual": "saque temas",
-      "medido": "breakdown 48 compases, bajadas 29% del tema"
-    }
-  },
-  "144634580": {
-    "artist": "CamelPhat & ARTBAT",
-    "title": "For a Feeling (feat. RHODES) [Dark Matter Edit]",
-    "nota": "lo saco de la lista en Spotify",
-    "fuente": "edicion del DJ en Spotify, 2026-10-01",
-    "veto": {
-      "alcance": "el set 148",
-      "fecha": "2026-10-01",
-      "textual": "saque temas",
-      "medido": "breakdown 42 compases, bajadas 27% del tema"
-    }
-  },
-  "160229080": {
-    "artist": "Dave Seaman",
-    "title": "Mirrorball Sleaze (12\" Club Mix)",
-    "nota": "lo saco de la lista en Spotify",
-    "fuente": "edicion del DJ en Spotify, 2026-10-01",
-    "veto": {
-      "alcance": "el set 148",
-      "fecha": "2026-10-01",
-      "textual": "saque temas",
-      "medido": "breakdown 33 compases, bajadas 17% del tema"
-    }
-  },
-  "133117372": {
-    "artist": "Beije",
-    "title": "Sigil (Emi Galvan Remix)",
-    "nota": "lo saco de la lista en Spotify",
-    "fuente": "edicion del DJ en Spotify, 2026-10-01",
-    "veto": {
-      "alcance": "el set 148",
-      "fecha": "2026-10-01",
-      "textual": "saque temas",
-      "medido": "breakdown 32 compases, bajadas 26% del tema"
-    }
-  },
-  "19474652": {
-    "artist": "ECHO DAFT, SHERRNX",
-    "title": "Power Surge (Claudio Cornejo (AR) Remix)",
-    "nota": "lo saco de la lista en Spotify",
-    "fuente": "edicion del DJ en Spotify, 2026-10-01",
-    "veto": {
-      "alcance": "el set 148",
-      "fecha": "2026-10-01",
-      "textual": "saque temas",
-      "medido": "breakdown 47 compases, bajadas 26% del tema"
-    }
-  },
-  "74083421": {
-    "artist": "Sultan + Shepard",
-    "title": "Indigo (Extended Mix)",
-    "nota": "lo saco de la lista en Spotify, segunda vuelta",
-    "fuente": "edicion del DJ en Spotify, 2026-10-01",
-    "veto": {
-      "alcance": "el set 148",
-      "fecha": "2026-10-01",
-      "textual": "otra vez saque",
-      "medido": "9 secciones, drop 26% del tema"
-    }
-  },
-  "79685574": {
-    "artist": "Kebin Van Reeken",
-    "title": "Mycelium (Extended Mix)",
-    "nota": "lo saco de la lista en Spotify, segunda vuelta",
-    "fuente": "edicion del DJ en Spotify, 2026-10-01",
-    "veto": {
-      "alcance": "el set 148",
-      "fecha": "2026-10-01",
-      "textual": "otra vez saque",
-      "medido": "10 secciones, drop 28% del tema"
-    }
-  },
-  "156067944": {
-    "artist": "Henry Saiz & Band",
-    "title": "Just A Mirage (Karmon Remix)",
-    "nota": "lo saco de la lista en Spotify, segunda vuelta",
-    "fuente": "edicion del DJ en Spotify, 2026-10-01",
-    "veto": {
-      "alcance": "el set 148",
-      "fecha": "2026-10-01",
-      "textual": "otra vez saque",
-      "medido": "13 secciones, drop 2% del tema"
-    }
-  },
-  "211128031": {
-    "artist": "PROFF, Volen Sentir",
-    "title": "Luna Amazonia (PM Mix)",
-    "nota": "lo saco de la lista en Spotify, segunda vuelta",
-    "fuente": "edicion del DJ en Spotify, 2026-10-01",
-    "veto": {
-      "alcance": "el set 148",
-      "fecha": "2026-10-01",
-      "textual": "otra vez saque",
-      "medido": "4 secciones, drop 36% del tema"
-    }
-  },
-  "18489049": {
-    "artist": "Mike Kohl",
-    "title": "Deep Waters (Original Mix)",
-    "nota": "lo saco de la lista en Spotify, segunda vuelta",
-    "fuente": "edicion del DJ en Spotify, 2026-10-01",
-    "veto": {
-      "alcance": "el set 148",
-      "fecha": "2026-10-01",
-      "textual": "otra vez saque",
-      "medido": "4 secciones, drop 34% del tema"
-    }
-  },
-  "142322723": {
-    "artist": "Paul Thomas, Maze 28",
-    "title": "Abundance (Original Mix)",
-    "E_calc": 7.1,
-    "referencia_de": "modelo del set 150",
-    "favorito": true,
-    "nota": "abundance deberia ser modelo del 50",
-    "fuente": "escucha del 150, 2026-10-01"
-  },
-  "115510727": {
-    "artist": "K Loveski",
-    "title": "Amuja (Unusual Soul Remix)",
-    "E_calc": 7.7,
-    "nota": "amuja oscuro",
-    "veto": {
-      "alcance": "el set 150",
-      "fecha": "2026-10-01",
-      "textual": "amuja muy oscuro"
-    },
-    "fuente": "escucha del 160, 2026-10-31"
-  },
-  "5802991": {
-    "artist": "Gonzalo Cotroneo",
-    "title": "Thrill (Extended Mix)",
-    "E_calc": 7.2,
-    "nota": "thrill perfecto, muy bien",
-    "favorito": true,
-    "fuente": "escucha del 150, 2026-10-01"
-  },
-  "250713787": {
-    "artist": "John Cosani",
-    "title": "Power Pink",
-    "E_calc": 7.3,
-    "nota": "power pink cambia el groove",
-    "fuente": "escucha del 150, 2026-10-01",
-    "veto": {
-      "alcance": "el set 150",
-      "fecha": "2026-10-01",
-      "textual": "power pink cambia el groove cambialo"
-    },
-    "groove_ok": false
-  },
-  "260623666": {
-    "artist": "Jonas Saalbach",
-    "title": "Keep Spirit High (Original Mix)",
-    "E_calc": 7.7,
-    "nota": "keep spirit high bien heroico puede andar ahi | keep spirit high, cambialo por alguno del 149",
-    "fuente": "escucha del 150, 2026-10-01",
-    "favorito": true,
-    "rol": "heroico",
-    "_correccion": "lo habia sacado yo por color p15, aplicando a los tres oscuros el criterio que el DJ dio sobre Amuja. El DJ lo escucho y dijo que ahi esta bien: el color bajo no lo molesta cuando el tema es heroico. Generalizar un veto a temas que el DJ no nombro fue de mas.",
-    "cambiado_en": "set 150",
-    "_no_es_veto": "pidio CAMBIARLO, no lo rechazo, y antes habia dicho 'kepp spirit high bien heroico puede andar ahi'. Sigue en el 151. Pedir cambiar un tema no es rechazarlo."
-  },
-  "161573466": {
-    "artist": "Rauschhaus",
-    "title": "Morning Walks",
-    "E_calc": 7.1,
-    "nota": "morning walks la baja",
-    "fuente": "escucha del 150, 2026-10-01",
-    "veto": {
-      "alcance": "el set 150",
-      "fecha": "2026-10-01",
-      "textual": "morning walks la baja"
-    }
-  },
-  "77870371": {
-    "artist": "MuscleDyke",
-    "title": "Dark White (Mind Echoes Remix)",
-    "E_calc": 6.5,
-    "nota": "dark white antes que los 3 primeros",
-    "fuente": "escucha del 150, 2026-10-01"
-  },
-  "14113136": {
-    "artist": "Gonzalo Cotroneo",
-    "title": "Dark Rain (Extended Mix)",
-    "E_calc": 7.3,
-    "nota": "dark rain tambien antes de los primeros",
-    "fuente": "escucha del 150, 2026-10-01"
-  },
-  "34012266": {
-    "artist": "Tom Pavicich",
-    "title": "Olimpo (Ignacio Berardi Remix)",
-    "E_calc": 7.9,
-    "favorito": true,
-    "nota": "olimpo bien",
-    "fuente": "escucha del 150, 2026-10-01"
-  },
-  "144658018": {
-    "artist": "COQUEIT",
-    "title": "Dock (Original Mix)",
-    "E_calc": 7.0,
-    "favorito": true,
-    "groove_ok": true,
-    "nota": "dock tecnoso bien, puede andar en esa ubicacion | tenemos algun reemplazo a dock (escuchando el 150)",
-    "fuente": "escucha del 150, 2026-10-01",
-    "cambiado_en": "set 150",
-    "_no_es_veto": "pidio un REEMPLAZO y antes habia dicho 'dock tecnoso bien, puede andar en esa ubicacion'. No dijo nada de lo que el tema es. Sigue en el 151."
-  },
-  "44311136": {
-    "artist": "Envotion",
-    "title": "Adrift (Sebastian Sellares Remix)",
-    "E_calc": 6.6,
-    "nota": "adrift muy heroico, tal vez mas al final o cambiarlo por mas energetico",
-    "fuente": "escucha del 150, 2026-10-01",
-    "ubicacion": "final",
-    "_correccion_2026-10-01": "estaba anotado como VETO y no lo es. El DJ dijo 'adrift muy heroico tal vez mas al final o cambiarlo por mas energetico': ofrecio dos opciones, y la primera es MOVERLO. Pedir cambiar un tema no es rechazarlo, y anotarlo como veto lo saca de todos los sets para siempre. Queda como nota de ubicacion. En el 151 no entro porque su 11A no tiene vecino de rueda en la cola, que es la segunda opcion que el mismo dio, no un rechazo."
-  },
-  "248152537": {
-    "artist": "Mindlancholic",
-    "title": "Mirages in Space",
-    "nota_150": "el DJ lo saco del 150 el 2026-10-01",
-    "veto": {
-      "alcance": "el set 150",
-      "fecha": "2026-10-01",
-      "textual": "del 150 saca dondonpachi citadel mirages in space; perpetual tambien cambialo"
-    }
-  },
-  "124315085": {
-    "artist": "John Keding",
-    "title": "Perpetual (Hobin Rude Extended Remix)",
-    "nota_150": "el DJ lo saco del 150 el 2026-10-01",
-    "veto": {
-      "alcance": "el set 150",
-      "fecha": "2026-10-01",
-      "textual": "del 150 saca dondonpachi citadel mirages in space; perpetual tambien cambialo"
-    }
-  },
-  "240028414": {
-    "artist": "Låpsley, Franky Wah",
-    "title": "Stolen Glances (feat. Låpsley) (Original Mix)",
-    "nota_150": "stolen, nada que ver",
-    "fuente": "escucha del 150, 2026-10-01",
-    "veto": {
-      "alcance": "el set 150",
-      "fecha": "2026-10-01",
-      "textual": "stolen, nada que ver"
-    }
-  },
-  "162287546": {
-    "artist": "Durante",
-    "title": "Never B Alone (Extended Mix)",
-    "nota_149": "el DJ lo saco de la lista en Spotify",
-    "fuente": "edicion del DJ, 2026-10-01",
-    "veto": {
-      "alcance": "el set 149",
-      "fecha": "2026-10-01",
-      "textual": "saque temas"
-    }
-  },
-  "163751611": {
-    "artist": "Sunchain",
-    "title": "Neurosonic Drift (Taylan Extended Mix)",
-    "nota_149": "el DJ lo saco de la lista en Spotify",
-    "fuente": "edicion del DJ, 2026-10-01",
-    "veto": {
-      "alcance": "el set 149",
-      "fecha": "2026-10-01",
-      "textual": "saque temas"
-    }
-  },
-  "95485469": {
-    "artist": "Maze 28",
-    "title": "Constant Daydream (TEELCO Remix)",
-    "E_calc": 6.9,
-    "favorito": true,
-    "nota": "teelco esta bien",
-    "fuente": "escucha 2026-10-01",
-    "_refuta_reglas": "Este tema NO pasa sonido_del_150: 9 secciones (max 8) y drop 14% (min 15%). El DJ lo aprobo igual. Primer caso en que las reglas rechazan algo que el acepta, y confirma la jerarquia escrita: las reglas FILTRAN, el oido del DJ DECIDE. No se toca el umbral por un caso; se anota y se mira si se repite."
-  },
-  "233643423": {
-    "artist": "Ra Duh",
-    "title": "Ganymede (Original Mix) ",
-    "E_calc": 6.1,
-    "favorito": true,
-    "nota": "ganymed tambien antes, es de construccion",
-    "fuente": "escucha 2026-10-01"
-  },
-  "94334109": {
-    "artist": "Jamie Stevens, GMJ, Matter, Wilma (AU)",
-    "title": "Tell You Later feat. Wilma (AU) (GMJ & Matter Remix)",
-    "E_calc": 5.6,
-    "favorito": true,
-    "nota": "tell you later muy bien",
-    "fuente": "escucha 2026-10-01"
-  },
-  "21782262": {
-    "artist": "Molac",
-    "title": "Crisopea (Ilias Katelanos & Plecta Remix)",
-    "E_calc": 5.2,
-    "favorito": true,
-    "nota": "crisopea esta bueno",
-    "fuente": "escucha 2026-10-01"
-  },
-  "132154683": {
-    "artist": "Samuel (LK)",
-    "title": "Pulse (Casnik Remix)",
-    "nota": "cambiame pulse por the silver lily",
-    "cambiado_en": "set 150",
-    "_no_es_veto": "pidio CAMBIARLO, no lo rechazo: no dijo nada de lo que el tema ES. Sigue en el 151. Pedir cambiar un tema no es rechazarlo."
-  },
-  "77712466": {
-    "artist": "Kasper Koman",
-    "title": "Sinking Sky",
-    "favorito": true,
-    "nota": "me gusta la eleccion pero lo he tocado",
-    "gastado": {
-      "fecha": "2026-10-02",
-      "alcance": "esta fecha",
-      "_que_quiere_decir": "ESTA BIEN ELEGIDO y le gusta: el DJ dijo 'me gusta la eleccion'. Solo no entra en ESTA fecha porque ya lo toco --2 pasadas en djmdHistory--. Para otra fecha es candidato de primera."
-    }
-  },
-  "141473984": {
-    "artist": "Habitatt",
-    "title": "Fly With Me (Extended Mix)",
-    "E_calc": 5.9,
-    "nota": "'El tema fly for me algo asi no va' / 'Sacalo y rehace' / 'Aprende por que lo pusiste mal'",
-    "fuente": "escucha del set 157 (Session 04), 2026-10-20",
-    "veto": true
-  },
-  "57011885": {
-    "artist": "Kyotto",
-    "title": "District (Original Mix)",
-    "E_calc": 5.8,
-    "nota": "'district tampoco va'",
-    "fuente": "escucha del set 157 (Session 04), 2026-10-20",
-    "veto": true
-  },
-  "53801929": {
-    "artist": "Matthew Sona",
-    "title": "Prismatik (Original Mix)",
-    "E_calc": 5.2,
-    "nota": "esta en la radio de spoty esta muy bueno",
-    "fuente": "pedido para el 158 (b2b Grey Area), 2026-10-21",
-    "favorito": true
-  },
-  "188612304": {
-    "artist": "Supacooks",
-    "title": "Un Mundo En Paz (Extended Mix)",
-    "E_calc": 7.1,
-    "nota": "nu mondo en paz es malisimo, sacalo",
-    "fuente": "escucha del set 158 v3 (b2b Grey Area), 2026-10-22",
-    "veto": true,
-    "_alcance": "solo esta version: el Serious Dancers Remix (64018165) lo toco el 2026-10-19 y de ese no dijo nada"
-  },
-  "51864410": {
-    "artist": "Kebin Van Reeken",
-    "title": "Hypnotize (Extended Mix)",
-    "nota_159": "Hymnotize lo mismo y cambia. Revisa",
-    "fuente_159": "escucha del set 159, 2026-10-25, justo despues de 'The observer tambien muy oscuro para este set': 'lo mismo' = muy oscuro para este set. Cambio de ESTE set, no veto"
-  },
-  "62610640": {
-    "artist": "Cioz & Corpino",
-    "title": "Kari Lampi",
-    "E_calc": 6.7,
-    "nota": "kari lampi no me gusto",
-    "fuente": "escucha del 160, 2026-10-31"
-  },
-  "107307995": {
-    "artist": "Kamilo Sanclemente, Zalvador",
-    "title": "Elyseum (Weird Sounding Dude Extended Remix)",
-    "E_calc": 6.8,
-    "nota": "elyseum me gusto es mi sonido",
-    "fuente": "escucha del 160, 2026-10-31",
-    "favorito": true
-  },
-  "159236296": {
-    "artist": "Az Denar",
-    "title": "This Way (Original Mix)",
-    "E_calc": 7.1,
-    "nota": "this way no va se muere la energia",
-    "fuente": "escucha del 160, 2026-10-31"
-  },
-  "57865615": {
-    "artist": "Still-Life",
-    "title": "The Sound Of Herself (Original Mix)",
-    "E_calc": 7.4,
-    "nota": "the sound of herselfs mucha voz cambialo",
-    "fuente": "escucha del 160, 2026-10-31"
-  },
-  "189942084": {
-    "artist": "Stylo, Lonya",
-    "title": "Faisal (Original Mix) ",
-    "E_calc": 7.5,
-    "nota": "faisal y el ultimo muy oscuros",
-    "fuente": "escucha del 160, 2026-10-31"
-  },
-  "29453504": {
-    "artist": "Simos Tagias",
-    "title": "Atom (Not Demure Remix)",
-    "E_calc": 7.8,
-    "nota": "y atom el groove muy oscuro",
-    "fuente": "escucha del 160, 2026-10-31"
-  },
-  "205833469": {
-    "artist": "Andre Moret",
-    "title": "Sephira (Extended Mix)",
-    "E_calc": 5.6,
-    "nota": "el tema sephira tremendo de bueno",
-    "fuente": "escucha del 160, 2026-10-31",
-    "favorito": true
-  },
-  "56389471": {
-    "artist": "Guy J",
-    "title": "Evo (Original Mix)",
-    "E_calc": 5.5,
-    "nota": "evo temazo",
-    "fuente": "escucha del 160, 2026-10-31",
-    "favorito": true
-  },
-  "208007595": {
-    "artist": "D-Nox",
-    "title": "Your Love (Extended Mix)",
-    "E_calc": 5.6,
-    "nota": "you love de dnox es tremendo mal",
-    "fuente": "escucha del 160, 2026-10-31",
-    "favorito": true,
-    "_lectura": "\"mal\" como intensificador rioplatense: tremendo, mucho"
-  },
-  "220209023": {
-    "artist": "Julian Nates, ANUQRAM",
-    "title": "Driftline (Extended Mix)",
-    "E_calc": 5.6,
-    "nota": "me gusta en Spotify, en el autoplay despues de terminar el 162",
-    "fuente": "textual: 'saque algunos y marque como mg algunos que se pusieron lueego de terminar el set' (2026-11-12); entro a la biblioteca el 2026-11-19",
-    "favorito": true
-  },
-  "230459220": {
-    "artist": "Jiminy Hop, Audiense",
-    "title": "Vibes of the Life (Extended)",
-    "E_calc": 7.0,
-    "nota": "me gusta en Spotify, en el autoplay despues de terminar el 162",
-    "fuente": "textual: 'saque algunos y marque como mg algunos que se pusieron lueego de terminar el set' (2026-11-12); entro a la biblioteca el 2026-11-19",
-    "favorito": true
-  },
-  "132442267": {
-    "artist": "Nora En Pure",
-    "title": "Big World (Extended Mix)",
-    "E_calc": 6.5,
-    "nota": "me gusta en Spotify, en el autoplay despues de terminar el 162",
-    "fuente": "textual: 'saque algunos y marque como mg algunos que se pusieron lueego de terminar el set' (2026-11-12); entro a la biblioteca el 2026-11-19",
-    "favorito": true
-  },
-  "105965810": {
-    "artist": "Rauschhaus, Shayan Pasha",
-    "title": "Ionized (Original Mix)",
-    "E_calc": 6.5,
-    "nota": "me gusta en Spotify, en el autoplay despues de terminar el 162",
-    "fuente": "textual: 'saque algunos y marque como mg algunos que se pusieron lueego de terminar el set' (2026-11-12); entro a la biblioteca el 2026-11-19",
-    "favorito": true
-  },
-  "338431": {
-    "artist": "Michael A",
-    "title": "Infusion (Original Mix)",
-    "E_calc": 4.8,
-    "nota": "me gusta en Spotify, en el autoplay despues de terminar el 162",
-    "fuente": "textual: 'saque algunos y marque como mg algunos que se pusieron lueego de terminar el set' (2026-11-12); entro a la biblioteca el 2026-11-19",
-    "favorito": true
-  },
-  "110671815": {
-    "artist": "Modd",
-    "title": "Cloud Dancer (Extended Mix)",
-    "E_calc": 5.7,
-    "nota": "me gusta en Spotify, en el autoplay despues de terminar el 162",
-    "fuente": "textual: 'saque algunos y marque como mg algunos que se pusieron lueego de terminar el set' (2026-11-12); entro a la biblioteca el 2026-11-19",
-    "favorito": true
+ "74740589": {
+  "artist": "Agustin Pietrocola",
+  "title": "Sizer (Original Mix)",
+  "E_calc": 5.2,
+  "nota": "sizer muy bien",
+  "fuente": "escucha del 150, 2026-10-01",
+  "E": 7.7,
+  "groove_ok": true,
+  "nota_groove": "en mi oido sizer entra",
+  "fuente_groove": "escucha del 149, 2026-09-30",
+  "favorito": true
+ },
+ "175806155": {
+  "artist": "Marsh, Simon Doty",
+  "title": "Touch The Sky (Extended Mix)",
+  "E_calc": 6.8,
+  "nota": "energia parecida a Sizer",
+  "fuente": "escucha del set 139 (cumple Zorro), 2026-09-21",
+  "E": 7.5
+ },
+ "13512939": {
+  "artist": "Morttagua",
+  "title": "Imentet (Hernan Cattaneo & Marcelo Vasami Remix)",
+  "E_calc": 5.7,
+  "nota": "arranca mas tranqui que Sizer",
+  "fuente": "escucha del set 139 (cumple Zorro), 2026-09-21",
+  "E": 5.4
+ },
+ "214849857": {
+  "artist": "Cary Crank",
+  "title": "Open Sea (Ric Niels Remix)",
+  "E_calc": 6.1,
+  "nota": "menos energia que Imentet, un poco mas oscuro, mucho mas groove; me gusta",
+  "fuente": "escucha del set 139 (cumple Zorro), 2026-09-21",
+  "E": 5.2
+ },
+ "121401439": {
+  "artist": "Gai Barone, Aman Anand",
+  "title": "Low Era (Kebin Van Reeken Remix)",
+  "E_calc": 7.5,
+  "nota": "oscuro, baja energia",
+  "fuente": "escucha del set 139 (cumple Zorro), 2026-09-21",
+  "E": 5.0,
+  "veto": true
+ },
+ "95994954": {
+  "artist": "ECHO DAFT, Redspace",
+  "title": "A Story Retold",
+  "E_calc": 6.7,
+  "nota": "poca energia para entregar; quiero mas energia y mas voces",
+  "fuente": "escucha del set 139 (cumple Zorro), 2026-09-21",
+  "E": 5.5,
+  "veto": true
+ },
+ "18559665": {
+  "artist": "Adam Ten, Mita Gami",
+  "title": "High On",
+  "E_calc": 6.5,
+  "nota": "pasado de energia, muy tecnoso",
+  "fuente": "escucha del set 139 (cumple Zorro), 2026-09-21",
+  "E": 7.6,
+  "veto": true
+ },
+ "266913935": {
+  "artist": "Ezequiel Arias",
+  "title": "Inertia (Original Mix)",
+  "E_calc": 7.8,
+  "nota": "se cae en energia fortisimo (breakdown profundo): no sostiene un pico",
+  "fuente": "escucha del set 139 (cumple Zorro), 2026-09-21",
+  "veto": true
+ },
+ "45593537": {
+  "artist": "Juan Buitrago",
+  "title": "Anja",
+  "E_calc": 6.9,
+  "nota": "mas lento",
+  "fuente": "escucha del set 139 (cumple Zorro), 2026-09-21",
+  "veto": true
+ },
+ "6435521": {
+  "artist": "Boxer",
+  "title": "I'm Lighter With You (feat. GAALIA) (Extended Mix)",
+  "E_calc": 5.7,
+  "E": 7.8,
+  "nota": "clasificado por el DJ como 'Heroico: pico total, vocales, aplausos, captura a bailar'",
+  "fuente": "docs/MI_SONIDO.md, taxonomia escrita por el DJ"
+ },
+ "83535228": {
+  "artist": "Paul Thomas",
+  "title": "Jumbo (Jamie Stevens Remix)",
+  "E_calc": 6.1,
+  "E": 7.8,
+  "nota": "clasificado por el DJ como 'Heroico: pico total, vocales, aplausos, captura a bailar'",
+  "fuente": "docs/MI_SONIDO.md, taxonomia escrita por el DJ"
+ },
+ "75591601": {
+  "artist": "Guy J",
+  "title": "Placebo (Original Mix)",
+  "E_calc": 6.9,
+  "nota": "como cierre del 139 no esta bueno: quiere terminar mas arriba",
+  "fuente": "escucha del set 139 v4, 2026-09-22",
+  "veto": true
+ },
+ "104234166": {
+  "artist": "Kamilo Sanclemente",
+  "title": "Fragma (GORKIZ Remix)",
+  "E_calc": 7.5,
+  "nota": "tremendo tema, mi sonido totalmente | cambiar fragma (escuchando el 150)",
+  "favorito": true,
+  "fuente": "escucha del set 139 v4, 2026-09-22",
+  "momentos": [
+   "pico",
+   "cierre"
+  ],
+  "cambiado_en": "set 150",
+  "_no_es_veto": "pidio CAMBIARLO escuchando, no dijo nada de lo que el tema es. Sigue en el 151."
+ },
+ "136780130": {
+  "artist": "Simon Vuarambon",
+  "title": "Lazos (Original Mix)",
+  "E_calc": 6.4,
+  "nota": "temazo, mi sonido",
+  "favorito": true,
+  "fuente": "escucha del 150, 2026-10-01",
+  "momentos": [
+   "warm"
+  ],
+  "nota_150": "lazos muy abajo",
+  "veto": {
+   "alcance": "el set 150",
+   "fecha": "2026-10-01",
+   "textual": "lazos muy abajo"
   }
+ },
+ "183767397": {
+  "artist": "Parra for Cuva",
+  "title": "Juri (Original Mix)",
+  "E_calc": 4.1,
+  "nota": "temazo",
+  "favorito": true,
+  "fuente": "escucha del set 140 (warm del cumple de Zorro), 2026-09-22",
+  "momentos": []
+ },
+ "177299920": {
+  "artist": "Maze 28",
+  "title": "Mindloop (Original Mix)",
+  "E_calc": 5.8,
+  "nota": "extremadamente bueno; el DJ quiere todo el warm en este flow",
+  "favorito": true,
+  "fuente": "escucha del set 140, 2026-09-22",
+  "momentos": [
+   "warm"
+  ]
+ },
+ "52738760": {
+  "artist": "Roy Rosenfeld",
+  "title": "Kala",
+  "E_calc": 5.8,
+  "nota": "se queda corto: no esta bueno para el warm",
+  "fuente": "escucha del set 140 v2 (warm), 2026-09-22",
+  "veto": true
+ },
+ "37141460": {
+  "artist": "Cendryma",
+  "title": "Pure Junction (Berdu Remix)",
+  "E_calc": 5.9,
+  "nota": "temazo mal",
+  "favorito": true,
+  "fuente": "escucha del set 140 v2 (warm), 2026-09-22",
+  "momentos": [
+   "warm"
+  ]
+ },
+ "49887591": {
+  "artist": "Grance & Soulmac",
+  "title": "Happy Incident (Ale Russo Remix)",
+  "E_calc": 6.9,
+  "nota": "muy bueno",
+  "favorito": true,
+  "fuente": "escucha del 150, 2026-10-01",
+  "momentos": [
+   "warm"
+  ],
+  "nota_150": "happy incidents cambia el groove",
+  "veto": {
+   "alcance": "el set 150",
+   "fecha": "2026-10-01",
+   "textual": "happy incidents cambia el groove"
+  }
+ },
+ "156983367": {
+  "artist": "Kasper Koman",
+  "title": "The Observer",
+  "E_calc": 6.1,
+  "nota": "flojo para esa altura: iria antes en el set",
+  "ubicacion": [
+   0.0,
+   0.45
+  ],
+  "fuente": "escucha del set 140 v3 (warm), 2026-09-22",
+  "nota_159": "The observer también muy oscuro para este set aprende cambia",
+  "fuente_159": "escucha del set 159, 2026-10-25. Cambio de ESTE set, no veto"
+ },
+ "12611861": {
+  "artist": "Freedo Mosho, JUNIOR (SL), Futura City",
+  "title": "Fading Away (Aman Anand & Futura City Rework)",
+  "E_calc": 4.4,
+  "nota": "muy abajo de energia para el warm",
+  "fuente": "escucha del set 140 v3 (warm), 2026-09-22",
+  "veto": true
+ },
+ "13560916": {
+  "artist": "Derrok, Rodrigo Gallardo",
+  "title": "Instantes (Original Mix)",
+  "E_calc": 5.8,
+  "nota": "malisimo",
+  "fuente": "escucha del set 140 v3 (warm), 2026-09-22",
+  "veto": true
+ },
+ "148323142": {
+  "artist": "Kiko Navarro, DJ Pippi, Willie Graff, QVLN, Pere Navarro",
+  "title": "Llego La Hora (Afrocuban Dub)",
+  "nota": "llego la hora es malisimo, lo saco; no quiero nada afro",
+  "fuente": "escucha del set 144, 2026-09-23",
+  "veto": true
+ },
+ "212256971": {
+  "artist": "Meduza",
+  "title": "Friends (Extended Mix)",
+  "nota": "es todo lo que no quiero, horrible",
+  "fuente": "escucha del set 143, 2026-09-23",
+  "veto": true
+ },
+ "104586787": {
+  "artist": "Bosknegra",
+  "title": "Primavera (Original Mix)",
+  "nota": "afro house; fuera por categoria, no por el tema en si",
+  "fuente": "regla vetos.generos, 2026-09-23",
+  "veto": true
+ },
+ "228808924": {
+  "artist": "Aaron Sevilla, RBOR, El Gato CHP",
+  "title": "Gitanos (Original Mix)",
+  "nota": "afro house; fuera por categoria, no por el tema en si",
+  "fuente": "regla vetos.generos, 2026-09-23",
+  "veto": true
+ },
+ "151391665": {
+  "artist": "Kostya Outta, Liam Garcia",
+  "title": "If I Win (Cosmonaut Extended Remix)",
+  "E_calc": 6.3,
+  "nota": "temazo total, mi musica",
+  "fuente": "escucha del 150, 2026-10-01",
+  "favorito": true,
+  "momentos": [
+   "warm",
+   "pico",
+   "cierre"
+  ],
+  "nota_150": "if i win, nada que ver",
+  "veto": {
+   "alcance": "el set 150",
+   "fecha": "2026-10-01",
+   "textual": "if i win, nada que ver"
+  }
+ },
+ "43250172": {
+  "artist": "Guy J",
+  "title": "Airborne (Original Mix)",
+  "E_calc": 5.5,
+  "nota": "baja toda la energia totalmente",
+  "E": 4.0,
+  "fuente": "escucha del set 143, 2026-09-23",
+  "veto": true
+ },
+ "125897635": {
+  "artist": "Tim Green",
+  "title": "Moho (Original Mix) ",
+  "E_calc": 5.6,
+  "nota": "arranca muy abajo",
+  "fuente": "escucha del set 143, 2026-09-23",
+  "veto": true,
+  "E": 4.2
+ },
+ "241228611": {
+  "artist": "Marcelo Vasami",
+  "title": "Shades Of Blue (Original Mix)",
+  "E_calc": 7.4,
+  "nota": "muy oscuro",
+  "fuente": "escucha del set 143, 2026-09-23",
+  "veto": true
+ },
+ "144808595": {
+  "artist": "Joris Voorn, Alex Kennon",
+  "title": "Blinding Lights (Joris Voorn Remix)",
+  "E_calc": 6.9,
+  "nota": "muy oscuro",
+  "fuente": "escucha del set 143, 2026-09-23",
+  "veto": true
+ },
+ "148342248": {
+  "artist": "Rauschhaus",
+  "title": "Faunus (Original Mix)",
+  "E_calc": 5.7,
+  "nota": "muy oscuro",
+  "fuente": "escucha del set 143, 2026-09-23",
+  "veto": true,
+  "E": 4.5
+ },
+ "67105990": {
+  "artist": "Spirit & The Guide",
+  "title": "Alafia (Golan Zocher Remix)",
+  "E_calc": 8.6,
+  "nota": "oscuro",
+  "fuente": "escucha del set 143, 2026-09-23",
+  "veto": true
+ },
+ "198323890": {
+  "artist": "Eric Lune & Juan Sapia",
+  "title": "Tension Release (Original Mix) ",
+  "E_calc": 6.9,
+  "nota": "poca energia",
+  "fuente": "escucha del set 143, 2026-09-23",
+  "veto": true
+ },
+ "245494571": {
+  "artist": "Sebastien Leger, Tim Green",
+  "title": "Embre (Original Mix) ",
+  "E_calc": 5.9,
+  "nota": "mas energia; lo puso de apertura",
+  "fuente": "escucha del set 143, 2026-09-24",
+  "veto": true,
+  "E": 4.4
+ },
+ "267191914": {
+  "artist": "Guy J",
+  "title": "Day Of Light (Original Mix)",
+  "E_calc": 5.8,
+  "nota": "mas groovero y colorido",
+  "fuente": "escucha del set 143, 2026-09-24",
+  "veto": true
+ },
+ "69012374": {
+  "artist": "Tobi Amuchastegui",
+  "title": "Spectral (Original Mix)",
+  "E_calc": 6.6,
+  "nota": "sacalo; mas colorido y fiestero, tipo Sebastien Leger",
+  "fuente": "escucha del set 143, 2026-09-24",
+  "veto": true
+ },
+ "221636509": {
+  "artist": "Rabiee Ahmad, Hassan Tariq Khan",
+  "title": "In Another Time (Original Mix)",
+  "E_calc": 7.5,
+  "nota": "in another time esta bien muy",
+  "fuente": "escucha del 150, 2026-10-01",
+  "favorito": true,
+  "momentos": [
+   "pico",
+   "cierre"
+  ],
+  "rol": "el momento emotivo"
+ },
+ "124748921": {
+  "artist": "Sébastien Léger, Lost Miracle",
+  "title": "Dodonpachi (Original Mix)",
+  "E_calc": 7.0,
+  "nota": "cambia don don pachi",
+  "fuente": "escucha del 148, 2026-10-01",
+  "favorito": true,
+  "momentos": [
+   "pico",
+   "cierre"
+  ],
+  "rol": "el cierre heroico",
+  "veto": {
+   "alcance": "el set 150",
+   "fecha": "2026-10-01",
+   "textual": "del 150 saca dondonpachi citadel mirages in space; perpetual tambien cambialo"
+  },
+  "nota_150": "el DJ lo saco del 150 el 2026-10-01"
+ },
+ "80536228": {
+  "artist": "Greg Ochman",
+  "title": "The Silver Lily (Original Mix)",
+  "E_calc": 5.5,
+  "nota": "lo nombro para mi sonido | el DJ lo pidio por nombre para el 150, en lugar de Pulse",
+  "fuente": "pedido del DJ, 2026-09-26",
+  "favorito": true,
+  "momentos": [
+   "warm"
+  ]
+ },
+ "178297946": {
+  "artist": "Ruben Karapetyan",
+  "title": "Rejuvenescence",
+  "E_calc": 6.5,
+  "nota": "lo nombro para mi sonido",
+  "fuente": "pedido del DJ, 2026-09-26",
+  "favorito": true,
+  "momentos": [
+   "warm",
+   "pico",
+   "cierre"
+  ]
+ },
+ "106407929": {
+  "artist": "Jamie Stevens, Zankee Gulati",
+  "title": "Running (Original Mix)",
+  "E_calc": 4.5,
+  "nota": "no lo puedo usar, lo va a usar un amigo",
+  "fuente": "2026-09-29",
+  "favorito": true,
+  "momentos": [],
+  "reservado_por_otro": true
+ },
+ "130869533": {
+  "artist": "Andre Moret",
+  "title": "One World (Extended Mix)",
+  "E_calc": 5.6,
+  "nota": "lo nombro para mi sonido",
+  "fuente": "pedido del DJ, 2026-09-26",
+  "favorito": true,
+  "momentos": [
+   "warm",
+   "pico"
+  ]
+ },
+ "116966407": {
+  "artist": "Braxton",
+  "title": "Torn (feat. Danni Wells) [Extended Mix]",
+  "E_calc": 6.3,
+  "nota": "afuera",
+  "fuente": "escucha del set 143, 2026-09-27 (whatsapp)",
+  "veto": true
+ },
+ "46652470": {
+  "artist": "Gorkiz & Tonaco",
+  "title": "Serenity",
+  "E_calc": 5.3,
+  "nota": "no va",
+  "fuente": "escucha del set 143, 2026-09-27 (whatsapp)",
+  "veto": true
+ },
+ "231028609": {
+  "artist": "Tim Green, Josefina Silveyra",
+  "title": "La Joda (Original Mix)",
+  "E_calc": 6.9,
+  "nota": "malisimo",
+  "fuente": "escucha de la tanda nueva, 2026-09-28",
+  "veto": true
+ },
+ "197567059": {
+  "artist": "Gorkiz & Mango",
+  "title": "Ipanema Twilight (Analog Jungs Remix) ",
+  "E_calc": 5.9,
+  "nota": "tiene el groove adecuado",
+  "fuente": "escucha del 148 v2, 2026-09-28",
+  "favorito": true,
+  "referencia_de": "groove",
+  "groove_ok": true
+ },
+ "182281408": {
+  "artist": "Emi Galvan & Albuquerque",
+  "title": "Don't Kill the Messenger",
+  "E_calc": 6.3,
+  "nota": "lo toque mucho",
+  "fuente": "escucha del 148 v2, 2026-09-28",
+  "gastado": {
+   "fecha": "2026-09-28",
+   "alcance": "la tanda del cumple, sets 139-148",
+   "vale_en_otra_fecha": true,
+   "por_que": "lo toque mucho"
+  }
+ },
+ "97553620": {
+  "artist": "Ruben Karapetyan, Maze 28",
+  "title": "Cosmic Dot",
+  "E_calc": 6.6,
+  "nota": "lo toque mucho",
+  "fuente": "escucha del 148 v2, 2026-09-28",
+  "gastado": {
+   "fecha": "2026-09-28",
+   "alcance": "la tanda del cumple, sets 139-148",
+   "vale_en_otra_fecha": true,
+   "por_que": "lo toque mucho"
+  }
+ },
+ "116807064": {
+  "artist": "Maze 28",
+  "title": "Fogbows",
+  "E_calc": 6.3,
+  "nota": "tiene el groove",
+  "fuente": "escucha del 148 v2, 2026-09-28",
+  "groove_ok": true,
+  "referencia_de": "groove",
+  "favorito": true
+ },
+ "42634301": {
+  "artist": "Paul Deep AR",
+  "title": "Milo",
+  "E_calc": 7.1,
+  "nota": "no tiene el groove",
+  "fuente": "escucha del 148 v2, 2026-09-28",
+  "groove_ok": false,
+  "referencia_de": "groove"
+ },
+ "_campos": {
+  "veto": "NO ENTRA EN ESE SET, SOLAMENTE. Textual del DJ, 2026-09-30: 'veto no entra en este set, solamente'. No es que el tema no le guste ni que no lo quiera nunca: es que ahi no va. Lleva el set o la fecha en `fuente`, y el alcance sale de ahi. Los `veto: true` anteriores al 2026-09-30 se anotaron creyendo que era global; hay que releerlos con su `fuente` antes de dar por perdido un tema.",
+  "gastado": "lo toco mucho y no lo quiere EN ESA TANDA. Se distingue del veto en el motivo --uso, no criterio-- no en el alcance: los dos son de esa fecha.",
+  "favorito": "le gusta. Un 'si' suyo sobre un tema cuenta como favorito.",
+  "groove_ok": "su veredicto sobre si el tema tiene el groove que busca. Independiente de si le gusta.",
+  "referencia_de": "el tema sirve de patron para medir a los demas en esa dimension: groove (Ipanema), polenta (Fading Silhouettes), pianitos y color (The Silver Lily).",
+  "E": "la energia que EL escucho, que pisa a la calculada.",
+  "_nota": "Estos campos salen de lo que el DJ dice, TEXTUAL. Si no dijo que si o que no sobre algo, no se anota nada de eso: no se supone.",
+  "rol": "la funcion que el DJ le da al tema DENTRO de un set, dicha por el: 'el momento emotivo', 'el cierre heroico'. No es que le guste ni que tenga groove: es para que sirve."
+ },
+ "66290210": {
+  "artist": "Cid Inc.",
+  "title": "Citadel (Original Mix)",
+  "E_calc": 7.3,
+  "favorito": true,
+  "nota": "cambia citadel",
+  "fuente": "escucha del 148, 2026-10-01",
+  "veto": {
+   "alcance": "el set 150",
+   "fecha": "2026-10-01",
+   "textual": "del 150 saca dondonpachi citadel mirages in space; perpetual tambien cambialo"
+  },
+  "nota_150": "el DJ lo saco del 150 el 2026-10-01"
+ },
+ "216766461": {
+  "artist": "Rockka",
+  "title": "Amnesia (Fuenka Remix)",
+  "E_calc": 7.2,
+  "favorito": true,
+  "nota": "si",
+  "fuente": "escucha del 148 v2, 2026-09-28"
+ },
+ "75106655": {
+  "artist": "Cendryma",
+  "title": "Wakefeld (Original Mix)",
+  "E_calc": 7.6,
+  "favorito": true,
+  "nota": "si",
+  "fuente": "escucha del 148 v2, 2026-09-28"
+ },
+ "71592299": {
+  "artist": "GMJ, Matter, Zankee Gulati",
+  "title": "Emerge (Original Mix)",
+  "E_calc": 5.3,
+  "nota": "muy oscuro",
+  "fuente": "escucha del 143, 2026-09-29",
+  "veto": true
+ },
+ "219225046": {
+  "artist": "Ignacio Hernandez",
+  "title": "Circle Of Lights (Claudio Cornejo (AR) Night Mix)",
+  "E_calc": 5.7,
+  "nota": "muy oscuro",
+  "fuente": "escucha del 143, 2026-09-29",
+  "veto": true
+ },
+ "6719392": {
+  "artist": "Wailey",
+  "title": "Droplets (Taylan Remix)",
+  "E_calc": 5.3,
+  "favorito": true,
+  "nota": "me gustaron ambos",
+  "fuente": "escucha del 143, 2026-09-29"
+ },
+ "103933571": {
+  "artist": "Ruben Karapetyan",
+  "title": "The Ways (Extended Mix)",
+  "E_calc": 5.5,
+  "favorito": true,
+  "nota": "me gustaron ambos",
+  "fuente": "escucha del 143, 2026-09-29"
+ },
+ "250703508": {
+  "artist": "Hobin Rude",
+  "title": "Fading Silhouettes (Pierre Sebastiano Remix)",
+  "E_calc": 8.0,
+  "favorito": true,
+  "nota": "el que siento mas polenta",
+  "fuente": "escucha del 143, 2026-09-29",
+  "referencia_de": "polenta"
+ },
+ "204313298": {
+  "artist": "Guy J",
+  "title": "Dizzy Moments",
+  "E_calc": 5.9,
+  "nota": "lo he tocado ya",
+  "fuente": "2026-09-29",
+  "gastado": {
+   "fecha": "2026-09-29",
+   "alcance": "la tanda del cumple, sets 139-148",
+   "vale_en_otra_fecha": true,
+   "por_que": "lo he tocado ya"
+  }
+ },
+ "13403926": {
+  "artist": "Emi Galvan",
+  "title": "Karma (Original Mix)",
+  "E_calc": 7.6,
+  "nota": "lo he tocado ya",
+  "fuente": "2026-09-29",
+  "gastado": {
+   "fecha": "2026-09-29",
+   "alcance": "la tanda del cumple, sets 139-148",
+   "vale_en_otra_fecha": true,
+   "por_que": "lo he tocado ya"
+  }
+ },
+ "21932826": {
+  "artist": "Rezident, Kate Morgan",
+  "title": "Muse feat. Kate Morgan (L.GU. Extended Mix)",
+  "E_calc": 7.1,
+  "favorito": true,
+  "nota": "TREMENDO TEMA, el mas tecnoso y linda frase",
+  "fuente": "escucha del 150, 2026-10-01",
+  "nota_150": "muse muy cambio de groove",
+  "veto": {
+   "alcance": "el set 150",
+   "fecha": "2026-10-01",
+   "textual": "muse muy cambio de groove"
+  }
+ },
+ "162072169": {
+  "artist": "Andy Moor & Adam White",
+  "title": "The Whiteroom (feat. Whiteroom) [Marsh Extended Mix]",
+  "E_calc": 8.5,
+  "nota": "pierde el groove",
+  "fuente": "escucha del 143, 2026-09-29",
+  "groove_ok": false
+ },
+ "219733407": {
+  "artist": "Emi Galvan",
+  "title": "Everlong (Original Mix)",
+  "E_calc": 6.9,
+  "nota": "vetado por uso",
+  "fuente": "2026-09-29",
+  "gastado": {
+   "fecha": "2026-09-29",
+   "alcance": "la tanda del cumple, sets 139-148",
+   "vale_en_otra_fecha": true,
+   "por_que": "vetado por uso"
+  }
+ },
+ "231529570": {
+  "artist": "Emi Galvan",
+  "title": "Mily (Original Mix)",
+  "E_calc": 5.9,
+  "favorito": true,
+  "nota": "me gusto mily",
+  "fuente": "escucha del 149, 2026-09-30"
+ },
+ "217307520": {
+  "artist": "Emi Galvan",
+  "title": "Trust (Original Mix)",
+  "E_calc": 6.4,
+  "nota": "trus vetado del set",
+  "fuente": "escucha del 149, 2026-09-30",
+  "veto": {
+   "alcance": "el set 149",
+   "fecha": "2026-09-30",
+   "textual": "trus vetado del set",
+   "confirmado_por_el_DJ": "veto no entra en este set, solamente"
+  }
+ },
+ "77435258": {
+  "artist": "Eli Nissan",
+  "title": "Karnaval (Original Mix) ",
+  "E_calc": 8.2,
+  "nota": "karnaval pierde el groove",
+  "groove_ok": false,
+  "fuente": "escucha del 149, 2026-09-30"
+ },
+ "33761156": {
+  "artist": "Ilias Katelanos, Plecta, Anonimat",
+  "title": "Coaster (Durante Remix)",
+  "E_calc": 6.3,
+  "nota": "coaster muy bien",
+  "favorito": true,
+  "fuente": "escucha del 149, 2026-09-30"
+ },
+ "64362623": {
+  "artist": "Emi Galvan",
+  "title": "Crabo (Original Mix)",
+  "E_calc": 6.2,
+  "nota": "crabo veto este set",
+  "fuente": "escucha del 149, 2026-09-30",
+  "veto": {
+   "alcance": "el set 149",
+   "fecha": "2026-09-30",
+   "textual": "crabo veto este set"
+  }
+ },
+ "225441549": {
+  "artist": "Andre Moret",
+  "title": "Aria (Gorkiz Remix)",
+  "E_calc": 5.8,
+  "nota": "aria tiene el groove",
+  "groove_ok": true,
+  "fuente": "escucha del 149, 2026-09-30"
+ },
+ "8109197": {
+  "artist": "Double Touch",
+  "title": "Pomelo (Original Mix) ",
+  "E_calc": 6.5,
+  "nota": "pomelo no me gusto cambialo",
+  "groove_ok": false,
+  "veto": {
+   "alcance": "el set 149",
+   "fecha": "2026-09-30",
+   "textual": "pomelo no me gusto cambialo"
+  },
+  "fuente": "escucha del 149, 2026-09-30"
+ },
+ "193615620": {
+  "artist": "Jonathan Cowan",
+  "title": "Sawyer (Original Mix)",
+  "E_calc": 5.6,
+  "nota": "sawyer muy duro",
+  "fuente": "escucha del 149, 2026-09-30",
+  "veto": {
+   "alcance": "el set 149",
+   "fecha": "2026-09-30",
+   "textual": "sawyer muy duro"
+  }
+ },
+ "190615690": {
+  "artist": "Rauschhaus",
+  "title": "If I Had Wings",
+  "E_calc": 6.8,
+  "nota": "if i had winds la baja un poco",
+  "fuente": "escucha del 149, 2026-09-30",
+  "E": 6.0,
+  "veto": {
+   "alcance": "el set 149",
+   "fecha": "2026-09-30",
+   "textual": "if i had winds la baja un poco"
+  }
+ },
+ "17713969": {
+  "artist": "Kamilo Sanclemente",
+  "title": "Orb (Original Mix)",
+  "E_calc": 7.0,
+  "nota": "orb sacalo tambien tiene un drop muy iglesia",
+  "fuente": "escucha del 149, 2026-09-30",
+  "veto": {
+   "alcance": "el set 149",
+   "fecha": "2026-09-30",
+   "textual": "orb sacalo tambien tiene un drop muy iglesia"
+  },
+  "ataque_medido": 8.5,
+  "_ojo": "el ataque melodico NO explica 'drop muy iglesia': Orb da 8.5, mas alto que Wakefeld (5.8) que el DJ aprueba. Ademas color_melodico mide al 45% del tema y no en el drop, asi que probablemente este mirando el lugar equivocado."
+ },
+ "134028327": {
+  "artist": "Kamilo Sanclemente",
+  "title": "Show Me the Stars (Original Mix)",
+  "E_calc": 6.5,
+  "nota": "show me the start tambien veto este set y cambio mas groove",
+  "groove_ok": false,
+  "fuente": "escucha del 149, 2026-09-30",
+  "veto": {
+   "alcance": "el set 149",
+   "fecha": "2026-09-30",
+   "textual": "show me the start tambien veto este set"
+  }
+ },
+ "11622300": {
+  "artist": "Sebastien Leger",
+  "title": "Ariana",
+  "E_calc": 6.9,
+  "nota": "no estan buenos esos que subiste",
+  "fuente": "escucha del 149, 2026-09-29",
+  "veto": {
+   "alcance": "el set 149",
+   "fecha": "2026-09-29",
+   "textual": "no estan buenos esos que subiste"
+  }
+ },
+ "98274423": {
+  "artist": "Guy Mantzur",
+  "title": "Moongazer",
+  "E_calc": 5.9,
+  "nota": "no estan buenos esos que subiste",
+  "fuente": "escucha del 149, 2026-09-29",
+  "veto": {
+   "alcance": "el set 149",
+   "fecha": "2026-09-29",
+   "textual": "no estan buenos esos que subiste"
+  }
+ },
+ "54818175": {
+  "artist": "Wassu",
+  "title": "From Here (feat. MØØNE) (Extended Mix)",
+  "referencia_de": "modelo del set 148",
+  "favorito": true,
+  "nota": "from here es modelo",
+  "fuente": "escucha del 148, 2026-10-01"
+ },
+ "92223153": {
+  "artist": "Supacooks",
+  "title": "Echo Groove (Extended Mix)",
+  "nota": "saca echo sound",
+  "fuente": "escucha del 148, 2026-10-01",
+  "veto": {
+   "alcance": "el set 148",
+   "fecha": "2026-10-01",
+   "textual": "saca echo sound"
+  }
+ },
+ "195537216": {
+  "artist": "Facundo Borras",
+  "title": "Whispers from Dawn (Ruben Karapetyan Remix)",
+  "nota": "saca wisper",
+  "fuente": "escucha del 148, 2026-10-01",
+  "veto": {
+   "alcance": "el set 148",
+   "fecha": "2026-10-01",
+   "textual": "saca wisper"
+  }
+ },
+ "185957804": {
+  "artist": "Analog Jungs feat. Abi Ferraresi",
+  "title": "Satori (Original Mix) ",
+  "E_calc": 7.5,
+  "nota": "lo saco de la lista en Spotify",
+  "groove_ok": true,
+  "fuente": "edicion del DJ en Spotify, 2026-10-01",
+  "veto": {
+   "alcance": "el set 148",
+   "fecha": "2026-10-01",
+   "textual": "saque temas",
+   "medido": "breakdown 47 compases, bajadas 23% del tema"
+  }
+ },
+ "148406361": {
+  "artist": "Zuccasam",
+  "title": "Feel Happy (Original Mix)",
+  "nota": "lo saco de la lista en Spotify",
+  "fuente": "edicion del DJ en Spotify, 2026-10-01",
+  "veto": {
+   "alcance": "el set 148",
+   "fecha": "2026-10-01",
+   "textual": "saque temas",
+   "medido": "breakdown 48 compases, bajadas 29% del tema"
+  }
+ },
+ "144634580": {
+  "artist": "CamelPhat & ARTBAT",
+  "title": "For a Feeling (feat. RHODES) [Dark Matter Edit]",
+  "nota": "lo saco de la lista en Spotify",
+  "fuente": "edicion del DJ en Spotify, 2026-10-01",
+  "veto": {
+   "alcance": "el set 148",
+   "fecha": "2026-10-01",
+   "textual": "saque temas",
+   "medido": "breakdown 42 compases, bajadas 27% del tema"
+  }
+ },
+ "160229080": {
+  "artist": "Dave Seaman",
+  "title": "Mirrorball Sleaze (12\" Club Mix)",
+  "nota": "lo saco de la lista en Spotify",
+  "fuente": "edicion del DJ en Spotify, 2026-10-01",
+  "veto": {
+   "alcance": "el set 148",
+   "fecha": "2026-10-01",
+   "textual": "saque temas",
+   "medido": "breakdown 33 compases, bajadas 17% del tema"
+  }
+ },
+ "133117372": {
+  "artist": "Beije",
+  "title": "Sigil (Emi Galvan Remix)",
+  "nota": "lo saco de la lista en Spotify",
+  "fuente": "edicion del DJ en Spotify, 2026-10-01",
+  "veto": {
+   "alcance": "el set 148",
+   "fecha": "2026-10-01",
+   "textual": "saque temas",
+   "medido": "breakdown 32 compases, bajadas 26% del tema"
+  }
+ },
+ "19474652": {
+  "artist": "ECHO DAFT, SHERRNX",
+  "title": "Power Surge (Claudio Cornejo (AR) Remix)",
+  "nota": "lo saco de la lista en Spotify",
+  "fuente": "edicion del DJ en Spotify, 2026-10-01",
+  "veto": {
+   "alcance": "el set 148",
+   "fecha": "2026-10-01",
+   "textual": "saque temas",
+   "medido": "breakdown 47 compases, bajadas 26% del tema"
+  }
+ },
+ "74083421": {
+  "artist": "Sultan + Shepard",
+  "title": "Indigo (Extended Mix)",
+  "nota": "lo saco de la lista en Spotify, segunda vuelta",
+  "fuente": "edicion del DJ en Spotify, 2026-10-01",
+  "veto": {
+   "alcance": "el set 148",
+   "fecha": "2026-10-01",
+   "textual": "otra vez saque",
+   "medido": "9 secciones, drop 26% del tema"
+  }
+ },
+ "79685574": {
+  "artist": "Kebin Van Reeken",
+  "title": "Mycelium (Extended Mix)",
+  "nota": "lo saco de la lista en Spotify, segunda vuelta",
+  "fuente": "edicion del DJ en Spotify, 2026-10-01",
+  "veto": {
+   "alcance": "el set 148",
+   "fecha": "2026-10-01",
+   "textual": "otra vez saque",
+   "medido": "10 secciones, drop 28% del tema"
+  }
+ },
+ "156067944": {
+  "artist": "Henry Saiz & Band",
+  "title": "Just A Mirage (Karmon Remix)",
+  "nota": "lo saco de la lista en Spotify, segunda vuelta",
+  "fuente": "edicion del DJ en Spotify, 2026-10-01",
+  "veto": {
+   "alcance": "el set 148",
+   "fecha": "2026-10-01",
+   "textual": "otra vez saque",
+   "medido": "13 secciones, drop 2% del tema"
+  }
+ },
+ "211128031": {
+  "artist": "PROFF, Volen Sentir",
+  "title": "Luna Amazonia (PM Mix)",
+  "nota": "lo saco de la lista en Spotify, segunda vuelta",
+  "fuente": "edicion del DJ en Spotify, 2026-10-01",
+  "veto": {
+   "alcance": "el set 148",
+   "fecha": "2026-10-01",
+   "textual": "otra vez saque",
+   "medido": "4 secciones, drop 36% del tema"
+  }
+ },
+ "18489049": {
+  "artist": "Mike Kohl",
+  "title": "Deep Waters (Original Mix)",
+  "nota": "lo saco de la lista en Spotify, segunda vuelta",
+  "fuente": "edicion del DJ en Spotify, 2026-10-01",
+  "veto": {
+   "alcance": "el set 148",
+   "fecha": "2026-10-01",
+   "textual": "otra vez saque",
+   "medido": "4 secciones, drop 34% del tema"
+  }
+ },
+ "142322723": {
+  "artist": "Paul Thomas, Maze 28",
+  "title": "Abundance (Original Mix)",
+  "E_calc": 7.1,
+  "referencia_de": "modelo del set 150",
+  "favorito": true,
+  "nota": "abundance deberia ser modelo del 50",
+  "fuente": "escucha del 150, 2026-10-01"
+ },
+ "115510727": {
+  "artist": "K Loveski",
+  "title": "Amuja (Unusual Soul Remix)",
+  "E_calc": 7.7,
+  "nota": "amuja oscuro",
+  "veto": {
+   "alcance": "el set 150",
+   "fecha": "2026-10-01",
+   "textual": "amuja muy oscuro"
+  },
+  "fuente": "escucha del 160, 2026-10-31"
+ },
+ "5802991": {
+  "artist": "Gonzalo Cotroneo",
+  "title": "Thrill (Extended Mix)",
+  "E_calc": 7.2,
+  "nota": "thrill perfecto, muy bien",
+  "favorito": true,
+  "fuente": "escucha del 150, 2026-10-01"
+ },
+ "250713787": {
+  "artist": "John Cosani",
+  "title": "Power Pink",
+  "E_calc": 7.3,
+  "nota": "power pink cambia el groove",
+  "fuente": "escucha del 150, 2026-10-01",
+  "veto": {
+   "alcance": "el set 150",
+   "fecha": "2026-10-01",
+   "textual": "power pink cambia el groove cambialo"
+  },
+  "groove_ok": false
+ },
+ "260623666": {
+  "artist": "Jonas Saalbach",
+  "title": "Keep Spirit High (Original Mix)",
+  "E_calc": 7.7,
+  "nota": "keep spirit high bien heroico puede andar ahi | keep spirit high, cambialo por alguno del 149",
+  "fuente": "escucha del 150, 2026-10-01",
+  "favorito": true,
+  "rol": "heroico",
+  "_correccion": "lo habia sacado yo por color p15, aplicando a los tres oscuros el criterio que el DJ dio sobre Amuja. El DJ lo escucho y dijo que ahi esta bien: el color bajo no lo molesta cuando el tema es heroico. Generalizar un veto a temas que el DJ no nombro fue de mas.",
+  "cambiado_en": "set 150",
+  "_no_es_veto": "pidio CAMBIARLO, no lo rechazo, y antes habia dicho 'kepp spirit high bien heroico puede andar ahi'. Sigue en el 151. Pedir cambiar un tema no es rechazarlo."
+ },
+ "161573466": {
+  "artist": "Rauschhaus",
+  "title": "Morning Walks",
+  "E_calc": 7.1,
+  "nota": "morning walks la baja",
+  "fuente": "escucha del 150, 2026-10-01",
+  "veto": {
+   "alcance": "el set 150",
+   "fecha": "2026-10-01",
+   "textual": "morning walks la baja"
+  }
+ },
+ "77870371": {
+  "artist": "MuscleDyke",
+  "title": "Dark White (Mind Echoes Remix)",
+  "E_calc": 6.5,
+  "nota": "dark white antes que los 3 primeros",
+  "fuente": "escucha del 150, 2026-10-01"
+ },
+ "14113136": {
+  "artist": "Gonzalo Cotroneo",
+  "title": "Dark Rain (Extended Mix)",
+  "E_calc": 7.3,
+  "nota": "dark rain tambien antes de los primeros",
+  "fuente": "escucha del 150, 2026-10-01"
+ },
+ "34012266": {
+  "artist": "Tom Pavicich",
+  "title": "Olimpo (Ignacio Berardi Remix)",
+  "E_calc": 7.9,
+  "favorito": true,
+  "nota": "olimpo bien",
+  "fuente": "escucha del 150, 2026-10-01"
+ },
+ "144658018": {
+  "artist": "COQUEIT",
+  "title": "Dock (Original Mix)",
+  "E_calc": 7.0,
+  "favorito": true,
+  "groove_ok": true,
+  "nota": "dock tecnoso bien, puede andar en esa ubicacion | tenemos algun reemplazo a dock (escuchando el 150)",
+  "fuente": "escucha del 150, 2026-10-01",
+  "cambiado_en": "set 150",
+  "_no_es_veto": "pidio un REEMPLAZO y antes habia dicho 'dock tecnoso bien, puede andar en esa ubicacion'. No dijo nada de lo que el tema es. Sigue en el 151."
+ },
+ "44311136": {
+  "artist": "Envotion",
+  "title": "Adrift (Sebastian Sellares Remix)",
+  "E_calc": 6.6,
+  "nota": "adrift muy heroico, tal vez mas al final o cambiarlo por mas energetico",
+  "fuente": "escucha del 150, 2026-10-01",
+  "ubicacion": "final",
+  "_correccion_2026-10-01": "estaba anotado como VETO y no lo es. El DJ dijo 'adrift muy heroico tal vez mas al final o cambiarlo por mas energetico': ofrecio dos opciones, y la primera es MOVERLO. Pedir cambiar un tema no es rechazarlo, y anotarlo como veto lo saca de todos los sets para siempre. Queda como nota de ubicacion. En el 151 no entro porque su 11A no tiene vecino de rueda en la cola, que es la segunda opcion que el mismo dio, no un rechazo."
+ },
+ "248152537": {
+  "artist": "Mindlancholic",
+  "title": "Mirages in Space",
+  "nota_150": "el DJ lo saco del 150 el 2026-10-01",
+  "veto": {
+   "alcance": "el set 150",
+   "fecha": "2026-10-01",
+   "textual": "del 150 saca dondonpachi citadel mirages in space; perpetual tambien cambialo"
+  }
+ },
+ "124315085": {
+  "artist": "John Keding",
+  "title": "Perpetual (Hobin Rude Extended Remix)",
+  "nota_150": "el DJ lo saco del 150 el 2026-10-01",
+  "veto": {
+   "alcance": "el set 150",
+   "fecha": "2026-10-01",
+   "textual": "del 150 saca dondonpachi citadel mirages in space; perpetual tambien cambialo"
+  }
+ },
+ "240028414": {
+  "artist": "Låpsley, Franky Wah",
+  "title": "Stolen Glances (feat. Låpsley) (Original Mix)",
+  "nota_150": "stolen, nada que ver",
+  "fuente": "escucha del 150, 2026-10-01",
+  "veto": {
+   "alcance": "el set 150",
+   "fecha": "2026-10-01",
+   "textual": "stolen, nada que ver"
+  }
+ },
+ "162287546": {
+  "artist": "Durante",
+  "title": "Never B Alone (Extended Mix)",
+  "nota_149": "el DJ lo saco de la lista en Spotify",
+  "fuente": "edicion del DJ, 2026-10-01",
+  "veto": {
+   "alcance": "el set 149",
+   "fecha": "2026-10-01",
+   "textual": "saque temas"
+  }
+ },
+ "163751611": {
+  "artist": "Sunchain",
+  "title": "Neurosonic Drift (Taylan Extended Mix)",
+  "nota_149": "el DJ lo saco de la lista en Spotify",
+  "fuente": "edicion del DJ, 2026-10-01",
+  "veto": {
+   "alcance": "el set 149",
+   "fecha": "2026-10-01",
+   "textual": "saque temas"
+  }
+ },
+ "95485469": {
+  "artist": "Maze 28",
+  "title": "Constant Daydream (TEELCO Remix)",
+  "E_calc": 6.9,
+  "favorito": true,
+  "nota": "teelco esta bien",
+  "fuente": "escucha 2026-10-01",
+  "_refuta_reglas": "Este tema NO pasa sonido_del_150: 9 secciones (max 8) y drop 14% (min 15%). El DJ lo aprobo igual. Primer caso en que las reglas rechazan algo que el acepta, y confirma la jerarquia escrita: las reglas FILTRAN, el oido del DJ DECIDE. No se toca el umbral por un caso; se anota y se mira si se repite."
+ },
+ "233643423": {
+  "artist": "Ra Duh",
+  "title": "Ganymede (Original Mix) ",
+  "E_calc": 6.1,
+  "favorito": true,
+  "nota": "ganymed tambien antes, es de construccion",
+  "fuente": "escucha 2026-10-01"
+ },
+ "94334109": {
+  "artist": "Jamie Stevens, GMJ, Matter, Wilma (AU)",
+  "title": "Tell You Later feat. Wilma (AU) (GMJ & Matter Remix)",
+  "E_calc": 5.6,
+  "favorito": true,
+  "nota": "tell you later muy bien",
+  "fuente": "escucha 2026-10-01"
+ },
+ "21782262": {
+  "artist": "Molac",
+  "title": "Crisopea (Ilias Katelanos & Plecta Remix)",
+  "E_calc": 5.2,
+  "favorito": true,
+  "nota": "crisopea esta bueno",
+  "fuente": "escucha 2026-10-01"
+ },
+ "132154683": {
+  "artist": "Samuel (LK)",
+  "title": "Pulse (Casnik Remix)",
+  "nota": "cambiame pulse por the silver lily",
+  "cambiado_en": "set 150",
+  "_no_es_veto": "pidio CAMBIARLO, no lo rechazo: no dijo nada de lo que el tema ES. Sigue en el 151. Pedir cambiar un tema no es rechazarlo."
+ },
+ "77712466": {
+  "artist": "Kasper Koman",
+  "title": "Sinking Sky",
+  "favorito": true,
+  "nota": "me gusta la eleccion pero lo he tocado",
+  "gastado": {
+   "fecha": "2026-10-02",
+   "alcance": "esta fecha",
+   "_que_quiere_decir": "ESTA BIEN ELEGIDO y le gusta: el DJ dijo 'me gusta la eleccion'. Solo no entra en ESTA fecha porque ya lo toco --2 pasadas en djmdHistory--. Para otra fecha es candidato de primera."
+  }
+ },
+ "141473984": {
+  "artist": "Habitatt",
+  "title": "Fly With Me (Extended Mix)",
+  "E_calc": 5.9,
+  "nota": "'El tema fly for me algo asi no va' / 'Sacalo y rehace' / 'Aprende por que lo pusiste mal'",
+  "fuente": "escucha del set 157 (Session 04), 2026-10-20",
+  "veto": true
+ },
+ "57011885": {
+  "artist": "Kyotto",
+  "title": "District (Original Mix)",
+  "E_calc": 5.8,
+  "nota": "'district tampoco va'",
+  "fuente": "escucha del set 157 (Session 04), 2026-10-20",
+  "veto": true
+ },
+ "53801929": {
+  "artist": "Matthew Sona",
+  "title": "Prismatik (Original Mix)",
+  "E_calc": 5.2,
+  "nota": "esta en la radio de spoty esta muy bueno",
+  "fuente": "pedido para el 158 (b2b Grey Area), 2026-10-21",
+  "favorito": true
+ },
+ "188612304": {
+  "artist": "Supacooks",
+  "title": "Un Mundo En Paz (Extended Mix)",
+  "E_calc": 7.1,
+  "nota": "nu mondo en paz es malisimo, sacalo",
+  "fuente": "escucha del set 158 v3 (b2b Grey Area), 2026-10-22",
+  "veto": true,
+  "_alcance": "solo esta version: el Serious Dancers Remix (64018165) lo toco el 2026-10-19 y de ese no dijo nada"
+ },
+ "51864410": {
+  "artist": "Kebin Van Reeken",
+  "title": "Hypnotize (Extended Mix)",
+  "nota_159": "Hymnotize lo mismo y cambia. Revisa",
+  "fuente_159": "escucha del set 159, 2026-10-25, justo despues de 'The observer tambien muy oscuro para este set': 'lo mismo' = muy oscuro para este set. Cambio de ESTE set, no veto"
+ },
+ "62610640": {
+  "artist": "Cioz & Corpino",
+  "title": "Kari Lampi",
+  "E_calc": 6.7,
+  "nota": "kari lampi no me gusto",
+  "fuente": "escucha del 160, 2026-10-31"
+ },
+ "107307995": {
+  "artist": "Kamilo Sanclemente, Zalvador",
+  "title": "Elyseum (Weird Sounding Dude Extended Remix)",
+  "E_calc": 6.8,
+  "nota": "elyseum me gusto es mi sonido",
+  "fuente": "escucha del 160, 2026-10-31",
+  "favorito": true
+ },
+ "159236296": {
+  "artist": "Az Denar",
+  "title": "This Way (Original Mix)",
+  "E_calc": 7.1,
+  "nota": "this way no va se muere la energia",
+  "fuente": "escucha del 160, 2026-10-31"
+ },
+ "57865615": {
+  "artist": "Still-Life",
+  "title": "The Sound Of Herself (Original Mix)",
+  "E_calc": 7.4,
+  "nota": "the sound of herselfs mucha voz cambialo",
+  "fuente": "escucha del 160, 2026-10-31"
+ },
+ "189942084": {
+  "artist": "Stylo, Lonya",
+  "title": "Faisal (Original Mix) ",
+  "E_calc": 7.5,
+  "nota": "faisal y el ultimo muy oscuros",
+  "fuente": "escucha del 160, 2026-10-31"
+ },
+ "29453504": {
+  "artist": "Simos Tagias",
+  "title": "Atom (Not Demure Remix)",
+  "E_calc": 7.8,
+  "nota": "y atom el groove muy oscuro",
+  "fuente": "escucha del 160, 2026-10-31"
+ },
+ "205833469": {
+  "artist": "Andre Moret",
+  "title": "Sephira (Extended Mix)",
+  "E_calc": 5.6,
+  "nota": "el tema sephira tremendo de bueno",
+  "fuente": "escucha del 160, 2026-10-31",
+  "favorito": true
+ },
+ "56389471": {
+  "artist": "Guy J",
+  "title": "Evo (Original Mix)",
+  "E_calc": 5.5,
+  "nota": "evo temazo",
+  "fuente": "escucha del 160, 2026-10-31",
+  "favorito": true
+ },
+ "208007595": {
+  "artist": "D-Nox",
+  "title": "Your Love (Extended Mix)",
+  "E_calc": 5.6,
+  "nota": "you love de dnox es tremendo mal",
+  "fuente": "escucha del 160, 2026-10-31",
+  "favorito": true,
+  "_lectura": "\"mal\" como intensificador rioplatense: tremendo, mucho"
+ },
+ "220209023": {
+  "artist": "Julian Nates, ANUQRAM",
+  "title": "Driftline (Extended Mix)",
+  "E_calc": 5.6,
+  "nota": "me gusta en Spotify, en el autoplay despues de terminar el 162",
+  "fuente": "textual: 'saque algunos y marque como mg algunos que se pusieron lueego de terminar el set' (2026-11-12); entro a la biblioteca el 2026-11-19",
+  "favorito": true
+ },
+ "230459220": {
+  "artist": "Jiminy Hop, Audiense",
+  "title": "Vibes of the Life (Extended)",
+  "E_calc": 7.0,
+  "nota": "me gusta en Spotify, en el autoplay despues de terminar el 162",
+  "fuente": "textual: 'saque algunos y marque como mg algunos que se pusieron lueego de terminar el set' (2026-11-12); entro a la biblioteca el 2026-11-19",
+  "favorito": true
+ },
+ "132442267": {
+  "artist": "Nora En Pure",
+  "title": "Big World (Extended Mix)",
+  "E_calc": 6.5,
+  "nota": "me gusta en Spotify, en el autoplay despues de terminar el 162",
+  "fuente": "textual: 'saque algunos y marque como mg algunos que se pusieron lueego de terminar el set' (2026-11-12); entro a la biblioteca el 2026-11-19",
+  "favorito": true
+ },
+ "105965810": {
+  "artist": "Rauschhaus, Shayan Pasha",
+  "title": "Ionized (Original Mix)",
+  "E_calc": 6.5,
+  "nota": "me gusta en Spotify, en el autoplay despues de terminar el 162",
+  "fuente": "textual: 'saque algunos y marque como mg algunos que se pusieron lueego de terminar el set' (2026-11-12); entro a la biblioteca el 2026-11-19",
+  "favorito": true
+ },
+ "338431": {
+  "artist": "Michael A",
+  "title": "Infusion (Original Mix)",
+  "E_calc": 4.8,
+  "nota": "me gusta en Spotify, en el autoplay despues de terminar el 162",
+  "fuente": "textual: 'saque algunos y marque como mg algunos que se pusieron lueego de terminar el set' (2026-11-12); entro a la biblioteca el 2026-11-19",
+  "favorito": true
+ },
+ "110671815": {
+  "artist": "Modd",
+  "title": "Cloud Dancer (Extended Mix)",
+  "E_calc": 5.7,
+  "nota": "me gusta en Spotify, en el autoplay despues de terminar el 162",
+  "fuente": "textual: 'saque algunos y marque como mg algunos que se pusieron lueego de terminar el set' (2026-11-12); entro a la biblioteca el 2026-11-19",
+  "favorito": true
+ },
+ "32081699": {
+  "artist": "Kasey Taylor, Stereo Underground",
+  "title": "Lose Your Mind (Original Mix)",
+  "E_calc": 5.6,
+  "nota_165": "pool en el 165 (reserva del after de Navidad) — textual: '4 pool'",
+  "fuente_165": "escucha del 165 v1, 2026-11-27",
+  "_no_es_veto": true
+ },
+ "7965423": {
+  "artist": "Miro",
+  "title": "Paradise (Quivver Extended Remix)",
+  "E_calc": 5.4,
+  "nota_165": "cambio en el 165 (after de Navidad, bien arriba) — textual: '5 cambio'",
+  "fuente_165": "escucha del 165 v1, 2026-11-27",
+  "_no_es_veto": true
+ },
+ "117179206": {
+  "artist": "CamelPhat, Jem Cooke, Cristoph",
+  "title": "Breathe (Original Mix)",
+  "E_calc": 8.2,
+  "nota_165": "cambio en el 165 (after de Navidad, bien arriba) — textual: '8 cambio'",
+  "fuente_165": "escucha del 165 v1, 2026-11-27",
+  "_no_es_veto": true
+ },
+ "110614481": {
+  "artist": "Rubmak",
+  "title": "Fortuna (Extended Mix)",
+  "E_calc": 6.4,
+  "nota_165": "cambio en el 165 (after de Navidad, bien arriba) — textual: '10 cambio'",
+  "fuente_165": "escucha del 165 v1, 2026-11-27",
+  "_no_es_veto": true
+ },
+ "252803512": {
+  "artist": "Rauschhaus, Peer Kusiv",
+  "title": "Breathe (Original Mix)",
+  "E_calc": 5.3,
+  "nota_165": "cambio en el 165 (after de Navidad, bien arriba) — textual: '12 cambio'",
+  "fuente_165": "escucha del 165 v1, 2026-11-27",
+  "_no_es_veto": true
+ },
+ "225170045": {
+  "artist": "Galestian, Claxy",
+  "title": "Before the Sun (Galestian Remix)",
+  "E_calc": 7.4,
+  "nota_165": "cambio en el 165 (after de Navidad, bien arriba) — textual: '13 cambio'",
+  "fuente_165": "escucha del 165 v1, 2026-11-27",
+  "_no_es_veto": true
+ },
+ "87622262": {
+  "artist": "Cass (UK)",
+  "title": "NotKansas (Baunder Remix)",
+  "E_calc": 6.3,
+  "nota_165": "cambio en el 165 (after de Navidad, bien arriba) — textual: '14 cambio'",
+  "fuente_165": "escucha del 165 v1, 2026-11-27",
+  "_no_es_veto": true
+ },
+ "16489024": {
+  "artist": "DAVI",
+  "title": "Self CNTRL (Original Mix)",
+  "E_calc": 6.6,
+  "nota_165": "pool en el 165 (reserva del after de Navidad) — textual: '15 pool'",
+  "fuente_165": "escucha del 165 v1, 2026-11-27",
+  "_no_es_veto": true
+ },
+ "149101778": {
+  "artist": "Jark Prongo, Hernan Cattaneo, Chocolate Puma, Brigado Crew",
+  "title": "Movin' Thru Your System (Extended Mix) ",
+  "E_calc": 6.6,
+  "nota_165": "pool en el 165 (reserva del after de Navidad) — textual: '16 pool'",
+  "fuente_165": "escucha del 165 v1, 2026-11-27",
+  "_no_es_veto": true
+ },
+ "196404350": {
+  "artist": "Maz (BR), Antdot, Ginton, Layefa",
+  "title": "Jolie Fille (Bhaskar Remix)",
+  "E_calc": 6.5,
+  "nota_165": "cambio en el 165 (after de Navidad, bien arriba) — textual: '17 cambio'",
+  "fuente_165": "escucha del 165 v1, 2026-11-27",
+  "_no_es_veto": true
+ },
+ "37442993": {
+  "artist": "Sainte Vie, Colyn",
+  "title": "Desert Sunrise (Extended) ",
+  "E_calc": 5.9,
+  "nota_165": "cambio en el 165 (after de Navidad) — textual: 'cambia desert sunrise'",
+  "fuente_165": "escucha del 165 v2, 2026-11-27",
+  "_no_es_veto": true
+ },
+ "267278064": {
+  "artist": "Lonya",
+  "title": "Ultimate Sin (Original Mix)",
+  "E_calc": 4.9,
+  "nota_165": "cambio en el 165 (after de Navidad) — textual: 'cambia ultima sin'",
+  "fuente_165": "escucha del 165 v2, 2026-11-27",
+  "_no_es_veto": true
+ }
 }

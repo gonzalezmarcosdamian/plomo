@@ -9,6 +9,46 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-11-27 — 165 v2, after de Navidad: escucha del DJ, el 150 y la rueda de los pros
+
+"el set de after bibi sera de navidad una fecha core para mi", "2 horas tocadas tiene que ser, los 3 primeros
+marcan el set", "que la fecha ahora se llame navidad y dejame un pool mas amplio, usa temas del 150",
+"abundance comenzaba el otro set ahora esta 13 es raro eso", "hace loop mirando set de simon o profesionales".
+
+- **Escucha.**
+  - Ok: 1-3, Shine, Magma, Songstar, State of Progression y Too High.
+  - Pool: Lose Your Mind, Self CNTRL y Movin' Thru.
+  - Cambio, para este set y sin veto: Paradise, los dos Breathe, Fortuna, Before the Sun, NotKansas, Jolie
+    Fille y despues Desert Sunrise y Ultimate Sin. Quedan como `nota_165` en `energia_percibida`.
+- **Que separa lo aprobado de lo cambiado.** Lo que se cae. Los aprobados van de 2.5 a 5.7 dB de rango y
+  tienen breakdown de 39 compases o menos. Breathe tiene 7.9 dB y 56 compases, Fortuna 10.1 y 47, Before the
+  Sun 7.0 y 51. Es un borde del set, no una regla.
+- **Pekovanye.** El DJ lo sumo en Spotify. Salio el 21/11 y no esta en Muzpa, Beatport ni Tunebat, y Spotify
+  no da preview ni features.
+  - Va #18, solo en Spotify, con content_id `spotify:<id>`: build_set lo saltea.
+  - Rekordbox tiene 18 temas y Spotify 19.
+- **Errores mios que marco el DJ.**
+  - Abundance (abre el 150, 19% en sus tandas) habia quedado en el 13. Los del 150 entraban sin su posicion en
+    las tandas, y tambien Sizer y Painting in the Sky quedaban al final siendo de arranque.
+  - Ultimate Sin volvio en una corrida porque su cambio no estaba anotado.
+  - Un buscador con fijos repitio Pleyadian.
+- **El loop contra los pros.**
+  - La version con Abundance en el 13 tenia 65% de pasos de 1 en la rueda y 0% de saltos de 3 o mas.
+  - Pros (65 setlists): 22% y 30%. El DJ en sus tandas: 31% y 29%. Simon: 0% y 50%, con 3 ventanas.
+  - Con la rueda escalonada, un tope de pasos de 1 y la posicion de sus tandas como costo, el set queda dentro
+    de p10-p90 de los pros y de sus tandas en las 8 medidas.
+  - El juez queda en la config.
+- **Resultado.**
+  - 19 temas, 2.16 h a 8.8 por hora. Groove 1.03 (pros 1.25).
+  - 4 del 150: Abundance en el 4, Amnesia, Olimpo y Aria.
+  - La lista paso a llamarse "— Navidad" en Rekordbox y en Spotify, con el mismo link. Spotify tardo unos 20 s
+    en mostrar el nombre nuevo.
+  - Reserva "165 · Pool · After Bibi · Navidad": 31 temas por tonalidad.
+- **Pendiente.**
+  - El DJ lo escucha entero.
+  - El pen sigue con la v1. Se actualiza al cerrar: borrar el 165 en las dos bibliotecas del pen y
+    sincronizar.
+
 ## 2026-11-22 — set 165, after en lo de Bibi, progressive bien arriba (Spotify, Rekordbox y pen)
 
 "research descargas todo, armado de set, bien arriba de progresive house de 2 horas para after bibi",

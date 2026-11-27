@@ -1,5 +1,5 @@
 {
- "name": "165. After Bibi · Progressive bien arriba — 2h — 2026-11-22",
+ "name": "165. After Bibi · Progressive bien arriba — 2h — Navidad",
  "duration_h": 2.0,
  "bpm_range": [
   100,
@@ -7,7 +7,7 @@
  ],
  "max_per_artist": 4,
  "keep_order": true,
- "_nota": "v1 (2026-11-22): 'research descargas todo, armado de set, bien arriba de progresive house de 2 horas para after bibi' / 'armalo en spoty y en rekor' / 'bien arriba acordate'. 7 de los 21 nuevos del research de pico (data/research_peak_2026-11.json), bajados de Muzpa, medidos e importados; el resto, lo que el DJ pasa en el ultimo tercio de sus tandas y lo que los pros tocan arriba. BPM 123 -> 126 sin bajar nunca, rueda de a 1, cierra con Marsh - Too High. Criterio en data/set_configs/165_after_bibi.json.",
+ "_nota": "v2 (2026-11-27), after de Bibi en Navidad ('fecha core'). Escucha del DJ: 1-3 ok ('los 3 primeros marcan el set'); Shine, Magma, Songstar, State of Progression y Too High ok; Lose Your Mind, Self CNTRL y Movin' Thru a pool; Paradise, Breathe x2, Fortuna, Before the Sun, NotKansas, Jolie Fille, Desert Sunrise y Ultimate Sin cambio; Pekovanye reordenar. '2 horas tocadas', 'usa temas del 150', 'abundance comenzaba el otro set' y 'hace loop mirando set de simon o profesionales': 19 temas (2.16 h), 8 aprobados fijos, 4 del 150 ubicados donde los toca en sus tandas, rueda con la distribucion de los pros (OK contra 65 setlists y contra sus tandas). Pekovanye (#18) solo en Spotify. Reserva: '165 · Pool · After Bibi · Navidad'. Criterio en data/set_configs/165_after_bibi.json.",
  "tracks": [
   {
    "artist": "Kamilo Sanclemente",
@@ -25,14 +25,14 @@
    "content_id": "263165508"
   },
   {
-   "artist": "Kasey Taylor, Stereo Underground",
-   "title": "Lose Your Mind (Original Mix)",
-   "content_id": "32081699"
+   "artist": "Paul Thomas, Maze 28",
+   "title": "Abundance (Original Mix)",
+   "content_id": "142322723"
   },
   {
-   "artist": "Miro",
-   "title": "Paradise (Quivver Extended Remix)",
-   "content_id": "7965423"
+   "artist": "84 Avenue, Jou Nielsen, Paul Ikky",
+   "title": "Black Mirage (Durante Extended Remix)",
+   "content_id": "92905250"
   },
   {
    "artist": "D-Nox, Andre Moret",
@@ -45,9 +45,9 @@
    "content_id": "200451700"
   },
   {
-   "artist": "CamelPhat, Jem Cooke, Cristoph",
-   "title": "Breathe (Original Mix)",
-   "content_id": "117179206"
+   "artist": "Henry Saiz",
+   "title": "We Are All (Hernan Cattaneo & Kevin Di Serna)",
+   "content_id": "73245568"
   },
   {
    "artist": "Mercurio, Sasha",
@@ -55,9 +55,9 @@
    "content_id": "13259915"
   },
   {
-   "artist": "Rubmak",
-   "title": "Fortuna (Extended Mix)",
-   "content_id": "110614481"
+   "artist": "Korolova & Monophase (IT)",
+   "title": "Reactive (Extended Mix)",
+   "content_id": "189709057"
   },
   {
    "artist": "Ruben Karapetyan",
@@ -65,34 +65,40 @@
    "content_id": "140508748"
   },
   {
-   "artist": "Rauschhaus, Peer Kusiv",
-   "title": "Breathe (Original Mix)",
-   "content_id": "252803512"
+   "artist": "Facundo Sval, Dion Paola (AUS)",
+   "title": "Pleyadian (Original Mix)",
+   "content_id": "105773649"
   },
   {
-   "artist": "Galestian, Claxy",
-   "title": "Before the Sun (Galestian Remix)",
-   "content_id": "225170045"
+   "artist": "Rockka",
+   "title": "Amnesia (Fuenka Remix)",
+   "content_id": "216766461"
   },
   {
-   "artist": "Cass (UK)",
-   "title": "NotKansas (Baunder Remix)",
-   "content_id": "87622262"
+   "artist": "Tom Pavicich",
+   "title": "Olimpo (Ignacio Berardi Remix)",
+   "content_id": "34012266"
   },
   {
-   "artist": "DAVI",
-   "title": "Self CNTRL (Original Mix)",
-   "content_id": "16489024"
+   "artist": "Andre Moret",
+   "title": "Aria (Gorkiz Remix)",
+   "content_id": "225441549"
   },
   {
-   "artist": "Jark Prongo, Hernan Cattaneo, Chocolate Puma, Brigado Crew",
-   "title": "Movin' Thru Your System (Extended Mix) ",
-   "content_id": "149101778"
+   "artist": "Dave Seaman",
+   "title": "Nightfalls (Dilby Remix)",
+   "content_id": "231382469"
   },
   {
-   "artist": "Maz (BR), Antdot, Ginton, Layefa",
-   "title": "Jolie Fille (Bhaskar Remix)",
-   "content_id": "196404350"
+   "artist": "Andy Woldman",
+   "title": "Roots (Extended Mix)",
+   "content_id": "89377445"
+  },
+  {
+   "artist": "Etzu Mahkayah",
+   "title": "Pekovanye",
+   "content_id": "spotify:3CSYzERH2FQ8SlIJr5ueHI",
+   "solo_spotify": true
   },
   {
    "artist": "Marsh",

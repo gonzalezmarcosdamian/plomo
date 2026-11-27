@@ -1,7 +1,7 @@
 {
  "_comentario": "Set 165 v1, 2026-11-22: after en lo de Bibi, progressive bien arriba, 2 h. Rekordbox y Spotify desde la misma receta (data/set_targets/set_165.json). Este archivo deja el pedido, el metodo y los numeros para iterarlo.",
  "num": 165,
- "name": "165. After Bibi · Progressive bien arriba — 2h — 2026-11-22",
+ "name": "165. After Bibi · Progressive bien arriba — 2h — Navidad",
  "textual": "research descargas todo, armado de set, bien arriba de progresive house de 2 horas para after bibi / armalo en spoty y en rekor / tenes mi ok para todo incluso enchufe el pen / bien arriba acordate (el DJ, 2026-11-22)",
  "_identidad": "Dos horas de after sin bajar nunca: lo que el DJ pasa en el ultimo tercio de sus tandas y lo que hoy tocan arriba Cattaneo, D-Nox, Kamilo, Guy J y Marsh, con 7 nuevos de Muzpa. Menor, con color, de 123 a 126 BPM, y cierra en lo mas alto con Marsh.",
  "research": {
@@ -335,5 +335,467 @@
    "por_medida": false
   }
  ],
- "pendiente": "Nada esta aprobado: si cambia algo, se cambia en Spotify y se baja (Spotify manda)."
+ "pendiente": "v2 para escuchar entera. Pen con la v1: al cerrar, borrar el 165 del pen en las dos bibliotecas y sincronizar (el Sync Manager no actualiza listas existentes); la reserva va nueva. Pekovanye: bajarlo cuando aparezca en Muzpa.",
+ "contexto": "after en lo de Bibi en Navidad: 'el set de after bibi sera de navidad una fecha core para mi' (el DJ, 2026-11-27)",
+ "escucha": [
+  {
+   "fecha": "2026-11-27",
+   "textual": "los 3 primeros temas estan bien pasame la lista y te darer los que iran a pool y los que iran a cambio",
+   "aprobados": [
+    "Astronauts Nightmares (DJ Ruby Extended Remix)",
+    "Simulator Reset",
+    "Molicocha"
+   ],
+   "textual_2": "4 pool 5 cambio o6 y 7 ok 8 cambio 9 ok 10 cambio 11 ok 12 cambio 13 cambio 14 cambio 15 16 pool 17 cambio 18 ok 19 reordenar, fijate spoty",
+   "ok": [
+    "Shine (Extended Mix)",
+    "Magma (COQUEIT Extended Mix)",
+    "Songstar (Original Mix)",
+    "State of Progression (Dilby Extended Remix)",
+    "Too High (Extended Mix)"
+   ],
+   "pool": [
+    "Lose Your Mind (Original Mix)",
+    "Self CNTRL (Original Mix)",
+    "Movin' Thru Your System (Extended Mix) "
+   ],
+   "cambio": [
+    "Paradise (Quivver Extended Remix)",
+    "Breathe (Original Mix)",
+    "Fortuna (Extended Mix)",
+    "Breathe (Original Mix)",
+    "Before the Sun (Galestian Remix)",
+    "NotKansas (Baunder Remix)",
+    "Jolie Fille (Bhaskar Remix)"
+   ],
+   "reordenar": "Etzu Mahkayah - Pekovanye",
+   "textual_3": "2 horas tocadas tiene que ser, los 3 primeros marcan el set",
+   "textual_4": "que la fecha ahora se llame navidad y dejame un pool mas amplio, usa temas del 150 tambien si necesitas para agrandar el set"
+  },
+  {
+   "fecha": "2026-11-27",
+   "textual": "cambia desert sunrise",
+   "cambio": [
+    "Desert Sunrise (Extended) "
+   ],
+   "reemplazo": "Julian Nates - A Better Place (Original Mix): 9A, 124, familia a los 3 primeros 1.85 (la mejor), rango 4.0 dB, breakdown 28; entre Magma (9A) y Songstar (8A). Las alternativas (Cosmic Dot, Gone, Pulse) bajaban a 123"
+  },
+  {
+   "fecha": "2026-11-27",
+   "textual": [
+    "cambia ultima sin",
+    "hace una nueva auditoria e iteralo lo voy a esuchar entero",
+    "abundance comenzaba el otro set ahora esta 13 es raro eso",
+    "hace loop mirando set de simon o profesionales, para que te de OK y luego mandame a escuchar"
+   ]
+  }
+ ],
+ "spotify_19": "Etzu Mahkayah - Pekovanye aparecio como #19 en la lista de Spotify (no lo puso el armado); no esta en Muzpa ni en la biblioteca",
+ "vuelta_2": {
+  "que_separa": "aprobados: rango dinamico 2.5-5.7 dB y breakdown <= 39 compases (mediana 4.3 dB, 30). Cambios: Breathe CamelPhat 7.9 dB y 56 compases, Fortuna 10.1 y 47, Before the Sun 7.0 y 51, Jolie Fille 6.5; el pool Movin' Thru 12.3 dB. O sea, para este after: lo que se cae. Paradise, Breathe (Rauschhaus) y NotKansas no comparten una medida: es oido, no se inventa regla. Pista del set, no regla general",
+  "reemplazos": "los 8 aprobados fijos en su lugar; huecos llenados con biblioteca prog/melodic 123-126.5 con receta, rango <= 5.7, breakdown <= 39, color >= 0.35, densidad 10.3-15.8, graves >= 36, E_calc >= 4.5, de su mundo (Shapeless salio por ajeno), familia = distancia media a los 3 PRIMEROS ('los 3 primeros marcan el set'), el 60% mas cercano (p60 = 2.7) en densidad, sub, bajo, medio, aire, color, LUFS). Costo: 4 x familia - 2 x senal de arriba; rueda, BPM (4 por BPM que baja), groove, escalera y bajon de E como en la v1; 18 temas para 2 h tocadas (8.8 por hora): 9 huecos, dos de ellos donde estaban los de pool; en el ultimo 40% del set nada debajo de 124 BPM",
+  "decisiones": "Saltos de rueda de 2 en Reactive (8A) -> State of Progression (10A) y Sizer (11A) -> Painting in the Sky (1A): no hay 9A ni 12A cerca. Tramo 12-16 en 11A (meseta de 5: Pleyadian, Abundance, Black Mirage, Ultimate Sin, Sizer). Groove con peso 6 por punto sobre 1.25: salto mediano 1.32 (con 3 daba 1.40 y cerraba con Roots, E 4.8)",
+  "pekovanye": "Etzu Mahkayah - Pekovanye, album Conscious Evolution (2026-11-21), 6:40. No esta en Muzpa (ni el tema ni el album), ni en Beatport/Tunebat/SongBPM; Spotify no da preview ni audio-features (403). El artista hace 125-127 BPM, casi siempre menor. Va #15, donde falta el 12A entre 11A y 1A; su mezcla se decide a oido",
+  "duracion": "19 temas con Pekovanye, 136 min de archivo: 2.16 h a 8.8 por hora; groove 1.03 de mediana (pros 1.25)",
+  "orden_v2": [
+   {
+    "pos": 1,
+    "tema": "Kamilo Sanclemente - Astronauts Nightmares (DJ Ruby Extended Remix)",
+    "content_id": "117129270",
+    "bpm": 123.0,
+    "key": "6A",
+    "aprobado": true,
+    "del_150": false,
+    "familia_a_los_3": 0,
+    "rango": null,
+    "bd": null
+   },
+   {
+    "pos": 2,
+    "tema": "Julian Nates - Simulator Reset (Original Mix)",
+    "content_id": "206315618",
+    "bpm": 123.0,
+    "key": "7A",
+    "aprobado": true,
+    "del_150": false,
+    "familia_a_los_3": 0,
+    "rango": null,
+    "bd": null
+   },
+   {
+    "pos": 3,
+    "tema": "Melodiam (AR) - Molicocha (Extended Mix)",
+    "content_id": "263165508",
+    "bpm": 123.0,
+    "key": "8A",
+    "aprobado": true,
+    "del_150": false,
+    "familia_a_los_3": 0,
+    "rango": null,
+    "bd": null
+   },
+   {
+    "pos": 4,
+    "tema": "Tom Pavicich - Olimpo (Ignacio Berardi Remix)",
+    "content_id": "34012266",
+    "bpm": 123.0,
+    "key": "7A",
+    "aprobado": false,
+    "del_150": true,
+    "familia_a_los_3": 2.233,
+    "rango": 4.6,
+    "bd": 32
+   },
+   {
+    "pos": 5,
+    "tema": "Rockka - Amnesia (Fuenka Remix)",
+    "content_id": "216766461",
+    "bpm": 123.0,
+    "key": "7A",
+    "aprobado": false,
+    "del_150": true,
+    "familia_a_los_3": 2.725,
+    "rango": 3.7,
+    "bd": 31
+   },
+   {
+    "pos": 6,
+    "tema": "D-Nox, Andre Moret - Shine (Extended Mix)",
+    "content_id": "112900288",
+    "bpm": 124.0,
+    "key": "8A",
+    "aprobado": true,
+    "del_150": false,
+    "familia_a_los_3": 0,
+    "rango": null,
+    "bd": null
+   },
+   {
+    "pos": 7,
+    "tema": "Golan Zocher, Ojeni, NETAAA - Magma (COQUEIT Extended Mix)",
+    "content_id": "200451700",
+    "bpm": 124.0,
+    "key": "9A",
+    "aprobado": true,
+    "del_150": false,
+    "familia_a_los_3": 0,
+    "rango": null,
+    "bd": null
+   },
+   {
+    "pos": 8,
+    "tema": "Julian Nates - A Better Place (Original Mix)",
+    "content_id": "210398572",
+    "bpm": 124.0,
+    "key": "9A",
+    "aprobado": false,
+    "del_150": false,
+    "familia_a_los_3": 1.853,
+    "rango": 4.0,
+    "bd": 28
+   },
+   {
+    "pos": 9,
+    "tema": "Mercurio, Sasha - Songstar (Original Mix)",
+    "content_id": "13259915",
+    "bpm": 125.0,
+    "key": "8A",
+    "aprobado": true,
+    "del_150": false,
+    "familia_a_los_3": 0,
+    "rango": null,
+    "bd": null
+   },
+   {
+    "pos": 10,
+    "tema": "Korolova & Monophase (IT) - Reactive (Extended Mix)",
+    "content_id": "189709057",
+    "bpm": 125.0,
+    "key": "8A",
+    "aprobado": false,
+    "del_150": false,
+    "familia_a_los_3": 2.675,
+    "rango": 4.8,
+    "bd": 34
+   },
+   {
+    "pos": 11,
+    "tema": "Ruben Karapetyan - State of Progression (Dilby Extended Remix)",
+    "content_id": "140508748",
+    "bpm": 125.0,
+    "key": "10A",
+    "aprobado": true,
+    "del_150": false,
+    "familia_a_los_3": 0,
+    "rango": null,
+    "bd": null
+   },
+   {
+    "pos": 12,
+    "tema": "Facundo Sval, Dion Paola (AUS) - Pleyadian (Original Mix)",
+    "content_id": "105773649",
+    "bpm": 124.0,
+    "key": "11A",
+    "aprobado": false,
+    "del_150": false,
+    "familia_a_los_3": 2.226,
+    "rango": 3.0,
+    "bd": 18
+   },
+   {
+    "pos": 13,
+    "tema": "Paul Thomas, Maze 28 - Abundance (Original Mix)",
+    "content_id": "142322723",
+    "bpm": 123.0,
+    "key": "11A",
+    "aprobado": false,
+    "del_150": true,
+    "familia_a_los_3": 2.324,
+    "rango": 4.3,
+    "bd": 24
+   },
+   {
+    "pos": 14,
+    "tema": "84 Avenue, Jou Nielsen, Paul Ikky - Black Mirage (Durante Extended Remix)",
+    "content_id": "92905250",
+    "bpm": 124.0,
+    "key": "11A",
+    "aprobado": false,
+    "del_150": false,
+    "familia_a_los_3": 2.38,
+    "rango": 1.8,
+    "bd": 16
+   },
+   {
+    "pos": 15,
+    "tema": "Lonya - Ultimate Sin (Original Mix)",
+    "content_id": "267278064",
+    "bpm": 124.0,
+    "key": "11A",
+    "aprobado": false,
+    "del_150": false,
+    "familia_a_los_3": 2.589,
+    "rango": 4.2,
+    "bd": 12
+   },
+   {
+    "pos": 16,
+    "tema": "Agustin Pietrocola - Sizer (Original Mix)",
+    "content_id": "74740589",
+    "bpm": 123.0,
+    "key": "11A",
+    "aprobado": false,
+    "del_150": true,
+    "familia_a_los_3": 3.522,
+    "rango": 2.3,
+    "bd": 20
+   },
+   {
+    "pos": 17,
+    "tema": "Rauschhaus, Greta Meier - Painting in the Sky (Kamilo Sanclemente & Jossem Extended Remix)",
+    "content_id": "138963589",
+    "bpm": 124.0,
+    "key": "1A",
+    "aprobado": false,
+    "del_150": false,
+    "familia_a_los_3": 2.161,
+    "rango": 2.5,
+    "bd": 32
+   },
+   {
+    "pos": "18 (solo Spotify)",
+    "tema": "Etzu Mahkayah - Pekovanye",
+    "content_id": "spotify:3CSYzERH2FQ8SlIJr5ueHI"
+   },
+   {
+    "pos": 18,
+    "tema": "Marsh - Too High (Extended Mix)",
+    "content_id": "42183128",
+    "bpm": 126.0,
+    "key": "1A",
+    "aprobado": true,
+    "del_150": false,
+    "familia_a_los_3": 0,
+    "rango": null,
+    "bd": null
+   }
+  ],
+  "del_150": "entran Olimpo, Amnesia, Abundance y Sizer: los del 150 que no se caen (rango <= 5.7, breakdown <= 39) y van a 123 o mas. En la busqueda cuentan como familia (el 150 lo aprobo entero) y sin castigo de curva de tempo (123 se sube con el pitch). Afuera por caerse: Fading Silhouettes (breakdown 48), Seguro (7.0 dB), Thrill (6.9), Droplets (6.3), From Here (7.8), Touch The Sky (6.1)",
+  "loop_pros": {
+   "problema": "la version con Abundance en el 13 tenia 65% de pasos de 1 en la rueda y 0% de saltos de 3+. Pros (65 setlists, 78 ventanas de 8-18 temas): mediana 22% y 30%. Sus propias tandas (135 ventanas): 31% y 29%. Simon (3 ventanas): 0% y 50%. El armado era mas rigido que todos",
+   "posicion": "Abundance (19% en sus tandas, abre el 150), Sizer (38%) y Painting in the Sky (25%) estaban al 68-89% del set: a los del 150 se les habia dejado la posicion de sus tandas en blanco. Desde aca todo candidato con historia paga 4 x |posicion en el set - posicion en sus tandas| y lo que el pasa antes del 40% no entra despues del 60%",
+   "cambios_en_el_buscador": "rueda escalonada: 0 pasos 0, 1 paso 1, 2 pasos 2, 3 = 2.5, 4 = 3, 5 = 5, 6 = 6 (antes 3+ prohibido); salida solo si pasos de 1 <= 46% (p90 pros), saltos 3+ >= 12% y algun paso de 2; los del 150 con su familia real x 0.6 (no 0) y a lo sumo 4; groove 6 por punto sobre 1.25",
+   "veredicto": "OK de la referencia: dentro de p10-p90 de los pros y de sus tandas en las 8 medidas. Simon afuera, con 3 ventanas: dato, no medida",
+   "juez": "\npros (65 setlists): 78 ventanas\n  quieta        nuestro   0.29 | p10   0.08  mediana   0.30  p90   0.52  ok\n  un_paso       nuestro   0.41 | p10   0.10  mediana   0.22  p90   0.46  ok\n  dos           nuestro   0.06 | p10   0.00  mediana   0.09  p90   0.29  ok\n  tres_o_mas    nuestro   0.24 | p10   0.00  mediana   0.30  p90   0.62  ok\n  escalera      nuestro   3.00 | p10   1.00  mediana   2.00  p90   3.00  ok\n  bpm_salto>2   nuestro   0.00 | p10   0.00  mediana   0.12  p90   0.39  ok\n  bpm_recorrido nuestro   3.00 | p10   3.00  mediana   6.00  p90  14.00  ok\n  bpm_sube      nuestro   3.00 | p10  -3.00  mediana   1.50  p90  12.30  ok\n\nSimon Vuarambon: 3 ventanas\n  quieta        nuestro   0.29 | p10   0.34  mediana   0.38  p90   0.42  FUERA\n  un_paso       nuestro   0.41 | p10   0.00  mediana   0.00  p90   0.00  FUERA\n  dos           nuestro   0.06 | p10   0.11  mediana   0.12  p90   0.14  FUERA\n  tres_o_mas    nuestro   0.24 | p10   0.44  mediana   0.50  p90   0.54  FUERA\n  escalera      nuestro   3.00 | p10   2.00  mediana   2.00  p90   2.00  FUERA\n  bpm_salto>2   nuestro   0.00 | p10   0.00  mediana   0.00  p90   0.00  ok\n  bpm_recorrido nuestro   3.00 | p10   4.00  mediana   4.00  p90   4.00  FUERA\n  bpm_sube      nuestro   3.00 | p10  -2.80  mediana  -2.00  p90  -1.20  ok\n\nel DJ (sus tandas): 135 ventanas\n  quieta        nuestro   0.29 | p10   0.00  mediana   0.20  p90   0.42  ok\n  un_paso       nuestro   0.41 | p10   0.12  mediana   0.31  p90   0.57  ok\n  dos           nuestro   0.06 | p10   0.06  mediana   0.14  p90   0.32  ok\n  tres_o_mas    nuestro   0.24 | p10   0.06  mediana   0.29  p90   0.57  ok\n  escalera      nuestro   3.00 | p10   2.00  mediana   3.00  p90   6.00  ok\n  bpm_salto>2   nuestro   0.00 | p10   0.00  mediana   0.06  p90   0.25  ok\n  bpm_recorrido nuestro   3.00 | p10   2.00  mediana   4.00  p90   7.00  ok\n  bpm_sube      nuestro   3.00 | p10  -2.00  mediana   1.00  p90   4.00  ok\n\nVEREDICTO: OK de la referencia\n"
+  },
+  "orden_final": [
+   {
+    "pos": 1,
+    "tema": "Kamilo Sanclemente - Astronauts Nightmares (DJ Ruby Extended Remix)",
+    "content_id": "117129270",
+    "bpm": 123.0,
+    "key": "6A",
+    "aprobado": true,
+    "del_150": false
+   },
+   {
+    "pos": 2,
+    "tema": "Julian Nates - Simulator Reset (Original Mix)",
+    "content_id": "206315618",
+    "bpm": 123.0,
+    "key": "7A",
+    "aprobado": true,
+    "del_150": false
+   },
+   {
+    "pos": 3,
+    "tema": "Melodiam (AR) - Molicocha (Extended Mix)",
+    "content_id": "263165508",
+    "bpm": 123.0,
+    "key": "8A",
+    "aprobado": true,
+    "del_150": false
+   },
+   {
+    "pos": 4,
+    "tema": "Paul Thomas, Maze 28 - Abundance (Original Mix)",
+    "content_id": "142322723",
+    "bpm": 123.0,
+    "key": "11A",
+    "aprobado": false,
+    "del_150": true
+   },
+   {
+    "pos": 5,
+    "tema": "84 Avenue, Jou Nielsen, Paul Ikky - Black Mirage (Durante Extended Remix)",
+    "content_id": "92905250",
+    "bpm": 124.0,
+    "key": "11A",
+    "aprobado": false,
+    "del_150": false
+   },
+   {
+    "pos": 6,
+    "tema": "D-Nox, Andre Moret - Shine (Extended Mix)",
+    "content_id": "112900288",
+    "bpm": 124.0,
+    "key": "8A",
+    "aprobado": true,
+    "del_150": false
+   },
+   {
+    "pos": 7,
+    "tema": "Golan Zocher, Ojeni, NETAAA - Magma (COQUEIT Extended Mix)",
+    "content_id": "200451700",
+    "bpm": 124.0,
+    "key": "9A",
+    "aprobado": true,
+    "del_150": false
+   },
+   {
+    "pos": 8,
+    "tema": "Henry Saiz - We Are All (Hernan Cattaneo & Kevin Di Serna)",
+    "content_id": "73245568",
+    "bpm": 125.0,
+    "key": "8A",
+    "aprobado": false,
+    "del_150": false
+   },
+   {
+    "pos": 9,
+    "tema": "Mercurio, Sasha - Songstar (Original Mix)",
+    "content_id": "13259915",
+    "bpm": 125.0,
+    "key": "8A",
+    "aprobado": true,
+    "del_150": false
+   },
+   {
+    "pos": 10,
+    "tema": "Korolova & Monophase (IT) - Reactive (Extended Mix)",
+    "content_id": "189709057",
+    "bpm": 125.0,
+    "key": "8A",
+    "aprobado": false,
+    "del_150": false
+   },
+   {
+    "pos": 11,
+    "tema": "Ruben Karapetyan - State of Progression (Dilby Extended Remix)",
+    "content_id": "140508748",
+    "bpm": 125.0,
+    "key": "10A",
+    "aprobado": true,
+    "del_150": false
+   },
+   {
+    "pos": 12,
+    "tema": "Facundo Sval, Dion Paola (AUS) - Pleyadian (Original Mix)",
+    "content_id": "105773649",
+    "bpm": 124.0,
+    "key": "11A",
+    "aprobado": false,
+    "del_150": false
+   },
+   {
+    "pos": 13,
+    "tema": "Rockka - Amnesia (Fuenka Remix)",
+    "content_id": "216766461",
+    "bpm": 123.0,
+    "key": "7A",
+    "aprobado": false,
+    "del_150": true
+   },
+   {
+    "pos": 14,
+    "tema": "Tom Pavicich - Olimpo (Ignacio Berardi Remix)",
+    "content_id": "34012266",
+    "bpm": 123.0,
+    "key": "7A",
+    "aprobado": false,
+    "del_150": true
+   },
+   {
+    "pos": 15,
+    "tema": "Andre Moret - Aria (Gorkiz Remix)",
+    "content_id": "225441549",
+    "bpm": 125.0,
+    "key": "6A",
+    "aprobado": false,
+    "del_150": true
+   },
+   {
+    "pos": 16,
+    "tema": "Dave Seaman - Nightfalls (Dilby Remix)",
+    "content_id": "231382469",
+    "bpm": 125.0,
+    "key": "6A",
+    "aprobado": false,
+    "del_150": false
+   },
+   {
+    "pos": 17,
+    "tema": "Andy Woldman - Roots (Extended Mix)",
+    "content_id": "89377445",
+    "bpm": 125.0,
+    "key": "2A",
+    "aprobado": false,
+    "del_150": false
+   },
+   {
+    "pos": "18 (solo Spotify)",
+    "tema": "Etzu Mahkayah - Pekovanye",
+    "content_id": "spotify:3CSYzERH2FQ8SlIJr5ueHI"
+   },
+   {
+    "pos": 18,
+    "tema": "Marsh - Too High (Extended Mix)",
+    "content_id": "42183128",
+    "bpm": 126.0,
+    "key": "1A",
+    "aprobado": true,
+    "del_150": false
+   }
+  ]
+ }
 }

@@ -3734,8 +3734,8 @@ la cuota de la app (26/10 ~11:40) desde el borrador, mismo orden.
 | 17 | Artic White | Rosea (D-Nox, Kamilo Sanclemente Extended Remix) | 124 | 7.0 |
 
 
-## Set 165. 165. After Bibi · Progressive bien arriba — 2h — 2026-11-22
-**Armado:** 2026-11-22  
+## Set 165. 165. After Bibi · Progressive bien arriba — 2h — Navidad
+**Armado:** 2026-11-27  
 **Duracion:** 2.0h  
 **Tracks:** 18  
 **BPM range:** 100-140  
@@ -3745,26 +3745,28 @@ la cuota de la app (26/10 ~11:40) desde el borrador, mismo orden.
 | 1 | Kamilo Sanclemente | Astronauts Nightmares (DJ Ruby Extended Remix) | 123 | 7.4 |
 | 2 | Julian Nates | Simulator Reset (Original Mix) | 123 | 5.3 |
 | 3 | Melodiam (AR) | Molicocha (Extended Mix) | 123 | 6.1 |
-| 4 | Kasey Taylor, Stereo Underground | Lose Your Mind (Original Mix) | 123 | 5.6 |
-| 5 | Miro | Paradise (Quivver Extended Remix) | 124 | 5.4 |
+| 4 | Paul Thomas, Maze 28 | Abundance (Original Mix) | 123 | 7.1 |
+| 5 | 84 Avenue, Jou Nielsen, Paul Ikky | Black Mirage (Durante Extended Remix) | 124 | 5.9 |
 | 6 | D-Nox, Andre Moret | Shine (Extended Mix) | 124 | 7.4 |
 | 7 | Golan Zocher, Ojeni, NETAAA | Magma (COQUEIT Extended Mix) | 124 | 6.2 |
-| 8 | CamelPhat, Jem Cooke, Cristoph | Breathe (Original Mix) | 125 | 8.2 |
+| 8 | Henry Saiz | We Are All (Hernan Cattaneo & Kevin Di Serna) | 125 | 4.8 |
 | 9 | Mercurio, Sasha | Songstar (Original Mix) | 125 | 5.9 |
-| 10 | Rubmak | Fortuna (Extended Mix) | 125 | 6.4 |
+| 10 | Korolova & Monophase (IT) | Reactive (Extended Mix) | 125 | 6.2 |
 | 11 | Ruben Karapetyan | State of Progression (Dilby Extended Remix) | 125 | 5.6 |
-| 12 | Rauschhaus, Peer Kusiv | Breathe (Original Mix) | 125 | 5.3 |
-| 13 | Galestian, Claxy | Before the Sun (Galestian Remix) | 126 | 7.4 |
-| 14 | Cass (UK) | NotKansas (Baunder Remix) | 125 | 6.3 |
-| 15 | DAVI | Self CNTRL (Original Mix) | 125 | 6.6 |
-| 16 | Jark Prongo, Hernan Cattaneo, Chocolate Puma, Brigado Crew | Movin' Thru Your System (Extended Mix)  | 125 | 6.6 |
-| 17 | Maz (BR), Antdot, Ginton, Layefa | Jolie Fille (Bhaskar Remix) | 125 | 6.5 |
+| 12 | Facundo Sval, Dion Paola (AUS) | Pleyadian (Original Mix) | 124 | 6.0 |
+| 13 | Rockka | Amnesia (Fuenka Remix) | 123 | 7.2 |
+| 14 | Tom Pavicich | Olimpo (Ignacio Berardi Remix) | 123 | 7.9 |
+| 15 | Andre Moret | Aria (Gorkiz Remix) | 125 | 5.8 |
+| 16 | Dave Seaman | Nightfalls (Dilby Remix) | 125 | 5.2 |
+| 17 | Andy Woldman | Roots (Extended Mix) | 125 | 4.8 |
 | 18 | Marsh | Too High (Extended Mix) | 126 | 5.1 |
 
-**Para que:** after en lo de Bibi, progressive bien arriba. Textual: "research descargas todo, armado de set,
-bien arriba de progresive house de 2 horas para after bibi" / "armalo en spoty y en rekor" / "bien arriba acordate".
-**Spotify:** https://open.spotify.com/playlist/3fEprSiMFhjpqJ6EXUoKq8 (18/18 validado; Shine y Breathe alla solo en edit).
-**Nuevos (7, de Muzpa, research de pico):** Simulator Reset, Lose Your Mind, Magma, Songstar, State of Progression,
-NotKansas, Jolie Fille. **Pen:** sincronizado el 2026-11-22 (Sets Armados, 18/18 con audio).
-**Criterio:** `data/set_configs/165_after_bibi.json`. Nada aprobado: si cambia, se cambia en Spotify y se baja.
+**Para que:** after en lo de Bibi en Navidad ("una fecha core para mi"), progressive bien arriba.
+**v2 (2026-11-27):** quedan fijos los 8 aprobados (1-3 "marcan el set", Shine, Magma, Songstar, State of Progression, Too High).
+Entran 4 del 150 (Abundance, Amnesia, Olimpo, Aria) donde el DJ los toca en sus tandas, y el resto por parecido a los 3 primeros sin nada que se caiga
+(rango <= 5.7 dB, breakdown <= 39). La rueda se movio como la de los pros y la suya: OK contra 65 setlists y contra sus tandas.
+**Solo en Spotify (#18):** Etzu Mahkayah - Pekovanye (no esta en Muzpa); Rekordbox tiene 18, Spotify 19.
+**Reserva:** "165 · Pool · After Bibi · Navidad" (31 temas, por tonalidad).
+**Spotify:** https://open.spotify.com/playlist/3fEprSiMFhjpqJ6EXUoKq8 (19/19 validado). **Pen:** todavia con la v1; se actualiza al cerrar la lista.
+**Criterio:** `data/set_configs/165_after_bibi.json`.
 
