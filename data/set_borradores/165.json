@@ -58,12 +58,12 @@
    "duracion": "7:35"
   },
   {
-   "spotify_id": "3QOCOph56De2Yw8O6iC9BZ",
-   "content_id": "142322723",
-   "artista": "Paul Thomas, Maze 28",
-   "titulo": "Abundance (Original Mix)",
+   "spotify_id": "3Qt5tX6EaDNb5oIJQInOyQ",
+   "content_id": "109086252",
+   "artista": "Jamie Stevens",
+   "titulo": "Tidings (Nick Warren & Nicolas Rada Remix)",
    "estado": "sin_escuchar",
-   "vuelta": 2
+   "vuelta": 3
   },
   {
    "spotify_id": "6o5TUsnLbxaA9LVHB8fRsw",
@@ -71,7 +71,7 @@
    "artista": "84 Avenue, Jou Nielsen, Paul Ikky",
    "titulo": "Black Mirage (Durante Extended Remix)",
    "estado": "sin_escuchar",
-   "vuelta": 2
+   "vuelta": 3
   },
   {
    "spotify_id": "3o57e9tWZsNs51aN9jJPJL",
@@ -114,12 +114,12 @@
    "duracion": "6:35"
   },
   {
-   "spotify_id": "6RVhAN1MttWnoYU9uE6GQ7",
-   "content_id": "73245568",
-   "artista": "Henry Saiz",
-   "titulo": "We Are All (Hernan Cattaneo & Kevin Di Serna)",
+   "spotify_id": "2D6Yrl8ff9tSnZYAC6De89",
+   "content_id": "252350736",
+   "artista": "Nicolas Viana",
+   "titulo": "Fog Machine (Extended Mix)",
    "estado": "sin_escuchar",
-   "vuelta": 2
+   "vuelta": 3
   },
   {
    "spotify_id": "77C3AvXDVM7zUT719eDFJs",
@@ -141,12 +141,12 @@
    "duracion": "9:17"
   },
   {
-   "spotify_id": "5B3WvKA7ga5HTeganKqZdE",
-   "content_id": "189709057",
-   "artista": "Korolova & Monophase (IT)",
-   "titulo": "Reactive (Extended Mix)",
+   "spotify_id": "3uoY1ZzqqlTHoVWfHjmOMI",
+   "content_id": "74740589",
+   "artista": "Agustin Pietrocola",
+   "titulo": "Sizer (Original Mix)",
    "estado": "sin_escuchar",
-   "vuelta": 2
+   "vuelta": 3
   },
   {
    "spotify_id": "1qx5pJHpWDXjMvcIRjFrsq",
@@ -173,7 +173,7 @@
    "artista": "Facundo Sval, Dion Paola (AUS)",
    "titulo": "Pleyadian (Original Mix)",
    "estado": "sin_escuchar",
-   "vuelta": 2
+   "vuelta": 3
   },
   {
    "spotify_id": "3dSDP2yNnykoxYZaCItQHM",
@@ -181,7 +181,7 @@
    "artista": "Rockka",
    "titulo": "Amnesia (Fuenka Remix)",
    "estado": "sin_escuchar",
-   "vuelta": 2
+   "vuelta": 3
   },
   {
    "spotify_id": "3fvVSkf2Z2vANxULMdqIMd",
@@ -189,7 +189,7 @@
    "artista": "Tom Pavicich",
    "titulo": "Olimpo (Ignacio Berardi Remix)",
    "estado": "sin_escuchar",
-   "vuelta": 2
+   "vuelta": 3
   },
   {
    "spotify_id": "12QVw9nSXs0olvjisK19i0",
@@ -197,7 +197,7 @@
    "artista": "Andre Moret",
    "titulo": "Aria (Gorkiz Remix)",
    "estado": "sin_escuchar",
-   "vuelta": 2
+   "vuelta": 3
   },
   {
    "spotify_id": "6dOi4hznhQIB8wQdyccH76",
@@ -205,7 +205,7 @@
    "artista": "Dave Seaman",
    "titulo": "Nightfalls (Dilby Remix)",
    "estado": "sin_escuchar",
-   "vuelta": 2
+   "vuelta": 3
   },
   {
    "spotify_id": "0IL1PotvjReSs3nWFGuqlu",
@@ -213,20 +213,15 @@
    "artista": "Andy Woldman",
    "titulo": "Roots (Extended Mix)",
    "estado": "sin_escuchar",
-   "vuelta": 2
+   "vuelta": 3
   },
   {
-   "spotify_id": "3CSYzERH2FQ8SlIJr5ueHI",
-   "artista": "Etzu Mahkayah",
-   "titulo": "Pekovanye",
-   "album_id": "7vg9uhwLZtYxmnvTgYL62f",
-   "artistas_ids": [
-    "3S9ulh47DNRMbIzzp9E6OD"
-   ],
-   "ms": 400629,
-   "content_id": "spotify:3CSYzERH2FQ8SlIJr5ueHI",
-   "estado": "reordenado",
-   "textual": "4 pool 5 cambio o6 y 7 ok 8 cambio 9 ok 10 cambio 11 ok 12 cambio 13 cambio 14 cambio 15 16 pool 17 cambio 18 ok 19 reordenar, fijate spoty (el DJ, 2026-11-27)"
+   "spotify_id": "4g530GWDvh5xOsKm6W6gjh",
+   "content_id": "208007595",
+   "artista": "D-Nox",
+   "titulo": "Your Love (Extended Mix)",
+   "estado": "pedido_por_el_dj",
+   "vuelta": 3
   },
   {
    "spotify_id": "0HdXxQo6i3UZ48Rz5asTra",
@@ -370,6 +365,11 @@
    "fecha": "2026-11-27",
    "textual": "cambia desert sunrise / cambia ultima sin / abundance comenzaba el otro set / loop con los pros",
    "nota": "v2 publicada para escuchar entera"
+  },
+  {
+   "fecha": "2026-11-27",
+   "textual": "abundance groove / we are all cambialo / reactive muy tecno / pekovanye al pool / your love al set",
+   "nota": "v3"
   }
  ],
  "_que_es": "Borrador de la lista mientras se itera en Spotify (spotify_borrador.py). Al cerrarla: lo que no tiene content_id se baja de Muzpa e importa."

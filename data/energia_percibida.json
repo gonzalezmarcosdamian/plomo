@@ -965,7 +965,10 @@
   "referencia_de": "modelo del set 150",
   "favorito": true,
   "nota": "abundance deberia ser modelo del 50",
-  "fuente": "escucha del 150, 2026-10-01"
+  "fuente": "escucha del 150, 2026-10-01",
+  "nota_165": "pool en el 165: 'abundanse esta buenisimo pero no tiene el mismo groove que molicocha'",
+  "fuente_165": "escucha del 165 v2, 2026-11-27",
+  "_no_es_veto": true
  },
  "115510727": {
   "artist": "K Loveski",
@@ -1275,7 +1278,9 @@
   "nota": "you love de dnox es tremendo mal",
   "fuente": "escucha del 160, 2026-10-31",
   "favorito": true,
-  "_lectura": "\"mal\" como intensificador rioplatense: tremendo, mucho"
+  "_lectura": "\"mal\" como intensificador rioplatense: tremendo, mucho",
+  "nota_165": "el DJ lo pidio para el 165: 'your love de d nox traelo al set'",
+  "fuente_165": "escucha del 165 v2, 2026-11-27"
  },
  "220209023": {
   "artist": "Julian Nates, ANUQRAM",
@@ -1418,6 +1423,22 @@
   "title": "Ultimate Sin (Original Mix)",
   "E_calc": 4.9,
   "nota_165": "cambio en el 165 (after de Navidad) — textual: 'cambia ultima sin'",
+  "fuente_165": "escucha del 165 v2, 2026-11-27",
+  "_no_es_veto": true
+ },
+ "73245568": {
+  "artist": "Henry Saiz",
+  "title": "We Are All (Hernan Cattaneo & Kevin Di Serna)",
+  "E_calc": 4.8,
+  "nota_165": "cambio en el 165 — textual: 'we are all cambialo'",
+  "fuente_165": "escucha del 165 v2, 2026-11-27",
+  "_no_es_veto": true
+ },
+ "189709057": {
+  "artist": "Korolova & Monophase (IT)",
+  "title": "Reactive (Extended Mix)",
+  "E_calc": 6.2,
+  "nota_165": "cambio en el 165 — textual: 'reactive cambialo es muy tecno'",
   "fuente_165": "escucha del 165 v2, 2026-11-27",
   "_no_es_veto": true
  }

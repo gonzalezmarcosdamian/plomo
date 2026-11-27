@@ -7,7 +7,7 @@
  ],
  "max_per_artist": 4,
  "keep_order": true,
- "_nota": "v2 (2026-11-27), after de Bibi en Navidad ('fecha core'). Escucha del DJ: 1-3 ok ('los 3 primeros marcan el set'); Shine, Magma, Songstar, State of Progression y Too High ok; Lose Your Mind, Self CNTRL y Movin' Thru a pool; Paradise, Breathe x2, Fortuna, Before the Sun, NotKansas, Jolie Fille, Desert Sunrise y Ultimate Sin cambio; Pekovanye reordenar. '2 horas tocadas', 'usa temas del 150', 'abundance comenzaba el otro set' y 'hace loop mirando set de simon o profesionales': 19 temas (2.16 h), 8 aprobados fijos, 4 del 150 ubicados donde los toca en sus tandas, rueda con la distribucion de los pros (OK contra 65 setlists y contra sus tandas). Pekovanye (#18) solo en Spotify. Reserva: '165 · Pool · After Bibi · Navidad'. Criterio en data/set_configs/165_after_bibi.json.",
+ "_nota": "v3 (2026-11-27), after de Bibi en Navidad. Sobre la v2: Abundance a la reserva ('buenisimo pero no tiene el mismo groove que molicocha'), We Are All y Reactive ('muy tecno') cambiados, Pekovanye a la reserva de Spotify, D-Nox - Your Love entra antes de Too High ('traelo al set', lo toca al 92% de sus tandas). Entran Tidings (Nick Warren & Nicolas Rada Rmx; bajo como Molicocha), Fog Machine (Nicolas Viana) y Sizer. OK de la referencia contra 65 setlists y sus tandas. Criterio en data/set_configs/165_after_bibi.json.",
  "tracks": [
   {
    "artist": "Kamilo Sanclemente",
@@ -25,9 +25,9 @@
    "content_id": "263165508"
   },
   {
-   "artist": "Paul Thomas, Maze 28",
-   "title": "Abundance (Original Mix)",
-   "content_id": "142322723"
+   "artist": "Jamie Stevens",
+   "title": "Tidings (Nick Warren & Nicolas Rada Remix)",
+   "content_id": "109086252"
   },
   {
    "artist": "84 Avenue, Jou Nielsen, Paul Ikky",
@@ -45,9 +45,9 @@
    "content_id": "200451700"
   },
   {
-   "artist": "Henry Saiz",
-   "title": "We Are All (Hernan Cattaneo & Kevin Di Serna)",
-   "content_id": "73245568"
+   "artist": "Nicolas Viana",
+   "title": "Fog Machine (Extended Mix)",
+   "content_id": "252350736"
   },
   {
    "artist": "Mercurio, Sasha",
@@ -55,9 +55,9 @@
    "content_id": "13259915"
   },
   {
-   "artist": "Korolova & Monophase (IT)",
-   "title": "Reactive (Extended Mix)",
-   "content_id": "189709057"
+   "artist": "Agustin Pietrocola",
+   "title": "Sizer (Original Mix)",
+   "content_id": "74740589"
   },
   {
    "artist": "Ruben Karapetyan",
@@ -95,10 +95,9 @@
    "content_id": "89377445"
   },
   {
-   "artist": "Etzu Mahkayah",
-   "title": "Pekovanye",
-   "content_id": "spotify:3CSYzERH2FQ8SlIJr5ueHI",
-   "solo_spotify": true
+   "artist": "D-Nox",
+   "title": "Your Love (Extended Mix)",
+   "content_id": "208007595"
   },
   {
    "artist": "Marsh",

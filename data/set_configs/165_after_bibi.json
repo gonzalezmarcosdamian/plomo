@@ -335,7 +335,7 @@
    "por_medida": false
   }
  ],
- "pendiente": "v2 para escuchar entera. Pen con la v1: al cerrar, borrar el 165 del pen en las dos bibliotecas y sincronizar (el Sync Manager no actualiza listas existentes); la reserva va nueva. Pekovanye: bajarlo cuando aparezca en Muzpa.",
+ "pendiente": "v3 en escucha. Pen con la v1: al cerrar, borrar el 165 del pen en las dos bibliotecas y sincronizar; la reserva va nueva. Pekovanye: en la reserva de Spotify; bajarlo cuando este en Muzpa.",
  "contexto": "after en lo de Bibi en Navidad: 'el set de after bibi sera de navidad una fecha core para mi' (el DJ, 2026-11-27)",
  "escucha": [
   {
@@ -387,6 +387,16 @@
     "hace una nueva auditoria e iteralo lo voy a esuchar entero",
     "abundance comenzaba el otro set ahora esta 13 es raro eso",
     "hace loop mirando set de simon o profesionales, para que te de OK y luego mandame a escuchar"
+   ]
+  },
+  {
+   "fecha": "2026-11-27",
+   "textual": [
+    "abundanse esta buenisimo pero no tiene el mismo groove que molicocha",
+    "we are all cambialo",
+    "reactive cambialo es muy tecno",
+    "pekovanye al pool, your love de d nox traelo al set",
+    "itera nuestros dj pro con research por favor"
    ]
   }
  ],
@@ -797,5 +807,152 @@
     "del_150": false
    }
   ]
+ },
+ "vuelta_3": {
+  "groove_molicocha": "se armo una huella de groove (golpes por semicorchea: percusion, bajo y hats) y NO separa lo que el DJ oye: Abundance da 0.905 de parecido a Molicocha, mas que Astronauts (0.857) y Shine (0.880), aprobados; We Are All y Reactive, cambiados, dan 0.97 y 0.96. No se uso. Lo unico medido que separa a Abundance de Molicocha es el bajo: Molicocha y Simulator Reset llevan la linea en la banda de bajo (39), Abundance en el sub (60 contra 43). Pista para el 4, no regla",
+  "tecno": "'muy tecno' no tiene medida limpia (Songstar, aprobado, tambien esta etiquetado Melodic House & Techno). En esta vuelta los reemplazos salen solo de Progressive House y sin Christian Smith (Hivemind entraba en el 8: 1.6 dB de rango)",
+  "cambios": {
+   "4": "Tidings (Nick Warren & Nicolas Rada Remix): bajo sub 49 / bajo 40, 8A que corta la escalera de rueda (con Azal 9A quedaba en 4, fuera de los pros)",
+   "8": "Nicolas Viana - Fog Machine (Univack), 6B",
+   "10": "Sizer, al 53% (lo toca al 38% de sus tandas)",
+   "18": "D-Nox - Your Love (pedido del DJ)"
+  },
+  "juez": "\npros (65 setlists): 78 ventanas\n  quieta        nuestro   0.17 | p10   0.08  mediana   0.30  p90   0.52  ok\n  un_paso       nuestro   0.39 | p10   0.10  mediana   0.22  p90   0.46  ok\n  dos           nuestro   0.06 | p10   0.00  mediana   0.09  p90   0.29  ok\n  tres_o_mas    nuestro   0.39 | p10   0.00  mediana   0.30  p90   0.62  ok\n  escalera      nuestro   2.00 | p10   1.00  mediana   2.00  p90   3.00  ok\n  bpm_salto>2   nuestro   0.00 | p10   0.00  mediana   0.12  p90   0.39  ok\n  bpm_recorrido nuestro   3.00 | p10   3.00  mediana   6.00  p90  14.00  ok\n  bpm_sube      nuestro   3.00 | p10  -3.00  mediana   1.50  p90  12.30  ok\n\nSimon Vuarambon: 3 ventanas\n  quieta        nuestro   0.17 | p10   0.34  mediana   0.38  p90   0.42  FUERA\n  un_paso       nuestro   0.39 | p10   0.00  mediana   0.00  p90   0.00  FUERA\n  dos           nuestro   0.06 | p10   0.11  mediana   0.12  p90   0.14  FUERA\n  tres_o_mas    nuestro   0.39 | p10   0.44  mediana   0.50  p90   0.54  FUERA\n  escalera      nuestro   2.00 | p10   2.00  mediana   2.00  p90   2.00  ok\n  bpm_salto>2   nuestro   0.00 | p10   0.00  mediana   0.00  p90   0.00  ok\n  bpm_recorrido nuestro   3.00 | p10   4.00  mediana   4.00  p90   4.00  FUERA\n  bpm_sube      nuestro   3.00 | p10  -2.80  mediana  -2.00  p90  -1.20  ok\n\nel DJ (sus tandas): 135 ventanas\n  quieta        nuestro   0.17 | p10   0.00  mediana   0.20  p90   0.42  ok\n  un_paso       nuestro   0.39 | p10   0.12  mediana   0.31  p90   0.57  ok\n  dos           nuestro   0.06 | p10   0.06  mediana   0.14  p90   0.32  FUERA\n  tres_o_mas    nuestro   0.39 | p10   0.06  mediana   0.29  p90   0.57  ok\n  escalera      nuestro   2.00 | p10   2.00  mediana   3.00  p90   6.00  ok\n  bpm_salto>2   nuestro   0.00 | p10   0.00  mediana   0.06  p90   0.25  ok\n  bpm_recorrido nuestro   3.00 | p10   2.00  mediana   4.00  p90   7.00  ok\n  bpm_sube      nuestro   3.00 | p10  -2.00  mediana   1.00  p90   4.00  ok\n\nVEREDICTO: OK de la referencia\n",
+  "orden": [
+   {
+    "pos": 1,
+    "tema": "Kamilo Sanclemente - Astronauts Nightmares (DJ Ruby Extended Remix)",
+    "content_id": "117129270",
+    "bpm": 123.0,
+    "key": "6A"
+   },
+   {
+    "pos": 2,
+    "tema": "Julian Nates - Simulator Reset (Original Mix)",
+    "content_id": "206315618",
+    "bpm": 123.0,
+    "key": "7A"
+   },
+   {
+    "pos": 3,
+    "tema": "Melodiam (AR) - Molicocha (Extended Mix)",
+    "content_id": "263165508",
+    "bpm": 123.0,
+    "key": "8A"
+   },
+   {
+    "pos": 4,
+    "tema": "Jamie Stevens - Tidings (Nick Warren & Nicolas Rada Remix)",
+    "content_id": "109086252",
+    "bpm": 124.0,
+    "key": "8A"
+   },
+   {
+    "pos": 5,
+    "tema": "84 Avenue, Jou Nielsen, Paul Ikky - Black Mirage (Durante Extended Remix)",
+    "content_id": "92905250",
+    "bpm": 124.0,
+    "key": "11A"
+   },
+   {
+    "pos": 6,
+    "tema": "D-Nox, Andre Moret - Shine (Extended Mix)",
+    "content_id": "112900288",
+    "bpm": 124.0,
+    "key": "8A"
+   },
+   {
+    "pos": 7,
+    "tema": "Golan Zocher, Ojeni, NETAAA - Magma (COQUEIT Extended Mix)",
+    "content_id": "200451700",
+    "bpm": 124.0,
+    "key": "9A"
+   },
+   {
+    "pos": 8,
+    "tema": "Nicolas Viana - Fog Machine (Extended Mix)",
+    "content_id": "252350736",
+    "bpm": 124.0,
+    "key": "6B"
+   },
+   {
+    "pos": 9,
+    "tema": "Mercurio, Sasha - Songstar (Original Mix)",
+    "content_id": "13259915",
+    "bpm": 125.0,
+    "key": "8A"
+   },
+   {
+    "pos": 10,
+    "tema": "Agustin Pietrocola - Sizer (Original Mix)",
+    "content_id": "74740589",
+    "bpm": 123.0,
+    "key": "11A"
+   },
+   {
+    "pos": 11,
+    "tema": "Ruben Karapetyan - State of Progression (Dilby Extended Remix)",
+    "content_id": "140508748",
+    "bpm": 125.0,
+    "key": "10A"
+   },
+   {
+    "pos": 12,
+    "tema": "Facundo Sval, Dion Paola (AUS) - Pleyadian (Original Mix)",
+    "content_id": "105773649",
+    "bpm": 124.0,
+    "key": "11A"
+   },
+   {
+    "pos": 13,
+    "tema": "Rockka - Amnesia (Fuenka Remix)",
+    "content_id": "216766461",
+    "bpm": 123.0,
+    "key": "7A"
+   },
+   {
+    "pos": 14,
+    "tema": "Tom Pavicich - Olimpo (Ignacio Berardi Remix)",
+    "content_id": "34012266",
+    "bpm": 123.0,
+    "key": "7A"
+   },
+   {
+    "pos": 15,
+    "tema": "Andre Moret - Aria (Gorkiz Remix)",
+    "content_id": "225441549",
+    "bpm": 125.0,
+    "key": "6A"
+   },
+   {
+    "pos": 16,
+    "tema": "Dave Seaman - Nightfalls (Dilby Remix)",
+    "content_id": "231382469",
+    "bpm": 125.0,
+    "key": "6A"
+   },
+   {
+    "pos": 17,
+    "tema": "Andy Woldman - Roots (Extended Mix)",
+    "content_id": "89377445",
+    "bpm": 125.0,
+    "key": "2A"
+   },
+   {
+    "pos": 18,
+    "tema": "D-Nox - Your Love (Extended Mix)",
+    "content_id": "208007595",
+    "bpm": 124.0,
+    "key": "3A"
+   },
+   {
+    "pos": 19,
+    "tema": "Marsh - Too High (Extended Mix)",
+    "content_id": "42183128",
+    "bpm": 126.0,
+    "key": "1A"
+   }
+  ],
+  "pendiente_research": "research de nuestros DJs (pases reales alrededor de los aprobados, evidencia por tema, setlists de Simon) en curso; se integra cuando vuelva"
  }
 }
