@@ -9,6 +9,27 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-11-28 — carpeta "Trabajados y escuchados" en Sets Armados
+
+"hace un nuevo nivel en la biblioteca en set armados que sean los trabajados y escuchados".
+
+- **Criterio, de la evidencia guardada.** Entra un set si tiene escucha del DJ registrada (notas por set en
+  `energia_percibida`, borrador con aprobados, config con escucha) o si lo toco entero (60% o mas en una tanda).
+  - Dan 15 sets: 139, 140, 143, 144, 148, 149, 150, 157, 158 Grey Area, 159, 160, 162, 163 y 165.
+  - Se suma el 153, que es la Session 03 publicada.
+  - Quedan afuera el 161 y el 164, que todavia no escucho.
+- **Movidos (10):** 148, 149, 150, 153, 157, 159, 160, 162, 163 y 165.
+- **No movidos:** 139, 140, 143, 144 y 158 viven en "0 Fechas", agrupados por noche. Una lista no puede estar
+  en dos carpetas, y una copia con el mismo numero rompe `build_set` (`LIKE 'NN.%'`). Se movera si el DJ quiere.
+- **Herramienta nueva:** `scripts/mover_a_carpeta.py "Trabajados y escuchados" NNN ...`.
+  - Mueve la fila y el nodo del XML, con usn nuevo.
+  - Test: `tests/test_mover_a_carpeta.py`.
+  - `ordenar_playlists.py` pone la carpeta despues de "0 Fechas" y ordena sus sets del mas nuevo al mas viejo.
+- **Pen.** El Sync Manager no mueve listas que ya existen en el pen. Para verlas ahi en la carpeta, hay que
+  borrar esas 10 del pen (en las dos bibliotecas) y sincronizar.
+
+---
+
 ## 2026-11-27 (5) — pen con el 165 (Eskimo) y el 164 v2; PC apagada
 
 "cuando termines todo hace sync y apaga la pc".

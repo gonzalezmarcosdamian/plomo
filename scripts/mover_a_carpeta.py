@@ -1,0 +1,106 @@
+# -*- coding: utf-8 -*-
+"""Mueve sets de Sets Armados a una carpeta hija (la crea si no esta).
+
+"Hace un nuevo nivel en la biblioteca en set armados que sean los trabajados y
+escuchados" (el DJ, 2026-11-28). Una lista no puede estar en dos carpetas: copiarla
+con el mismo numero rompe build_set, que encuentra cada set por `LIKE 'NN.%'`. Asi
+que se MUEVE: cambia la fila (ParentID) y el <NODE> de masterPlaylists6.xml, como
+hace ordenar_playlists.py con las carpetas. Cada fila movida lleva rb_local_usn nuevo.
+
+Ojo con el pen: el Sync Manager no actualiza listas que ya existen en el pen, asi
+que para verlas en la carpeta nueva hay que borrarlas del pen y sincronizar.
+
+Uso:
+    python scripts/mover_a_carpeta.py "Trabajados y escuchados" 148 150 153 --dry
+    python scripts/mover_a_carpeta.py "Trabajados y escuchados" 148 150 153
+"""
+from __future__ import annotations
+
+import argparse
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parent.parent
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+sys.path.insert(0, str(RAIZ / "src"))
+sys.path.insert(0, str(RAIZ / "scripts"))
+
+
+def nodo_movido(xml: str, pid: str, padre_viejo: str, padre_nuevo: str) -> str:
+    """El XML con el <NODE> de `pid` colgando de `padre_nuevo`. Falla si no lo encuentra."""
+    viejo = f'Id="{int(pid):X}" ParentId="{int(padre_viejo):X}"'
+    if viejo not in xml:
+        raise ValueError(f"no encuentro el nodo {pid} colgando de {padre_viejo}")
+    return xml.replace(viejo, f'Id="{int(pid):X}" ParentId="{int(padre_nuevo):X}"', 1)
+
+
+def numero(nombre: str) -> int | None:
+    m = re.match(r"^\s*(\d+)\.", nombre or "")
+    return int(m.group(1)) if m else None
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("carpeta")
+    ap.add_argument("sets", type=int, nargs="+")
+    ap.add_argument("--dry", action="store_true")
+    a = ap.parse_args()
+
+    from build_set import db_connect, next_usn, now_str
+    from plomo import config
+    from plomo.rekordbox_app import esta_abierto
+
+    if not a.dry and esta_abierto():
+        raise SystemExit("Rekordbox esta abierto: cerralo y volve a correr.")
+    con = db_connect()
+    vivas = "COALESCE(rb_local_deleted,0)=0"
+    sa = con.execute(f"SELECT ID FROM djmdPlaylist WHERE Name='Sets Armados' AND Attribute=1 AND {vivas}").fetchall()
+    if len(sa) != 1:
+        raise SystemExit(f"esperaba una sola carpeta 'Sets Armados', hay {len(sa)}")
+    sa = sa[0][0]
+    destino = con.execute(f"SELECT ID FROM djmdPlaylist WHERE Name=? AND Attribute=1 AND ParentID=? AND {vivas}",
+                          (a.carpeta, sa)).fetchall()
+    if not destino:
+        if a.dry:
+            print(f"  [dry] se crearia la carpeta '{a.carpeta}' en Sets Armados")
+            destino_id = None
+        else:
+            con.close()
+            subprocess.run([sys.executable, str(RAIZ / "scripts" / "create_folder.py"), a.carpeta,
+                            "--parent-id", sa], check=True)
+            con = db_connect()
+            destino_id = con.execute(f"SELECT ID FROM djmdPlaylist WHERE Name=? AND Attribute=1 AND ParentID=? AND {vivas}",
+                                     (a.carpeta, sa)).fetchone()[0]
+    else:
+        destino_id = destino[0][0]
+
+    filas = con.execute(f"SELECT ID, Name, ParentID FROM djmdPlaylist WHERE Attribute=0 AND ParentID=? AND {vivas}",
+                        (sa,)).fetchall()
+    mover = [(i, n, p) for i, n, p in filas if numero(n) in set(a.sets)]
+    faltan = set(a.sets) - {numero(n) for _, n, _ in mover}
+    if faltan:
+        print(f"  no estan sueltos en Sets Armados (no se mueven): {sorted(faltan)}")
+    xml_path = Path(config.REKORDBOX_XML_PATH)
+    xml = xml_path.read_text(encoding="utf-8")
+    ts = now_str()
+    for i, n, p in sorted(mover, key=lambda f: -numero(f[1])):
+        print(f"  {n} -> {a.carpeta}")
+        if a.dry:
+            continue
+        xml = nodo_movido(xml, i, p, destino_id)
+        con.execute("UPDATE djmdPlaylist SET ParentID=?, rb_local_synced=0, rb_local_usn=?, updated_at=? WHERE ID=?",
+                    (destino_id, next_usn(con), ts, i))
+    if a.dry:
+        print("--dry: no se escribio nada")
+        con.close()
+        return
+    con.commit()
+    xml_path.write_text(xml, encoding="utf-8")
+    print(f"  {len(mover)} listas movidas | integridad: {con.execute('PRAGMA quick_check').fetchone()[0]}")
+    con.close()
+
+
+if __name__ == "__main__":
+    main()

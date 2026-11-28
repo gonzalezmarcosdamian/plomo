@@ -38,6 +38,7 @@ ORDEN: dict[str, object] = {
     "Pro DJ Library": ["Sets Armados", "PEN — Todo", "PEN — Activos", "Por Posicion de Set", "Por Estilo",
                        "Por Género", "Por BPM", "Por Key Camelot", "Curaduria Original"],
     "Sets Armados": "sets",
+    "Trabajados y escuchados": "sets",   # 2026-11-28: los sets que el DJ escucho y se iteraron
     "Por Key Camelot": "camelot",
 }
 MOVER = {"Sessions": ("Sets Armados", "root")}       # carpeta: (de donde, a donde)
@@ -68,6 +69,8 @@ def ordenar(hijos: list[tuple[str, str]], regla: object) -> list[str]:
             i, n = h
             if n.startswith("0 Fechas"):
                 return (0, 0)
+            if n.startswith("Trabajados y escuchados"):
+                return (0, 1)
             num = numero_set(n)
             if num is not None:
                 return (1, -num)
