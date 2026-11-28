@@ -335,7 +335,7 @@
    "por_medida": false
   }
  ],
- "pendiente": "v4 para escuchar. Pen con la v1: al cerrar, borrar el 165 del pen en las dos bibliotecas y sincronizar; la reserva va nueva. Despues: lo mismo con los sets de organic (pedido del DJ).",
+ "pendiente": "Pen con la v4 de las 22:00 (con Open Your Eyes): al volver el pen, borrar el 165 en las dos bibliotecas y sincronizar. Despues: 164.",
  "contexto": "after en lo de Bibi en Navidad: 'el set de after bibi sera de navidad una fecha core para mi' (el DJ, 2026-11-27)",
  "escucha": [
   {
@@ -418,6 +418,15 @@
    ],
    "reemplazo": "Julian Nates - A Better Place (9A, 124, familia 1.85): sin rastro de tocado (ni historial ni sets 01-36). Deep Truth, el otro candidato, estaba en los sets 1, 2, 3, 6 y 9",
    "hallazgo": "djmdHistory empieza el 2026-06-05 (el dia despues de la recuperacion de la base): Pantheon tenia 0 pasadas y el DJ lo toco muchas veces. Lo de antes de junio solo se ve por los sets 01-36. Del 165 estaban ahi: Astronauts, Tidings, Shine, Stella y Jumbo"
+  },
+  {
+   "fecha": "2026-11-27",
+   "textual": "open you ice cambialo el breakdown es demasiado largo quiero sostener",
+   "cambio": [
+    "Open Your Eyes (Extended Mix)"
+   ],
+   "reemplazo": "John Cosani, Mariano Mellino - Eskimo (9A, 123, 8:42): tramo bajo seguido mas largo de 5 compases, rango 2.1 dB; Magma 9A -> Eskimo 9A -> Songstar 8A",
+   "lectura": "lo que no sostiene en Open Your Eyes es breakdown 19 + un drop que no vuelve a la energia del groove + respiro 18. Ni el breakdown etiquetado (19) ni el tramo bajo seguido (22) lo separan de aprobados como Magma (39) o Shine (32): es su oido, no una regla"
   }
  ],
  "spotify_19": "Etzu Mahkayah - Pekovanye aparecio como #19 en la lista de Spotify (no lo puso el armado); no esta en Muzpa ni en la biblioteca",

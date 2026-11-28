@@ -7,7 +7,7 @@
  ],
  "max_per_artist": 4,
  "keep_order": true,
- "_nota": "v4 (2026-11-27), after de Bibi en Navidad. 22 temas, 2:02:54 mezclados con la tecnica del DJ (mezclar.py). Lentes de Cattaneo (cierre con clasico: Eterno -> Stella, su cierre real de Sunsetstrip; Open Your Eyes entre Magma y Songstar, su pase real del Fayer; Nothing Like It Was) y Digweed (Olimpo -> Amnesia -> Aria, pases del DJ; Jumbo, su 'heroico'); revisor (Olimpo antes que Amnesia). OK de la referencia contra 395 ventanas de pros y sus tandas en las 8 medidas. Criterio en data/set_configs/165_after_bibi.json. 'cambia phantheon lo toque muchas veces': entra Julian Nates - A Better Place (9A, 124).",
+ "_nota": "v4 (2026-11-27), after de Bibi en Navidad. 22 temas, 2:02:54 mezclados con la tecnica del DJ (mezclar.py). Lentes de Cattaneo (cierre con clasico: Eterno -> Stella, su cierre real de Sunsetstrip; Open Your Eyes entre Magma y Songstar, su pase real del Fayer; Nothing Like It Was) y Digweed (Olimpo -> Amnesia -> Aria, pases del DJ; Jumbo, su 'heroico'); revisor (Olimpo antes que Amnesia). OK de la referencia contra 395 ventanas de pros y sus tandas en las 8 medidas. Criterio en data/set_configs/165_after_bibi.json. 'cambia phantheon lo toque muchas veces': entra Julian Nates - A Better Place (9A, 124). 'open you ice cambialo el breakdown es demasiado largo quiero sostener': entra John Cosani, Mariano Mellino - Eskimo (9A, 123, sostiene).",
  "tracks": [
   {
    "artist": "Kamilo Sanclemente",
@@ -45,9 +45,9 @@
    "content_id": "200451700"
   },
   {
-   "artist": "D-Nox, Elan Myles",
-   "title": "Open Your Eyes (Extended Mix)",
-   "content_id": "46325483"
+   "artist": "John Cosani, Mariano Mellino",
+   "title": "Eskimo (Original Mix)",
+   "content_id": "31432818"
   },
   {
    "artist": "Mercurio, Sasha",
