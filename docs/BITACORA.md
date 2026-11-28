@@ -91,8 +91,19 @@ reserva, y ninguno va al pool.
     sueltos a Sets Armados. "150 es trabajado y escuchado, es el mejor que tengo".
   - `mover_a_carpeta.py` suma `--desde` (entre carpetas), `--con-pool` (la reserva "NNN · Pool") y la vuelta a
     Sets Armados.
-- **Pen.** En la Device Library del pen se borraron el 161 v1 y la reserva vieja del 165. "hace todo por base y yo
-  hago sync de todo manual": el resto (OneLibrary y SYNC) lo hace el DJ.
+- **Pen.**
+  - En la Device Library del pen se borraron el 161 v1 y la reserva vieja del 165, y el borrado se aplicó a las
+    dos bibliotecas.
+  - Después de mover listas de carpeta, el SYNC no creaba 11 listas, el 164 y el 165 entre ellas.
+    `playlists3.sync` y `playlists3Plus.sync` las daban por sincronizadas, tres con Dev_ID ya reusados.
+  - `scripts/reparar_mapeo_pen.py --aplicar` (con backup en `outputs/pen_sync_20261128_143137`) las sacó del
+    mapeo. El SYNC del DJ las creó en su carpeta.
+  - Validado con `read_pen_playlists.py`:
+    - "0 Fechas": 165 y su reserva (36).
+    - "Trabajados y escuchados": 164 (21), 161 (21) y las Sessions.
+    - Sueltos: 149, 160, 162 y 163.
+    - El 165 coincide tema por tema con la receta. El lector se saltea una entrada (la 1 en el 165, la 11 en el
+      148), pero la numeración muestra que está.
 
 ## 2026-11-28 — set 161 v2: peak time de verdad, 2 h con su técnica
 
