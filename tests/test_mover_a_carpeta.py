@@ -28,3 +28,10 @@ def test_numero_de_set():
     assert numero("165. After Bibi") == 165
     assert numero("0 Fechas") is None
     assert numero("[POOL] x") is None
+
+
+def test_numero_de_reserva():
+    from mover_a_carpeta import numero_pool
+    assert numero_pool("165 · Pool · After Bibi · Navidad") == 165
+    assert numero_pool("165. After Bibi") is None
+    assert numero_pool("[POOL] x") is None

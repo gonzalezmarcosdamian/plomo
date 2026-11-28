@@ -84,8 +84,13 @@ reserva, y ninguno va al pool.
   - Shine, Crisopea y Your Love solo existen como edit.
   - Crisopea sale de la reserva y entra Too High: quedan 36 en Rekordbox y 37 en Spotify.
 - **En Spotify y Rekordbox.**
-- **Carpeta.** "en fechas esta navidad?": el 165 pasa de "Trabajados y escuchados" a "0 Fechas", último. Se usó
-  `mover_a_carpeta.py --desde`, que ahora mueve entre dos carpetas hijas de Sets Armados.
+- **Carpetas.**
+  - "en fechas esta navidad?" y "el pool tambien va a fechas": el 165 y su reserva pasan a "0 Fechas", al final.
+  - "los validados son los que trabajamos ayer y hoy con el nuevo algoritmo o son sessions": "Trabajados y
+    escuchados" queda con 164 y 161 y las Sessions (148, 150, 153, 157, 159). 149, 160, 162 y 163 vuelven
+    sueltos a Sets Armados. "150 es trabajado y escuchado, es el mejor que tengo".
+  - `mover_a_carpeta.py` suma `--desde` (entre carpetas), `--con-pool` (la reserva "NNN · Pool") y la vuelta a
+    Sets Armados.
 - **Pen.** En la Device Library del pen se borraron el 161 v1 y la reserva vieja del 165. "hace todo por base y yo
   hago sync de todo manual": el resto (OneLibrary y SYNC) lo hace el DJ.
 

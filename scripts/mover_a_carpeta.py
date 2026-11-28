@@ -42,11 +42,18 @@ def numero(nombre: str) -> int | None:
     return int(m.group(1)) if m else None
 
 
+def numero_pool(nombre: str) -> int | None:
+    """La reserva de un set se llama "165 · Pool · ...": sin punto, para que build_set no la confunda con el set."""
+    m = re.match(r"^\s*(\d+)\s*·\s*Pool\b", nombre or "")
+    return int(m.group(1)) if m else None
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("carpeta")
     ap.add_argument("sets", type=int, nargs="+")
     ap.add_argument("--desde", help="carpeta hija de Sets Armados donde estan hoy (por defecto, sueltos en Sets Armados)")
+    ap.add_argument("--con-pool", action="store_true", help="mueve tambien la reserva 'NNN · Pool' de cada set")
     ap.add_argument("--dry", action="store_true")
     a = ap.parse_args()
 
@@ -64,7 +71,9 @@ def main() -> None:
     sa = sa[0][0]
     destino = con.execute(f"SELECT ID FROM djmdPlaylist WHERE Name=? AND Attribute=1 AND ParentID=? AND {vivas}",
                           (a.carpeta, sa)).fetchall()
-    if not destino:
+    if a.carpeta == "Sets Armados":          # devolverlos sueltos a Sets Armados
+        destino_id = sa
+    elif not destino:
         if a.dry:
             print(f"  [dry] se crearia la carpeta '{a.carpeta}' en Sets Armados")
             destino_id = None
@@ -91,10 +100,12 @@ def main() -> None:
     faltan = set(a.sets) - {numero(n) for _, n, _ in mover}
     if faltan:
         print(f"  no estan en {a.desde or 'Sets Armados (sueltos)'} (no se mueven): {sorted(faltan)}")
+    if a.con_pool:
+        mover += [(i, n, p) for i, n, p in filas if numero_pool(n) in set(a.sets)]
     xml_path = Path(config.REKORDBOX_XML_PATH)
     xml = xml_path.read_text(encoding="utf-8")
     ts = now_str()
-    for i, n, p in sorted(mover, key=lambda f: -numero(f[1])):
+    for i, n, p in sorted(mover, key=lambda f: -(numero(f[1]) or numero_pool(f[1]) or 0)):
         print(f"  {n} -> {a.carpeta}")
         if a.dry:
             continue
