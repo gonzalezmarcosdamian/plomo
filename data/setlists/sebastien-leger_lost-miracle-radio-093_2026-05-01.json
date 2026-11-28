@@ -1,0 +1,134 @@
+{
+  "dj": "Sebastien Leger",
+  "evento": "Lost Miracle Radio 093",
+  "fecha": "2026-05-01",
+  "fuente": "https://portal-api.thisisdistorted.com/xml/lost-miracle-with-sebastien-leger#lost-miracle-093",
+  "orden_confiable": true,
+  "n": 11,
+  "n_identificados": 10,
+  "n_huecos_id": 1,
+  "cobertura_datos": 0.1,
+  "tracks": [
+    {
+      "pos": 1,
+      "artist": "Rhye",
+      "title": "3 Days Later (Adam Ten Remix)",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 2,
+      "artist": "Shahin Shantiaei , Winck",
+      "title": "Prayer",
+      "es_id": false,
+      "key": "Cm",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Shahin Shantiaei, WINCK - Prayer (Extended Mix)"
+    },
+    {
+      "pos": 3,
+      "artist": "ID",
+      "title": "ID",
+      "es_id": true,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 4,
+      "artist": "HAFT",
+      "title": "Eventura (Original Mix)",
+      "es_id": false,
+      "key": "Dm",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "HAFT - Eventura (Original Mix)"
+    },
+    {
+      "pos": 5,
+      "artist": "HAFT",
+      "title": "Distant Blue (Extended Mix)",
+      "es_id": false,
+      "key": "Gm",
+      "bpm": 124.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "HAFT - Distant Blue (Extended Mix)"
+    },
+    {
+      "pos": 6,
+      "artist": "Khen",
+      "title": "Ango",
+      "es_id": false,
+      "key": "10A",
+      "bpm": 123.0,
+      "energy": 5.2,
+      "label": "Lost Miracle",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 7,
+      "artist": "Khen & Yotam Avni",
+      "title": "Do I Feel",
+      "es_id": false,
+      "key": "Cm",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Yotam Avni, Khen - Do I Feel (Original Mix)"
+    },
+    {
+      "pos": 8,
+      "artist": "Sébastien Léger",
+      "title": "Radar",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 9,
+      "artist": "HAFT",
+      "title": "Visions Of Paradise (Extended Mix)",
+      "es_id": false,
+      "key": "Fm",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "HAFT - Visions Of Paradise (Extended Mix)"
+    },
+    {
+      "pos": 10,
+      "artist": "Sebastien Leger, Roy Rosenfeld, Lost Miracle",
+      "title": "All Night Long",
+      "es_id": false,
+      "key": "Fm",
+      "bpm": 121.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Sébastien Léger, Roy Rosenfeld, Lost Miracle - All Night Long (Extended Mix)"
+    },
+    {
+      "pos": 11,
+      "artist": "Sébastien Léger",
+      "title": "Hiding in the dark",
+      "es_id": false,
+      "key": "Fm",
+      "bpm": 130.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Klanglos - Hiding in the Dark"
+    }
+  ],
+  "orden_campos_revisado": true,
+  "cobertura_key": 0.8,
+  "cobertura_bpm": 0.8
+}

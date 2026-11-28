@@ -1,0 +1,227 @@
+{
+  "dj": "Eli Nissan",
+  "evento": "Live from Balance Croatia 2026",
+  "fecha": "2026",
+  "fuente": "https://soundcloud.com/balance-series/eli-nissan-live-balance-croatia",
+  "orden_confiable": true,
+  "n": 20,
+  "n_identificados": 12,
+  "n_huecos_id": 8,
+  "cobertura_datos": 0.167,
+  "tracks": [
+    {
+      "pos": 1,
+      "artist": "Eli Nissan",
+      "title": "Hedonism",
+      "es_id": false,
+      "key": "G",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Eli Nissan - Hedonism (Original Mix)"
+    },
+    {
+      "pos": 2,
+      "artist": "ID",
+      "title": "ID",
+      "es_id": true,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 3,
+      "artist": "ID",
+      "title": "ID",
+      "es_id": true,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 4,
+      "artist": "Kevin Yair",
+      "title": "Airport (Gero Pellizzon Remix)",
+      "es_id": false,
+      "key": "Dm",
+      "bpm": 121.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Kevin Yair - Airport (Gero Pellizzon Remix)"
+    },
+    {
+      "pos": 5,
+      "artist": "ID",
+      "title": "ID",
+      "es_id": true,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 6,
+      "artist": "ID",
+      "title": "ID",
+      "es_id": true,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 7,
+      "artist": "Eli Nissan",
+      "title": "Limbo (Audio Junkies Remix)",
+      "es_id": false,
+      "key": "10A",
+      "bpm": 122.0,
+      "energy": 5.0,
+      "label": "Closure",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 8,
+      "artist": "Eli Nissan",
+      "title": "Euphoria",
+      "es_id": false,
+      "key": "Gm",
+      "bpm": 120.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Eli Nissan - Euphoria (Original Mix)"
+    },
+    {
+      "pos": 9,
+      "artist": "Eli Nissan",
+      "title": "Northern Star",
+      "es_id": false,
+      "key": "Cm",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Eli Nissan, Emi Galvan - Northern Star (Original Mix)"
+    },
+    {
+      "pos": 10,
+      "artist": "Eli Nissan",
+      "title": "Karnaval (Roy Rosenfeld Remix) (Roy Rosenfeld Remix)",
+      "es_id": false,
+      "key": "6A",
+      "bpm": 122.0,
+      "energy": 6.4,
+      "label": "Lost & Found",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 11,
+      "artist": "ID",
+      "title": "ID",
+      "es_id": true,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 12,
+      "artist": "ID",
+      "title": "ID",
+      "es_id": true,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 13,
+      "artist": "ID",
+      "title": "ID",
+      "es_id": true,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 14,
+      "artist": "Eli Nissan",
+      "title": "Padua",
+      "es_id": false,
+      "key": "G",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Eli Nissan, Emi Galvan - Padua (Original Mix)"
+    },
+    {
+      "pos": 15,
+      "artist": "Jesuan M",
+      "title": "Mambo (Original Mix)",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 16,
+      "artist": "Makebo",
+      "title": "Your Voice",
+      "es_id": false,
+      "key": "F#m",
+      "bpm": 120.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "AWEN & Caiiro - Your Voice (Original Mix)"
+    },
+    {
+      "pos": 17,
+      "artist": "Eli Nissan",
+      "title": "Insanity",
+      "es_id": false,
+      "key": "Dmin",
+      "bpm": 120.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Eli Nissan - Insanity (Original Mix)"
+    },
+    {
+      "pos": 18,
+      "artist": "Gorge",
+      "title": "Tiago",
+      "es_id": false,
+      "key": "Cm",
+      "bpm": 124.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Gorge - Tiago (Original Mix)"
+    },
+    {
+      "pos": 19,
+      "artist": "ID",
+      "title": "ID",
+      "es_id": true,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 20,
+      "artist": "Eli Nissan",
+      "title": "Empty Sky",
+      "es_id": false,
+      "key": "Cm",
+      "bpm": 120.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Eli Nissan - Empty Sky (Original Mix)"
+    }
+  ],
+  "orden_campos_revisado": true,
+  "cobertura_key": 0.917,
+  "cobertura_bpm": 0.917
+}

@@ -1,0 +1,145 @@
+{
+  "dj": "Sebastien Leger",
+  "evento": "Lost Miracle Radio 097",
+  "fecha": "2026-09-01",
+  "fuente": "https://portal-api.thisisdistorted.com/xml/lost-miracle-with-sebastien-leger#lost-miracle-097",
+  "orden_confiable": true,
+  "n": 12,
+  "n_identificados": 12,
+  "n_huecos_id": 0,
+  "cobertura_datos": 0.25,
+  "tracks": [
+    {
+      "pos": 1,
+      "artist": "Malive, Carlita",
+      "title": "Solar Skin (Lost Miracle Remix)",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 2,
+      "artist": "Eli Nissan",
+      "title": "Same Damm Thing",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 3,
+      "artist": "Khen",
+      "title": "Babylon (Volen Sentir Remix)",
+      "es_id": false,
+      "key": "8A",
+      "bpm": 123.0,
+      "energy": 4.5,
+      "label": "Closure",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 4,
+      "artist": "Sébastien Léger",
+      "title": "Caprice",
+      "es_id": false,
+      "key": "9A",
+      "bpm": 122.0,
+      "energy": 7.3,
+      "fuente_datos": "biblioteca",
+      "label": "Lost Miracle"
+    },
+    {
+      "pos": 5,
+      "artist": "Sébastien Léger",
+      "title": "Ouvéa",
+      "es_id": false,
+      "key": "Gm",
+      "bpm": 124.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Madmotormiquel, Amount - Ouvea "
+    },
+    {
+      "pos": 6,
+      "artist": "Sébastien Léger",
+      "title": "Grooba",
+      "es_id": false,
+      "key": "5A",
+      "bpm": 120.0,
+      "energy": 4.8,
+      "fuente_datos": "biblioteca",
+      "label": "Lost Miracle"
+    },
+    {
+      "pos": 7,
+      "artist": "Sébastien Léger",
+      "title": "Radar",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 8,
+      "artist": "NIQLA",
+      "title": "Rise",
+      "es_id": false,
+      "key": "F",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "NIQLA - Rise (Original Mix)"
+    },
+    {
+      "pos": 9,
+      "artist": "K Loveski, Ewan Rill",
+      "title": "Creations",
+      "es_id": false,
+      "key": "4A",
+      "bpm": 123.0,
+      "energy": 6.7,
+      "label": "WARPP",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 10,
+      "artist": "Guy J",
+      "title": "Rise",
+      "es_id": false,
+      "key": "4A",
+      "bpm": 122.0,
+      "energy": 7.1,
+      "label": "Global Underground",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 11,
+      "artist": "Sébastien Léger",
+      "title": "Hiding in the dark",
+      "es_id": false,
+      "key": "Fm",
+      "bpm": 130.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Klanglos - Hiding in the Dark"
+    },
+    {
+      "pos": 12,
+      "artist": "Dulus",
+      "title": "Show",
+      "es_id": false,
+      "key": "F#m",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Dulus - Show (Original Mix)"
+    }
+  ],
+  "orden_campos_revisado": true,
+  "cobertura_key": 0.75,
+  "cobertura_bpm": 0.75
+}

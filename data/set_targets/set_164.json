@@ -1,98 +1,118 @@
 {
-  "name": "164. Organic con brillo · Session 06 — 2h — 2026-11-19",
-  "duration_h": 2.0,
-  "bpm_range": [
-    100,
-    140
-  ],
-  "max_per_artist": 4,
-  "keep_order": true,
-  "_nota": "v1 (2026-11-19), a Rekordbox el 2026-11-20 para el pen con Ramses abriendo y Summer 98 en el 14 por la key de Rekordbox (11A y 2B): 'dejame todo listo para sync'. Organic como el 159, familia = los 17 del 159 con el nucleo Aura/Dodonpachi/Omira; 7 nuevos del research de noviembre bajados de Muzpa y medidos antes de entrar. Orden por rueda de a 1 y groove parejo (salto de densidad mediano 0.5): casi nada de esto esta en sus tandas, asi que la intensidad la decide su escucha. Criterio en data/set_configs/164_organic_session06.json.",
-  "tracks": [
-    {
-      "artist": "Sebastien Leger, Lost Miracle",
-      "title": "Ramses (Extended Mix)",
-      "content_id": "258562908"
-    },
-    {
-      "artist": "Khen",
-      "title": "Ango (Club Mix)",
-      "content_id": "121190158"
-    },
-    {
-      "artist": "Sébastien Léger, Dulus",
-      "title": "A Million Cascades (Original Mix)",
-      "content_id": "134416571"
-    },
-    {
-      "artist": "Different Ray",
-      "title": "Aurum (Original Mix) ",
-      "content_id": "38408410"
-    },
-    {
-      "artist": "Khen",
-      "title": "Usual Madness (Original Mix)",
-      "content_id": "224889836"
-    },
-    {
-      "artist": "Mayro",
-      "title": "Harvest (Original Mix)",
-      "content_id": "186594533"
-    },
-    {
-      "artist": "Khen",
-      "title": "Doda (Original Mix)",
-      "content_id": "107226935"
-    },
-    {
-      "artist": "Yuvèe",
-      "title": "Devine (Original Mix)",
-      "content_id": "254106191"
-    },
-    {
-      "artist": "Sebastien Leger, Roy Rosenfeld, Lost Miracle",
-      "title": "Guarana (Extended Mix)",
-      "content_id": "226809369"
-    },
-    {
-      "artist": "Raw Main",
-      "title": "Theory of Love (Extended Mix) ",
-      "content_id": "131036053"
-    },
-    {
-      "artist": "Khen",
-      "title": "Back In The Days (Original Mix)",
-      "content_id": "196269285"
-    },
-    {
-      "artist": "Nicolas Viana",
-      "title": "Blaze (Original Mix)",
-      "content_id": "262198258"
-    },
-    {
-      "artist": "Sebastien Leger",
-      "title": "Son of Sun (Original Mix)",
-      "content_id": "226428612"
-    },
-    {
-      "artist": "Artic White",
-      "title": "Summer 98 (Extended Mix)",
-      "content_id": "47750513"
-    },
-    {
-      "artist": "Andre Moret",
-      "title": "When Silence Wins (Extended Mix)",
-      "content_id": "30509667"
-    },
-    {
-      "artist": "Noraj Cue, John Woods",
-      "title": "The Youth Substance (Original Mix)",
-      "content_id": "66270346"
-    },
-    {
-      "artist": "Artic White",
-      "title": "Rosea (D-Nox, Kamilo Sanclemente Extended Remix)",
-      "content_id": "82276459"
-    }
-  ]
+ "name": "164. Organic con brillo · Session 06 — 2h — 2026-11-19",
+ "duration_h": 2.0,
+ "bpm_range": [
+  100,
+  140
+ ],
+ "max_per_artist": 4,
+ "keep_order": true,
+ "_nota": "v2 (2026-11-27): 'hacele lo mismo a los de organic'. Revisor (bloqueaba por 1h36 con cartel de 2h y Usual Madness oscuro), lentes de Cattaneo y Digweed, research de pros organic (25 setlists nuevos) y juez de rueda. 21 temas; arranca con la tanda real del DJ del 22/11 (Ango -> A Million Cascades -> Aurum). Salen Ramses, Usual Madness, Doda, Harvest y Theory of Love; entran Anagram, For Another Storm, Evasive, Snow Tiger, 33rd, Mistily, Tool 6666, Linea Zero y Kashmir. OK de la referencia (pros y sus tandas), sin rachas de bajadas de energia. Criterio en data/set_configs/164_organic_session06.json. Render: Youth Substance -> When Silence Wins chocaba bajos (+9.2 dB): entra Kasper Koman - Rocking Boat.",
+ "tracks": [
+  {
+   "artist": "Khen",
+   "title": "Ango (Club Mix)",
+   "content_id": "121190158"
+  },
+  {
+   "artist": "Sébastien Léger, Dulus",
+   "title": "A Million Cascades (Original Mix)",
+   "content_id": "134416571"
+  },
+  {
+   "artist": "Different Ray",
+   "title": "Aurum (Original Mix) ",
+   "content_id": "38408410"
+  },
+  {
+   "artist": "Hobin Rude",
+   "title": "33rd (Ric Niels & Dowden Remix)",
+   "content_id": "15764819"
+  },
+  {
+   "artist": "Khen",
+   "title": "Back In The Days (Original Mix)",
+   "content_id": "196269285"
+  },
+  {
+   "artist": "Yuvèe",
+   "title": "Devine (Original Mix)",
+   "content_id": "254106191"
+  },
+  {
+   "artist": "Sebastien Leger, Roy Rosenfeld, Lost Miracle",
+   "title": "Guarana (Extended Mix)",
+   "content_id": "226809369"
+  },
+  {
+   "artist": "Julian Nates, Julieta Kühnle, Cendryma",
+   "title": "For Another Storm (Cendryma Extended Mix)",
+   "content_id": "69309836"
+  },
+  {
+   "artist": "Sebastien Leger, Lost Miracle",
+   "title": "Mistily (Extended Mix)",
+   "content_id": "133983297"
+  },
+  {
+   "artist": "Nicolas Viana",
+   "title": "Blaze (Original Mix)",
+   "content_id": "262198258"
+  },
+  {
+   "artist": "Noraj Cue, John Woods",
+   "title": "The Youth Substance (Original Mix)",
+   "content_id": "66270346"
+  },
+  {
+   "artist": "Kasper Koman",
+   "title": "Rocking Boat",
+   "content_id": "194123706"
+  },
+  {
+   "artist": "Artic White",
+   "title": "Rosea (D-Nox, Kamilo Sanclemente Extended Remix)",
+   "content_id": "82276459"
+  },
+  {
+   "artist": "Raw Main",
+   "title": "Kashmir (Extended Mix) ",
+   "content_id": "110259434"
+  },
+  {
+   "artist": "Kamilo Sanclemente",
+   "title": "Anagram (Original Mix)",
+   "content_id": "100255710"
+  },
+  {
+   "artist": "Artic White",
+   "title": "Linea Zero (Extended Mix)",
+   "content_id": "100834281"
+  },
+  {
+   "artist": "Eli Nissan",
+   "title": "Snow Tiger (Original Mix) ",
+   "content_id": "128791140"
+  },
+  {
+   "artist": "Cendryma",
+   "title": "Evasive (Extended Mix)",
+   "content_id": "246569089"
+  },
+  {
+   "artist": "Sebastien Leger",
+   "title": "Son of Sun (Original Mix)",
+   "content_id": "226428612"
+  },
+  {
+   "artist": "Artic White",
+   "title": "Summer 98 (Extended Mix)",
+   "content_id": "47750513"
+  },
+  {
+   "artist": "Gorje Hewek",
+   "title": "Tool 6666 (Original Mix)",
+   "content_id": "14062148"
+  }
+ ]
 }

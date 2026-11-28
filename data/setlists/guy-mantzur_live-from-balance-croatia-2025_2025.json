@@ -1,0 +1,233 @@
+{
+  "dj": "Guy Mantzur",
+  "evento": "Live from Balance Croatia 2025",
+  "fecha": "2025",
+  "fuente": "https://soundcloud.com/balance-series/guy-mantzur-live-from-balance-croatia-2025",
+  "orden_confiable": true,
+  "n": 20,
+  "n_identificados": 17,
+  "n_huecos_id": 3,
+  "cobertura_datos": 0.353,
+  "tracks": [
+    {
+      "pos": 1,
+      "artist": "Guy Mantzur, Chicola",
+      "title": "Galactica",
+      "es_id": false,
+      "key": "5A",
+      "bpm": 122.0,
+      "energy": 4.8,
+      "fuente_datos": "biblioteca",
+      "label": "Last Night On Earth"
+    },
+    {
+      "pos": 2,
+      "artist": "ID",
+      "title": "ID",
+      "es_id": true,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 3,
+      "artist": "ID",
+      "title": "ID",
+      "es_id": true,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 4,
+      "artist": "Redspace, AI Park",
+      "title": "Singularity",
+      "es_id": false,
+      "key": "Fm",
+      "bpm": 127.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Øostil - Singularity "
+    },
+    {
+      "pos": 5,
+      "artist": "Guy Mantzur, Khen",
+      "title": "Nothing Lasts",
+      "es_id": false,
+      "key": "10A",
+      "bpm": 122.0,
+      "energy": 4.8,
+      "label": "Bedrock Records",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 6,
+      "artist": "Simon Vuarambon",
+      "title": "Diafana",
+      "es_id": false,
+      "key": "10A",
+      "bpm": 121.0,
+      "energy": 5.7,
+      "label": "Moments",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 7,
+      "artist": "Guy Mantzur, Kamilo Sanclemente",
+      "title": "The Future is in the Past",
+      "es_id": false,
+      "key": "7A",
+      "bpm": 124.0,
+      "energy": 6.6,
+      "label": "Moments",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 8,
+      "artist": "Greg Ochman",
+      "title": "Gravitate",
+      "es_id": false,
+      "key": "Dm",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Greg Ochman - Gravitate (Original Mix)"
+    },
+    {
+      "pos": 9,
+      "artist": "ID",
+      "title": "ID",
+      "es_id": true,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 10,
+      "artist": "Alex O'Rion",
+      "title": "Lucida",
+      "es_id": false,
+      "key": "3B",
+      "bpm": 120.0,
+      "energy": 7.5,
+      "label": "Solis Records",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 11,
+      "artist": "Guy Mantzur, Khen",
+      "title": "Shine Tomorrow",
+      "es_id": false,
+      "key": "8A",
+      "bpm": 123.0,
+      "energy": 4.5,
+      "label": "Bedrock Records",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 12,
+      "artist": "Z2",
+      "title": "I Want You (Volen Sentir Extended Remix)",
+      "es_id": false,
+      "key": "Cm",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Z2 - I Want You (Volen Sentir Extended Remix)"
+    },
+    {
+      "pos": 13,
+      "artist": "Guy Mantzur",
+      "title": "Mystica",
+      "es_id": false,
+      "key": "8A",
+      "bpm": 122.0,
+      "energy": 6.5,
+      "fuente_datos": "biblioteca",
+      "label": "Moments"
+    },
+    {
+      "pos": 14,
+      "artist": "Dylan Deck, LEM (IT)",
+      "title": "The Other Side (Redspace Remix)",
+      "es_id": false,
+      "key": "Fm",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Dylan Deck & Lem - The Other Side (Redspace Remix)"
+    },
+    {
+      "pos": 15,
+      "artist": "Will DeKeizer",
+      "title": "Dixieland",
+      "es_id": false,
+      "key": "Fm",
+      "bpm": 120.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Will DeKeizer - Dixieland (Original Mix)"
+    },
+    {
+      "pos": 16,
+      "artist": "Alex O'Rion",
+      "title": "Umbra",
+      "es_id": false,
+      "key": "Abm",
+      "bpm": 120.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Alex O'Rion - Umbra (Original Mix)"
+    },
+    {
+      "pos": 17,
+      "artist": "Guy Mantzur, Kamilo Sanclemente",
+      "title": "Nectar",
+      "es_id": false,
+      "key": "3B",
+      "bpm": 122.0,
+      "energy": 5.8,
+      "label": "Moments",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 18,
+      "artist": "Eli Nissan",
+      "title": "In The Smoke",
+      "es_id": false,
+      "key": "Dm",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Eli Nissan - In The Smoke (Original Mix)"
+    },
+    {
+      "pos": 19,
+      "artist": "Guy Mantzur, Chicola",
+      "title": "Neon Bible",
+      "es_id": false,
+      "key": "8A",
+      "bpm": 122.0,
+      "energy": 5.5,
+      "fuente_datos": "biblioteca",
+      "label": "Last Night On Earth"
+    },
+    {
+      "pos": 20,
+      "artist": "Benjamin Fröhlich",
+      "title": "Love Loop",
+      "es_id": false,
+      "key": "C",
+      "bpm": 125.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Benjamin Fröhlich - Love Loop (Club Mix)"
+    }
+  ],
+  "orden_campos_revisado": true,
+  "cobertura_key": 1.0,
+  "cobertura_bpm": 1.0
+}

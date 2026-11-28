@@ -1,0 +1,272 @@
+{
+  "dj": "Sebastien Leger",
+  "evento": "Ad Sidera Semper 2025 Bocas del Toro Panama",
+  "fecha": "2025",
+  "fuente": "https://www.youtube.com/watch?v=jULx6j7eKpw",
+  "orden_confiable": true,
+  "n": 24,
+  "n_identificados": 20,
+  "n_huecos_id": 4,
+  "cobertura_datos": 0.15,
+  "tracks": [
+    {
+      "pos": 1,
+      "artist": "Timo Maas",
+      "title": "First Day (Daniel Taylor Vocal Remix; Shorter Version)",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 2,
+      "artist": "ID",
+      "title": "ID",
+      "es_id": true,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 3,
+      "artist": "ID",
+      "title": "ID",
+      "es_id": true,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 4,
+      "artist": "Emi CA",
+      "title": "Kalopsia",
+      "es_id": false,
+      "key": "Dm",
+      "bpm": 120.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Emi CA - Kalopsia"
+    },
+    {
+      "pos": 5,
+      "artist": "Pambouk",
+      "title": "Power of Imagination",
+      "es_id": false,
+      "key": "Bm",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Pambouk - Power of Imagination"
+    },
+    {
+      "pos": 6,
+      "artist": "Sébastien Léger, Lost Miracle",
+      "title": "Ramses",
+      "es_id": false,
+      "key": "11A",
+      "bpm": 121.0,
+      "energy": 6.7,
+      "label": "Lost Miracle",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 7,
+      "artist": "Khen",
+      "title": "Steady Move",
+      "es_id": false,
+      "key": "Dm",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Khen - Steady Move (Original Mix)"
+    },
+    {
+      "pos": 8,
+      "artist": "Maz, VXSION",
+      "title": "Amana",
+      "es_id": false,
+      "key": "10A",
+      "bpm": 123.0,
+      "energy": 6.6,
+      "fuente_datos": "biblioteca",
+      "label": "Dawn Patrol Records"
+    },
+    {
+      "pos": 9,
+      "artist": "Sébastien Léger, Lost Miracle",
+      "title": "Sweep",
+      "es_id": false,
+      "key": "Bm",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Sebastien Leger, Lost Miracle - Sweep (Extended Mix)"
+    },
+    {
+      "pos": 10,
+      "artist": "Ameme",
+      "title": "Your Vibe (NenaHalena Remix)",
+      "es_id": false,
+      "key": "Gm",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "aMEME - Your Vibe (Nenahalena Remix)"
+    },
+    {
+      "pos": 11,
+      "artist": "Moullinex, GPU Panic, AWEN, Xinobi",
+      "title": "The Wave (feat. MXGPU) [Sébastien Léger Remix] (Sébastien Léger Remix)",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 12,
+      "artist": "Sébastien Léger",
+      "title": "Blazing Ice",
+      "es_id": false,
+      "key": "5A",
+      "bpm": 122.0,
+      "energy": 6.4,
+      "label": "Lost Miracle",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 13,
+      "artist": "Electric Litany",
+      "title": "Reciprocate (Roy Rosenfeld Remix)",
+      "es_id": false,
+      "key": "Fm",
+      "bpm": 121.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Electric Litany - Reciprocate (Roy Rosenfeld Remix)"
+    },
+    {
+      "pos": 14,
+      "artist": "Joel Armstrong",
+      "title": "Silvermoon (Pig & Dan Remix)",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 15,
+      "artist": "DAVI",
+      "title": "Metropolis",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 16,
+      "artist": "Jadon Fonka",
+      "title": "Oak My Goat",
+      "es_id": false,
+      "key": "Dm",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Jadon Fonka - Oak My Goat (Original Mix)"
+    },
+    {
+      "pos": 17,
+      "artist": "Kamilo Sanclemente",
+      "title": "Astronauts Nightmares (Nicolas Viana Extended Remix) (Nicolas Viana Extended Remix)",
+      "es_id": false,
+      "key": "Gm",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Kamilo Sanclemente - Astronauts Nightmares (Nicolas Viana Extended Remix)"
+    },
+    {
+      "pos": 18,
+      "artist": "ID",
+      "title": "ID",
+      "es_id": true,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 19,
+      "artist": "ID",
+      "title": "ID",
+      "es_id": true,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 20,
+      "artist": "Sébastien Léger",
+      "title": "Hutchula",
+      "es_id": false,
+      "key": "Em",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Sebastien Leger - Hutchula (Extended Mix)"
+    },
+    {
+      "pos": 21,
+      "artist": "Guy Gerber",
+      "title": "Rainchecks In Montreal (Roy Rosenfeld Remix)",
+      "es_id": false,
+      "key": "9A",
+      "bpm": 120.0,
+      "energy": 7.5,
+      "label": "Rumors",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 22,
+      "artist": "Roy Rosenfeld",
+      "title": "Is This Love",
+      "es_id": false,
+      "key": "Am",
+      "bpm": 120.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Roy Rosenfeld, Lost Miracle - Is This Love (Extended Mix)"
+    },
+    {
+      "pos": 23,
+      "artist": "Sébastien Léger",
+      "title": "Dodonpachi",
+      "es_id": false,
+      "key": "9A",
+      "bpm": 122.0,
+      "energy": 7.0,
+      "fuente_datos": "biblioteca",
+      "label": "Lost Miracle"
+    },
+    {
+      "pos": 24,
+      "artist": "Mita Gami, Garden City Movement",
+      "title": "Happiness Is Too Finesse (Extended)",
+      "es_id": false,
+      "key": "6A",
+      "bpm": 122.0,
+      "energy": 5.3,
+      "fuente_datos": "biblioteca",
+      "label": "Crosstown Rebels"
+    }
+  ],
+  "orden_campos_revisado": true,
+  "cobertura_key": 0.8,
+  "cobertura_bpm": 0.8
+}

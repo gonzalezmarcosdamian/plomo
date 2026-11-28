@@ -736,5 +736,268 @@
  "_v2_rekordbox": {
   "fecha": "2026-11-20",
   "motivo": "Rekordbox analizo Ramses en 11A (no 2B) y Summer 98 en 2B (no 1A); la key de Rekordbox manda (feedback_key_rekordbox_manda). Con 11A Ramses quedaba a 3-5 pasos de sus vecinos. Mejor orden de los mismos 17 con los mismos costos = el arreglo minimo: Ramses abre (11A -> Ango 10A) y Summer 98 va despues de Son of Sun (3B -> 2B -> When Silence Wins 2A). Rueda de a 1 en todo el set."
- }
+ },
+ "vuelta_2": {
+  "pedido": "'una vez termines, hacele lo mismo a los de organic' (el DJ, 2026-11-27): research de pros, lentes, revisor, juez y render, como el 165",
+  "revisor": "BLOQUEADO la v1 por dos cosas: con la tecnica del DJ duraba 1h36 con cartel de 2h, y Khen - Usual Madness es oscuro con el criterio del 159 (capa 407 Hz / 0.044; el piso de lo aprobado en el 159 es 456 Hz / 0.060)",
+  "lentes": "Cattaneo: nada como error; reemplazo de Usual Madness por Kamilo - Anagram; 4 temas para 2 h (Snow Tiger, Battle Illusion, Evasive, Children). Digweed: el orden era la rueda ordenada; Ramses abre por su key y el DJ el 22/11 arranco por Ango -> Cascades -> Aurum; afuera Ramses, Doda, Theory of Love; v2 de 21 con For Another Storm, 33rd, Mistily, Tool 6666, Children, Linea Zero y Kashmir",
+  "research": "data/research_pros_164_2026-11.json: 25 setlists organic nuevos (12 de Lost Miracle Radio 088-099, Leger, Roy Rosenfeld, Khen, Mantzur, Eli Nissan, Kamilo, Burridge). Ramses -> Ango es pase real de Roy (Space Miami); Guarana y Back In The Days los pros los ponen temprano (0.23 y 0.29). Satori no tiene sets reales en 18 meses (el de research_organic es 'Lux Satori', otro DJ)",
+  "armado": "sobre la v2 de Digweed: Usual Madness -> Anagram; afuera Harvest (capa debajo del piso, voz 0.30) y Children (voz 0.36), con Anagram Univack quedaba en 5; entran Snow Tiger y Evasive (Cattaneo). Orden: arranque fijo con la tanda real del DJ; el resto con la rueda de los pros (los DJs organic tambien saltan: 3+ al 40%, 1 paso al 26%; el 159 iba 75% de a 1 porque lo armo el solver), posicion de los pros, sin rachas de bajadas de energia, cierre arriba, saltos de BPM de hasta 3 con costo, topes de 4 por artista y sello",
+  "juez": "\npros (65 setlists): 568 ventanas\n  quieta        nuestro   0.15 | p10   0.04  mediana   0.31  p90   0.57  ok\n  un_paso       nuestro   0.30 | p10   0.00  mediana   0.14  p90   0.38  ok\n  dos           nuestro   0.10 | p10   0.00  mediana   0.08  p90   0.21  ok\n  tres_o_mas    nuestro   0.45 | p10   0.15  mediana   0.43  p90   0.67  ok\n  escalera      nuestro   3.00 | p10   1.00  mediana   2.00  p90   3.00  ok\n  bpm_salto>2   nuestro   0.00 | p10   0.00  mediana   0.25  p90   0.50  ok\n  bpm_recorrido nuestro   3.00 | p10   3.00  mediana   6.00  p90  15.00  ok\n  bpm_sube      nuestro   1.00 | p10  -3.00  mediana   0.00  p90   5.00  ok\n\nSimon Vuarambon: 6 ventanas\n  quieta        nuestro   0.15 | p10   0.27  mediana   0.33  p90   0.40  FUERA\n  un_paso       nuestro   0.30 | p10   0.00  mediana   0.00  p90   0.00  FUERA\n  dos           nuestro   0.10 | p10   0.11  mediana   0.12  p90   0.14  FUERA\n  tres_o_mas    nuestro   0.45 | p10   0.46  mediana   0.56  p90   0.60  FUERA\n  escalera      nuestro   3.00 | p10   2.00  mediana   2.50  p90   3.00  ok\n  bpm_salto>2   nuestro   0.00 | p10   0.00  mediana   0.11  p90   0.27  ok\n  bpm_recorrido nuestro   3.00 | p10   4.00  mediana   5.00  p90   7.50  FUERA\n  bpm_sube      nuestro   1.00 | p10  -7.50  mediana  -4.50  p90  -1.50  ok\n\nel DJ (sus tandas): 135 ventanas\n  quieta        nuestro   0.15 | p10   0.00  mediana   0.20  p90   0.42  ok\n  un_paso       nuestro   0.30 | p10   0.12  mediana   0.31  p90   0.57  ok\n  dos           nuestro   0.10 | p10   0.06  mediana   0.14  p90   0.32  ok\n  tres_o_mas    nuestro   0.45 | p10   0.06  mediana   0.29  p90   0.57  ok\n  escalera      nuestro   3.00 | p10   2.00  mediana   3.00  p90   6.00  ok\n  bpm_salto>2   nuestro   0.00 | p10   0.00  mediana   0.06  p90   0.25  ok\n  bpm_recorrido nuestro   3.00 | p10   2.00  mediana   4.00  p90   7.00  ok\n  bpm_sube      nuestro   1.00 | p10  -2.00  mediana   1.00  p90   4.00  ok\n\nVEREDICTO: OK de la referencia\n",
+  "duracion": "21 temas, 1:59:54 mezclados",
+  "orden": [
+   {
+    "pos": 1,
+    "tema": "Khen - Ango (Club Mix)",
+    "content_id": "121190158",
+    "bpm": 123.0,
+    "key": "10A"
+   },
+   {
+    "pos": 2,
+    "tema": "Sébastien Léger, Dulus - A Million Cascades (Original Mix)",
+    "content_id": "134416571",
+    "bpm": 123.0,
+    "key": "9A"
+   },
+   {
+    "pos": 3,
+    "tema": "Different Ray - Aurum (Original Mix) ",
+    "content_id": "38408410",
+    "bpm": 121.0,
+    "key": "8A"
+   },
+   {
+    "pos": 4,
+    "tema": "Hobin Rude - 33rd (Ric Niels & Dowden Remix)",
+    "content_id": "15764819",
+    "bpm": 121.0,
+    "key": "4A"
+   },
+   {
+    "pos": 5,
+    "tema": "Khen - Back In The Days (Original Mix)",
+    "content_id": "196269285",
+    "bpm": 122.0,
+    "key": "4A"
+   },
+   {
+    "pos": 6,
+    "tema": "Yuvèe - Devine (Original Mix)",
+    "content_id": "254106191",
+    "bpm": 122.0,
+    "key": "6A"
+   },
+   {
+    "pos": 7,
+    "tema": "Sebastien Leger, Roy Rosenfeld, Lost Miracle - Guarana (Extended Mix)",
+    "content_id": "226809369",
+    "bpm": 122.0,
+    "key": "5A"
+   },
+   {
+    "pos": 8,
+    "tema": "Julian Nates, Julieta Kühnle, Cendryma - For Another Storm (Cendryma Extended Mix)",
+    "content_id": "69309836",
+    "bpm": 121.0,
+    "key": "7A"
+   },
+   {
+    "pos": 9,
+    "tema": "Sebastien Leger, Lost Miracle - Mistily (Extended Mix)",
+    "content_id": "133983297",
+    "bpm": 121.0,
+    "key": "3A"
+   },
+   {
+    "pos": 10,
+    "tema": "Nicolas Viana - Blaze (Original Mix)",
+    "content_id": "262198258",
+    "bpm": 122.0,
+    "key": "3A"
+   },
+   {
+    "pos": 11,
+    "tema": "Noraj Cue, John Woods - The Youth Substance (Original Mix)",
+    "content_id": "66270346",
+    "bpm": 122.0,
+    "key": "2A"
+   },
+   {
+    "pos": 12,
+    "tema": "Kasper Koman - Rocking Boat",
+    "content_id": "194123706",
+    "bpm": 123.0,
+    "key": "3A"
+   },
+   {
+    "pos": 13,
+    "tema": "Artic White - Rosea (D-Nox, Kamilo Sanclemente Extended Remix)",
+    "content_id": "82276459",
+    "bpm": 124.0,
+    "key": "2B"
+   },
+   {
+    "pos": 14,
+    "tema": "Raw Main - Kashmir (Extended Mix) ",
+    "content_id": "110259434",
+    "bpm": 124.0,
+    "key": "5A"
+   },
+   {
+    "pos": 15,
+    "tema": "Kamilo Sanclemente - Anagram (Original Mix)",
+    "content_id": "100255710",
+    "bpm": 123.0,
+    "key": "8A"
+   },
+   {
+    "pos": 16,
+    "tema": "Artic White - Linea Zero (Extended Mix)",
+    "content_id": "100834281",
+    "bpm": 123.0,
+    "key": "5B"
+   },
+   {
+    "pos": 17,
+    "tema": "Eli Nissan - Snow Tiger (Original Mix) ",
+    "content_id": "128791140",
+    "bpm": 122.0,
+    "key": "9B"
+   },
+   {
+    "pos": 18,
+    "tema": "Cendryma - Evasive (Extended Mix)",
+    "content_id": "246569089",
+    "bpm": 121.0,
+    "key": "6A"
+   },
+   {
+    "pos": 19,
+    "tema": "Sebastien Leger - Son of Sun (Original Mix)",
+    "content_id": "226428612",
+    "bpm": 121.0,
+    "key": "3B"
+   },
+   {
+    "pos": 20,
+    "tema": "Artic White - Summer 98 (Extended Mix)",
+    "content_id": "47750513",
+    "bpm": 123.0,
+    "key": "2B"
+   },
+   {
+    "pos": 21,
+    "tema": "Gorje Hewek - Tool 6666 (Original Mix)",
+    "content_id": "14062148",
+    "bpm": 124.0,
+    "key": "4A"
+   }
+  ],
+  "informar": "Summer 98 tiene la melodia a 434 Hz (debajo del piso del 159) y Mistily/When Silence Wins voz 0.26-0.29; Khen queda en 2 (Ango y Back In The Days): en el 159 saco los 4 de Khen; Ango, Cascades y Aurum los toco el 22/11",
+  "renders": {
+   "1->2": {
+    "salto_db": null,
+    "pozo_db": -4.4,
+    "doble_bajo_db": 0.4
+   },
+   "10->11": {
+    "salto_db": null,
+    "pozo_db": -5.5,
+    "doble_bajo_db": 0.3
+   },
+   "11->12": {
+    "salto_db": null,
+    "pozo_db": -6.2,
+    "doble_bajo_db": 1.1
+   },
+   "12->13": {
+    "salto_db": null,
+    "pozo_db": -7.4,
+    "doble_bajo_db": -0.1
+   },
+   "13->14": {
+    "salto_db": null,
+    "pozo_db": -10.8,
+    "doble_bajo_db": 0.1
+   },
+   "14->15": {
+    "salto_db": null,
+    "pozo_db": -5.7,
+    "doble_bajo_db": 1.1
+   },
+   "15->16": {
+    "salto_db": null,
+    "pozo_db": -5.2,
+    "doble_bajo_db": -1.4
+   },
+   "16->17": {
+    "salto_db": null,
+    "pozo_db": -5.6,
+    "doble_bajo_db": 2.5
+   },
+   "17->18": {
+    "salto_db": null,
+    "pozo_db": -7.9,
+    "doble_bajo_db": -1.4
+   },
+   "18->19": {
+    "salto_db": null,
+    "pozo_db": -5.8,
+    "doble_bajo_db": 1.1
+   },
+   "19->20": {
+    "salto_db": null,
+    "pozo_db": -8.0,
+    "doble_bajo_db": -0.4
+   },
+   "2->3": {
+    "salto_db": null,
+    "pozo_db": -7.2,
+    "doble_bajo_db": 1.2
+   },
+   "20->21": {
+    "salto_db": null,
+    "pozo_db": -7.7,
+    "doble_bajo_db": 1.1
+   },
+   "3->4": {
+    "salto_db": null,
+    "pozo_db": -6.4,
+    "doble_bajo_db": -0.3
+   },
+   "4->5": {
+    "salto_db": 2.1,
+    "pozo_db": -7.3,
+    "doble_bajo_db": -0.0
+   },
+   "5->6": {
+    "salto_db": null,
+    "pozo_db": -6.9,
+    "doble_bajo_db": 1.9
+   },
+   "6->7": {
+    "salto_db": null,
+    "pozo_db": -6.0,
+    "doble_bajo_db": -0.3
+   },
+   "7->8": {
+    "salto_db": null,
+    "pozo_db": -4.7,
+    "doble_bajo_db": 1.1
+   },
+   "8->9": {
+    "salto_db": 0.8,
+    "pozo_db": -6.1,
+    "doble_bajo_db": 1.5
+   },
+   "9->10": {
+    "salto_db": null,
+    "pozo_db": -6.7,
+    "doble_bajo_db": -0.3
+   }
+  },
+  "render_nota": "el salto de volumen da nan en casi todos los cambios del modo --transicion (no se midio). Medido de verdad: Youth Substance -> When Silence Wins chocaba bajos (+9.2 dB) y se cambio por Rocking Boat; Rosea -> Kashmir deja un pozo de -10.8 dB (Kashmir con breakdown largo): se informa"
+ },
+ "pendiente": "v2 para escuchar; Spotify y Rekordbox desde la misma receta; pen al sincronizar."
 }

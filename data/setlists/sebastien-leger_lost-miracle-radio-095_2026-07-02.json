@@ -1,0 +1,133 @@
+{
+  "dj": "Sebastien Leger",
+  "evento": "Lost Miracle Radio 095",
+  "fecha": "2026-07-02",
+  "fuente": "https://portal-api.thisisdistorted.com/xml/lost-miracle-with-sebastien-leger#lost-miracle-095",
+  "orden_confiable": true,
+  "n": 11,
+  "n_identificados": 10,
+  "n_huecos_id": 1,
+  "cobertura_datos": 0.3,
+  "tracks": [
+    {
+      "pos": 1,
+      "artist": "Roy Rosenfeld, Lost Miracle",
+      "title": "Two Again",
+      "es_id": false,
+      "key": "Em",
+      "bpm": 120.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Roy Rosenfeld, Lost Miracle, ALAN (OFC) - Two Again (Extended Mix)"
+    },
+    {
+      "pos": 2,
+      "artist": "Khen",
+      "title": "Ango",
+      "es_id": false,
+      "key": "10A",
+      "bpm": 123.0,
+      "energy": 5.2,
+      "label": "Lost Miracle",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 3,
+      "artist": "Roy Rosenfeld",
+      "title": "Found Light",
+      "es_id": false,
+      "key": "Em",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Roy Rosenfeld - Found Light (Extended Mix)"
+    },
+    {
+      "pos": 4,
+      "artist": "Khen",
+      "title": "Carolina 2026",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 5,
+      "artist": "ID",
+      "title": "ID",
+      "es_id": true,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 6,
+      "artist": "Sebastien Leger",
+      "title": "Radar",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 7,
+      "artist": "Hernan Cattaneo & Khen",
+      "title": "Rogelito",
+      "es_id": false,
+      "key": "4A",
+      "bpm": 123.0,
+      "energy": 6.2,
+      "label": "Closure",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 8,
+      "artist": "Sebastien Leger",
+      "title": "Polarized 2026",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 9,
+      "artist": "Dulus",
+      "title": "Iceland",
+      "es_id": false,
+      "key": "C#maj",
+      "bpm": 127.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Leonardo Piva, Marco Solforetti - Iceland"
+    },
+    {
+      "pos": 10,
+      "artist": "Roy Rosenfeld",
+      "title": "New Life",
+      "es_id": false,
+      "key": "7A",
+      "bpm": 122.0,
+      "energy": 4.9,
+      "label": "Early Morning",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 11,
+      "artist": "Khen & Makebo",
+      "title": "Famous",
+      "es_id": false,
+      "key": "Eb",
+      "bpm": 125.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Space Food - Famous (Original Mix)"
+    }
+  ],
+  "orden_campos_revisado": true,
+  "cobertura_key": 0.7,
+  "cobertura_bpm": 0.7
+}

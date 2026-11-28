@@ -1,0 +1,141 @@
+{
+  "dj": "Sebastien Leger",
+  "evento": "Lost Miracle Radio 098",
+  "fecha": "2026-10-02",
+  "fuente": "https://portal-api.thisisdistorted.com/xml/lost-miracle-with-sebastien-leger#lost-miracle-098",
+  "orden_confiable": true,
+  "n": 12,
+  "n_identificados": 11,
+  "n_huecos_id": 1,
+  "cobertura_datos": 0.182,
+  "tracks": [
+    {
+      "pos": 1,
+      "artist": "Khen & Yuvee",
+      "title": "Feel Leyle",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 2,
+      "artist": "Sebastien Leger",
+      "title": "Believe",
+      "es_id": false,
+      "key": "Bb",
+      "bpm": 132.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Eli Brown - Believe"
+    },
+    {
+      "pos": 3,
+      "artist": "Khen & Yuvee",
+      "title": "Young Reflecation",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 4,
+      "artist": "Sebastien Leger, Dulus",
+      "title": "A Million Cascades",
+      "es_id": false,
+      "key": "9A",
+      "bpm": 123.0,
+      "energy": 6.4,
+      "label": "Lost Miracle",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 5,
+      "artist": "ID",
+      "title": "ID",
+      "es_id": true,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 6,
+      "artist": "Sebastien Leger",
+      "title": "Capacitor",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 7,
+      "artist": "EMPHI",
+      "title": "Research Myself",
+      "es_id": false,
+      "key": "Fm",
+      "bpm": 120.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "EMPHI - Research Myself (Original Mix)"
+    },
+    {
+      "pos": 8,
+      "artist": "Danny Howells, Dilby",
+      "title": "Soul Drive",
+      "es_id": false,
+      "key": "6A",
+      "bpm": 126.0,
+      "energy": 4.6,
+      "label": "Selador",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 9,
+      "artist": "Malikk",
+      "title": "So Smooth (Gorge & Nick Curly Remix)",
+      "es_id": false,
+      "key": "F#m",
+      "bpm": 127.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Malikk - So Smooth (Gorge & Nick Curly Remix)"
+    },
+    {
+      "pos": 10,
+      "artist": "Nick Curly",
+      "title": "Bahia (SL EDIT)",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 11,
+      "artist": "Malive, Carlita",
+      "title": "Solar Skin (Lost Miracle Remix)",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 12,
+      "artist": "Rhye",
+      "title": "SUMMER SONG (Sébastien Léger Remix)",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    }
+  ],
+  "orden_campos_revisado": true,
+  "cobertura_key": 0.455,
+  "cobertura_bpm": 0.455
+}

@@ -3708,30 +3708,42 @@ la cuota de la app (26/10 ~11:40) desde el borrador, mismo orden.
 
 
 ## Set 164. 164. Organic con brillo · Session 06 — 2h — 2026-11-19
-**Armado:** 2026-11-20  
+**Armado:** 2026-11-27  
 **Duracion:** 2.0h  
-**Tracks:** 17  
+**Tracks:** 21  
 **BPM range:** 100-140  
 
 | # | Artist | Title | BPM | E |
 |---|--------|-------|-----|---|
-| 1 | Sebastien Leger, Lost Miracle | Ramses (Extended Mix) | 121 | 6.7 |
-| 2 | Khen | Ango (Club Mix) | 123 | 5.2 |
-| 3 | Sébastien Léger, Dulus | A Million Cascades (Original Mix) | 123 | 6.4 |
-| 4 | Different Ray | Aurum (Original Mix)  | 121 | 5.9 |
-| 5 | Khen | Usual Madness (Original Mix) | 122 | 6.3 |
-| 6 | Mayro | Harvest (Original Mix) | 123 | 5.9 |
-| 7 | Khen | Doda (Original Mix) | 122 | 5.7 |
-| 8 | Yuvèe | Devine (Original Mix) | 122 | 5.7 |
-| 9 | Sebastien Leger, Roy Rosenfeld, Lost Miracle | Guarana (Extended Mix) | 122 | 6.3 |
-| 10 | Raw Main | Theory of Love (Extended Mix)  | 122 | 6.3 |
-| 11 | Khen | Back In The Days (Original Mix) | 122 | 5.5 |
-| 12 | Nicolas Viana | Blaze (Original Mix) | 122 | 6.6 |
-| 13 | Sebastien Leger | Son of Sun (Original Mix) | 121 | 6.9 |
-| 14 | Artic White | Summer 98 (Extended Mix) | 123 | 7.5 |
-| 15 | Andre Moret | When Silence Wins (Extended Mix) | 122 | 5.9 |
-| 16 | Noraj Cue, John Woods | The Youth Substance (Original Mix) | 122 | 7.4 |
-| 17 | Artic White | Rosea (D-Nox, Kamilo Sanclemente Extended Remix) | 124 | 7.0 |
+| 1 | Khen | Ango (Club Mix) | 123 | 5.2 |
+| 2 | Sébastien Léger, Dulus | A Million Cascades (Original Mix) | 123 | 6.4 |
+| 3 | Different Ray | Aurum (Original Mix)  | 121 | 5.9 |
+| 4 | Hobin Rude | 33rd (Ric Niels & Dowden Remix) | 121 | 6.2 |
+| 5 | Khen | Back In The Days (Original Mix) | 122 | 5.5 |
+| 6 | Yuvèe | Devine (Original Mix) | 122 | 5.7 |
+| 7 | Sebastien Leger, Roy Rosenfeld, Lost Miracle | Guarana (Extended Mix) | 122 | 6.3 |
+| 8 | Julian Nates, Julieta Kühnle, Cendryma | For Another Storm (Cendryma Extended Mix) | 121 | 6.3 |
+| 9 | Sebastien Leger, Lost Miracle | Mistily (Extended Mix) | 121 | 7.6 |
+| 10 | Nicolas Viana | Blaze (Original Mix) | 122 | 6.6 |
+| 11 | Noraj Cue, John Woods | The Youth Substance (Original Mix) | 122 | 7.4 |
+| 12 | Kasper Koman | Rocking Boat | 123 | 5.8 |
+| 13 | Artic White | Rosea (D-Nox, Kamilo Sanclemente Extended Remix) | 124 | 7.0 |
+| 14 | Raw Main | Kashmir (Extended Mix)  | 124 | 7.7 |
+| 15 | Kamilo Sanclemente | Anagram (Original Mix) | 123 | 6.6 |
+| 16 | Artic White | Linea Zero (Extended Mix) | 123 | 7.2 |
+| 17 | Eli Nissan | Snow Tiger (Original Mix)  | 122 | 5.9 |
+| 18 | Cendryma | Evasive (Extended Mix) | 121 | 7.4 |
+| 19 | Sebastien Leger | Son of Sun (Original Mix) | 121 | 6.9 |
+| 20 | Artic White | Summer 98 (Extended Mix) | 123 | 7.5 |
+| 21 | Gorje Hewek | Tool 6666 (Original Mix) | 124 | 7.2 |
+
+**v2 (2026-11-27):** "hacele lo mismo a los de organic". Revisor (bloqueaba: 1h36 con cartel de 2h y Usual Madness oscuro), lentes de
+Cattaneo y Digweed, research de pros organic (25 setlists) y juez. 21 temas, 2:00 mezclados con la tecnica del DJ. Arranca con su tanda
+real del 22/11 (Ango -> A Million Cascades -> Aurum). Salen Ramses, Usual Madness, Doda, Harvest, Theory of Love y When Silence Wins
+(chocaba bajos en el render); entran Anagram, For Another Storm, Evasive, Snow Tiger, 33rd, Mistily, Rocking Boat, Tool 6666,
+Linea Zero y Kashmir. OK de la referencia (pros y sus tandas) y sin rachas de bajadas de energia.
+**Spotify:** https://open.spotify.com/playlist/5YjmzI2WQfWKosW3OjVQMl (21/21; Guarana, Mistily y Rosea en edit).
+**Criterio:** `data/set_configs/164_organic_session06.json` (vuelta_2).
 
 
 ## Set 165. 165. After Bibi · Progressive bien arriba — 2h — Navidad
@@ -3749,7 +3761,7 @@ la cuota de la app (26/10 ~11:40) desde el borrador, mismo orden.
 | 5 | 84 Avenue, Jou Nielsen, Paul Ikky | Black Mirage (Durante Extended Remix) | 124 | 5.9 |
 | 6 | D-Nox, Andre Moret | Shine (Extended Mix) | 124 | 7.4 |
 | 7 | Golan Zocher, Ojeni, NETAAA | Magma (COQUEIT Extended Mix) | 124 | 6.2 |
-| 8 | D-Nox, Elan Myles | Open Your Eyes (Extended Mix) | 125 | 5.8 |
+| 8 | John Cosani, Mariano Mellino | Eskimo (Original Mix) | 123 | 5.4 |
 | 9 | Mercurio, Sasha | Songstar (Original Mix) | 125 | 5.9 |
 | 10 | Agustin Pietrocola | Sizer (Original Mix) | 123 | 5.2 |
 | 11 | Ruben Karapetyan | State of Progression (Dilby Extended Remix) | 125 | 5.6 |
@@ -3764,12 +3776,4 @@ la cuota de la app (26/10 ~11:40) desde el borrador, mismo orden.
 | 20 | Lloyd Barwood | Nothing Like It Was (Original Mix) | 125 | 5.4 |
 | 21 | D-Nox | Your Love (Extended Mix) | 124 | 5.6 |
 | 22 | Marsh | Too High (Extended Mix) | 126 | 5.1 |
-
-**Para que:** after en lo de Bibi en Navidad ("una fecha core para mi"), progressive bien arriba.
-**v4 (2026-11-27):** 22 temas, ~2:03 mezclados con la tecnica del DJ. Aprobados fijos (1-3, Shine, Magma, Songstar, State of Progression,
-Your Love pedido por el, Too High). Lentes de Cattaneo (Eterno -> Stella; Open Your Eyes entre Magma y Songstar; Nothing Like It Was) y
-Digweed (Olimpo -> Amnesia -> Aria; Jumbo). OK de la referencia contra 395 ventanas de pros y sus tandas. Pantheon a la reserva
-("lo toque muchas veces"): entra A Better Place.
-**Spotify:** https://open.spotify.com/playlist/3fEprSiMFhjpqJ6EXUoKq8 (22/22). **Reserva:** Rekordbox 36, Spotify 37.
-**Pen:** todavia con la v1; se actualiza al cerrar la lista. **Criterio:** `data/set_configs/165_after_bibi.json`.
 

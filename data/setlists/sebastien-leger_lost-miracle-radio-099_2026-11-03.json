@@ -1,0 +1,145 @@
+{
+  "dj": "Sebastien Leger",
+  "evento": "Lost Miracle Radio 099",
+  "fecha": "2026-11-03",
+  "fuente": "https://portal-api.thisisdistorted.com/xml/lost-miracle-with-sebastien-leger#lost-miracle-099",
+  "orden_confiable": true,
+  "n": 12,
+  "n_identificados": 12,
+  "n_huecos_id": 0,
+  "cobertura_datos": 0.083,
+  "tracks": [
+    {
+      "pos": 1,
+      "artist": "Pambouk",
+      "title": "Fourth Dimantion",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 2,
+      "artist": "Tamir Regev",
+      "title": "Sundaze",
+      "es_id": false,
+      "key": "Em",
+      "bpm": 124.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Tamir Regev - Sundaze (Original Mix)"
+    },
+    {
+      "pos": 3,
+      "artist": "Sebastien Leger, Dulus",
+      "title": "A Million Cascades",
+      "es_id": false,
+      "key": "9A",
+      "bpm": 123.0,
+      "energy": 6.4,
+      "label": "Lost Miracle",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 4,
+      "artist": "Roy Rosenfeld",
+      "title": "Found Light",
+      "es_id": false,
+      "key": "Em",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Roy Rosenfeld - Found Light (Extended Mix)"
+    },
+    {
+      "pos": 5,
+      "artist": "Sébastien Léger",
+      "title": "Capacitor",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 6,
+      "artist": "PAMBOUK",
+      "title": "OBSERVER",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 7,
+      "artist": "Roy Rosenfeld",
+      "title": "Billie",
+      "es_id": false,
+      "key": "Am",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Roy Rosenfeld - Billie (Extended Mix)"
+    },
+    {
+      "pos": 8,
+      "artist": "Khen & Makebo",
+      "title": "Famous",
+      "es_id": false,
+      "key": "Eb",
+      "bpm": 125.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Space Food - Famous (Original Mix)"
+    },
+    {
+      "pos": 9,
+      "artist": "Khen & Yuvee",
+      "title": "Diamond Eyes",
+      "es_id": false,
+      "key": "Em",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Mathew Jonson - Diamond Eyes"
+    },
+    {
+      "pos": 10,
+      "artist": "Makebo",
+      "title": "Moonlight",
+      "es_id": false,
+      "key": "Fm",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Makebo - Moonlight (Original Mix)"
+    },
+    {
+      "pos": 11,
+      "artist": "Tamir Regev",
+      "title": "Power Source",
+      "es_id": false,
+      "key": "F#",
+      "bpm": 124.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Tamir Regev - Power Source (Original Mix)"
+    },
+    {
+      "pos": 12,
+      "artist": "Dulus",
+      "title": "Show",
+      "es_id": false,
+      "key": "F#m",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Dulus - Show (Original Mix)"
+    }
+  ],
+  "orden_campos_revisado": true,
+  "cobertura_key": 0.75,
+  "cobertura_bpm": 0.75
+}

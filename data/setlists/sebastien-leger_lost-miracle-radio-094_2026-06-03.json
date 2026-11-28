@@ -1,0 +1,146 @@
+{
+  "dj": "Sebastien Leger",
+  "evento": "Lost Miracle Radio 094",
+  "fecha": "2026-06-03",
+  "fuente": "https://portal-api.thisisdistorted.com/xml/lost-miracle-with-sebastien-leger#lost-miracle-094",
+  "orden_confiable": true,
+  "n": 12,
+  "n_identificados": 12,
+  "n_huecos_id": 0,
+  "cobertura_datos": 0.333,
+  "tracks": [
+    {
+      "pos": 1,
+      "artist": "Artic White",
+      "title": "Futuro Infinito",
+      "es_id": false,
+      "key": "9A",
+      "bpm": 122.0,
+      "energy": 8.0,
+      "label": "The Soundgarden",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 2,
+      "artist": "Sébastien Léger",
+      "title": "Caprice",
+      "es_id": false,
+      "key": "9A",
+      "bpm": 122.0,
+      "energy": 7.3,
+      "fuente_datos": "biblioteca",
+      "label": "Lost Miracle"
+    },
+    {
+      "pos": 3,
+      "artist": "Kyotto",
+      "title": "District",
+      "es_id": false,
+      "key": "9B",
+      "bpm": 122.0,
+      "energy": 5.8,
+      "label": "CRFT Music",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 4,
+      "artist": "Sébastien Léger",
+      "title": "Dodonpachi",
+      "es_id": false,
+      "key": "9A",
+      "bpm": 122.0,
+      "energy": 7.0,
+      "fuente_datos": "biblioteca",
+      "label": "Lost Miracle"
+    },
+    {
+      "pos": 5,
+      "artist": "Roy Rosenfeld",
+      "title": "Billie",
+      "es_id": false,
+      "key": "Am",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Roy Rosenfeld - Billie (Extended Mix)"
+    },
+    {
+      "pos": 6,
+      "artist": "Dulus",
+      "title": "Feel That Way",
+      "es_id": false,
+      "key": "Am",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Dulus - Feel That Way (Extended Mix)"
+    },
+    {
+      "pos": 7,
+      "artist": "Sébastien Léger",
+      "title": "Get Down",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 8,
+      "artist": "Dulus",
+      "title": "Iceland",
+      "es_id": false,
+      "key": "C#maj",
+      "bpm": 127.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Leonardo Piva, Marco Solforetti - Iceland"
+    },
+    {
+      "pos": 9,
+      "artist": "Sébastien Léger",
+      "title": "Uncloacked",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 10,
+      "artist": "Greg Ochman",
+      "title": "Dansu",
+      "es_id": false,
+      "key": "Cm",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Greg Ochman - Dansu (Original Mix)"
+    },
+    {
+      "pos": 11,
+      "artist": "Sebastien Leger, Dulus",
+      "title": "A Million Cascades",
+      "es_id": false,
+      "key": "9A",
+      "bpm": 123.0,
+      "energy": 6.4,
+      "label": "Lost Miracle",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 12,
+      "artist": "Artic White",
+      "title": "Spazio 77",
+      "es_id": false,
+      "key": "4A",
+      "bpm": 122.0,
+      "energy": 7.4,
+      "label": "The Soundgarden",
+      "fuente_datos": "biblioteca"
+    }
+  ],
+  "orden_campos_revisado": true,
+  "cobertura_key": 0.833,
+  "cobertura_bpm": 0.833
+}

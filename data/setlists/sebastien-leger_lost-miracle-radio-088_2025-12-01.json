@@ -1,0 +1,144 @@
+{
+  "dj": "Sebastien Leger",
+  "evento": "Lost Miracle Radio 088",
+  "fecha": "2025-12-01",
+  "fuente": "https://portal-api.thisisdistorted.com/xml/lost-miracle-with-sebastien-leger#lost-miracle-088",
+  "orden_confiable": true,
+  "n": 12,
+  "n_identificados": 12,
+  "n_huecos_id": 0,
+  "cobertura_datos": 0.083,
+  "tracks": [
+    {
+      "pos": 1,
+      "artist": "Joss Mcn",
+      "title": "Notta Spazziale (SL EDIT)",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 2,
+      "artist": "Soul of Zoo",
+      "title": "Benjamin Button",
+      "es_id": false,
+      "key": "Fm",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Soul of Zoo - Benjamin Button "
+    },
+    {
+      "pos": 3,
+      "artist": "Abity & Gabo Martin",
+      "title": "Lying Clouds (foglight Remix)",
+      "es_id": false,
+      "key": "Em",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Abity, Gabo Martin - Lying Clouds (foglight Remix)"
+    },
+    {
+      "pos": 4,
+      "artist": "Volen Sentir",
+      "title": "Actarus",
+      "es_id": false,
+      "key": "Gb",
+      "bpm": 126.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Hologram Teen - Actarus (Original Mix)"
+    },
+    {
+      "pos": 5,
+      "artist": "Sebastien Leger",
+      "title": "Ramses",
+      "es_id": false,
+      "key": "11A",
+      "bpm": 121.0,
+      "energy": 6.7,
+      "fuente_datos": "biblioteca",
+      "label": "Lost Miracle"
+    },
+    {
+      "pos": 6,
+      "artist": "Basement Jaxx",
+      "title": "Jump & Shout (Sébastien Léger Remix)",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 7,
+      "artist": "Claude Vonstroke",
+      "title": "Noche Clara (SL EDIT)",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 8,
+      "artist": "Trilucid, Brett Gould",
+      "title": "The Purpose",
+      "es_id": false,
+      "key": "Gm",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Trilucid, Brett Gould - The Purpose (Extended Mix)"
+    },
+    {
+      "pos": 9,
+      "artist": "Yuvée",
+      "title": "Devine",
+      "es_id": false,
+      "key": "6A",
+      "bpm": 122.0,
+      "energy": 5.7,
+      "label": "Moments",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 10,
+      "artist": "Sébastien Léger, Awen, Lost Miracle",
+      "title": "To The Sun",
+      "es_id": false,
+      "key": "Gm",
+      "bpm": 121.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Sebastien Leger, AWEN, Lost Miracle - To The Sun (Extended Mix)"
+    },
+    {
+      "pos": 11,
+      "artist": "Martin Solveig",
+      "title": "Heart of Africa (Zarb Beat SL EDIT)",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 12,
+      "artist": "Jamie Stevens, Ivan Aliaga",
+      "title": "Catalano",
+      "es_id": false,
+      "key": "Db",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Jamie Stevens, Ivan Aliaga - Catalano (Original Mix)"
+    }
+  ],
+  "orden_campos_revisado": true,
+  "cobertura_key": 0.667,
+  "cobertura_bpm": 0.667
+}

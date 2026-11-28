@@ -1,0 +1,209 @@
+{
+  "dj": "Guy J b2b Guy Mantzur",
+  "evento": "Loveland Festival 2026",
+  "fecha": "2026",
+  "fuente": "https://www.youtube.com/watch?v=dbgDKXuiIj0",
+  "orden_confiable": true,
+  "n": 18,
+  "n_identificados": 13,
+  "n_huecos_id": 5,
+  "cobertura_datos": 0.308,
+  "tracks": [
+    {
+      "pos": 1,
+      "artist": "Lavie Au Soleil, Oreiente",
+      "title": "Suivi",
+      "es_id": false,
+      "key": "Dm",
+      "bpm": 120.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Lavie Au Soleil, Oreiente - Suivi (Original Mix)"
+    },
+    {
+      "pos": 2,
+      "artist": "Budakid",
+      "title": "Lovin' Sun (Guy J Remix)",
+      "es_id": false,
+      "key": "10A",
+      "bpm": 121.0,
+      "energy": 5.6,
+      "label": "Flores",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 3,
+      "artist": "Dowden",
+      "title": "Pacifist",
+      "es_id": false,
+      "key": "9B",
+      "bpm": 121.0,
+      "energy": 5.2,
+      "label": "Mango Alley",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 4,
+      "artist": "Kamilo Sanclemente",
+      "title": "Smoke Machine",
+      "es_id": false,
+      "key": "6A",
+      "bpm": 123.0,
+      "energy": 5.8,
+      "fuente_datos": "biblioteca",
+      "label": "Kling Klong Music"
+    },
+    {
+      "pos": 5,
+      "artist": "ID",
+      "title": "ID",
+      "es_id": true,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 6,
+      "artist": "Claudio Cornejo (AR)",
+      "title": "Lumen",
+      "es_id": false,
+      "key": "F#m",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Claudio Cornejo (AR) - Lumen (Original Mix)"
+    },
+    {
+      "pos": 7,
+      "artist": "ID",
+      "title": "ID",
+      "es_id": true,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 8,
+      "artist": "ID",
+      "title": "ID",
+      "es_id": true,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 9,
+      "artist": "Stereo Underground",
+      "title": "In Dark Rooms",
+      "es_id": false,
+      "key": "Am",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Stereo Underground - In Dark Rooms (Original Mix)"
+    },
+    {
+      "pos": 10,
+      "artist": "MARIANO MELLINO",
+      "title": "Stryker",
+      "es_id": false,
+      "key": "B",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Mariano Mellino, FOLGAR - Stryker (Original Mix)"
+    },
+    {
+      "pos": 11,
+      "artist": "Artic White",
+      "title": "Rosea (D-Nox, Kamilo Sanclemente Extended Remix)",
+      "es_id": false,
+      "key": "2B",
+      "bpm": 124.0,
+      "energy": 7.0,
+      "label": "Sprout",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 12,
+      "artist": "ID",
+      "title": "ID",
+      "es_id": true,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 13,
+      "artist": "ID",
+      "title": "ID",
+      "es_id": true,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 14,
+      "artist": "Hernan Cattaneo, Hicky & Kalo, Guy Mantzur, Chicola",
+      "title": "Distant Memories (Guy Mantzur & Chicola Remix)",
+      "es_id": false,
+      "key": "7A",
+      "bpm": 123.0,
+      "energy": 5.7,
+      "fuente_datos": "biblioteca",
+      "label": "Watergate Records"
+    },
+    {
+      "pos": 15,
+      "artist": "Julian Nates",
+      "title": "Simulator Reset",
+      "es_id": false,
+      "key": "7A",
+      "bpm": 123.0,
+      "energy": 5.3,
+      "label": "Rude Resonance",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 16,
+      "artist": "Jamie Stevens, Meeting Molly",
+      "title": "Illusionist",
+      "es_id": false,
+      "key": "D",
+      "bpm": 121.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Jamie Stevens, Meeting Molly - Illusionist (Original Mix)"
+    },
+    {
+      "pos": 17,
+      "artist": "Tom Pavicich",
+      "title": "Cardamom (FAERO Remix)",
+      "es_id": false,
+      "key": "8A",
+      "bpm": 121.0,
+      "energy": 5.4,
+      "fuente_datos": "biblioteca",
+      "label": "Transensations Records"
+    },
+    {
+      "pos": 18,
+      "artist": "Federico Epis",
+      "title": "Floyd",
+      "es_id": false,
+      "key": "Am",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Federico Epis - Floyd (Original Mix)"
+    }
+  ],
+  "orden_campos_revisado": true,
+  "cobertura_key": 1.0,
+  "cobertura_bpm": 1.0
+}

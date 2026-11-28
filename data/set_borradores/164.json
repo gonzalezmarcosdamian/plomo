@@ -3,35 +3,6 @@
  "playlist": "5YjmzI2WQfWKosW3OjVQMl",
  "temas": [
   {
-   "spotify_id": "6G9jS3T3tiPFNBdSpVDpWY",
-   "artista": "Sébastien Léger, Lost Miracle",
-   "titulo": "Ramses",
-   "album_id": "4HDgBVcMSkhP2QzDTf9sBs",
-   "artistas_ids": [
-    "17j0kFtqn9Fss3D916jSlp",
-    "0SnGv2ybYofUyE1IZyr198"
-   ],
-   "ms": 177520,
-   "content_id": "258562908",
-   "estado": "en la biblioteca",
-   "muzpa_id": 8475867,
-   "muzpa_nombre": "Sebastien Leger, Lost Miracle - Ramses (Extended Mix)",
-   "archivo_medido": "C:\\Users\\gonza\\AppData\\Local\\Temp\\claude\\c932354beadad7ac\\1cfce9cc-1588-4225-ac24-3e5e99e745fd\\scratchpad\\cand164\\Sebastien Leger, Lost Miracle - Ramses (Extended Mix) [Lost Miracle].mp3",
-   "bpm": 121.0,
-   "key": "11A",
-   "genero": "Organic House",
-   "duracion": "7:12",
-   "evidencia": {
-    "research": 13.0,
-    "djs": [
-     "Roy Rosenfeld",
-     "Sebastien Leger"
-    ]
-   },
-   "importado": "2026-11-20",
-   "key_research": "2B"
-  },
-  {
    "spotify_id": "2myUGyfQc0oknHSHHID8Hr",
    "artista": "Khen",
    "titulo": "Ango - Club Mix",
@@ -41,21 +12,13 @@
    ],
    "ms": 469850,
    "content_id": "121190158",
-   "estado": "en la biblioteca",
-   "muzpa_id": null,
-   "muzpa_nombre": null,
-   "archivo_medido": null,
+   "estado": "sin_escuchar",
+   "muzpa_id": 9153971,
+   "muzpa_nombre": "Khen - Ango (Club Mix)",
    "bpm": 123.0,
    "key": "10A",
-   "genero": "Organic House",
-   "duracion": "7:49",
-   "evidencia": {
-    "research": 14.8,
-    "djs": [
-     "Khen",
-     "Roy Rosenfeld"
-    ]
-   }
+   "genero": "Organic House / Downtempo",
+   "duracion": "7:50"
   },
   {
    "spotify_id": "6L36eXDileu2hRm3jgmCac",
@@ -68,21 +31,13 @@
    ],
    "ms": 437073,
    "content_id": "134416571",
-   "estado": "en la biblioteca",
+   "estado": "sin_escuchar",
    "muzpa_id": 9366726,
    "muzpa_nombre": "Sébastien Léger, Dulus - A Million Cascades (Original Mix)",
-   "archivo_medido": "C:\\Users\\gonza\\AppData\\Local\\Temp\\claude\\c932354beadad7ac\\1cfce9cc-1588-4225-ac24-3e5e99e745fd\\scratchpad\\cand164\\Sébastien Léger, Dulus - A Million Cascades (Original Mix) [Lost Miracle].mp3",
    "bpm": 123.0,
    "key": "9A",
-   "genero": "Organic House",
-   "duracion": "7:17",
-   "evidencia": {
-    "research": 9.2,
-    "djs": [
-     "Sebastien Leger"
-    ]
-   },
-   "importado": "2026-11-20"
+   "genero": "Melodic House/Techno",
+   "duracion": "7:17"
   },
   {
    "spotify_id": "2LJVWxOyevlfLnZcYS3HUT",
@@ -94,95 +49,51 @@
    ],
    "ms": 373567,
    "content_id": "38408410",
-   "estado": "en la biblioteca",
-   "muzpa_id": null,
-   "muzpa_nombre": null,
-   "archivo_medido": null,
+   "estado": "sin_escuchar",
+   "muzpa_id": 8800177,
+   "muzpa_nombre": "Different Ray - Aurum (Original Mix)",
    "bpm": 121.0,
    "key": "8A",
-   "genero": "Organic House",
-   "duracion": "6:13",
-   "evidencia": {
-    "research": null,
-    "djs": []
-   }
+   "genero": "Organic House / Downtempo",
+   "duracion": "6:14"
   },
   {
-   "spotify_id": "62rCsX7xWzbgAQYgiIXYe5",
+   "spotify_id": "6yhhWuDdyH5Ge72gLSKSfY",
+   "artista": "Hobin Rude, Ric Niels, Dowden",
+   "titulo": "33rd - Ric Niels & Dowden Remix",
+   "album_id": "30ny2ffKd9iLWbpS6Y23VN",
+   "artistas_ids": [
+    "3FgnadCoSYbOHfG3ghKxeS",
+    "4kE2Nlbscws944mlfgnCaZ",
+    "2LuHSsNL6BfWXAwAYjcgcd"
+   ],
+   "ms": 478140,
+   "content_id": "15764819",
+   "estado": "sin_escuchar",
+   "muzpa_id": 6213470,
+   "muzpa_nombre": "Hobin Rude - 33rd (Ric Niels & Dowden Remix)",
+   "bpm": 121.0,
+   "key": "4A",
+   "genero": "Progressive",
+   "duracion": "7:58"
+  },
+  {
+   "spotify_id": "5cNsskCokNJcmktPX25REd",
    "artista": "Khen",
-   "titulo": "Usual Madness",
+   "titulo": "Back In The Days",
    "album_id": "6c9GlNUgq7iuFp4ShJqwmE",
    "artistas_ids": [
     "7M7DUxK3f7hR03EwfwldZQ"
    ],
-   "ms": 478149,
-   "content_id": "224889836",
-   "estado": "en la biblioteca",
-   "muzpa_id": 8171306,
-   "muzpa_nombre": "Khen - Usual Madness (Original Mix)",
-   "archivo_medido": "C:\\Users\\gonza\\AppData\\Local\\Temp\\claude\\c932354beadad7ac\\1cfce9cc-1588-4225-ac24-3e5e99e745fd\\scratchpad\\cand164\\Khen - Usual Madness (Original Mix) [No Drama].mp3",
+   "ms": 411393,
+   "content_id": "196269285",
+   "estado": "sin_escuchar",
+   "muzpa_id": 8171305,
+   "muzpa_nombre": "Khen - Back In The Days (Original Mix)",
    "bpm": 122.0,
-   "key": "8A",
-   "genero": "Organic House",
-   "duracion": "7:58",
-   "evidencia": {
-    "research": 11.2,
-    "djs": [
-     "Khen",
-     "Roy Rosenfeld b2b Sebastien Leger"
-    ]
-   },
-   "importado": "2026-11-20"
-  },
-  {
-   "spotify_id": "44M1HU8zNnNfW93WJ7Dgji",
-   "artista": "Mayro",
-   "titulo": "Harvest",
-   "album_id": "0y2pb6zUnW8E3Jwrmcm7se",
-   "artistas_ids": [
-    "291rTuAllKQRkUBvkM7dFY"
-   ],
-   "ms": 425322,
-   "content_id": "186594533",
-   "estado": "en la biblioteca",
-   "muzpa_id": null,
-   "muzpa_nombre": null,
-   "archivo_medido": null,
-   "bpm": 123.0,
-   "key": "7A",
-   "genero": "Progressive House",
-   "duracion": "7:05",
-   "evidencia": {
-    "research": null,
-    "djs": []
-   }
-  },
-  {
-   "spotify_id": "2XUIESUG1LwuTbgqqfFtKK",
-   "artista": "Khen",
-   "titulo": "Doda",
-   "album_id": "69ohOZxYum43gFqfLch7hx",
-   "artistas_ids": [
-    "7M7DUxK3f7hR03EwfwldZQ"
-   ],
-   "ms": 458431,
-   "content_id": "107226935",
-   "estado": "en la biblioteca",
-   "muzpa_id": 8491477,
-   "muzpa_nombre": "Khen - Doda (Original Mix)",
-   "archivo_medido": "C:\\Users\\gonza\\AppData\\Local\\Temp\\claude\\c932354beadad7ac\\1cfce9cc-1588-4225-ac24-3e5e99e745fd\\scratchpad\\cand164\\Khen - Doda (Original Mix) [Closure].mp3",
-   "bpm": 122.0,
-   "key": "6A",
-   "genero": "Organic House",
-   "duracion": "7:38",
-   "evidencia": {
-    "research": 14.4,
-    "djs": [
-     "Khen",
-     "Roy Rosenfeld b2b Sebastien Leger"
-    ]
-   },
-   "importado": "2026-11-20"
+   "key": "4A",
+   "genero": "Progressive",
+   "duracion": "6:51"
   },
   {
    "spotify_id": "1WEgNXF1ddKDQ7NGw1KaXN",
@@ -194,22 +105,13 @@
    ],
    "ms": 366000,
    "content_id": "254106191",
-   "estado": "en la biblioteca",
+   "estado": "sin_escuchar",
    "muzpa_id": 8571946,
    "muzpa_nombre": "Yuvèe - Devine (Original Mix)",
-   "archivo_medido": "C:\\Users\\gonza\\AppData\\Local\\Temp\\claude\\c932354beadad7ac\\1cfce9cc-1588-4225-ac24-3e5e99e745fd\\scratchpad\\cand164\\Yuvèe - Devine (Original Mix) [Moments].mp3",
    "bpm": 122.0,
    "key": "6A",
-   "genero": "Organic House",
-   "duracion": "6:06",
-   "evidencia": {
-    "research": 10.4,
-    "djs": [
-     "Satori",
-     "Sebastien Leger"
-    ]
-   },
-   "importado": "2026-11-20"
+   "genero": "Progressive",
+   "duracion": "6:06"
   },
   {
    "spotify_id": "1Aosn5wKrvHf9Rrvi5qHkt",
@@ -223,70 +125,52 @@
    ],
    "ms": 240983,
    "content_id": "226809369",
-   "estado": "en la biblioteca",
-   "muzpa_id": null,
-   "muzpa_nombre": null,
-   "archivo_medido": null,
+   "estado": "sin_escuchar",
+   "muzpa_id": 8202726,
+   "muzpa_nombre": "Sebastien Leger, Roy Rosenfeld, Lost Miracle - Guarana (Extended Mix)",
    "bpm": 122.0,
    "key": "5A",
-   "genero": "Organic House",
-   "duracion": "7:21",
-   "evidencia": {
-    "research": 6.5,
-    "djs": [
-     "Roy Rosenfeld"
-    ]
-   }
+   "genero": "Organic House / Downtempo",
+   "duracion": "7:22"
   },
   {
-   "spotify_id": "6Q34hfiYgS1CjXjnmm9i2s",
-   "artista": "Raw Main",
-   "titulo": "Theory Of Love - Extended Mix",
-   "album_id": "1bSPxd4QNFQuWqhWHsVFql",
+   "spotify_id": "2FbJd4qK2TEQyDmibWJ8RI",
+   "artista": "Julian Nates, Julieta Kühnle, Cendryma",
+   "titulo": "For Another Storm - Cendryma Extended Mix",
+   "album_id": "0fbAEplW8yiiqrwpaH38WG",
    "artistas_ids": [
-    "65E9rTNIH8GfUwyLyiLQfg"
+    "7d4PEfFPHE4XkZMy2dNjn6",
+    "3q5V5nh60ZXK4ejyTALGNu",
+    "3ZeOmX1JKpW67oqgm0a9Of"
    ],
-   "ms": 387052,
-   "content_id": "131036053",
-   "estado": "en la biblioteca",
-   "muzpa_id": null,
-   "muzpa_nombre": null,
-   "archivo_medido": null,
-   "bpm": 122.0,
-   "key": "4A",
-   "genero": "Organic House",
-   "duracion": "6:27",
-   "evidencia": {
-    "research": null,
-    "djs": []
-   }
+   "ms": 448326,
+   "content_id": "69309836",
+   "estado": "sin_escuchar",
+   "muzpa_id": 7666571,
+   "muzpa_nombre": "Julian Nates, Julieta Kühnle, Cendryma - For Another Storm (Cendryma Extended Mix)",
+   "bpm": 121.0,
+   "key": "7A",
+   "genero": "Progressive",
+   "duracion": "7:28"
   },
   {
-   "spotify_id": "5cNsskCokNJcmktPX25REd",
-   "artista": "Khen",
-   "titulo": "Back In The Days",
-   "album_id": "6c9GlNUgq7iuFp4ShJqwmE",
+   "spotify_id": "6NxTTK0pcSFm9PGh9mYyQg",
+   "artista": "Sébastien Léger, Lost Miracle",
+   "titulo": "Mistily",
+   "album_id": "1lCXvnl5yFb3cX6fngFf1u",
    "artistas_ids": [
-    "7M7DUxK3f7hR03EwfwldZQ"
+    "17j0kFtqn9Fss3D916jSlp",
+    "0SnGv2ybYofUyE1IZyr198"
    ],
-   "ms": 411393,
-   "content_id": "196269285",
-   "estado": "en la biblioteca",
-   "muzpa_id": 8171305,
-   "muzpa_nombre": "Khen - Back In The Days (Original Mix)",
-   "archivo_medido": "C:\\Users\\gonza\\AppData\\Local\\Temp\\claude\\c932354beadad7ac\\1cfce9cc-1588-4225-ac24-3e5e99e745fd\\scratchpad\\cand164\\Khen - Back In The Days (Original Mix) [No Drama].mp3",
-   "bpm": 122.0,
-   "key": "4A",
-   "genero": "Organic House",
-   "duracion": "6:51",
-   "evidencia": {
-    "research": 9.5,
-    "djs": [
-     "Khen",
-     "Roy Rosenfeld b2b Sebastien Leger"
-    ]
-   },
-   "importado": "2026-11-20"
+   "ms": 230082,
+   "content_id": "133983297",
+   "estado": "sin_escuchar",
+   "muzpa_id": 8046421,
+   "muzpa_nombre": "Sebastien Leger, Lost Miracle - Mistily (Extended Mix)",
+   "bpm": 121.0,
+   "key": "3A",
+   "genero": "Progressive",
+   "duracion": "7:30"
   },
   {
    "spotify_id": "1InsamWrjvYiVck7u30ma4",
@@ -298,91 +182,13 @@
    ],
    "ms": 448524,
    "content_id": "262198258",
-   "estado": "en la biblioteca",
-   "muzpa_id": null,
-   "muzpa_nombre": null,
-   "archivo_medido": null,
+   "estado": "sin_escuchar",
+   "muzpa_id": 8140395,
+   "muzpa_nombre": "Nicolas Viana - Blaze (Original Mix)",
    "bpm": 122.0,
    "key": "3A",
-   "genero": "Organic House",
-   "duracion": "7:28",
-   "evidencia": {
-    "research": null,
-    "djs": []
-   }
-  },
-  {
-   "spotify_id": "5PCboIae5YKw20tANozE2f",
-   "artista": "Sébastien Léger",
-   "titulo": "Son of Sun",
-   "album_id": "1VElJF1Yn3sJJJIgosyk2z",
-   "artistas_ids": [
-    "17j0kFtqn9Fss3D916jSlp"
-   ],
-   "ms": 559338,
-   "content_id": "226428612",
-   "estado": "en la biblioteca",
-   "muzpa_id": null,
-   "muzpa_nombre": null,
-   "archivo_medido": null,
-   "bpm": 121.0,
-   "key": "3B",
-   "genero": "Organic House",
-   "duracion": "9:19",
-   "evidencia": {
-    "research": null,
-    "djs": []
-   }
-  },
-  {
-   "spotify_id": "3JDIeSSOERJrWgumbYzHG0",
-   "artista": "Artic White",
-   "titulo": "Summer 98 - Extended Mix",
-   "album_id": "4mgYE9s1mBiMVhYJQ7C2EI",
-   "artistas_ids": [
-    "4vN5NYPFHPWKKturIC0mVi"
-   ],
-   "ms": 378536,
-   "content_id": "47750513",
-   "estado": "en la biblioteca",
-   "muzpa_id": 9100167,
-   "muzpa_nombre": "Artic White - Summer 98 (Extended Mix)",
-   "archivo_medido": "C:\\Users\\gonza\\AppData\\Local\\Temp\\claude\\c932354beadad7ac\\1cfce9cc-1588-4225-ac24-3e5e99e745fd\\scratchpad\\cand164\\Artic White - Summer 98 (Extended Mix) [Univack].mp3",
-   "bpm": 123.0,
-   "key": "2B",
-   "genero": "Organic House",
-   "duracion": "6:18",
-   "evidencia": {
-    "research": 7.2,
-    "djs": [
-     "Sebastien Leger"
-    ]
-   },
-   "importado": "2026-11-20",
-   "key_research": "1A"
-  },
-  {
-   "spotify_id": "0MyZGg3ScOQUr8Qge9Fqe3",
-   "artista": "André Moret",
-   "titulo": "When Silence Wins - Extended Mix",
-   "album_id": "6NFfYFlYiUIGlyrircmQCQ",
-   "artistas_ids": [
-    "77TawwjtLlpegPo23bblci"
-   ],
-   "ms": 449016,
-   "content_id": "30509667",
-   "estado": "en la biblioteca",
-   "muzpa_id": null,
-   "muzpa_nombre": null,
-   "archivo_medido": null,
-   "bpm": 122.0,
-   "key": "2A",
-   "genero": "Progressive House",
-   "duracion": "7:29",
-   "evidencia": {
-    "research": null,
-    "djs": []
-   }
+   "genero": "Organic House / Downtempo",
+   "duracion": "7:29"
   },
   {
    "spotify_id": "2K8auU8GfoQpYdstO1SII3",
@@ -395,18 +201,31 @@
    ],
    "ms": 489836,
    "content_id": "66270346",
-   "estado": "en la biblioteca",
-   "muzpa_id": null,
-   "muzpa_nombre": null,
-   "archivo_medido": null,
+   "estado": "sin_escuchar",
+   "muzpa_id": 8310142,
+   "muzpa_nombre": "Noraj Cue, John Woods - The Youth Substance (Original Mix)",
    "bpm": 122.0,
    "key": "2A",
-   "genero": "Organic House",
-   "duracion": "8:09",
-   "evidencia": {
-    "research": null,
-    "djs": []
-   }
+   "genero": "Organic House / Downtempo",
+   "duracion": "8:10"
+  },
+  {
+   "spotify_id": "7y8ew8NdFPVlne6Oe14EI7",
+   "artista": "Kasper Koman",
+   "titulo": "Rocking Boat",
+   "album_id": "67fKus7gNjMbjXi16dvefX",
+   "artistas_ids": [
+    "2fjKKBOOCTqkDTRC7wH6dO"
+   ],
+   "ms": 440510,
+   "content_id": "194123706",
+   "estado": "sin_escuchar",
+   "muzpa_id": 3676316,
+   "muzpa_nombre": "Kasper Koman - Rocking Boat ",
+   "bpm": 123.0,
+   "key": "3A",
+   "genero": "Progressive",
+   "duracion": "7:21"
   },
   {
    "spotify_id": "3ucg2NfLKsxCo1dDeQeXgM",
@@ -420,33 +239,160 @@
    ],
    "ms": 286451,
    "content_id": "82276459",
-   "estado": "en la biblioteca",
-   "muzpa_id": null,
-   "muzpa_nombre": null,
-   "archivo_medido": null,
+   "estado": "sin_escuchar",
+   "muzpa_id": 9150925,
+   "muzpa_nombre": "Artic White - Rosea (D-Nox, Kamilo Sanclemente Extended Remix)",
    "bpm": 124.0,
    "key": "2B",
-   "genero": "Progressive House",
-   "duracion": "7:17",
-   "evidencia": {
-    "research": 6.9,
-    "djs": [
-     "Guy Mantzur"
-    ]
-   }
+   "genero": "Progressive",
+   "duracion": "7:17"
+  },
+  {
+   "spotify_id": "1F2dR5nmrtOx96iGFzVMlt",
+   "artista": "Raw Main",
+   "titulo": "Kashmir - Extended Mix",
+   "album_id": "1bSPxd4QNFQuWqhWHsVFql",
+   "artistas_ids": [
+    "65E9rTNIH8GfUwyLyiLQfg"
+   ],
+   "ms": 458490,
+   "content_id": "110259434",
+   "estado": "sin_escuchar",
+   "muzpa_id": 8929055,
+   "muzpa_nombre": "Raw Main - Kashmir (Extended Mix)",
+   "bpm": 124.0,
+   "key": "5A",
+   "genero": "Organic House / Downtempo",
+   "duracion": "7:38"
+  },
+  {
+   "spotify_id": "5e3orkeZ8NXGViAotVJXHd",
+   "artista": "Kamilo Sanclemente",
+   "titulo": "Anagram",
+   "album_id": "4AwtvFPLL7eA3HVdJmTnl1",
+   "artistas_ids": [
+    "2AYLgq9P1arichVXbNbjVy"
+   ],
+   "ms": 440487,
+   "content_id": "100255710",
+   "estado": "sin_escuchar",
+   "muzpa_id": 7790838,
+   "muzpa_nombre": "Kamilo Sanclemente - Anagram (Mayro Extended Remix)",
+   "bpm": 123.0,
+   "key": "8A",
+   "genero": "Progressive",
+   "duracion": "7:11"
+  },
+  {
+   "spotify_id": "5XUFJ2y3muZ2VPs9UsfYiS",
+   "artista": "Artic White",
+   "titulo": "Linea Zero - Extended Mix",
+   "album_id": "3ONEbMXxLLXFvi8Lwx2EQq",
+   "artistas_ids": [
+    "4vN5NYPFHPWKKturIC0mVi"
+   ],
+   "ms": 472215,
+   "content_id": "100834281",
+   "estado": "sin_escuchar",
+   "muzpa_id": 8663684,
+   "muzpa_nombre": "Artic White - Linea Zero (Extended Mix)",
+   "bpm": 123.0,
+   "key": "5B",
+   "genero": "Organic House / Downtempo",
+   "duracion": "7:52"
+  },
+  {
+   "spotify_id": "1i6VebT0XaAbLl0TP5FLGp",
+   "artista": "Eli Nissan",
+   "titulo": "Snow Tiger",
+   "album_id": "3rsNRFZQOpmlo375qPNWZx",
+   "artistas_ids": [
+    "4DddGKByDEAyhlxgjeYLHe"
+   ],
+   "ms": 495901,
+   "content_id": "128791140",
+   "estado": "sin_escuchar",
+   "muzpa_id": 6153217,
+   "muzpa_nombre": "Eli Nissan - Snow Tiger (Original Mix)",
+   "bpm": 122.0,
+   "key": "9B",
+   "genero": "Electronica",
+   "duracion": "8:16"
+  },
+  {
+   "spotify_id": "5jjPqLqyHf69n4l4CXj5P9",
+   "artista": "Cendryma",
+   "titulo": "Evasive - Extended Mix",
+   "album_id": "4t91yvGlVPmxf3rKzPq5Gv",
+   "artistas_ids": [
+    "3ZeOmX1JKpW67oqgm0a9Of"
+   ],
+   "ms": 420557,
+   "content_id": "246569089",
+   "estado": "sin_escuchar",
+   "muzpa_id": 7753711,
+   "muzpa_nombre": "Cendryma - Evasive (Extended Mix)",
+   "bpm": 121.0,
+   "key": "6A",
+   "genero": "Progressive",
+   "duracion": "7:01"
+  },
+  {
+   "spotify_id": "5PCboIae5YKw20tANozE2f",
+   "artista": "Sébastien Léger",
+   "titulo": "Son of Sun",
+   "album_id": "1VElJF1Yn3sJJJIgosyk2z",
+   "artistas_ids": [
+    "17j0kFtqn9Fss3D916jSlp"
+   ],
+   "ms": 559338,
+   "content_id": "226428612",
+   "estado": "sin_escuchar",
+   "muzpa_id": 5161162,
+   "muzpa_nombre": "Sebastien Leger - Son of Sun (Original Mix)",
+   "bpm": 121.0,
+   "key": "3B",
+   "genero": "Organic House / Downtempo",
+   "duracion": "9:19"
+  },
+  {
+   "spotify_id": "3JDIeSSOERJrWgumbYzHG0",
+   "artista": "Artic White",
+   "titulo": "Summer 98 - Extended Mix",
+   "album_id": "4mgYE9s1mBiMVhYJQ7C2EI",
+   "artistas_ids": [
+    "4vN5NYPFHPWKKturIC0mVi"
+   ],
+   "ms": 378536,
+   "content_id": "47750513",
+   "estado": "sin_escuchar",
+   "muzpa_id": 9100167,
+   "muzpa_nombre": "Artic White - Summer 98 (Extended Mix)",
+   "bpm": 123.0,
+   "key": "2B",
+   "genero": "Organic House / Downtempo",
+   "duracion": "6:19"
+  },
+  {
+   "spotify_id": "1d67ORc2sojEbICviGBrR7",
+   "artista": "Gorje Hewek",
+   "titulo": "Tool 6666",
+   "album_id": "0XCa7OxmN3hTbXs3ehROBM",
+   "artistas_ids": [
+    "0HBaoUIo3fXlnWz1dc4mro"
+   ],
+   "ms": 373548,
+   "content_id": "14062148",
+   "estado": "sin_escuchar",
+   "muzpa_id": 9255873,
+   "muzpa_nombre": "Gorje Hewek - Tool 6666 (Original Mix)",
+   "bpm": 124.0,
+   "key": "4A",
+   "genero": "Organic House / Downtempo",
+   "duracion": "6:14"
   }
  ],
  "cambiados": [],
- "rondas": [
-  {
-   "fecha": "2026-11-20",
-   "textual": "dejame todo listo para sync y versiona",
-   "motivo": "Rekordbox analizo Ramses en 11A (no 2B) y Summer 98 en 2B (no 1A); la key de Rekordbox manda (feedback_key_rekordbox_manda). Con 11A Ramses quedaba a 3-5 pasos de sus vecinos. Mejor orden de los mismos 17 con los mismos costos = el arreglo minimo: Ramses abre (11A -> Ango 10A) y Summer 98 va despues de Son of Sun (3B -> 2B -> When Silence Wins 2A). Rueda de a 1 en todo el set.",
-   "cambios": [
-    "Ramses: #13 -> #1 (key Rekordbox 11A)",
-    "Summer 98: #15 -> #14 (key Rekordbox 2B)"
-   ]
-  }
- ],
- "_que_es": "Borrador de la lista mientras se itera en Spotify (spotify_borrador.py). Al cerrarla: lo que no tiene content_id se baja de Muzpa e importa. Los 'nuevo' ya estan bajados y medidos en el scratchpad de la sesion (archivo_medido); si se perdio, se baja de nuevo por muzpa_id."
+ "rondas": [],
+ "_que_es": "Borrador de la lista mientras se itera en Spotify (spotify_borrador.py). Al cerrarla: lo que no tiene content_id se baja de Muzpa e importa."
 }

@@ -1,0 +1,124 @@
+{
+  "dj": "Sebastien Leger",
+  "evento": "Lost Miracle Radio 092",
+  "fecha": "2026-04-01",
+  "fuente": "https://portal-api.thisisdistorted.com/xml/lost-miracle-with-sebastien-leger#lost-miracle-092",
+  "orden_confiable": true,
+  "n": 10,
+  "n_identificados": 10,
+  "n_huecos_id": 0,
+  "cobertura_datos": 0.0,
+  "tracks": [
+    {
+      "pos": 1,
+      "artist": "Sebastien Leger",
+      "title": "Kingston",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 2,
+      "artist": "Sebastien Leger",
+      "title": "Caprice",
+      "es_id": false,
+      "key": "9A",
+      "bpm": 122.0,
+      "energy": 7.3,
+      "fuente_datos": "biblioteca",
+      "label": "Lost Miracle"
+    },
+    {
+      "pos": 3,
+      "artist": "Eli Nissan",
+      "title": "Hedonism",
+      "es_id": false,
+      "key": "G",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Eli Nissan - Hedonism (Original Mix)"
+    },
+    {
+      "pos": 4,
+      "artist": "Sebastien Leger",
+      "title": "Dodonpachi",
+      "es_id": false,
+      "key": "9A",
+      "bpm": 122.0,
+      "energy": 7.0,
+      "fuente_datos": "biblioteca",
+      "label": "Lost Miracle"
+    },
+    {
+      "pos": 5,
+      "artist": "Michael A, Kyotto",
+      "title": "Safari (Kyotto Extended Remix)",
+      "es_id": false,
+      "key": "Em",
+      "bpm": 118.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Michael A - Safari (Kyotto Extended Remix)"
+    },
+    {
+      "pos": 6,
+      "artist": "Sebastien Leger, Roy Rosenfeld, Lost Miracle",
+      "title": "Your Eyes",
+      "es_id": false,
+      "key": "Em",
+      "bpm": 127.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Joe Vanditti - Your Eyes (Extended Mix)"
+    },
+    {
+      "pos": 7,
+      "artist": "Y-Traxx",
+      "title": "Mystery Land (Roy Rosenfeld Remix)",
+      "es_id": false,
+      "key": "F",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Y-Traxx - Mystery Land (Roy Rosenfeld Remix)"
+    },
+    {
+      "pos": 8,
+      "artist": "Michael A, HAFT",
+      "title": "Sunbeam (HAFT Extended Remix)",
+      "es_id": false,
+      "key": "Fm",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Michael A - Sunbeam (HAFT Extended Remix)"
+    },
+    {
+      "pos": 9,
+      "artist": "Sebastien Leger, Roy Rosenfeld, Lost Miracle",
+      "title": "All Night Long",
+      "es_id": false,
+      "key": "Fm",
+      "bpm": 121.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Sébastien Léger, Roy Rosenfeld, Lost Miracle - All Night Long (Extended Mix)"
+    },
+    {
+      "pos": 10,
+      "artist": "Storken, Gusteau",
+      "title": "Totoish (Jonas Rathsman Remix - SL EDIT)",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    }
+  ],
+  "orden_campos_revisado": true,
+  "cobertura_key": 0.8,
+  "cobertura_bpm": 0.8
+}

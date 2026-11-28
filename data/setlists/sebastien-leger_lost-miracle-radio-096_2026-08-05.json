@@ -1,0 +1,136 @@
+{
+  "dj": "Sebastien Leger",
+  "evento": "Lost Miracle Radio 096",
+  "fecha": "2026-08-05",
+  "fuente": "https://portal-api.thisisdistorted.com/xml/lost-miracle-with-sebastien-leger#lost-miracle-096",
+  "orden_confiable": true,
+  "n": 11,
+  "n_identificados": 11,
+  "n_huecos_id": 0,
+  "cobertura_datos": 0.273,
+  "tracks": [
+    {
+      "pos": 1,
+      "artist": "Moe Turk",
+      "title": "Fog El Nakhal (BiGz Club Dub)",
+      "es_id": false,
+      "key": "C",
+      "bpm": 120.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Moe Turk - Fog El Nakhal (BiGz Club Dub)"
+    },
+    {
+      "pos": 2,
+      "artist": "Evegrem",
+      "title": "Anomaly (Original MIx)",
+      "es_id": false,
+      "key": "F",
+      "bpm": 120.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Evegrem - Anomaly (Original MIx)"
+    },
+    {
+      "pos": 3,
+      "artist": "Roy Rosenfeld",
+      "title": "Rapanui v6",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 4,
+      "artist": "DP-6.",
+      "title": "Forest Spirit (Original Mix)",
+      "es_id": false,
+      "key": "Em",
+      "bpm": 120.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "DP-6 - Forest Spirit (Original Mix)"
+    },
+    {
+      "pos": 5,
+      "artist": "Paul James Nolan",
+      "title": "Mandarin Sunrise (HAFT Remix)",
+      "es_id": false,
+      "key": "E",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Paul James Nolan - Mandarin Sunrise (HAFT Remix)"
+    },
+    {
+      "pos": 6,
+      "artist": "Khen",
+      "title": "Ango",
+      "es_id": false,
+      "key": "10A",
+      "bpm": 123.0,
+      "energy": 5.2,
+      "label": "Lost Miracle",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 7,
+      "artist": "Foglight",
+      "title": "Shapeshifter (Original Mix)",
+      "es_id": false,
+      "key": "Gbm",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "foglight - Shapeshifter (Original Mix)"
+    },
+    {
+      "pos": 8,
+      "artist": "Artic White",
+      "title": "Summer 98",
+      "es_id": false,
+      "key": "2B",
+      "bpm": 123.0,
+      "energy": 7.5,
+      "label": "Univack",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 9,
+      "artist": "Andy Woldman",
+      "title": "Roots",
+      "es_id": false,
+      "key": "2A",
+      "bpm": 125.0,
+      "energy": 4.8,
+      "label": "The Soundgarden",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 10,
+      "artist": "D-Shift",
+      "title": "City Lights (Kostya Outta Remix)",
+      "es_id": false,
+      "key": "5B",
+      "bpm": 122.0,
+      "energy": 5.3,
+      "fuente_datos": "biblioteca",
+      "label": "Mango Alley"
+    },
+    {
+      "pos": 11,
+      "artist": "SHERRNX & TEO (SL)",
+      "title": "Avalanche",
+      "es_id": false,
+      "key": "Gm",
+      "bpm": 120.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "TEO (SL), SHERRNX - Avalanche (Original Mix)"
+    }
+  ],
+  "orden_campos_revisado": true,
+  "cobertura_key": 0.909,
+  "cobertura_bpm": 0.909
+}

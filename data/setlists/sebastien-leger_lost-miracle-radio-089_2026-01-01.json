@@ -1,0 +1,155 @@
+{
+  "dj": "Sebastien Leger",
+  "evento": "Lost Miracle Radio 089",
+  "fecha": "2026-01-01",
+  "fuente": "https://portal-api.thisisdistorted.com/xml/lost-miracle-with-sebastien-leger#lost-miracle-089",
+  "orden_confiable": true,
+  "n": 13,
+  "n_identificados": 13,
+  "n_huecos_id": 0,
+  "cobertura_datos": 0.0,
+  "tracks": [
+    {
+      "pos": 1,
+      "artist": "Sébastien Léger, Awen",
+      "title": "To The Sun",
+      "es_id": false,
+      "key": "Gm",
+      "bpm": 121.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Sebastien Leger, AWEN, Lost Miracle - To The Sun (Extended Mix)"
+    },
+    {
+      "pos": 2,
+      "artist": "Sébastien Léger",
+      "title": "Someday",
+      "es_id": false,
+      "key": "Em",
+      "bpm": 128.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Jay de Lys - Someday (Original Mix)"
+    },
+    {
+      "pos": 3,
+      "artist": "Queen VS Talemates",
+      "title": "Beautiful Day Like This",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 4,
+      "artist": "Makebo",
+      "title": "Sense",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 5,
+      "artist": "Raw Main",
+      "title": "Skydome (mredrollo Remix)",
+      "es_id": false,
+      "key": "Cm",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Raw Main - Skydome (mredrollo Remix)"
+    },
+    {
+      "pos": 6,
+      "artist": "Electric Litany",
+      "title": "Reciprocate (Roy Rosenfeld RMX)",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 7,
+      "artist": "Dj Rasoul",
+      "title": "Night at the top (Sébastien Léger 2025 EDIT)",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 8,
+      "artist": "Dulus",
+      "title": "I want your love",
+      "es_id": false,
+      "key": "Bb",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Dulus - I Want Your Love (Original Mix)"
+    },
+    {
+      "pos": 9,
+      "artist": "Radio Slave, Kameelah Waheed",
+      "title": "All Rize (Harry Romero Remix Dub)",
+      "es_id": false,
+      "key": "Bbm",
+      "bpm": 128.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Radio Slave, Kameelah Waheed - All Rize (Harry Romero Remix Dub)"
+    },
+    {
+      "pos": 10,
+      "artist": "MakhmuriaN",
+      "title": "Dance with me",
+      "es_id": false,
+      "key": "F#m",
+      "bpm": 124.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Kevin de Vries - Dance With Me"
+    },
+    {
+      "pos": 11,
+      "artist": "TAYGA & Omer Eylon",
+      "title": "Desert Hum",
+      "es_id": false,
+      "key": "Gm",
+      "bpm": 126.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "ITAYGA, Naama Gali, Omer Eylon - Desert Hum (Original Mix)"
+    },
+    {
+      "pos": 12,
+      "artist": "Abity & Gabo Martin",
+      "title": "Lying Clouds (foglight Remix)",
+      "es_id": false,
+      "key": "Em",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Abity, Gabo Martin - Lying Clouds (foglight Remix)"
+    },
+    {
+      "pos": 13,
+      "artist": "Lavie Au Soleil & Oreiente",
+      "title": "Kilimanjaro",
+      "es_id": false,
+      "key": "Ebm",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Lavie Au Soleil, Oreiente - Kilimanjaro (Original Mix)"
+    }
+  ],
+  "orden_campos_revisado": true,
+  "cobertura_key": 0.692,
+  "cobertura_bpm": 0.692
+}

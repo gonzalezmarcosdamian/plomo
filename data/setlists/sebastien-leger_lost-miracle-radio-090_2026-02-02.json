@@ -1,0 +1,136 @@
+{
+  "dj": "Sebastien Leger",
+  "evento": "Lost Miracle Radio 090",
+  "fecha": "2026-02-02",
+  "fuente": "https://portal-api.thisisdistorted.com/xml/lost-miracle-with-sebastien-leger#lost-miracle-090",
+  "orden_confiable": true,
+  "n": 11,
+  "n_identificados": 11,
+  "n_huecos_id": 0,
+  "cobertura_datos": 0.091,
+  "tracks": [
+    {
+      "pos": 1,
+      "artist": "Robbie Akbal, Aaron Suiss",
+      "title": "Time Left",
+      "es_id": false,
+      "key": "E",
+      "bpm": 124.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Robbie Akbal, Aaron Suiss - Time Left (Original Mix)"
+    },
+    {
+      "pos": 2,
+      "artist": "Peace Control",
+      "title": "U Ain't Lyin",
+      "es_id": false,
+      "key": "Am",
+      "bpm": 125.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Peace Control - U Ain't Lyin' (Original Mix)"
+    },
+    {
+      "pos": 3,
+      "artist": "Roy Rosenfeld",
+      "title": "New Life",
+      "es_id": false,
+      "key": "7A",
+      "bpm": 122.0,
+      "energy": 4.9,
+      "label": "Early Morning",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 4,
+      "artist": "Roy Rosenfeld",
+      "title": "Dubi",
+      "es_id": false,
+      "key": "Gm",
+      "bpm": 120.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Roy Rosenfeld - Dubi (Original Mix)"
+    },
+    {
+      "pos": 5,
+      "artist": "Mati Yantorno",
+      "title": "Granted",
+      "es_id": false,
+      "key": "Gm",
+      "bpm": 120.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Mati Yantorno - Granted (Extended Mix)"
+    },
+    {
+      "pos": 6,
+      "artist": "Facundo Sval, Facundo Navarro",
+      "title": "Ravens & Sirens",
+      "es_id": false,
+      "key": "C",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Facundo Navarro, Facundo Sval - Ravens & Sirens (Extended Mix)"
+    },
+    {
+      "pos": 7,
+      "artist": "Makebo",
+      "title": "Stolen Nights",
+      "es_id": false,
+      "key": "Cm",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Makebo - Stolen Nights (Extended Mix)"
+    },
+    {
+      "pos": 8,
+      "artist": "Alcatraz",
+      "title": "Giv Me Luv (Sébastien Léger Remix)",
+      "es_id": false,
+      "key": "Gm",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Alcatraz - Giv Me Luv (Sébastien Léger Remix)"
+    },
+    {
+      "pos": 9,
+      "artist": "AÍRWAVÉ (SL), SONIDDO",
+      "title": "The Final Simulation (Imal SL Remix)",
+      "es_id": false,
+      "key": "Em",
+      "bpm": 121.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "AÍRWAVÉ (SL), SONIDDO - The Final Simulation (Imal SL Remix)"
+    },
+    {
+      "pos": 10,
+      "artist": "Roy Rosenfeld",
+      "title": "Is This Love",
+      "es_id": false,
+      "key": "Am",
+      "bpm": 120.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Roy Rosenfeld, Lost Miracle - Is This Love (Extended Mix)"
+    },
+    {
+      "pos": 11,
+      "artist": "Jan Blomqvist",
+      "title": "Underwater (Khen Remix)",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    }
+  ],
+  "orden_campos_revisado": true,
+  "cobertura_key": 0.909,
+  "cobertura_bpm": 0.909
+}
