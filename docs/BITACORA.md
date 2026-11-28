@@ -9,6 +9,29 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-11-27 (4) — el 165 de Navidad en el pen
+
+"okey que nos queda para hacer sync al pen? avisame cuando este el sync hecho".
+
+- Se hizo `backup.py antes_sync_pen_165_v4` y `armar_pen.py`.
+- Rekordbox se abrio con el pen enchufado y solo: abrio el Sync Manager y copio los audios nuevos a las 21:53.
+- **Borrado en el pen** (Devices -> D:USB -> cada biblioteca -> Pro DJ Library -> Sets Armados -> click derecho ->
+  Delete Playlist), en la Device Library y en la OneLibrary, de:
+  - el 165 viejo (v1, "— 2026-11-22"), que estaba arriba;
+  - una segunda copia vieja del mismo, al fondo de Sets Armados en las dos bibliotecas, junto a listas viejas que
+    ya estaban (150 Housero + Colorido, 151 Catalogo, 152 modelo Fogbows, 157 Session 04). Esas no se tocaron.
+- El cartel de borrar dice "se borra de todos los dispositivos" y muestra el nombre de la lista de la PC. Se
+  verifico que la de la PC siguio intacta (22).
+- SYNC desde el Sync Manager.
+- Verificado en el propio Rekordbox, en las dos bibliotecas del pen:
+  - "165. After Bibi · Progressive bien arriba — 2h — Navidad" con los 22 temas en orden, Too High incluido;
+  - "165 · Pool · After Bibi · Navidad" con 36;
+  - el audio de los 22 y de los 36 esta en D:/Contents.
+- **Bug de `read_pen_playlists.py`:** lista filas borradas y no lee la ultima pagina de entradas de export.pdb.
+  Contaba 21 y 0 donde Rekordbox muestra 22 y 36. Para verificar el pen, manda lo que muestra Rekordbox.
+
+---
+
 ## 2026-11-27 (3) — 165 v4: evaluacion completa y 2 horas medidas con su tecnica
 
 "itera nuestros dj pro con research", "evalua el set entonces, que mas podes haceer para evaluarlo?",
