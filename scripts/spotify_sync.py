@@ -89,6 +89,19 @@ MIXED = re.compile(r"(?:^|[-(\[ ])mixed\b", re.I)
 FEAT = re.compile(r"\s*[(\[]?\b(feat|ft|featuring)\b[.]?[^)\]]*[)\]]?", re.I)
 # palabras que NO son el nombre del remixer dentro del parentesis
 VERSIONES = re.compile(r"\b(extended|original|radio|club|vocal|instrumental|remix|rework|edit|mix|version|feat|ft|featuring)\b", re.I)
+def remixer_ajeno(nombre_spotify: str) -> bool:
+    """El candidato de Spotify acredita un remix con nombre ("- X Remix", "(X Rework)").
+
+    Spotify pone la version despues de " - " o entre parentesis. Si ahi dice
+    remix/rework y, sacando las palabras de version, queda un nombre, es el
+    remix de alguien: "Radio Edit" o "Extended Mix" no cuentan."""
+    partes = re.split(r"\s+-\s+|[\(\[]", nombre_spotify)[1:]
+    for p in partes:
+        if re.search(r"\b(remix|rework)\b", p, re.I) and norm(VERSIONES.sub("", p)):
+            return True
+    return False
+
+
 REMIX = re.compile(
     r"[\(\[]\s*(?!(?:original|extended|radio|club|vocal|instrumental))"
     r"([^\)\]]*(?:remix|rework|edit|mix)[^\)\]]*)[\)\]]", re.I)
@@ -213,6 +226,12 @@ class Spotify:
                     # el remixer TIENE que estar, en el titulo o acreditado
                     if quien:
                         p += 0.15 if (quien in nom or quien in gente) else -0.40
+                elif remixer_ajeno(it["name"]):
+                    # El archivo es el original (o el extended) y el candidato es
+                    # el remix de OTRO: otro tema con el mismo nombre, igual que un
+                    # remixer equivocado. "I Love a Robot (Original Mix)" se llevaba
+                    # el "Kasey Taylor & Shoges Remix" (2026-11-28, set 161).
+                    p -= 0.40
                 # El largo y el "- Mixed" ORDENAN, no descartan. Un radio edit
                 # del mismo mix sigue siendo el tema, y la lista existe para que
                 # el DJ la escuche en el auto: mejor el edit que un hueco. Lo

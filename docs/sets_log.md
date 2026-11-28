@@ -3616,31 +3616,34 @@ la cuota de la app (26/10 ~11:40) desde el borrador, mismo orden.
 
 
 ## Set 161. 161. Peak Time Sostenido · modelo 150 — 2h — 2026-11-08
-**Armado:** 2026-11-19  
+**Armado:** 2026-11-28  
 **Duracion:** 2.0h  
-**Tracks:** 18  
+**Tracks:** 21  
 **BPM range:** 100-140  
 
 | # | Artist | Title | BPM | E |
 |---|--------|-------|-----|---|
-| 1 | D-Nox, Andre Moret | Universe (Original Mix) | 124 | 6.5 |
-| 2 | Paul Thomas | Celeste (Extended Mix) | 124 | 5.6 |
-| 3 | Redspace, Al Park | Trends (Original Mix) | 122 | 6.4 |
-| 4 | D-Nox, Elan Myles | Everglades (Extended Mix) | 124 | 5.7 |
+| 1 | Paul Thomas | Celeste (Extended Mix) | 124 | 5.6 |
+| 2 | Callecat & Nick Varon | Beyond Perceptions (Hernan Cattaneo & Jamie Stevens Remix) | 123 | 5.5 |
+| 3 | Julian Nates | Echoes of Another Life (Original Mix) | 123 | 4.7 |
+| 4 | Dave Walker, Luis Damora | Dark Heaven (Shayan Pasha & Rauschhaus Extended Remix) | 123 | 6.7 |
 | 5 | STEREO MUNK, Mind Echoes | Field of Steel (Original Mix) | 122 | 6.5 |
-| 6 | Colyn, Read the News | Funk (Original Mix) | 123 | 5.8 |
-| 7 | Tobi Amuchastegui | Rish (Original Mix) | 122 | 6.0 |
-| 8 | Jonas Saalbach | Second Surface (Original Mix) | 123 | 6.2 |
-| 9 | Matter, Dimuth K | Exhale (Tom Pavicich Remix) | 123 | 6.4 |
-| 10 | Henry Saiz, Mariano Mellino | Communion (Original Mix) | 123 | 4.3 |
-| 11 | Jamie Stevens, Zankee Gulati | Ruthless (Original Mix) | 123 | 5.4 |
-| 12 | Nicolas Rada | Moonrise (Original Mix) | 123 | 5.2 |
-| 13 | Mayro | Pizzicato (Original Mix) | 123 | 5.2 |
-| 14 | Rocio Portillo, Unusual Soul | Mirage III | 123 | 6.5 |
-| 15 | Simon Vuarambon | Quiral | 122 | 5.9 |
-| 16 | Chicola | Mr Pong (Original Mix) | 122 | 6.1 |
-| 17 | Kamilo Sanclemente | Iceberg (HAFT Extended Remix) | 124 | 5.6 |
-| 18 | Gorkiz, Tavaresgui | Velaris (Original Mix) | 126 | 4.0 |
+| 6 | Henry Saiz, Mariano Mellino | Communion (Original Mix) | 123 | 4.3 |
+| 7 | Jamie Stevens, Zankee Gulati | Ruthless (Original Mix) | 123 | 5.4 |
+| 8 | Tobi Amuchastegui | Zynthora (Original Mix) | 123 | 5.7 |
+| 9 | Nicolas Rada | Moonrise (Original Mix) | 123 | 5.2 |
+| 10 | Guy J | No Drama (Original Mix) | 123 | 4.8 |
+| 11 | Rocio Portillo, Unusual Soul | Mirage III | 123 | 6.5 |
+| 12 | Harith | Frozen Flame (Original Mix) | 123 | 5.2 |
+| 13 | HAFT | Traverse (Original Mix) | 122 | 4.7 |
+| 14 | Simon Vuarambon | Quiral | 122 | 5.9 |
+| 15 | Mike Rish | GT (Kasper Koman Remix) | 123 | 5.2 |
+| 16 | Nila & Luis Damora | Safe From Harm (Original Mix) | 123 | 6.0 |
+| 17 | Dabeat, Mauro Aguirre | Your Face (Extended Mix) | 123 | 6.3 |
+| 18 | Kamilo Sanclemente | Iceberg (HAFT Extended Remix) | 124 | 5.6 |
+| 19 | D-Nox, Andre Moret | I Love a Robot (Original Mix) | 124 | 6.2 |
+| 20 | Facundo Sval, Dion Paola (AUS) | Pleyadian (Original Mix) | 124 | 6.0 |
+| 21 | Zankee Gulati | Mind Opener (Marsh Extended Remix) | 126 | 4.9 |
 
 
 ## Set 162. 162. Progressive Voladora — 2h — 2026-11-11

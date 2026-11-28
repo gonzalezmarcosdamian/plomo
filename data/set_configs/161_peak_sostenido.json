@@ -24,5 +24,33 @@
  "orden": "ordenar_como_150.py --n 18, energia plana (7.0 para todos) y los 7 nuevos en --preferir: manda la rueda de a 1 y el BPM de a 2",
  "_por_que_energia_plana": "Medido el 2026-11-08 sobre los 14 temas con E percibida: la E de la base correlaciona r=+0.08 con su oido, graves +0.12, densidad -0.23, y volumen/agudos/golpes del audio a lo sumo rho=0.37. Ordenar por un numero que no predice su oido es inventar una curva. Sostenido = sin curva.",
  "resultado": "rueda 4A-3A-2A-3A-4A-5A-6A-7A-8A-7A-6A, ningun salto de 2; BPM 122-126, ningun salto > 2; ~1h54 tocado",
- "pendiente": "HECHO 2026-11-19: los 7 nuevos importados (importar.py), content_id reales, key de Rekordbox igual a la de armado en los 7 (rueda sin saltos de 2, BPM sin saltos > 2) y build_set 161. Falta el sync al pen (el DJ)."
+ "pendiente": "2026-11-28: v2 en Spotify y Rekordbox. Falta el pen (borrar el 161 en las dos bibliotecas y SYNC) y la escucha del DJ.",
+ "vuelta_2": {
+  "fecha": "2026-11-28",
+  "textual": "itera el 161 tambien",
+  "evaluacion": "mezclar.py (duracion con su tecnica y render de cada cambio); juez de pros (568 ventanas) y de sus tandas; lentes Cattaneo y Digweed; research de pases (data/research_pros_161_2026-11.json, 352 sets); revisor (bloqueo v1 y v2, aprobo v3)",
+  "hallazgos": [
+   "la v1 duraba 1:42 con su tecnica: 18 temas no son 2 h",
+   "rueda armada por la rueda: 59% de a un paso y 0% de 3+ (pros: 14% y 43% de mediana); escalera de 4",
+   "color mediano p35 contra p71 del 150: 9-10 temas debajo del minimo del 150",
+   "Velaris no pasaba el filtro del propio set (drop 0%); Flatten Mode y Estimulo (v2) tampoco (graves 36 y 40 contra 43.1)",
+   "Conquista -> Ruthless saltaba 6.6 dB: Ruthless entraba en el breakdown de Conquista",
+   "Spotify tenia el edit de 4:04 de Ruthless; el extended estaba en el cache de otra lista",
+   "spotify_sync aceptaba el remix de otro cuando el archivo es Original Mix (I Love a Robot): arreglado con test"
+  ],
+  "bajados": "data/batch_161_v2.txt: I Love a Robot entra; Mad Zen (sin breakdown, drop 0, color 0.05), We Come (breakdown 47, graves 32) y Rivix (color 0.23) quedan en la biblioteca fuera del set",
+  "resultado": "21 temas, 2:03:07; un paso 0.35, dos 0.20, 3+ 0.25, escalera 3: OK de pros y de sus tandas; groove max 1.27 (mediana 0.57); graves minimo 43.6; renders 17/20 ok y 3 a escuchar",
+  "para_escuchar": [
+   "53:22 Moonrise -> No Drama: dos bajos y No Drama 1.5 dB abajo",
+   "65:51 Mirage III -> Frozen Flame: baja ~2.5 dB unos 6 s",
+   "117:22 Pleyadian -> Mind Opener: salto 2.9 dB",
+   "Moonrise y Field of Steel oscuros (color 0.25 y 0.24; pista, no regla); Mirage III cantado"
+  ],
+  "avisos": [
+   "Spotify: Dark Heaven e I Love a Robot solo existen en edit (4:50 y 5:45)",
+   "Pleyadian ya lo escucho como #12 del 165 v2/v3; salio por un cambio nuestro, no suyo",
+   "6 de los 21 estan en la reserva del 165 (Navidad): Beyond Perceptions, No Drama, Safe From Harm, Iceberg, Pleyadian, Mind Opener"
+  ],
+  "pen": "pendiente: borrar el 161 viejo del pen en las dos bibliotecas y sincronizar"
+ }
 }

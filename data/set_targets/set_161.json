@@ -7,52 +7,32 @@
   ],
   "max_per_artist": 4,
   "keep_order": true,
-  "_nota": "Como el 150 pero peak time y sostenido, con musica nueva: 7 lanzamientos desde agosto (bajados de Muzpa el 2026-11-08) y 11 temas propios que nunca pasaron por un set ni por una tanda. Todos pasan sonido_del_150 (graves, densidad, secciones, drop). La energia no se uso para ordenar: ni la de la base ni medidas de audio predicen la percibida (r~0.1 sobre 14 temas).",
+  "_nota": "v2 (2026-11-28, 'itera el 161 tambien'): 21 temas, 2:03:07 con su tecnica (mezclar.py). Salen Universe (breakdown 47), Everglades, Rish, Exhale, Mr Pong, Funk (oscuros), Second Surface (rango 8.1), Velaris (drop 0%), Pizzicato (Tronic), Trends, Conquista (su cambio saltaba 6.6 dB). Entran por pases de pros y lentes de Cattaneo y Digweed: Beyond Perceptions, Echoes of Another Life, Dark Heaven, No Drama, Frozen Flame, Zynthora, Traverse, Safe From Harm, GT, Your Face, I Love a Robot (bajado de Muzpa), Pleyadian, Mind Opener. Todos pasan sonido_del_150 (graves >= 43.1). Juez de pros y de sus tandas OK; groove max 1.27. Criterio en data/set_configs/161_peak_sostenido.json",
   "tracks": [
-    {
-      "artist": "D-Nox, Andre Moret",
-      "title": "Universe (Original Mix)",
-      "content_id": "128678425"
-    },
     {
       "artist": "Paul Thomas",
       "title": "Celeste (Extended Mix)",
       "content_id": "228233301"
     },
     {
-      "artist": "Redspace, Al Park",
-      "title": "Trends (Original Mix)",
-      "content_id": "139110395"
+      "artist": "Callecat & Nick Varon",
+      "title": "Beyond Perceptions (Hernan Cattaneo & Jamie Stevens Remix)",
+      "content_id": "250368587"
     },
     {
-      "artist": "D-Nox, Elan Myles",
-      "title": "Everglades (Extended Mix)",
-      "content_id": "235920832"
+      "artist": "Julian Nates",
+      "title": "Echoes of Another Life (Original Mix)",
+      "content_id": "31525041"
+    },
+    {
+      "artist": "Dave Walker, Luis Damora",
+      "title": "Dark Heaven (Shayan Pasha & Rauschhaus Extended Remix)",
+      "content_id": "26343334"
     },
     {
       "artist": "STEREO MUNK, Mind Echoes",
       "title": "Field of Steel (Original Mix)",
       "content_id": "112560082"
-    },
-    {
-      "artist": "Colyn, Read the News",
-      "title": "Funk (Original Mix)",
-      "content_id": "101786424"
-    },
-    {
-      "artist": "Tobi Amuchastegui",
-      "title": "Rish (Original Mix)",
-      "content_id": "83074531"
-    },
-    {
-      "artist": "Jonas Saalbach",
-      "title": "Second Surface (Original Mix)",
-      "content_id": "209805228"
-    },
-    {
-      "artist": "Matter, Dimuth K",
-      "title": "Exhale (Tom Pavicich Remix)",
-      "content_id": "73298776"
     },
     {
       "artist": "Henry Saiz, Mariano Mellino",
@@ -65,14 +45,19 @@
       "content_id": "27749886"
     },
     {
+      "artist": "Tobi Amuchastegui",
+      "title": "Zynthora (Original Mix)",
+      "content_id": "177710413"
+    },
+    {
       "artist": "Nicolas Rada",
       "title": "Moonrise (Original Mix)",
       "content_id": "91857846"
     },
     {
-      "artist": "Mayro",
-      "title": "Pizzicato (Original Mix)",
-      "content_id": "79158920"
+      "artist": "Guy J",
+      "title": "No Drama (Original Mix)",
+      "content_id": "63761198"
     },
     {
       "artist": "Rocio Portillo, Unusual Soul",
@@ -80,14 +65,34 @@
       "content_id": "93105378"
     },
     {
+      "artist": "Harith",
+      "title": "Frozen Flame (Original Mix)",
+      "content_id": "236897420"
+    },
+    {
+      "artist": "HAFT",
+      "title": "Traverse (Original Mix)",
+      "content_id": "259909618"
+    },
+    {
       "artist": "Simon Vuarambon",
       "title": "Quiral",
       "content_id": "7830412"
     },
     {
-      "artist": "Chicola",
-      "title": "Mr Pong (Original Mix)",
-      "content_id": "48269763"
+      "artist": "Mike Rish",
+      "title": "GT (Kasper Koman Remix)",
+      "content_id": "231477522"
+    },
+    {
+      "artist": "Nila & Luis Damora",
+      "title": "Safe From Harm (Original Mix)",
+      "content_id": "257002398"
+    },
+    {
+      "artist": "Dabeat, Mauro Aguirre",
+      "title": "Your Face (Extended Mix)",
+      "content_id": "160488360"
     },
     {
       "artist": "Kamilo Sanclemente",
@@ -95,9 +100,19 @@
       "content_id": "199367898"
     },
     {
-      "artist": "Gorkiz, Tavaresgui",
-      "title": "Velaris (Original Mix)",
-      "content_id": "90154703"
+      "artist": "D-Nox, Andre Moret",
+      "title": "I Love a Robot (Original Mix)",
+      "content_id": "240854392"
+    },
+    {
+      "artist": "Facundo Sval, Dion Paola (AUS)",
+      "title": "Pleyadian (Original Mix)",
+      "content_id": "105773649"
+    },
+    {
+      "artist": "Zankee Gulati",
+      "title": "Mind Opener (Marsh Extended Remix)",
+      "content_id": "170284145"
     }
   ]
 }

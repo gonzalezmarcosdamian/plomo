@@ -100,3 +100,22 @@ class TestElegirVersion:
     def test_sin_resultados_no_inventa(self) -> None:
         sp = FalsaAPI([])
         assert sp.buscar("Nadie", "Nada (Original Mix)", 400) == (None, "")
+
+    def test_el_original_no_acepta_el_remix_de_otro(self) -> None:
+        # 2026-11-28, set 161: la biblioteca tiene "I Love a Robot (Original Mix)"
+        # y en Spotify solo hay el radio edit y el remix de Kasey Taylor & Shoges.
+        # Como el titulo de la biblioteca no nombra remixer, no se comparaba
+        # ninguno, y el remix (largo parecido) le ganaba al edit: otro tema.
+        robot = ["D-Nox", "Kasey Taylor", "André Moret", "Shoges"]
+        sp = FalsaAPI([
+            tema("I Love a Robot - Radio Edit", ["D-Nox", "André Moret"], 345),
+            tema("I Love a Robot - Kasey Taylor & Shoges Remix", robot, 483),
+        ])
+        _, nombre = sp.buscar("D-Nox, Andre Moret", "I Love a Robot (Original Mix)", 528)
+        assert "Remix" not in nombre
+        assert "Radio Edit" in nombre
+
+    def test_el_original_solo_con_remix_de_otro_no_esta(self) -> None:
+        sp = FalsaAPI([tema("I Love a Robot - Kasey Taylor & Shoges Remix",
+                            ["D-Nox", "Kasey Taylor", "André Moret", "Shoges"], 483)])
+        assert sp.buscar("D-Nox, Andre Moret", "I Love a Robot (Original Mix)", 528) == (None, "")

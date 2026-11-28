@@ -9,6 +9,45 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-11-28 — set 161 v2: peak time de verdad, 2 h con su técnica
+
+"itera el 161 tambien": el mismo tratamiento que el 165 y el 164.
+
+- **Por qué no andaba la v1.**
+  - Con su técnica duraba 1:42, así que 18 temas no daban 2 h.
+  - La rueda estaba armada por la rueda: 59% de a un paso y 0% de 3 o más. Los pros van 14% y 43% de mediana.
+  - El color mediano era p35, contra p71 del 150.
+  - Velaris no pasaba el filtro del propio set (drop 0%).
+  - Universe abría con un breakdown de 47 compases.
+- **Cómo se evaluó.**
+  - Lentes de Cattaneo y Digweed.
+  - Research de pases en 352 sets (`data/research_pros_161_2026-11.json`).
+  - Juez de pros y de sus tandas.
+  - `mezclar.py`.
+  - Revisor: bloqueó la v1 y la v2, y aprobó la v3.
+- **La v2 bloqueada.**
+  - Flatten Mode y Estimulo tenían graves de 36 y 40, contra el 43.1 del filtro.
+  - Conquista → Ruthless saltaba 6.6 dB, porque Ruthless entraba en el breakdown de Conquista.
+  - Spotify tenía el edit de 4:04 de Ruthless.
+- **Salen:** Universe, Everglades, Rish, Second Surface, Exhale, Funk, Trends, Pizzicato, Mr Pong, Velaris y,
+  de la v2, Conquista, Flatten Mode y Estimulo.
+- **Entran** por pases de pros y lentes: Beyond Perceptions, Echoes of Another Life, Dark Heaven, No Drama,
+  Frozen Flame, Zynthora, Traverse, Safe From Harm, GT, Your Face, I Love a Robot, Pleyadian y Mind Opener.
+- **Bajados** (`data/batch_161_v2.txt`). Entró solo I Love a Robot. Mad Zen (sin breakdown, color 0.05),
+  We Come (breakdown 47, graves 32) y Rivix (color 0.23) quedan en la biblioteca.
+- **Resultado:**
+  - 21 temas, 2:03:07 mezclados.
+  - Rueda dentro de los pros: un paso 0.35, 3 o más 0.25.
+  - Salto máximo de groove 1.27.
+  - Renders: 17 de 20 ok.
+  - El cierre se reordenó para no encadenar cinco saltos de 3 o más.
+- **Spotify.**
+  - Ruthless ahora va en extended.
+  - Bug: con el archivo en Original Mix, `spotify_sync.buscar` aceptaba el remix de otro (I Love a Robot).
+    Se arregló con `remixer_ajeno` y dos tests.
+  - Dark Heaven e I Love a Robot solo existen como edit.
+- **En Spotify y Rekordbox.** Falta el pen (borrar el 161 en las dos bibliotecas y sincronizar) y la escucha.
+
 ## 2026-11-28 — carpeta "Trabajados y escuchados" en Sets Armados
 
 "hace un nuevo nivel en la biblioteca en set armados que sean los trabajados y escuchados".
