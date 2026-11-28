@@ -9,6 +9,36 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-11-28 — set 165 v5: salen Eskimo y Stella, Too High a la reserva, cierra Your Love
+
+"del 165 cambia eskimo", "magma viene volando y este hace un freno", "cambia stella". Los dos son cambios, no
+reserva, y ninguno va al pool.
+
+- **Lo que se probó y salió mal.**
+  - Supernova (Emi Galvan) era el único pase de un pro después de Magma, y el revisor lo bloqueó por dos cosas:
+    - el salto de groove a Songstar daba 4.28, contra 1.25 de los pros;
+    - es un cierre: cierra el set 42, cierra el de Emi y en sus tandas cae al 0.69.
+  - Leí mal su tanda del 27/11 como "un pase tuyo". Era él escuchando la v1 rápido y saltando temas. En
+    esa tanda, Lose Your Mind lo mandó a la reserva.
+- **Lo que quedó.**
+  - Sin el lugar 8, Magma pasa directo a Songstar, como lo escuchó en las bandejas.
+  - Para no perder las 2 h entra Thrill entre Amnesia y Aria, que es su tanda del 19/10, y "thrill perfecto" en el 150.
+  - Stella → Crisopea: "crisopea esta bueno", nunca tocado, la misma key.
+- Después dijo "cambia too high" / "dejalo en pool" y "metele uno antes que quede bien y cierro con your love".
+  - Too High va a la reserva y Your Love cierra.
+  - Antes de Your Love entra Mui (Ezequiel Arias Extended Mix): instrumental como Your Love, color 0.92, ralo
+    como él, breakdown de 10.
+  - Ruff, el primer intento de cierre, lo bloqueó el revisor: lejos de los tres primeros, Melodic y sin historia.
+- **Resultado:**
+  - 22 temas, 2:02:18 mezclados.
+  - Juez de pros: un paso 0.381 contra p90 0.375. La v4 publicada ya estaba ahí. Contra sus tandas, ok.
+  - Revisor APROBADO.
+- **Spotify.**
+  - Songstar ahora va en Extended; el cache tenía el edit de 3:24.
+  - Shine, Crisopea y Your Love solo existen como edit.
+  - Crisopea sale de la reserva y entra Too High: quedan 36 en Rekordbox y 37 en Spotify.
+- **En Spotify y Rekordbox.** Falta el pen.
+
 ## 2026-11-28 — set 161 v2: peak time de verdad, 2 h con su técnica
 
 "itera el 161 tambien": el mismo tratamiento que el 165 y el 164.

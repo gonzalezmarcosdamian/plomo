@@ -1459,5 +1459,29 @@
   "fuente_165": "escucha del 165 v4, 2026-11-27",
   "_no_es_veto": true,
   "_lectura": "breakdown 19 + un drop que no vuelve a la energia del groove (0.21 contra 0.34) + respiro 18: no sostiene. Ni el breakdown etiquetado ni el tramo bajo seguido lo separan de aprobados como Magma"
+ },
+ "31432818": {
+  "artist": "John Cosani, Mariano Mellino",
+  "title": "Eskimo (Original Mix)",
+  "E_calc": 5.4,
+  "nota_165": "cambio en el 165 — textual: 'del 165 cambia eskimo' / 'magma viene volando y este hace un freno'",
+  "fuente_165": "escucha del 165 v4, 2026-11-28",
+  "_no_es_veto": true,
+  "_lectura": "el freno es DESPUES DE MAGMA, no del tema solo: en el render 7->8 (mezclar.py) el salto de nivel fue 0.5 dB y el pozo -7.8, normales, asi que la medida no lo ve. Contra Magma tiene menos graves (41 contra 48) y menos aire (3.2 contra 4.8). Pista, no regla. Sale del 165 y NO va a la reserva: dijo 'cambia', no 'pool' (el 27/11 separo las dos cosas)."
+ },
+ "20081807": {
+  "artist": "Jam & Spoon",
+  "title": "Stella (Kolsch Remix Long)",
+  "nota_165": "cambio en el 165 — textual: 'cambia stella'",
+  "fuente_165": "escucha del 165 v4, 2026-11-28",
+  "_no_es_veto": true,
+  "_lectura": "habia entrado como el cierre real de Cattaneo (Eterno -> Stella, Sunsetstrip dia 2 2025); rango 6.3, arriba del 5.7 que separa lo que pidio cambiar en el 165. No dijo por que: no se infiere. Sale del 165 y no va a la reserva ('cambia', no 'pool')."
+ },
+ "42183128": {
+  "artist": "Marsh",
+  "title": "Too High (Extended Mix)",
+  "nota_165_2": "pool en el 165 — textual: 'cambia too high' / 'dejalo en pool' (era el cierre; el 27/11 lo habia dado ok)",
+  "fuente_165_2": "escucha del 165 v4, 2026-11-28",
+  "_no_es_veto": true
  }
 }

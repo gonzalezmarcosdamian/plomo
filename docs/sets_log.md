@@ -3750,7 +3750,7 @@ Linea Zero y Kashmir. OK de la referencia (pros y sus tandas) y sin rachas de ba
 
 
 ## Set 165. 165. After Bibi · Progressive bien arriba — 2h — Navidad
-**Armado:** 2026-11-27  
+**Armado:** 2026-11-28  
 **Duracion:** 2.0h  
 **Tracks:** 22  
 **BPM range:** 100-140  
@@ -3764,19 +3764,19 @@ Linea Zero y Kashmir. OK de la referencia (pros y sus tandas) y sin rachas de ba
 | 5 | 84 Avenue, Jou Nielsen, Paul Ikky | Black Mirage (Durante Extended Remix) | 124 | 5.9 |
 | 6 | D-Nox, Andre Moret | Shine (Extended Mix) | 124 | 7.4 |
 | 7 | Golan Zocher, Ojeni, NETAAA | Magma (COQUEIT Extended Mix) | 124 | 6.2 |
-| 8 | John Cosani, Mariano Mellino | Eskimo (Original Mix) | 123 | 5.4 |
-| 9 | Mercurio, Sasha | Songstar (Original Mix) | 125 | 5.9 |
-| 10 | Agustin Pietrocola | Sizer (Original Mix) | 123 | 5.2 |
-| 11 | Ruben Karapetyan | State of Progression (Dilby Extended Remix) | 125 | 5.6 |
-| 12 | Julian Nates | A Better Place (Original Mix) | 124 | 5.2 |
-| 13 | Tali Muss | Azal (Original Mix) | 123 | 7.2 |
-| 14 | Tom Pavicich | Olimpo (Ignacio Berardi Remix) | 123 | 7.9 |
-| 15 | Rockka | Amnesia (Fuenka Remix) | 123 | 7.2 |
+| 8 | Mercurio, Sasha | Songstar (Original Mix) | 125 | 5.9 |
+| 9 | Agustin Pietrocola | Sizer (Original Mix) | 123 | 5.2 |
+| 10 | Ruben Karapetyan | State of Progression (Dilby Extended Remix) | 125 | 5.6 |
+| 11 | Julian Nates | A Better Place (Original Mix) | 124 | 5.2 |
+| 12 | Tali Muss | Azal (Original Mix) | 123 | 7.2 |
+| 13 | Tom Pavicich | Olimpo (Ignacio Berardi Remix) | 123 | 7.9 |
+| 14 | Rockka | Amnesia (Fuenka Remix) | 123 | 7.2 |
+| 15 | Gonzalo Cotroneo | Thrill (Extended Mix) | 122 | 7.2 |
 | 16 | Andre Moret | Aria (Gorkiz Remix) | 125 | 5.8 |
 | 17 | Ezequiel Arias | Eterno (Extended Mix) | 124 | 5.9 |
-| 18 | Jam & Spoon | Stella (Kolsch Remix Long) | 125 | 4.9 |
+| 18 | Molac | Crisopea (Ilias Katelanos & Plecta Remix) | 124 | 5.2 |
 | 19 | Paul Thomas | Jumbo (Jamie Stevens Remix) | 124 | 6.1 |
 | 20 | Lloyd Barwood | Nothing Like It Was (Original Mix) | 125 | 5.4 |
-| 21 | D-Nox | Your Love (Extended Mix) | 124 | 5.6 |
-| 22 | Marsh | Too High (Extended Mix) | 126 | 5.1 |
+| 21 | Jody Wisternoff, PROFF, James Grant, Siobhan Wilson, Takeshi Furukawa | Mui (Ezequiel Arias Extended Mix) | 125 | 5.5 |
+| 22 | D-Nox | Your Love (Extended Mix) | 124 | 5.6 |
 

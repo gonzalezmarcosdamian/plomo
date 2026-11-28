@@ -1,123 +1,123 @@
 {
- "name": "165. After Bibi · Progressive bien arriba — 2h — Navidad",
- "duration_h": 2.0,
- "bpm_range": [
-  100,
-  140
- ],
- "max_per_artist": 4,
- "keep_order": true,
- "_nota": "v4 (2026-11-27), after de Bibi en Navidad. 22 temas, 2:02:54 mezclados con la tecnica del DJ (mezclar.py). Lentes de Cattaneo (cierre con clasico: Eterno -> Stella, su cierre real de Sunsetstrip; Open Your Eyes entre Magma y Songstar, su pase real del Fayer; Nothing Like It Was) y Digweed (Olimpo -> Amnesia -> Aria, pases del DJ; Jumbo, su 'heroico'); revisor (Olimpo antes que Amnesia). OK de la referencia contra 395 ventanas de pros y sus tandas en las 8 medidas. Criterio en data/set_configs/165_after_bibi.json. 'cambia phantheon lo toque muchas veces': entra Julian Nates - A Better Place (9A, 124). 'open you ice cambialo el breakdown es demasiado largo quiero sostener': entra John Cosani, Mariano Mellino - Eskimo (9A, 123, sostiene).",
- "tracks": [
-  {
-   "artist": "Kamilo Sanclemente",
-   "title": "Astronauts Nightmares (DJ Ruby Extended Remix)",
-   "content_id": "117129270"
-  },
-  {
-   "artist": "Julian Nates",
-   "title": "Simulator Reset (Original Mix)",
-   "content_id": "206315618"
-  },
-  {
-   "artist": "Melodiam (AR)",
-   "title": "Molicocha (Extended Mix)",
-   "content_id": "263165508"
-  },
-  {
-   "artist": "Jamie Stevens",
-   "title": "Tidings (Nick Warren & Nicolas Rada Remix)",
-   "content_id": "109086252"
-  },
-  {
-   "artist": "84 Avenue, Jou Nielsen, Paul Ikky",
-   "title": "Black Mirage (Durante Extended Remix)",
-   "content_id": "92905250"
-  },
-  {
-   "artist": "D-Nox, Andre Moret",
-   "title": "Shine (Extended Mix)",
-   "content_id": "112900288"
-  },
-  {
-   "artist": "Golan Zocher, Ojeni, NETAAA",
-   "title": "Magma (COQUEIT Extended Mix)",
-   "content_id": "200451700"
-  },
-  {
-   "artist": "John Cosani, Mariano Mellino",
-   "title": "Eskimo (Original Mix)",
-   "content_id": "31432818"
-  },
-  {
-   "artist": "Mercurio, Sasha",
-   "title": "Songstar (Original Mix)",
-   "content_id": "13259915"
-  },
-  {
-   "artist": "Agustin Pietrocola",
-   "title": "Sizer (Original Mix)",
-   "content_id": "74740589"
-  },
-  {
-   "artist": "Ruben Karapetyan",
-   "title": "State of Progression (Dilby Extended Remix)",
-   "content_id": "140508748"
-  },
-  {
-   "artist": "Julian Nates",
-   "title": "A Better Place (Original Mix)",
-   "content_id": "210398572"
-  },
-  {
-   "artist": "Tali Muss",
-   "title": "Azal (Original Mix)",
-   "content_id": "100584240"
-  },
-  {
-   "artist": "Tom Pavicich",
-   "title": "Olimpo (Ignacio Berardi Remix)",
-   "content_id": "34012266"
-  },
-  {
-   "artist": "Rockka",
-   "title": "Amnesia (Fuenka Remix)",
-   "content_id": "216766461"
-  },
-  {
-   "artist": "Andre Moret",
-   "title": "Aria (Gorkiz Remix)",
-   "content_id": "225441549"
-  },
-  {
-   "artist": "Ezequiel Arias",
-   "title": "Eterno (Extended Mix)",
-   "content_id": "266443766"
-  },
-  {
-   "artist": "Jam & Spoon",
-   "title": "Stella (Kolsch Remix Long)",
-   "content_id": "20081807"
-  },
-  {
-   "artist": "Paul Thomas",
-   "title": "Jumbo (Jamie Stevens Remix)",
-   "content_id": "83535228"
-  },
-  {
-   "artist": "Lloyd Barwood",
-   "title": "Nothing Like It Was (Original Mix)",
-   "content_id": "18318351"
-  },
-  {
-   "artist": "D-Nox",
-   "title": "Your Love (Extended Mix)",
-   "content_id": "208007595"
-  },
-  {
-   "artist": "Marsh",
-   "title": "Too High (Extended Mix)",
-   "content_id": "42183128"
-  }
- ]
+  "name": "165. After Bibi · Progressive bien arriba — 2h — Navidad",
+  "duration_h": 2.0,
+  "bpm_range": [
+    100,
+    140
+  ],
+  "max_per_artist": 4,
+  "keep_order": true,
+  "_nota": "v4 (2026-11-27), after de Bibi en Navidad. 22 temas, 2:02:54 mezclados con la tecnica del DJ (mezclar.py). Lentes de Cattaneo (cierre con clasico: Eterno -> Stella, su cierre real de Sunsetstrip; Open Your Eyes entre Magma y Songstar, su pase real del Fayer; Nothing Like It Was) y Digweed (Olimpo -> Amnesia -> Aria, pases del DJ; Jumbo, su 'heroico'); revisor (Olimpo antes que Amnesia). OK de la referencia contra 395 ventanas de pros y sus tandas en las 8 medidas. Criterio en data/set_configs/165_after_bibi.json. 'cambia phantheon lo toque muchas veces': entra Julian Nates - A Better Place (9A, 124). 'open you ice cambialo el breakdown es demasiado largo quiero sostener': entra John Cosani, Mariano Mellino - Eskimo (9A, 123, sostiene).",
+  "tracks": [
+    {
+      "artist": "Kamilo Sanclemente",
+      "title": "Astronauts Nightmares (DJ Ruby Extended Remix)",
+      "content_id": "117129270"
+    },
+    {
+      "artist": "Julian Nates",
+      "title": "Simulator Reset (Original Mix)",
+      "content_id": "206315618"
+    },
+    {
+      "artist": "Melodiam (AR)",
+      "title": "Molicocha (Extended Mix)",
+      "content_id": "263165508"
+    },
+    {
+      "artist": "Jamie Stevens",
+      "title": "Tidings (Nick Warren & Nicolas Rada Remix)",
+      "content_id": "109086252"
+    },
+    {
+      "artist": "84 Avenue, Jou Nielsen, Paul Ikky",
+      "title": "Black Mirage (Durante Extended Remix)",
+      "content_id": "92905250"
+    },
+    {
+      "artist": "D-Nox, Andre Moret",
+      "title": "Shine (Extended Mix)",
+      "content_id": "112900288"
+    },
+    {
+      "artist": "Golan Zocher, Ojeni, NETAAA",
+      "title": "Magma (COQUEIT Extended Mix)",
+      "content_id": "200451700"
+    },
+    {
+      "artist": "Mercurio, Sasha",
+      "title": "Songstar (Original Mix)",
+      "content_id": "13259915"
+    },
+    {
+      "artist": "Agustin Pietrocola",
+      "title": "Sizer (Original Mix)",
+      "content_id": "74740589"
+    },
+    {
+      "artist": "Ruben Karapetyan",
+      "title": "State of Progression (Dilby Extended Remix)",
+      "content_id": "140508748"
+    },
+    {
+      "artist": "Julian Nates",
+      "title": "A Better Place (Original Mix)",
+      "content_id": "210398572"
+    },
+    {
+      "artist": "Tali Muss",
+      "title": "Azal (Original Mix)",
+      "content_id": "100584240"
+    },
+    {
+      "artist": "Tom Pavicich",
+      "title": "Olimpo (Ignacio Berardi Remix)",
+      "content_id": "34012266"
+    },
+    {
+      "artist": "Rockka",
+      "title": "Amnesia (Fuenka Remix)",
+      "content_id": "216766461"
+    },
+    {
+      "artist": "Gonzalo Cotroneo",
+      "title": "Thrill (Extended Mix)",
+      "content_id": "5802991"
+    },
+    {
+      "artist": "Andre Moret",
+      "title": "Aria (Gorkiz Remix)",
+      "content_id": "225441549"
+    },
+    {
+      "artist": "Ezequiel Arias",
+      "title": "Eterno (Extended Mix)",
+      "content_id": "266443766"
+    },
+    {
+      "artist": "Molac",
+      "title": "Crisopea (Ilias Katelanos & Plecta Remix)",
+      "content_id": "21782262"
+    },
+    {
+      "artist": "Paul Thomas",
+      "title": "Jumbo (Jamie Stevens Remix)",
+      "content_id": "83535228"
+    },
+    {
+      "artist": "Lloyd Barwood",
+      "title": "Nothing Like It Was (Original Mix)",
+      "content_id": "18318351"
+    },
+    {
+      "artist": "Jody Wisternoff, PROFF, James Grant, Siobhan Wilson, Takeshi Furukawa",
+      "title": "Mui (Ezequiel Arias Extended Mix)",
+      "content_id": "183545081"
+    },
+    {
+      "artist": "D-Nox",
+      "title": "Your Love (Extended Mix)",
+      "content_id": "208007595"
+    }
+  ]
 }

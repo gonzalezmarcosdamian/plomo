@@ -335,7 +335,7 @@
    "por_medida": false
   }
  ],
- "pendiente": "Pen con la v4 de las 22:00 (con Open Your Eyes): al volver el pen, borrar el 165 en las dos bibliotecas y sincronizar. Despues: 164.",
+ "pendiente": "2026-11-28: v5 en Spotify y Rekordbox. Falta el pen (borrar el 165 en las dos bibliotecas y SYNC) y la escucha.",
  "contexto": "after en lo de Bibi en Navidad: 'el set de after bibi sera de navidad una fecha core para mi' (el DJ, 2026-11-27)",
  "escucha": [
   {
@@ -427,6 +427,24 @@
    ],
    "reemplazo": "John Cosani, Mariano Mellino - Eskimo (9A, 123, 8:42): tramo bajo seguido mas largo de 5 compases, rango 2.1 dB; Magma 9A -> Eskimo 9A -> Songstar 8A",
    "lectura": "lo que no sostiene en Open Your Eyes es breakdown 19 + un drop que no vuelve a la energia del groove + respiro 18. Ni el breakdown etiquetado (19) ni el tramo bajo seguido (22) lo separan de aprobados como Magma (39) o Shine (32): es su oido, no una regla"
+  },
+  {
+   "fecha": "2026-11-28",
+   "textual": "del 165 cambia eskimo",
+   "textual_2": "magma viene volando y este hace un freno",
+   "textual_3": "cambia stella",
+   "cambio": [
+    "Eskimo (Original Mix)",
+    "Stella (Kolsch Remix Long)"
+   ],
+   "_nota": "cambio, no pool: ninguno de los dos va a la reserva",
+   "textual_4": "cambia too high",
+   "textual_5": "dejalo en pool",
+   "textual_6": "no tenes otro mas emocional ? tipo yourlove? o metele uno antes que quede bien y cierro con your love",
+   "textual_7": "hace esa iteracionn y con tu opinion tambien y sync al pen",
+   "pool": [
+    "Too High (Extended Mix)"
+   ]
   }
  ],
  "spotify_19": "Etzu Mahkayah - Pekovanye aparecio como #19 en la lista de Spotify (no lo puso el armado); no esta en Muzpa ni en la biblioteca",
@@ -1230,5 +1248,31 @@
    }
   ],
   "informar": "tocados hace poco: Your Love (5 dias), Sizer y Aria (8 dias); 5 temas del 163 (Sizer, Olimpo, Amnesia, Aria, Your Love); sin pasadas de pros: Black Mirage, Sizer, Azal, Olimpo, Amnesia"
+ },
+ "vuelta_5": {
+  "fecha": "2026-11-28",
+  "cambios": "Eskimo sale y el lugar 8 desaparece: Magma -> Songstar directo, como lo escucho en las bandejas el 27/11 (HISTORY 2026-11-27, pasada rapida de la v1). Entra Thrill (Gonzalo Cotroneo) entre Amnesia y Aria: su tanda del 19/10 (Amnesia -> Thrill -> Aria, 21 de 25), 'thrill perfecto, muy bien' en el 150 y 'usa temas del 150 tambien'. Stella -> Crisopea (Molac, Ilias Katelanos & Plecta Remix): 'crisopea esta bueno' (favorito, 1/10), nunca tocado, misma key 1A; sale de la reserva (35 en Rekordbox, 36 en Spotify). Too High a la reserva ('dejalo en pool'): cierra Your Love y antes entra Mui (Jody Wisternoff, PROFF - Ezequiel Arias Extended Mix): Progressive House, color 0.92, ralo como Your Love (9.8), instrumental como el, breakdown 10; lo paso el 27/06 en el 11 de 14.",
+  "descartados": "Supernova (Emi Galvan, unico pase de pro despues de Magma): el revisor lo bloqueo, groove a Songstar 4.28 contra 1.25 y es un cierre (pos 0.69 en sus tandas, cierra el 42 y el set de Emi). Lose Your Mind, Self CNTRL, Movin' Thru: los mando el a la reserva. Go: 10 veces, la ultima el 22/11. Para el cierre: Ruff (Kit Lawson) lo bloqueo el revisor (lejos de los 3 primeros, Melodic, nunca cerro, sin nota ni pases). Who Loves The Sun: breakdown 40.",
+  "hallazgo": "volar no es continuidad de groove: Eskimo era el puente mas suave despues de Magma (0.61 + 1.62) y el lo oyo como freno. Ninguna medida separa empuje de freno; mandan sus pases. 'Emocional tipo Your Love' se leyo como color y melodia: Your Love es instrumental (voz 0.02).",
+  "juez": "un paso 0.381 contra p90 0.375 de los pros (informa, no bloquea: el 150 da 0.47 y sus tandas llegan a 0.57); la v4 publicada ya daba 0.381. Contra sus tandas ok.",
+  "renders": {
+   "7->8": "Magma -> Songstar: pozo -5.0, doble bajo 1.2; la caida a -13.1 es el respiro propio de Magma (compases 161-167), ya estaba en la v4; el NaN es de ventana corta",
+   "14->15": "Amnesia -> Thrill ok 0.8",
+   "15->16": "Thrill -> Aria NaN (ventana corta); curva sube pareja",
+   "17->18": "Eterno -> Crisopea NaN; Crisopea entra 1.3 dB abajo su primer minuto, sin pozo",
+   "18->19": "Crisopea -> Jumbo ok 0.9",
+   "20->21": "Nothing Like It Was -> Mui ok 1.0; hueco de grave -11.3, mas hondo que su tecnica habitual",
+   "21->22": "Mui -> Your Love ok 0.4"
+  },
+  "duracion": "2:02:18 con mezclar.py",
+  "avisos_al_dj": [
+   "cierra Your Love a 124 (Too High iba a 126); Mui a 125 antes",
+   "Nothing Like It Was -> Mui: hueco de grave de 3 s mas hondo que el habitual",
+   "Thrill: rango 6.9 por su intro (30 s a -6.6 dB del cuerpo; sin el primer y ultimo minuto 5.7), queda tapada por Amnesia en la mezcla; lo toco 3 veces, la ultima el 19/11; 122 BPM, el mas lento",
+   "Songstar arranca ralo y respira ~30 s (40:16-40:46) despues de Magma: si ahi siente freno, es el arranque de Songstar, no un puente",
+   "Crisopea entra un poco mas suave el primer minuto"
+  ],
+  "spotify": "Songstar ahora en Extended (el cache tenia el edit de 3:24); Shine, Crisopea y Your Love solo existen en edit",
+  "correccion": "Perfect Dream iba 10 de 13 en el set 136, no cerrando. Los NaN de los renders salen de ventanas cortas: no son ok."
  }
 }
