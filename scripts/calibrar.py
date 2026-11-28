@@ -51,10 +51,36 @@ def _cortar_control(receta: dict) -> Path:
     return destino
 
 
-def _renderizar(receta_ruta: Path, etiqueta: str, sin_cache: bool = False) -> None:
+def ruido_por_pista(a: argparse.Namespace, receta: dict, ref: dict, inst: dict) -> dict:
+    """Cuanto ruido aporta cada pista de sinte: replicas que re-renderizan SOLO esa pista
+    (el resto sale del cache). Una rama se juzga con el ruido de las pistas que cambio.
+
+    Por que (2026-11-28): con el pad Melon el ruido de la v1 dio 0.142 re-renderizando
+    todo, y frenaba tambien a las ramas que no tocan el pad (mezcla, master), cuyo ruido
+    de render es cero."""
+    sintes = [k for k, v in receta["pistas"].items() if v.get("fuente", {}).get("tipo") != "sample"]
+    fuera = {}
+    for pista in sintes:
+        etiquetas = [a.base] + [f"{a.base}_pp_{pista}_{k}" for k in range(1, a.por_pista + 1)]
+        for e in etiquetas[1:]:
+            _renderizar(a.receta, e, rerender=pista)
+        medidas = [cc.medir_rama(receta, e, ref, bpm_fijo=True, instrumento=inst) for e in etiquetas]
+        dims: dict[str, list[float]] = {}
+        for m in medidas:
+            for f in m["filas"]:
+                dims.setdefault(f["dimension"], []).append(float(f["propio"]))
+            dims.setdefault("distancia", []).append(float(m["distancia"]))
+        fuera[pista] = {d: {"rango": float(max(v) - min(v))} for d, v in dims.items()}
+        print(f"  {pista:<12} ruido de la distancia {fuera[pista]['distancia']['rango']:.3f}")
+    destino = cc.CARPETA / receta["nombre"] / "ruido_por_pista.json"
+    destino.write_text(json.dumps(fuera, ensure_ascii=False, indent=1), encoding="utf-8")
+    return fuera
+
+
+def _renderizar(receta_ruta: Path, etiqueta: str, sin_cache: bool = False, rerender: str | None = None) -> None:
     """Las replicas van SIN cache: miden el ruido completo (Surge + Demucs), que es la
     cota con la que se juzga una rama cuya pista cambiada se renderiza de nuevo."""
-    extra = ["--sin-cache"] if sin_cache else []
+    extra = (["--sin-cache"] if sin_cache else []) + (["--rerender", rerender] if rerender else [])
     r = subprocess.run([sys.executable, str(RAIZ / "scripts" / "estudio.py"), str(receta_ruta),
                         "--etiqueta", etiqueta, *extra], capture_output=True, text=True,
                        encoding="utf-8", errors="replace")
@@ -68,6 +94,10 @@ def main() -> None:
     ap.add_argument("receta", type=Path)
     ap.add_argument("--base", required=True, help="etiqueta de la base de la ronda")
     ap.add_argument("--replicas", type=int, default=5)
+    ap.add_argument("--por-pista", dest="por_pista", type=int, default=0,
+                    help="replicas por pista de sinte (re-renderiza solo esa); 0 = no")
+    ap.add_argument("--solo-por-pista", dest="solo_por_pista", action="store_true",
+                    help="no repite el control ni las replicas globales")
     a = ap.parse_args()
     receta = json.loads(a.receta.read_text(encoding="utf-8"))
     inst = version_instrumento()
@@ -75,6 +105,9 @@ def main() -> None:
 
     ref = cc.perfil(cc.ventana_ref(receta), 0.0, receta["bpm"], receta["compases"],
                     es_ref=False, bpm_fijo=True)
+    if a.solo_por_pista:
+        ruido_por_pista(a, receta, ref, inst)
+        return
     _cortar_control(receta)
     control = cc.medir_rama(receta, "control_real", ref, bpm_fijo=True, instrumento=inst)
     etiquetas = [a.base] + [f"{a.base}_rep{k}" for k in range(2, a.replicas + 1)]

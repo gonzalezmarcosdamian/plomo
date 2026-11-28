@@ -1,0 +1,12 @@
+{
+ "nombre": "calco_bd",
+ "bpm": 122,
+ "compases": 16,
+ "circular": false,
+ "que_es": "Vara para el breakdown: compases 113-128 del real (el centro del breakdown, sin bateria). Control positivo: compases 97-112. Control negativo: el breakdown de a1 que el DJ llamo 'SUPER mal'.",
+ "referencia": {
+  "archivo": "C:/Users/gonza/Documents/Music/Biblioteca/2026-06/Tali Muss - Interlocutor (Kebin Van Reeken Extended Remix) [Univack].mp3",
+  "desde": 221.335
+ },
+ "pistas": {}
+}

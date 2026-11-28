@@ -7,5 +7,31 @@
   "como": "escucho v1.wav sola (se la puse con el reproductor a pedido: 'haceme escuchar'), sin la prueba ciega",
   "textual": "mejoro muchisimo he , MUCHISIMO , todavia no es un tema y se nota mucho margen de mejora, pero parece algo hecho por humano, versiona",
   "lectura": "primera vez que el DJ dice que suena hecho por humano; 'todavia no es un tema': falta forma/arreglo, no solo sonido. La prueba ciega 001 sigue sin responder."
+ },
+ {
+  "fecha": "2026-11-28",
+  "etiqueta": "a1",
+  "receta": "arreglo_calco_v1",
+  "como": "escucho a1.wav (3:25) con el reproductor",
+  "textual": "todos los brekdown y cuando sacas el groove de la bateria, estan SUPER Mal, el groove o el ritmo base no esta mal, esta bien , mucho margen de mejora. hace varias iteraciones por que le falta mucho a esta maqueta",
+  "lectura": "MAL: las secciones sin bateria (breakdown 1:34-2:04 y agujero 2:04), que se inventaron a mano (coro en quintas, pad_bd, riser de textura, respiro). BIEN con margen: el groove (intro, groove, pleno, drop), que es el calco de la ronda 1. Mismo patron que septiembre: lo calcado suena humano, lo inventado no.",
+  "control_negativo": "el breakdown de a1 es un caso etiquetado 'SUPER mal' por el DJ: sirve para validar si la vara distingue un breakdown malo del real"
+ },
+ {
+  "fecha": "2026-11-28",
+  "etiqueta": "a2b",
+  "receta": "arreglo_calco_v2",
+  "como": "escucho a2b.wav (4:12) con el reproductor",
+  "textual": "el kick es muy brusco , necesito mas volador usar los agentes dj para evaluar, como podemos hacer para que puedas escuchar ?",
+  "lectura": "kick 'brusco' (Kick Rerubbed Punch con shelf -7 dB arriba de 1.2 kHz, entrando de golpe en las secciones); pide 'mas volador' (flotante, espacial). No dijo nada del breakdown: sin veredicto sobre el. Pide evaluar con los agentes DJ (hernan, digweed)."
+ },
+ {
+  "fecha": "2026-11-28",
+  "etiqueta": "a2b",
+  "seccion": "breakdown",
+  "comparado_con": "a1",
+  "textual": "me gusto mas este break down pero le falta, mejoro 2 puntos de 10",
+  "puntaje_relativo": "+2/10 respecto del breakdown de a1",
+  "lectura": "el breakdown calcado por inventario (a2b) gusta mas que el inventado (a1, 'SUPER mal'), +2 de 10; todavia le falta. Primer dato numerico del oido del DJ: sirve para calibrar un oido automatico."
  }
 ]

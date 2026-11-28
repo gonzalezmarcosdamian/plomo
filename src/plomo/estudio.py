@@ -164,12 +164,31 @@ def _transponer(x: np.ndarray, semitonos: float) -> np.ndarray:
     return np.vstack([np.interp(idx, np.arange(x.shape[1]), c) for c in x]).astype(np.float32)
 
 
+def _envolvente(x: np.ndarray, sr: int, ataque: dict | None, cola: dict | None) -> np.ndarray:
+    """Ataque: rampa desde `desde_db` hasta 0 en `ms`. Cola: de 0 a `db` entre `desde_ms` y
+    `hasta_ms` (lineal en dB), y corta ahi. Hernan (2026-11-28): el kick 'brusco' llegaba al
+    pico a los 11 ms y dejaba una cola de sub de 250 ms; sus temas, 30-37 ms y 121-147 ms."""
+    y = x.copy()
+    if ataque:
+        k = min(y.shape[1], max(1, int(ataque["ms"] / 1000 * sr)))
+        y[:, :k] *= np.linspace(10 ** (ataque.get("desde_db", -12) / 20), 1.0, k, dtype=np.float32)
+    if cola:
+        a, b = int(cola["desde_ms"] / 1000 * sr), int(cola["hasta_ms"] / 1000 * sr)
+        if a < y.shape[1]:
+            b = min(b, y.shape[1])
+            y[:, a:b] *= (10 ** (np.linspace(0, cola.get("db", -30), b - a) / 20)).astype(np.float32)
+            y = y[:, :b]
+    return y
+
+
 def fuente_sample(f: dict, notas: list[Nota], n: int, bpm: float, sr: int) -> np.ndarray:
     base = cargar_sample(f["archivo"], sr)
     raiz, curva_vel = f.get("raiz"), f.get("curva_vel", 1.0)
     salida = np.zeros((2, n), dtype=np.float32)
     for nota in notas:
         golpe = _transponer(base, nota.altura - raiz if raiz is not None else 0)
+        if f.get("ataque") or f.get("cola"):
+            golpe = _envolvente(golpe, sr, f.get("ataque"), f.get("cola"))
         if f.get("cortar"):
             largo = int(segundos(nota.dur, bpm) * sr)
             golpe = golpe[:, :largo].copy()
@@ -429,7 +448,7 @@ def _pista(pista: dict, notas: list[Nota], disparos: list[float] | None, receta:
 
 
 def render(receta: dict, solo: list[str] | None = None, sr: int = SR,
-           usar_cache: bool = True) -> dict:
+           usar_cache: bool = True, rerender: set[str] | None = None) -> dict:
     """Devuelve {'master': (2, n), 'stems': {bus: (2, n)}, 'info': {...}}."""
     bpm = receta["bpm"]
     ciclo = int(round(segundos(receta["compases"] * 4, bpm) * sr))
@@ -443,7 +462,8 @@ def render(receta: dict, solo: list[str] | None = None, sr: int = SR,
     for nombre, pista in pistas.items():
         sc = pista.get("sidechain")
         disparos = _disparos(sc["desde"], notas, receta) if sc else None
-        audio = _pista(pista, notas[nombre], disparos, receta, n, ciclo if circular else 0, sr, usar_cache)
+        cache = usar_cache and nombre not in (rerender or set())
+        audio = _pista(pista, notas[nombre], disparos, receta, n, ciclo if circular else 0, sr, cache)
         bus = pista.get("bus", "melodico")
         buses[bus] = buses.get(bus, 0) + audio
         for ret, nivel in pista.get("envios", {}).items():
@@ -461,17 +481,91 @@ def render(receta: dict, solo: list[str] | None = None, sr: int = SR,
     return {"stems": stems, **masterizar(suma, receta, sr)}
 
 
+LOOKAHEAD_S = 0.0015
+RELEASE_S = 0.025          # rapido: con 80 ms un limitador transparente no llega a -9 LUFS
+BLOQUE_LIM = 32
+
+
+def limitar(x: np.ndarray, sr: int, techo: float, picos: np.ndarray | None = None,
+            release_s: float = RELEASE_S) -> np.ndarray:
+    """Brickwall con lookahead: solo baja donde un pico pasaria el techo, y en rampa.
+
+    Por que no el `Limiter` de pedalboard (mezclador, ronda 2, medido con senoidales):
+    trae una primera etapa fija, un compresor 4:1 sobre -10 dBFS con 200 ms de release, y
+    como el master normaliza a -9 LUFS antes de limitar, comprimia ~4 dB TODA la mezcla
+    siempre, bombeando con cada bombo.
+
+    La primera version de este limitador bajaba la ganancia en un escalon y dejo el master
+    de a3 en +0.26 dBTP (picos entre muestras): la ganancia ahora se calcula por bloques de
+    `BLOQUE_LIM` muestras (minimo con lookahead, release exponencial) y se suaviza con un
+    promedio movil que nunca la deja por encima de lo necesario en ninguna muestra."""
+    from scipy.ndimage import minimum_filter1d, uniform_filter1d
+    n = x.shape[1]
+    pico = np.abs(x).max(axis=0) if picos is None else np.maximum(picos, np.abs(x).max(axis=0))
+    necesaria = np.minimum(1.0, techo / np.maximum(pico, 1e-12))
+    nb = -(-n // BLOQUE_LIM)
+    relleno = np.pad(necesaria, (0, nb * BLOQUE_LIM - n), constant_values=1.0)
+    por_bloque = relleno.reshape(nb, BLOQUE_LIM).min(axis=1)
+    adelanto = max(2, int(LOOKAHEAD_S * sr / BLOQUE_LIM) + 1)
+    g = minimum_filter1d(por_bloque, size=2 * adelanto + 1, mode="nearest")
+    coef = np.exp(-BLOQUE_LIM / (release_s * sr))
+    actual, suave = 1.0, np.empty_like(g)
+    for i, v in enumerate(g):                   # baja al instante (ya va adelantado), sube lento
+        actual = v if v < actual else v + (actual - v) * coef
+        suave[i] = actual
+    muestra = uniform_filter1d(np.repeat(suave, BLOQUE_LIM)[:n], size=BLOQUE_LIM, mode="nearest")
+    return (x * np.minimum(muestra, necesaria)).astype(np.float32)
+
+
+def picos_verdaderos(x: np.ndarray) -> np.ndarray:
+    """Pico por muestra contando lo que pasa ENTRE muestras (sobremuestreo x4). Escala con la
+    ganancia, asi que se calcula una vez sobre la senal original."""
+    from scipy.signal import resample_poly
+    n = x.shape[1]
+    arriba = np.abs(resample_poly(x, 4, 1, axis=1)).max(axis=0)[:4 * n]
+    return np.pad(arriba, (0, 4 * n - arriba.size)).reshape(n, 4).max(axis=1)
+
+
+def _true_peak_db(x: np.ndarray) -> float:
+    from scipy.signal import resample_poly
+    return float(20 * np.log10(np.abs(resample_poly(x, 4, 1, axis=1)).max() + 1e-12))
+
+
 def masterizar(suma: np.ndarray, receta: dict, sr: int) -> dict:
-    from plomo.mezcla_motor import masterizar as _master
+    """A LUFS objetivo con el true peak bajo el techo. La ganancia se ajusta sobre la senal
+    ORIGINAL (no sobre la ya limitada), asi el bucle converge."""
+    from plomo.mezcla_motor import lufs_integrado
     spec = receta.get("master", {})
     pre = cadena(suma, spec.get("cadena", []), [], receta["bpm"], sr)
     pico_pre = float(20 * np.log10(np.abs(pre).max() + 1e-12))
     if spec.get("omitir"):       # el barrido mide una pista sola: no hay master que hacer
         return {"master": pre, "info": {"lufs": None, "true_peak_dbtp": None,
                                         "pico_antes_del_master_db": round(pico_pre, 2)}}
-    final, info = _master(np.ascontiguousarray(pre.T, dtype=np.float32).copy(),
-                          spec.get("lufs", -9.0), spec.get("techo_dbtp", -1.0))
-    return {"master": np.asarray(final).T, "info": {**info, "pico_antes_del_master_db": round(pico_pre, 2)}}
+    objetivo, techo_db = spec.get("lufs", -9.0), spec.get("techo_dbtp", -1.0)
+    base_db = objetivo - lufs_integrado(pre.T, sr)
+    tp_pre = picos_verdaderos(pre)
+    rel = spec.get("release_ms", RELEASE_S * 1000) / 1000
+    margen = 0.15
+    for _ in range(3):
+        techo = 10 ** ((techo_db - margen) / 20)
+        bajo, alto = base_db, base_db + 30.0        # el LUFS crece con la ganancia: biseccion
+        for _ in range(16):
+            medio = (bajo + alto) / 2
+            g = 10 ** (medio / 20)
+            if lufs_integrado(limitar(pre * g, sr, techo, tp_pre * g, rel).T, sr) < objetivo:
+                bajo = medio
+            else:
+                alto = medio
+        ganancia = 10 ** (((bajo + alto) / 2) / 20)
+        y = limitar(pre * ganancia, sr, techo, tp_pre * ganancia, rel)
+        lufs, tp = lufs_integrado(y.T, sr), _true_peak_db(y)
+        if tp <= techo_db:
+            break
+        margen += tp - techo_db + 0.1
+    reduccion = float(20 * np.log10(np.abs(pre * ganancia).max() / max(np.abs(y).max(), 1e-12)))
+    return {"master": y, "info": {"lufs": round(lufs, 2), "true_peak_dbtp": round(tp, 2),
+                                  "umbral_limitador_db": round(-reduccion, 2), "limitador": "propio (lookahead)",
+                                  "pico_antes_del_master_db": round(pico_pre, 2)}}
 
 
 def guardar(resultado: dict, carpeta: Path, etiqueta: str, receta: dict,
@@ -483,7 +577,10 @@ def guardar(resultado: dict, carpeta: Path, etiqueta: str, receta: dict,
     stems.mkdir(exist_ok=True)
     for bus, x in resultado["stems"].items():
         sf.write(stems / f"{bus}.wav", x.T, sr, subtype="FLOAT")
+    hashes = {k: hashlib.sha256(json.dumps(v, sort_keys=True, default=str).encode()).hexdigest()[:16]
+              for k, v in receta.get("pistas", {}).items()}
     info = {"etiqueta": etiqueta, "receta": receta.get("nombre"), "cambios": cambios or [],
+            "pistas_hash": hashes,
             "bpm": receta["bpm"], "compases": receta["compases"], **resultado["info"]}
     (carpeta / f"{etiqueta}.json").write_text(json.dumps(info, ensure_ascii=False, indent=1),
                                               encoding="utf-8")

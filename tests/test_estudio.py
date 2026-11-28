@@ -301,3 +301,97 @@ class TestRonda2:
         seco = cc.piso_agudo(golpes + rng.normal(0, 1e-5, golpes.size), 44100)
         con_cama = cc.piso_agudo(golpes + rng.normal(0, 3e-2, golpes.size), 44100)
         assert con_cama["6-12k"] > seco["6-12k"] + 6
+
+
+class TestRuidoPorPista:
+    """El ruido de una rama es el de las pistas que cambio: una rama del mezclador (buses y
+    master) no re-renderiza nada y su ruido de render es cero."""
+
+    def test_guardar_sella_un_hash_por_pista(self, tmp_path):
+        receta = {"nombre": "t", "bpm": 120, "compases": 1,
+                  "pistas": {"a": {"x": 1}, "b": {"x": 2}}}
+        res = {"master": np.zeros((2, 10), dtype=np.float32), "stems": {}, "info": {}}
+        estudio.guardar(res, tmp_path, "e", receta)
+        import json as _j
+        info = _j.loads((tmp_path / "e.json").read_text(encoding="utf-8"))
+        assert set(info["pistas_hash"]) == {"a", "b"}
+        assert info["pistas_hash"]["a"] != info["pistas_hash"]["b"]
+
+    def test_ruido_de_rama_sale_de_las_pistas_cambiadas(self):
+        import aprender
+        por_pista = {"pad": {"melodia ataques": {"rango": 3.0}, "distancia": {"rango": 0.13}},
+                     "bajo": {"distancia": {"rango": 0.02}}}
+        assert aprender._ruido_de_rama(por_pista, cambiadas=set()) == {}
+        r = aprender._ruido_de_rama(por_pista, cambiadas={"pad", "bajo"})
+        assert r["distancia"]["rango"] == 0.13 and r["melodia ataques"]["rango"] == 3.0
+
+    def test_rerender_salta_el_cache_solo_de_esa_pista(self, tmp_path, monkeypatch):
+        import soundfile as sf
+        g = tmp_path / "g.wav"
+        sf.write(g, (np.sin(np.arange(2000) / 5.0) * 0.5).astype(np.float32), 44100)
+        monkeypatch.setattr(estudio, "CACHE_PISTAS", tmp_path / "cache")
+        receta = {"nombre": "t", "bpm": 120, "compases": 1, "master": {"omitir": True},
+                  "pistas": {"k": {"bus": "bateria", "fuente": {"tipo": "sample", "archivo": str(g)},
+                                   "patron": {"pasos": [0], "compases": 1, "altura": 36}}}}
+        estudio.render(receta)
+        antes = {p.name: p.stat().st_mtime_ns for p in (tmp_path / "cache").glob("*.npy")}
+        estudio.render(receta, rerender={"k"})
+        despues = {p.name: p.stat().st_mtime_ns for p in (tmp_path / "cache").glob("*.npy")}
+        assert antes == despues          # no reescribe el cache: la pista se rindio de nuevo aparte
+
+
+class TestLimitadorPropio:
+    """El Limiter de pedalboard trae un compresor 4:1 fijo sobre -10 dBFS (mezclador, ronda 2):
+    comprimia ~4 dB toda la mezcla siempre. El del estudio solo toca los picos."""
+
+    def test_no_toca_lo_que_esta_debajo_del_techo(self):
+        t = np.arange(44100) / 44100
+        x = (0.3 * np.sin(2 * np.pi * 100 * t)).astype(np.float32)
+        y = estudio.limitar(np.vstack([x, x]), 44100, techo=0.9)
+        assert np.allclose(y, np.vstack([x, x]), atol=1e-6)
+
+    def test_ningun_pico_pasa_el_techo(self):
+        rng = np.random.default_rng(0)
+        x = rng.normal(0, 0.5, (2, 44100)).astype(np.float32)
+        x[:, 1000] = 3.0
+        y = estudio.limitar(x, 44100, techo=0.8)
+        assert np.abs(y).max() <= 0.8 + 1e-6
+
+    def test_master_llega_al_lufs_con_poca_reduccion(self):
+        t = np.arange(44100 * 4) / 44100
+        golpes = np.sin(2 * np.pi * 55 * t) * np.exp(-((t % 0.5) * 12))
+        x = np.vstack([golpes, golpes]).astype(np.float32) * 0.2
+        out = estudio.masterizar(x, {"bpm": 120, "master": {"lufs": -12.0, "techo_dbtp": -1.0}}, 44100)
+        assert abs(out["info"]["lufs"] + 12.0) < 0.3
+        assert out["info"]["true_peak_dbtp"] <= -0.95
+
+
+class TestEnvolventeDeSample:
+    """Hernan sobre el kick 'brusco': pico a los 11 ms (sus temas 30-37) y cola de sub de 250 ms
+    (121-147). La envolvente del sample ablanda el ataque y acorta la cola."""
+
+    def test_ataque_arranca_abajo_y_llega_al_pico(self):
+        x = np.ones((2, 4410), dtype=np.float32)
+        y = estudio._envolvente(x, 44100, {"ms": 25, "desde_db": -12}, None)
+        assert y[0, 0] == pytest.approx(10 ** (-12 / 20), rel=1e-3)
+        assert y[0, int(0.025 * 44100)] == pytest.approx(1.0, rel=1e-3)
+
+    def test_cola_cae_a_los_db_pedidos_y_corta(self):
+        x = np.ones((2, 44100), dtype=np.float32)
+        y = estudio._envolvente(x, 44100, None, {"desde_ms": 60, "hasta_ms": 160, "db": -30})
+        assert y[0, int(0.05 * 44100)] == 1.0
+        assert 20 * np.log10(y[0, int(0.159 * 44100)]) == pytest.approx(-30, abs=0.5)
+        assert y.shape[1] == int(0.16 * 44100)
+
+
+class TestLimitadorSinEscalones:
+    def test_true_peak_bajo_el_techo_con_golpes_fuertes(self):
+        t = np.arange(44100 * 6) / 44100
+        # banda ancha como una mezcla: un seno de 50 Hz solo no llega a -8 LUFS ni limitado al
+        # techo (la ponderacion K casi no cuenta los graves): pedirle eso era pedir lo imposible
+        golpe = np.sin(2 * np.pi * 50 * t) * np.exp(-((t % 0.49) * 9)) * 0.9
+        ruido = np.random.default_rng(1).normal(0, 0.12, t.size)
+        x = np.vstack([golpe + ruido, golpe - ruido]).astype(np.float32)
+        out = estudio.masterizar(x, {"bpm": 122, "master": {"lufs": -8.0, "techo_dbtp": -1.0}}, 44100)
+        assert out["info"]["true_peak_dbtp"] <= -0.95
+        assert abs(out["info"]["lufs"] + 8.0) < 0.2

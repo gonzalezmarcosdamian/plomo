@@ -1,0 +1,8 @@
+{
+ "auc_test": 0.9731259968102073,
+ "ventanas": 509,
+ "reales": 300,
+ "semilla": 7,
+ "canal": "mono, pasabajos 15000 Hz x2, rms normalizado",
+ "modelo_clap": "laion/clap-htsat-fused"
+}

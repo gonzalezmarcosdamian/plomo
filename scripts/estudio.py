@@ -41,6 +41,7 @@ def main() -> None:
                     help="camino.en.la.receta=valor_json (se puede repetir)")
     ap.add_argument("--solo", help="pistas separadas por coma")
     ap.add_argument("--patches", metavar="PREFIJO", help="lista los patches de Surge")
+    ap.add_argument("--rerender", help="pistas (coma) que se renderizan de nuevo aunque esten en cache")
     ap.add_argument("--sin-cache", dest="sin_cache", action="store_true",
                     help="renderiza todas las pistas de nuevo (para medir el ruido entre replicas)")
     args = ap.parse_args()
@@ -54,7 +55,8 @@ def main() -> None:
     receta = estudio.aplicar_cambios(json.loads(args.receta.read_text(encoding="utf-8")), args.cambios)
     t = time.time()
     resultado = estudio.render(receta, solo=args.solo.split(",") if args.solo else None,
-                               usar_cache=not args.sin_cache)
+                               usar_cache=not args.sin_cache,
+                               rerender=set(args.rerender.split(",")) if args.rerender else None)
     destino = estudio.guardar(resultado, SALIDA / receta["nombre"], args.etiqueta, receta, args.cambios)
     info = resultado["info"]
     print(f"  {destino.relative_to(RAIZ)}  ({time.time() - t:.0f} s)")

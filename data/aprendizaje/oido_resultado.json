@@ -1,0 +1,136 @@
+[
+ {
+  "nombre": "real drop (Interlocutor 137-152)",
+  "archivo": "postproduction/render/estudio/calco_interlocutor/ref_ventana.wav",
+  "etiqueta": "real",
+  "puntaje": {
+   "humano": 0.4255,
+   "volador": 0.1498,
+   "kick_suave": -0.4003,
+   "breakdown": 0.1805
+  }
+ },
+ {
+  "nombre": "v1 ('parece hecho por humano')",
+  "archivo": "postproduction/render/estudio/calco_interlocutor/v1.wav",
+  "etiqueta": "humano",
+  "puntaje": {
+   "humano": 0.3336,
+   "volador": 0.1685,
+   "kick_suave": -0.1773,
+   "breakdown": 0.1145
+  }
+ },
+ {
+  "nombre": "v0",
+  "archivo": "postproduction/render/estudio/calco_interlocutor/v0.wav",
+  "etiqueta": "previo",
+  "puntaje": {
+   "humano": 0.1785,
+   "volador": 0.0736,
+   "kick_suave": -0.2666,
+   "breakdown": 0.0471
+  }
+ },
+ {
+  "nombre": "septiembre v2 ('ringtone')",
+  "archivo": "postproduction/render/v2_162-177.wav",
+  "etiqueta": "ringtone",
+  "puntaje": {
+   "humano": 0.5218,
+   "volador": 0.0267,
+   "kick_suave": 0.0337,
+   "breakdown": 0.0552
+  }
+ },
+ {
+  "nombre": "septiembre v3 ('horrible')",
+  "archivo": "postproduction/render/v3_159-174.wav",
+  "etiqueta": "horrible",
+  "puntaje": {
+   "humano": 0.1662,
+   "volador": 0.0798,
+   "kick_suave": 0.0278,
+   "breakdown": 0.1751
+  }
+ },
+ {
+  "nombre": "real breakdown 97-112",
+  "archivo": "postproduction/render/estudio/calco_bd/control_real.wav",
+  "etiqueta": "real",
+  "puntaje": {
+   "humano": -0.0293,
+   "volador": 0.1513,
+   "kick_suave": -0.2863,
+   "breakdown": 0.2627
+  }
+ },
+ {
+  "nombre": "real breakdown 113-128",
+  "archivo": "postproduction/render/estudio/calco_bd/ref_ventana.wav",
+  "etiqueta": "real",
+  "puntaje": {
+   "humano": -0.2084,
+   "volador": 0.1679,
+   "kick_suave": -0.2278,
+   "breakdown": 0.3053
+  }
+ },
+ {
+  "nombre": "a1 breakdown ('SUPER mal')",
+  "archivo": "postproduction/render/estudio/calco_bd/bd_a1.wav",
+  "etiqueta": "super mal",
+  "puntaje": {
+   "humano": -0.1755,
+   "volador": 0.2192,
+   "kick_suave": -0.1508,
+   "breakdown": 0.448
+  }
+ },
+ {
+  "nombre": "a2b breakdown (+2/10)",
+  "archivo": "postproduction/render/estudio/calco_bd/bd_a2b.wav",
+  "etiqueta": "+2/10",
+  "puntaje": {
+   "humano": -0.1295,
+   "volador": 0.1486,
+   "kick_suave": -0.1982,
+   "breakdown": 0.3501
+  }
+ },
+ {
+  "nombre": "Tunnel (real, hold-out)",
+  "archivo": "C:/Users/gonza/Documents/Music/Biblioteca\\2026-06\\Sahar Z & Guy Mantzur - The Greenwich Tunnel [Lost & Found].mp3",
+  "desde": 388,
+  "dur": 31.5,
+  "etiqueta": "real",
+  "puntaje": {
+   "humano": 0.0868,
+   "volador": 0.2338,
+   "kick_suave": -0.1647,
+   "breakdown": 0.2257
+  }
+ },
+ {
+  "nombre": "bateria ref_ventana (stem)",
+  "archivo": "postproduction/stems/htdemucs\\ref_ventana_0_35_1795886824_s0\\drums.wav",
+  "etiqueta": "real",
+  "puntaje": {
+   "humano": 0.0415,
+   "volador": -0.0023,
+   "kick_suave": -0.0513,
+   "breakdown": -0.0519
+  }
+ },
+ {
+  "nombre": "bateria v1 (stem)",
+  "archivo": "postproduction/stems/htdemucs\\v1_0_35_1795885388_s0\\drums.wav",
+  "etiqueta": "kick brusco",
+  "puntaje": {
+   "humano": 0.3571,
+   "volador": 0.2192,
+   "kick_suave": -0.1192,
+   "breakdown": 0.1806
+  }
+ }
+]

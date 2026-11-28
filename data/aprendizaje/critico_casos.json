@@ -1,0 +1,76 @@
+[
+ {
+  "nombre": "real drop (Interlocutor 137-152)",
+  "archivo": "postproduction/render/estudio/calco_interlocutor/ref_ventana.wav",
+  "etiqueta": "real",
+  "p_real": 0.207
+ },
+ {
+  "nombre": "v1 ('parece hecho por humano')",
+  "archivo": "postproduction/render/estudio/calco_interlocutor/v1.wav",
+  "etiqueta": "humano",
+  "p_real": 0.199
+ },
+ {
+  "nombre": "v0",
+  "archivo": "postproduction/render/estudio/calco_interlocutor/v0.wav",
+  "etiqueta": "previo",
+  "p_real": 0.055
+ },
+ {
+  "nombre": "septiembre v2 ('ringtone')",
+  "archivo": "postproduction/render/v2_162-177.wav",
+  "etiqueta": "ringtone",
+  "p_real": 0.186
+ },
+ {
+  "nombre": "septiembre v3 ('horrible')",
+  "archivo": "postproduction/render/v3_159-174.wav",
+  "etiqueta": "horrible",
+  "p_real": 0.366
+ },
+ {
+  "nombre": "real breakdown 97-112",
+  "archivo": "postproduction/render/estudio/calco_bd/control_real.wav",
+  "etiqueta": "real",
+  "p_real": 0.714
+ },
+ {
+  "nombre": "real breakdown 113-128",
+  "archivo": "postproduction/render/estudio/calco_bd/ref_ventana.wav",
+  "etiqueta": "real",
+  "p_real": 0.855
+ },
+ {
+  "nombre": "a1 breakdown ('SUPER mal')",
+  "archivo": "postproduction/render/estudio/calco_bd/bd_a1.wav",
+  "etiqueta": "super mal",
+  "p_real": 0.43
+ },
+ {
+  "nombre": "a2b breakdown (+2/10)",
+  "archivo": "postproduction/render/estudio/calco_bd/bd_a2b.wav",
+  "etiqueta": "+2/10",
+  "p_real": 0.393
+ },
+ {
+  "nombre": "Tunnel (real, hold-out)",
+  "archivo": "C:/Users/gonza/Documents/Music/Biblioteca\\2026-06\\Sahar Z & Guy Mantzur - The Greenwich Tunnel [Lost & Found].mp3",
+  "desde": 388,
+  "dur": 31.5,
+  "etiqueta": "real",
+  "p_real": 0.819
+ },
+ {
+  "nombre": "bateria ref_ventana (stem)",
+  "archivo": "postproduction/stems/htdemucs\\ref_ventana_0_35_1795886824_s0\\drums.wav",
+  "etiqueta": "real",
+  "p_real": 0.494
+ },
+ {
+  "nombre": "bateria v1 (stem)",
+  "archivo": "postproduction/stems/htdemucs\\v1_0_35_1795885388_s0\\drums.wav",
+  "etiqueta": "kick brusco",
+  "p_real": 0.202
+ }
+]

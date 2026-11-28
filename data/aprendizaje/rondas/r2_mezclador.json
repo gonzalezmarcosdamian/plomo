@@ -1,0 +1,154 @@
+{
+ "ronda": "r2",
+ "agente": "mezclador",
+ "modelo": "opus",
+ "costo": {
+  "tokens": 145000,
+  "herramientas": 27,
+  "minutos": 26,
+  "estimado": true
+ },
+ "presupuesto": {
+  "tokens": 150000,
+  "minutos": 30,
+  "corte_aplicado": true,
+  "por_que": "Corte por presupuesto, no por el criterio de dos ramas sin mejora: la b mejoro (E030). Quedaba presupuesto para la rama c o para el render del arreglo, y fue para el arreglo."
+ },
+ "fase0": {
+  "ruido_distancia": 0.0,
+  "dims_no_legibles": [
+   "bajo ataques", "bajo suena", "balance tonal (media |dB|)", "centroide melodico", "cola melodico",
+   "cresta espectral melodico", "melodia ataques", "nivel melod vs bat", "sidechain bajo",
+   "sidechain melodico", "variacion entre compases"
+  ],
+  "como_lo_use_distinto": "El 0.142 de la fase 0 no aplica a mis ramas, pero el cero tampoco es contra v1.wav. El cache tiene un bajo y un pad DISTINTOS de los de v1.wav: las entradas se escribieron 14:31-14:33, despues de v1 (14:03). Comparando por bus, diferencia/senal da -0.7 dB en bajo y +2.4 dB en melodico, contra v1 y contra sus cuatro replicas. Por eso use de base r2_mezclador_0: la receta v1 identica, renderizada desde el mismo cache (distancia 1.119, contra 1.041 de v1.wav). Las ramas a y b difieren de ella solo en buses, y aprender cerrar las juzgo con 'ninguna pista re-renderizada' (ruido 0). Verifique el md5 del cache de bajo y pad al principio y al final: no cambio."
+ },
+ "ramas": [
+  {
+   "rama": "r2_mezclador_a",
+   "experimento": "E029",
+   "base": "r2_mezclador_0",
+   "metodo": "analisis-por-sintesis",
+   "hipotesis": "El PLR de la mezcla (13.9 dB a -9 LUFS) viene de que faltan 4-5 dB de medios sostenidos (157-198 Hz en el bajo, 400 y 1260 Hz en lo melodico). EQ de bus en esas bandas suma sonoridad sin sumar picos, y la bateria conserva mas cresta despues del master.",
+   "cambio": "buses.bajo.cadena=[PeakFilter 180 Hz +4 dB q0.8]; buses.melodico.cadena=[PeakFilter 1260 Hz +5 dB q1.0, PeakFilter 400 Hz +3 dB q1.0]",
+   "predice": ["cresta bateria:+:8.9", "centroide bajo:+:175", "nivel bajo vs bat:~"],
+   "refuta_si": "cresta bateria < 8.6 o centroide bajo no sube de 170",
+   "distancia": {"base": 1.119, "rama": 1.167, "ruido": 0.0},
+   "aciertos": "0/3",
+   "rompio_de_paso": [
+    {"dimension": "nivel melod vs bat", "de": -18.72, "a": -14.12},
+    {"dimension": "nivel bajo vs bat", "de": -6.01, "a": -6.73},
+    {"dimension": "centroide melodico", "de": 1895.6, "a": 1684.7}
+   ],
+   "nota": "El limitador quedo igual (umbral -5.54 -> -5.49) y la cresta de bateria tambien (8.26 -> 8.24): el proxy offline daba +0.7 y Demucs no lo vio. El balance tonal si bajo (1.73 -> 1.49), pero es ruidoso y no lo predije. El EQ melodico le subio 4.6 dB a lo melodico en Demucs, y el 400 Hz oscurecio el centroide melodico en vez de abrirlo.",
+   "veredicto": "no combinar"
+  },
+  {
+   "rama": "r2_mezclador_b",
+   "experimento": "E030",
+   "base": "r2_mezclador_0",
+   "metodo": "ablacion",
+   "hipotesis": "El bajo esta 1.8 dB abajo del real respecto de la bateria (-6.0 contra -4.2). Subir el bus del bajo 1.8 dB lo acerca casi entero. Como esta sidechaineado al kick, suma sonoridad entre golpes, pero sus propios picos suben y la cresta del bajo despues del master baja.",
+   "cambio": "buses.bajo.ganancia_db=1.8 (nada mas)",
+   "predice": ["nivel bajo vs bat:+:-5.2", "cresta bajo:-:12.2"],
+   "refuta_si": "nivel bajo vs bat sube menos de 0.5 dB (queda bajo -5.5)",
+   "distancia": {"base": 1.119, "rama": 1.108, "ruido": 0.0},
+   "aciertos": "2/2",
+   "rompio_de_paso": [
+    {"dimension": "cresta bajo (ya estaba fuera, el costo predicho)", "de": 12.36, "a": 11.44},
+    {"dimension": "balance tonal (media |dB|) (ruidosa)", "de": 1.73, "a": 1.77}
+   ],
+   "de_paso_mejoro": [
+    {"dimension": "cresta bateria", "de": 8.26, "a": 8.54},
+    {"dimension": "nivel bajo vs bat", "de": -6.01, "a": -4.98}
+   ],
+   "limitador": {"umbral_base": -5.54, "umbral_rama": -5.70, "lufs": -9.0, "true_peak_dbtp": -1.02},
+   "veredicto": "combinar"
+  }
+ ],
+ "para_combinar": {
+  "archivo": "data/estudio/ramas/r2_mezclador_b.json",
+  "pistas": [],
+  "buses": {"bajo": {"ganancia_db": 1.8}},
+  "nota": "Solo buses.bajo.ganancia_db=1.8. Retornos y master quedan como en v1. El bus de bateria sigue con su Compressor -12/2.5/10/120."
+ },
+ "arreglo": {
+  "archivo": "data/estudio/ramas/r2_mezclador_arreglo.json",
+  "render": "postproduction/render/estudio/arreglo_calco_v2/a2_mezcla.json",
+  "a2": {"umbral_limitador_db": -5.53, "lufs": -9.0, "true_peak_dbtp": -1.06, "cambio_db_bajo_la_senal": -10.8, "pico_antes_del_master_db": -0.05},
+  "a2_mezcla": {"umbral_limitador_db": -5.63, "lufs": -9.0, "true_peak_dbtp": -1.05, "cambio_db_bajo_la_senal": -10.9, "pico_antes_del_master_db": 0.82},
+  "lectura": "Como en el loop, el bajo +1.8 dB hace trabajar al limitador 0.1 dB mas. No lo medi con comparar_calco (C014)."
+ },
+ "aprendido": "Subir 1.8 dB el bus del bajo lo pone contra la bateria como en el real (-6.0 a -5.0, el real -4.2) y baja la distancia de 1.119 a 1.108. Lo que la mezcla no puede es aliviar el limitador: el del motor es un compresor 4:1 fijo mas un brickwall, y a -9 LUFS trabaja unos 4 dB siempre (umbral -5.5), con clip, glue o EQ.",
+ "siguiente": "1) Cambiar el limitador de masterizar por un brickwall de verdad, sin la etapa 4:1, y recien ahi probar glue/clip de bateria. Con solo brickwall el banco da 6.9 dB de recorte de picos y el proxy de cresta bateria baja (11.27 -> 10.46). O sea que el PLR de 13.9 dB no lo resuelve el master: lo resuelve un bajo que suene mas tiempo (56% contra 96% del real), que es del agente bajo. 2) Rama c no corrida: EQ de bus solo en el bajo (en a subio el centroide bajo de 165 a 174 junto con el EQ melodico), si el agente bajo no la cubre desde la pista.",
+ "defectos_de_instrumento": [
+  {
+   "archivo": "src/plomo/mezcla_motor.py (masterizar)",
+   "que": "El Limiter de pedalboard (JUCE) tiene una primera etapa FIJA, un compresor 4:1 sobre -10 dBFS (2 ms / 200 ms), antes del brickwall en el umbral y de +(3.75 - umbral) dB de ganancia. masterizar normaliza a la LUFS objetivo ANTES de limitar, asi que a -9 LUFS esa etapa comprime la mezcla entera unos 4 dB, haga lo que haga la mezcla. No es solo un limitador de picos.",
+   "evidencia": "Senoidal a 200 Hz con umbral 0: -30 dBrms gana +3.75; -10 dBrms +1.71; -6 dBrms -1.29; -3 dBrms -3.54. En el banco, con umbral minimo por biseccion, el control da reduccion de pico 4.18 dB y rango 7.96 dB. Un clip en el master a -4.5 dBFS (PLR true peak 13.94 -> 11.88) deja el umbral en -5.53, y un clip de 6 dB en el bus de bateria (PLR 12.32) lo deja en -5.73: bajar los picos no alivia al limitador.",
+   "afecta_a": ["cresta bateria", "cresta bajo", "sidechain bajo", "sidechain melodico", "todo render del estudio a -9 LUFS", "masters de sets si se llevan a mas de -12 LUFS"]
+  },
+  {
+   "archivo": "postproduction/render/estudio/calco_interlocutor/v1.wav + scripts/calibrar.py (--por-pista)",
+   "que": "La base v1.wav no se reproduce desde el cache de pistas: el cache de bajo y pad se escribio despues de v1, con otro render de Surge. Una rama que 'sale del cache' difiere de v1.wav tambien en el bajo y el pad. Ademas calibrar --por-pista compara replicas (con el resto desde el cache) contra v1.wav, asi que el ruido 'del pad' incluye la diferencia del bajo y viceversa. Y v1.json no tiene pistas_hash: una rama cerrada contra v1 cae al ruido completo de ruido.json.",
+   "evidencia": "diff_stems.py: bajo -0.7 dB y melodico +2.4 dB de diferencia/senal contra v1, v1_rep2..5; bateria y fx -200 dB. Render de v1 desde el cache: umbral -5.54 contra -5.39 de v1.json; distancia 1.119 contra 1.041.",
+   "afecta_a": ["toda rama de la ronda 2 cerrada con --base v1", "ruido_por_pista.json"]
+  },
+  {
+   "archivo": "scripts/estudio.py",
+   "que": "Con master.omitir=true el print final pide info['umbral_limitador_db'] y corta con KeyError (el wav y el json ya se guardaron).",
+   "evidencia": "El mismo KeyError aparecio en mi banco al leer el info de un render con omitir.",
+   "afecta_a": ["cualquier master propio por omitir+cadena"]
+  }
+ ],
+ "choques": [
+  {
+   "con": "bajo",
+   "capa": "cresta bajo",
+   "propuesta": "E030 sube el bus del bajo 1.8 dB y la cresta del bajo baja de 12.36 a 11.44 (el real 15.06). Si el agente bajo sube la cresta desde la pista, que lo mida con el bus en +1.8, o que el nivel lo suba el desde la pista y esta rama no se combine."
+  },
+  {
+   "con": "musico",
+   "capa": "nivel melod vs bat / centroide melodico",
+   "propuesta": "No tocar EQ de bus melodico mientras el musico cambie la capa: +5 dB en 1260 y +3 en 400 subieron lo melodico 4.6 dB en Demucs (E029)."
+  }
+ ],
+ "herramientas_propias_en_scratch": [
+  {
+   "ruta": "C:/Users/gonza/AppData/Local/Temp/claude/c932354beadad7ac/179a116a-387e-44bf-bf9c-4d000f920ae9/scratchpad/mezclador/banco.py",
+   "que_mide": "Render desde el cache, sin Demucs (5 s). Da umbral minimo del limitador por biseccion, PLR en true peak de la entrada al master, reduccion de ganancia real, y proxies de cresta y nivel por bus despues del master.",
+   "comun_equivalente": "ninguna",
+   "que_le_falto_a_la_comun": "Ninguna comun mide cuanto trabaja el limitador: el umbral del motor no es reduccion de ganancia. El proxy de cresta bateria NO predijo a Demucs (+0.7 en el banco, -0.02 en la medida de E029)."
+  },
+  {
+   "ruta": "C:/Users/gonza/AppData/Local/Temp/claude/c932354beadad7ac/179a116a-387e-44bf-bf9c-4d000f920ae9/scratchpad/mezclador/disenar.py",
+   "que_mide": "Arma un master propio (omitir + Gain, Limiter como brickwall con la entrada bajo -10 dBFS, Gain) a la LUFS y el techo pedidos, y lo verifica con el motor.",
+   "comun_equivalente": "ninguna",
+   "que_le_falto_a_la_comun": "masterizar no tiene modo brickwall sin la etapa 4:1"
+  },
+  {
+   "ruta": "C:/Users/gonza/AppData/Local/Temp/claude/c932354beadad7ac/179a116a-387e-44bf-bf9c-4d000f920ae9/scratchpad/mezclador/tonal.py",
+   "que_mide": "Balance tonal por tercio contra ref_ventana.wav, sin Demucs (la misma funcion de comparar_calco)",
+   "comun_equivalente": "inventario.py",
+   "que_le_falto_a_la_comun": "Iterar EQ de bus en segundos, antes de gastar un Demucs."
+  },
+  {
+   "ruta": "C:/Users/gonza/AppData/Local/Temp/claude/c932354beadad7ac/179a116a-387e-44bf-bf9c-4d000f920ae9/scratchpad/mezclador/diff_stems.py",
+   "que_mide": "Diferencia por bus entre un render desde el cache y los stems de una etiqueta guardada",
+   "comun_equivalente": "ninguna",
+   "que_le_falto_a_la_comun": "Verificar que la base comparte pistas con el cache antes de declarar ruido cero."
+  }
+ ],
+ "falto_en_mi_definicion": [
+  {
+   "seccion": "En el estudio -> Tus dimensiones",
+   "que_dice": "cresta bateria (la mueve el limitador)",
+   "que_mediste": "La mueve el limitador, pero desde la mezcla no se alivia: es un compresor 4:1 fijo a -10 dBFS sobre una mezcla normalizada a -9 LUFS. Ni clip en bateria, ni clip en master, ni glue, ni EQ bajaron el umbral de -5.5. Lo que si movio la cresta bateria fue el balance (bajo +1.8: 8.26 -> 8.54)."
+  }
+ ],
+ "falto_en_el_brief": [
+  "'Tus ramas no re-renderizan ninguna pista, su ruido es cero' vale solo contra una base renderizada desde el mismo cache. v1.wav no lo es: hizo falta r2_mezclador_0 (1.119, no 1.041).",
+  "'El limitador trabaja ~5.5 dB' es el umbral del motor, no la reduccion. La reduccion real es ~4.2 dB, y la mayor parte la hace la etapa 4:1 de JUCE, no el brickwall.",
+  "Bajar el limitador a 1-2 dB con glue y clip no se puede probar sin tocar masterizar (archivo con dueño), o sin un master por omitir con LUFS a mano."
+ ]
+}

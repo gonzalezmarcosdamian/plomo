@@ -163,5 +163,50 @@
    "E001 (productor r1): el piso de agudo de v0 queda abajo del real y la textura lo sube"
   ],
   "en_contra": []
+ },
+ {
+  "id": "C014",
+  "fecha": "2026-11-28",
+  "enunciado": "La vara del drop (comparar_calco) no mide breakdowns: el breakdown real contra sus propios compases 97-112 da 1.95, el que el DJ llamo SUPER mal 2.01 y el calcado 2.34. Para secciones sin bateria el juez es el DJ hasta que haya una vara de forma validada",
+  "refuta_si": "una vara nueva separa el breakdown malo de a1 del real mas que el control (real contra real)",
+  "alcance": "oficio",
+  "a_favor": [
+   "calco_bd: control_real 1.952, bd_a1 2.012, bd_a2 2.340 (instrumento de la ronda 2)"
+  ],
+  "en_contra": []
+ },
+ {
+  "id": "C015",
+  "fecha": "2026-11-28",
+  "enunciado": "Un breakdown calcado del inventario del real (que entra, que sale y cuando) gusta mas que uno inventado: el DJ le dio +2 de 10 al de a2b sobre el de a1",
+  "refuta_si": "un breakdown calcado con fidelidad de forma alta (correlacion > 0.8) gusta igual o menos que uno inventado",
+  "alcance": "oficio",
+  "a_favor": [
+   "escucha 2026-11-28: a2b breakdown +2/10 sobre a1 ('me gusto mas... mejoro 2 puntos de 10')",
+   "E027"
+  ],
+  "en_contra": []
+ },
+ {
+  "id": "C016",
+  "fecha": "2026-11-28",
+  "enunciado": "CLAP zero-shot (frases) no es un oido para este DJ: ordena 3 de 7 de sus juicios; le parece mas humano el ringtone de septiembre que la v1 y mejor el breakdown 'SUPER mal' que el +2/10",
+  "refuta_si": "con otras frases o otro checkpoint ordena 6 de 7",
+  "alcance": "oficio",
+  "a_favor": [],
+  "en_contra": [
+   "E028"
+  ]
+ },
+ {
+  "id": "C017",
+  "fecha": "2026-11-28",
+  "enunciado": "Un critico real-contra-propio sobre CLAP separa temas reales de nuestros renders (AUC 0.97 por archivo) pero aprende el CONTENIDO: el drop real de Interlocutor saca P(real) 0.21 porque todos los negativos son calcos de ese drop. Para que sea un oido hacen falta negativos de contenido variado y positivos del mismo contenido",
+  "refuta_si": "con negativos de contenido variado sigue sin ordenar los juicios del DJ",
+  "alcance": "oficio",
+  "a_favor": [],
+  "en_contra": [
+   "E031"
+  ]
  }
 ]

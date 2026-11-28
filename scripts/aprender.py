@@ -110,10 +110,32 @@ def _medida(receta: str, etiqueta: str) -> dict:
     return valores
 
 
+def _ruido_por_pista(receta: str) -> dict:
+    ruta = RENDERS / receta / "ruido_por_pista.json"
+    return json.loads(ruta.read_text(encoding="utf-8")) if ruta.exists() else {}
+
+
 def _ruido(receta: str) -> dict:
     """Rango entre replicas de la base, por dimension (`comparar_calco --replicas`)."""
     ruta = RENDERS / receta / "ruido.json"
     return json.loads(ruta.read_text(encoding="utf-8"))["dimensiones"] if ruta.exists() else {}
+
+
+def _ruido_de_rama(por_pista: dict, cambiadas: set[str]) -> dict:
+    """El ruido con que se juzga una rama: el peor de las pistas que re-renderizo. Una rama
+    que no cambio ninguna pista (buses, returns, master) sale del cache y no tiene ruido de
+    render (Demucs es determinista desde --shifts 0)."""
+    fuera: dict[str, dict] = {}
+    for pista in cambiadas & set(por_pista):
+        for dim, v in por_pista[pista].items():
+            if v["rango"] > fuera.get(dim, {}).get("rango", -1):
+                fuera[dim] = {"rango": v["rango"]}
+    return fuera
+
+
+def _hashes(receta: str, etiqueta: str) -> dict:
+    ruta = RENDERS / receta / f"{etiqueta}.json"
+    return json.loads(ruta.read_text(encoding="utf-8")).get("pistas_hash", {}) if ruta.exists() else {}
 
 
 def _instrumento_de(receta: str, etiqueta: str) -> str | None:
@@ -169,10 +191,16 @@ def cerrar(a: argparse.Namespace) -> None:
     e = next((x for x in exps if x["id"] == a.id), None)
     if e is None:
         raise SystemExit(f"no hay experimento {a.id}")
-    if e.get("objeto", "musica") == "musica":
+    if e.get("objeto", "musica") == "musica" and not a.observado:
         base, rama = _medida(e["receta"], e["base"]), _medida(e["receta"], e["rama"])
         ruido = _ruido(e["receta"])
-        if not ruido and not a.sin_ruido:
+        por_pista = _ruido_por_pista(e["receta"])
+        hb, hr = _hashes(e["receta"], e["base"]), _hashes(e["receta"], e["rama"])
+        if por_pista and hb and hr:
+            cambiadas = {k for k in hb.keys() | hr.keys() if hb.get(k) != hr.get(k)}
+            ruido = _ruido_de_rama(por_pista, cambiadas)
+            e["ruido_de"] = sorted(cambiadas & set(por_pista)) or "ninguna pista re-renderizada"
+        elif not ruido and not a.sin_ruido:
             raise SystemExit("falta ruido.json: correr scripts/calibrar.py antes de cerrar (fase 0). "
                              "Con --sin-ruido se cierra igual, y el cierre queda marcado.")
         vb, vr = _instrumento_de(e["receta"], e["base"]), _instrumento_de(e["receta"], e["rama"])

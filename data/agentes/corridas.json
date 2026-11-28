@@ -185,5 +185,32 @@
    "scratchpad/aprendizaje/diff.py (que pistas cambia cada rama contra v0; combinar.py lo hace por dentro pero no lo imprime sin combinar)"
   ],
   "nota": "cifras de la notificacion; el agente se habia estimado ~115k (se subestimo 55%)"
+ },
+ {
+  "fecha": "2026-11-28",
+  "ronda": "eval a2b",
+  "agente": "hernan",
+  "tokens": 96938,
+  "herramientas": 21,
+  "minutos": 10.4,
+  "aporte": "brusco = ataque instantaneo (2.5 dB del pico a los 2 ms, pico a 11 ms; Hernan 30-37 ms) + cola de sub 250 ms (Hernan 121-147) + a pleno desde el compas 0; volador: intro sin paciencia, breakdown poco hondo, poco aire"
+ },
+ {
+  "fecha": "2026-11-28",
+  "ronda": "eval a2b",
+  "agente": "digweed",
+  "tokens": 130811,
+  "herramientas": 33,
+  "minutos": 11.2,
+  "aporte": "intro 0.90 del pico contra 0.42-0.46 del real; breakdown -2.4 dB contra -7.1; kick +8.3 dB sobre el bajo contra +3.9; bombeo 9.9 contra 4.7; hats cortados de golpe"
+ },
+ {
+  "fecha": "2026-11-28",
+  "ronda": "estudio r2",
+  "agente": "mezclador",
+  "tokens": 168464,
+  "herramientas": 41,
+  "minutos": 19.8,
+  "aporte": "el limitador de pedalboard trae un compresor 4:1 fijo sobre -10 dBFS: comprime ~4 dB siempre; bus bajo +1.8 dB (1.119 -> 1.108, ruido 0)"
  }
 ]

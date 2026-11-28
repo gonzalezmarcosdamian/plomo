@@ -9,6 +9,43 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-11-28 (2) — de un loop a una maqueta: arreglo, breakdown calcado, voces, el kick y el oido
+
+**La maqueta.** `scripts/arreglo.py` separa el loop (lo que mejoran las rondas) de la forma (un JSON de
+secciones); `preparar_voces.py` corta frases de la Core Library y las lleva a Re sin cambiar el largo.
+- **a1** (3:25, forma comprimida de Interlocutor, breakdown INVENTADO: coro en quintas, pad golpeado, riser).
+  DJ: *"todos los brekdown y cuando sacas el groove de la bateria, estan SUPER Mal, el groove o el ritmo base
+  no esta mal, esta bien"*.
+- **a2/a2b** (4:12): breakdown CALCADO del inventario de los 40 compases reales (drone de Re que se abre,
+  bateria que se apaga en 9 compases, bajo en bloques, voces cantadas cada 8, redoble, agujero, entrada en el
+  tiempo 3). Fidelidad de forma (E027): bajo 0.49 -> 0.90, bateria 0.43 -> 0.69. DJ: *"me gusto mas este break
+  down pero le falta, mejoro 2 puntos de 10"*, y *"el kick es muy brusco, necesito mas volador"*.
+- **a3** (5:30): lo que midieron `hernan` y `digweed` sobre a2b (kick con pico a 11 ms contra 30-37 de los
+  temas de Hernan y cola de sub de 250 ms contra 120-150; intro al 90% del pico contra 42%; breakdown 2.4 dB
+  abajo del drop contra 7.1) y el `mezclador` (bus de bajo +1.8 dB). Kick con envolvente (ataque 28 ms, cola
+  170 ms), sidechain del bajo 14 -> 7 dB, pad que bombea y con espacio, intro de 32 sin bajo con filtros que
+  abren, breakdown mas hondo y ancho, salida de 32.
+
+**La vara.** La del drop NO mide breakdowns (C014): el real contra si mismo 1.95, el breakdown "SUPER mal" 2.01.
+Ruido por pista (`calibrar.py --por-pista`): bajo 0.125, pad 0.098; una rama que no re-renderiza pistas (mezcla)
+tiene ruido 0. La fase 0 de la ronda 2 freno el reparto (ruido 0.142 por el pad Melon): el instrumento hizo
+lo que tenia que hacer.
+
+**El master.** El `mezclador` encontro que el `Limiter` de pedalboard trae un compresor 4:1 fijo sobre -10
+dBFS: comprimia ~4 dB todo, siempre. El estudio tiene limitador propio (true peak por sobremuestreo, ganancia
+en rampa, LUFS por biseccion, release 25 ms + glue 2:1 en el master). a3: -9.0 LUFS, -1.15 dBTP; el mix
+pre-master tiene 16 dB de pico a volumen y sale con 7.9: ~8 dB de limitacion (las metricas de "umbral" que
+imprimia daban 17 y 30 y estaban mal). Falta un clip suave en el bus de bateria.
+
+**El oido** ("como podemos hacer para que puedas escuchar?", "agota la instancia"). CLAP por frases: el modelo
+musical (`larger_clap_music`) esta degenerado en transformers 4.57 (todas las frases dan el mismo vector); el
+general ordena 3 de 7 juicios del DJ (E028, C016). Un critico real-contra-propio sobre CLAP: AUC 0.97 por
+archivo, pero aprendio el contenido (el drop real de Interlocutor saca P(real) 0.21 porque todos los negativos
+son calcos de ese drop) y falla 2 de 3 ordenes del DJ (E031, C017). Ninguno es un oido todavia; lo que falta
+es claro: negativos de contenido variado y mas juicios del DJ con numero.
+
+---
+
 ## 2026-11-28 — el estudio sin Live, el calco de Interlocutor y los agentes de aprendizaje y arquitecto
 
 Pedido: *"hace un agente de aprendizaje e itera con todos los agentes, al agente productor, necesito hacer

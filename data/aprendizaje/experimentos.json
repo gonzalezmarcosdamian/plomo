@@ -1228,5 +1228,261 @@
    "fuente": "scratchpad/aprendizaje/comparar_v1_final.txt (comparar_calco v0 v1_armc_sinperc v1)"
   },
   "cerrado": "2026-11-28"
+ },
+ {
+  "id": "E027",
+  "fecha": "2026-11-28",
+  "hora": "2026-11-28T14:32:35",
+  "agente": "aprendizaje",
+  "objeto": "musica",
+  "sobre": "arreglo_calco_v2",
+  "receta": "arreglo_calco_v2",
+  "base": "a2",
+  "rama": "a2b",
+  "metodo": "analisis-por-sintesis",
+  "hipotesis": "El calco del breakdown sigue al real si el bajo se apaga en los primeros 9 compases (-13 dB) y la bateria deja un resto que se va hasta el compas 17, como en el inventario",
+  "cambio": "bajo_sale (rango 0-36, -14 dB) y bateria con fade a -45 hasta el compas 16 en vez de cortar en el 8",
+  "prediccion": [
+   {
+    "dimension": "correlacion bateria",
+    "direccion": "+",
+    "umbral": 0.75
+   },
+   {
+    "dimension": "correlacion bajo",
+    "direccion": "+",
+    "umbral": 0.75
+   },
+   {
+    "dimension": "desvio bateria dB",
+    "direccion": "-",
+    "umbral": 15.0
+   }
+  ],
+  "refuta_si": "alguna correlacion queda abajo de 0.75 o el desvio de bateria arriba de 15 dB",
+  "estado": "mixta",
+  "resultado": {
+   "predicciones": [
+    "correlacion bateria: 0.43 -> 0.69 (falla)",
+    "correlacion bajo: 0.49 -> 0.9 (acierta)",
+    "desvio bateria dB: 25.8 -> 18.6 (falla)"
+   ],
+   "distancia": null,
+   "laterales": [],
+   "fuente": "scripts/fidelidad_forma.py, breakdown de a2 y a2b contra los stems del real (compases 97-136)"
+  },
+  "cerrado": "2026-11-28"
+ },
+ {
+  "id": "E028",
+  "fecha": "2026-11-28",
+  "hora": "2026-11-28T14:41:25",
+  "agente": "orquestador",
+  "objeto": "algoritmo",
+  "sobre": "oido.py",
+  "receta": null,
+  "base": "sin-oido",
+  "rama": "clap",
+  "metodo": "falsacion",
+  "hipotesis": "CLAP (larger_clap_music) ordena los juicios del DJ: real > v1 > v0 y v1 > los renders de septiembre en 'humano'; real > a2b > a1 en 'breakdown'; la bateria real mas suave que la nuestra; el breakdown real mas volador que el de a1",
+  "cambio": "scripts/oido.py con 4 ejes de frases",
+  "prediccion": [
+   {
+    "dimension": "humano real-v1",
+    "direccion": "+",
+    "umbral": 0.0
+   },
+   {
+    "dimension": "humano v1-v0",
+    "direccion": "+",
+    "umbral": 0.0
+   },
+   {
+    "dimension": "humano v1-ringtone",
+    "direccion": "+",
+    "umbral": 0.0
+   },
+   {
+    "dimension": "breakdown real-a2b",
+    "direccion": "+",
+    "umbral": 0.0
+   },
+   {
+    "dimension": "breakdown a2b-a1",
+    "direccion": "+",
+    "umbral": 0.0
+   },
+   {
+    "dimension": "kick_suave real-v1",
+    "direccion": "+",
+    "umbral": 0.0
+   },
+   {
+    "dimension": "volador realbd-a1bd",
+    "direccion": "+",
+    "umbral": 0.0
+   }
+  ],
+  "refuta_si": "acierta menos de 6 de 7 ordenes: entonces no es un oido, no se usa",
+  "estado": "mixta",
+  "resultado": {
+   "predicciones": [
+    "humano real-v1: 0 -> 0.0919 (acierta)",
+    "humano v1-v0: 0 -> 0.155 (acierta)",
+    "humano v1-ringtone: 0 -> -0.188 (falla)",
+    "breakdown real-a2b: 0 -> -0.0448 (falla)",
+    "breakdown a2b-a1: 0 -> -0.0979 (falla)",
+    "kick_suave real-v1: 0 -> 0.0679 (acierta)",
+    "volador realbd-a1bd: 0 -> -0.0513 (falla)"
+   ],
+   "distancia": null,
+   "laterales": [],
+   "fuente": "data/aprendizaje/oido_resultado.json (laion/clap-htsat-fused; larger_clap_music degenerado)"
+  },
+  "cerrado": "2026-11-28"
+ },
+ {
+  "id": "E029",
+  "fecha": "2026-11-28",
+  "hora": "2026-11-28T14:44:09",
+  "agente": "mezclador",
+  "objeto": "musica",
+  "sobre": "calco_interlocutor",
+  "receta": "calco_interlocutor",
+  "base": "r2_mezclador_0",
+  "rama": "r2_mezclador_a",
+  "metodo": "analisis-por-sintesis",
+  "hipotesis": "El limitador no aplasta por si mismo: a -9 LUFS la mezcla tiene PLR 13.9 dB porque le faltan 4-5 dB de medios sostenidos (157-198 Hz en el bajo, 400 y 1260 Hz en lo melodico). EQ de bus en esas bandas suma sonoridad sin sumar picos: la bateria queda con mas cresta despues del master y el bajo se aclara",
+  "cambio": "buses.bajo.cadena=[PeakFilter 180 Hz +4 dB q0.8]; buses.melodico.cadena=[PeakFilter 1260 Hz +5 dB q1.0, PeakFilter 400 Hz +3 dB q1.0]; base = r2_mezclador_0 (v1 renderizada desde el cache, mismas pistas)",
+  "prediccion": [
+   {
+    "dimension": "cresta bateria",
+    "direccion": "+",
+    "umbral": 8.9
+   },
+   {
+    "dimension": "centroide bajo",
+    "direccion": "+",
+    "umbral": 175.0
+   },
+   {
+    "dimension": "nivel bajo vs bat",
+    "direccion": "~"
+   }
+  ],
+  "refuta_si": "cresta bateria < 8.6 o centroide bajo no sube de 170",
+  "estado": "refutada",
+  "ruido_de": "ninguna pista re-renderizada",
+  "instrumento": "e5c04ae60488",
+  "resultado": {
+   "predicciones": [
+    "cresta bateria: 8.26 -> 8.24 (falla)",
+    "centroide bajo: 165 -> 174 (falla)",
+    "nivel bajo vs bat: -6.01 -> -6.73 (se movio; ruido 0)"
+   ],
+   "distancia": [
+    1.119,
+    1.167
+   ],
+   "laterales": [
+    "nivel bajo vs bat -0.9 -> -1.3",
+    "nivel melod vs bat +0.8 -> +3.1"
+   ],
+   "fuente": ""
+  },
+  "cerrado": "2026-11-28"
+ },
+ {
+  "id": "E030",
+  "fecha": "2026-11-28",
+  "hora": "2026-11-28T14:46:59",
+  "agente": "mezclador",
+  "objeto": "musica",
+  "sobre": "calco_interlocutor",
+  "receta": "calco_interlocutor",
+  "base": "r2_mezclador_0",
+  "rama": "r2_mezclador_b",
+  "metodo": "ablacion",
+  "hipotesis": "El bajo esta 1.8 dB abajo del real respecto de la bateria (-6.0 contra -4.2). Subir el bus del bajo 1.8 dB lo acerca casi entero; como el bajo esta sidechaineado al kick suma sonoridad entre golpes, pero sus propios picos suben y la cresta del bajo despues del master baja",
+  "cambio": "buses.bajo.ganancia_db=1.8 (nada mas; base r2_mezclador_0)",
+  "prediccion": [
+   {
+    "dimension": "nivel bajo vs bat",
+    "direccion": "+",
+    "umbral": -5.2
+   },
+   {
+    "dimension": "cresta bajo",
+    "direccion": "-",
+    "umbral": 12.2
+   }
+  ],
+  "refuta_si": "nivel bajo vs bat sube menos de 0.5 dB (queda bajo -5.5)",
+  "estado": "confirmada",
+  "ruido_de": "ninguna pista re-renderizada",
+  "instrumento": "e5c04ae60488",
+  "resultado": {
+   "predicciones": [
+    "nivel bajo vs bat: -6.01 -> -4.98 (acierta)",
+    "cresta bajo: 12.4 -> 11.4 (acierta)"
+   ],
+   "distancia": [
+    1.119,
+    1.108
+   ],
+   "laterales": [],
+   "fuente": ""
+  },
+  "cerrado": "2026-11-28"
+ },
+ {
+  "id": "E031",
+  "fecha": "2026-11-28",
+  "hora": "2026-11-28T14:50:45",
+  "agente": "orquestador",
+  "objeto": "algoritmo",
+  "sobre": "critico.py",
+  "receta": null,
+  "base": "clap-frases",
+  "rama": "critico",
+  "metodo": "holdout",
+  "hipotesis": "Un clasificador real-contra-propio sobre embeddings de CLAP, con el mismo canal para las dos clases y validado por archivo, separa temas reales de nuestros renders y ordena los juicios del DJ",
+  "cambio": "",
+  "prediccion": [
+   {
+    "dimension": "auc test",
+    "direccion": "+",
+    "umbral": 0.85
+   },
+   {
+    "dimension": "p_real v1-v0",
+    "direccion": "+",
+    "umbral": 0.0
+   },
+   {
+    "dimension": "p_real v1-septiembre",
+    "direccion": "+",
+    "umbral": 0.0
+   },
+   {
+    "dimension": "p_real a2b_bd-a1_bd",
+    "direccion": "+",
+    "umbral": 0.0
+   }
+  ],
+  "refuta_si": "AUC de test menor a 0.85, o falla dos de los tres ordenes del DJ",
+  "estado": "mixta",
+  "resultado": {
+   "predicciones": [
+    "auc test: 0.5 -> 0.973 (acierta)",
+    "p_real v1-v0: 0 -> 0.144 (acierta)",
+    "p_real v1-septiembre: 0 -> -0.077 (falla)",
+    "p_real a2b_bd-a1_bd: 0 -> -0.037 (falla)"
+   ],
+   "distancia": null,
+   "laterales": [],
+   "fuente": "data/aprendizaje/critico_casos.json; septiembre = media de v2 (0.186) y v3 (0.366)"
+  },
+  "cerrado": "2026-11-28"
  }
 ]
