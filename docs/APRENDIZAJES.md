@@ -8,6 +8,43 @@ peor que ninguno, porque se aplica con confianza.
 
 ---
 
+## Un master a LUFS integrado nivela las secciones de un tema largo
+
+**Que paso.** La maqueta a3 (2026-11-28) se masterizaba a -9 LUFS medidos sobre el tema entero. El drop ya
+estaba contra el techo y no podia subir mas, asi que para llegar al numero el master subio la intro, el
+breakdown y la salida. El breakdown termino 1 dB MAS fuerte que el drop (-7.9 contra -8.8 LUFS); en el real
+esta 3 dB abajo (-11.0 contra -8.0). La prueba: bajar 5 dB los medios del breakdown antes del master no cambio
+nada despues (contraste de 1.1 a 1.0 dB), porque el master lo volvia a subir.
+
+**Por que.** El LUFS integrado promedia todo lo que pasa la compuerta, y en un tema de pista la mitad del
+tiempo son partes suaves. Si lo fuerte no tiene margen, el objetivo lo pagan las partes suaves. Ningun cambio
+de arreglo sobrevive a un master que compensa.
+
+**Como se aplica.**
+- Un tema de pista se masteriza por su parte mas fuerte (`master.lufs_ventana_compases` en la forma), no por el
+  promedio. El integrado sale como salga.
+- Antes de culpar a un instrumento o al arreglo por un contraste chato, medir la curva antes y despues del
+  master: si el contraste existe antes y desaparece despues, es el master.
+- Que el cambio sobreviva al master se prueba sobre los stems, sin volver a renderizar (sumar, cambiar,
+  masterizar).
+
+---
+
+## Un cache sin tope es un disco lleno con retraso
+
+**Que paso.** El cache de pistas del estudio (2026-11-28) guardaba cada pista renderizada de cada rama, y en un
+dia llego a 14.5 GB. El disco C: quedo con 60 MB libres, el render se corto escribiendo, y el `.npy` a medias
+que quedo se leyo despues como si estuviera bueno. Solo 5 de los 184 archivos servian a las recetas vigentes.
+
+**Por que.** Un cache que solo crece no avisa: anda bien hasta que llena el disco, y entonces rompe tambien lo
+que no es suyo (la base de Rekordbox, la otra sesion). Y escribir directo al archivo final deja basura que
+parece dato.
+
+**Como se aplica.** Todo cache lleva tope y poda (lo menos usado primero), se escribe a un temporal y se
+renombra, y si un archivo no se puede leer se descarta y se rehace en vez de cortar.
+
+---
+
 ## Un instrumento se calibra antes de repartir, no mientras se mide
 
 **Que paso.** La ronda 1 del estudio (2026-11-28) se lanzo con cinco agentes en paralelo y sin control ni

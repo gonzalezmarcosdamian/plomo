@@ -9,6 +9,53 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-11-28 (3) — escuchar a3 antes que el DJ: el problema era la forma y el master, no el kick
+
+El DJ: "haceme escuchar luego de que vos escuchaste". Medí a3 con las herramientas de las lentes (`kick.py`,
+`curva.py` y `bombeo.py`, de hernan; `fidelidad_forma.py`) y LUFS por sección, contra Interlocutor.
+
+**Lo que encontré en a3:**
+- **El master nivelaba las secciones.** A −9 LUFS integrado, con el drop contra el techo, el master subió las
+  partes suaves. El breakdown quedó 1.2 LUFS *más fuerte* que el drop (el real: 3 abajo) y el drop entraba con
+  3.5 dB de salto (el real: 9.7). La prueba: bajar 5 dB los medios del breakdown antes del master no cambió nada
+  después (sobre los stems, sin volver a renderizar).
+- **La batería del breakdown se apagaba, volvía a subir sola y se cortaba en silencio digital** en el compás
+  17, y quedaban 14 compases sin nada. Era un bug de `arreglo.py`: la automatización de una variante se cortaba
+  al ciclo del loop (16 compases), y entre ciclos la curva interpolaba hacia el primer punto. El real deja una
+  cama: el kick se va en 16 compases, los hats siguen enteros 12, faltan del 24 al 30 y se rearman del 30 al 37.
+- **Por el mismo bug, las rampas de intro y salida se reiniciaban cada 16 compases**: la intro de a3 sube,
+  vuelve atrás y sube otra vez.
+- **El drop no puede pasar de −9.0 LUFS:** el limitador se satura. a3 estaba ~15 dB pasado el codo (de ahí los
+  ~8 dB de picos recortados). La causa probable es el sub del bombo (sub contra cuerpo −7.6 dB, el real −15).
+
+**Lo que cambió**, en dos experimentos registrados antes de medir:
+- E032: `auto_seccion` en `arreglo.py` (con tests), forma v4 con la cama de batería del real y las rampas de 32
+  compases, drone y voces −5 dB, y master por ventana (`lufs_ventana_compases`). Resultado mixto: 3 de 7.
+  La primera a4 salió inválida: el objetivo de −8.8 era inalcanzable y la bisección se fue a +30 dB.
+  `saturacion_db` lo arregla (con test): el objetivo no pasa de lo saturado menos 1 dB.
+- E033: drone y voces −3 dB más, y el shaker de la intro también con su pasabajos. Resultado mixto: 4 de 5.
+  La intro sube 2.9 dB de agudos, contra 3 predichos.
+
+**a4b** (`postproduction/render/estudio/arreglo_calco_v4b/a4b.wav`):
+- **Drop:** −10.4 LUFS. Suena unos 2 dB más bajo que un tema comercial.
+- **Breakdown:** 2.5 LUFS abajo del drop.
+- **Intro:** sube de −8 a −3 dB en 32 compases.
+- **Kick en el drop:** sobresale 2.1 dB (a3 1.2), la cola cae a −20 dB en 106 ms y el sub queda a −12.3 dB del
+  cuerpo. El ataque mide igual que en a3 (12 ms contra 25-35 en los temas de referencia de Hernán).
+
+**El disco C: se llenó** (60 MB libres): el cache de pistas había llegado a 14.5 GB. Se borraron 179
+archivos de ramas viejas (quedaron los 5 que usan las recetas vigentes). Ahora el cache tiene tope de 6 GB,
+escritura atómica y descarta lo roto. Quedan 14 GB libres.
+
+**Pendiente, medido y sin tocar:**
+- los medios del breakdown no siguen al real (correlación ~0): arrancan bajos, las voces quedan arriba y el
+  agujero antes del drop no es agujero (−5 dB contra −25);
+- el sub del bombo, que es lo que no deja subir el drop;
+- el ataque del kick;
+- una sola bajada en el tema, contra las tres del real.
+
+---
+
 ## 2026-11-28 (2) — de un loop a una maqueta: arreglo, breakdown calcado, voces, el kick y el oido
 
 **La maqueta.** `scripts/arreglo.py` separa el loop (lo que mejoran las rondas) de la forma (un JSON de

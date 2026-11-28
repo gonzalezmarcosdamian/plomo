@@ -72,6 +72,21 @@ def teselar_autos(autos: list[dict], arranques: list[float], ciclo: float) -> li
     return fuera
 
 
+def autos_por_seccion(autos: list[dict], tramos: list[tuple[float, float]]) -> list[dict]:
+    """La automatizacion una vez por tramo, relativa a su arranque y tan larga como el tramo.
+
+    Es la de una pista propia y la de una variante con `"auto_seccion": true`. Sin esto, una
+    rampa de intro de 32 compases se cortaba en los 16 del loop y se repetia, y entre un
+    ciclo y el siguiente la curva interpolaba hacia el primer punto: en a3 los hats del
+    breakdown bajaban a -22, volvian a subir solos hasta 0 dB y se cortaban en el compas 17."""
+    fuera = []
+    for a in autos:
+        nueva = {k: v for k, v in a.items() if k != "puntos"}
+        nueva["puntos"] = [[round(ini + x, 6), y] for ini, largo in tramos for x, y in a["puntos"] if x <= largo]
+        fuera.append(nueva)
+    return fuera
+
+
 def en_rango(notas: list[list], inicio: float, rangos: list[list[float]] | None) -> list[list]:
     """Solo las notas que arrancan adentro de algun [desde, hasta) en pulsos, relativos al
     arranque de la seccion. Es como una capa sale a mitad de seccion (la bateria que se
@@ -99,6 +114,8 @@ def armar(loop: dict, forma: dict) -> dict:
     receta.update({"nombre": forma["nombre"], "circular": False, "pistas": {},
                    "arreglo": {"loop": loop.get("version", loop["nombre"]), "forma": forma["nombre"],
                                "secciones": [(s["nombre"], s["compases"]) for s in forma["secciones"]]}})
+    if "master" in forma:        # el master de un tema largo no es el del loop (ventana, no integrado)
+        receta["master"] = {**receta.get("master", {}), **copy.deepcopy(forma["master"])}
     inicio = 0.0
     activas: dict[str, list[tuple[float, float]]] = {}
     for s in forma["secciones"]:
@@ -110,18 +127,22 @@ def armar(loop: dict, forma: dict) -> dict:
     for nombre, tramos in activas.items():
         spec, propia = _spec(nombre, loop, forma)
         crudas = notas_crudas(spec)
-        rangos = (forma.get("pistas", {}).get(nombre) or {}).get("rango_pulsos")
-        spec.pop("rango_pulsos", None)
+        extra = forma.get("pistas", {}).get(nombre) or {}
+        rangos = extra.get("rango_pulsos")
+        seccional = propia or bool(extra.get("auto_seccion"))
+        for clave in ("rango_pulsos", "auto_seccion"):
+            spec.pop(clave, None)
         notas = []
         for ini, largo in tramos:
             de_seccion = (teselar(crudas, ini, largo, largo + 1) if propia
                           else teselar(crudas, ini, largo, ciclo))
             notas += en_rango(de_seccion, ini, rangos)
         autos = spec.get("automatizacion", [])
-        if autos:
-            arranques = [ini if propia else ini + k * ciclo for ini, largo in tramos
-                         for k in range(1 if propia else int(-(-largo // ciclo)))]
-            spec["automatizacion"] = teselar_autos(autos, arranques, largo + 1 if propia else ciclo)
+        if autos and seccional:
+            spec["automatizacion"] = autos_por_seccion(autos, tramos)
+        elif autos:
+            arranques = [ini + k * ciclo for ini, largo in tramos for k in range(int(-(-largo // ciclo)))]
+            spec["automatizacion"] = teselar_autos(autos, arranques, ciclo)
         for clave in ("patron", "midi", "notas_midi"):
             spec.pop(clave, None)
         spec["notas"] = sorted(notas, key=lambda n: n[0])

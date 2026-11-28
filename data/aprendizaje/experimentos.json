@@ -1484,5 +1484,125 @@
    "fuente": "data/aprendizaje/critico_casos.json; septiembre = media de v2 (0.186) y v3 (0.366)"
   },
   "cerrado": "2026-11-28"
+ },
+ {
+  "id": "E032",
+  "fecha": "2026-11-28",
+  "hora": "2026-11-28T20:27:50",
+  "agente": "orquestador",
+  "objeto": "musica",
+  "sobre": "arreglo_calco_v4",
+  "receta": "arreglo_calco_v4",
+  "base": "a3",
+  "rama": "a4",
+  "metodo": "analisis-por-sintesis",
+  "hipotesis": "Lo que suena mal en a3 no es el kick sino la forma: el master nivela las secciones (objetivo -9 LUFS integrado con el drop contra el techo, asi que sube la intro y el breakdown hasta el drop: el bd queda 1 dB MAS fuerte que el drop en LUFS, el real 3 dB menos), la bateria del bd se apaga, vuelve a subir y se corta en silencio digital (el real deja una cama que nunca se va), y las rampas de mas de 16 compases se reinician cada 16 (arreglo.py corta la automatizacion al ciclo del loop)",
+  "cambio": "arreglo.py: auto_seccion (la automatizacion de una variante dura la seccion); forma v4: rampas de intro y salida de 32 compases, hats y shaker siguen todo el bd con la curva del real (0 -> -12 -> -24 -> -14), drone y voces -5 dB; master: LUFS objetivo sobre la ventana de 16 compases mas fuerte (-8.8 = el drop de a3), no sobre el tema entero",
+  "prediccion": [
+   {
+    "dimension": "correlacion bateria bd",
+    "direccion": "+",
+    "umbral": 0.8
+   },
+   {
+    "dimension": "desvio bateria bd dB",
+    "direccion": "-",
+    "umbral": 8.0
+   },
+   {
+    "dimension": "drop menos bd dB",
+    "direccion": "+",
+    "umbral": 5.0
+   },
+   {
+    "dimension": "LUFS drop menos bd",
+    "direccion": "+",
+    "umbral": 2.0
+   },
+   {
+    "dimension": "subida agudos intro dB",
+    "direccion": "+",
+    "umbral": 3.0
+   },
+   {
+    "dimension": "caida20 kick drop ms",
+    "direccion": "~"
+   },
+   {
+    "dimension": "ataque kick drop ms",
+    "direccion": "~"
+   }
+  ],
+  "refuta_si": "la cama de bateria no sube la correlacion a 0.8, o el drop no queda al menos 5 dB arriba del bd, o el kick del drop cambia mas que el ruido (el drop tiene que ser el de a3)",
+  "estado": "mixta",
+  "resultado": {
+   "predicciones": [
+    "correlacion bateria bd: 0.66 -> 0.87 (acierta)",
+    "desvio bateria bd dB: 15.3 -> 6.7 (acierta)",
+    "drop menos bd dB: 1.99 -> 4.23 (falla)",
+    "LUFS drop menos bd: -1.22 -> 0.71 (falla)",
+    "subida agudos intro dB: 0.03 -> 1.74 (falla)",
+    "caida20 kick drop ms: 136 -> 106 (se movio; ruido 10)",
+    "ataque kick drop ms: 12 -> 11.5 (nulo, como se predijo; ruido 2)"
+   ],
+   "distancia": null,
+   "laterales": [],
+   "fuente": "scratchpad medir_e032.py sobre a3.wav y a4.wav (kick.py y curva.py de las lentes, fidelidad_forma.py contra los stems del real 97-136, LUFS por ventana). Ruido: resolucion de la medida, no replicas (las pistas salen del cache, el master es determinista). La primera a4 salio invalida: el objetivo de -8.8 LUFS en la ventana era inalcanzable (el drop se satura en -9.0) y la biseccion se fue a +30 dB; se agrego saturacion_db=1.0 al master y se volvio a renderizar. Por eso el drop tampoco es el de a3: a3 estaba ~15 dB pasado el codo, y con menos limitador la cola del kick se acorta 31 ms."
+  },
+  "cerrado": "2026-11-28"
+ },
+ {
+  "id": "E033",
+  "fecha": "2026-11-28",
+  "hora": "2026-11-28T20:38:22",
+  "agente": "orquestador",
+  "objeto": "musica",
+  "sobre": "arreglo_calco_v4b",
+  "receta": "arreglo_calco_v4b",
+  "base": "a4",
+  "rama": "a4b",
+  "metodo": "analisis-por-sintesis",
+  "hipotesis": "Con el master por ventana el contraste que queda lo deciden los niveles del arreglo: al breakdown le sobran ~2.3 LUFS contra el real (0.7 contra 3.0 bajo el drop) y la rampa de agudos de la intro no se ve porque el shaker entra sin filtro desde el compas 0",
+  "cambio": "drone y voces -3 dB mas (-8 contra a3); shaker_intro con el mismo pasabajos que abre en 32 compases que hat_intro",
+  "prediccion": [
+   {
+    "dimension": "LUFS drop menos bd",
+    "direccion": "+",
+    "umbral": 2.0
+   },
+   {
+    "dimension": "drop menos bd dB",
+    "direccion": "+",
+    "umbral": 5.5
+   },
+   {
+    "dimension": "subida agudos intro dB",
+    "direccion": "+",
+    "umbral": 3.0
+   },
+   {
+    "dimension": "correlacion bateria bd",
+    "direccion": "~"
+   },
+   {
+    "dimension": "caida20 kick drop ms",
+    "direccion": "~"
+   }
+  ],
+  "refuta_si": "el bd no queda al menos 2 LUFS bajo el drop, o la intro no sube 3 dB de agudos, o se mueve la bateria del bd o el kick del drop",
+  "estado": "mixta",
+  "resultado": {
+   "predicciones": [
+    "LUFS drop menos bd: 0.71 -> 2.48 (acierta)",
+    "drop menos bd dB: 4.23 -> 5.84 (acierta)",
+    "subida agudos intro dB: 1.74 -> 2.87 (falla)",
+    "correlacion bateria bd: 0.87 -> 0.87 (nulo, como se predijo; ruido 0.03)",
+    "caida20 kick drop ms: 106 -> 106 (nulo, como se predijo; ruido 10)"
+   ],
+   "distancia": null,
+   "laterales": [],
+   "fuente": "scratchpad medir_e032.py sobre a4.wav y a4b.wav; ruido = resolucion de la medida (cache + master determinista)"
+  },
+  "cerrado": "2026-11-28"
  }
 ]

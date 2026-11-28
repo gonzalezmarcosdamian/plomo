@@ -66,6 +66,41 @@ def test_automatizacion_se_corre_con_cada_ciclo():
     assert fuera[0]["puntos"] == [[8.0, -60], [12.0, 0], [12.0, -60], [16.0, 0]]
 
 
+def test_auto_seccion_dura_la_seccion_y_no_se_reinicia_cada_ciclo():
+    """a3: el fade de los hats del breakdown (0 -> -60 en 68 pulsos) se cortaba en 64, se
+    repetia y entre ciclos interpolaba de -22 a 0: la bateria volvia a subir y se cortaba."""
+    loop = {"nombre": "x", "bpm": 120, "compases": 1, "pistas": {
+        "hat": {"patron": {"pasos": [2], "compases": 1, "altura": 42}}}}
+    autos = [{"objetivo": "volumen", "puntos": [[0, 0], [6, -22], [10, -60]]}]
+    forma = {"nombre": "f",
+             "pistas": {"hat_sale": {"de": "hat", "auto_seccion": True,
+                                     "cambios": {"automatizacion": autos}}},
+             "secciones": [{"nombre": "a", "compases": 1, "pistas": []},
+                           {"nombre": "bd", "compases": 3, "pistas": ["hat_sale"]}]}
+    r = arreglo.armar(loop, forma)
+    assert r["pistas"]["hat_sale"]["automatizacion"][0]["puntos"] == [[4.0, 0], [10.0, -22], [14.0, -60]]
+    assert "auto_seccion" not in r["pistas"]["hat_sale"]
+
+
+def test_sin_auto_seccion_la_automatizacion_sigue_al_ciclo_del_loop():
+    loop = {"nombre": "x", "bpm": 120, "compases": 1, "pistas": {
+        "hat": {"patron": {"pasos": [2], "compases": 1, "altura": 42},
+                "automatizacion": [{"objetivo": "volumen", "puntos": [[0, -6], [4, 0]]}]}}}
+    forma = {"nombre": "f", "secciones": [{"nombre": "a", "compases": 2, "pistas": ["hat"]}]}
+    r = arreglo.armar(loop, forma)
+    assert r["pistas"]["hat"]["automatizacion"][0]["puntos"] == [[0.0, -6], [4.0, 0], [4.0, -6], [8.0, 0]]
+
+
+def test_la_forma_ajusta_el_master_sin_tocar_el_loop():
+    loop = {"nombre": "x", "bpm": 120, "compases": 1, "pistas": {},
+            "master": {"lufs": -9.0, "techo_dbtp": -1.0}}
+    forma = {"nombre": "f", "master": {"lufs": -8.8, "lufs_ventana_compases": 16},
+             "secciones": [{"nombre": "a", "compases": 1, "pistas": []}]}
+    r = arreglo.armar(loop, forma)
+    assert r["master"] == {"lufs": -8.8, "techo_dbtp": -1.0, "lufs_ventana_compases": 16}
+    assert loop["master"] == {"lufs": -9.0, "techo_dbtp": -1.0}
+
+
 def test_rango_de_pulsos_deja_solo_parte_de_la_seccion():
     loop = {"nombre": "x", "bpm": 120, "compases": 1, "pistas": {
         "kick": {"patron": {"pasos": [0, 4, 8, 12], "compases": 1, "altura": 36}}}}

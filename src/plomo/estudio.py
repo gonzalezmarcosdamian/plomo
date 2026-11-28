@@ -35,6 +35,7 @@ from __future__ import annotations
 import copy
 import hashlib
 import json
+import os
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -439,12 +440,58 @@ def _pista(pista: dict, notas: list[Nota], disparos: list[float] | None, receta:
     if not usar_cache:
         return render_pista(pista, notas, disparos, receta, n, ciclo, sr)
     ruta = CACHE_PISTAS / f"{_clave_pista(pista, disparos, receta, n, ciclo, sr)}.npy"
-    if ruta.exists():
-        return np.load(ruta)
+    guardado = _leer_cache(ruta)
+    if guardado is not None:
+        return guardado
     audio = render_pista(pista, notas, disparos, receta, n, ciclo, sr)
-    ruta.parent.mkdir(parents=True, exist_ok=True)
-    np.save(ruta, audio)
+    _escribir_cache(ruta, audio)
     return audio
+
+
+CACHE_MAX_BYTES = 6 * 1024 ** 3     # el 2026-11-28 el cache llego a 14.5 GB y lleno el disco C:
+
+
+def _leer_cache(ruta: Path) -> np.ndarray | None:
+    """El audio guardado, o None si no esta o quedo roto (se vuelve a renderizar). Tocarlo al
+    leerlo lo deja como recien usado para la poda."""
+    if not ruta.exists():
+        return None
+    try:
+        audio = np.load(ruta)
+    except (ValueError, OSError, EOFError):
+        ruta.unlink(missing_ok=True)
+        return None
+    os.utime(ruta)
+    return audio
+
+
+def _escribir_cache(ruta: Path, audio: np.ndarray, limite: int = CACHE_MAX_BYTES) -> None:
+    """Escritura atomica (temporal y renombre: con el disco lleno no queda un .npy a medias
+    que despues se lea como bueno) y poda de lo menos usado hasta quedar bajo `limite`."""
+    ruta.parent.mkdir(parents=True, exist_ok=True)
+    temporal = ruta.with_suffix(".tmp")
+    try:
+        with open(temporal, "wb") as f:
+            np.save(f, audio)
+        os.replace(temporal, ruta)
+    except OSError:
+        temporal.unlink(missing_ok=True)
+        raise
+    podar_cache(ruta.parent, limite)
+
+
+def podar_cache(carpeta: Path, limite: int) -> list[Path]:
+    """Borra los .npy menos usados hasta que el total quede bajo `limite`. Devuelve los borrados."""
+    archivos = sorted(carpeta.glob("*.npy"), key=lambda p: p.stat().st_mtime)
+    total = sum(p.stat().st_size for p in archivos)
+    borrados = []
+    for p in archivos[:-1]:                  # el recien escrito no se poda
+        if total <= limite:
+            break
+        total -= p.stat().st_size
+        p.unlink(missing_ok=True)
+        borrados.append(p)
+    return borrados
 
 
 def render(receta: dict, solo: list[str] | None = None, sr: int = SR,
@@ -531,9 +578,26 @@ def _true_peak_db(x: np.ndarray) -> float:
     return float(20 * np.log10(np.abs(resample_poly(x, 4, 1, axis=1)).max() + 1e-12))
 
 
+def ventana_mas_fuerte(x: np.ndarray, sr: int, bpm: float, compases: int) -> tuple[int, int]:
+    """(desde, hasta) en muestras de la ventana de `compases` con mas LUFS, de a medio paso."""
+    from plomo.mezcla_motor import lufs_integrado
+    largo = int(compases * 240.0 / bpm * sr)
+    if x.shape[1] <= largo:
+        return 0, x.shape[1]
+    paso = max(1, largo // 2)
+    inicios = range(0, x.shape[1] - largo + 1, paso)
+    mejor = max(inicios, key=lambda a: lufs_integrado(x[:, a:a + largo].T, sr))
+    return mejor, mejor + largo
+
+
 def masterizar(suma: np.ndarray, receta: dict, sr: int) -> dict:
     """A LUFS objetivo con el true peak bajo el techo. La ganancia se ajusta sobre la senal
-    ORIGINAL (no sobre la ya limitada), asi el bucle converge."""
+    ORIGINAL (no sobre la ya limitada), asi el bucle converge.
+
+    Con `lufs_ventana_compases` el objetivo se mide en la ventana mas fuerte (el drop) y no
+    en el tema entero, como se juzga un master de pista: en un arreglo con intro, breakdown y
+    salida largos, pedir -9 LUFS integrado con el drop ya contra el techo hace que el master
+    suba las partes suaves hasta el drop (a3: el breakdown quedo 1 dB mas fuerte que el drop)."""
     from plomo.mezcla_motor import lufs_integrado
     spec = receta.get("master", {})
     pre = cadena(suma, spec.get("cadena", []), [], receta["bpm"], sr)
@@ -542,17 +606,31 @@ def masterizar(suma: np.ndarray, receta: dict, sr: int) -> dict:
         return {"master": pre, "info": {"lufs": None, "true_peak_dbtp": None,
                                         "pico_antes_del_master_db": round(pico_pre, 2)}}
     objetivo, techo_db = spec.get("lufs", -9.0), spec.get("techo_dbtp", -1.0)
-    base_db = objetivo - lufs_integrado(pre.T, sr)
+    a, b = (ventana_mas_fuerte(pre, sr, receta["bpm"], spec["lufs_ventana_compases"])
+            if spec.get("lufs_ventana_compases") else (0, pre.shape[1]))
+
+    def medir(y: np.ndarray) -> float:
+        return lufs_integrado(y[:, a:b].T, sr)
+
+    base_db = objetivo - medir(pre)
     tp_pre = picos_verdaderos(pre)
     rel = spec.get("release_ms", RELEASE_S * 1000) / 1000
     margen = 0.15
+    saturado = None
+    if spec.get("saturacion_db") is not None:
+        # Mas alla del codo cada dB de ganancia suma <0.2 dB de LUFS y aplasta todo (a3 estaba
+        # ~15 dB pasado). El objetivo no pasa de lo saturado menos `saturacion_db`.
+        g = 10 ** ((base_db + 30.0) / 20)
+        saturado = medir(limitar(pre * g, sr, 10 ** ((techo_db - margen) / 20), tp_pre * g, rel))
+        objetivo = min(objetivo, saturado - spec["saturacion_db"])
+        base_db = objetivo - medir(pre)
     for _ in range(3):
         techo = 10 ** ((techo_db - margen) / 20)
         bajo, alto = base_db, base_db + 30.0        # el LUFS crece con la ganancia: biseccion
         for _ in range(16):
             medio = (bajo + alto) / 2
             g = 10 ** (medio / 20)
-            if lufs_integrado(limitar(pre * g, sr, techo, tp_pre * g, rel).T, sr) < objetivo:
+            if medir(limitar(pre * g, sr, techo, tp_pre * g, rel)) < objetivo:
                 bajo = medio
             else:
                 alto = medio
@@ -563,9 +641,15 @@ def masterizar(suma: np.ndarray, receta: dict, sr: int) -> dict:
             break
         margen += tp - techo_db + 0.1
     reduccion = float(20 * np.log10(np.abs(pre * ganancia).max() / max(np.abs(y).max(), 1e-12)))
-    return {"master": y, "info": {"lufs": round(lufs, 2), "true_peak_dbtp": round(tp, 2),
-                                  "umbral_limitador_db": round(-reduccion, 2), "limitador": "propio (lookahead)",
-                                  "pico_antes_del_master_db": round(pico_pre, 2)}}
+    info = {"lufs": round(lufs, 2), "true_peak_dbtp": round(tp, 2),
+            "umbral_limitador_db": round(-reduccion, 2), "limitador": "propio (lookahead)",
+            "pico_antes_del_master_db": round(pico_pre, 2)}
+    if spec.get("lufs_ventana_compases"):
+        info.update({"lufs_ventana": round(medir(y), 2),
+                     "ventana_s": [round(a / sr, 2), round(b / sr, 2)]})
+    if saturado is not None:
+        info.update({"lufs_saturacion": round(saturado, 2), "lufs_objetivo_efectivo": round(objetivo, 2)})
+    return {"master": y, "info": info}
 
 
 def guardar(resultado: dict, carpeta: Path, etiqueta: str, receta: dict,

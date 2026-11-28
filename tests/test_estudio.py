@@ -395,3 +395,79 @@ class TestLimitadorSinEscalones:
         out = estudio.masterizar(x, {"bpm": 122, "master": {"lufs": -8.0, "techo_dbtp": -1.0}}, 44100)
         assert out["info"]["true_peak_dbtp"] <= -0.95
         assert abs(out["info"]["lufs"] + 8.0) < 0.2
+
+
+class TestCacheDePistas:
+    """2026-11-28: el cache llego a 14.5 GB, lleno el disco, y un .npy escrito a medias se leyo
+    despues como bueno y corto el render."""
+
+    def test_un_archivo_roto_se_descarta_y_no_corta(self, tmp_path):
+        ruta = tmp_path / "x.npy"
+        ruta.write_bytes(b"\x93NUMPY roto")
+        assert estudio._leer_cache(ruta) is None
+        assert not ruta.exists()
+
+    def test_escribe_y_lee_lo_mismo(self, tmp_path):
+        x = np.arange(12, dtype=np.float32).reshape(2, 6)
+        estudio._escribir_cache(tmp_path / "a.npy", x)
+        assert np.array_equal(estudio._leer_cache(tmp_path / "a.npy"), x)
+        assert not list(tmp_path.glob("*.tmp"))
+
+    def test_poda_lo_menos_usado_hasta_el_limite(self, tmp_path):
+        import os
+        x = np.zeros((2, 1000), dtype=np.float32)
+        for i, nombre in enumerate(("viejo", "medio", "nuevo")):
+            np.save(tmp_path / f"{nombre}.npy", x)
+            os.utime(tmp_path / f"{nombre}.npy", (1000 + i, 1000 + i))
+        tam = (tmp_path / "viejo.npy").stat().st_size
+        borrados = estudio.podar_cache(tmp_path, limite=2 * tam)
+        assert [p.stem for p in borrados] == ["viejo"]
+        assert sorted(p.stem for p in tmp_path.glob("*.npy")) == ["medio", "nuevo"]
+
+
+class TestMasterPorVentana:
+    """a3: con -9 LUFS sobre el tema entero y el drop contra el techo, el master subia la intro
+    y el breakdown hasta el drop (el bd quedo 1 dB MAS fuerte que el drop; en el real, 3 dB
+    menos). Bajar 5 dB el breakdown antes del master no cambiaba nada despues."""
+
+    @staticmethod
+    def _tema(sr: int) -> np.ndarray:
+        rng = np.random.default_rng(3)
+        fuerte = rng.normal(0, 0.25, (2, sr * 8))          # "drop", 8 s
+        suave = rng.normal(0, 0.25 * 10 ** (-8 / 20), (2, sr * 8))   # "breakdown", 8 dB abajo
+        return np.concatenate([suave, fuerte], axis=1).astype(np.float32)
+
+    def test_el_objetivo_se_mide_en_la_ventana_mas_fuerte(self):
+        from plomo.mezcla_motor import lufs_integrado
+        sr = 44100
+        x = self._tema(sr)
+        out = estudio.masterizar(x, {"bpm": 120, "master": {"lufs": -14.0, "techo_dbtp": -1.0,
+                                                            "lufs_ventana_compases": 2}}, sr)
+        y = out["master"]
+        assert lufs_integrado(y[:, sr * 8:].T, sr) == pytest.approx(-14.0, abs=0.3)
+        assert out["info"]["lufs_ventana"] == pytest.approx(-14.0, abs=0.3)
+
+    def test_objetivo_inalcanzable_se_queda_cerca_del_codo(self):
+        """a4, primer render: el drop se satura en -8.9 LUFS, el objetivo era -8.8, y la
+        biseccion se fue al tope (+30 dB): limitador bajando 37 dB y la intro tan fuerte como
+        el drop. Con `saturacion_db` el objetivo pasa a ser lo saturado menos ese margen."""
+        sr = 44100
+        t = np.arange(sr * 8) / sr
+        golpes = np.sin(2 * np.pi * 50 * t) * np.exp(-((t % 0.5) * 10))   # puro grave: satura bajo
+        x = np.vstack([golpes, golpes]).astype(np.float32) * 0.1
+        out = estudio.masterizar(x, {"bpm": 120, "master": {"lufs": -3.0, "techo_dbtp": -1.0,
+                                                            "lufs_ventana_compases": 2,
+                                                            "saturacion_db": 1.0}}, sr)
+        info = out["info"]
+        assert info["lufs_saturacion"] < -3.0
+        assert info["lufs_ventana"] == pytest.approx(info["lufs_saturacion"] - 1.0, abs=0.25)
+
+    def test_la_seccion_suave_conserva_su_distancia(self):
+        from plomo.mezcla_motor import lufs_integrado
+        sr = 44100
+        x = self._tema(sr)
+        out = estudio.masterizar(x, {"bpm": 120, "master": {"lufs": -14.0, "techo_dbtp": -1.0,
+                                                            "lufs_ventana_compases": 2}}, sr)
+        y = out["master"]
+        distancia = lufs_integrado(y[:, sr * 8:].T, sr) - lufs_integrado(y[:, :sr * 8].T, sr)
+        assert distancia == pytest.approx(8.0, abs=0.5)
