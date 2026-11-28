@@ -243,7 +243,14 @@ def _filtro(y: np.ndarray, sr: int, compases: int, bpm: float) -> tuple[float, f
 
 
 # ------------------------------------------------------------------ el pase
-def traducir(archivo: Path, desde: float | None = None) -> dict:
+def traducir(archivo: Path, desde: float | None = None, bpm_fijo: float | None = None) -> dict:
+    """Mide un tema o un render. Con `bpm_fijo` no adivina el tempo.
+
+    Por que el parametro (2026-11-28, agente armonia): el tempo sale de un beat tracker
+    sobre el stem de bateria de Demucs, y cuando Demucs le manda a ese stem un golpe
+    melodico con hueco el tracker dio 76.95 y 80.75 BPM en vez de 122. Con eso conto
+    10 compases donde habia 16 e inflo todos los conteos x1.6. Si el tempo se conoce
+    (un render propio, una receta), se le pasa."""
     desde = _mejor_momento(archivo) if desde is None else desde
     dur = COMPASES * 4 * 60.0 / 121.0 + 4.0
     rutas = separar(archivo, desde, dur)
@@ -259,6 +266,10 @@ def traducir(archivo: Path, desde: float | None = None) -> dict:
     while crudo > 145:
         crudo /= 2
     bpm = _afinar_bpm(mono["drums"], SR, crudo)
+    if bpm_fijo is not None:
+        if abs(bpm - bpm_fijo) / bpm_fijo > 0.03:
+            print(f"  aviso: el tracker leyo {bpm:.2f} BPM y la receta dice {bpm_fijo}: se usa la receta")
+        bpm = float(bpm_fijo)
     grilla = _grilla(mono["drums"], SR, bpm)
     cero = float(grilla[0]) if len(grilla) else 0.0
     # Los compases se cuentan sobre el audio que HAY, no sobre los que se

@@ -48,12 +48,18 @@ que ya costaron caro, y lo que tiene prohibido hacer.
 | `editor` | edicion y color de las piezas de video, tomas reales del DJ | recortarlo del fondo, mostrar algo sin revisarlo |
 | `director` | direccion de lo animado por codigo: historia, cuadro, movimiento, luz, ritmo con la musica | stock, texto que no sea un tema, renders de mas |
 | `hernan` | la lente de Hernán Cattaneo sobre un set, medida en 10 sets reales y 120 Resident (docs/HERNAN_PATRONES.md) | reemplazar las decisiones del DJ, inventar patrones sin dato |
+| `aprendizaje` | que el proyecto aprenda a producir: experimentos con metodo cientifico (pre-registro, ablacion, ramas paralelas, calco, hold-out, prueba ciega), reparte a los especialistas, cierra contra la medicion y ensena a los agentes lo que se sostiene (`docs/ESTUDIO.md`) | decidir que suena bien: eso es del DJ, a ciegas |
+| `arquitecto` | arquitecto de IA del sistema: quien hace que y en que orden, briefs, herramientas compartidas, costo por ronda en tokens y minutos (`data/agentes/corridas.json`), fallas de handoff | trabajo de dominio (musica, sets, video) y el criterio musical de los agentes |
 | `revisor` | ultima compuerta antes del DJ: contra `data/video/veredictos.json`, `energia_percibida.json` y la memoria | construir o arreglar; responde APROBADO o BLOQUEADO |
+| `bateria` | bombo, clap, hats, percusion, groove (en el estudio: `bus: bateria`) | tocar buses, returns o master |
+| `bajo` | el bajo y su relacion con el bombo (`bus: bajo`) | predecir por el stem del motor en vez de por Demucs |
+| `armonia` | progresion y capas que sostienen (`bus: melodico`) | escribir una tercera que es un armonico |
+| `mezclador` | buses, returns y master; el bucle render-medida | cambiar una capa de un especialista |
+| `redes` | IG/TikTok, marca, metricas | publicar por su cuenta |
 
 Los trabajos largos lanzados con `scripts/sin_ventana.py` quedan anotados en `data/en_curso.json`
 (local, no se versiona): `python scripts/en_curso.py` dice que corre, que murio y que termino,
 para retomar despues de un corte.
-| `redes` | IG/TikTok, marca, metricas | publicar por su cuenta |
 
 ---
 
@@ -68,7 +74,42 @@ para retomar despues de un corte.
 | `/receta` | ingenieria inversa de un track de referencia |
 | `/boceto` | esqueleto de track para Ableton: clips MIDI + plano de arreglo |
 
+El estudio sin Live (`docs/ESTUDIO.md`) no es una skill: son cuatro comandos —
+`estudio.py` (render), `comparar_calco.py` (distancia), `aprender.py` (registro
+cientifico) y `prueba_ciega.py` (el oido del DJ)— que usa el agente `aprendizaje`.
+Y tres medidores comunes, con test, que salieron de lo que cinco agentes midieron
+cada uno por su lado en la ronda 1: `inventario.py` (que hay por stem, banda, paso y
+compas), `medir_capa.py` (una capa con `--solo` contra el stem real, sin Demucs) y
+`fuga_demucs.py` (a que stem manda Demucs cada bus).
+
 Viven en `.claude/skills/<nombre>/SKILL.md`.
+
+---
+
+## Las rondas del estudio: workflow v2, en fases (2026-11-28)
+
+La ronda 1 repartio a cinco especialistas a la vez, sin calibrar y sin techo: 1.47 M
+tokens, 73 min de pared, y a mitad de ronda aparecio que la vara estaba mal puesta (el
+real contra si mismo daba 0.66, el render no era determinista, la referencia se media
+con otra ventana). Desde la ronda 2:
+
+| fase | quien | que | sale |
+|---|---|---|---|
+| 0 calibrar | orquestador | control positivo, replicas de la base, ventana y tempo | ruido de la distancia; dimensiones que no se leen |
+| 1 inventario | `productor`, corto | `inventario.py` sobre la referencia; capas con dueño | `rN_inventario.json` |
+| 2 especialistas | en paralelo solo lo independiente | ramas pre-registradas, con techo de tokens/min y criterio de corte | `rN_<agente>.json` (plantilla) |
+| 3 combinar | orquestador | `combinar.py` + ablacion de los choques | la base de la ronda siguiente |
+| 4 auditar | `arquitecto` | costo contra aporte (`data/agentes/corridas.json`), handoffs, herramientas a promover | cambios de sistema, cada uno como experimento |
+
+- El brief se escribe una vez (`data/aprendizaje/rondas/plantilla_brief.md` -> `rN.md`)
+  y se cita; el pedido a cada agente es corto.
+- El reporte es un JSON (`plantilla_reporte.json`) para que combinar no dependa de prosa.
+- Cada agente usa su carpeta del scratchpad (`<scratchpad>/<agente>/`); lo que dos
+  miden igual pasa a `scripts/` con test entre rondas.
+- Los instrumentos compartidos (`estudio.py`, `comparar_calco.py`, `traducir.py`,
+  `separar.py`, la receta base) tienen un solo dueño, el orquestador: un agente que
+  encuentra un defecto lo reporta y no lo arregla.
+- Una iteracion de arquitectura por ronda; lo demas, declarado como confundido.
 
 ---
 

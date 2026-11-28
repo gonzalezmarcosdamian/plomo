@@ -1,0 +1,490 @@
+"""El estudio: renderiza un tema desde una receta JSON, sin Live y sin interfaz.
+
+Por que existe. El tema propio sonaba a demo por cosas que no eran la musica: el
+puente OSC con Live no escribe automatizacion (un filtro quieto ocho minutos es la
+firma de un boceto), no llega a los returns ni al master, pierde el pitch bend, y
+cada render es en tiempo real con una docena de trampas documentadas en el agente
+`mezclador`. Aca todo eso es una linea de la receta:
+
+- **fuentes**: samples (los one-shots de la Core Library de Live, licenciados para
+  producir) y sintes VST3 con patches de diseñadores (Surge XT, 3563 de fabrica);
+- **automatizacion** de cualquier parametro de cualquier efecto o sinte, por bloques
+  de `BLOQUE` muestras, y de volumen y envios muestra a muestra;
+- **sidechain** como lo hace un productor con LFOTool/Kickstart: una curva de
+  ganancia disparada por las notas del bombo, no un compresor que adivina;
+- **envios** a returns (reverb, delay) por bus, para que cada stem lleve su cola;
+- **buses** con su cadena, y **master** a LUFS objetivo con true peak verificado
+  (`mezcla_motor.masterizar`, el mismo de los sets).
+
+**No es determinista con todos los patches** (corregido el 2026-11-28, lo midio el
+`productor`): los samples salen iguales bit a bit, pero un patch de Surge con fases
+libres o LFOs aleatorios da otro audio en cada render — con Ghost Pad la diferencia
+entre dos renders es -16.5 dB contra una senal de -18.5, y forzar el retrigger de los
+osciladores no lo cambia; con Deep End queda ~33 dB abajo. Por eso un efecto se lee
+contra la dispersion entre REPLICAS de la base, no contra un render solo (ver el
+agente `aprendizaje`, y `ruido.json` en la carpeta de cada receta).
+
+El modo `circular` suma la cola que pasa del final al principio, como si la seccion
+viniera de repetirse: el compas 1 de un drop real ya tiene la reverb del anterior, y
+medir un render que arranca en seco contra eso compara un arranque contra un regimen.
+
+Formato de la receta: ver `docs/ESTUDIO.md`.
+"""
+from __future__ import annotations
+
+import copy
+import hashlib
+import json
+from dataclasses import dataclass
+from pathlib import Path
+
+import numpy as np
+import pedalboard
+import soundfile as sf
+
+from plomo import vst
+from plomo.midi import leer
+
+SR = 44100
+BLOQUE = 1024
+COLA_S = 3.0
+RAIZ = Path(__file__).resolve().parents[2]
+CORE = Path(r"C:\ProgramData\Ableton\Live 12 Suite\Resources\Core Library\Samples")
+BUSES_STEM = ("bateria", "bajo", "melodico")
+CACHE_PISTAS = RAIZ / "postproduction" / "render" / "estudio" / "_cache"
+_VERSION_MOTOR = hashlib.sha256(Path(__file__).read_bytes() +
+                                (Path(__file__).parent / "vst.py").read_bytes()).hexdigest()[:12]
+_FUNDIDO_S = 0.004
+
+
+@dataclass(frozen=True)
+class Nota:
+    inicio: float      # pulsos (negras) desde el compas 1
+    dur: float         # pulsos
+    altura: int
+    vel: int
+
+
+# ---------------------------------------------------------------- tiempo
+
+def segundos(pulsos: float, bpm: float) -> float:
+    return pulsos * 60.0 / bpm
+
+
+def duracion_musical(valor, bpm: float) -> float:
+    """'1/8' -> segundos a ese tempo; un numero se toma como segundos."""
+    if isinstance(valor, str) and "/" in valor:
+        num, den = valor.rstrip("d").split("/")
+        s = 4 * 60.0 / bpm * float(num) / float(den)
+        return s * 1.5 if valor.endswith("d") else s
+    return float(valor)
+
+
+def curva(puntos: list, n: int, bpm: float, sr: int) -> np.ndarray:
+    """Automatizacion lineal entre [pulso, valor] -> un valor por muestra."""
+    xs = np.array([segundos(p, bpm) * sr for p, _ in puntos], dtype=np.float64)
+    ys = np.array([v for _, v in puntos], dtype=np.float64)
+    return np.interp(np.arange(n), xs, ys)
+
+
+# ---------------------------------------------------------------- notas
+
+def _humanizar(notas: list[Nota], humano: dict | None, bpm: float) -> list[Nota]:
+    if not humano:
+        return notas
+    rng = np.random.default_rng(humano.get("semilla", 1))
+    ms, dv = humano.get("ms", 0.0), humano.get("vel", 0)
+    feel = humano.get("feel_ms", 0.0)
+    fuera = []
+    for n in notas:
+        corrimiento = (feel + rng.normal(0, ms)) / 1000.0 * bpm / 60.0 if ms or feel else 0.0
+        vel = int(np.clip(n.vel + (rng.integers(-dv, dv + 1) if dv else 0), 1, 127))
+        fuera.append(Nota(max(0.0, n.inicio + corrimiento), n.dur, n.altura, vel))
+    return fuera
+
+
+def notas_de(pista: dict) -> list[Nota]:
+    """Del MIDI (filtrado por altura) y/o de la lista en linea, transpuesto y humanizado."""
+    notas: list[Nota] = []
+    if "midi" in pista:
+        _, _, crudas = leer(RAIZ / pista["midi"])
+        filtro = set(pista.get("notas_midi", []))
+        notas += [Nota(i, d, a, v) for i, d, a, v in crudas if not filtro or a in filtro]
+    notas += [Nota(*n) for n in pista.get("notas", [])]
+    if "patron" in pista:
+        notas += patron(pista["patron"])
+    t = pista.get("transponer", 0)
+    destino = pista.get("altura_fija")
+    notas = [Nota(n.inicio, n.dur, destino if destino is not None else n.altura + t, n.vel)
+             for n in notas]
+    return sorted(_humanizar(notas, pista.get("humano"), pista["_bpm"]), key=lambda n: n.inicio)
+
+
+def patron(p: dict) -> list[Nota]:
+    """Un patron de semicorcheas repetido: {'pasos': [0,4,8,12], 'compases': 16, 'altura': 36,
+    'vel': 100, 'dur': 0.25, 'acentos': {'4': 110}}."""
+    fuera = []
+    for c in range(p["compases"]):
+        for paso in p["pasos"]:
+            vel = p.get("acentos", {}).get(str(paso), p.get("vel", 100))
+            fuera.append(Nota(c * 4 + paso / 4.0, p.get("dur", 0.25), p["altura"], vel))
+    return fuera
+
+
+# ---------------------------------------------------------------- fuentes
+
+def ruta_sample(ruta: str) -> Path:
+    if ruta.startswith("core:"):
+        return CORE / ruta[5:]
+    p = Path(ruta)
+    return p if p.is_absolute() else RAIZ / p
+
+
+def _estereo(x: np.ndarray) -> np.ndarray:
+    x = np.atleast_2d(np.asarray(x, dtype=np.float32))
+    if x.shape[0] > x.shape[1]:
+        x = x.T
+    return np.vstack([x, x]) if x.shape[0] == 1 else x[:2]
+
+
+def cargar_sample(ruta: str, sr: int = SR) -> np.ndarray:
+    datos, sr_archivo = sf.read(str(ruta_sample(ruta)), always_2d=True, dtype="float32")
+    x = _estereo(datos.T)
+    if sr_archivo != sr:
+        import librosa
+        x = librosa.resample(x, orig_sr=sr_archivo, target_sr=sr)
+    return x
+
+
+def _transponer(x: np.ndarray, semitonos: float) -> np.ndarray:
+    if not semitonos:
+        return x
+    razon = 2 ** (semitonos / 12.0)
+    idx = np.arange(0, x.shape[1] - 1, razon)
+    return np.vstack([np.interp(idx, np.arange(x.shape[1]), c) for c in x]).astype(np.float32)
+
+
+def fuente_sample(f: dict, notas: list[Nota], n: int, bpm: float, sr: int) -> np.ndarray:
+    base = cargar_sample(f["archivo"], sr)
+    raiz, curva_vel = f.get("raiz"), f.get("curva_vel", 1.0)
+    salida = np.zeros((2, n), dtype=np.float32)
+    for nota in notas:
+        golpe = _transponer(base, nota.altura - raiz if raiz is not None else 0)
+        if f.get("cortar"):
+            largo = int(segundos(nota.dur, bpm) * sr)
+            golpe = golpe[:, :largo].copy()
+            fundido = min(golpe.shape[1], int(_FUNDIDO_S * sr))
+            if fundido:
+                golpe[:, -fundido:] *= np.linspace(1, 0, fundido, dtype=np.float32)
+        i = int(round(segundos(nota.inicio, bpm) * sr))
+        j = min(n, i + golpe.shape[1])
+        if i < n:
+            salida[:, i:j] += golpe[:, :j - i] * (nota.vel / 127.0) ** curva_vel
+    return salida
+
+
+_SURGE: dict[str, object] = {}
+
+
+def _instancia(f: dict, sr: int):
+    """Surge se reusa (tarda ~20 s en cargar y el patch reemplaza todo su estado);
+    los demas se cargan nuevos para no heredar parametros de la pista anterior."""
+    if f["tipo"] == "surge":
+        if "surge" not in _SURGE:
+            _SURGE["surge"] = vst.cargar("Surge XT")
+        plugin = _SURGE["surge"]
+        vst.poner_patch_surge(plugin, f["patch"], sr)
+    else:
+        plugin = vst.cargar(f["plugin"])
+        plugin([], duration=0.1, sample_rate=sr, reset=True)
+    vst.poner_parametros(plugin, f.get("params"), f.get("crudos"))
+    return plugin
+
+
+_SEPARACION_S = 0.001
+
+
+def _mensajes(notas: list[Nota], bpm: float) -> list[tuple[bytes, float]]:
+    """Note on/off en segundos. Si una nota termina justo cuando entra otra de la misma
+    altura, el off se adelanta 1 ms: en el mismo instante el sinte mataba la nota nueva
+    (ronda 1, musico: un golpe perdido cada 16 compases). Off antes que on al empatar."""
+    proximo: dict[int, list[float]] = {}
+    for n in notas:
+        proximo.setdefault(n.altura, []).append(segundos(n.inicio, bpm))
+    msgs = []
+    for n in notas:
+        t0 = segundos(n.inicio, bpm)
+        t1 = t0 + segundos(n.dur, bpm)
+        siguientes = [t for t in proximo[n.altura] if t0 < t <= t1 + 1e-9]
+        if siguientes:
+            t1 = max(t0, min(t1, min(siguientes) - _SEPARACION_S))
+        msgs.append((bytes([0x90, n.altura, n.vel]), t0))
+        msgs.append((bytes([0x80, n.altura, 0]), t1))
+    return sorted(msgs, key=lambda m: (m[1], m[0][0] == 0x90))
+
+
+def fuente_vst(f: dict, notas: list[Nota], n: int, bpm: float, sr: int,
+               autos: list[dict]) -> np.ndarray:
+    plugin = _instancia(f, sr)
+    msgs = _mensajes(notas, bpm)
+    if not autos:
+        audio = plugin(msgs, duration=n / sr, sample_rate=sr, reset=False)
+        return _ajustar_largo(_estereo(audio), n)
+    curvas = {a["param"]: curva(a["puntos"], n, bpm, sr) for a in autos}
+    partes, k = [], 0
+    for i in range(0, n, BLOQUE):
+        j = min(n, i + BLOQUE)
+        for param, c in curvas.items():
+            setattr(plugin, param, float(c[i]))
+        t_i, t_j = i / sr, j / sr
+        bloque = []
+        while k < len(msgs) and msgs[k][1] < t_j:
+            bloque.append((msgs[k][0], max(0.0, msgs[k][1] - t_i)))
+            k += 1
+        partes.append(_ajustar_largo(_estereo(plugin(bloque, duration=(j - i) / sr,
+                                                     sample_rate=sr, reset=False)), j - i))
+    return np.concatenate(partes, axis=1)
+
+
+def _ajustar_largo(x: np.ndarray, n: int) -> np.ndarray:
+    if x.shape[1] >= n:
+        return x[:, :n]
+    return np.pad(x, ((0, 0), (0, n - x.shape[1])))
+
+
+# ---------------------------------------------------------------- efectos
+
+def efecto(spec: dict, bpm: float):
+    """{'tipo': 'Compressor', ...kwargs de pedalboard} o {'vst': 'OTT', 'params': {...}}."""
+    if "vst" in spec:
+        plugin = vst.cargar(spec["vst"])
+        vst.poner_parametros(plugin, spec.get("params"), spec.get("crudos"))
+        return plugin
+    kwargs = {k: v for k, v in spec.items() if k != "tipo"}
+    if "delay_seconds" in kwargs:
+        kwargs["delay_seconds"] = duracion_musical(kwargs["delay_seconds"], bpm)
+    return getattr(pedalboard, spec["tipo"])(**kwargs)
+
+
+def cadena(audio: np.ndarray, specs: list[dict], autos: list[dict], bpm: float,
+           sr: int) -> np.ndarray:
+    """Pasa el audio por la cadena; con automatizacion, de a bloques sin resetear."""
+    if not specs:
+        return audio
+    efectos = [efecto(s, bpm) for s in specs]
+    if not autos:
+        return _ajustar_largo(_estereo(pedalboard.Pedalboard(efectos)(audio, sr)), audio.shape[1])
+    n = audio.shape[1]
+    curvas = [(efectos[a["efecto"]], a["param"], curva(a["puntos"], n, bpm, sr)) for a in autos]
+    partes = []
+    for i in range(0, n, BLOQUE):
+        for fx, param, c in curvas:
+            setattr(fx, param, float(c[i]))
+        x = audio[:, i:i + BLOQUE]
+        for k, fx in enumerate(efectos):
+            x = _ajustar_largo(_estereo(fx.process(x, sr, reset=(i == 0))), x.shape[1])
+        partes.append(x)
+    return np.concatenate(partes, axis=1)
+
+
+def sidechain(n: int, disparos_s: list[float], sc: dict, sr: int, largo_ciclo: int) -> np.ndarray:
+    """Curva de ducking: cae a -profundidad en `ataque_ms` y vuelve en `release_ms`."""
+    piso = 10 ** (-sc.get("profundidad_db", 8.0) / 20.0)
+    ataque = max(1, int(sc.get("ataque_ms", 2.0) / 1000 * sr))
+    release = max(1, int(sc.get("release_ms", 180.0) / 1000 * sr))
+    forma = 1.0 - (1.0 - piso) * (1.0 - np.linspace(0, 1, release) ** sc.get("curva", 1.6))
+    gan = np.ones(n, dtype=np.float32)
+    disparos = [int(t * sr) for t in disparos_s]
+    disparos += [d - largo_ciclo for d in disparos] if largo_ciclo else []
+    rampa = np.linspace(1, piso, ataque)
+    for d in disparos:
+        i0, i1 = max(0, d - ataque), min(n, d)
+        if i0 < i1:
+            gan[i0:i1] = np.minimum(gan[i0:i1], rampa[i0 - (d - ataque):i1 - (d - ataque)])
+        a, b = max(0, d), min(n, d + release)
+        if a < b:
+            gan[a:b] = np.minimum(gan[a:b], forma[a - d:b - d])
+    return gan
+
+
+def panear(x: np.ndarray, pan: float, ancho: float = 1.0) -> np.ndarray:
+    medio, lado = (x[0] + x[1]) / 2, (x[0] - x[1]) / 2 * ancho
+    l, r = medio + lado, medio - lado
+    ang = (pan + 1) * np.pi / 4
+    return np.vstack([l * np.cos(ang) * np.sqrt(2), r * np.sin(ang) * np.sqrt(2)]).astype(np.float32)
+
+
+# ---------------------------------------------------------------- receta
+
+def aplicar_cambios(receta: dict, cambios: list[str]) -> dict:
+    """Copia de la receta con 'pistas.bajo.ganancia_db=-2' aplicado (valor en JSON).
+
+    Es como se arma la rama de un experimento sin tocar el archivo: base y rama
+    difieren exactamente en lo que dice la linea, y la linea queda en el registro."""
+    nueva = copy.deepcopy(receta)
+    for cambio in cambios:
+        camino, valor = cambio.split("=", 1)
+        claves = camino.split(".")
+        nodo = nueva
+        for k in claves[:-1]:
+            nodo = nodo[int(k)] if isinstance(nodo, list) else nodo.setdefault(k, {})
+        try:
+            dato = json.loads(valor)
+        except json.JSONDecodeError:
+            dato = valor
+        if isinstance(nodo, list):
+            nodo[int(claves[-1])] = dato
+        else:
+            nodo[claves[-1]] = dato
+    return nueva
+
+
+def _disparos(nombre: str, notas: dict[str, list[Nota]], receta: dict) -> list[float]:
+    bpm = receta["bpm"]
+    if nombre == "negras":
+        return [segundos(p, bpm) for p in range(receta["compases"] * 4)]
+    if nombre not in notas:
+        raise KeyError(f"el sidechain pide la pista {nombre!r}, que no esta")
+    return sorted({segundos(n.inicio, bpm) for n in notas[nombre]})
+
+
+def _ganancia(pista: dict, autos: list[dict], n: int, bpm: float, sr: int) -> np.ndarray:
+    db = np.full(n, float(pista.get("ganancia_db", 0.0)))
+    for a in autos:
+        db = db + curva(a["puntos"], n, bpm, sr)
+    return (10 ** (db / 20.0)).astype(np.float32)
+
+
+def render_pista(pista: dict, notas: list[Nota], disparos: list[float] | None,
+                 receta: dict, n: int, ciclo: int, sr: int) -> np.ndarray:
+    bpm = receta["bpm"]
+    autos = pista.get("automatizacion", [])
+    por = {k: [a for a in autos if a["objetivo"] == k] for k in ("fuente", "cadena", "volumen")}
+    f = pista["fuente"]
+    if f["tipo"] == "sample":
+        audio = fuente_sample(f, notas, n, bpm, sr)
+    else:
+        audio = fuente_vst(f, notas, n, bpm, sr, por["fuente"])
+    audio = cadena(audio, pista.get("cadena", []), por["cadena"], bpm, sr)
+    audio = audio * _ganancia(pista, por["volumen"], n, bpm, sr)
+    if disparos is not None:
+        sc = pista["sidechain"]
+        con_siguiente = disparos + [t + ciclo / sr for t in disparos] if ciclo else disparos
+        audio = audio * sidechain(n, con_siguiente, sc, sr, ciclo)
+    return panear(audio, pista.get("pan", 0.0), pista.get("ancho", 1.0))
+
+
+def _plegar(x: np.ndarray, ciclo: int) -> np.ndarray:
+    """Lo que pasa del final de la seccion se suma al principio, como en un loop."""
+    fuera = x[:, :ciclo].copy()
+    resto = x[:, ciclo:]
+    while resto.shape[1]:
+        k = min(ciclo, resto.shape[1])
+        fuera[:, :k] += resto[:, :k]
+        resto = resto[:, k:]
+    return fuera
+
+
+def _retornos(envios: dict[str, dict[str, np.ndarray]], receta: dict, sr: int) -> dict[str, np.ndarray]:
+    """Cada bus pasa por cada return por separado: asi la cola de la reverb del bajo
+    queda en el stem del bajo, igual que en un tema real separado por Demucs."""
+    por_bus: dict[str, np.ndarray] = {}
+    for ret, buses in envios.items():
+        spec = receta.get("retornos", {}).get(ret)
+        if spec is None:
+            raise KeyError(f"hay envios a {ret!r} y no esta en 'retornos'")
+        for bus, senal in buses.items():
+            salida = cadena(senal, spec.get("cadena", []), [], receta["bpm"], sr)
+            salida = salida * 10 ** (spec.get("ganancia_db", 0.0) / 20.0)
+            por_bus[bus] = por_bus.get(bus, 0) + salida
+    return por_bus
+
+
+def _clave_pista(pista: dict, disparos: list[float] | None, receta: dict, n: int,
+                 ciclo: int, sr: int) -> str:
+    """Todo lo que decide el audio de una pista: su spec, el MIDI que lee, el tempo, el
+    largo, los disparos del sidechain y la version del motor."""
+    h = hashlib.sha256(json.dumps(pista, sort_keys=True, default=str).encode())
+    if "midi" in pista:
+        h.update((RAIZ / pista["midi"]).read_bytes())
+    h.update(json.dumps([receta["bpm"], receta["compases"], n, ciclo, sr, disparos]).encode())
+    h.update(_VERSION_MOTOR.encode())
+    return h.hexdigest()[:24]
+
+
+def _pista(pista: dict, notas: list[Nota], disparos: list[float] | None, receta: dict,
+           n: int, ciclo: int, sr: int, usar_cache: bool) -> np.ndarray:
+    """La pista renderizada, del cache si ya se hizo igual (P3 del arquitecto, ronda 1:
+    Surge no es determinista, y sin esto base y rama difieren tambien en lo que no se
+    cambio)."""
+    if not usar_cache:
+        return render_pista(pista, notas, disparos, receta, n, ciclo, sr)
+    ruta = CACHE_PISTAS / f"{_clave_pista(pista, disparos, receta, n, ciclo, sr)}.npy"
+    if ruta.exists():
+        return np.load(ruta)
+    audio = render_pista(pista, notas, disparos, receta, n, ciclo, sr)
+    ruta.parent.mkdir(parents=True, exist_ok=True)
+    np.save(ruta, audio)
+    return audio
+
+
+def render(receta: dict, solo: list[str] | None = None, sr: int = SR,
+           usar_cache: bool = True) -> dict:
+    """Devuelve {'master': (2, n), 'stems': {bus: (2, n)}, 'info': {...}}."""
+    bpm = receta["bpm"]
+    ciclo = int(round(segundos(receta["compases"] * 4, bpm) * sr))
+    circular = receta.get("circular", True)
+    n = ciclo + int(COLA_S * sr)
+    pistas = {k: {**v, "_bpm": bpm} for k, v in receta["pistas"].items()
+              if not v.get("mute") and (not solo or k in solo)}
+    notas = {k: notas_de(p) for k, p in pistas.items()}
+    buses: dict[str, np.ndarray] = {}
+    envios: dict[str, dict[str, np.ndarray]] = {}
+    for nombre, pista in pistas.items():
+        sc = pista.get("sidechain")
+        disparos = _disparos(sc["desde"], notas, receta) if sc else None
+        audio = _pista(pista, notas[nombre], disparos, receta, n, ciclo if circular else 0, sr, usar_cache)
+        bus = pista.get("bus", "melodico")
+        buses[bus] = buses.get(bus, 0) + audio
+        for ret, nivel in pista.get("envios", {}).items():
+            envios.setdefault(ret, {})
+            envios[ret][bus] = envios[ret].get(bus, 0) + audio * float(nivel)
+    for bus, cola in _retornos(envios, receta, sr).items():
+        buses[bus] = buses.get(bus, 0) + cola
+    stems = {}
+    for bus, senal in buses.items():
+        spec = receta.get("buses", {}).get(bus, {})
+        senal = cadena(senal, spec.get("cadena", []), [], bpm, sr)
+        senal = senal * 10 ** (spec.get("ganancia_db", 0.0) / 20.0)
+        stems[bus] = _plegar(senal, ciclo) if circular else senal
+    suma = sum(stems.values())
+    return {"stems": stems, **masterizar(suma, receta, sr)}
+
+
+def masterizar(suma: np.ndarray, receta: dict, sr: int) -> dict:
+    from plomo.mezcla_motor import masterizar as _master
+    spec = receta.get("master", {})
+    pre = cadena(suma, spec.get("cadena", []), [], receta["bpm"], sr)
+    pico_pre = float(20 * np.log10(np.abs(pre).max() + 1e-12))
+    if spec.get("omitir"):       # el barrido mide una pista sola: no hay master que hacer
+        return {"master": pre, "info": {"lufs": None, "true_peak_dbtp": None,
+                                        "pico_antes_del_master_db": round(pico_pre, 2)}}
+    final, info = _master(np.ascontiguousarray(pre.T, dtype=np.float32).copy(),
+                          spec.get("lufs", -9.0), spec.get("techo_dbtp", -1.0))
+    return {"master": np.asarray(final).T, "info": {**info, "pico_antes_del_master_db": round(pico_pre, 2)}}
+
+
+def guardar(resultado: dict, carpeta: Path, etiqueta: str, receta: dict,
+            cambios: list[str] | None = None, sr: int = SR) -> Path:
+    carpeta.mkdir(parents=True, exist_ok=True)
+    destino = carpeta / f"{etiqueta}.wav"
+    sf.write(destino, resultado["master"].T, sr, subtype="PCM_24")
+    stems = carpeta / f"{etiqueta}_stems"
+    stems.mkdir(exist_ok=True)
+    for bus, x in resultado["stems"].items():
+        sf.write(stems / f"{bus}.wav", x.T, sr, subtype="FLOAT")
+    info = {"etiqueta": etiqueta, "receta": receta.get("nombre"), "cambios": cambios or [],
+            "bpm": receta["bpm"], "compases": receta["compases"], **resultado["info"]}
+    (carpeta / f"{etiqueta}.json").write_text(json.dumps(info, ensure_ascii=False, indent=1),
+                                              encoding="utf-8")
+    return destino

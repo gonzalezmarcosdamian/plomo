@@ -1,0 +1,167 @@
+[
+ {
+  "id": "C001",
+  "fecha": "2026-11-28",
+  "enunciado": "Demucs no separa por instrumento sino por forma: lo sostenido y ancho va a other, un golpe con hueco se reparte entre other y drums, lo angosto y grave va a bass. Una capa se predice por donde la va a mandar Demucs, no por como suena sola.",
+  "refuta_si": "una sierra sostenida y ancha en el registro del bajo queda mayoritariamente en bass (fuga_demucs.py > 50% a bass en 150-400 Hz), o un golpe melodico con hueco queda > 90% en other",
+  "alcance": "oficio",
+  "a_favor": [
+   "E011: la sierra con chorus sostenida del bajo_c pierde 13.5 dB en 400-1200 Hz del stem bass y +30 dB de grave a other",
+   "E012: la capa angosta (ancho 0.45) de musico_b se fue al stem bass y tapo un bajo oscuro: la ganancia vino de ahi",
+   "E005/E009: el golpe con hueco de armonia_a se repartio entre other y drums y el beat tracker sobre ese stem leyo 80.75 BPM",
+   "E003: el lavado de entrada fue 97% a drums; el real lo lee como other"
+  ],
+  "en_contra": []
+ },
+ {
+  "id": "C002",
+  "fecha": "2026-11-28",
+  "enunciado": "El mismo render no da dos veces el mismo numero: cinco replicas identicas de v0 dan distancias de 1.733 a 1.766 (rango 0.033). Una rama que mejora menos que eso no mejoro, y cada lectura arranca por el ruido.",
+  "refuta_si": "cinco replicas sin cambios, sin fijar semillas, dan un rango de distancia < 0.01",
+  "alcance": "oficio",
+  "a_favor": [
+   "calibracion.json 2026-11-28: 5 replicas sin cache, rango 0.033 (sd 0.014)",
+   "E018: cachear las pistas que no cambian bajo el ruido de 0.062 a 0.033, no a cero (refutada su prediccion < 0.01)",
+   "productor r1: dos renders de Ghost Pad difieren a -16.5 dB contra una senal de -18.5; melodia ataques 2.80/5.07/5.13/1.80 en cuatro renders",
+   "bajo r1: el unisono de Surge da +-1.4 dB de sidechain sin Demucs",
+   "E014: r1_armonia_c (1.736) contra v0 (1.766) se leia como ganancia y es 0.030, dentro del ruido"
+  ],
+  "en_contra": []
+ },
+ {
+  "id": "C003",
+  "fecha": "2026-11-28",
+  "enunciado": "El tema real contra otro tramo de si mismo da 0.77, no 0: bajar de ahi es copiar un tramo, y las dimensiones que el real no sostiene contra si mismo no se persiguen ni se vuelven regla.",
+  "refuta_si": "el real contra otro tramo de 16 compases del mismo drop da < 0.3, o las 7 dimensiones ruidosas cambian casi todas con otro tramo",
+  "alcance": "oficio",
+  "a_favor": [
+   "control_real (compases 153-168): distancia 0.768, 7 de 31 fuera (calibracion.json)",
+   "holdout.json corregido: 'bajo suena' salia del genero y va de 58% a 94% dentro del mismo tema; sin el control se escribia una regla falsa"
+  ],
+  "en_contra": []
+ },
+ {
+  "id": "C004",
+  "fecha": "2026-11-28",
+  "enunciado": "Si la referencia y el render se miden por caminos distintos (otra ventana, otro tempo), el numero mide el camino y no el sonido: antes de abrir una rama por un desvio raro, se sospecha del instrumento.",
+  "refuta_si": "en la ronda 2, con ventana y tempo fijados en los dos lados, aparece otro desvio grande que resulta ser del sonido sin que haya un defecto de camino",
+  "alcance": "oficio",
+  "a_favor": [
+   "E019: con el bpm de la receta el bombo x compas de armonia_a pasa de 7.9 a 4.88 (parcial: el resto es el golpe repartido por Demucs)",
+   "productor r1: separar cacheaba por int(desde) y la referencia se media 0.448 s antes y 35.74 s contra 31.48 s del render",
+   "armonia r1: traducir leyo 76.95 BPM en una rama y 123.05 en las otras; todos los conteos x1.6"
+  ],
+  "en_contra": []
+ },
+ {
+  "id": "C005",
+  "fecha": "2026-11-28",
+  "enunciado": "La distancia no ve lo que SOBRA cuando cae en un stem que ya tiene energia: un gancho de mas o una cama de aire no la mueven. Lo que sobra lo dice una medida propia de la capa o el oido del DJ, no la distancia.",
+  "refuta_si": "agregar una capa audible (6 dB o mas sobre el piso de su banda) que el real no tiene mueve la distancia mas que el ruido (0.033)",
+  "alcance": "oficio",
+  "a_favor": [
+   "E013: el gancho en vez del acorde da 1.674 contra 1.649 de musico_a (+0.025, dentro del ruido)",
+   "E001: la textura da 1.771 contra 1.766 de v0 y sube el piso de agudo (lo vio inventario, no la distancia)",
+   "E003: el lavado de entrada da 1.773 contra 1.766",
+   "E025: la textura sobre v1_comun da 1.153 contra 1.142 (ruido) y sube el piso p10 de 6-12k 4.8 dB y el de 12-20k 8.0 dB (inventario.py)"
+  ],
+  "en_contra": []
+ },
+ {
+  "id": "C006",
+  "fecha": "2026-11-28",
+  "enunciado": "El arquitecto promete efectos y ahorros mas grandes que los que llegan: el ruido bajo a 0.033 y no a menos de 0.01, el tempo fijo dejo el bombo en 4.88 y no en tolerancia, y su propia iteracion costo 167k contra 125k estimados (+34%).",
+  "refuta_si": "en la ronda 2, E015-E017 llegan dentro de lo predicho (2 de 3 o mas) con el mismo margen con que fueron escritos",
+  "alcance": "oficio",
+  "a_favor": [
+   "E018: ruido distancia 0.062 -> 0.033, predijo < 0.01",
+   "E019: bombo x compas 7.9 -> 4.88, predijo volver a tolerancia (4.125 +- 0.3)",
+   "corridas.json, arquitectura i1: 166839 tokens y 13.6 min contra ~125k/26 min estimados por el agente"
+  ],
+  "en_contra": []
+ },
+ {
+  "id": "C007",
+  "fecha": "2026-11-28",
+  "enunciado": "El bajo del drop es un Re grave (D1) con el segundo armonico mandando: suena 'en D2', pero transpuesto arriba con un sub casi senoidal pierde el cuerpo de 110-400 Hz. En D1 con un patch con armonicos la mezcla se acerca 1.766 -> 1.382, y el centroide del bajo se sostiene en la combinacion.",
+  "refuta_si": "el mismo patch (Basses/Theme) en D2 da centroide y cresta espectral del bajo mas cerca del real que en D1",
+  "alcance": "este tema",
+  "a_favor": [
+   "E004: r1_bajo_a 1.766 -> 1.382, 6/6, centroide 107 -> 184 (real 197)",
+   "E020: en v1_comun el centroide del bajo sigue subiendo, 107 -> 163 Hz"
+  ],
+  "en_contra": []
+ },
+ {
+  "id": "C008",
+  "fecha": "2026-11-28",
+  "enunciado": "Las mejoras de bateria y de bajo no suman enteras: juntas bajan 0.62 contra 0.76 de la suma (83%). El bombo nuevo se queda con el grave que el bajo tenia bajo su cola, y el bajo pierde nivel contra la bateria (-0.1 -> -1.1 tolerancias).",
+  "refuta_si": "con el kick de v0 y el bajo de r1_bajo_a, 'nivel bajo vs bat' sigue en -1.1: la interaccion no es del bombo",
+  "alcance": "este tema",
+  "a_favor": [
+   "E020: v1_comun 1.142 contra 1.011 si sumaran; nivel bajo vs bat -0.25 (bateria_c) y -0.13 (bajo_a) por separado, -1.06 juntos; cresta bateria -1.05",
+   "bateria r1: con el kick Rerubbed el sidechain bajo medido pasa de -25 a -35 dB sin tocar el bajo"
+  ],
+  "en_contra": []
+ },
+ {
+  "id": "C009",
+  "fecha": "2026-11-28",
+  "enunciado": "Una capa se juzga sobre la base que va a tener, no sobre la vieja: el mismo pad que sobre v0 no movia nada bajo 0.17 sobre la bateria y el bajo nuevos. Una rama nula sobre una base mala no esta descartada.",
+  "refuta_si": "en la ronda 2, tres ramas que dieron nulas sobre v0 siguen nulas (dentro del ruido) sobre v1",
+  "alcance": "oficio",
+  "a_favor": [
+   "E014 contra E021: el pad de r1_armonia_c da 1.766 -> 1.736 sobre v0 (ruido) y 1.142 -> 0.974 sobre v1_comun (5 veces el ruido)",
+   "musico r1: 'una capa no se juzga sobre una base con el melodico 10 dB arriba'; con el pad de v0 Demucs le sacaba 1-2 kHz a la bateria (bateria r1)"
+  ],
+  "en_contra": []
+ },
+ {
+  "id": "C010",
+  "fecha": "2026-11-28",
+  "enunciado": "Lo melodico del drop va 10-12 dB abajo de la bateria y golpea en el 1.5 y el 3.5 con un timbre que se abre: el pad de armonia_c (Melon, golpes legato de 2 pulsos, pasaaltos que baja desde el compas 8) lo pone en su lugar y arrastra la cola, la cresta y el balance tonal a tolerancia.",
+  "refuta_si": "un pad sostenido sin golpes, al mismo nivel (-19 dB contra la bateria), da la misma distancia que el de golpes",
+  "alcance": "este tema",
+  "a_favor": [
+   "E021: nivel melod vs bat -8.9 -> -19.3 (real -20.3), cola melodico 0.34 -> 0.18, balance tonal 1.94 -> 1.05 tolerancias, distancia 1.142 -> 0.974",
+   "E005: con -13 dB, armonia_a ya daba nivel melod vs bat -18.0 contra -17.9 del real"
+  ],
+  "en_contra": []
+ },
+ {
+  "id": "C011",
+  "fecha": "2026-11-28",
+  "enunciado": "El golpe de los pasos 6 y 14 es UN evento y alguien tiene que darlo: sobre v0 lo dio la perc de bateria, pero con el pad golpeando la perc lo duplica (Demucs manda parte del golpe del pad a drums y 'clap x compas' cuenta 1.3 golpes de mas por compas). La distancia no distingue uno de otro.",
+  "refuta_si": "con pad golpeando, la variante CON perc da 'clap x compas' en tolerancia y mas cerca que sin perc",
+  "alcance": "este tema",
+  "a_favor": [
+   "E008: sin golpe melodico en 6 y 14, la perc acerca 1.468 -> 1.395",
+   "E022: con el pad de armonia_c, sacar la perc baja clap x compas +2.56 -> +1.31 tolerancias (distancia 0.974 -> 0.947, ruido)",
+   "E024: con el stab del musico, sacar la perc baja clap x compas +2.50 -> +1.19 (distancia 1.167 -> 1.171, ruido)"
+  ],
+  "en_contra": []
+ },
+ {
+  "id": "C012",
+  "fecha": "2026-11-28",
+  "enunciado": "La forma ritmica de una capa no alcanza para elegirla: el stab del musico tenia la forma mas parecida al real (0.71 contra 0.33 del pad de armonia_c) y perdio en la mezcla por el ancho al doble y la cola larga.",
+  "refuta_si": "en la ronda 2 la forma de medir_capa ordena tres capas candidatas igual que comparar_calco",
+  "alcance": "oficio",
+  "a_favor": [
+   "E023 + medir_capa: stab+rodado forma 0.71, ancho 1.27 (real 0.63), cola melodico fuera; v1_stab 1.167 contra v1_armc 0.974 con forma 0.33"
+  ],
+  "en_contra": []
+ },
+ {
+  "id": "C013",
+  "fecha": "2026-11-28",
+  "enunciado": "Entre golpe y golpe el agudo del real no se calla: su piso de 6-12 kHz esta 14 dB arriba del nuestro. La cama de aire del productor cierra un tercio a la mitad de ese hueco (6-12k -7.1 -> -2.3 dB, real +7.0; 12-20k -19.2 -> -11.2, real -2.9) y la distancia no la ve.",
+  "refuta_si": "el piso p10 de 6-12k de la mezcla de otro tramo del real (153-168) esta dentro de 3 dB del de v1_comun: el hueco era de este tramo",
+  "alcance": "este tema",
+  "a_favor": [
+   "E025 + inventario.py sobre la mezcla: piso p10 6-12k/12-20k ref +7.0/-2.9, v1_comun -7.1/-19.2, con textura -2.3/-11.2",
+   "E001 (productor r1): el piso de agudo de v0 queda abajo del real y la textura lo sube"
+  ],
+  "en_contra": []
+ }
+]

@@ -27,6 +27,9 @@ eso: leer `docs/MI_SONIDO.md` antes de opinar sobre musica.
 | Pipeline, base de Rekordbox, scripts, exportar al pen | `tecnico` |
 | Carpetas del disco, vistas, duplicados, orden de la biblioteca | `archivista` |
 | Analizar un track de referencia, ingenieria inversa de produccion | `productor` |
+| Producir un tema propio que suene real, iterar un calco, "el bucle se clavo" | `aprendizaje` (reparte a bateria, bajo, armonia, musico, mezclador, productor) |
+| Mezcla de un render contra una referencia, una dimension por vuelta | `mezclador` |
+| Mejorar el workflow de los agentes, auditar el costo de una ronda, briefs, herramientas compartidas | `arquitecto` |
 | Video de YouTube: guion, titulos, timestamps, portada | `video` |
 | Reels, identidad, calendario, metricas de contenido | `redes` |
 

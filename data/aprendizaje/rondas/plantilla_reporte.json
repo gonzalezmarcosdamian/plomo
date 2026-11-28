@@ -1,0 +1,77 @@
+{
+ "_como": "Reporte de un agente en una ronda del estudio. Se copia a data/aprendizaje/rondas/rN_<agente>.json y se completa. Los campos _como se borran. Todo numero sale de un comando (comparar_calco, aprender cerrar, inventario), no de memoria.",
+ "ronda": "rN",
+ "agente": "",
+ "modelo": "opus",
+ "costo": {
+  "_como": "lo que dice la notificacion de cierre; si no lo sabes, estimado=true",
+  "tokens": null,
+  "herramientas": null,
+  "minutos": null,
+  "estimado": false
+ },
+ "presupuesto": {
+  "tokens": null,
+  "minutos": null,
+  "corte_aplicado": false,
+  "por_que": ""
+ },
+ "fase0": {
+  "_como": "el ruido y las dimensiones no legibles que te dio el brief; si las usaste distinto, decilo",
+  "ruido_distancia": null,
+  "dims_no_legibles": []
+ },
+ "ramas": [
+  {
+   "rama": "rN_<agente>_a",
+   "experimento": "E0NN",
+   "base": "v0",
+   "metodo": "ablacion|barrido|analisis-por-sintesis|...",
+   "hipotesis": "",
+   "cambio": "",
+   "predice": ["<dimension de la medida>:+|-[:umbral]", "distancia:-"],
+   "refuta_si": "",
+   "distancia": {"base": null, "rama": null, "ruido": null},
+   "aciertos": "k/n",
+   "rompio_de_paso": [{"dimension": "", "de": null, "a": null}],
+   "veredicto": "combinar|no combinar|mixta"
+  }
+ ],
+ "para_combinar": {
+  "_como": "la mejor rama: archivo y SOLO tus pistas, para que combinar.py las tome sin leer prosa",
+  "archivo": "data/estudio/ramas/rN_<agente>_x.json",
+  "pistas": []
+ },
+ "aprendido": "una frase que el DJ entienda, con el numero al lado",
+ "siguiente": "",
+ "defectos_de_instrumento": [
+  {
+   "_como": "un defecto de un archivo con dueño: se reporta, no se arregla",
+   "archivo": "",
+   "que": "",
+   "evidencia": "",
+   "afecta_a": []
+  }
+ ],
+ "choques": [
+  {
+   "_como": "otra capa que modela lo mismo que la tuya (p. ej. el golpe de los pasos 6 y 14 de r1)",
+   "con": "",
+   "capa": "",
+   "propuesta": ""
+  }
+ ],
+ "herramientas_propias_en_scratch": [
+  {
+   "_como": "lo que escribiste en <scratchpad>/<agente>/; si mide lo mismo que una comun, decir cual y que le falto",
+   "ruta": "<scratchpad>/<agente>/x.py",
+   "que_mide": "",
+   "comun_equivalente": "inventario.py|medir_capa.py|fuga_demucs.py|barrido.py|ninguna",
+   "que_le_falto_a_la_comun": ""
+  }
+ ],
+ "falto_en_mi_definicion": [
+  {"seccion": "", "que_dice": "", "que_mediste": ""}
+ ],
+ "falto_en_el_brief": []
+}

@@ -1,0 +1,216 @@
+{
+ "nombre": "calco_interlocutor",
+ "que_es": "Calco del drop de Tali Muss - Interlocutor (Kebin Van Reeken Remix), compases 137-152. Ejercicio de aprendizaje: no se publica (la melodia y el arreglo son ajenos).",
+ "referencia": {
+  "archivo": "C:/Users/gonza/Documents/Music/Biblioteca/2026-06/Tali Muss - Interlocutor (Kebin Van Reeken Extended Remix) [Univack].mp3",
+  "desde": 268.548,
+  "stems": "postproduction/stems/htdemucs/Tali_Muss_-_Interlocutor__Kebin_Van_Reek_268_35_1782784049",
+  "stems_desde": 258.1,
+  "nota_stems": "los stems de Demucs empiezan en el segundo 258.1 (copiar_tema con --desde 268.1, menos el margen de 10 s)"
+ },
+ "bpm": 122,
+ "compases": 16,
+ "circular": true,
+ "pistas": {
+  "kick": {
+   "bus": "bateria",
+   "fuente": {
+    "tipo": "sample",
+    "archivo": "core:One Shots/Drums/Kick/Kick 909 Prommer.wav"
+   },
+   "patron": {
+    "pasos": [
+     0,
+     4,
+     8,
+     12
+    ],
+    "compases": 16,
+    "altura": 36,
+    "vel": 120
+   },
+   "cadena": [
+    {
+     "tipo": "HighpassFilter",
+     "cutoff_frequency_hz": 28
+    }
+   ]
+  },
+  "clap": {
+   "bus": "bateria",
+   "fuente": {
+    "tipo": "sample",
+    "archivo": "core:One Shots/Drums/Clap/Clap 909 Reviv.wav"
+   },
+   "patron": {
+    "pasos": [
+     4,
+     12
+    ],
+    "compases": 16,
+    "altura": 39,
+    "vel": 104
+   },
+   "humano": {
+    "ms": 1.5,
+    "vel": 6,
+    "semilla": 3
+   },
+   "ganancia_db": -6,
+   "envios": {
+    "reverb": 0.12
+   }
+  },
+  "hat": {
+   "bus": "bateria",
+   "fuente": {
+    "tipo": "sample",
+    "archivo": "core:One Shots/Drums/Hihat/Hihat Closed 909.aif"
+   },
+   "patron": {
+    "pasos": [
+     2,
+     6,
+     10,
+     14
+    ],
+    "compases": 16,
+    "altura": 42,
+    "vel": 96
+   },
+   "humano": {
+    "ms": 2.0,
+    "vel": 10,
+    "semilla": 4
+   },
+   "ganancia_db": -10,
+   "pan": 0.1
+  },
+  "shaker": {
+   "bus": "bateria",
+   "fuente": {
+    "tipo": "sample",
+    "archivo": "core:One Shots/Drums/Shaker/Cabasa DECAP 1.wav"
+   },
+   "patron": {
+    "pasos": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "compases": 16,
+    "altura": 70,
+    "vel": 70,
+    "acentos": {
+     "2": 92,
+     "6": 92,
+     "10": 92,
+     "14": 92
+    }
+   },
+   "humano": {
+    "ms": 2.5,
+    "vel": 12,
+    "semilla": 5
+   },
+   "ganancia_db": -16,
+   "pan": -0.25
+  },
+  "bajo": {
+   "bus": "bajo",
+   "fuente": {
+    "tipo": "surge",
+    "patch": "Basses/Deep End"
+   },
+   "midi": "postproduction/bocetos/calco_interlocutor/02_bajo.mid",
+   "transponer": 12,
+   "sidechain": {
+    "desde": "kick",
+    "profundidad_db": 14,
+    "release_ms": 220
+   },
+   "ganancia_db": -4
+  },
+  "pad": {
+   "bus": "melodico",
+   "fuente": {
+    "tipo": "surge",
+    "patch": "Pads/Ghost Pad"
+   },
+   "midi": "postproduction/bocetos/calco_interlocutor/01_acordes.mid",
+   "transponer": 12,
+   "sidechain": {
+    "desde": "kick",
+    "profundidad_db": 8,
+    "release_ms": 260
+   },
+   "ganancia_db": -8,
+   "envios": {
+    "reverb": 0.3,
+    "delay": 0.15
+   }
+  }
+ },
+ "retornos": {
+  "reverb": {
+   "cadena": [
+    {
+     "tipo": "Reverb",
+     "room_size": 0.82,
+     "damping": 0.5,
+     "wet_level": 1.0,
+     "dry_level": 0.0,
+     "width": 1.0
+    },
+    {
+     "tipo": "HighpassFilter",
+     "cutoff_frequency_hz": 250
+    }
+   ]
+  },
+  "delay": {
+   "cadena": [
+    {
+     "tipo": "Delay",
+     "delay_seconds": "3/16",
+     "feedback": 0.35,
+     "mix": 1.0
+    },
+    {
+     "tipo": "HighpassFilter",
+     "cutoff_frequency_hz": 300
+    }
+   ]
+  }
+ },
+ "buses": {
+  "bateria": {
+   "cadena": [
+    {
+     "tipo": "Compressor",
+     "threshold_db": -12,
+     "ratio": 2.5,
+     "attack_ms": 10,
+     "release_ms": 120
+    }
+   ]
+  }
+ },
+ "master": {
+  "lufs": -9.0,
+  "techo_dbtp": -1.0
+ }
+}

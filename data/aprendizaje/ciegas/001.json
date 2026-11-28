@@ -1,0 +1,13 @@
+{
+ "numero": "001",
+ "fecha": "2026-11-28",
+ "receta": "calco_interlocutor",
+ "etiqueta": "v1",
+ "primero_es_real": [
+  false,
+  false,
+  true,
+  false
+ ],
+ "respuestas": null
+}

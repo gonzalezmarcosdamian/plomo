@@ -9,6 +9,52 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-11-28 — el estudio sin Live, el calco de Interlocutor y los agentes de aprendizaje y arquitecto
+
+Pedido: *"hace un agente de aprendizaje e itera con todos los agentes, al agente productor, necesito hacer
+musica y que suene como un tema real"*; despues *"utiliza diferentes metodos de aprendizajes cientificos"*,
+*"suma un agente IA arquitect"* y *"muy importante los metodos de aprendizaje cientificos e iterables para los
+algoritmos y programacion y agentes"*.
+
+**El estudio.** Los plugins gratis cargan en `pedalboard` y suenan desde Python; Surge XT toma sus 3563 patches
+de fabrica reescribiendo el estado de JUCE (`src/plomo/vst.py`). Con eso, `src/plomo/estudio.py` renderiza una
+receta JSON en ~30 s con automatizacion, returns, buses, sidechain y master a -9 LUFS: lo que el puente OSC no
+llegaba a hacer. Ver `docs/ESTUDIO.md`.
+
+**El ejercicio.** Calco del drop de Interlocutor (Kebin Van Reeken), compases 137-152: analisis por sintesis, no
+se publica. Vara: `comparar_calco.py` (distancia normalizada, Demucs en los dos lados).
+
+**Ronda 1** (bateria, bajo, armonia, musico, productor en paralelo; 1.47M tokens; el mas largo 73 min). Cada uno
+pre-registro sus predicciones en `aprender.py` antes de renderizar. Lo que se aprendio del tema real: el bajo es
+D1 con el segundo armonico mandando (no D2, y el Eb no existe); las piezas de bateria son estereo de origen y el
+bombo esta en 51 Hz; el "acorde" es D5 con octavas (la F# es un armonico) que golpea en el 1.5 y el 3.5; el drop
+no tiene gancho (falsado: un gancho puntua igual, la distancia no ve lo que sobra); `vocals` esta vacio.
+
+**La vara estaba mal y se arreglo despues de la ronda.** El control positivo (el real contra sus 16 compases
+siguientes) da 0.77, no 0; Surge no es determinista; la referencia se media 0.448 s corrida y con ~18 compases;
+el tempo se adivinaba (77-81 BPM en dos ramas); Demucs corria con un corrimiento al azar; una nota se comia a la
+siguiente de la misma altura. Arreglados con tests (66 en verde): ventana exacta y bpm de la receta por defecto,
+`--shifts 0`, cache por pista, `_mensajes`, y `scripts/calibrar.py` como fase 0. Las 14 ramas se re-renderizaron
+y se volvieron a medir: ruido 0.033, piso 0.768, v0 1.766. Las dos ramas del productor y las de armonia quedaron
+dentro del ruido.
+
+**El arquitecto** auditó la ronda (12 hallazgos: ~40% del costo fue leer la referencia por separado, el golpe de
+los pasos 6 y 14 construido tres veces, el scratchpad compartido) y propuso el workflow v2 en fases. Aplicado: tres
+medidores compartidos con test (`inventario.py`, `medir_capa.py`, `fuga_demucs.py`), seccion "En el estudio" en
+seis agentes, plantillas de brief y reporte. Sus predicciones quedaron pre-registradas (E015-E019); las dos
+numericas que ya se pudieron cerrar salieron refutadas en el tamaño (acerto la direccion).
+
+**Fase 3 (aprendizaje):** combinacion factorial. **v1 = bateria_c sin perc + bajo_a + pad de armonia_c + textura:
+0.922** contra 1.766. Bateria y bajo juntos suman menos que por separado (interaccion 0.131); el pad que era nulo
+sobre v0 baja 0.17 sobre la base nueva; el golpe de 6 y 14 lo da uno solo. 13 creencias (C001-C013).
+
+**Prueba ciega 001** armada (4 pares, `postproduction/render/ciegas/001`), esperando al DJ.
+
+Costo del dia en agentes: ~2.0M tokens (`data/agentes/corridas.json`). Los agentes se subestiman su propio costo:
+el arquitecto 33%, aprendizaje 55%.
+
+---
+
 ## 2026-11-28 — set 165 v5: salen Eskimo y Stella, Too High a la reserva, cierra Your Love
 
 "del 165 cambia eskimo", "magma viene volando y este hace un freno", "cambia stella". Los dos son cambios, no

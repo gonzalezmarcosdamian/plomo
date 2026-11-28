@@ -1,0 +1,189 @@
+[
+ {
+  "fecha": "2026-11-28",
+  "ronda": "estudio r1",
+  "agente": "productor",
+  "tarea": "inventario de capas del drop real + capas de fondo",
+  "tokens": 267113,
+  "herramientas": 68,
+  "minutos": 35.5,
+  "ramas": 2,
+  "experimentos": [
+   "E001",
+   "E003"
+  ],
+  "aporte": "inventario de 13 capas; encontro dos defectos de instrumento (Surge no determinista, ventana de la referencia corrida 0.448 s y de ~18 compases)",
+  "mejora_distancia": "ninguna real (1.58 -> 1.527 era ruido)",
+  "herramientas_propias_en_scratch": [
+   "inventario.py",
+   "detalle.py",
+   "piso.py",
+   "tonal.py",
+   "crece.py",
+   "impacto.py",
+   "lavado_ref.py",
+   "elegir_cama.py",
+   "final_cama.py",
+   "elegir_lavado.py",
+   "ajustar_lavado2.py",
+   "determinismo.py"
+  ]
+ },
+ {
+  "fecha": "2026-11-28",
+  "ronda": "estudio r1",
+  "agente": "bateria",
+  "tarea": "bateria del calco",
+  "tokens": 304881,
+  "herramientas": 119,
+  "minutos": 47.4,
+  "ramas": 3,
+  "experimentos": [
+   "E002",
+   "E006",
+   "E008"
+  ],
+  "aporte": "1.580 -> 1.252 (solo bateria 1.27 -> 0.42); 14/15 predicciones",
+  "mejora_distancia": 0.328,
+  "herramientas_propias_en_scratch": [
+   "perfil.py",
+   "eval_bat.py",
+   "feel.py",
+   "caida2.py",
+   "sub_dist.py",
+   "rama_bc.py"
+  ]
+ },
+ {
+  "fecha": "2026-11-28",
+  "ronda": "estudio r1",
+  "agente": "armonia",
+  "tarea": "capas sostenidas del calco",
+  "tokens": 305786,
+  "herramientas": 118,
+  "minutos": 65.1,
+  "ramas": 3,
+  "experimentos": [
+   "E005",
+   "E009",
+   "E014"
+  ],
+  "aporte": "D5 con octavas (no D mayor), golpes con hueco en 2 y 4, nivel -18 dB contra bateria; encontro que traducir adivina el tempo (77-81 BPM en dos ramas)",
+  "mejora_distancia": 0.016,
+  "herramientas_propias_en_scratch": [
+   "arm_rama.py",
+   "rapido.py",
+   "arm_tempo_fijo.py",
+   "picos.py (pisado por otro agente)"
+  ]
+ },
+ {
+  "fecha": "2026-11-28",
+  "ronda": "estudio r1",
+  "agente": "musico",
+  "tarea": "capa ritmico-melodica del calco",
+  "tokens": 316894,
+  "herramientas": 108,
+  "minutos": 66.1,
+  "ramas": 3,
+  "experimentos": [
+   "E010",
+   "E012",
+   "E013"
+  ],
+  "aporte": "el drop no tiene gancho (falsacion: un gancho puntua 0.02 mejor, dentro del ruido; forma -0.05 contra 0.69); acorde con hueco + capa media que entra en el compas 8; bug de note-off/note-on coincidentes",
+  "mejora_distancia": "0.055 real (a); la b (-0.16) es Demucs mandando la capa al bajo",
+  "herramientas_propias_en_scratch": [
+   "pistas.py",
+   "pistas2.py",
+   "solo.py",
+   "sim.py"
+  ]
+ },
+ {
+  "fecha": "2026-11-28",
+  "ronda": "estudio r1 (auditoria)",
+  "agente": "arquitecto",
+  "tarea": "auditar la ronda 1 y proponer workflow v2",
+  "tokens": 182539,
+  "herramientas": 22,
+  "minutos": 6.8,
+  "ramas": 0,
+  "experimentos": [],
+  "aporte": "12 hallazgos cuantificados, workflow v2 en 5 fases (~800k tokens contra ~1.45M), 11 cambios priorizados, plantillas de brief y reporte",
+  "mejora_distancia": null,
+  "nota": "se paso del presupuesto pedido (120k)"
+ },
+ {
+  "fecha": "2026-11-28",
+  "ronda": "estudio r1",
+  "agente": "bajo",
+  "tarea": "bajo del calco",
+  "tokens": 271423,
+  "herramientas": 120,
+  "minutos": 72.8,
+  "ramas": 3,
+  "experimentos": [
+   "E004",
+   "E007",
+   "E011"
+  ],
+  "aporte": "1.580 -> 1.206 con solo sonido y octava (D1, Basses/Theme); el Eb no existe; Demucs toma una sierra sostenida por sinte",
+  "mejora_distancia": 0.374,
+  "herramientas_propias_en_scratch": [
+   "bajo/perfil_bajo.py",
+   "bajo/sonda.py",
+   "bajo/parciales.py",
+   "bajo/fuga.py",
+   "bajo/celula.py",
+   "bajo/linea.py",
+   "bajo/alturas.py",
+   "bajo/ataques.py",
+   "bajo/analizar_bajo.py",
+   "bajo/parciales_drums.py",
+   "bajo/pyin_check.py"
+  ]
+ },
+ {
+  "fecha": "2026-11-28",
+  "ronda": "arquitectura i1",
+  "agente": "arquitecto",
+  "tarea": "aplicar P6 (inventario, medir_capa, fuga_demucs con test), P8 (seccion 'En el estudio' en 6 definiciones), P7 (plantillas de brief y reporte) y el workflow v2 en docs/AGENTES.md",
+  "tokens": 166839,
+  "herramientas": 47,
+  "minutos": 13.6,
+  "estimado": false,
+  "ramas": 0,
+  "experimentos": [],
+  "aporte": "3 medidores comunes con 32 tests (9 s); validados contra lo medido a mano en r1: bajo D1 con 2do armonico dominante, hats coherencia L-R 0.11, forma del pad v0 0.49 (musico 0.51), bus bajo de r1_bajo_c 69-90% a other en 150 Hz-1 kHz",
+  "mejora_distancia": "no aplica (iteracion de sistema; se mide con E015-E017 en la ronda 2)",
+  "herramientas_propias_en_scratch": [],
+  "nota": "cifras de la notificacion de cierre (el agente las habia estimado en ~125k/33/26)"
+ },
+ {
+  "fecha": "2026-11-28",
+  "ronda": "estudio r1 fase 3",
+  "agente": "aprendizaje",
+  "tarea": "combinar con diseno factorial (6 variantes), elegir v1, creencias, ensenar, prueba ciega",
+  "tokens": 178549,
+  "herramientas": 62,
+  "minutos": 19.6,
+  "estimado": false,
+  "ramas": 7,
+  "experimentos": [
+   "E020",
+   "E021",
+   "E022",
+   "E023",
+   "E024",
+   "E025",
+   "E026"
+  ],
+  "aporte": "v1 0.922 contra v0 1.766 (25 veces el ruido 0.033); 13 creencias C001-C013; reglas en 7 definiciones; prueba ciega 001 con 4 pares",
+  "mejora_distancia": "1.382 (mejor rama de r1) -> 0.922",
+  "herramientas_propias_en_scratch": [
+   "scratchpad/aprendizaje/diff.py (que pistas cambia cada rama contra v0; combinar.py lo hace por dentro pero no lo imprime sin combinar)"
+  ],
+  "nota": "cifras de la notificacion; el agente se habia estimado ~115k (se subestimo 55%)"
+ }
+]

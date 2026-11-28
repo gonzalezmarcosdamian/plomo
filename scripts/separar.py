@@ -33,6 +33,11 @@ RAIZ = Path(__file__).resolve().parent.parent
 PYTHON_DEMUCS = RAIZ / ".venv-demucs" / "Scripts" / "python.exe"
 CACHE = RAIZ / "postproduction" / "stems"
 MODELO = "htdemucs"
+# Sin corrimiento aleatorio (2026-11-28). La CLI de Demucs usa `--shifts 1` por defecto:
+# UN corrimiento al azar, no un promedio, asi que no mejora nada y hace que el mismo wav
+# separado dos veces de stems distintos. En la ronda 1 del estudio eso sumaba ruido a
+# todas las comparaciones. El modo va en la clave del cache para no mezclar stems.
+SHIFTS = 0
 
 # Se separa un poco mas de lo que se va a transcribir. Demucs decide con el
 # contexto alrededor, y un fragmento cortado justo en el limite se degrada en
@@ -65,7 +70,7 @@ def separar(archivo: Path, desde: float, duracion: float,
     # que nada avise. Una referencia no cambia nunca, asi que para ella la
     # clave sigue siendo estable.
     nombre = (f"{archivo.stem[:40].strip()}_{int(desde)}_{int(duracion)}"
-              f"_{int(archivo.stat().st_mtime)}")
+              f"_{int(archivo.stat().st_mtime)}_s{SHIFTS}")
     nombre = "".join(c if c.isalnum() or c in "-_" else "_" for c in nombre)
     salida = CACHE / MODELO / nombre
     stems = {n: salida / f"{n}.wav" for n in ("drums", "bass", "other")}
@@ -83,7 +88,7 @@ def separar(archivo: Path, desde: float, duracion: float,
 
     print(f"  separando con {MODELO}... (la primera vez baja el modelo)")
     r = subprocess.run(
-        [str(PYTHON_DEMUCS), "-m", "demucs", "-n", MODELO,
+        [str(PYTHON_DEMUCS), "-m", "demucs", "-n", MODELO, "--shifts", str(SHIFTS),
          "--segment", "7", "-o", str(CACHE), str(recorte)],
         capture_output=True, text=True, encoding="utf-8", errors="replace")
     if r.returncode != 0:

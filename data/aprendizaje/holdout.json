@@ -1,0 +1,329 @@
+{
+ "que_es": "Para cada dimension: el drop de Interlocutor, otros fragmentos del mismo tema y otras referencias (Tunnel, Lake Of Fire). Si el rango entre temas cabe en 1.5 tolerancias, la dimension es del GENERO y lo que se aprenda ahi puede subir a alcance genero; si no, es de ESTE TEMA y no se generaliza. CORREGIDO el mismo dia con el control (el real contra sus compases 153-168): una dimension que el real no sostiene contra si mismo es 'ruidosa' aunque coincida entre temas. 'bajo suena' habia salido 'genero' y es ruidosa: 0.94 en el 137-152, 0.65 en el 153-168, 0.58-0.75 en otros tramos.",
+ "referencias": [
+  "Tunnel__Origin",
+  "Simon_Vuarambo"
+ ],
+ "dimensiones": [
+  {
+   "dimension": "bombo x compas",
+   "drop_interlocutor": 4.125,
+   "mismo_tema_otros_fragmentos": [
+    4.0,
+    4.25
+   ],
+   "otras_referencias": {
+    "Tunnel__Origin": 4.0625,
+    "Simon_Vuarambo": 4.0625
+   },
+   "tolerancia": 0.3,
+   "rango_entre_temas": 0.062,
+   "clase": "genero",
+   "desvio_real_contra_si_mismo": -0.21
+  },
+  {
+   "dimension": "clap x compas",
+   "drop_interlocutor": 6.125,
+   "mismo_tema_otros_fragmentos": [
+    6.5,
+    6.875
+   ],
+   "otras_referencias": {
+    "Tunnel__Origin": 5.75,
+    "Simon_Vuarambo": 7.8125
+   },
+   "tolerancia": 1.0,
+   "rango_entre_temas": 2.062,
+   "clase": "este tema",
+   "desvio_real_contra_si_mismo": 0.25
+  },
+  {
+   "dimension": "percusion x compas",
+   "drop_interlocutor": 8.25,
+   "mismo_tema_otros_fragmentos": [
+    8.75,
+    8.8125
+   ],
+   "otras_referencias": {
+    "Tunnel__Origin": 8.1875,
+    "Simon_Vuarambo": 9.4375
+   },
+   "tolerancia": 1.5,
+   "rango_entre_temas": 1.25,
+   "clase": "genero",
+   "desvio_real_contra_si_mismo": 0.29
+  },
+  {
+   "dimension": "hat x compas",
+   "drop_interlocutor": 8.625,
+   "mismo_tema_otros_fragmentos": [
+    9.125,
+    8.75
+   ],
+   "otras_referencias": {
+    "Tunnel__Origin": 10.3125,
+    "Simon_Vuarambo": 8.375
+   },
+   "tolerancia": 1.5,
+   "rango_entre_temas": 1.938,
+   "clase": "genero",
+   "desvio_real_contra_si_mismo": 0.42
+  },
+  {
+   "dimension": "bajo ataques",
+   "drop_interlocutor": 1.5,
+   "mismo_tema_otros_fragmentos": [
+    2.6875,
+    2.1875
+   ],
+   "otras_referencias": {
+    "Tunnel__Origin": 8.875,
+    "Simon_Vuarambo": 7.0625
+   },
+   "tolerancia": 0.8,
+   "rango_entre_temas": 7.375,
+   "clase": "este tema",
+   "desvio_real_contra_si_mismo": 1.95
+  },
+  {
+   "dimension": "bajo suena",
+   "drop_interlocutor": 0.9441496788606535,
+   "mismo_tema_otros_fragmentos": [
+    0.7500698129014242,
+    0.5777715721865401
+   ],
+   "otras_referencias": {
+    "Tunnel__Origin": 0.9826864004468026,
+    "Simon_Vuarambo": 0.9648142976822117
+   },
+   "tolerancia": 0.1,
+   "rango_entre_temas": 0.039,
+   "clase": "ruidosa",
+   "desvio_real_contra_si_mismo": -2.92
+  },
+  {
+   "dimension": "melodia ataques",
+   "drop_interlocutor": 0.9375,
+   "mismo_tema_otros_fragmentos": [
+    1.0,
+    2.0625
+   ],
+   "otras_referencias": {
+    "Tunnel__Origin": 2.8125,
+    "Simon_Vuarambo": 5.5
+   },
+   "tolerancia": 0.8,
+   "rango_entre_temas": 4.562,
+   "clase": "este tema",
+   "desvio_real_contra_si_mismo": 0.16
+  },
+  {
+   "dimension": "melodia suena",
+   "drop_interlocutor": 0.869310248533929,
+   "mismo_tema_otros_fragmentos": [
+    0.7693381736944988,
+    0.8765707902820441
+   ],
+   "otras_referencias": {
+    "Tunnel__Origin": 0.7405752583077353,
+    "Simon_Vuarambo": 0.9879921809550405
+   },
+   "tolerancia": 0.1,
+   "rango_entre_temas": 0.247,
+   "clase": "este tema",
+   "desvio_real_contra_si_mismo": -0.05
+  },
+  {
+   "dimension": "aire suena",
+   "drop_interlocutor": 0.9731918458531137,
+   "mismo_tema_otros_fragmentos": [
+    0.980173135995532,
+    0.9438704272549567
+   ],
+   "otras_referencias": {
+    "Tunnel__Origin": 0.9960904775202457,
+    "Simon_Vuarambo": 1.0
+   },
+   "tolerancia": 0.1,
+   "rango_entre_temas": 0.027,
+   "clase": "genero",
+   "desvio_real_contra_si_mismo": 0.09
+  },
+  {
+   "dimension": "sidechain bajo",
+   "drop_interlocutor": -11.578717167785266,
+   "mismo_tema_otros_fragmentos": [
+    -14.322418813762019,
+    -16.705564478932814
+   ],
+   "otras_referencias": {
+    "Tunnel__Origin": -7.030521061182231,
+    "Simon_Vuarambo": -6.011963559344258
+   },
+   "tolerancia": 2.0,
+   "rango_entre_temas": 5.567,
+   "clase": "este tema",
+   "desvio_real_contra_si_mismo": -2.01
+  },
+  {
+   "dimension": "sidechain melodico",
+   "drop_interlocutor": -6.263275571951188,
+   "mismo_tema_otros_fragmentos": [
+    -8.800318679465768,
+    -8.900569204892527
+   ],
+   "otras_referencias": {
+    "Tunnel__Origin": -9.58572885825087,
+    "Simon_Vuarambo": -6.784417468473328
+   },
+   "tolerancia": 2.0,
+   "rango_entre_temas": 3.322,
+   "clase": "este tema",
+   "desvio_real_contra_si_mismo": -1.72
+  },
+  {
+   "dimension": "cola bajo",
+   "drop_interlocutor": 0.058049886621315196,
+   "mismo_tema_otros_fragmentos": [
+    0.058049886621315196,
+    0.058049886621315196
+   ],
+   "otras_referencias": {
+    "Tunnel__Origin": 0.046439909297052155,
+    "Simon_Vuarambo": 0.058049886621315196
+   },
+   "tolerancia": 0.05,
+   "rango_entre_temas": 0.012,
+   "clase": "genero",
+   "desvio_real_contra_si_mismo": 0.0
+  },
+  {
+   "dimension": "cola melodico",
+   "drop_interlocutor": 0.16253968253968254,
+   "mismo_tema_otros_fragmentos": [
+    0.15092970521541949,
+    0.20317460317460317
+   ],
+   "otras_referencias": {
+    "Tunnel__Origin": 0.16834467120181407,
+    "Simon_Vuarambo": 0.046439909297052155
+   },
+   "tolerancia": 0.08,
+   "rango_entre_temas": 0.122,
+   "clase": "este tema",
+   "desvio_real_contra_si_mismo": 0.58
+  },
+  {
+   "dimension": "ancho bajo medios",
+   "drop_interlocutor": 0.3428585656472098,
+   "mismo_tema_otros_fragmentos": [
+    0.30924149457146066,
+    0.2740963706577033
+   ],
+   "otras_referencias": {
+    "Tunnel__Origin": 0.5200417872576274,
+    "Simon_Vuarambo": 0.28475950591091653
+   },
+   "tolerancia": 0.1,
+   "rango_entre_temas": 0.235,
+   "clase": "este tema",
+   "desvio_real_contra_si_mismo": -0.1
+  },
+  {
+   "dimension": "ancho melod medios",
+   "drop_interlocutor": 0.6323787893642919,
+   "mismo_tema_otros_fragmentos": [
+    0.6041700564856077,
+    0.6522557787618469
+   ],
+   "otras_referencias": {
+    "Tunnel__Origin": 0.9251845918827029,
+    "Simon_Vuarambo": 0.763947163054252
+   },
+   "tolerancia": 0.12,
+   "rango_entre_temas": 0.293,
+   "clase": "este tema",
+   "desvio_real_contra_si_mismo": -0.17
+  },
+  {
+   "dimension": "ancho bat agudos",
+   "drop_interlocutor": 0.8912359427529936,
+   "mismo_tema_otros_fragmentos": [
+    0.9008681238929473,
+    0.899558086074079
+   ],
+   "otras_referencias": {
+    "Tunnel__Origin": 0.40211514220385713,
+    "Simon_Vuarambo": 0.7381811996174726
+   },
+   "tolerancia": 0.15,
+   "rango_entre_temas": 0.489,
+   "clase": "este tema",
+   "desvio_real_contra_si_mismo": 0.08
+  },
+  {
+   "dimension": "cresta bajo",
+   "drop_interlocutor": 14.835119247436523,
+   "mismo_tema_otros_fragmentos": [
+    15.82116985321045,
+    15.69018840789795
+   ],
+   "otras_referencias": {
+    "Tunnel__Origin": 13.119440078735352,
+    "Simon_Vuarambo": 13.094038009643555
+   },
+   "tolerancia": 2.0,
+   "rango_entre_temas": 1.741,
+   "clase": "genero",
+   "desvio_real_contra_si_mismo": 0.4
+  },
+  {
+   "dimension": "cresta bateria",
+   "drop_interlocutor": 11.088325500488281,
+   "mismo_tema_otros_fragmentos": [
+    11.24502944946289,
+    11.821081161499023
+   ],
+   "otras_referencias": {
+    "Tunnel__Origin": 10.574446678161621,
+    "Simon_Vuarambo": 9.142724990844727
+   },
+   "tolerancia": 2.0,
+   "rango_entre_temas": 1.946,
+   "clase": "genero",
+   "desvio_real_contra_si_mismo": 0.35
+  },
+  {
+   "dimension": "nivel bajo vs bat",
+   "drop_interlocutor": -4.209674835205078,
+   "mismo_tema_otros_fragmentos": [
+    -4.386628150939941,
+    -4.567834854125977
+   ],
+   "otras_referencias": {
+    "Tunnel__Origin": -6.482028961181641,
+    "Simon_Vuarambo": -4.111534118652344
+   },
+   "tolerancia": 2.0,
+   "rango_entre_temas": 2.37,
+   "clase": "genero",
+   "desvio_real_contra_si_mismo": -0.21
+  },
+  {
+   "dimension": "nivel melod vs bat",
+   "drop_interlocutor": -17.925987243652344,
+   "mismo_tema_otros_fragmentos": [
+    -11.102330207824707,
+    -8.268301010131836
+   ],
+   "otras_referencias": {
+    "Tunnel__Origin": -23.560087203979492,
+    "Simon_Vuarambo": -8.889415740966797
+   },
+   "tolerancia": 2.0,
+   "rango_entre_temas": 14.671,
+   "clase": "este tema",
+   "desvio_real_contra_si_mismo": 4.36
+  }
+ ]
+}

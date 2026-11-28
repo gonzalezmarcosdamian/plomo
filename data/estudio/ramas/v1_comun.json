@@ -1,0 +1,467 @@
+{
+ "nombre": "calco_interlocutor",
+ "que_es": "Calco del drop de Tali Muss - Interlocutor (Kebin Van Reeken Remix), compases 137-152. Ejercicio de aprendizaje: no se publica (la melodia y el arreglo son ajenos).",
+ "referencia": {
+  "archivo": "C:/Users/gonza/Documents/Music/Biblioteca/2026-06/Tali Muss - Interlocutor (Kebin Van Reeken Extended Remix) [Univack].mp3",
+  "desde": 268.548,
+  "stems": "postproduction/stems/htdemucs/Tali_Muss_-_Interlocutor__Kebin_Van_Reek_268_35_1782784049",
+  "stems_desde": 258.1,
+  "nota_stems": "los stems de Demucs empiezan en el segundo 258.1 (copiar_tema con --desde 268.1, menos el margen de 10 s)"
+ },
+ "bpm": 122,
+ "compases": 16,
+ "circular": true,
+ "pistas": {
+  "kick": {
+   "bus": "bateria",
+   "fuente": {
+    "tipo": "sample",
+    "archivo": "core:One Shots/Drums/Kick/Kick Rerubbed Punch.wav"
+   },
+   "patron": {
+    "pasos": [
+     0,
+     4,
+     8,
+     12
+    ],
+    "compases": 16,
+    "altura": 36,
+    "vel": 120
+   },
+   "cadena": [
+    {
+     "tipo": "HighpassFilter",
+     "cutoff_frequency_hz": 28
+    },
+    {
+     "tipo": "HighShelfFilter",
+     "cutoff_frequency_hz": 1200,
+     "gain_db": -7.0
+    }
+   ]
+  },
+  "clap": {
+   "bus": "bateria",
+   "fuente": {
+    "tipo": "sample",
+    "archivo": "core:One Shots/Drums/Clap/Clap 909 Reviv.wav",
+    "cortar": true
+   },
+   "patron": {
+    "pasos": [
+     4,
+     12
+    ],
+    "compases": 16,
+    "altura": 39,
+    "vel": 104,
+    "dur": 0.2
+   },
+   "humano": {
+    "ms": 1.0,
+    "vel": 6,
+    "feel_ms": -2.0,
+    "semilla": 3
+   },
+   "ganancia_db": -9,
+   "envios": {
+    "reverb": 0.04
+   },
+   "ancho": 2.2
+  },
+  "hat": {
+   "bus": "bateria",
+   "fuente": {
+    "tipo": "sample",
+    "archivo": "core:One Shots/Drums/Hihat/Hihat Closed Taka Harmony.wav"
+   },
+   "patron": {
+    "pasos": [
+     2,
+     6,
+     10,
+     14
+    ],
+    "compases": 16,
+    "altura": 42,
+    "vel": 100
+   },
+   "humano": {
+    "ms": 1.0,
+    "vel": 6,
+    "feel_ms": -7.5,
+    "semilla": 4
+   },
+   "ganancia_db": -6,
+   "pan": 0.0,
+   "ancho": 1.7,
+   "cadena": [
+    {
+     "tipo": "HighpassFilter",
+     "cutoff_frequency_hz": 300
+    }
+   ]
+  },
+  "shaker": {
+   "bus": "bateria",
+   "fuente": {
+    "tipo": "sample",
+    "archivo": "core:One Shots/Drums/Shaker/Shake Maracas Hard.aif"
+   },
+   "patron": {
+    "pasos": [
+     0,
+     1,
+     3,
+     4,
+     5,
+     7,
+     8,
+     9,
+     11,
+     12,
+     13,
+     15
+    ],
+    "compases": 16,
+    "altura": 70,
+    "vel": 30,
+    "acentos": {
+     "0": 127,
+     "3": 60,
+     "4": 110,
+     "7": 60,
+     "8": 127,
+     "11": 60,
+     "12": 110,
+     "15": 60
+    }
+   },
+   "humano": {
+    "ms": 1.0,
+    "vel": 8,
+    "feel_ms": -10.0,
+    "semilla": 5
+   },
+   "ganancia_db": -13,
+   "pan": 0.0,
+   "ancho": 1.0,
+   "cadena": [
+    {
+     "tipo": "HighpassFilter",
+     "cutoff_frequency_hz": 300
+    }
+   ]
+  },
+  "bajo": {
+   "bus": "bajo",
+   "fuente": {
+    "tipo": "surge",
+    "patch": "Basses/Theme"
+   },
+   "midi": "postproduction/bocetos/calco_interlocutor/02_bajo.mid",
+   "sidechain": {
+    "desde": "kick",
+    "profundidad_db": 14,
+    "release_ms": 220
+   },
+   "ganancia_db": 0.0,
+   "altura_fija": 26
+  },
+  "pad": {
+   "bus": "melodico",
+   "fuente": {
+    "tipo": "surge",
+    "patch": "Pads/Ghost Pad"
+   },
+   "midi": "postproduction/bocetos/calco_interlocutor/01_acordes.mid",
+   "transponer": 12,
+   "sidechain": {
+    "desde": "kick",
+    "profundidad_db": 8,
+    "release_ms": 260
+   },
+   "ganancia_db": -8,
+   "envios": {
+    "reverb": 0.3,
+    "delay": 0.15
+   }
+  },
+  "perc": {
+   "bus": "bateria",
+   "fuente": {
+    "tipo": "sample",
+    "archivo": "core:One Shots/Drums/Misc Percussion/Perc African MPC 1.wav",
+    "raiz": 70.72
+   },
+   "notas": [
+    [
+     1.5,
+     0.25,
+     73,
+     95
+    ],
+    [
+     3.5,
+     0.25,
+     73,
+     100
+    ],
+    [
+     5.5,
+     0.25,
+     73,
+     120
+    ],
+    [
+     7.5,
+     0.25,
+     73,
+     100
+    ],
+    [
+     9.5,
+     0.25,
+     73,
+     95
+    ],
+    [
+     11.5,
+     0.25,
+     73,
+     100
+    ],
+    [
+     13.5,
+     0.25,
+     73,
+     120
+    ],
+    [
+     15.5,
+     0.25,
+     73,
+     100
+    ],
+    [
+     17.5,
+     0.25,
+     73,
+     95
+    ],
+    [
+     19.5,
+     0.25,
+     73,
+     100
+    ],
+    [
+     21.5,
+     0.25,
+     73,
+     120
+    ],
+    [
+     23.5,
+     0.25,
+     73,
+     100
+    ],
+    [
+     25.5,
+     0.25,
+     73,
+     95
+    ],
+    [
+     27.5,
+     0.25,
+     73,
+     100
+    ],
+    [
+     29.5,
+     0.25,
+     73,
+     120
+    ],
+    [
+     31.5,
+     0.25,
+     73,
+     100
+    ],
+    [
+     33.5,
+     0.25,
+     73,
+     95
+    ],
+    [
+     35.5,
+     0.25,
+     73,
+     100
+    ],
+    [
+     37.5,
+     0.25,
+     73,
+     120
+    ],
+    [
+     39.5,
+     0.25,
+     73,
+     100
+    ],
+    [
+     41.5,
+     0.25,
+     73,
+     95
+    ],
+    [
+     43.5,
+     0.25,
+     73,
+     100
+    ],
+    [
+     45.5,
+     0.25,
+     73,
+     120
+    ],
+    [
+     47.5,
+     0.25,
+     73,
+     100
+    ],
+    [
+     49.5,
+     0.25,
+     73,
+     95
+    ],
+    [
+     51.5,
+     0.25,
+     73,
+     100
+    ],
+    [
+     53.5,
+     0.25,
+     73,
+     120
+    ],
+    [
+     55.5,
+     0.25,
+     73,
+     100
+    ],
+    [
+     57.5,
+     0.25,
+     73,
+     95
+    ],
+    [
+     59.5,
+     0.25,
+     73,
+     100
+    ],
+    [
+     61.5,
+     0.25,
+     73,
+     120
+    ],
+    [
+     63.5,
+     0.25,
+     73,
+     100
+    ]
+   ],
+   "humano": {
+    "ms": 1.5,
+    "vel": 6,
+    "feel_ms": -2.0,
+    "semilla": 7
+   },
+   "cadena": [
+    {
+     "tipo": "HighpassFilter",
+     "cutoff_frequency_hz": 150
+    }
+   ],
+   "ganancia_db": -16,
+   "pan": -0.1,
+   "ancho": 1.0,
+   "envios": {
+    "reverb": 0.05
+   }
+  }
+ },
+ "retornos": {
+  "reverb": {
+   "cadena": [
+    {
+     "tipo": "Reverb",
+     "room_size": 0.82,
+     "damping": 0.5,
+     "wet_level": 1.0,
+     "dry_level": 0.0,
+     "width": 1.0
+    },
+    {
+     "tipo": "HighpassFilter",
+     "cutoff_frequency_hz": 250
+    }
+   ]
+  },
+  "delay": {
+   "cadena": [
+    {
+     "tipo": "Delay",
+     "delay_seconds": "3/16",
+     "feedback": 0.35,
+     "mix": 1.0
+    },
+    {
+     "tipo": "HighpassFilter",
+     "cutoff_frequency_hz": 300
+    }
+   ]
+  }
+ },
+ "buses": {
+  "bateria": {
+   "cadena": [
+    {
+     "tipo": "Compressor",
+     "threshold_db": -12,
+     "ratio": 2.5,
+     "attack_ms": 10,
+     "release_ms": 120
+    }
+   ]
+  }
+ },
+ "master": {
+  "lufs": -9.0,
+  "techo_dbtp": -1.0
+ },
+ "linaje": [
+  [
+   "r1_bateria_c",
+   "r1_bajo_a"
+  ]
+ ]
+}

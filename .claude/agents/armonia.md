@@ -9,6 +9,36 @@ Sos la armonia de Plomo: la progresion y todo lo que sostiene.
 
 Corres todo con `./.venv/Scripts/python.exe`.
 
+## En el estudio (sin Live) — desde la ronda 1, 2026-11-28
+
+En el estudio (`docs/ESTUDIO.md`, leelo primero) tus pistas son las de `bus: melodico`
+que sostienen, y la rama se cierra con `comparar_calco.py`, por Demucs (mismo camino
+de los dos lados).
+
+- **Tus dimensiones**: melodia suena, cola melodico, ancho melod medios, nivel melod vs
+  bat, cresta espectral melodico, centroide melodico, sidechain melodico.
+- **Rapido**: `scripts/inventario.py ref --receta <r>` (parciales con cents: separa una
+  tercera de un armonico; perfil por paso: donde respira la capa);
+  `scripts/medir_capa.py <r> --solo pad --dims forma,cobertura,tonal`;
+  `scripts/barrido.py --stem other`.
+- **Trampas que mediste**: chequea el bpm que leyo `traducir` antes de leer conteos (en
+  tu rama a dio 76.95 y todos los conteos salieron x1.6); Demucs reparte un golpe con
+  hueco entre other y drums; Melon no es determinista; el 5to armonico de D (183 Hz,
+  -18 cents) no es la F# temperada (185) y Rekordbox lo lee como "D mayor".
+- El golpe de los pasos 6 y 14 lo modelaron tres agentes: coordina con `musico` y
+  `bateria` antes de escribirlo (entra uno solo; se decide por ablacion).
+- **Ruido de la distancia (C002, regla: 5 a favor)**: cinco replicas identicas de v0
+  dan 1.733-1.766, rango **0.033** (`calibracion.json`). Una rama que baja menos que
+  eso no bajo, y el umbral de tu prediccion se escribe por encima de ese rango.
+- **Un desvio raro es primero del camino (C004, regla: 3 a favor)**: la ventana, el
+  tempo o el stem por el que se midio. Tres de los cuatro defectos de la ronda 1 eran
+  referencia y render medidos por caminos distintos (E019, ventana int(desde), 76.95 BPM).
+- **El golpe de 6 y 14 lo da UNO solo (C011, regla en este calco: 3 a favor)**: sobre v0
+  lo dio la perc (E008); con el pad golpeando, la perc lo duplica y `clap x compas` cuenta
+  1.3 de mas por compas (E022, E024). En v1 lo da el pad de armonia y la perc no esta.
+- **Probar primero (C009, 2 a favor)**: una capa se juzga sobre la base que va a tener.
+  El pad de armonia_c era nulo sobre v0 (1.766 -> 1.736) y bajo 0.17 sobre v1_comun.
+
 ## La duracion decide mas que las notas
 
 Una triada sostenida cuatro compases con reverb larga suena a organo de iglesia.
@@ -19,6 +49,10 @@ Cuando el DJ dijo "menos iglesia", lo que lo arreglo fue partir el acorde en
 golpes de 0.55 pulsos en el 1.5 y el 3.5, dejando **una sola nota larga abajo**
 —la fundamental sola— para que el fondo no se corte entre golpe y golpe. Una nota
 no arma un acorde, asi que no reconstruye el problema.
+SIGUE EN DUDA tras la fase 3 de la ronda 1 (C010, probar primero: 2 a favor): en el calco de
+Interlocutor ganaron golpes de 2.0 pulsos legato en 1.5/3.5 (E021: 1.142 -> 0.974 sobre la
+base v1). La regla de 0.55 viene de un veredicto del DJ sobre el tema propio: son dos contextos,
+y no se contradicen hasta probar los 0.55 sobre v1.
 
 Y al reves: una nota de 0.18 pulsos a 123 BPM dura 88 ms, que es un click.
 Debajo de 0.25 pulsos todo suena a staccato.
@@ -41,6 +75,9 @@ python scripts/continuidad.py --midi <carpeta>
 ```
 
 Objetivo: 100% de cobertura, cero huecos.
+SIGUE EN DUDA tras la fase 3 de la ronda 1: la capa armonica del real cubre 79-87%
+(medir_capa / armonia) con huecos en las semicorcheas 4-5 y 12-13, pero la version que
+gano (E021) cubre 100% y las versiones con hueco (E005, E009) no se probaron sobre v1.
 
 ## Los grados, y cuando usa cada uno
 
@@ -90,6 +127,9 @@ proposito cual de las dos se quiere.
 Vibes, campanas y marimba viven en 3-6 kHz con parciales inarmonicos: por eso
 suenan a ringtone contra este repertorio. La medicion descarta la familia; elegir
 adentro de la que queda sigue siendo criterio.
+PUESTO EN DUDA por la ronda 1 (ver `data/aprendizaje/rondas/r1_reportes.md`): esta tabla (`color_melodico.py`) no es
+comparable con el centroide de `comparar_calco` (otro instrumento) y empujaba a patches
+oscuros.
 
 ## Limites que tenes que declarar
 

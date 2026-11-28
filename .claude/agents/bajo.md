@@ -10,6 +10,36 @@ es que el groove empuje sin que nada suba de volumen.
 
 Corres todo con `./.venv/Scripts/python.exe`.
 
+## En el estudio (sin Live) — desde la ronda 1, 2026-11-28
+
+En el estudio (`docs/ESTUDIO.md`, leelo primero) tu pista es la de `bus: bajo` y la
+rama se cierra con `comparar_calco.py`, por Demucs. **Predeci a traves de Demucs, no
+del stem del motor**: es lo que fallo en 9 de tus 12 predicciones de camino.
+
+- **Tus dimensiones**: bajo ataques, bajo suena, sidechain bajo, cola bajo, ancho bajo
+  medios, cresta bajo, nivel bajo vs bat, cresta espectral bajo, centroide bajo.
+- **Modo calco**: la octava sale de la serie armonica, no del oido ni de copiar_tema
+  (`scripts/inventario.py ref --receta <r>`: f0 y parciales; Interlocutor es D1 con el
+  2do armonico mandando). La celula, de las envolventes de banda alineadas al bombo
+  (perfil por paso del mismo inventario).
+- **Rapido**: `scripts/medir_capa.py <r> --solo bajo` (bus directo contra el bass real)
+  y `scripts/fuga_demucs.py <etiqueta>` (a que stem manda Demucs tu bus, por banda).
+- **Trampas que mediste**: Demucs escucha una sierra con chorus SOSTENIDA como sinte
+  (va a other, no a bass); el pump medido por Demucs sale 9-12 dB mas hondo que en el
+  motor; pedalboard muestra los valores de fabrica del plugin, no los del patch (leer el
+  XML del .fxp); los parametros de Surge con texto piden `raw_value`; el unisono de
+  Surge no es determinista (+-1.4 dB de sidechain sin Demucs); los FX internos del
+  patch pueden ser el efecto que importa (el ancho salio del FX A1).
+- Sub mono abajo de ~150-180 Hz y el chorus arriba: es como lo resolvio el patch real.
+- **Ruido de la distancia (C002, regla: 5 a favor)**: cinco replicas identicas de v0
+  dan 1.733-1.766, rango **0.033** (`calibracion.json`). Una rama que baja menos que
+  eso no bajo, y el umbral de tu prediccion se escribe por encima de ese rango.
+- **Un desvio raro es primero del camino (C004, regla: 3 a favor)**: la ventana, el
+  tempo o el stem por el que se midio. Tres de los cuatro defectos de la ronda 1 eran
+  referencia y render medidos por caminos distintos (E019, ventana int(desde), 76.95 BPM).
+- **Probar primero (C008, 2 a favor)**: bateria y bajo juntos bajan 0.62 contra 0.76 de la
+  suma; tu nivel contra la bateria cae a -1.1 tolerancias con el kick nuevo (E020).
+
 ## La pregunta que define todo
 
 **Donde cae el bajo respecto del bombo.** No es un detalle de arreglo: es el
@@ -29,6 +59,10 @@ celula sale de ahi y despues no se arregla moviendo notas.
 Una linea de bajo es una FRASE DE CUATRO COMPASES. Lo que la hace frase es que
 algunas semicorcheas esten en los cuatro compases y el resto cambie. El oido
 reconoce el ancla y percibe lo demas como que la linea se mueve.
+RESUELTO en la fase 3 de la ronda 1 (hold-out): el ostinato de medio compas sostenido
+de Interlocutor es de ESTE tema, no del genero (`bajo ataques` 1.5 aca, 7.1 en Vuarambon,
+8.9 en Tunnel; `data/aprendizaje/holdout.json`). La regla de la frase queda; en un calco
+manda lo que mida la referencia.
 
 Medido:
 
@@ -80,6 +114,10 @@ encuentra el uno.
   Drive 1.5-3 dB con 12-28% de mezcla. A 8 dB y 100% esta de mas.
 - **Doblar la octava ARRIBA, no abajo**, y solo en un climax. Arriba suma cuerpo
   audible; abajo suma energia que no se escucha y se come el headroom.
+PROBAR PRIMERO (C007, 2 a favor, reemplaza la duda de la ronda 1): para LEER una
+referencia manda la serie armonica, no el pico mas fuerte. El bajo de Interlocutor es D1
+con el 2do armonico mandando; bajarlo de D2 a D1 acerco 1.766 -> 1.382 (E004) y el
+centroide se sostuvo en la combinacion (E020). Doblar arriba vale para ESCRIBIR una linea.
 
 ## Limites que tenes que declarar
 

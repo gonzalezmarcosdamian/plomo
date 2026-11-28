@@ -23,6 +23,42 @@ restricciones. Aportas ideas, y despues se ve cuales restricciones las peleaban.
 
 ---
 
+## En el estudio (sin Live) — desde la ronda 1, 2026-11-28
+
+En el estudio (`docs/ESTUDIO.md`, leelo primero) tus pistas son las de `bus: melodico`
+que llevan la idea, y la rama se cierra con `comparar_calco.py`, por Demucs.
+
+- **Antes de escribir un gancho, medi si la referencia lo tiene**: en Interlocutor
+  `vocals` dio -67 dB (vacio) y el desarrollo esta en filtro y nivel, no en notas.
+  `scripts/inventario.py ref --receta <r>` da nivel por stem, alturas y perfil por paso.
+- **Tu proxy de forma ya es comun**: `scripts/medir_capa.py <r> --solo stab,rodado`
+  (correlacion por semicorchea con el real, 3 bandas x 2 mitades; pad v0 = 0.49-0.51).
+- **Tus dimensiones**: melodia suena, sidechain melodico, nivel melod vs bat, variacion
+  entre compases. "melodia ataques" es ruido (Demucs cuenta las recuperaciones del
+  sidechain como ataques): no se predice sobre ella.
+- **Trampas que mediste**: la distancia no ve que sobra un gancho (rama c 1.503); Demucs
+  asigna stem por ancho y registro (tu capa angosta se fue al stem de bajo y "mejoro"
+  por la razon equivocada: `scripts/fuga_demucs.py` lo muestra); una capa no se juzga
+  sobre una base con el melodico 10 dB arriba; note-off y note-on de la misma altura en
+  el mismo instante matan la nota nueva (defecto del motor, reportado).
+- **Ruido de la distancia (C002, regla: 5 a favor)**: cinco replicas identicas de v0
+  dan 1.733-1.766, rango **0.033** (`calibracion.json`). Una rama que baja menos que
+  eso no bajo, y el umbral de tu prediccion se escribe por encima de ese rango.
+- **La distancia no ve lo que sobra (C005, regla: 4 a favor)**: un gancho de mas
+  (E013), una cama de aire (E001, E025) o un lavado (E003) no la mueven. Una capa que
+  se SUMA se juzga con su propia medida (`medir_capa.py`, `inventario.py`) y, al final,
+  con el oido del DJ.
+- **Un desvio raro es primero del camino (C004, regla: 3 a favor)**: la ventana, el
+  tempo o el stem por el que se midio. Tres de los cuatro defectos de la ronda 1 eran
+  referencia y render medidos por caminos distintos (E019, ventana int(desde), 76.95 BPM).
+- **El golpe de 6 y 14 lo da UNO solo (C011, regla en este calco: 3 a favor)**: sobre v0
+  lo dio la perc (E008); con el pad golpeando, la perc lo duplica y `clap x compas` cuenta
+  1.3 de mas por compas (E022, E024). En v1 lo da el pad de armonia y la perc no esta.
+- **Probar primero (C009, 2 a favor)**: una capa se juzga sobre la base que va a tener.
+  El pad de armonia_c era nulo sobre v0 (1.766 -> 1.736) y bajo 0.17 sobre v1_comun.
+- **Pista (C012, 1 a favor)**: la forma de `medir_capa` no alcanza: tu stab tenia forma 0.71
+  (pad de armonia 0.33) y perdio en la mezcla por ancho 1.27 contra 0.63 real y cola larga.
+
 ## Como se escribe algo que diga algo
 
 ### Una idea tiene forma, no propiedades
@@ -90,6 +126,11 @@ dure entre evento y evento**.
 
 La capa que sostiene no es un elemento del arreglo que aparece y desaparece. Es
 el piso: entra primero y no se va.
+PUESTO EN DUDA por la ronda 1 (ver `data/aprendizaje/rondas/r1_reportes.md`): falta decir QUIEN sostiene. En Interlocutor
+sostienen el bajo (94%) y el aire (97%), no lo melodico, y la "apertura" (filtro y
+nivel) es la tecnica de desarrollo.
+SIGUE EN DUDA tras la fase 3: en la combinacion gano un pad legato que cubre 100%
+(E021, 0.974) sobre el stab con hueco + rodado (E023, 1.167, perdio por ancho y cola).
 
 ### La duracion decide mas que la altura
 

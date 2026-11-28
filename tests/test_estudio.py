@@ -1,0 +1,303 @@
+"""Tests del estudio y del registro de aprendizaje que no necesitan plugins ni audio real."""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+RAIZ = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(RAIZ / "src"))
+sys.path.insert(0, str(RAIZ / "scripts"))
+
+from plomo import estudio, vst  # noqa: E402
+
+
+class TestBase64DeJuce:
+    def test_ida_y_vuelta_conserva_los_bytes(self):
+        datos = bytes(range(256)) * 3 + b"sub3"
+        assert vst.juce_a_bytes(vst.bytes_a_juce(datos)) == datos
+
+    def test_lleva_el_largo_adelante(self):
+        assert vst.bytes_a_juce(b"abc").startswith("3.")
+
+    def test_estado_con_componente_reemplaza_solo_el_icomponent(self):
+        xml = b'<?xml version="1.0"?><VST3PluginState><IComponent>3.' + \
+            vst.bytes_a_juce(b"old")[2:].encode() + b"</IComponent><IEditController>X</IEditController></VST3PluginState>"
+        crudo = b"VC2!" + len(xml + b"\x00").to_bytes(4, "little") + xml + b"\x00"
+        nuevo = vst.estado_con_componente(crudo, b"sub3nuevo")
+        xml2, m = vst._partir_estado(nuevo)
+        assert vst.juce_a_bytes(m.group(1)) == b"sub3nuevo"
+        assert "<IEditController>X</IEditController>" in xml2
+
+    def test_rechaza_estado_sin_cabecera(self):
+        with pytest.raises(ValueError):
+            vst.estado_con_componente(b"nada", b"x")
+
+
+class TestTiempo:
+    def test_corchea_con_puntillo_a_122(self):
+        assert estudio.duracion_musical("3/16", 122) == pytest.approx(4 * 60 / 122 * 3 / 16)
+        assert estudio.duracion_musical("1/8d", 122) == pytest.approx(4 * 60 / 122 / 8 * 1.5)
+
+    def test_numero_son_segundos(self):
+        assert estudio.duracion_musical(0.25, 122) == 0.25
+
+    def test_curva_interpola_lineal_en_pulsos(self):
+        c = estudio.curva([[0, 0.0], [4, 1.0]], n=44100 * 3, bpm=120, sr=44100)
+        assert c[0] == 0.0
+        assert c[44100] == pytest.approx(0.5, abs=1e-4)      # pulso 2 a 120 BPM = 1 s
+        assert c[-1] == 1.0                                    # despues del ultimo punto se queda
+
+
+class TestNotas:
+    def test_patron_repite_por_compas_con_acentos(self):
+        notas = estudio.patron({"pasos": [0, 4], "compases": 2, "altura": 36, "vel": 100,
+                                "acentos": {"4": 120}})
+        assert [n.inicio for n in notas] == [0.0, 1.0, 4.0, 5.0]
+        assert [n.vel for n in notas] == [100, 120, 100, 120]
+
+    def test_humanizar_con_semilla_es_determinista(self):
+        pista = {"_bpm": 122, "patron": {"pasos": [0, 4, 8, 12], "compases": 4, "altura": 36},
+                 "humano": {"ms": 3, "vel": 8, "semilla": 7}}
+        a, b = estudio.notas_de(pista), estudio.notas_de(pista)
+        assert a == b
+        assert any(n.inicio % 1 for n in a)                    # se movio de la grilla
+
+    def test_transponer_y_altura_fija(self):
+        base = {"_bpm": 122, "notas": [[0, 1, 50, 100]]}
+        assert estudio.notas_de({**base, "transponer": 12})[0].altura == 62
+        assert estudio.notas_de({**base, "altura_fija": 36})[0].altura == 36
+
+
+class TestSidechain:
+    def test_cae_al_piso_en_el_golpe_y_vuelve(self):
+        sr = 1000
+        g = estudio.sidechain(2000, [0.5], {"profundidad_db": 20, "release_ms": 200, "ataque_ms": 2},
+                              sr, largo_ciclo=0)
+        assert g[500] == pytest.approx(0.1, abs=1e-3)          # -20 dB
+        assert g[499] < 1.0                                    # la rampa de ataque antes del golpe
+        assert g[800] == 1.0                                   # ya volvio
+        assert g[100] == 1.0
+
+    def test_golpe_fuera_del_largo_no_rompe(self):
+        g = estudio.sidechain(100, [0.2], {"profundidad_db": 6}, 1000, largo_ciclo=0)
+        assert g.shape == (100,)
+        assert (g == 1.0).all()
+
+    def test_circular_trae_el_golpe_del_ciclo_anterior(self):
+        sr = 1000
+        g = estudio.sidechain(1000, [0.95], {"profundidad_db": 20, "release_ms": 200}, sr, largo_ciclo=1000)
+        assert g[10] < 1.0                                     # la cola del golpe de 0.95 del loop anterior
+
+
+class TestMezcla:
+    def test_plegar_suma_la_cola_al_principio(self):
+        x = np.zeros((2, 15), dtype=np.float32)
+        x[:, 12] = 1.0
+        y = estudio._plegar(x, 10)
+        assert y.shape == (2, 10)
+        assert y[0, 2] == 1.0
+
+    def test_panear_centro_conserva_y_extremo_vacia_un_lado(self):
+        x = np.ones((2, 4), dtype=np.float32)
+        assert np.allclose(estudio.panear(x, 0.0), 1.0, atol=1e-6)
+        izq = estudio.panear(x, -1.0)
+        assert np.allclose(izq[1], 0.0, atol=1e-6)
+
+    def test_ancho_cero_es_mono(self):
+        x = np.vstack([np.ones(4), -np.ones(4)]).astype(np.float32)
+        assert np.allclose(estudio.panear(x, 0.0, ancho=0.0), 0.0, atol=1e-6)
+
+
+class TestCambios:
+    def test_aplicar_cambios_no_toca_la_original(self):
+        receta = {"pistas": {"bajo": {"ganancia_db": -4}}}
+        rama = estudio.aplicar_cambios(receta, ["pistas.bajo.ganancia_db=-2",
+                                                'pistas.bajo.fuente={"tipo": "surge"}'])
+        assert receta["pistas"]["bajo"]["ganancia_db"] == -4
+        assert rama["pistas"]["bajo"]["ganancia_db"] == -2
+        assert rama["pistas"]["bajo"]["fuente"] == {"tipo": "surge"}
+
+    def test_texto_que_no_es_json_queda_como_texto(self):
+        rama = estudio.aplicar_cambios({"a": {}}, ["a.patch=Pads/Ghost Pad"])
+        assert rama["a"]["patch"] == "Pads/Ghost Pad"
+
+
+class TestRegistro:
+    def test_prediccion_se_parsea_y_se_juzga(self):
+        import aprender
+        p = aprender._prediccion("bajo suena:+:0.85")
+        base = {"bajo suena": {"propio": 0.57, "desvio": -3.7}}
+        assert aprender._juzgar(p, base, {"bajo suena": {"propio": 0.90, "desvio": -0.4}})[0]
+        assert not aprender._juzgar(p, base, {"bajo suena": {"propio": 0.80, "desvio": -1.4}})[0]
+        assert aprender._juzgar(aprender._prediccion("distancia:-"),
+                                {"distancia": {"propio": 1.5, "desvio": 1.5}},
+                                {"distancia": {"propio": 1.2, "desvio": 1.2}})[0]
+
+    def test_prediccion_mal_escrita_corta(self):
+        import aprender
+        with pytest.raises(SystemExit):
+            aprender._prediccion("bajo suena sube")
+
+    def test_laterales_marca_lo_que_entraba_y_salio(self):
+        import aprender
+        base = {"cola bajo": {"desvio": 0.2}, "bajo suena": {"desvio": -3.0}}
+        rama = {"cola bajo": {"desvio": 1.8}, "bajo suena": {"desvio": -0.5}}
+        assert aprender._laterales(base, rama) == ["cola bajo +0.2 -> +1.8"]
+
+    def test_p_adivinando_de_la_prueba_ciega(self):
+        import prueba_ciega
+        assert prueba_ciega._p_adivinando(4, 4) == pytest.approx(1 / 16)
+        assert prueba_ciega._p_adivinando(0, 4) == 1.0
+
+
+class TestCombinar:
+    BASE = {"pistas": {"kick": {"v": 1}, "bajo": {"v": 1}}, "master": {"lufs": -9}}
+
+    def test_toma_de_cada_rama_lo_suyo(self):
+        import combinar
+        r1 = {**self.BASE, "pistas": {"kick": {"v": 2}, "bajo": {"v": 1}}}
+        r2 = {**self.BASE, "pistas": {"kick": {"v": 1}, "bajo": {"v": 3}, "sub": {"v": 1}}}
+        nueva, origen, choques = combinar.combinar(self.BASE, {"r1": r1, "r2": r2})
+        assert not choques
+        assert nueva["pistas"] == {"kick": {"v": 2}, "bajo": {"v": 3}, "sub": {"v": 1}}
+        assert origen["pistas.sub"] == "r2"
+        assert self.BASE["pistas"]["kick"] == {"v": 1}
+
+    def test_dos_ramas_sobre_la_misma_pista_es_choque(self):
+        import combinar
+        r1 = {**self.BASE, "pistas": {"kick": {"v": 2}, "bajo": {"v": 1}}}
+        r2 = {**self.BASE, "pistas": {"kick": {"v": 5}, "bajo": {"v": 1}}}
+        _, _, choques = combinar.combinar(self.BASE, {"r1": r1, "r2": r2})
+        assert choques == ["pistas.kick: r1 y r2"]
+
+    def test_pista_sacada_se_saca(self):
+        import combinar
+        r1 = {**self.BASE, "pistas": {"kick": {"v": 1}}}
+        nueva, _, _ = combinar.combinar(self.BASE, {"r1": r1})
+        assert "bajo" not in nueva["pistas"]
+
+
+class TestRuido:
+    def test_un_cambio_dentro_del_rango_de_replicas_no_cuenta(self):
+        import aprender
+        p = aprender._prediccion("melodia ataques:-")
+        base = {"melodia ataques": {"propio": 2.80, "desvio": 2.3}}
+        rama = {"melodia ataques": {"propio": 1.80, "desvio": 1.1}}
+        ruido = {"melodia ataques": {"rango": 3.33}}
+        ok, texto = aprender._juzgar(p, base, rama, ruido)
+        assert not ok and "dentro del ruido" in texto
+        assert aprender._juzgar(p, base, rama, {})[0]
+
+
+class TestExperimentosNoMusicales:
+    def test_observados_arman_base_y_rama(self):
+        import aprender
+        base, rama = aprender._observados(["tokens=1450000:780000", "minutos=66:58"])
+        assert base["tokens"]["propio"] == 1450000 and rama["tokens"]["propio"] == 780000
+        ok, _ = aprender._juzgar(aprender._prediccion("tokens:-:800000"), base, rama)
+        assert ok
+
+    def test_un_agente_que_no_baja_lo_prometido_falla(self):
+        import aprender
+        base, rama = aprender._observados(["tokens=1450000:950000"])
+        assert not aprender._juzgar(aprender._prediccion("tokens:-:800000"), base, rama)[0]
+
+
+class TestMensajesMidi:
+    """Bug de la ronda 1 (musico): un note-off y un note-on de la misma altura en el mismo
+    instante mataban la nota nueva — un golpe perdido cada 16 compases."""
+
+    def test_la_nota_que_termina_suelta_antes_de_que_entre_la_misma(self):
+        notas = [estudio.Nota(0.0, 1.0, 60, 100), estudio.Nota(1.0, 1.0, 60, 100)]
+        msgs = estudio._mensajes(notas, 120)
+        off = next(t for m, t in msgs if m[0] == 0x80 and t < 0.6)
+        on = next(t for m, t in msgs if m[0] == 0x90 and t > 0.4)
+        assert off < on - 0.0005
+
+    def test_alturas_distintas_no_se_tocan(self):
+        notas = [estudio.Nota(0.0, 1.0, 60, 100), estudio.Nota(1.0, 1.0, 62, 100)]
+        msgs = estudio._mensajes(notas, 120)
+        assert [t for m, t in msgs if m[0] == 0x80][0] == 0.5
+
+
+class TestCachePorPista:
+    """P3 del arquitecto: una pista que no cambio entre base y rama sale identica, asi la
+    diferencia que se mide es solo la del cambio (Surge no es determinista)."""
+
+    def _receta(self, golpe):
+        return {"nombre": "t", "bpm": 120, "compases": 1, "circular": True,
+                "pistas": {"k": {"bus": "bateria", "fuente": {"tipo": "sample", "archivo": str(golpe)},
+                                 "patron": {"pasos": [0, 8], "compases": 1, "altura": 36}}},
+                "master": {"omitir": True}}
+
+    def test_segundo_render_sale_del_cache_y_un_cambio_lo_invalida(self, tmp_path, monkeypatch):
+        import soundfile as sf
+        golpe = tmp_path / "g.wav"
+        sf.write(golpe, (np.sin(np.arange(2000) / 5.0) * 0.5).astype(np.float32), 44100)
+        monkeypatch.setattr(estudio, "CACHE_PISTAS", tmp_path / "cache")
+        a = estudio.render(self._receta(golpe))["stems"]["bateria"]
+        guardados = list((tmp_path / "cache").glob("*.npy"))
+        assert len(guardados) == 1
+        b = estudio.render(self._receta(golpe))["stems"]["bateria"]
+        assert np.array_equal(a, b)
+        otra = self._receta(golpe)
+        otra["pistas"]["k"]["ganancia_db"] = -6
+        estudio.render(otra)
+        assert len(list((tmp_path / "cache").glob("*.npy"))) == 2
+
+    def test_sin_cache_no_escribe(self, tmp_path, monkeypatch):
+        import soundfile as sf
+        golpe = tmp_path / "g.wav"
+        sf.write(golpe, np.ones(100, dtype=np.float32) * 0.1, 44100)
+        monkeypatch.setattr(estudio, "CACHE_PISTAS", tmp_path / "cache")
+        estudio.render(self._receta(golpe), usar_cache=False)
+        assert not (tmp_path / "cache").exists()
+
+
+class TestEventosSolapados:
+    """P5 del arquitecto: en la ronda 1 tres agentes construyeron el golpe de los pasos 6 y
+    14 en tres pistas distintas, y combinar.py solo veia choques dentro de la misma pista."""
+
+    def test_avisa_dos_ramas_con_el_mismo_contratiempo(self):
+        import combinar
+        base = {"bpm": 122, "pistas": {}}
+        r1 = {"bpm": 122, "pistas": {"perc": {"patron": {"pasos": [6, 14], "compases": 4, "altura": 73}}}}
+        r2 = {"bpm": 122, "pistas": {"stab": {"notas": [[1.5, 0.4, 62, 90], [3.5, 0.4, 62, 90]]}}}
+        avisos = combinar.solapados(base, {"r1_bateria_c": r1, "r1_musico_b": r2})
+        assert len(avisos) == 1 and "6" in avisos[0] and "14" in avisos[0]
+
+    def test_coincidir_en_los_tiempos_no_es_solapar(self):
+        import combinar
+        base = {"bpm": 122, "pistas": {}}
+        r1 = {"bpm": 122, "pistas": {"kick": {"patron": {"pasos": [0, 4, 8, 12], "compases": 1, "altura": 36}}}}
+        r2 = {"bpm": 122, "pistas": {"pad": {"notas": [[0, 1, 50, 90], [2, 1, 50, 90]]}}}
+        assert combinar.solapados(base, {"a": r1, "b": r2}) == []
+
+
+class TestRonda2:
+    def test_efecto_nulo_se_puede_predecir(self):
+        import aprender
+        p = aprender._prediccion("distancia:~")
+        base = {"distancia": {"propio": 1.142, "desvio": 1.142}}
+        ok, _ = aprender._juzgar(p, base, {"distancia": {"propio": 1.153, "desvio": 1.153}},
+                                 {"distancia": {"rango": 0.033}})
+        assert ok
+        assert not aprender._juzgar(p, base, {"distancia": {"propio": 0.97, "desvio": 0.97}},
+                                    {"distancia": {"rango": 0.033}})[0]
+
+    def test_receta_por_nombre_o_por_ruta(self):
+        import aprender
+        assert aprender._nombre_receta("calco_interlocutor") == "calco_interlocutor"
+        assert aprender._nombre_receta("data/estudio/calco_interlocutor.json") == "calco_interlocutor"
+
+    def test_piso_agudo_ve_una_cama_de_aire(self):
+        import comparar_calco as cc
+        rng = np.random.default_rng(0)
+        golpes = np.zeros(44100 * 2)
+        golpes[::11025] = 1.0
+        seco = cc.piso_agudo(golpes + rng.normal(0, 1e-5, golpes.size), 44100)
+        con_cama = cc.piso_agudo(golpes + rng.normal(0, 3e-2, golpes.size), 44100)
+        assert con_cama["6-12k"] > seco["6-12k"] + 6

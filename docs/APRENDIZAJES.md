@@ -8,6 +8,72 @@ peor que ninguno, porque se aplica con confianza.
 
 ---
 
+## Un instrumento se calibra antes de repartir, no mientras se mide
+
+**Que paso.** La ronda 1 del estudio (2026-11-28) se lanzo con cinco agentes en paralelo y sin control ni
+replicas. A mitad de ronda aparecieron, de a uno, cuatro defectos de la vara: el real contra si mismo no da 0
+(da 0.66, y 0.77 con la ventana bien puesta); el render con Surge da otro audio cada vez; la referencia se media
+0.448 s corrida y con ~18 compases contra 16 del render; y el tempo se adivinaba (77-81 BPM en vez de 122 en
+dos ramas). Hubo que re-renderizar y volver a medir las 14 ramas, y cambiaron veredictos: las dos ramas del
+productor, que habian "bajado" la distancia, quedaron refutadas.
+
+**Por que.** Un numero sin piso y sin ruido no dice si algo se movio. Y tres de los cuatro defectos eran el
+mismo: la referencia y lo propio medidos por caminos distintos.
+
+**Como se aplica.**
+- Fase 0 antes de cualquier ronda: `scripts/calibrar.py` (control positivo, replicas sin cache, ventana exacta,
+  version del instrumento). Un efecto menor que el ruido es nulo, aunque vaya en la direccion predicha.
+- Cada medida lleva el sello del instrumento; dos medidas con sellos distintos no se comparan.
+- Un bug de medicion se arregla con un test que lo reproduce y falla antes del arreglo.
+
+---
+
+## El separador decide a que stem va un sonido por como suena, no por que es
+
+**Que paso.** En la ronda 1, Demucs mando un bajo de sierra con chorus tocado en notas largas al stem "other"
+(13.5 dB menos en 400-1200 Hz en el stem de bajo), una capa melodica angosta al stem de bajo (y la distancia
+"mejoro" 0.16 por la razon equivocada), un acorde con huecos en parte al de bateria (y el tempo leido se fue a
+80 BPM), y una cama de ruido 97% a bateria.
+
+**Por que.** Demucs aprendio lo que suele ser cada cosa: lo sostenido y ancho suena a sinte, lo angosto y grave a
+bajo, lo que ataca con huecos a bateria. Medir lo propio por Demucs es justo (es el mismo camino que la
+referencia), pero un cambio puede mover un numero porque cambio el stem al que va, no porque se parezca mas.
+
+**Como se aplica.** Antes de creer una mejora grande de una capa, mirar a que stem la mando Demucs
+(`scripts/fuga_demucs.py`). Una mejora que aparece en el stem de OTRO agente es sospechosa.
+
+---
+
+## Una distancia no ve lo que sobra
+
+**Que paso.** El musico agrego a proposito un gancho que el drop real no tiene, como prueba de falsacion. La
+distancia lo puntuo 0.02 mejor que el acorde (dentro del ruido), aunque la forma ritmica del gancho no se parece
+en nada (correlacion -0.05 contra 0.69 del acorde).
+
+**Por que.** La distancia promedia densidades, espectros y anchos: una capa de mas que cae en bandas ya ocupadas
+no la mueve. Mide cuanto se parece en lo que mide, no si hay algo que no deberia estar.
+
+**Como se aplica.** Para la pregunta "¿sobra algo?" no alcanza la distancia: hace falta una medida de forma
+(`scripts/medir_capa.py`, el proxy del musico) y, al final, la prueba ciega con el DJ.
+
+---
+
+## El que propone un cambio sobreestima su efecto
+
+**Que paso.** El arquitecto predijo que el cache por pista y Demucs sin corrimiento bajarian el ruido de la
+distancia debajo de 0.01 (dio 0.033), que fijar el tempo devolveria el bombo inflado a tolerancia (de 7.9 bajo a
+4.88, no a 4.42), y estimo su propio costo en ~125 mil tokens (fueron 167 mil). Acerto la direccion las tres
+veces y se paso en el tamano las tres.
+
+**Por que.** Quien diseña un arreglo ve el mecanismo que arregla y no los que quedan: el ruido que quedaba era de
+Surge, no de Demucs; el bombo inflado era tambien Demucs mandando el acorde a bateria.
+
+**Como se aplica.** Las predicciones de los agentes se registran con umbral, no solo con direccion (por azar se
+acierta la mitad de las direcciones), y la tasa de aciertos con umbral es la que dice cuanto pesa la proxima
+propuesta de ese agente. Vale para el arquitecto igual que para un especialista.
+
+---
+
 ## "Sin tocar" quiere decir "sin tocar desde que empieza el historial"
 
 **Que paso.** Para el 165 se eligio Pantheon (Emi Galvan Remix) porque `plomo.tocados` decia "sin tocar". El DJ:

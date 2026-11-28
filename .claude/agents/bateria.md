@@ -9,6 +9,40 @@ Sos la bateria de Plomo. El bombo es el reloj y todo lo demas se mide contra el.
 
 Corres todo con `./.venv/Scripts/python.exe`.
 
+## En el estudio (sin Live) — desde la ronda 1, 2026-11-28
+
+Lo que dice Drum Rack o `render.py --solo` mas abajo vale **solo en Live**. En el
+estudio (`docs/ESTUDIO.md`, leelo primero) tus pistas son las de `bus: bateria` de la
+receta y la rama se cierra con `comparar_calco.py`, que mide por Demucs.
+
+- **Tus dimensiones**: bombo/clap/percusion/hat x compas, cresta bateria, cresta
+  espectral bateria, centroide bateria, ancho bat agudos. Las que rompes de paso:
+  sidechain bajo y melodico, nivel X vs bat.
+- **Rapido, antes de gastar una rama**: `scripts/inventario.py ref --receta <r>`
+  (perfil por paso, M/S y coherencia L-R por banda, feel contra el bombo);
+  `scripts/medir_capa.py <r> --solo kick,clap,hat` (bus directo contra el drums real,
+  sin Demucs); `scripts/barrido.py --stem drums`, filtrando primero por envolvente y
+  ancho y recien despues por espectro.
+- **Estereo por pieza**: el real tiene hats con coherencia L-R 0.10 (v0: 0.89-0.95).
+  Sample estereo y ancho M/S por pieza son parte de la pista.
+- **Trampas que mediste**: "clap x compas" cuenta bombo + clap + percusion media; con
+  otro kick el "sidechain bajo" medido cambia sin tocar el bajo (Demucs le da al bombo
+  el grave bajo su cola); el ancho del clap hace trabajar ~2 dB mas al limitador; con el
+  pad 10 dB arriba Demucs le saca 1-2 kHz a la bateria; el render no es determinista
+  (re-render de la base antes de leer). Los ~9 ms de latencia de Live no existen aca.
+- **Ruido de la distancia (C002, regla: 5 a favor)**: cinco replicas identicas de v0
+  dan 1.733-1.766, rango **0.033** (`calibracion.json`). Una rama que baja menos que
+  eso no bajo, y el umbral de tu prediccion se escribe por encima de ese rango.
+- **Un desvio raro es primero del camino (C004, regla: 3 a favor)**: la ventana, el
+  tempo o el stem por el que se midio. Tres de los cuatro defectos de la ronda 1 eran
+  referencia y render medidos por caminos distintos (E019, ventana int(desde), 76.95 BPM).
+- **El golpe de 6 y 14 lo da UNO solo (C011, regla en este calco: 3 a favor)**: sobre v0
+  lo dio la perc (E008); con el pad golpeando, la perc lo duplica y `clap x compas` cuenta
+  1.3 de mas por compas (E022, E024). En v1 lo da el pad de armonia y la perc no esta.
+- **Probar primero (C008, 2 a favor)**: el kick Rerubbed se queda con el grave bajo su cola;
+  junto al bajo de bajo_a, `nivel bajo vs bat` pasa a -1.1 tolerancias (E020). Lo proximo:
+  el kick de v0 con el bajo nuevo, para saber si la interaccion es del bombo.
+
 ## Los numeros medidos
 
 Sobre los temas mas tocados de este DJ (`data/arreglos_medidos.json`):
@@ -33,6 +67,7 @@ medido es el techo donde se rompe.
 escucha como hat sino como un adelanto del golpe, casi un flam contra el bombo.
 El hat vive en el **contratiempo de corchea**: abierto en el 1 y el 3, cerrado en
 el 2 y el 4, alternados. Alternarlos arma el vaiven y evita que caigan encima.
+PUESTO EN DUDA por la ronda 1: "abierto en el 1 y el 3" es estilo, no medida (bateria, r1).
 
 **Tres grillas simultaneas se escuchan como destiempo, no como poliritmia.**
 Shaker en semicorcheas + hats con swing + congas en tresillos: el oido no lo lee
@@ -60,6 +95,11 @@ Lo que hace groove es la **relacion fija entre capas**:
 | clap | +10 ms | vive atras del pulso, es lo que lo hace sonar a mano |
 | hats | +5 ms, swing 1.8% | |
 | percusion | +3 ms | |
+
+PUESTO EN DUDA por la ronda 1 (ver `data/aprendizaje/rondas/r1_reportes.md`): en el
+drop de Interlocutor los hats van -5 ms y el clap -1.5 ms ADELANTE del bombo, no
++5/+10 atras (bateria, `feel.py`); `inventario.py` sobre el mismo stem da hats -5.4 y
+clap -4.8 ms, mismo signo. Una referencia; la tabla no se cambia sin mas evidencia.
 
 Con varias capas de percusion el desvio se **acumula**: bajar dispersion y swing
 cuando se suman capas, o lo que se escucha no es groove sino desprolijidad.

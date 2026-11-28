@@ -1,0 +1,1232 @@
+[
+ {
+  "id": "E001",
+  "fecha": "2026-11-28",
+  "agente": "productor",
+  "receta": "calco_interlocutor",
+  "base": "v0",
+  "rama": "r1_productor_a",
+  "metodo": "analisis-por-sintesis",
+  "hipotesis": "En el drop real el agudo nunca se calla entre golpes: el percentil 10 de la energia de la mezcla queda a -19.2 dB (octava 8k) y -22.0 dB (16k) de la media; v0 cae a -25.5/-31.9 porque hats y shaker son golpes secos sobre silencio. Falta una cama de aire decorrelada (coherencia L-R 0.04) unos 22 dB debajo de los hats: llena el piso sin tocar el patron (correlacion del perfil de semicorcheas 6-12k con la referencia queda en 0.48). A ese nivel la cama apenas mueve ancho y balance: lo que la distancia ve de los agudos (ancho 0.80 contra 0.34, 10-16 kHz 5 dB abajo) esta en los GOLPES, que son de bateria. Prediccion fuera del registro, sobre el master: piso 8k/16k de -25.5/-31.9 a mejor que -23/-25.",
+  "cambio": "pista nueva textura (bus fx): core:Loops/Texture/Rain and Train.wav, una nota de 16 compases con cortar, 3x HighpassFilter 5 kHz, sidechain del kick 9 dB / 140 ms, ganancia -7.8 dB (calibrada para piso 16k = -22 dB re media sobre la suma pre-master). Nada mas cambia.",
+  "prediccion": [
+   {
+    "dimension": "ancho mezcla agudos",
+    "direccion": "+"
+   },
+   {
+    "dimension": "balance tonal (media |dB|)",
+    "direccion": "-"
+   },
+   {
+    "dimension": "distancia",
+    "direccion": "-"
+   }
+  ],
+  "refuta_si": "ancho mezcla agudos baja, o la distancia sube mas que la diferencia entre v0 y su re-render sin cambios (r1_productor_retest), o el piso 16k del master no sube al menos 4 dB",
+  "estado": "refutada",
+  "resultado": {
+   "predicciones": [
+    "ancho mezcla agudos: 0.34 -> 0.344 (dentro del ruido, rango entre replicas 0.0042)",
+    "balance tonal (media |dB|): 3.23 -> 3.22 (dentro del ruido, rango entre replicas 0.0558)",
+    "distancia: 1.77 -> 1.77 (dentro del ruido, rango entre replicas 0.033)"
+   ],
+   "distancia": [
+    1.766,
+    1.771
+   ],
+   "laterales": [
+    "variacion entre compases +0.9 -> +1.2"
+   ],
+   "fuente": ""
+  },
+  "cerrado": "2026-11-28",
+  "instrumento": "1adb54642718"
+ },
+ {
+  "id": "E002",
+  "fecha": "2026-11-28",
+  "agente": "bateria",
+  "receta": "calco_interlocutor",
+  "base": "v0",
+  "rama": "r1_bateria_a",
+  "metodo": "analisis-por-sintesis",
+  "hipotesis": "Los agudos de la bateria salen al centro porque hat, shaker y clap son samples mono o casi mono (S/M 0.0, 0.25, 0.58). En el stem real cada pieza es ancha por si misma (hat 0.8, clap 1.3-1.7, semicorcheas 1.0-1.1, con L-R parejo: decorrelacion, no paneo). Reemplazandolas por samples estereo elegidos por forma de envolvente y espectro contra el stem, con ancho M/S por pieza, y copiando los acentos por paso y el feel medidos (hats -5 ms, clap -1.5 ms del bombo), el ancho de agudos de la bateria sube a la referencia sin romper los conteos.",
+  "cambio": "hat: Hihat Closed 909 mono -> Hihat Closed Taka Harmony (estereo, -10 dB a 26 ms/-20 a 59 ms como el real 39/75), ancho 1.7, ganancia -6, feel -7.5 ms, pan 0. shaker: Cabasa DECAP 1 en 16 semicorcheas -> Shake Maracas Hard (S/M 0.89) en 12 pasos sin los contratiempos, acentos del real (1 y 3 a 127, 2 y 4 a 110, 'a' a 60, 'e' a 30), ganancia -13, feel -10 ms, pan 0. clap: 909 Reviv igual, ancho 2.2 (M/S sobre el estereo del sample), cortado a 0.2 pulsos, envio reverb 0.12 -> 0.04 (la cola larga caia en el paso 5, 13 dB sobre el real), ganancia -9, feel -2 ms.",
+  "prediccion": [
+   {
+    "dimension": "ancho bat agudos",
+    "direccion": "+",
+    "umbral": 0.6
+   },
+   {
+    "dimension": "ancho mezcla agudos",
+    "direccion": "+"
+   },
+   {
+    "dimension": "percusion x compas",
+    "direccion": "+"
+   },
+   {
+    "dimension": "hat x compas",
+    "direccion": "="
+   },
+   {
+    "dimension": "distancia",
+    "direccion": "-"
+   }
+  ],
+  "refuta_si": "ancho bat agudos queda bajo 0.45 (Demucs se come el lado o el ancho no viene de las piezas), o la distancia no baja",
+  "estado": "confirmada",
+  "resultado": {
+   "predicciones": [
+    "ancho bat agudos: 0.223 -> 0.932 (acierta)",
+    "ancho mezcla agudos: 0.34 -> 0.895 (acierta)",
+    "percusion x compas: 6.88 -> 7.94 (acierta)",
+    "hat x compas: 8.06 -> 9.19 (acierta)",
+    "distancia: 1.77 -> 1.62 (acierta)"
+   ],
+   "distancia": [
+    1.766,
+    1.624
+   ],
+   "laterales": [
+    "bombo x compas -0.6 -> +1.7"
+   ],
+   "fuente": ""
+  },
+  "cerrado": "2026-11-28",
+  "instrumento": "1adb54642718"
+ },
+ {
+  "id": "E003",
+  "fecha": "2026-11-28",
+  "agente": "productor",
+  "receta": "calco_interlocutor",
+  "base": "v0",
+  "rama": "r1_productor_b",
+  "metodo": "analisis-por-sintesis",
+  "hipotesis": "El drop real arranca con un lavado de ruido que v0 no tiene: en el stem other de la referencia, los compases 1-2.5 tienen +7 a +10 dB en 6.3-12.7 kHz sobre los compases 7-12 (planitud 0.4 contra 0.24, o sea ruido), 24.5 dB debajo de la bateria en 6-16k, y se apaga a -15 dB en el compas 6.5. Ningun one-shot de la Core Library tiene esa caida (los crash caen 12-15 dB por medio compas), asi que se sintetiza: ruido decorrelado con pasaaltos de 4 kHz (forma espectral a 0.87 dB de la medida) y la envolvente copiada por automatizacion de volumen (a 0.1 dB de la medida). Si el lavado real es ruido, Demucs manda el mio a other igual que el de la referencia y sube el centroide melodico; la distancia no lo ve (cambio esperado menor que el ruido de re-render, 0.009). Prediccion fuera del registro: el hueco en el 2 y el 4 que tiene el exceso de la referencia aparece igual en mi render, porque es el clap enmascarando en Demucs y no un patron.",
+  "cambio": "pista nueva lavado (bus fx): core:Loops/Texture/Rain and Train.wav, una nota de 16 compases con cortar, 3x HighpassFilter 4 kHz, automatizacion de volumen de 0 dB (compases 1-2.5) a -15 dB (compas 7) y -90 al final, ganancia -1.9 dB. Sin la cama de r1_productor_a. Nada mas cambia.",
+  "prediccion": [
+   {
+    "dimension": "centroide melodico",
+    "direccion": "+",
+    "umbral": 1415.0
+   },
+   {
+    "dimension": "cresta espectral melodico",
+    "direccion": "-"
+   },
+   {
+    "dimension": "distancia",
+    "direccion": "-"
+   }
+  ],
+  "refuta_si": "en el stem other de Demucs de la rama, el exceso 6-16k de los compases 1-2.5 sobre los 7-12 queda debajo de +3 dB: entonces el lavado real no es ruido sino la cola de algo tonal (la voz/fx del agujero previo) que Demucs manda a other",
+  "estado": "refutada",
+  "resultado": {
+   "predicciones": [
+    "centroide melodico: 1.39e+03 -> 1.4e+03 (dentro del ruido, rango entre replicas 11)",
+    "cresta espectral melodico: 28.2 -> 28.1 (dentro del ruido, rango entre replicas 0.484)",
+    "distancia: 1.77 -> 1.77 (dentro del ruido, rango entre replicas 0.033)"
+   ],
+   "distancia": [
+    1.766,
+    1.773
+   ],
+   "laterales": [
+    "variacion entre compases +0.9 -> +1.1"
+   ],
+   "fuente": ""
+  },
+  "cerrado": "2026-11-28",
+  "instrumento": "1adb54642718"
+ },
+ {
+  "id": "E004",
+  "fecha": "2026-11-28",
+  "agente": "bajo",
+  "receta": "calco_interlocutor",
+  "base": "v0",
+  "rama": "r1_bajo_a",
+  "metodo": "analisis-por-sintesis",
+  "hipotesis": "El timbre del bajo real es una serie armonica de D1 (36.7 Hz) con el 2o armonico (D2) 7 dB arriba de la fundamental y parciales hasta ~1 kHz, con un chorus corto solo arriba de ~180 Hz (sub mono, medios abiertos). El v0 toca D2 con un sub casi senoidal: por eso el centroide da 107 contra 197 y la cresta espectral 27.9 contra 21.9. Cambiando SOLO la fuente (patch Basses/Theme, elegido por barrido 40-1200 Hz a D1 y por su chorus de 4 ms con lowcut 176 Hz) y la octava, sin tocar ritmo ni sidechain, se cierran las dimensiones de timbre que el drop real sostiene contra si mismo.",
+  "cambio": "pistas.bajo: fuente.patch Basses/Deep End -> Basses/Theme; transponer 12 -> altura_fija 26 (D1, sin el Eb de paso); ganancia_db -4 -> 0 (iguala el RMS del bus al de v0 menos ~1 dB). Mismo MIDI, mismas duraciones, mismo sidechain 14 dB/220 ms.",
+  "prediccion": [
+   {
+    "dimension": "centroide bajo",
+    "direccion": "+",
+    "umbral": 165.0
+   },
+   {
+    "dimension": "cresta espectral bajo",
+    "direccion": "-",
+    "umbral": 25.0
+   },
+   {
+    "dimension": "ancho bajo medios",
+    "direccion": "+",
+    "umbral": 0.25
+   },
+   {
+    "dimension": "cresta bajo",
+    "direccion": "+",
+    "umbral": 12.0
+   },
+   {
+    "dimension": "nivel bajo vs bat",
+    "direccion": "="
+   },
+   {
+    "dimension": "distancia",
+    "direccion": "-"
+   }
+  ],
+  "refuta_si": "centroide bajo no pasa de 150 o cresta espectral bajo no baja de 26 (el timbre no era la fuente, o Demucs manda los armonicos de la sierra a other)",
+  "estado": "confirmada",
+  "resultado": {
+   "predicciones": [
+    "centroide bajo: 107 -> 184 (acierta)",
+    "cresta espectral bajo: 27.9 -> 21.4 (acierta)",
+    "ancho bajo medios: 0.0608 -> 0.429 (acierta)",
+    "cresta bajo: 9.67 -> 13.9 (acierta)",
+    "nivel bajo vs bat: -2.84 -> -4.46 (acierta)",
+    "distancia: 1.77 -> 1.38 (acierta)"
+   ],
+   "distancia": [
+    1.766,
+    1.382
+   ],
+   "laterales": [],
+   "fuente": ""
+  },
+  "cerrado": "2026-11-28",
+  "instrumento": "1adb54642718"
+ },
+ {
+  "id": "E005",
+  "fecha": "2026-11-28",
+  "agente": "armonia",
+  "receta": "calco_interlocutor",
+  "base": "v0",
+  "rama": "r1_armonia_a",
+  "metodo": "analisis-por-sintesis",
+  "hipotesis": "Lo que sostiene el drop no es una triada D mayor sostenida: es un D solo (la F# es el 5to armonico de D2, 183.3/366.7 Hz, no 185/370) tocado en golpes en el 1.5 y el 3.5 que dejan un hueco de -20 dB en el 2 y el 4, con un pasaaltos que baja de 1200 a 100 Hz en la segunda mitad, 10 dB por debajo de lo que estaba. Reconstruirlo asi acerca nivel, centroide, cresta, cobertura y cola de la capa melodica.",
+  "cambio": "pad: Ghost Pad triada D4-F#4-A4 sostenida 4 pulsos, sc kick 8 dB, rev 0.3 / delay 0.15, -8 dB -> Polysynths/Melon (barrido 0.77, 1ro de 103) D2-A2-D3-D4 en 1.5 y 3.5 x 1.45 pulsos, HighpassFilter x3 automatizado 1200 Hz (c1-c7) -> 100 Hz (c15), vuelve a 1200 en el 64, sin sidechain, rev 0.08, delay 0, ancho 2.4, -13 dB",
+  "prediccion": [
+   {
+    "dimension": "nivel melod vs bat",
+    "direccion": "-",
+    "umbral": -14.0
+   },
+   {
+    "dimension": "centroide melodico",
+    "direccion": "+",
+    "umbral": 1800.0
+   },
+   {
+    "dimension": "cresta espectral melodico",
+    "direccion": "-"
+   },
+   {
+    "dimension": "melodia suena",
+    "direccion": "-"
+   },
+   {
+    "dimension": "cola melodico",
+    "direccion": "-",
+    "umbral": 0.25
+   },
+   {
+    "dimension": "sidechain melodico",
+    "direccion": "-"
+   },
+   {
+    "dimension": "ancho melod medios",
+    "direccion": "="
+   },
+   {
+    "dimension": "aire suena",
+    "direccion": "-"
+   },
+   {
+    "dimension": "distancia",
+    "direccion": "-"
+   }
+  ],
+  "refuta_si": "la distancia no baja de 1.58, o el nivel melodico no baja de -14 dB con 5 dB menos de ganancia y 25% de huecos (querria decir que el other medido no es el pad sino fuga de otras pistas)",
+  "estado": "mixta",
+  "resultado": {
+   "predicciones": [
+    "nivel melod vs bat: -7.41 -> -18.5 (acierta)",
+    "centroide melodico: 1.39e+03 -> 1.67e+03 (falla)",
+    "cresta espectral melodico: 28.2 -> 29.5 (falla)",
+    "melodia suena: 1 -> 0.855 (acierta)",
+    "cola melodico: 0.319 -> 0.0639 (acierta)",
+    "sidechain melodico: -7.96 -> -9.05 (acierta)",
+    "ancho melod medios: 0.609 -> 0.638 (acierta)",
+    "aire suena: 1 -> 1 (dentro del ruido, rango entre replicas 0)",
+    "distancia: 1.77 -> 1.8 (dentro del ruido, rango entre replicas 0.033)"
+   ],
+   "distancia": [
+    1.766,
+    1.797
+   ],
+   "laterales": [
+    "bombo x compas -0.6 -> +2.5",
+    "percusion x compas -0.9 -> -2.1",
+    "nivel bajo vs bat +0.7 -> +1.0",
+    "variacion entre compases +0.9 -> +1.2"
+   ],
+   "fuente": ""
+  },
+  "cerrado": "2026-11-28",
+  "instrumento": "1adb54642718"
+ },
+ {
+  "id": "E006",
+  "fecha": "2026-11-28",
+  "agente": "bateria",
+  "receta": "calco_interlocutor",
+  "base": "r1_bateria_a",
+  "rama": "r1_bateria_b",
+  "metodo": "barrido",
+  "hipotesis": "La cresta espectral de la bateria (25 contra 18.9) es el cuerpo del bombo: el 909 Prommer pone su pico en 199 Hz, 11 dB arriba del real relativo a la media del espectro, con el cuerpo 120-250 Hz a -3.5 dB del sub donde el real lo tiene a -14.6. Un bombo elegido por barrido contra el stem (sub y cuerpo) y por afinacion (el real esta en 51 Hz), con el click domado al nivel del real, baja la cresta a la del genero; y filtrar los graves de hats y shaker saca los golpes falsos que caian en la banda del clap.",
+  "cambio": "kick: Kick 909 Prommer -> Kick Rerubbed Punch (51.8 Hz como el real 51.1; mejor del barrido de sub, 0.61 contra 2.05 del Prommer; cuerpo 120-250 a -14.6 dB del sub, igual al real), cadena HPF 28 + HighShelf 1200 Hz -7 dB (el click quedaba 5 dB sobre el real en 1.4-3 kHz). hat y shaker: HighpassFilter 300 Hz. Medido sin Demucs: cresta espectral 27.0 -> 19.0.",
+  "prediccion": [
+   {
+    "dimension": "cresta espectral bateria",
+    "direccion": "-",
+    "umbral": 22.0
+   },
+   {
+    "dimension": "balance tonal (media |dB|)",
+    "direccion": "-"
+   },
+   {
+    "dimension": "clap x compas",
+    "direccion": "-"
+   },
+   {
+    "dimension": "bombo x compas",
+    "direccion": "="
+   },
+   {
+    "dimension": "distancia",
+    "direccion": "-"
+   }
+  ],
+  "refuta_si": "la cresta espectral de bateria no baja de 23 (el pico no era el cuerpo del bombo, o Demucs lo tapa con el hueco de 1-2 kHz que deja el pad), o la distancia sube",
+  "estado": "mixta",
+  "resultado": {
+   "predicciones": [
+    "cresta espectral bateria: 25.1 -> 19.7 (acierta)",
+    "balance tonal (media |dB|): 2.91 -> 3.22 (falla)",
+    "clap x compas: 6.81 -> 5.25 (acierta)",
+    "bombo x compas: 4.62 -> 3.94 (acierta)",
+    "distancia: 1.62 -> 1.47 (acierta)"
+   ],
+   "distancia": [
+    1.624,
+    1.468
+   ],
+   "laterales": [
+    "clap x compas -0.6 -> -2.1"
+   ],
+   "fuente": ""
+  },
+  "cerrado": "2026-11-28",
+  "instrumento": "1adb54642718"
+ },
+ {
+  "id": "E007",
+  "fecha": "2026-11-28",
+  "agente": "bajo",
+  "receta": "calco_interlocutor",
+  "base": "r1_bajo_a",
+  "rama": "r1_bajo_b",
+  "metodo": "analisis-por-sintesis",
+  "hipotesis": "La linea real (stem bass, 32 medios compases identicos) es UNA nota de D1 por medio compas que arranca en la 2a semicorchea despues del bombo del 1 y del 3, cruza el bombo del 2/4 sin cortarse y termina justo en el bombo siguiente; no hay Eb (pyin confunde con D#1/C#1 solo en el golpe del bombo). La transcripcion de copiar_tema arrancaba las notas EN el bombo del 2/4 y dejaba un hueco de 0.6 pulsos: eso, mas el ducking de 14 dB, es lo que Demucs lee como un pump de -22 dB y un bajo que suena 58%. Con la celula medida, notas largas y un pump moderado, el pump y la cobertura entran al rango que el tema real muestra (-11.6 a -16.7 dB; 0.58 a 0.94) sin romper el timbre que ya cerro la rama a.",
+  "cambio": "pistas.bajo desde r1_bajo_a: MIDI 02_bajo.mid -> notas en linea D1 (26) en los pasos 1 y 9 de cada compas, dur 1.85 pulsos, vel 92 (32 notas); sidechain 14 dB/220 ms/curva 1.6 -> 8 dB/300 ms/curva 2.0; ganancia_db 0 -> -0.5 (mismo RMS del bus que a). Patch Theme igual.",
+  "prediccion": [
+   {
+    "dimension": "sidechain bajo",
+    "direccion": "+",
+    "umbral": -17.0
+   },
+   {
+    "dimension": "bajo suena",
+    "direccion": "+",
+    "umbral": 0.65
+   },
+   {
+    "dimension": "centroide bajo",
+    "direccion": "="
+   },
+   {
+    "dimension": "cresta espectral bajo",
+    "direccion": "="
+   },
+   {
+    "dimension": "ancho bajo medios",
+    "direccion": "="
+   },
+   {
+    "dimension": "cresta bajo",
+    "direccion": "="
+   },
+   {
+    "dimension": "distancia",
+    "direccion": "-"
+   }
+  ],
+  "refuta_si": "sidechain bajo sigue por debajo de -20 dB: la profundidad del pump es un artefacto del camino Demucs con nuestro bombo, no de la articulacion",
+  "estado": "mixta",
+  "resultado": {
+   "predicciones": [
+    "sidechain bajo: -21.9 -> -18 (falla)",
+    "bajo suena: 0.571 -> 0.832 (acierta)",
+    "centroide bajo: 184 -> 131 (falla)",
+    "cresta espectral bajo: 21.4 -> 23.8 (falla)",
+    "ancho bajo medios: 0.429 -> 0.294 (acierta)",
+    "cresta bajo: 13.9 -> 12 (falla)",
+    "distancia: 1.38 -> 1.48 (falla)"
+   ],
+   "distancia": [
+    1.382,
+    1.477
+   ],
+   "laterales": [
+    "cresta bajo -0.6 -> -1.6",
+    "cresta espectral bajo -0.1 -> +1.1",
+    "centroide bajo -0.6 -> -2.4"
+   ],
+   "fuente": ""
+  },
+  "cerrado": "2026-11-28",
+  "instrumento": "1adb54642718"
+ },
+ {
+  "id": "E008",
+  "fecha": "2026-11-28",
+  "agente": "bateria",
+  "receta": "calco_interlocutor",
+  "base": "r1_bateria_b",
+  "rama": "r1_bateria_c",
+  "metodo": "analisis-por-sintesis",
+  "hipotesis": "El clap transcripto en 0,4,6,8,12,14 no era un clap: es el bombo mas una percusion afinada que el stem real tiene en los pasos 6 y 14 (pico en 555 Hz, 27 dB sobre el paso anterior, -10 dB a 34 ms, mas fuerte en los compases pares). Agregarla como capa propia completa el patron de la banda del clap (6.1 por compas en el real), oscurece el centroide de la bateria hacia el real y no toca la cresta.",
+  "cambio": "pista nueva perc (bus bateria): Perc African MPC 1 (486 Hz) afinado con raiz 70.72 a C#5 (555 Hz, el pico medido), notas en los pasos 6 (vel 120 en compases pares, 95 en impares) y 14 (vel 100), HPF 150, ganancia -16, pan -0.1, envio reverb 0.05, feel -2 ms. Sin las 'a' (3 y 11): metian golpes en la banda del clap que el real no tiene. Medido sin Demucs: banda clap 5.0 -> 6.9, centroide 4642 -> 4449, cresta espectral 19.0 -> 18.8.",
+  "prediccion": [
+   {
+    "dimension": "clap x compas",
+    "direccion": "+"
+   },
+   {
+    "dimension": "clap x compas",
+    "direccion": "="
+   },
+   {
+    "dimension": "centroide bateria",
+    "direccion": "-"
+   },
+   {
+    "dimension": "cresta espectral bateria",
+    "direccion": "="
+   },
+   {
+    "dimension": "distancia",
+    "direccion": "-"
+   }
+  ],
+  "refuta_si": "clap x compas pasa de +1.5 de desvio (la percusion mete golpes que el detector del real no ve) o el centroide de la bateria no baja",
+  "estado": "confirmada",
+  "resultado": {
+   "predicciones": [
+    "clap x compas: 5.25 -> 7.12 (acierta)",
+    "clap x compas: 5.25 -> 7.12 (acierta)",
+    "centroide bateria: 5.25e+03 -> 5.08e+03 (acierta)",
+    "cresta espectral bateria: 19.7 -> 19.6 (acierta)",
+    "distancia: 1.47 -> 1.4 (acierta)"
+   ],
+   "distancia": [
+    1.468,
+    1.395
+   ],
+   "laterales": [],
+   "fuente": ""
+  },
+  "cerrado": "2026-11-28",
+  "instrumento": "1adb54642718"
+ },
+ {
+  "id": "E009",
+  "fecha": "2026-11-28",
+  "agente": "armonia",
+  "receta": "calco_interlocutor",
+  "base": "r1_armonia_a",
+  "rama": "r1_armonia_b",
+  "metodo": "causa-raiz",
+  "hipotesis": "En r1_armonia_a el golpe entraba en 0 ms y cortaba en seco: Demucs lo leyo como percusion (la mitad de su 1.2-5 kHz y casi todo su 5-10 kHz cayeron en el stem de bateria) y el detector de tempo de traducir dio 80.75 BPM, lo que infla todos los conteos x1.6 y rompe la grilla. Con bordes blandos (34 ms de subida, 30 ms de bajada) el golpe se queda en other, el tempo vuelve a 122 y la capa melodica recupera su brillo. Base a a proposito: a y b difieren solo en los bordes.",
+  "cambio": "pad: notas 0.08 pulsos antes (1.42/3.42) y dur 1.5 en vez de 1.45; automatizacion de volumen por golpe -24 -> 0 dB en 0.07 pulsos y 0 -> -24 en los ultimos 0.06. Todo lo demas igual a r1_armonia_a.",
+  "prediccion": [
+   {
+    "dimension": "bombo x compas",
+    "direccion": "="
+   },
+   {
+    "dimension": "melodia ataques",
+    "direccion": "-",
+    "umbral": 3.0
+   },
+   {
+    "dimension": "centroide melodico",
+    "direccion": "+"
+   },
+   {
+    "dimension": "cresta espectral melodico",
+    "direccion": "-"
+   },
+   {
+    "dimension": "cola melodico",
+    "direccion": "+"
+   },
+   {
+    "dimension": "nivel melod vs bat",
+    "direccion": "="
+   },
+   {
+    "dimension": "ancho melod medios",
+    "direccion": "="
+   },
+   {
+    "dimension": "distancia",
+    "direccion": "-",
+    "umbral": 1.5
+   }
+  ],
+  "refuta_si": "bombo x compas sigue fuera de tolerancia (el tempo medido sigue sin ser 122): no son los bordes lo que hace que Demucs mande el golpe a la bateria",
+  "estado": "mixta",
+  "resultado": {
+   "predicciones": [
+    "bombo x compas: 4.88 -> 4.62 (falla)",
+    "melodia ataques: 4 -> 4.94 (dentro del ruido, rango entre replicas 1.62)",
+    "centroide melodico: 1.67e+03 -> 1.7e+03 (acierta)",
+    "cresta espectral melodico: 29.5 -> 28.5 (acierta)",
+    "cola melodico: 0.0639 -> 0.0813 (dentro del ruido, rango entre replicas 0.0174)",
+    "nivel melod vs bat: -18.5 -> -18.6 (acierta)",
+    "ancho melod medios: 0.638 -> 0.629 (acierta)",
+    "distancia: 1.8 -> 1.83 (falla)"
+   ],
+   "distancia": [
+    1.797,
+    1.833
+   ],
+   "laterales": [
+    "melodia suena -0.4 -> -1.7"
+   ],
+   "fuente": ""
+  },
+  "cerrado": "2026-11-28",
+  "instrumento": "1adb54642718"
+ },
+ {
+  "id": "E010",
+  "fecha": "2026-11-28",
+  "agente": "musico",
+  "receta": "calco_interlocutor",
+  "base": "v0",
+  "rama": "r1_musico_a",
+  "metodo": "analisis-por-sintesis",
+  "hipotesis": "El drop real no tiene gancho (vocals vacio a -36 dB del other; melodia ataques ~1 por compas en 137-152 y en 153-168; mismas tres alturas D-F#-A los 22 compases). Lo ritmico-melodico es (1) un acorde de D mayor con hueco en el 2 y en el 4 (pasos 4-5 y 12-13 a -20 dB: cobertura 87% = 14/16) y reentrada en el 2& y 4&, y (2) una capa media D3/A2 que entra en el compas 8 y abre filtro y nivel (+15 dB hasta el 16). Sumada al v0 a +10 dB de su nivel real para que se vea sobre el pad, acerca timbre y ancho del melodico; la simulacion sin Demucs da 1.58 -> ~1.50, casi todo por ancho de medios y centroide.",
+  "cambio": "pistas nuevas stab (Plucks/Lighter, D3-F#3-A3-D4-F#4 en los pasos 0/6/8/14, sidechain desde clap 16 dB 230 ms, -12.5 dB) y rodado (Polysynths/Oberheim Dreams, riff D3-A2-D4 desde el compas 8, LowpassFilter 350->3200 Hz y volumen -12->0 dB en compases 8-16, +14.5 dB). Pad y todo lo demas sin tocar.",
+  "prediccion": [
+   {
+    "dimension": "ancho mezcla medios",
+    "direccion": "+"
+   },
+   {
+    "dimension": "centroide melodico",
+    "direccion": "+"
+   },
+   {
+    "dimension": "cresta espectral melodico",
+    "direccion": "-"
+   },
+   {
+    "dimension": "distancia",
+    "direccion": "-"
+   }
+  ],
+  "refuta_si": "la distancia no baja de 1.58, o el ancho de medios no sube: la capa no pasa por Demucs como la simule",
+  "estado": "confirmada",
+  "resultado": {
+   "predicciones": [
+    "ancho mezcla medios: 0.501 -> 0.719 (acierta)",
+    "centroide melodico: 1.39e+03 -> 1.54e+03 (acierta)",
+    "cresta espectral melodico: 28.2 -> 27.5 (acierta)",
+    "distancia: 1.77 -> 1.65 (acierta)"
+   ],
+   "distancia": [
+    1.766,
+    1.649
+   ],
+   "laterales": [
+    "ancho melod medios -0.4 -> +1.8",
+    "variacion entre compases +0.9 -> +1.4"
+   ],
+   "fuente": ""
+  },
+  "cerrado": "2026-11-28",
+  "instrumento": "1adb54642718"
+ },
+ {
+  "id": "E011",
+  "fecha": "2026-11-28",
+  "agente": "bajo",
+  "receta": "calco_interlocutor",
+  "base": "r1_bajo_b",
+  "rama": "r1_bajo_c",
+  "metodo": "causa-raiz",
+  "hipotesis": "La rama b perdio el timbre en el camino Demucs (centroide 184->129, ancho 0.41->0.23, 400-1200 Hz del stem bass -17 dB) porque el patch Theme cierra el filtro despues de cada ataque (sustain del filtro 0): con notas largas el cuerpo sostenido queda oscuro y Demucs no lo reconoce como bajo. Si es eso y no la duracion en si, abrir la frecuencia base del filtro (el cuerpo sostenido queda con el espectro promedio que tenia a) devuelve las dimensiones de timbre a tolerancia y conserva lo que b gano en cobertura y pump.",
+  "cambio": "pistas.bajo desde r1_bajo_b: fuente.params a_filter_1_cutoff = 150 Hz (el patch trae ~72 Hz con envolvente); ganancia_db -0.5 -> -1.3 (mismo RMS del bus que b). Linea, sidechain y patch iguales.",
+  "prediccion": [
+   {
+    "dimension": "centroide bajo",
+    "direccion": "+",
+    "umbral": 165.0
+   },
+   {
+    "dimension": "cresta espectral bajo",
+    "direccion": "-",
+    "umbral": 23.9
+   },
+   {
+    "dimension": "ancho bajo medios",
+    "direccion": "+",
+    "umbral": 0.25
+   },
+   {
+    "dimension": "nivel bajo vs bat",
+    "direccion": "="
+   },
+   {
+    "dimension": "distancia",
+    "direccion": "-",
+    "umbral": 1.2
+   }
+  ],
+  "refuta_si": "centroide bajo sigue por debajo de 150 y ancho bajo medios por debajo de 0.25: Demucs le saca los armonicos a un bajo sostenido por ser sostenido, no por oscuro",
+  "estado": "mixta",
+  "resultado": {
+   "predicciones": [
+    "centroide bajo: 131 -> 145 (falla)",
+    "cresta espectral bajo: 23.8 -> 22.8 (acierta)",
+    "ancho bajo medios: 0.294 -> 0.165 (falla)",
+    "nivel bajo vs bat: -4.01 -> -5.41 (acierta)",
+    "distancia: 1.48 -> 1.48 (dentro del ruido, rango entre replicas 0.033)"
+   ],
+   "distancia": [
+    1.477,
+    1.475
+   ],
+   "laterales": [
+    "ancho bajo medios -0.9 -> -2.2",
+    "variacion entre compases +1.0 -> +1.1"
+   ],
+   "fuente": ""
+  },
+  "cerrado": "2026-11-28",
+  "instrumento": "1adb54642718"
+ },
+ {
+  "id": "E012",
+  "fecha": "2026-11-28",
+  "agente": "musico",
+  "receta": "calco_interlocutor",
+  "base": "r1_musico_a",
+  "rama": "r1_musico_b",
+  "metodo": "hipotetico-deductivo",
+  "hipotesis": "La capa de la rama a quedo mas ancha que el melodico real: ancho melod medios 0.90 contra 0.63 (Lighter y Oberheim Dreams salen con el lado mas fuerte que el medio, 1.39 en medios). Llevada al ancho medido del real (ancho 0.45 -> la capa sola mide 0.62), el melodico vuelve a tolerancia; se pierde parte del ancho de mezcla que la a habia ganado, que en el real viene de la bateria y no de lo melodico. Neto: baja la distancia.",
+  "cambio": "r1_musico_a con ancho 0.45 en stab y rodado. Nada mas.",
+  "prediccion": [
+   {
+    "dimension": "ancho melod medios",
+    "direccion": "-"
+   },
+   {
+    "dimension": "ancho mezcla medios",
+    "direccion": "-"
+   },
+   {
+    "dimension": "distancia",
+    "direccion": "-"
+   }
+  ],
+  "refuta_si": "la distancia sube por encima de 1.525 (el ancho de mezcla perdido pesa mas que el ancho melodico recuperado) o ancho melod medios no baja",
+  "estado": "confirmada",
+  "resultado": {
+   "predicciones": [
+    "ancho melod medios: 0.873 -> 0.622 (acierta)",
+    "ancho mezcla medios: 0.719 -> 0.513 (acierta)",
+    "distancia: 1.65 -> 1.56 (acierta)"
+   ],
+   "distancia": [
+    1.649,
+    1.56
+   ],
+   "laterales": [
+    "ancho mezcla medios +0.6 -> -1.4"
+   ],
+   "fuente": ""
+  },
+  "cerrado": "2026-11-28",
+  "instrumento": "1adb54642718"
+ },
+ {
+  "id": "E013",
+  "fecha": "2026-11-28",
+  "agente": "musico",
+  "receta": "calco_interlocutor",
+  "base": "r1_musico_a",
+  "rama": "r1_musico_c",
+  "metodo": "falsacion",
+  "hipotesis": "Falsacion de 'al drop le falta un gancho'. Mismo sonido (Plucks/Lighter), mismo nivel RMS, mismo rodado y mismo pad que la a; lo unico que cambia es que el acorde con hueco en 2 y 4 se reemplaza por un gancho pregunta-respuesta de 8 notas en 4 compases (E4 larga, F#4-D4; F#4 larga, G4-E4, D4). Contra la forma por semicorchea del real el gancho correlaciona -0.05 y el acorde 0.69 (proxy sin Demucs). Prediccion: la distancia lo empeora poco (simulado +0.016) por cresta mas alta y centroide mas bajo: la metrica casi no distingue un gancho que el real no tiene del acorde que si tiene.",
+  "cambio": "r1_musico_a sin la pista stab y con la pista gancho (Plucks/Lighter, -6.1 dB para igualar RMS, sin sidechain). Rodado, pad y resto iguales.",
+  "prediccion": [
+   {
+    "dimension": "cresta espectral melodico",
+    "direccion": "+"
+   },
+   {
+    "dimension": "centroide melodico",
+    "direccion": "-"
+   },
+   {
+    "dimension": "distancia",
+    "direccion": "+"
+   }
+  ],
+  "refuta_si": "c queda mas de 0.05 por debajo de a (la metrica premia un gancho que la referencia no tiene) o mas de 0.10 por encima (la metrica lo ve mejor de lo que simule)",
+  "estado": "mixta",
+  "resultado": {
+   "predicciones": [
+    "cresta espectral melodico: 27.5 -> 27.5 (dentro del ruido, rango entre replicas 0.484)",
+    "centroide melodico: 1.54e+03 -> 1.51e+03 (acierta)",
+    "distancia: 1.65 -> 1.67 (dentro del ruido, rango entre replicas 0.033)"
+   ],
+   "distancia": [
+    1.649,
+    1.674
+   ],
+   "laterales": [],
+   "fuente": ""
+  },
+  "cerrado": "2026-11-28",
+  "instrumento": "1adb54642718"
+ },
+ {
+  "id": "E014",
+  "fecha": "2026-11-28",
+  "agente": "armonia",
+  "receta": "calco_interlocutor",
+  "base": "r1_armonia_a",
+  "rama": "r1_armonia_c",
+  "metodo": "ablacion",
+  "hipotesis": "Lo que en a y b rompe la medicion no es el timbre (patch, voicing, pasaaltos) sino el hueco: un golpe con hueco de -24 dB en el 2 y el 4 Demucs lo reparte entre other y drums (con la grilla bien puesta a y b igual dan bombo 5.0/4.6, percusion 4.8/4.4, melodia ataques 4.1/3.8). El mismo golpe legato, sin hueco, se queda en other: vuelven los conteos de bateria y sube el centroide melodico, a costa de que la capa suene el 100% del tiempo (el real 87%).",
+  "cambio": "pad: dur 1.45 -> 2.0 (legato, sin hueco en el 2 y el 4). Todo lo demas igual a r1_armonia_a.",
+  "prediccion": [
+   {
+    "dimension": "bombo x compas",
+    "direccion": "="
+   },
+   {
+    "dimension": "melodia ataques",
+    "direccion": "-",
+    "umbral": 3.0
+   },
+   {
+    "dimension": "centroide melodico",
+    "direccion": "+"
+   },
+   {
+    "dimension": "melodia suena",
+    "direccion": "+"
+   },
+   {
+    "dimension": "sidechain melodico",
+    "direccion": "="
+   },
+   {
+    "dimension": "nivel melod vs bat",
+    "direccion": "="
+   },
+   {
+    "dimension": "distancia",
+    "direccion": "-",
+    "umbral": 1.55
+   }
+  ],
+  "refuta_si": "bombo x compas sigue fuera de tolerancia o melodia ataques no baja de 3: entonces el problema no es el hueco sino el timbre o el registro del golpe",
+  "estado": "mixta",
+  "resultado": {
+   "predicciones": [
+    "bombo x compas: 4.88 -> 4.94 (falla)",
+    "melodia ataques: 4 -> 3.31 (dentro del ruido, rango entre replicas 1.62)",
+    "centroide melodico: 1.67e+03 -> 1.71e+03 (acierta)",
+    "melodia suena: 0.855 -> 0.988 (acierta)",
+    "sidechain melodico: -9.05 -> -6.66 (acierta)",
+    "nivel melod vs bat: -18.5 -> -17.6 (falla)",
+    "distancia: 1.8 -> 1.74 (falla)"
+   ],
+   "distancia": [
+    1.797,
+    1.736
+   ],
+   "laterales": [
+    "nivel melod vs bat +0.9 -> +1.3"
+   ],
+   "fuente": ""
+  },
+  "cerrado": "2026-11-28",
+  "instrumento": "1adb54642718"
+ },
+ {
+  "id": "E015",
+  "fecha": "2026-11-28",
+  "agente": "arquitecto",
+  "objeto": "agente",
+  "sobre": "workflow v2",
+  "receta": null,
+  "base": "r1",
+  "rama": "r2",
+  "metodo": "hipotetico-deductivo",
+  "hipotesis": "Con fase 0, inventario primero, techo por agente y herramientas compartidas, la ronda cuesta la mitad",
+  "cambio": "workflow v2 de la auditoria (fases 0-4, techo 150k por especialista)",
+  "prediccion": [
+   {
+    "dimension": "tokens ronda",
+    "direccion": "-",
+    "umbral": 800000.0
+   },
+   {
+    "dimension": "minutos ronda",
+    "direccion": "-",
+    "umbral": 60.0
+   }
+  ],
+  "refuta_si": "la ronda 2 pasa de 800k tokens o de 60 minutos",
+  "estado": "abierto"
+ },
+ {
+  "id": "E016",
+  "fecha": "2026-11-28",
+  "agente": "arquitecto",
+  "objeto": "agente",
+  "sobre": "workflow v2",
+  "receta": null,
+  "base": "r1",
+  "rama": "r2",
+  "metodo": "hipotetico-deductivo",
+  "hipotesis": "Con el inventario antes de los especialistas, cada uno llega a su primera rama en menos de 8 minutos",
+  "cambio": "fase 1 inventario en serie; scripts/inventario.py compartido",
+  "prediccion": [
+   {
+    "dimension": "minutos hasta la primera rama (mediana)",
+    "direccion": "-",
+    "umbral": 8.0
+   }
+  ],
+  "refuta_si": "la mediana pasa de 8 minutos",
+  "estado": "abierto"
+ },
+ {
+  "id": "E017",
+  "fecha": "2026-11-28",
+  "agente": "arquitecto",
+  "objeto": "agente",
+  "sobre": "workflow v2",
+  "receta": null,
+  "base": "r1",
+  "rama": "r2",
+  "metodo": "hipotetico-deductivo",
+  "hipotesis": "Con la fase 0, no hay que avisar nada a mitad de ronda ni rehacer cierres",
+  "cambio": "scripts/calibrar.py antes de repartir; instrumento congelado durante la ronda",
+  "prediccion": [
+   {
+    "dimension": "avisos a mitad de ronda",
+    "direccion": "-",
+    "umbral": 0.0
+   },
+   {
+    "dimension": "cierres rehechos",
+    "direccion": "-",
+    "umbral": 0.0
+   }
+  ],
+  "refuta_si": "hay al menos un aviso de instrumento o un cierre rehecho",
+  "estado": "abierto"
+ },
+ {
+  "id": "E018",
+  "fecha": "2026-11-28",
+  "agente": "arquitecto",
+  "objeto": "algoritmo",
+  "sobre": "estudio.py + separar.py (P3)",
+  "receta": null,
+  "base": "r1",
+  "rama": "r2",
+  "metodo": "hipotetico-deductivo",
+  "hipotesis": "Cachear el audio de cada pista que no cambio y fijar Demucs baja el ruido de la distancia entre replicas por debajo de 0.01",
+  "cambio": "cache por hash de la pista; Demucs sin corrimiento aleatorio",
+  "prediccion": [
+   {
+    "dimension": "ruido distancia",
+    "direccion": "-",
+    "umbral": 0.01
+   }
+  ],
+  "refuta_si": "el rango de la distancia entre 5 replicas queda arriba de 0.01",
+  "estado": "refutada",
+  "resultado": {
+   "predicciones": [
+    "ruido distancia: 0.062 -> 0.033 (falla)"
+   ],
+   "distancia": null,
+   "laterales": [],
+   "fuente": "calibracion.json: 5 replicas sin cache con Demucs --shifts 0 (base 0.062: estimacion del arquitecto, H1)"
+  },
+  "cerrado": "2026-11-28"
+ },
+ {
+  "id": "E019",
+  "fecha": "2026-11-28",
+  "agente": "arquitecto",
+  "objeto": "codigo",
+  "sobre": "traducir.py bpm_fijo",
+  "receta": null,
+  "base": "r1",
+  "rama": "r2",
+  "metodo": "falsacion",
+  "hipotesis": "El conteo del bombo de r1_armonia_a estaba inflado por el tempo adivinado (80.75 BPM); con el bpm de la receta vuelve a tolerancia",
+  "cambio": "traducir(..., bpm_fijo=receta bpm)",
+  "prediccion": [
+   {
+    "dimension": "bombo x compas r1_armonia_a",
+    "direccion": "-",
+    "umbral": 4.42
+   }
+  ],
+  "refuta_si": "con el tempo fijo el bombo sigue arriba de 4.42 por compas",
+  "estado": "refutada",
+  "resultado": {
+   "predicciones": [
+    "bombo x compas r1_armonia_a: 7.9 -> 4.88 (falla)"
+   ],
+   "distancia": null,
+   "laterales": [],
+   "fuente": "r1_armonia_a_medida.json, vara vieja (desvio +12.6) contra vara 1adb54642718"
+  },
+  "cerrado": "2026-11-28"
+ },
+ {
+  "id": "E020",
+  "fecha": "2026-11-28",
+  "agente": "aprendizaje",
+  "objeto": "musica",
+  "sobre": "calco_interlocutor",
+  "receta": "calco_interlocutor",
+  "base": "v0",
+  "rama": "v1_comun",
+  "metodo": "factorial",
+  "hipotesis": "bateria_c y bajo_a tocan dimensiones disjuntas (bateria: clap, perc, ancho agudos, cresta espectral bat; bajo: centroide, cresta, ancho medios del bajo): las ganancias suman casi enteras",
+  "cambio": "combinar.py v0 + r1_bateria_c + r1_bajo_a (pad v0)",
+  "prediccion": [
+   {
+    "dimension": "distancia",
+    "direccion": "-",
+    "umbral": 1.12
+   },
+   {
+    "dimension": "centroide bajo",
+    "direccion": "+"
+   },
+   {
+    "dimension": "ancho bat agudos",
+    "direccion": "+"
+   }
+  ],
+  "refuta_si": "distancia > 1.15: la combinacion pierde mas de 0.14 (4 veces el ruido) contra la suma de las dos ganancias (1.011), hay interaccion",
+  "estado": "mixta",
+  "instrumento": "1adb54642718",
+  "resultado": {
+   "predicciones": [
+    "distancia: 1.77 -> 1.14 (falla)",
+    "centroide bajo: 107 -> 163 (acierta)",
+    "ancho bat agudos: 0.223 -> 0.909 (acierta)"
+   ],
+   "distancia": [
+    1.766,
+    1.142
+   ],
+   "laterales": [
+    "cresta bateria +0.3 -> -1.1",
+    "nivel bajo vs bat +0.7 -> -1.1"
+   ],
+   "fuente": "scratchpad/aprendizaje/comparar_v1.txt (comparar_calco, una corrida, instrumento 1adb54642718)"
+  },
+  "cerrado": "2026-11-28"
+ },
+ {
+  "id": "E021",
+  "fecha": "2026-11-28",
+  "agente": "aprendizaje",
+  "objeto": "musica",
+  "sobre": "calco_interlocutor",
+  "receta": "calco_interlocutor",
+  "base": "v1_comun",
+  "rama": "v1_armc",
+  "metodo": "factorial",
+  "hipotesis": "el pad de armonia_c (Melon -13 dB, golpes legato en 1.5/3.5, pasaaltos que abre desde el compas 8) baja el melodico a nivel real y acerca mas que el Ghost Pad de v0 sobre la base nueva",
+  "cambio": "v1_comun con el pad de r1_armonia_c",
+  "prediccion": [
+   {
+    "dimension": "nivel melod vs bat",
+    "direccion": "-",
+    "umbral": -14.0
+   },
+   {
+    "dimension": "cola melodico",
+    "direccion": "-"
+   },
+   {
+    "dimension": "distancia",
+    "direccion": "-"
+   }
+  ],
+  "refuta_si": "la distancia no baja mas que el ruido (0.033) contra v1_comun, o bombo x compas sale de tolerancia como en r1_armonia_c (+2.7)",
+  "estado": "confirmada",
+  "instrumento": "1adb54642718",
+  "resultado": {
+   "predicciones": [
+    "nivel melod vs bat: -8.9 -> -19.3 (acierta)",
+    "cola melodico: 0.337 -> 0.18 (acierta)",
+    "distancia: 1.14 -> 0.974 (acierta)"
+   ],
+   "distancia": [
+    1.142,
+    0.974
+   ],
+   "laterales": [
+    "clap x compas +0.6 -> +2.6",
+    "ancho bajo medios -0.2 -> -1.0",
+    "cresta bajo -0.9 -> -1.3",
+    "ancho mezcla medios -0.8 -> -1.1"
+   ],
+   "fuente": "scratchpad/aprendizaje/comparar_v1.txt (comparar_calco, una corrida, instrumento 1adb54642718)"
+  },
+  "cerrado": "2026-11-28"
+ },
+ {
+  "id": "E022",
+  "fecha": "2026-11-28",
+  "agente": "aprendizaje",
+  "objeto": "musica",
+  "sobre": "calco_interlocutor",
+  "receta": "calco_interlocutor",
+  "base": "v1_armc",
+  "rama": "v1_armc_sinperc",
+  "metodo": "ablacion",
+  "hipotesis": "la perc de bateria (pasos 6 y 14) y los golpes del pad de armonia_c en 1.5/3.5 son el mismo evento visto desde dos stems: con el pad golpeando, la perc sobra",
+  "cambio": "v1_armc sin la pista perc",
+  "prediccion": [
+   {
+    "dimension": "distancia",
+    "direccion": "-"
+   },
+   {
+    "dimension": "percusion x compas",
+    "direccion": "-"
+   }
+  ],
+  "refuta_si": "la distancia sube mas que el ruido (0.033) al sacar la perc: la perc aporta algo que el pad no da",
+  "estado": "refutada",
+  "instrumento": "1adb54642718",
+  "resultado": {
+   "predicciones": [
+    "distancia: 0.974 -> 0.947 (dentro del ruido, rango entre replicas 0.033)",
+    "percusion x compas: 9.62 -> 9.19 (dentro del ruido, rango entre replicas 0.438)"
+   ],
+   "distancia": [
+    0.974,
+    0.947
+   ],
+   "laterales": [],
+   "fuente": "scratchpad/aprendizaje/comparar_v1.txt (comparar_calco, una corrida, instrumento 1adb54642718)"
+  },
+  "cerrado": "2026-11-28"
+ },
+ {
+  "id": "E023",
+  "fecha": "2026-11-28",
+  "agente": "aprendizaje",
+  "objeto": "musica",
+  "sobre": "calco_interlocutor",
+  "receta": "calco_interlocutor",
+  "base": "v1_comun",
+  "rama": "v1_stab",
+  "metodo": "factorial",
+  "hipotesis": "el drop no tiene pad sostenido: stab con hueco + rodado que entra en el 8, a los niveles reales del musico (stab -22.5, rodado +4.5, sin ancho, sin pad), acerca mas que el pad de v0",
+  "cambio": "v1_comun sin pad, con stab y rodado de r1_musico_a a -22.5/+4.5",
+  "prediccion": [
+   {
+    "dimension": "nivel melod vs bat",
+    "direccion": "-",
+    "umbral": -14.0
+   },
+   {
+    "dimension": "distancia",
+    "direccion": "-",
+    "umbral": 1.0
+   }
+  ],
+  "refuta_si": "la distancia no baja mas que el ruido (0.033) contra v1_comun",
+  "estado": "mixta",
+  "instrumento": "1adb54642718",
+  "resultado": {
+   "predicciones": [
+    "nivel melod vs bat: -8.9 -> -20.9 (acierta)",
+    "distancia: 1.14 -> 1.17 (dentro del ruido, rango entre replicas 0.033)"
+   ],
+   "distancia": [
+    1.142,
+    1.167
+   ],
+   "laterales": [
+    "clap x compas +0.6 -> +2.5",
+    "ancho melod medios -0.4 -> +6.1",
+    "cresta bajo -0.9 -> -1.2"
+   ],
+   "fuente": "scratchpad/aprendizaje/comparar_v1.txt (comparar_calco, una corrida, instrumento 1adb54642718)"
+  },
+  "cerrado": "2026-11-28"
+ },
+ {
+  "id": "E024",
+  "fecha": "2026-11-28",
+  "agente": "aprendizaje",
+  "objeto": "musica",
+  "sobre": "calco_interlocutor",
+  "receta": "calco_interlocutor",
+  "base": "v1_stab",
+  "rama": "v1_stab_sinperc",
+  "metodo": "ablacion",
+  "hipotesis": "la perc de bateria y el stab con hueco del musico atacan los pasos 6 y 14: son el mismo evento, con el stab la perc sobra",
+  "cambio": "v1_stab sin la pista perc",
+  "prediccion": [
+   {
+    "dimension": "distancia",
+    "direccion": "-"
+   },
+   {
+    "dimension": "percusion x compas",
+    "direccion": "-"
+   }
+  ],
+  "refuta_si": "la distancia sube mas que el ruido (0.033) al sacar la perc",
+  "estado": "refutada",
+  "instrumento": "1adb54642718",
+  "resultado": {
+   "predicciones": [
+    "distancia: 1.17 -> 1.17 (dentro del ruido, rango entre replicas 0.033)",
+    "percusion x compas: 9.75 -> 9.75 (dentro del ruido, rango entre replicas 0.438)"
+   ],
+   "distancia": [
+    1.167,
+    1.171
+   ],
+   "laterales": [
+    "ancho mezcla medios +0.7 -> +1.6"
+   ],
+   "fuente": "scratchpad/aprendizaje/comparar_v1.txt (comparar_calco, una corrida, instrumento 1adb54642718)"
+  },
+  "cerrado": "2026-11-28"
+ },
+ {
+  "id": "E025",
+  "fecha": "2026-11-28",
+  "agente": "aprendizaje",
+  "objeto": "musica",
+  "sobre": "calco_interlocutor",
+  "receta": "calco_interlocutor",
+  "base": "v1_comun",
+  "rama": "v1_comun_tex",
+  "metodo": "ablacion",
+  "hipotesis": "la textura del productor (cama de aire 5k+, decorrelada, -22 dB bajo los hats) llena el piso del agudo entre golpes; la distancia es ciega a eso (aire suena satura en 1.0) y el criterio es el piso p10 de 8k/16k de inventario.py",
+  "cambio": "v1_comun + textura de r1_productor_a",
+  "prediccion": [
+   {
+    "dimension": "ancho mezcla agudos",
+    "direccion": "+"
+   }
+  ],
+  "refuta_si": "el piso p10 de 8k y 16k (inventario.py sobre la mezcla) no se acerca al real en al menos 1 dB, o la distancia sube mas que el ruido (0.033)",
+  "estado": "refutada",
+  "instrumento": "1adb54642718",
+  "resultado": {
+   "predicciones": [
+    "ancho mezcla agudos: 0.821 -> 0.821 (dentro del ruido, rango entre replicas 0.0042)"
+   ],
+   "distancia": [
+    1.142,
+    1.153
+   ],
+   "laterales": [],
+   "fuente": "scratchpad/aprendizaje/comparar_v1.txt (comparar_calco, una corrida, instrumento 1adb54642718)"
+  },
+  "cerrado": "2026-11-28"
+ },
+ {
+  "id": "E026",
+  "fecha": "2026-11-28",
+  "agente": "aprendizaje",
+  "objeto": "musica",
+  "sobre": "calco_interlocutor",
+  "receta": "calco_interlocutor",
+  "base": "v0",
+  "rama": "v1",
+  "metodo": "factorial",
+  "hipotesis": "v1 = bateria_c sin perc + bajo_a + pad de armonia_c + textura: la combinacion elegida sostiene la ganancia de v1_armc_sinperc (0.947) y la textura no interactua con el pad (va arriba de 5 kHz)",
+  "cambio": "v1_armc_sinperc + textura de r1_productor_a",
+  "prediccion": [
+   {
+    "dimension": "distancia",
+    "direccion": "-",
+    "umbral": 1.0
+   },
+   {
+    "dimension": "nivel melod vs bat",
+    "direccion": "-",
+    "umbral": -14.0
+   }
+  ],
+  "refuta_si": "v1 da mas de 0.98 (v1_armc_sinperc + el ruido): la textura interactua con la combinacion",
+  "estado": "confirmada",
+  "instrumento": "1adb54642718",
+  "resultado": {
+   "predicciones": [
+    "distancia: 1.77 -> 0.922 (acierta)",
+    "nivel melod vs bat: -7.41 -> -19 (acierta)"
+   ],
+   "distancia": [
+    1.766,
+    0.922
+   ],
+   "laterales": [
+    "cresta bateria +0.3 -> -1.2"
+   ],
+   "fuente": "scratchpad/aprendizaje/comparar_v1_final.txt (comparar_calco v0 v1_armc_sinperc v1)"
+  },
+  "cerrado": "2026-11-28"
+ }
+]
