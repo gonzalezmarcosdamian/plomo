@@ -168,10 +168,10 @@
    "duracion": "7:14"
   },
   {
-   "spotify_id": "0RtxiYmtEiDrOq4gR3M4Mg",
-   "content_id": "39943002",
-   "artista": "Ruben Karapetyan",
-   "titulo": "Pantheon (Emi Galvan Remix)",
+   "spotify_id": "6DGS1VX7ioWjQAvNwwAGZd",
+   "content_id": "210398572",
+   "artista": "Julian Nates",
+   "titulo": "A Better Place (Original Mix)",
    "estado": "sin_escuchar",
    "vuelta": 4
   },
@@ -346,6 +346,15 @@
    "titulo": "Jolie Fille - Bhaskar Remix",
    "estado": "cambio",
    "textual": "4 pool 5 cambio o6 y 7 ok 8 cambio 9 ok 10 cambio 11 ok 12 cambio 13 cambio 14 cambio 15 16 pool 17 cambio 18 ok 19 reordenar, fijate spoty (el DJ, 2026-11-27)"
+  },
+  {
+   "spotify_id": "0RtxiYmtEiDrOq4gR3M4Mg",
+   "content_id": "39943002",
+   "artista": "Ruben Karapetyan",
+   "titulo": "Pantheon (Emi Galvan Remix)",
+   "estado": "pool",
+   "vuelta": 4,
+   "textual": "cambia phantheon lo toque muchas veces / dejalo en el pool"
   }
  ],
  "rondas": [

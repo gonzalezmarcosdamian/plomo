@@ -7,7 +7,7 @@
  ],
  "max_per_artist": 4,
  "keep_order": true,
- "_nota": "v4 (2026-11-27), after de Bibi en Navidad. 22 temas, 2:02:54 mezclados con la tecnica del DJ (mezclar.py). Lentes de Cattaneo (cierre con clasico: Eterno -> Stella, su cierre real de Sunsetstrip; Open Your Eyes entre Magma y Songstar, su pase real del Fayer; Nothing Like It Was) y Digweed (Olimpo -> Amnesia -> Aria, pases del DJ; Jumbo, su 'heroico'); revisor (Olimpo antes que Amnesia). OK de la referencia contra 395 ventanas de pros y sus tandas en las 8 medidas. Criterio en data/set_configs/165_after_bibi.json.",
+ "_nota": "v4 (2026-11-27), after de Bibi en Navidad. 22 temas, 2:02:54 mezclados con la tecnica del DJ (mezclar.py). Lentes de Cattaneo (cierre con clasico: Eterno -> Stella, su cierre real de Sunsetstrip; Open Your Eyes entre Magma y Songstar, su pase real del Fayer; Nothing Like It Was) y Digweed (Olimpo -> Amnesia -> Aria, pases del DJ; Jumbo, su 'heroico'); revisor (Olimpo antes que Amnesia). OK de la referencia contra 395 ventanas de pros y sus tandas en las 8 medidas. Criterio en data/set_configs/165_after_bibi.json. 'cambia phantheon lo toque muchas veces': entra Julian Nates - A Better Place (9A, 124).",
  "tracks": [
   {
    "artist": "Kamilo Sanclemente",
@@ -65,9 +65,9 @@
    "content_id": "140508748"
   },
   {
-   "artist": "Ruben Karapetyan",
-   "title": "Pantheon (Emi Galvan Remix)",
-   "content_id": "39943002"
+   "artist": "Julian Nates",
+   "title": "A Better Place (Original Mix)",
+   "content_id": "210398572"
   },
   {
    "artist": "Tali Muss",

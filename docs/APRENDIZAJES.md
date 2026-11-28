@@ -8,6 +8,22 @@ peor que ninguno, porque se aplica con confianza.
 
 ---
 
+## "Sin tocar" quiere decir "sin tocar desde que empieza el historial"
+
+**Que paso.** Para el 165 se eligio Pantheon (Emi Galvan Remix) porque `plomo.tocados` decia "sin tocar". El DJ:
+"cambia phantheon lo toque muchas veces". djmdHistory tiene 113 tandas y la primera es del 2026-06-05, el dia
+despues de la recuperacion de la base corrupta: todo lo tocado antes se perdio con la biblioteca vieja.
+
+**Por que.** Un historial que empieza en una fecha no dice nada de lo anterior, y la ausencia de dato se leyo como
+"nunca". Es el mismo error que "un dato que falta no aprueba un filtro", del lado de la memoria.
+
+**Como se aplica.**
+- Antes de proponer un tema "sin tocar", mirar si estuvo en los sets 01-36 (mayo-junio, antes del historial). Si
+  estuvo, decir "puede que lo hayas tocado antes de junio".
+- Lo que el DJ dice que toco pisa al historial siempre.
+
+---
+
 ## Un tema de otro set trae su lugar, no solo su sonido
 
 **Que paso.** Para estirar el 165 se sumaron temas del 150, que el DJ aprobo entero. Se los trato como "de la

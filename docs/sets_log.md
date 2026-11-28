@@ -3753,7 +3753,7 @@ la cuota de la app (26/10 ~11:40) desde el borrador, mismo orden.
 | 9 | Mercurio, Sasha | Songstar (Original Mix) | 125 | 5.9 |
 | 10 | Agustin Pietrocola | Sizer (Original Mix) | 123 | 5.2 |
 | 11 | Ruben Karapetyan | State of Progression (Dilby Extended Remix) | 125 | 5.6 |
-| 12 | Ruben Karapetyan | Pantheon (Emi Galvan Remix) | 124 | 6.3 |
+| 12 | Julian Nates | A Better Place (Original Mix) | 124 | 5.2 |
 | 13 | Tali Muss | Azal (Original Mix) | 123 | 7.2 |
 | 14 | Tom Pavicich | Olimpo (Ignacio Berardi Remix) | 123 | 7.9 |
 | 15 | Rockka | Amnesia (Fuenka Remix) | 123 | 7.2 |
@@ -3766,12 +3766,10 @@ la cuota de la app (26/10 ~11:40) desde el borrador, mismo orden.
 | 22 | Marsh | Too High (Extended Mix) | 126 | 5.1 |
 
 **Para que:** after en lo de Bibi en Navidad ("una fecha core para mi"), progressive bien arriba.
-**v4 (2026-11-27):** 22 temas, 2:02:54 mezclados con la tecnica del DJ. Aprobados fijos (1-3, Shine, Magma, Songstar, State of Progression,
-Your Love pedido por el, Too High). Lentes: Cattaneo (Eterno -> Stella, su cierre real; Open Your Eyes entre Magma y Songstar, su pase del
-Fayer; Nothing Like It Was) y Digweed (Olimpo -> Amnesia -> Aria, pases del DJ; Jumbo, su "heroico"). OK de la referencia contra 395
-ventanas de pros y sus tandas. Renders: 12 de 15 cambios nuevos ok; Eterno -> Stella da 3.2 dB y pozo (lo hace Cattaneo); Amnesia -> Aria
-y lo que entra a Songstar dan medicion vacia (intro larga).
-**Spotify:** https://open.spotify.com/playlist/3fEprSiMFhjpqJ6EXUoKq8 (22/22; Stella, Shine, Open Your Eyes, Songstar y Your Love en edit).
-**Reserva:** "165 · Pool · After Bibi · Navidad" (Rekordbox, 36) y "[POOL] 165 · After Bibi · Navidad" (Spotify, 37 con Pekovanye).
+**v4 (2026-11-27):** 22 temas, ~2:03 mezclados con la tecnica del DJ. Aprobados fijos (1-3, Shine, Magma, Songstar, State of Progression,
+Your Love pedido por el, Too High). Lentes de Cattaneo (Eterno -> Stella; Open Your Eyes entre Magma y Songstar; Nothing Like It Was) y
+Digweed (Olimpo -> Amnesia -> Aria; Jumbo). OK de la referencia contra 395 ventanas de pros y sus tandas. Pantheon a la reserva
+("lo toque muchas veces"): entra A Better Place.
+**Spotify:** https://open.spotify.com/playlist/3fEprSiMFhjpqJ6EXUoKq8 (22/22). **Reserva:** Rekordbox 36, Spotify 37.
 **Pen:** todavia con la v1; se actualiza al cerrar la lista. **Criterio:** `data/set_configs/165_after_bibi.json`.
 

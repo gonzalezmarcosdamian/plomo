@@ -1441,5 +1441,14 @@
   "nota_165": "cambio en el 165 — textual: 'reactive cambialo es muy tecno'",
   "fuente_165": "escucha del 165 v2, 2026-11-27",
   "_no_es_veto": true
+ },
+ "39943002": {
+  "artist": "Ruben Karapetyan",
+  "title": "Pantheon (Emi Galvan Remix)",
+  "E_calc": 6.3,
+  "nota_165": "pool en el 165 — textual: 'cambia phantheon lo toque muchas veces' / 'dejalo en el pool'",
+  "fuente_165": "escucha del 165 v4, 2026-11-27",
+  "_no_es_veto": true,
+  "gastado": "'lo toque muchas veces' (2026-11-27); djmdHistory tiene 0 pasadas porque empieza el 2026-06-05"
  }
 }

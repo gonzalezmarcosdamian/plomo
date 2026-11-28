@@ -406,6 +406,18 @@
     "agrega los dos temas si necesitas",
     "una vez termines, hacele lo mismo a los de organic"
    ]
+  },
+  {
+   "fecha": "2026-11-27",
+   "textual": [
+    "cambia phantheon lo toque muchas veces",
+    "dejalo en el pool"
+   ],
+   "pool": [
+    "Pantheon (Emi Galvan Remix)"
+   ],
+   "reemplazo": "Julian Nates - A Better Place (9A, 124, familia 1.85): sin rastro de tocado (ni historial ni sets 01-36). Deep Truth, el otro candidato, estaba en los sets 1, 2, 3, 6 y 9",
+   "hallazgo": "djmdHistory empieza el 2026-06-05 (el dia despues de la recuperacion de la base): Pantheon tenia 0 pasadas y el DJ lo toco muchas veces. Lo de antes de junio solo se ve por los sets 01-36. Del 165 estaban ahi: Astronauts, Tidings, Shine, Stella y Jumbo"
   }
  ],
  "spotify_19": "Etzu Mahkayah - Pekovanye aparecio como #19 en la lista de Spotify (no lo puso el armado); no esta en Muzpa ni en la biblioteca",
@@ -1132,8 +1144,8 @@
    },
    {
     "pos": 12,
-    "tema": "Ruben Karapetyan - Pantheon (Emi Galvan Remix)",
-    "content_id": "39943002",
+    "tema": "Julian Nates - A Better Place (Original Mix)",
+    "content_id": "210398572",
     "bpm": 124.0,
     "key": "9A"
    },
