@@ -9,6 +9,22 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-11-27 (5) — pen con el 165 (Eskimo) y el 164 v2; PC apagada
+
+"cuando termines todo hace sync y apaga la pc".
+
+- Se cerro el 164 v2.
+- En el 165, Open Your Eyes se cambio por Eskimo ("el breakdown es demasiado largo, quiero sostener").
+- **Pen.** Se hizo `backup.py antes_sync_pen_164_165` y `armar_pen.py`.
+  - Se borraron el 165 y el 164 del pen en la Device Library y en la OneLibrary. El fondo de Sets Armados ya no
+    tenia copias viejas.
+  - SYNC a las 23:03: 3 audios nuevos.
+  - Verificado en Rekordbox: el 165 con 22 temas (Eskimo en el 8) y el 164 con 21 en el orden de la v2, en las
+    dos bibliotecas. La reserva del 165 sigue en el pen.
+- Se apago la PC a pedido del DJ.
+
+---
+
 ## 2026-11-27 (4) — el 165 de Navidad en el pen
 
 "okey que nos queda para hacer sync al pen? avisame cuando este el sync hecho".
