@@ -13,6 +13,7 @@ que para verlas en la carpeta nueva hay que borrarlas del pen y sincronizar.
 Uso:
     python scripts/mover_a_carpeta.py "Trabajados y escuchados" 148 150 153 --dry
     python scripts/mover_a_carpeta.py "Trabajados y escuchados" 148 150 153
+    python scripts/mover_a_carpeta.py "0 Fechas" 165 --desde "Trabajados y escuchados"
 """
 from __future__ import annotations
 
@@ -45,6 +46,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("carpeta")
     ap.add_argument("sets", type=int, nargs="+")
+    ap.add_argument("--desde", help="carpeta hija de Sets Armados donde estan hoy (por defecto, sueltos en Sets Armados)")
     ap.add_argument("--dry", action="store_true")
     a = ap.parse_args()
 
@@ -76,12 +78,19 @@ def main() -> None:
     else:
         destino_id = destino[0][0]
 
+    origen = sa
+    if a.desde:
+        o = con.execute(f"SELECT ID FROM djmdPlaylist WHERE Name=? AND Attribute=1 AND ParentID=? AND {vivas}",
+                        (a.desde, sa)).fetchall()
+        if len(o) != 1:
+            raise SystemExit(f"esperaba una sola carpeta '{a.desde}' en Sets Armados, hay {len(o)}")
+        origen = o[0][0]
     filas = con.execute(f"SELECT ID, Name, ParentID FROM djmdPlaylist WHERE Attribute=0 AND ParentID=? AND {vivas}",
-                        (sa,)).fetchall()
+                        (origen,)).fetchall()
     mover = [(i, n, p) for i, n, p in filas if numero(n) in set(a.sets)]
     faltan = set(a.sets) - {numero(n) for _, n, _ in mover}
     if faltan:
-        print(f"  no estan sueltos en Sets Armados (no se mueven): {sorted(faltan)}")
+        print(f"  no estan en {a.desde or 'Sets Armados (sueltos)'} (no se mueven): {sorted(faltan)}")
     xml_path = Path(config.REKORDBOX_XML_PATH)
     xml = xml_path.read_text(encoding="utf-8")
     ts = now_str()

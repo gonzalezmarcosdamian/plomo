@@ -83,7 +83,11 @@ reserva, y ninguno va al pool.
   - Songstar ahora va en Extended; el cache tenía el edit de 3:24.
   - Shine, Crisopea y Your Love solo existen como edit.
   - Crisopea sale de la reserva y entra Too High: quedan 36 en Rekordbox y 37 en Spotify.
-- **En Spotify y Rekordbox.** Falta el pen.
+- **En Spotify y Rekordbox.**
+- **Carpeta.** "en fechas esta navidad?": el 165 pasa de "Trabajados y escuchados" a "0 Fechas", último. Se usó
+  `mover_a_carpeta.py --desde`, que ahora mueve entre dos carpetas hijas de Sets Armados.
+- **Pen.** En la Device Library del pen se borraron el 161 v1 y la reserva vieja del 165. "hace todo por base y yo
+  hago sync de todo manual": el resto (OneLibrary y SYNC) lo hace el DJ.
 
 ## 2026-11-28 — set 161 v2: peak time de verdad, 2 h con su técnica
 
