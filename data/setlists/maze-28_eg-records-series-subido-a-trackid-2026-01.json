@@ -1,0 +1,137 @@
+{
+  "dj": "Maze 28",
+  "evento": "EG Records Series (subido a trackid 2026-01)",
+  "fecha": "",
+  "fuente": "https://soundcloud.com/egpodcast/eg-records-series-maze-28-2026",
+  "orden_confiable": true,
+  "n": 11,
+  "n_identificados": 11,
+  "n_huecos_id": 0,
+  "cobertura_datos": 0.0,
+  "tracks": [
+    {
+      "pos": 1,
+      "artist": "Nishan Lee",
+      "title": "Futuristic Utopias",
+      "es_id": false,
+      "key": "Cm",
+      "bpm": 108.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Nishan Lee - Futuristic Utopias "
+    },
+    {
+      "pos": 2,
+      "artist": "Imran Khan",
+      "title": "Hourglass",
+      "es_id": false,
+      "key": "Cm",
+      "bpm": 120.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Imran Khan - Hourglass"
+    },
+    {
+      "pos": 3,
+      "artist": "BiGz",
+      "title": "Moriah (Nicolas Giordano Remix)",
+      "es_id": false,
+      "key": "Cm",
+      "bpm": 120.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "BiGz - Moriah (Nicolas Giordano Remix)"
+    },
+    {
+      "pos": 4,
+      "artist": "Kostya Outta, Kamilo Sanclemente",
+      "title": "Starlight (Imran Khan Remix)",
+      "es_id": false,
+      "key": "Cm",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Kostya Outta & Kamilo Sanclemente - Starlight (Imran Khan Remix)"
+    },
+    {
+      "pos": 5,
+      "artist": "Kostya Outta, Kamilo Sanclemente",
+      "title": "Starlight (Imran Khan Remix)",
+      "es_id": false,
+      "key": "Cm",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Kostya Outta & Kamilo Sanclemente - Starlight (Imran Khan Remix)"
+    },
+    {
+      "pos": 6,
+      "artist": "Eichenbaum, Nacho Barcús",
+      "title": "Delayed Senses (Nicolas Leonelli Remix)",
+      "es_id": false,
+      "key": "Cm",
+      "bpm": 121.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Eichenbaum, Nacho Barcús - Delayed Senses (Nicolas Leonelli Remix)"
+    },
+    {
+      "pos": 7,
+      "artist": "Hraach",
+      "title": "After Dark",
+      "es_id": false,
+      "key": "Cm",
+      "bpm": 121.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Hraach - After Dark"
+    },
+    {
+      "pos": 8,
+      "artist": "Roger Martinez",
+      "title": "My World (Ricky Ryan & Kosmas Remix)",
+      "es_id": false,
+      "key": "Cmaj",
+      "bpm": 119.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Roger Martinez - My World (Ricky Ryan & Kosmas Remix)"
+    },
+    {
+      "pos": 9,
+      "artist": "Yotto",
+      "title": "Chemicals",
+      "es_id": false,
+      "key": "Bm",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Yotto - Chemicals (Original Mix)"
+    },
+    {
+      "pos": 10,
+      "artist": "Maze 28",
+      "title": "The Way",
+      "es_id": false,
+      "key": "Gm",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Maze 28 - The Way (Original Mix)"
+    },
+    {
+      "pos": 11,
+      "artist": "Gero Pellizzon",
+      "title": "Benne Gesserit (Ricky Ryan & Futura City Rework)",
+      "es_id": false,
+      "key": "Cm",
+      "bpm": 120.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Gero Pellizzon, Tato Seco - Benne Gesserit (Ricky Ryan & Futura City Rework)"
+    }
+  ],
+  "orden_campos_revisado": true,
+  "cobertura_key": 1.0,
+  "cobertura_bpm": 1.0
+}

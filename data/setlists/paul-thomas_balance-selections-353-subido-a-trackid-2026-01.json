@@ -1,0 +1,189 @@
+{
+  "dj": "Paul Thomas",
+  "evento": "Balance Selections 353 (subido a trackid 2026-01)",
+  "fecha": "",
+  "fuente": "https://soundcloud.com/balance-series/balance-selections-353-paul-thomas",
+  "orden_confiable": true,
+  "n": 16,
+  "n_identificados": 16,
+  "n_huecos_id": 0,
+  "cobertura_datos": 0.125,
+  "tracks": [
+    {
+      "pos": 1,
+      "artist": "Fran Garay",
+      "title": "Do What You Can",
+      "es_id": false,
+      "key": "Gm",
+      "bpm": 120.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Fran Garay - Do What You Can (Original Mix)"
+    },
+    {
+      "pos": 2,
+      "artist": "GMJ",
+      "title": "Keepers",
+      "es_id": false,
+      "key": "Gm",
+      "bpm": 120.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "GMJ, Matter - Keepers (Original Mix)"
+    },
+    {
+      "pos": 3,
+      "artist": "Underground Live Forever",
+      "title": "ID 1 (ULF010)",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 4,
+      "artist": "Taylan",
+      "title": "Wanna Be With You (Hobin Rude Remix)",
+      "es_id": false,
+      "key": "Gm",
+      "bpm": 120.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Taylan, KNVWN - Wanna Be With You (Hobin Rude Remix)"
+    },
+    {
+      "pos": 5,
+      "artist": "Taylan",
+      "title": "Wanna Be With You (Hobin Rude Remix)",
+      "es_id": false,
+      "key": "Gm",
+      "bpm": 120.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Taylan, KNVWN - Wanna Be With You (Hobin Rude Remix)"
+    },
+    {
+      "pos": 6,
+      "artist": "John Creamer, Stephane K",
+      "title": "I Wish You Were Here (Paul Thomas Extended Remix)",
+      "es_id": false,
+      "key": "Gm",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "John Creamer, Stephane K - I Wish You Were Here (Paul Thomas Extended Remix)"
+    },
+    {
+      "pos": 7,
+      "artist": "Paul Thomas",
+      "title": "Benediction (Extended Mix)",
+      "es_id": false,
+      "key": "Gm",
+      "bpm": 120.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Paul Thomas - Benediction (Extended Mix)"
+    },
+    {
+      "pos": 8,
+      "artist": "Taylan",
+      "title": "Wanna Be With You (Hobin Rude Remix)",
+      "es_id": false,
+      "key": "Gm",
+      "bpm": 120.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Taylan, KNVWN - Wanna Be With You (Hobin Rude Remix)"
+    },
+    {
+      "pos": 9,
+      "artist": "Sam Scheme",
+      "title": "Bas Khalar",
+      "es_id": false,
+      "key": "Dm",
+      "bpm": 121.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Sam Scheme - Bas Khalar (Original Mix)"
+    },
+    {
+      "pos": 10,
+      "artist": "Ruben Karapetyan",
+      "title": "Monteverde (Extended Mix) (Extended Mix)",
+      "es_id": false,
+      "key": "6A",
+      "bpm": 122.0,
+      "energy": 5.2,
+      "label": "Univack",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 11,
+      "artist": "Kandar",
+      "title": "Loco",
+      "es_id": false,
+      "key": "Gm",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Kandar, Leandro Murua - Loco (Original Mix)"
+    },
+    {
+      "pos": 12,
+      "artist": "Luciano Scheffer, Carla Cimino",
+      "title": "Zephyr",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 13,
+      "artist": "Miro",
+      "title": "Paradise (Quivver Extended Remix)",
+      "es_id": false,
+      "key": "8A",
+      "bpm": 124.0,
+      "energy": 5.4,
+      "label": "UV",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 14,
+      "artist": "Das Pharaoh",
+      "title": "Endless Summer (Extended Mix)",
+      "es_id": false,
+      "key": "8A",
+      "bpm": 122.0,
+      "energy": 5.8,
+      "fuente_datos": "biblioteca",
+      "label": "UV"
+    },
+    {
+      "pos": 15,
+      "artist": "Das Pharaoh",
+      "title": "Untitled 5 (ULF007)",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 16,
+      "artist": "Maximo Gambini",
+      "title": "Blended",
+      "es_id": false,
+      "key": "Am",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Maximo Gambini, JUAN BUITRAGO, Julian Moreno - Blended (Original Mix)"
+    }
+  ],
+  "orden_campos_revisado": true,
+  "cobertura_key": 0.812,
+  "cobertura_bpm": 0.812
+}

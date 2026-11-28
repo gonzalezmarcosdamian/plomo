@@ -1,0 +1,137 @@
+{
+  "dj": "D-Nox",
+  "evento": "Dj Mix October 2025 (subido a trackid 2025-10)",
+  "fecha": "",
+  "fuente": "https://soundcloud.com/d-nox_official/d-nox-dj-mix-october-2025",
+  "orden_confiable": true,
+  "n": 11,
+  "n_identificados": 11,
+  "n_huecos_id": 0,
+  "cobertura_datos": 0.182,
+  "tracks": [
+    {
+      "pos": 1,
+      "artist": "Pambouk",
+      "title": "Power of Imagination (Intro Edit)",
+      "es_id": false,
+      "key": "Bm",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Pambouk - Power of Imagination (Intro Edit)"
+    },
+    {
+      "pos": 2,
+      "artist": "Patch Park",
+      "title": "Hips and Dips (Zankee Gulati Remix)",
+      "es_id": false,
+      "key": "5A",
+      "bpm": 121.0,
+      "energy": 6.2,
+      "label": "Vapour Recordings",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 3,
+      "artist": "Jamie Stevens",
+      "title": "Tidings",
+      "es_id": false,
+      "key": "Em",
+      "bpm": 119.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Jamie Stevens - Tidings (Original Mix)"
+    },
+    {
+      "pos": 4,
+      "artist": "Island Hill, Panthera Krause",
+      "title": "Landslide (Braxton Remix)",
+      "es_id": false,
+      "key": "Am",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Panthera Krause, Island Hill - Landslide (Braxton Remix)"
+    },
+    {
+      "pos": 5,
+      "artist": "HAFT",
+      "title": "Vortex (Kiaro & MakhmuriaN Remix)",
+      "es_id": false,
+      "key": "Dbm",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "HAFT - Vortex (Kiaro & MakhmuriaN Remix)"
+    },
+    {
+      "pos": 6,
+      "artist": "Sandra Collins, Micke",
+      "title": "Thirteen (Quivver Remix)",
+      "es_id": false,
+      "key": "C",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Sandra Collins & Micke - Thirteen (Quivver Remix)"
+    },
+    {
+      "pos": 7,
+      "artist": "Gai Barone",
+      "title": "Fractals (Nicolas Viana Extended Remix) (Nicolas Viana Extended Remix)",
+      "es_id": false,
+      "key": "8A",
+      "bpm": 121.0,
+      "energy": 6.0,
+      "label": "Univack",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 8,
+      "artist": "Felipe Novaes",
+      "title": "Exoplanet",
+      "es_id": false,
+      "key": "Eb",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Felipe Novaes - Exoplanet (Original Mix)"
+    },
+    {
+      "pos": 9,
+      "artist": "Luciano Pelliza",
+      "title": "Solvent Frequencies",
+      "es_id": false,
+      "key": "Am",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Luciano Pelliza - Solvent Frequencies (Original Mix)"
+    },
+    {
+      "pos": 10,
+      "artist": "Ilias Katelanos, Plecta, Alej Ch",
+      "title": "Bubble Gum",
+      "es_id": false,
+      "key": "A",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Ilias Katelanos, Plecta, Alej Ch - Bubble Gum (Original Mix)"
+    },
+    {
+      "pos": 11,
+      "artist": "Yohai Mor",
+      "title": "Chasing Dreams (Extended Mix) (Extended Mix)",
+      "es_id": false,
+      "key": "Em",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Yohai Mor - Chasing Dreams (Extended Mix)"
+    }
+  ],
+  "orden_campos_revisado": true,
+  "cobertura_key": 1.0,
+  "cobertura_bpm": 1.0
+}

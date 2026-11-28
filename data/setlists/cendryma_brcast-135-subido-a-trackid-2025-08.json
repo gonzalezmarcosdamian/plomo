@@ -1,0 +1,145 @@
+{
+  "dj": "Cendryma",
+  "evento": "BRCast #135 (subido a trackid 2025-08)",
+  "fecha": "",
+  "fuente": "https://soundcloud.com/bangaloreravecommunity/brcast-bangalore-rave",
+  "orden_confiable": true,
+  "n": 12,
+  "n_identificados": 12,
+  "n_huecos_id": 0,
+  "cobertura_datos": 0.083,
+  "tracks": [
+    {
+      "pos": 1,
+      "artist": "Dmitry Molosh",
+      "title": "Fly",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 2,
+      "artist": "Anton MAKe",
+      "title": "Spiritual Level (Original Mix)",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 3,
+      "artist": "Daham",
+      "title": "Chasing Shadow",
+      "es_id": false,
+      "key": "D",
+      "bpm": 119.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Daham - Chasing Shadow (Original Mix)"
+    },
+    {
+      "pos": 4,
+      "artist": "Benja Molina",
+      "title": "Universe One (Extended Mix)",
+      "es_id": false,
+      "key": "Dm",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Benja Molina - Universe One (Extended Mix)"
+    },
+    {
+      "pos": 5,
+      "artist": "Cendryma",
+      "title": "Orbitation (Extended Mix)",
+      "es_id": false,
+      "key": "7A",
+      "bpm": 122.0,
+      "energy": 5.9,
+      "label": "UV Noir",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 6,
+      "artist": "Mike Rish",
+      "title": "Akhnaton",
+      "es_id": false,
+      "key": "Fm",
+      "bpm": 120.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Mike rish - Akhnaton"
+    },
+    {
+      "pos": 7,
+      "artist": "MUUK', Cendryma",
+      "title": "Artificial Mind",
+      "es_id": false,
+      "key": "Em",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Muuk', Cendryma - Artificial Mind (Original Mix)"
+    },
+    {
+      "pos": 8,
+      "artist": "Molac",
+      "title": "Vanta Black (Cendryma Remix)",
+      "es_id": false,
+      "key": "Bm",
+      "bpm": 121.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Molac - Vanta Black (Cendryma Remix)"
+    },
+    {
+      "pos": 9,
+      "artist": "Sam Scheme",
+      "title": "Nevezhda",
+      "es_id": false,
+      "key": "F#m",
+      "bpm": 120.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Sam Scheme - Nevezhda (Original Mix)"
+    },
+    {
+      "pos": 10,
+      "artist": "The Wash, Patch Park",
+      "title": "Ignition",
+      "es_id": false,
+      "key": "F#m",
+      "bpm": 121.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Patch Park, The Wash - Ignition (Original Mix)"
+    },
+    {
+      "pos": 11,
+      "artist": "Abity",
+      "title": "Hitme",
+      "es_id": false,
+      "key": "F#m",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Abity - Hitme (Original Mix)"
+    },
+    {
+      "pos": 12,
+      "artist": "anthéne",
+      "title": "monochrome",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    }
+  ],
+  "orden_campos_revisado": true,
+  "cobertura_key": 0.75,
+  "cobertura_bpm": 0.75
+}

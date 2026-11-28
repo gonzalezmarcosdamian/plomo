@@ -1,0 +1,170 @@
+{
+  "dj": "Cendryma",
+  "evento": "#352 (subido a trackid 2025-12)",
+  "fecha": "",
+  "fuente": "https://soundcloud.com/musicuneednetwork/352-cendryma",
+  "orden_confiable": true,
+  "n": 14,
+  "n_identificados": 14,
+  "n_huecos_id": 0,
+  "cobertura_datos": 0.5,
+  "tracks": [
+    {
+      "pos": 1,
+      "artist": "Navar",
+      "title": "Trips",
+      "es_id": false,
+      "key": "Cm",
+      "bpm": 119.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Navar - Trips"
+    },
+    {
+      "pos": 2,
+      "artist": "Digital Mess",
+      "title": "Diffused",
+      "es_id": false,
+      "key": "5A",
+      "bpm": 120.0,
+      "energy": 4.8,
+      "label": "Mango Alley",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 3,
+      "artist": "Enryco Rigatti",
+      "title": "Deep Sensation (Luciano Scheffer Remix)",
+      "es_id": false,
+      "key": "Cm",
+      "bpm": 120.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Enryco Rigatti - Deep Sensation (Luciano Scheffer Remix)"
+    },
+    {
+      "pos": 4,
+      "artist": "EANP",
+      "title": "Guarana",
+      "es_id": false,
+      "key": "Cm",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "EANP - Guarana (Original Mix)"
+    },
+    {
+      "pos": 5,
+      "artist": "Cortona",
+      "title": "PeekaBoo",
+      "es_id": false,
+      "key": "Abm",
+      "bpm": 124.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Cortona - PeekaBoo (Original Mix)"
+    },
+    {
+      "pos": 6,
+      "artist": "DAVI",
+      "title": "Among Us",
+      "es_id": false,
+      "key": "5A",
+      "bpm": 123.0,
+      "energy": 7.1,
+      "label": "Sudbeat Music",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 7,
+      "artist": "Luis Damora",
+      "title": "Illuminate",
+      "es_id": false,
+      "key": "5A",
+      "bpm": 123.0,
+      "energy": 6.1,
+      "label": "Vapour Recordings",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 8,
+      "artist": "Patch Park",
+      "title": "Hips and Dips (Zankee Gulati Remix)",
+      "es_id": false,
+      "key": "5A",
+      "bpm": 121.0,
+      "energy": 6.2,
+      "label": "Vapour Recordings",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 9,
+      "artist": "Eichenbaum",
+      "title": "Evolve",
+      "es_id": false,
+      "key": "Cm",
+      "bpm": 121.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Eichenbaum - Evolve (Original Mix)"
+    },
+    {
+      "pos": 10,
+      "artist": "Tantum",
+      "title": "Baires",
+      "es_id": false,
+      "key": "C",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Tantum - Baires (Original Mix)"
+    },
+    {
+      "pos": 11,
+      "artist": "Alex O'Rion",
+      "title": "Tinderbox",
+      "es_id": false,
+      "key": "4B",
+      "bpm": 122.0,
+      "energy": 5.2,
+      "label": "Solis Records",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 12,
+      "artist": "Alex O'Rion",
+      "title": "Tinderbox",
+      "es_id": false,
+      "key": "4B",
+      "bpm": 122.0,
+      "energy": 5.2,
+      "label": "Solis Records",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 13,
+      "artist": "Tantum, Hyunji-A",
+      "title": "Keep My Letters (Simon Vuarambon Remix)",
+      "es_id": false,
+      "key": "6A",
+      "bpm": 122.0,
+      "energy": 5.2,
+      "label": "keep my letters",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 14,
+      "artist": "Mr. Mojo (DE), MiekeJames, Hello Shadow",
+      "title": "Spiro (Anton Make Extended Remix)",
+      "es_id": false,
+      "key": "Cm",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Mr. Mojo (DE), MiekeJames, Hello Shadow - Spiro (Anton Make Extended Remix)"
+    }
+  ],
+  "orden_campos_revisado": true,
+  "cobertura_key": 1.0,
+  "cobertura_bpm": 1.0
+}

@@ -1,0 +1,260 @@
+{
+  "dj": "Nicolas Rada",
+  "evento": "Balance Croatia 2026",
+  "fecha": "2026",
+  "fuente": "https://soundcloud.com/balance-series/nicolas-rada-live-from-balance-croatia",
+  "orden_confiable": true,
+  "n": 23,
+  "n_identificados": 20,
+  "n_huecos_id": 3,
+  "cobertura_datos": 0.1,
+  "tracks": [
+    {
+      "pos": 1,
+      "artist": "Nicolas Rada",
+      "title": "Only Fair (feat. Eleonora)",
+      "es_id": false,
+      "key": "8B",
+      "bpm": 129.0,
+      "energy": null,
+      "fuente_datos": "set79"
+    },
+    {
+      "pos": 2,
+      "artist": "ID",
+      "title": "ID",
+      "es_id": true,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 3,
+      "artist": "George Kraniotakis",
+      "title": "Machine State",
+      "es_id": false,
+      "key": "Am",
+      "bpm": 132.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Mr. Rog - Machine State (Original Mix)"
+    },
+    {
+      "pos": 4,
+      "artist": "DJ Maestro",
+      "title": "He Needs Me (Gramophonedzie Remix)",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 5,
+      "artist": "AOVA",
+      "title": "Grotto",
+      "es_id": false,
+      "key": "G",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "AØVA - Grotto (Original Mix)"
+    },
+    {
+      "pos": 6,
+      "artist": "ID",
+      "title": "ID",
+      "es_id": true,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 7,
+      "artist": "Kevin de Vries & Mau P",
+      "title": "Metro",
+      "es_id": false,
+      "key": "Am",
+      "bpm": 125.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Kevin de Vries, Mau P - Metro (Extended Mix)"
+    },
+    {
+      "pos": 8,
+      "artist": "Underground Live Forever",
+      "title": "ID 2 (ULF034)",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 9,
+      "artist": "Sagou & Du more",
+      "title": "Biophonic (MiekeJames Remix)",
+      "es_id": false,
+      "key": "Gm",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Sagou, Du more - Biophonic (MiekeJames Remix)"
+    },
+    {
+      "pos": 10,
+      "artist": "Qubiko",
+      "title": "Desire",
+      "es_id": false,
+      "key": "Emin",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Qubiko - Desire (Original Mix)"
+    },
+    {
+      "pos": 11,
+      "artist": "Give It Up (Extended Mix)",
+      "title": "Max Styler, Kyle Walker",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 12,
+      "artist": "Björk",
+      "title": "Violently Happy",
+      "es_id": false,
+      "key": "Am",
+      "bpm": 116.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "WhoMadeWho, Ruede Hagelstein - Violently Happy "
+    },
+    {
+      "pos": 13,
+      "artist": "Nicolas Rada",
+      "title": "Moonrise",
+      "es_id": false,
+      "key": "8A",
+      "bpm": 123.0,
+      "energy": 5.2,
+      "label": "Vapour Recordings",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 14,
+      "artist": "Iban Mendoza",
+      "title": "Unknown track of Charlestone",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 15,
+      "artist": "Thilo Rohleder",
+      "title": "Carousel",
+      "es_id": false,
+      "key": "Em",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Kid Bamboo - Carousel (Original Mix)"
+    },
+    {
+      "pos": 16,
+      "artist": "Josh Charm",
+      "title": "Trust",
+      "es_id": false,
+      "key": "Cm",
+      "bpm": 125.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Mathias Kaden - Trust (Original Mix)"
+    },
+    {
+      "pos": 17,
+      "artist": "New World Order",
+      "title": "Elektrodrei",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 18,
+      "artist": "CIVA",
+      "title": "Into the Orbital",
+      "es_id": false,
+      "key": "Em",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Civa - Into the Orbital (Original Mix)"
+    },
+    {
+      "pos": 19,
+      "artist": "84 Avenue",
+      "title": "Augmented",
+      "es_id": false,
+      "key": "Em",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "84 Avenue - Augmented (Extended Mix)"
+    },
+    {
+      "pos": 20,
+      "artist": "Jou Nielsen & Paul Ikky",
+      "title": "Law Of One (Redspace, Niqla Remix)",
+      "es_id": false,
+      "key": "10A",
+      "bpm": 122.0,
+      "energy": 6.9,
+      "label": "Univack",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 21,
+      "artist": "Andre Moret, D'nox & Beckers",
+      "title": "Gaxyda (D-Nox & Beckers Remix)",
+      "es_id": false,
+      "key": "10A",
+      "bpm": 122.0,
+      "energy": 6.2,
+      "fuente_datos": "biblioteca",
+      "label": "Sudbeat Music"
+    },
+    {
+      "pos": 22,
+      "artist": "ID",
+      "title": "Distant World",
+      "es_id": false,
+      "key": "Em",
+      "bpm": 125.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Spaxx Project - Distant World (Original Mix)"
+    },
+    {
+      "pos": 23,
+      "artist": "ID",
+      "title": "ID",
+      "es_id": true,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    }
+  ],
+  "orden_campos_revisado": true,
+  "cobertura_key": 0.75,
+  "cobertura_bpm": 0.75
+}

@@ -1,0 +1,259 @@
+{
+  "dj": "Nick Warren",
+  "evento": "Metropolitano Rosario Part 1",
+  "fecha": "2025-03-08",
+  "fuente": "https://soundcloud.com/djnickwarren/nick-warren-live-at-metropolitano-rosario-march-8th-2025-part-one",
+  "orden_confiable": true,
+  "n": 23,
+  "n_identificados": 20,
+  "n_huecos_id": 3,
+  "cobertura_datos": 0.0,
+  "tracks": [
+    {
+      "pos": 1,
+      "artist": "Redemption Sound",
+      "title": "Flying Low",
+      "es_id": false,
+      "key": "Fm",
+      "bpm": 116.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Redemption Sound - Flying Low (Original Mix)"
+    },
+    {
+      "pos": 2,
+      "artist": "Luan Pugliesi",
+      "title": "Field of Love",
+      "es_id": false,
+      "key": "Fm",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Luan Pugliesi - Field of Love (Original Mix)"
+    },
+    {
+      "pos": 3,
+      "artist": "ID",
+      "title": "ID",
+      "es_id": true,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 4,
+      "artist": "ID",
+      "title": "Children",
+      "es_id": false,
+      "key": "4A",
+      "bpm": 137.0,
+      "energy": null,
+      "fuente_datos": "set79"
+    },
+    {
+      "pos": 5,
+      "artist": "Luciano Capomassi",
+      "title": "Behind You (Juan Ibanez Remix)",
+      "es_id": false,
+      "key": "Dm",
+      "bpm": 121.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Luciano Capomassi - Behind You (Juan Ibanez Remix)"
+    },
+    {
+      "pos": 6,
+      "artist": "Томас Шумахер & Victor Ruiz",
+      "title": "Apollo",
+      "es_id": false,
+      "key": "Cmin",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Thomas Schumacher, Victor Ruiz - Apollo (Original Mix)"
+    },
+    {
+      "pos": 7,
+      "artist": "Late Bloom (Imran Khan Remix) (Proton Music)",
+      "title": "Lanvary",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 8,
+      "artist": "Braian Perello",
+      "title": "Deepmind",
+      "es_id": false,
+      "key": "Fm",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Braian Perello - Deepmind (Original Mix)"
+    },
+    {
+      "pos": 9,
+      "artist": "Marc Marzenit",
+      "title": "Perron (Wehbba Remix)",
+      "es_id": false,
+      "key": "Cmin",
+      "bpm": 124.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Marc Marzenit, Wehbba - Perron (Wehbba Remix)"
+    },
+    {
+      "pos": 10,
+      "artist": "Sineforma, Daham & Luciano Capomassi",
+      "title": "Decrypt (Luciano Capomassi Remix)",
+      "es_id": false,
+      "key": "Cm",
+      "bpm": 121.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Sineforma, Daham - Decrypt (Luciano Capomassi Remix)"
+    },
+    {
+      "pos": 11,
+      "artist": "La Vue",
+      "title": "Pazori",
+      "es_id": false,
+      "key": "Cm",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "La Vue - Pazori (Original Mix)"
+    },
+    {
+      "pos": 12,
+      "artist": "ID",
+      "title": "ID",
+      "es_id": true,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 13,
+      "artist": "Berny, Mmyylo & Kiki",
+      "title": "The Only Constant Is The Change",
+      "es_id": false,
+      "key": "Gm",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Kiki, Berny, Mmyylo - The Only Constant Is The Change (Original Mix)"
+    },
+    {
+      "pos": 14,
+      "artist": "ID",
+      "title": "Play It Loud!",
+      "es_id": false,
+      "key": "Abm",
+      "bpm": 124.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Marco Carola - Play It Loud! (Original Mix)"
+    },
+    {
+      "pos": 15,
+      "artist": "Björk",
+      "title": "Hyperballad (Girls Blouse Mix / Outcast)",
+      "es_id": false,
+      "key": "6A",
+      "bpm": 102.0,
+      "energy": null,
+      "fuente_datos": "set79"
+    },
+    {
+      "pos": 16,
+      "artist": "Always The Same Eyes (Andres Luque Remix)",
+      "title": "Erre",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 17,
+      "artist": "ID",
+      "title": "Time by Pachanga Boys",
+      "es_id": false,
+      "key": "7B",
+      "bpm": 124.0,
+      "energy": null,
+      "fuente_datos": "set79"
+    },
+    {
+      "pos": 18,
+      "artist": "Swifty",
+      "title": "B2f",
+      "es_id": false,
+      "key": "10A",
+      "bpm": 124.0,
+      "energy": null,
+      "fuente_datos": "set79"
+    },
+    {
+      "pos": 19,
+      "artist": "ID",
+      "title": "ID",
+      "es_id": true,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 20,
+      "artist": "Seyah",
+      "title": "Horizon (Luca Abayan & Tato Seco Remix)",
+      "es_id": false,
+      "key": "Gm",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Seyah - Horizon (Luca Abayan & Tato Seco Remix)"
+    },
+    {
+      "pos": 21,
+      "artist": "UNIV3RSE",
+      "title": "Spring Winds",
+      "es_id": false,
+      "key": "Gm",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "UNIV3RSE (sL) - Spring Winds (Original Mix)"
+    },
+    {
+      "pos": 22,
+      "artist": "ID",
+      "title": "Cola (Franky Rizardo Remix)",
+      "es_id": false,
+      "key": "Ebm",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "CamelPhat - Cola (Franky Rizardo Remix)"
+    },
+    {
+      "pos": 23,
+      "artist": "Nutcracker (Nihil Young Less Hate Remix)",
+      "title": "Blue Amazon, Zak Gee",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    }
+  ],
+  "orden_campos_revisado": true,
+  "cobertura_key": 0.85,
+  "cobertura_bpm": 0.85
+}

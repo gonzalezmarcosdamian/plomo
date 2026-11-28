@@ -1,0 +1,184 @@
+{
+  "dj": "Kamilo Sanclemente",
+  "evento": "Balance Croatia 2025",
+  "fecha": "2025",
+  "fuente": "https://soundcloud.com/balance-series/live-from-balance-croatia-2025-kamilo-sanclemente",
+  "orden_confiable": true,
+  "n": 16,
+  "n_identificados": 11,
+  "n_huecos_id": 5,
+  "cobertura_datos": 0.273,
+  "tracks": [
+    {
+      "pos": 1,
+      "artist": "ID",
+      "title": "ID",
+      "es_id": true,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 2,
+      "artist": "ID",
+      "title": "ID",
+      "es_id": true,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 3,
+      "artist": "Kamilo Sanclemente",
+      "title": "Astronauts Nightmares",
+      "es_id": false,
+      "key": "Gm",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Kamilo Sanclemente - Astronauts Nightmares (Extended Mix)"
+    },
+    {
+      "pos": 4,
+      "artist": "ID",
+      "title": "ID",
+      "es_id": true,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 5,
+      "artist": "Artic White",
+      "title": "Voce",
+      "es_id": false,
+      "key": "E",
+      "bpm": 130.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Esse - Voce (Original Mix)"
+    },
+    {
+      "pos": 6,
+      "artist": "Matchy",
+      "title": "Castor",
+      "es_id": false,
+      "key": "D",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Matchy - Castor"
+    },
+    {
+      "pos": 7,
+      "artist": "Xinobi & Lazarusman",
+      "title": "Searching For",
+      "es_id": false,
+      "key": "7A",
+      "bpm": 121.0,
+      "energy": null,
+      "fuente_datos": "set79"
+    },
+    {
+      "pos": 8,
+      "artist": "Guy Mantzur & Kamilo Sanclemente",
+      "title": "The Future is in the Past",
+      "es_id": false,
+      "key": "7A",
+      "bpm": 124.0,
+      "energy": 6.6,
+      "label": "Moments",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 9,
+      "artist": "Juan Pablo Torrez & Kamilo Sanclemente",
+      "title": "Unknown track of Unknown Destination",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 10,
+      "artist": "Luciano Pelliza",
+      "title": "Solvent Frequencies",
+      "es_id": false,
+      "key": "Am",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Luciano Pelliza - Solvent Frequencies (Original Mix)"
+    },
+    {
+      "pos": 11,
+      "artist": "Juan Pablo Torrez & Kamilo Sanclemente",
+      "title": "Unknown track of Deep Truth ( Hernan Cattaneo & Marcelo Vasami )",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 12,
+      "artist": "Kamilo Sanclemente, Ernesto Romeo & Nattier",
+      "title": "Eclareon",
+      "es_id": false,
+      "key": "Em",
+      "bpm": 120.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Kamilo Sanclemente, Ernesto Romeo, Nattier - Eclareon (Original Mix)"
+    },
+    {
+      "pos": 13,
+      "artist": "Ruben Karapetyan",
+      "title": "State of Progression",
+      "es_id": false,
+      "key": "10A",
+      "bpm": 122.0,
+      "energy": 5.8,
+      "label": "UV",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 14,
+      "artist": "ID",
+      "title": "ID",
+      "es_id": true,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 15,
+      "artist": "Maezbi & Nicolas Viana",
+      "title": "Smooth",
+      "es_id": false,
+      "key": "5A",
+      "bpm": 123.0,
+      "energy": 6.8,
+      "label": "Plattenbank",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 16,
+      "artist": "ID",
+      "title": "ID",
+      "es_id": true,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    }
+  ],
+  "orden_campos_revisado": true,
+  "cobertura_key": 0.818,
+  "cobertura_bpm": 0.818
+}

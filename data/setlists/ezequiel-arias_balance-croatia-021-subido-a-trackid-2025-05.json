@@ -1,0 +1,126 @@
+{
+  "dj": "Ezequiel Arias",
+  "evento": "Balance Croatia 021 (subido a trackid 2025-05)",
+  "fecha": "",
+  "fuente": "https://soundcloud.com/balance-series/balance-croatia-021-ezequiel-arias",
+  "orden_confiable": true,
+  "n": 10,
+  "n_identificados": 10,
+  "n_huecos_id": 0,
+  "cobertura_datos": 0.8,
+  "tracks": [
+    {
+      "pos": 1,
+      "artist": "Ranta, Miroshin, Matur",
+      "title": "Katara (Anonimat Vision)",
+      "es_id": false,
+      "key": "G",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Ranta, Miroshin, Matur - Katara (Anonimat Vision)"
+    },
+    {
+      "pos": 2,
+      "artist": "Kyotto",
+      "title": "Trigger",
+      "es_id": false,
+      "key": "7A",
+      "bpm": 121.0,
+      "energy": 4.9,
+      "label": "Mango Alley",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 3,
+      "artist": "MoodFreak, Campaner (BR)",
+      "title": "Borderline",
+      "es_id": false,
+      "key": "Dm",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Moodfreak, Campaner (BR) - Borderline (Original Mix)"
+    },
+    {
+      "pos": 4,
+      "artist": "Togni, Rodrives",
+      "title": "Existence",
+      "es_id": false,
+      "key": "6A",
+      "bpm": 121.0,
+      "energy": 5.4,
+      "label": "COMET Records",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 5,
+      "artist": "Paul Thomas",
+      "title": "Hippias (Agustin Pietrocola Remix)",
+      "es_id": false,
+      "key": "6A",
+      "bpm": 122.0,
+      "energy": 5.7,
+      "label": "UV",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 6,
+      "artist": "Rockka",
+      "title": "Amnesia (Mike Isai Remix)",
+      "es_id": false,
+      "key": "5A",
+      "bpm": 121.0,
+      "energy": 5.5,
+      "label": "Mango Alley",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 7,
+      "artist": "Nicolas Viana, Anonimat",
+      "title": "Endgame",
+      "es_id": false,
+      "key": "2A",
+      "bpm": 124.0,
+      "energy": 5.7,
+      "label": "Plaisirs Sonores Records",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 8,
+      "artist": "Dowden, Mazayr",
+      "title": "Deflator",
+      "es_id": false,
+      "key": "4A",
+      "bpm": 121.0,
+      "energy": 6.0,
+      "label": "Mango Alley",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 9,
+      "artist": "Cendryma",
+      "title": "Raven (Extended Mix)",
+      "es_id": false,
+      "key": "1A",
+      "bpm": 121.0,
+      "energy": 6.4,
+      "label": "Pattern",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 10,
+      "artist": "Durante",
+      "title": "Reaching (Weird Sounding Dude Remix)",
+      "es_id": false,
+      "key": "7A",
+      "bpm": 120.0,
+      "energy": 5.7,
+      "label": "Anjunadeep Anjunadeep",
+      "fuente_datos": "biblioteca"
+    }
+  ],
+  "orden_campos_revisado": true,
+  "cobertura_key": 1.0,
+  "cobertura_bpm": 1.0
+}

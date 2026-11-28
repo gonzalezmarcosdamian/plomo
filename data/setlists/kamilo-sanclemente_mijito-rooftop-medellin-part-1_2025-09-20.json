@@ -1,0 +1,199 @@
+{
+  "dj": "Kamilo Sanclemente",
+  "evento": "Mijito Rooftop Medellin Part 1",
+  "fecha": "2025-09-20",
+  "fuente": "https://soundcloud.com/alejandro-chaves-8/kamilo-sanclemente-live-mijito-club-part-1-sept-20-2025",
+  "orden_confiable": true,
+  "n": 17,
+  "n_identificados": 17,
+  "n_huecos_id": 0,
+  "cobertura_datos": 0.294,
+  "tracks": [
+    {
+      "pos": 1,
+      "artist": "Kamilo Sanclemente",
+      "title": "Astronauts Nightmares (Nicolas Viana Extended Remix)",
+      "es_id": false,
+      "key": "Gm",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Kamilo Sanclemente - Astronauts Nightmares (Nicolas Viana Extended Remix)"
+    },
+    {
+      "pos": 2,
+      "artist": "Seven Moon",
+      "title": "Back2back",
+      "es_id": false,
+      "key": "F#m",
+      "bpm": 126.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Seven Moon - Back2Back"
+    },
+    {
+      "pos": 3,
+      "artist": "Tom Evans, Bruno Blanc & Monochrome (AU)",
+      "title": "Play It Twice (jimmyallnite Remix)",
+      "es_id": false,
+      "key": "Em",
+      "bpm": 135.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Tom Evans, Bruno Blanc, Monochrome (AU), jimmyallnite - Play It Twice (jimmyallnite Extended Remix)"
+    },
+    {
+      "pos": 4,
+      "artist": "Antrim",
+      "title": "Hoffnung (Rauschhaus Remix)",
+      "es_id": false,
+      "key": "6A",
+      "bpm": 120.0,
+      "energy": 4.9,
+      "label": "Clubsonica Records",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 5,
+      "artist": "Pablo Arbelaez & Jhonatan Parrado",
+      "title": "Nevulosa",
+      "es_id": false,
+      "key": "9B",
+      "bpm": 125.0,
+      "energy": null,
+      "fuente_datos": "set79"
+    },
+    {
+      "pos": 6,
+      "artist": "Nora En Pure",
+      "title": "Teahupoo (Extended Mix)",
+      "es_id": false,
+      "key": "G",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Nora En Pure - Teahupoo (Extended Mix)"
+    },
+    {
+      "pos": 7,
+      "artist": "Artic White",
+      "title": "Voce",
+      "es_id": false,
+      "key": "E",
+      "bpm": 130.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Esse - Voce (Original Mix)"
+    },
+    {
+      "pos": 8,
+      "artist": "Kamilo Sanclemente",
+      "title": "Sunset Love",
+      "es_id": false,
+      "key": "7A",
+      "bpm": 121.0,
+      "energy": 5.6,
+      "label": "Nova Mova",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 9,
+      "artist": "Christian Smith & Wehbba",
+      "title": "Mutate",
+      "es_id": false,
+      "key": "8A",
+      "bpm": 125.0,
+      "energy": 4.8,
+      "label": "Tronic",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 10,
+      "artist": "Guy Mantzur & Kamilo Sanclemente",
+      "title": "The Future is in the Past",
+      "es_id": false,
+      "key": "7A",
+      "bpm": 124.0,
+      "energy": 6.6,
+      "label": "Moments",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 11,
+      "artist": "Freemasons",
+      "title": "Unknown track of Uninvited ( feat . Bailey Tzuke )",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 12,
+      "artist": "Juan Pablo Torrez & Kamilo Sanclemente",
+      "title": "Unknown Destination (Extended Mix)",
+      "es_id": false,
+      "key": "7A",
+      "bpm": 124.0,
+      "energy": 5.3,
+      "label": "Clubsonica Records",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 13,
+      "artist": "Kölsch",
+      "title": "Unknown track of All That Matters ( feat . Troels Abrahamsen )",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 14,
+      "artist": "Tomash Kofa",
+      "title": "FZV",
+      "es_id": false,
+      "key": "8A",
+      "bpm": 126.0,
+      "energy": null,
+      "fuente_datos": "set79"
+    },
+    {
+      "pos": 15,
+      "artist": "Juan Pablo Torrez & Kamilo Sanclemente",
+      "title": "Deep Truth (Extended Mix)",
+      "es_id": false,
+      "key": "Am",
+      "bpm": 124.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Juan Pablo Torrez, Kamilo Sanclemente - Deep Truth (Extended Mix)"
+    },
+    {
+      "pos": 16,
+      "artist": "Kamilo Sanclemente & DaBeat",
+      "title": "Morning Vibes",
+      "es_id": false,
+      "key": "Am",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Kamilo Sanclemente, Dabeat - Morning Vibes (Original Mix)"
+    },
+    {
+      "pos": 17,
+      "artist": "Kamilo Sanclemente, Ernesto Romeo & Nattier",
+      "title": "Eclareon",
+      "es_id": false,
+      "key": "Em",
+      "bpm": 120.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Kamilo Sanclemente, Ernesto Romeo, Nattier - Eclareon (Original Mix)"
+    }
+  ],
+  "orden_campos_revisado": true,
+  "cobertura_key": 0.882,
+  "cobertura_bpm": 0.882
+}

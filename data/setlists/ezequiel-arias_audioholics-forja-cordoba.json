@@ -1,0 +1,261 @@
+{
+  "dj": "Ezequiel Arias",
+  "evento": "Audioholics Forja Cordoba",
+  "fecha": "",
+  "fuente": "https://soundcloud.com/mclazza/audioholics-ezequiel-arias",
+  "orden_confiable": true,
+  "n": 23,
+  "n_identificados": 20,
+  "n_huecos_id": 3,
+  "cobertura_datos": 0.25,
+  "tracks": [
+    {
+      "pos": 1,
+      "artist": "Nick Warren",
+      "title": "Cobble Pot (Zankee Gulati Remix)",
+      "es_id": false,
+      "key": "Bm",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Nick Warren - Cobble Pot (Zankee Gulati Remix)"
+    },
+    {
+      "pos": 2,
+      "artist": "Sam Scheme & Eichenbaum",
+      "title": "Bas Khalar (Eichenbaum Remix)",
+      "es_id": false,
+      "key": "Dm",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Sam Scheme - Bas Khalar (Eichenbaum Remix)"
+    },
+    {
+      "pos": 3,
+      "artist": "Nacho López",
+      "title": "Modular Signal",
+      "es_id": false,
+      "key": "Gm",
+      "bpm": 120.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Nacho Lopez - Modular Signal (Original Mix)"
+    },
+    {
+      "pos": 4,
+      "artist": "Haft",
+      "title": "Paper Tiger (Extended Mix)",
+      "es_id": false,
+      "key": "D",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "HAFT - Paper Tiger (Extended Mix)"
+    },
+    {
+      "pos": 5,
+      "artist": "Kamilo Sanclemente",
+      "title": "Destination (Kebin Van Reeken Remix)",
+      "es_id": false,
+      "key": "Dm",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Kamilo Sanclemente - Destination (Kebin Van Reeken Extended Remix)"
+    },
+    {
+      "pos": 6,
+      "artist": "ID",
+      "title": "Night Life",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 7,
+      "artist": "Shmuel Flash",
+      "title": "Chilling Moments",
+      "es_id": false,
+      "key": "Am",
+      "bpm": 121.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Shmuel Flash & Choopie - Chilling Moments (GMJ & Matter Remix)"
+    },
+    {
+      "pos": 8,
+      "artist": "Khen",
+      "title": "Doda",
+      "es_id": false,
+      "key": "6A",
+      "bpm": 122.0,
+      "energy": 5.7,
+      "label": "Closure",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 9,
+      "artist": "Джиган",
+      "title": "Дни и ночи",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 10,
+      "artist": "Khen",
+      "title": "Doda",
+      "es_id": false,
+      "key": "6A",
+      "bpm": 122.0,
+      "energy": 5.7,
+      "label": "Closure",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 11,
+      "artist": "ID",
+      "title": "ID",
+      "es_id": true,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 12,
+      "artist": "Fjl",
+      "title": "Massive Drift",
+      "es_id": false,
+      "key": "Eb",
+      "bpm": 124.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "FJL - Massive Drift (Original Mix)"
+    },
+    {
+      "pos": 13,
+      "artist": "ID",
+      "title": "Volen Sentir & Makebo — Alchemist",
+      "es_id": false,
+      "key": "8B",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "set79"
+    },
+    {
+      "pos": 14,
+      "artist": "Ezequiel Arias",
+      "title": "Perfect Dream",
+      "es_id": false,
+      "key": "4A",
+      "bpm": 124.0,
+      "energy": 6.8,
+      "label": "Anjunadeep",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 15,
+      "artist": "Jody Wisternoff, James Grant, PROFF & Takeshi Furukawa",
+      "title": "Mui (feat. Siobhan Wilson) [Ezequiel Arias Extended Mix]",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 16,
+      "artist": "ID",
+      "title": "ID",
+      "es_id": true,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 17,
+      "artist": "Kostya Outta",
+      "title": "Cloudy",
+      "es_id": false,
+      "key": "7A",
+      "bpm": 120.0,
+      "energy": null,
+      "fuente_datos": "set79"
+    },
+    {
+      "pos": 18,
+      "artist": "Fjl",
+      "title": "Rider",
+      "es_id": false,
+      "key": "6A",
+      "bpm": 124.0,
+      "energy": 5.3,
+      "label": "Melorama Música",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 19,
+      "artist": "M.O.S.",
+      "title": "Beyond Your Mind (Durante Extended Remix)",
+      "es_id": false,
+      "key": "Dm",
+      "bpm": 124.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "M.O.S. - Beyond Your Mind (Durante Extended Remix)"
+    },
+    {
+      "pos": 20,
+      "artist": "Ali Bakgor",
+      "title": "In a Dream (Extended)",
+      "es_id": false,
+      "key": "C",
+      "bpm": 124.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Ali Bakgor - In A Dream (Extended)"
+    },
+    {
+      "pos": 21,
+      "artist": "ID",
+      "title": "ID",
+      "es_id": true,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 22,
+      "artist": "Rich Curtis",
+      "title": "Don't Throw That Away, I'll Eat It (Kostya Outta Remix)",
+      "es_id": false,
+      "key": "Gm",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Rich Curtis - Don't Throw That Away, I'll Eat It (Kostya Outta Remix)"
+    },
+    {
+      "pos": 23,
+      "artist": "Mike Rish",
+      "title": "Leaving Brixton",
+      "es_id": false,
+      "key": "8A",
+      "bpm": 122.0,
+      "energy": 5.4,
+      "label": "Anjunadeep Explorations",
+      "fuente_datos": "biblioteca"
+    }
+  ],
+  "orden_campos_revisado": true,
+  "cobertura_key": 0.85,
+  "cobertura_bpm": 0.85
+}

@@ -1,0 +1,189 @@
+{
+  "dj": "Guy J",
+  "evento": "Amsterdam Boat Party by WATT (subido a trackid 2025-04)",
+  "fecha": "",
+  "fuente": "https://soundcloud.com/guy-j/guy-j-live-from-amsterdam-boat-party-by-watt",
+  "orden_confiable": true,
+  "n": 16,
+  "n_identificados": 15,
+  "n_huecos_id": 1,
+  "cobertura_datos": 0.133,
+  "tracks": [
+    {
+      "pos": 1,
+      "artist": "Rod Brito",
+      "title": "Echoes (Dave DK Remix) (Dave DK Remix)",
+      "es_id": false,
+      "key": "Amin",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Rod Brito - Echoes (Dave DK Remix)"
+    },
+    {
+      "pos": 2,
+      "artist": "Rod Brito",
+      "title": "Echoes (Dave DK Remix) (Dave DK Remix)",
+      "es_id": false,
+      "key": "Amin",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Rod Brito - Echoes (Dave DK Remix)"
+    },
+    {
+      "pos": 3,
+      "artist": "THEMBA (SA), IDQ",
+      "title": "Kumbuka (Extended Mix)",
+      "es_id": false,
+      "key": "A",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "IDQ, THEMBA (SA) - Kumbuka (Extended Mix)"
+    },
+    {
+      "pos": 4,
+      "artist": "Audion",
+      "title": "Sky (Scuba Remix)",
+      "es_id": false,
+      "key": "Emaj",
+      "bpm": 137.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Scuba, Audion - Sky (Scuba Remix)"
+    },
+    {
+      "pos": 5,
+      "artist": "Roger Martinez",
+      "title": "Shunyata",
+      "es_id": false,
+      "key": "Am",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Roger Martinez - Shunyata (Original Mix)"
+    },
+    {
+      "pos": 6,
+      "artist": "Roger Martinez",
+      "title": "Shunyata",
+      "es_id": false,
+      "key": "Am",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Roger Martinez - Shunyata (Original Mix)"
+    },
+    {
+      "pos": 7,
+      "artist": "HAFT",
+      "title": "Momentum",
+      "es_id": false,
+      "key": "Gm",
+      "bpm": 119.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "HAFT - Momentum (Original Mix)"
+    },
+    {
+      "pos": 8,
+      "artist": "Tonaco",
+      "title": "Holosteric",
+      "es_id": false,
+      "key": "Gm",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Tonaco - Holosteric"
+    },
+    {
+      "pos": 9,
+      "artist": "Sam Scheme",
+      "title": "FEST",
+      "es_id": false,
+      "key": "Gm",
+      "bpm": 121.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Sam Scheme - FEST"
+    },
+    {
+      "pos": 10,
+      "artist": "Patrice Bäumel",
+      "title": "The Cave",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 11,
+      "artist": "Patrice Bäumel",
+      "title": "The Cave",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 12,
+      "artist": "Subandrio",
+      "title": "Thought in a Minute",
+      "es_id": false,
+      "key": "Gm",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Subandrio - Thought in a Minute (Original Mix)"
+    },
+    {
+      "pos": 13,
+      "artist": "Subandrio",
+      "title": "Thought in a Minute",
+      "es_id": false,
+      "key": "Gm",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Subandrio - Thought in a Minute (Original Mix)"
+    },
+    {
+      "pos": 14,
+      "artist": "Kebin Van Reeken",
+      "title": "Endurance",
+      "es_id": false,
+      "key": "6A",
+      "bpm": 121.0,
+      "energy": 4.5,
+      "label": "Protagonist Recordings",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 15,
+      "artist": "ID",
+      "title": "ID",
+      "es_id": true,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 16,
+      "artist": "PROFF, Khen, Volen Sentir",
+      "title": "Mirage (Extended Mix)",
+      "es_id": false,
+      "key": "9B",
+      "bpm": 122.0,
+      "energy": 7.5,
+      "label": "Anjunadeep",
+      "fuente_datos": "biblioteca"
+    }
+  ],
+  "orden_campos_revisado": true,
+  "cobertura_key": 0.867,
+  "cobertura_bpm": 0.867
+}

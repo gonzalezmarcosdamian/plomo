@@ -9,6 +9,43 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-11-27 (3) — 165 v4: evaluacion completa y 2 horas medidas con su tecnica
+
+"itera nuestros dj pro con research", "evalua el set entonces, que mas podes haceer para evaluarlo?",
+"agrega los dos temas si necesitas". Antes, en la v3: Abundance a la reserva ("no tiene el mismo groove que
+molicocha"), We Are All y Reactive ("muy tecno") cambiados, Pekovanye a la reserva, Your Love al set.
+
+- **Research de nuestros DJs.**
+  - 70 setlists reales nuevos en `data/setlists/`: 8 de Simon (eran 5), 12 de D-Nox, 8 de Rada, 7 de Marsh.
+    El juez pasa de 78 a 395 ventanas.
+  - Fuente nueva que anda: set79.com.
+  - Pases reales junto a los aprobados en `data/research_pros_165_2026-11.json`: Magma -> Open Your Eyes ->
+    Songstar (Cattaneo b2b Imbernon, Fayer) y Eterno -> Stella (cierre de Cattaneo en Sunsetstrip).
+- **Evaluacion.** Se corrieron:
+  - `audit_sets`;
+  - `medir_gaps`: variedad en rango, cierre bajo por formula;
+  - un render de cada cambio con `mezclar.py --transicion`;
+  - las lentes hernan y digweed;
+  - el revisor, que bloqueo la v3 por Amnesia antes que Olimpo, al reves de como los toca el.
+- **Hallazgo de duracion.** Con su tecnica de mezcla la v3 duraba 1h47. La regla de 8.8 por hora decia
+  2.16 h; Cattaneo va a ~11 por hora.
+- **Hallazgo de volumen.** Los saltos de volumen del render no salen del LUFS (todos a menos de 1 dB): salen de
+  la intro o la salida en el punto de mezcla. Se probo un costo por LUFS y se saco porque no servia.
+- **Hallazgo de groove.** "No tiene el mismo groove que molicocha": una huella de golpes por semicorchea NO lo
+  separa (Abundance le da mas parecido a Molicocha que dos aprobados) y no se uso. Lo unico que lo separa es
+  donde vive el bajo.
+- **v4.** 22 temas, 2:02:54 mezclados.
+  - OK de la referencia contra 395 ventanas de pros y contra sus tandas, en las 8 medidas.
+  - Ningun tema que el saco volvio. Olimpo va antes que Amnesia y ningun tema de arranque quedo al final.
+  - Open Your Eyes (7.0 dB) y Stella (6.3 dB) pasan el borde de "lo que se cae": entran por la evidencia de
+    los pros y se le informa.
+  - Spotify 22/22. Stella, Shine, Open Your Eyes, Songstar y Your Love estan alla en edit.
+  - Reserva: 36 temas en Rekordbox y 37 en Spotify.
+- **Pendiente.**
+  - Escucha del DJ.
+  - Pen al cerrar la lista.
+  - Despues, lo mismo con los sets de organic.
+
 ## 2026-11-27 — 165 v2, after de Navidad: escucha del DJ, el 150 y la rueda de los pros
 
 "el set de after bibi sera de navidad una fecha core para mi", "2 horas tocadas tiene que ser, los 3 primeros

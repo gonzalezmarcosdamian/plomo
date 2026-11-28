@@ -63,7 +63,7 @@
    "artista": "Jamie Stevens",
    "titulo": "Tidings (Nick Warren & Nicolas Rada Remix)",
    "estado": "sin_escuchar",
-   "vuelta": 3
+   "vuelta": 4
   },
   {
    "spotify_id": "6o5TUsnLbxaA9LVHB8fRsw",
@@ -71,7 +71,7 @@
    "artista": "84 Avenue, Jou Nielsen, Paul Ikky",
    "titulo": "Black Mirage (Durante Extended Remix)",
    "estado": "sin_escuchar",
-   "vuelta": 3
+   "vuelta": 4
   },
   {
    "spotify_id": "3o57e9tWZsNs51aN9jJPJL",
@@ -114,12 +114,12 @@
    "duracion": "6:35"
   },
   {
-   "spotify_id": "2D6Yrl8ff9tSnZYAC6De89",
-   "content_id": "252350736",
-   "artista": "Nicolas Viana",
-   "titulo": "Fog Machine (Extended Mix)",
+   "spotify_id": "3WKrKZxxlpZl0GroDsOwCd",
+   "content_id": "46325483",
+   "artista": "D-Nox, Elan Myles",
+   "titulo": "Open Your Eyes (Extended Mix)",
    "estado": "sin_escuchar",
-   "vuelta": 3
+   "vuelta": 4
   },
   {
    "spotify_id": "77C3AvXDVM7zUT719eDFJs",
@@ -146,7 +146,7 @@
    "artista": "Agustin Pietrocola",
    "titulo": "Sizer (Original Mix)",
    "estado": "sin_escuchar",
-   "vuelta": 3
+   "vuelta": 4
   },
   {
    "spotify_id": "1qx5pJHpWDXjMvcIRjFrsq",
@@ -168,20 +168,20 @@
    "duracion": "7:14"
   },
   {
-   "spotify_id": "6ToepSltPoUUVh89BPy11A",
-   "content_id": "105773649",
-   "artista": "Facundo Sval, Dion Paola (AUS)",
-   "titulo": "Pleyadian (Original Mix)",
+   "spotify_id": "0RtxiYmtEiDrOq4gR3M4Mg",
+   "content_id": "39943002",
+   "artista": "Ruben Karapetyan",
+   "titulo": "Pantheon (Emi Galvan Remix)",
    "estado": "sin_escuchar",
-   "vuelta": 3
+   "vuelta": 4
   },
   {
-   "spotify_id": "3dSDP2yNnykoxYZaCItQHM",
-   "content_id": "216766461",
-   "artista": "Rockka",
-   "titulo": "Amnesia (Fuenka Remix)",
+   "spotify_id": "6e1PaSDfiFkMrDnoZbh73Z",
+   "content_id": "100584240",
+   "artista": "Tali Muss",
+   "titulo": "Azal (Original Mix)",
    "estado": "sin_escuchar",
-   "vuelta": 3
+   "vuelta": 4
   },
   {
    "spotify_id": "3fvVSkf2Z2vANxULMdqIMd",
@@ -189,7 +189,15 @@
    "artista": "Tom Pavicich",
    "titulo": "Olimpo (Ignacio Berardi Remix)",
    "estado": "sin_escuchar",
-   "vuelta": 3
+   "vuelta": 4
+  },
+  {
+   "spotify_id": "3dSDP2yNnykoxYZaCItQHM",
+   "content_id": "216766461",
+   "artista": "Rockka",
+   "titulo": "Amnesia (Fuenka Remix)",
+   "estado": "sin_escuchar",
+   "vuelta": 4
   },
   {
    "spotify_id": "12QVw9nSXs0olvjisK19i0",
@@ -197,23 +205,39 @@
    "artista": "Andre Moret",
    "titulo": "Aria (Gorkiz Remix)",
    "estado": "sin_escuchar",
-   "vuelta": 3
+   "vuelta": 4
   },
   {
-   "spotify_id": "6dOi4hznhQIB8wQdyccH76",
-   "content_id": "231382469",
-   "artista": "Dave Seaman",
-   "titulo": "Nightfalls (Dilby Remix)",
+   "spotify_id": "3ilf0YzX1lHlaJ9Pf3WN6L",
+   "content_id": "266443766",
+   "artista": "Ezequiel Arias",
+   "titulo": "Eterno (Extended Mix)",
    "estado": "sin_escuchar",
-   "vuelta": 3
+   "vuelta": 4
   },
   {
-   "spotify_id": "0IL1PotvjReSs3nWFGuqlu",
-   "content_id": "89377445",
-   "artista": "Andy Woldman",
-   "titulo": "Roots (Extended Mix)",
+   "spotify_id": "5uzSkiwDgLsuK368roaEjx",
+   "content_id": "20081807",
+   "artista": "Jam & Spoon",
+   "titulo": "Stella (Kolsch Remix Long)",
    "estado": "sin_escuchar",
-   "vuelta": 3
+   "vuelta": 4
+  },
+  {
+   "spotify_id": "4clzBGNuK9mF7zusPEq48i",
+   "content_id": "83535228",
+   "artista": "Paul Thomas",
+   "titulo": "Jumbo (Jamie Stevens Remix)",
+   "estado": "sin_escuchar",
+   "vuelta": 4
+  },
+  {
+   "spotify_id": "3zuLSECj75ipafX5mCERQc",
+   "content_id": "18318351",
+   "artista": "Lloyd Barwood",
+   "titulo": "Nothing Like It Was (Original Mix)",
+   "estado": "sin_escuchar",
+   "vuelta": 4
   },
   {
    "spotify_id": "4g530GWDvh5xOsKm6W6gjh",
@@ -370,6 +394,10 @@
    "fecha": "2026-11-27",
    "textual": "abundance groove / we are all cambialo / reactive muy tecno / pekovanye al pool / your love al set",
    "nota": "v3"
+  },
+  {
+   "fecha": "2026-11-27",
+   "nota": "v4: lentes Cattaneo y Digweed, revisor, research de pros, renders; 22 temas, 2:02:54"
   }
  ],
  "_que_es": "Borrador de la lista mientras se itera en Spotify (spotify_borrador.py). Al cerrarla: lo que no tiene content_id se baja de Muzpa e importa."

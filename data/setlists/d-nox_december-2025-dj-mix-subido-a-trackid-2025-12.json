@@ -1,0 +1,192 @@
+{
+  "dj": "D-Nox",
+  "evento": "December 2025 Dj Mix (subido a trackid 2025-12)",
+  "fecha": "",
+  "fuente": "https://soundcloud.com/d-nox_official/december-2025-d-nox-dj-mix",
+  "orden_confiable": true,
+  "n": 16,
+  "n_identificados": 16,
+  "n_huecos_id": 0,
+  "cobertura_datos": 0.375,
+  "tracks": [
+    {
+      "pos": 1,
+      "artist": "Tim Penner",
+      "title": "What's Going On",
+      "es_id": false,
+      "key": "Gm",
+      "bpm": 120.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Tim Penner - What's Going On"
+    },
+    {
+      "pos": 2,
+      "artist": "Mike Griego",
+      "title": "Digital Dub",
+      "es_id": false,
+      "key": "Gm",
+      "bpm": 118.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Mike Griego - Digital Dub (Original Mix)"
+    },
+    {
+      "pos": 3,
+      "artist": "Luke Santos",
+      "title": "I Am Human (Kasper Koman & Alex O'Rion Remix)",
+      "es_id": false,
+      "key": "6A",
+      "bpm": 122.0,
+      "energy": 5.2,
+      "label": "Musique de Lune",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 4,
+      "artist": "John Cosani",
+      "title": "Only One",
+      "es_id": false,
+      "key": "6A",
+      "bpm": 120.0,
+      "energy": 5.9,
+      "label": "Hoomidaas",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 5,
+      "artist": "Jenner",
+      "title": "Euphoria (Gai Barone Remix)",
+      "es_id": false,
+      "key": "Gm",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Jenner - Euphoria (Gai Barone Remix)"
+    },
+    {
+      "pos": 6,
+      "artist": "P8, Answer42",
+      "title": "Fragments (Guy J Remix)",
+      "es_id": false,
+      "key": "Gm",
+      "bpm": 124.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "P8, Answer42 - Fragments (Guy J Remix)"
+    },
+    {
+      "pos": 7,
+      "artist": "GMJ, Matter",
+      "title": "Telomeres",
+      "es_id": false,
+      "key": "9B",
+      "bpm": 121.0,
+      "energy": 6.3,
+      "label": "Meanwhile",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 8,
+      "artist": "Taylan",
+      "title": "Summer of 95 (Gai Barone Remix)",
+      "es_id": false,
+      "key": "Gm",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Taylan - Summer of 95 (Gai Barone Remix)"
+    },
+    {
+      "pos": 9,
+      "artist": "Mike Griego",
+      "title": "Static Storm",
+      "es_id": false,
+      "key": "1A",
+      "bpm": 124.0,
+      "energy": 4.9,
+      "label": "A Line In The Sand",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 10,
+      "artist": "Agustin Pietrocola",
+      "title": "Damage",
+      "es_id": false,
+      "key": "Abm",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Agustin Pietrocola - Damage (Original Mix)"
+    },
+    {
+      "pos": 11,
+      "artist": "Kamilo Sanclemente",
+      "title": "Astronauts Nightmares (DJ Ruby Extended Remix) (DJ Ruby Extended Remix)",
+      "es_id": false,
+      "key": "6A",
+      "bpm": 123.0,
+      "energy": 7.4,
+      "label": "Univack",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 12,
+      "artist": "Kamilo Sanclemente",
+      "title": "Astronauts Nightmares (DJ Ruby Extended Remix) (DJ Ruby Extended Remix)",
+      "es_id": false,
+      "key": "6A",
+      "bpm": 123.0,
+      "energy": 7.4,
+      "label": "Univack",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 13,
+      "artist": "Cloaked",
+      "title": "Corruscate (Extended Mix) (Extended Mix)",
+      "es_id": false,
+      "key": "G",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Cloaked - Corruscate (Extended Mix)"
+    },
+    {
+      "pos": 14,
+      "artist": "Hyunji-A",
+      "title": "Trapped",
+      "es_id": false,
+      "key": "Eb",
+      "bpm": 128.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Hyunji-A - Trapped (Original Mix)"
+    },
+    {
+      "pos": 15,
+      "artist": "Gai Barone",
+      "title": "Lumia",
+      "es_id": false,
+      "key": "Fm",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Gai Barone - Lumia (Original Mix)"
+    },
+    {
+      "pos": 16,
+      "artist": "Mike Rish",
+      "title": "Tú Attair (Extended Civic Outro Version)",
+      "es_id": false,
+      "key": "G",
+      "bpm": 119.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Mike Rish - Tú Attair (Extended Civic Outro Version)"
+    }
+  ],
+  "orden_campos_revisado": true,
+  "cobertura_key": 1.0,
+  "cobertura_bpm": 1.0
+}

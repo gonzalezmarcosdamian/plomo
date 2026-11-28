@@ -1,0 +1,137 @@
+{
+  "dj": "Guy J",
+  "evento": "May Into the Rhythm Mix (subido a trackid 2025-05)",
+  "fecha": "",
+  "fuente": "https://soundcloud.com/guy-j/guy-j-may-into-the-rhythm-mix",
+  "orden_confiable": true,
+  "n": 11,
+  "n_identificados": 11,
+  "n_huecos_id": 0,
+  "cobertura_datos": 0.091,
+  "tracks": [
+    {
+      "pos": 1,
+      "artist": "Miguel Matoz, Westseven",
+      "title": "Brainchild (Mono Electric Orchestra Ambient Mix)",
+      "es_id": false,
+      "key": "Dm",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Miguel Matoz & Westseven - Brainchild (Mono Electric Orchestra Ambient Mix)"
+    },
+    {
+      "pos": 2,
+      "artist": "Pantha du Prince",
+      "title": "Heaven Is Where You Are (Dave DK Remix)",
+      "es_id": false,
+      "key": "Dm",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Pantha du Prince - Heaven Is Where You Are (Dave DK Remix)"
+    },
+    {
+      "pos": 3,
+      "artist": "Arodes & Fahlberg",
+      "title": "She Asked Me To Dance (Extended Mix)",
+      "es_id": false,
+      "key": "Dm",
+      "bpm": 120.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Fahlberg, Arodes - She Asked Me To Dance (Extended Mix)"
+    },
+    {
+      "pos": 4,
+      "artist": "Mike Rish",
+      "title": "Shokl",
+      "es_id": false,
+      "key": "7A",
+      "bpm": 118.0,
+      "energy": 5.9,
+      "label": "Meanwhile",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 5,
+      "artist": "Roger Martinez",
+      "title": "Shunyata",
+      "es_id": false,
+      "key": "Am",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Roger Martinez - Shunyata (Original Mix)"
+    },
+    {
+      "pos": 6,
+      "artist": "Mario Bianco",
+      "title": "Ikigai",
+      "es_id": false,
+      "key": "Fm",
+      "bpm": 125.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Mario Bianco - Ikigai"
+    },
+    {
+      "pos": 7,
+      "artist": "Mario Bianco",
+      "title": "Ikigai",
+      "es_id": false,
+      "key": "Fm",
+      "bpm": 125.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Mario Bianco - Ikigai"
+    },
+    {
+      "pos": 8,
+      "artist": "Ellroy",
+      "title": "That Was Patricia",
+      "es_id": false,
+      "key": "C",
+      "bpm": 124.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Ellroy - That Was Patricia (Original Mix)"
+    },
+    {
+      "pos": 9,
+      "artist": "FJL",
+      "title": "Rare Wizards",
+      "es_id": false,
+      "key": "Cm",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "FJL - Rare Wizards (Original Mix)"
+    },
+    {
+      "pos": 10,
+      "artist": "Kebin van Reeken",
+      "title": "Monster",
+      "es_id": false,
+      "key": "Bm",
+      "bpm": 121.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Kebin Van Reeken - Monster (Original Mix)"
+    },
+    {
+      "pos": 11,
+      "artist": "Blomfelt",
+      "title": "An Ending",
+      "es_id": false,
+      "key": "Bbm",
+      "bpm": 163.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Blomfelt - An Ending"
+    }
+  ],
+  "orden_campos_revisado": true,
+  "cobertura_key": 1.0,
+  "cobertura_bpm": 1.0
+}

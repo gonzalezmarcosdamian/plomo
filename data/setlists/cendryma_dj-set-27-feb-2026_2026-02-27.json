@@ -1,0 +1,210 @@
+{
+  "dj": "Cendryma",
+  "evento": "DJ Set 27 Feb 2026",
+  "fecha": "2026-02-27",
+  "fuente": "https://soundcloud.com/cendrymamusic/cendryma-dj-set-27-feb-2026",
+  "orden_confiable": true,
+  "n": 18,
+  "n_identificados": 18,
+  "n_huecos_id": 0,
+  "cobertura_datos": 0.056,
+  "tracks": [
+    {
+      "pos": 1,
+      "artist": "Alex O'Rion",
+      "title": "Librium (Album Mix)",
+      "es_id": false,
+      "key": "Am",
+      "bpm": 118.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Alex O'Rion - Librium (Album Extended Mix)"
+    },
+    {
+      "pos": 2,
+      "artist": "Meeting Molly & Mattim",
+      "title": "Mosaic",
+      "es_id": false,
+      "key": "Am",
+      "bpm": 118.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Meeting Molly & Mattim - Mosaic"
+    },
+    {
+      "pos": 3,
+      "artist": "Joaquín Salmain",
+      "title": "Zanclus",
+      "es_id": false,
+      "key": "Am",
+      "bpm": 120.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Joaquín Salmain - Zanclus (Original Mix)"
+    },
+    {
+      "pos": 4,
+      "artist": "Amir Telem & Mango",
+      "title": "Unknown track of Pyarelal",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 5,
+      "artist": "Sean Harvey",
+      "title": "Spacialised (Kebin Van Reeken Remix)",
+      "es_id": false,
+      "key": "Am",
+      "bpm": 121.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Sean Harvey - Spacialised (Kebin Van Reeken Remix)"
+    },
+    {
+      "pos": 6,
+      "artist": "Hernan Cerbello",
+      "title": "Unknown track of Fields Of Pansy",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 7,
+      "artist": "Paul Deep AR",
+      "title": "You Do",
+      "es_id": false,
+      "key": "Am",
+      "bpm": 121.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Paul Deep (AR) - You Do (Original Mix)"
+    },
+    {
+      "pos": 8,
+      "artist": "Forty Cats",
+      "title": "Flashback",
+      "es_id": false,
+      "key": "Am",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Forty Cats - Flashback (Extended Mix)"
+    },
+    {
+      "pos": 9,
+      "artist": "Gai Barone",
+      "title": "Unknown track of Macula",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 10,
+      "artist": "GMJ",
+      "title": "Precipice (Sebastian Sellares Remix)",
+      "es_id": false,
+      "key": "Am",
+      "bpm": 121.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "GMJ - Precipice (Sebastian Sellares Remix)"
+    },
+    {
+      "pos": 11,
+      "artist": "Eric Lune",
+      "title": "Adore (GMJ & Matter Remix)",
+      "es_id": false,
+      "key": "9A",
+      "bpm": 121.0,
+      "energy": null,
+      "fuente_datos": "set79"
+    },
+    {
+      "pos": 12,
+      "artist": "Sebastian Sellares",
+      "title": "Dunes at Dawn",
+      "es_id": false,
+      "key": "Em",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Sebastian Sellares - Dunes at Dawn"
+    },
+    {
+      "pos": 13,
+      "artist": "Sebastian Sellares",
+      "title": "Timeless Era (Extended Mix)",
+      "es_id": false,
+      "key": "9A",
+      "bpm": 122.0,
+      "energy": 7.4,
+      "label": "Anjunadeep",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 14,
+      "artist": "GMJ & Matter",
+      "title": "Ascending Sun (Orsen Remix)",
+      "es_id": false,
+      "key": "Bm",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "GMJ & Matter - Ascending Sun (Orsen Remix)"
+    },
+    {
+      "pos": 15,
+      "artist": "GMJ & Matter",
+      "title": "Ext 135",
+      "es_id": false,
+      "key": "Bm",
+      "bpm": 121.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "GMJ & Matter - Ext 135"
+    },
+    {
+      "pos": 16,
+      "artist": "Dmitry Molosh",
+      "title": "Color",
+      "es_id": false,
+      "key": "Bm",
+      "bpm": 121.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Dmitry Molosh - Color (Extended Mix)"
+    },
+    {
+      "pos": 17,
+      "artist": "Simos Tagias",
+      "title": "Timelapse",
+      "es_id": false,
+      "key": "Bm",
+      "bpm": 121.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Simos Tagias - Timelapse"
+    },
+    {
+      "pos": 18,
+      "artist": "Michael A",
+      "title": "Bansuri",
+      "es_id": false,
+      "key": "Fm",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Michael A - Bansuri (Original Mix)"
+    }
+  ],
+  "orden_campos_revisado": true,
+  "cobertura_key": 0.833,
+  "cobertura_bpm": 0.833
+}

@@ -335,7 +335,7 @@
    "por_medida": false
   }
  ],
- "pendiente": "v3 en escucha. Pen con la v1: al cerrar, borrar el 165 del pen en las dos bibliotecas y sincronizar; la reserva va nueva. Pekovanye: en la reserva de Spotify; bajarlo cuando este en Muzpa.",
+ "pendiente": "v4 para escuchar. Pen con la v1: al cerrar, borrar el 165 del pen en las dos bibliotecas y sincronizar; la reserva va nueva. Despues: lo mismo con los sets de organic (pedido del DJ).",
  "contexto": "after en lo de Bibi en Navidad: 'el set de after bibi sera de navidad una fecha core para mi' (el DJ, 2026-11-27)",
  "escucha": [
   {
@@ -397,6 +397,14 @@
     "reactive cambialo es muy tecno",
     "pekovanye al pool, your love de d nox traelo al set",
     "itera nuestros dj pro con research por favor"
+   ]
+  },
+  {
+   "fecha": "2026-11-27",
+   "textual": [
+    "evalua el set entonces, que mas podes haceer para evaluarlo?",
+    "agrega los dos temas si necesitas",
+    "una vez termines, hacele lo mismo a los de organic"
    ]
   }
  ],
@@ -952,7 +960,254 @@
     "bpm": 126.0,
     "key": "1A"
    }
+  ]
+ },
+ "vuelta_4": {
+  "evaluacion": "audit_sets (marca flojas las 7 transiciones con salto de rueda 3-4, que el juez de pros pide); medir_gaps (duraciones, variedad de artistas/sellos/keys en rango; cierre bajo por formula: 0.65 del pico contra p10 0.71 de los pros); mezclar.py --transicion (render de cada cambio con la tecnica del DJ: bombos, salto de volumen, pozo, doble bajo); lentes hernan y digweed; revisor (BLOQUEO la v3 por Amnesia antes que Olimpo); research de pros (70 setlists nuevos, 8 de Simon; 395 ventanas)",
+  "hallazgos": [
+   "con la tecnica del DJ la v3 duraba 1h47: la regla de 8.8 por hora (2.16 h) no describe como mezcla; Cattaneo va a 10.9-11.2 por hora",
+   "los saltos de volumen del render no salen del LUFS del tema (todos a menos de 1 dB): salen de la intro/salida en el punto de mezcla",
+   "Fog Machine fallaba en sus dos cambios (4.5 dB y pozo de -10.2): salio"
   ],
-  "pendiente_research": "research de nuestros DJs (pases reales alrededor de los aprobados, evidencia por tema, setlists de Simon) en curso; se integra cuando vuelva"
+  "cambios": "Pleyadian -> Open Your Eyes (pase real de Cattaneo Magma -> OYE -> Songstar; 7.0 dB de rango, por encima del borde, se informa); Fog Machine, Roots, Nightfalls, Black Mirage? no: Black Mirage sigue; entran Pantheon (Emi Galvan Rmx), Azal, Olimpo -> Amnesia -> Aria (pases del DJ), Eterno -> Stella (cierre real de Cattaneo; Stella 6.3 dB, se informa), Jumbo (su 'heroico'), Nothing Like It Was (Cattaneo, Fayer)",
+  "juez": "\npros (65 setlists): 534 ventanas\n  quieta        nuestro   0.19 | p10   0.00  mediana   0.32  p90   0.57  ok\n  un_paso       nuestro   0.33 | p10   0.00  mediana   0.14  p90   0.38  ok\n  dos           nuestro   0.19 | p10   0.00  mediana   0.08  p90   0.20  ok\n  tres_o_mas    nuestro   0.29 | p10   0.16  mediana   0.43  p90   0.67  ok\n  escalera      nuestro   3.00 | p10   1.00  mediana   2.00  p90   3.00  ok\n  bpm_salto>2   nuestro   0.00 | p10   0.00  mediana   0.27  p90   0.50  ok\n  bpm_recorrido nuestro   3.00 | p10   3.00  mediana   6.00  p90  16.00  ok\n  bpm_sube      nuestro   3.00 | p10  -3.00  mediana   0.00  p90   5.00  ok\n\nSimon Vuarambon: 6 ventanas\n  quieta        nuestro   0.19 | p10   0.27  mediana   0.33  p90   0.40  FUERA\n  un_paso       nuestro   0.33 | p10   0.00  mediana   0.00  p90   0.00  FUERA\n  dos           nuestro   0.19 | p10   0.11  mediana   0.12  p90   0.14  FUERA\n  tres_o_mas    nuestro   0.29 | p10   0.46  mediana   0.56  p90   0.60  FUERA\n  escalera      nuestro   3.00 | p10   2.00  mediana   2.50  p90   3.00  ok\n  bpm_salto>2   nuestro   0.00 | p10   0.00  mediana   0.11  p90   0.27  ok\n  bpm_recorrido nuestro   3.00 | p10   4.00  mediana   5.00  p90   7.50  FUERA\n  bpm_sube      nuestro   3.00 | p10  -7.50  mediana  -4.50  p90  -1.50  ok\n\nel DJ (sus tandas): 135 ventanas\n  quieta        nuestro   0.19 | p10   0.00  mediana   0.20  p90   0.42  ok\n  un_paso       nuestro   0.33 | p10   0.12  mediana   0.31  p90   0.57  ok\n  dos           nuestro   0.19 | p10   0.06  mediana   0.14  p90   0.32  ok\n  tres_o_mas    nuestro   0.29 | p10   0.06  mediana   0.29  p90   0.57  ok\n  escalera      nuestro   3.00 | p10   2.00  mediana   3.00  p90   6.00  ok\n  bpm_salto>2   nuestro   0.00 | p10   0.00  mediana   0.06  p90   0.25  ok\n  bpm_recorrido nuestro   3.00 | p10   2.00  mediana   4.00  p90   7.00  ok\n  bpm_sube      nuestro   3.00 | p10  -2.00  mediana   1.00  p90   4.00  ok\n\nVEREDICTO: OK de la referencia\n",
+  "renders": {
+   "11->12": {
+    "ok": true,
+    "salto_db": 0.7,
+    "pozo_db": -6.9,
+    "doble_bajo_db": -2.1
+   },
+   "12->13": {
+    "ok": true,
+    "salto_db": 0.2,
+    "pozo_db": -7.4,
+    "doble_bajo_db": 0.6
+   },
+   "13->14": {
+    "ok": true,
+    "salto_db": 1.7,
+    "pozo_db": -8.4,
+    "doble_bajo_db": 1.1
+   },
+   "14->15": {
+    "ok": true,
+    "salto_db": 1.3,
+    "pozo_db": -7.9,
+    "doble_bajo_db": 0.5
+   },
+   "15->16": {
+    "ok": false,
+    "salto_db": null,
+    "pozo_db": -6.3,
+    "doble_bajo_db": 0.6
+   },
+   "16->17": {
+    "ok": true,
+    "salto_db": 1.8,
+    "pozo_db": -6.3,
+    "doble_bajo_db": 0.8
+   },
+   "17->18": {
+    "ok": false,
+    "salto_db": 3.2,
+    "pozo_db": -9.4,
+    "doble_bajo_db": -1.1
+   },
+   "18->19": {
+    "ok": true,
+    "salto_db": 0.2,
+    "pozo_db": -7.1,
+    "doble_bajo_db": 1.9
+   },
+   "19->20": {
+    "ok": false,
+    "salto_db": 2.3,
+    "pozo_db": -5.9,
+    "doble_bajo_db": 0.8
+   },
+   "20->21": {
+    "ok": true,
+    "salto_db": 0.6,
+    "pozo_db": -6.6,
+    "doble_bajo_db": 1.0
+   },
+   "21->22": {
+    "ok": true,
+    "salto_db": 1.7,
+    "pozo_db": -6.5,
+    "doble_bajo_db": 0.2
+   },
+   "7->8": {
+    "ok": true,
+    "salto_db": 0.5,
+    "pozo_db": -7.8,
+    "doble_bajo_db": 0.5
+   },
+   "8->9": {
+    "ok": false,
+    "salto_db": null,
+    "pozo_db": -4.6,
+    "doble_bajo_db": 1.0
+   }
+  },
+  "duracion_mezclada_min": 122.9,
+  "orden": [
+   {
+    "pos": 1,
+    "tema": "Kamilo Sanclemente - Astronauts Nightmares (DJ Ruby Extended Remix)",
+    "content_id": "117129270",
+    "bpm": 123.0,
+    "key": "6A"
+   },
+   {
+    "pos": 2,
+    "tema": "Julian Nates - Simulator Reset (Original Mix)",
+    "content_id": "206315618",
+    "bpm": 123.0,
+    "key": "7A"
+   },
+   {
+    "pos": 3,
+    "tema": "Melodiam (AR) - Molicocha (Extended Mix)",
+    "content_id": "263165508",
+    "bpm": 123.0,
+    "key": "8A"
+   },
+   {
+    "pos": 4,
+    "tema": "Jamie Stevens - Tidings (Nick Warren & Nicolas Rada Remix)",
+    "content_id": "109086252",
+    "bpm": 124.0,
+    "key": "8A"
+   },
+   {
+    "pos": 5,
+    "tema": "84 Avenue, Jou Nielsen, Paul Ikky - Black Mirage (Durante Extended Remix)",
+    "content_id": "92905250",
+    "bpm": 124.0,
+    "key": "11A"
+   },
+   {
+    "pos": 6,
+    "tema": "D-Nox, Andre Moret - Shine (Extended Mix)",
+    "content_id": "112900288",
+    "bpm": 124.0,
+    "key": "8A"
+   },
+   {
+    "pos": 7,
+    "tema": "Golan Zocher, Ojeni, NETAAA - Magma (COQUEIT Extended Mix)",
+    "content_id": "200451700",
+    "bpm": 124.0,
+    "key": "9A"
+   },
+   {
+    "pos": 8,
+    "tema": "D-Nox, Elan Myles - Open Your Eyes (Extended Mix)",
+    "content_id": "46325483",
+    "bpm": 125.0,
+    "key": "6A"
+   },
+   {
+    "pos": 9,
+    "tema": "Mercurio, Sasha - Songstar (Original Mix)",
+    "content_id": "13259915",
+    "bpm": 125.0,
+    "key": "8A"
+   },
+   {
+    "pos": 10,
+    "tema": "Agustin Pietrocola - Sizer (Original Mix)",
+    "content_id": "74740589",
+    "bpm": 123.0,
+    "key": "11A"
+   },
+   {
+    "pos": 11,
+    "tema": "Ruben Karapetyan - State of Progression (Dilby Extended Remix)",
+    "content_id": "140508748",
+    "bpm": 125.0,
+    "key": "10A"
+   },
+   {
+    "pos": 12,
+    "tema": "Ruben Karapetyan - Pantheon (Emi Galvan Remix)",
+    "content_id": "39943002",
+    "bpm": 124.0,
+    "key": "9A"
+   },
+   {
+    "pos": 13,
+    "tema": "Tali Muss - Azal (Original Mix)",
+    "content_id": "100584240",
+    "bpm": 123.0,
+    "key": "9A"
+   },
+   {
+    "pos": 14,
+    "tema": "Tom Pavicich - Olimpo (Ignacio Berardi Remix)",
+    "content_id": "34012266",
+    "bpm": 123.0,
+    "key": "7A"
+   },
+   {
+    "pos": 15,
+    "tema": "Rockka - Amnesia (Fuenka Remix)",
+    "content_id": "216766461",
+    "bpm": 123.0,
+    "key": "7A"
+   },
+   {
+    "pos": 16,
+    "tema": "Andre Moret - Aria (Gorkiz Remix)",
+    "content_id": "225441549",
+    "bpm": 125.0,
+    "key": "6A"
+   },
+   {
+    "pos": 17,
+    "tema": "Ezequiel Arias - Eterno (Extended Mix)",
+    "content_id": "266443766",
+    "bpm": 124.0,
+    "key": "11A"
+   },
+   {
+    "pos": 18,
+    "tema": "Jam & Spoon - Stella (Kolsch Remix Long)",
+    "content_id": "20081807",
+    "bpm": 125.0,
+    "key": "1A"
+   },
+   {
+    "pos": 19,
+    "tema": "Paul Thomas - Jumbo (Jamie Stevens Remix)",
+    "content_id": "83535228",
+    "bpm": 124.0,
+    "key": "4A"
+   },
+   {
+    "pos": 20,
+    "tema": "Lloyd Barwood - Nothing Like It Was (Original Mix)",
+    "content_id": "18318351",
+    "bpm": 125.0,
+    "key": "4A"
+   },
+   {
+    "pos": 21,
+    "tema": "D-Nox - Your Love (Extended Mix)",
+    "content_id": "208007595",
+    "bpm": 124.0,
+    "key": "3A"
+   },
+   {
+    "pos": 22,
+    "tema": "Marsh - Too High (Extended Mix)",
+    "content_id": "42183128",
+    "bpm": 126.0,
+    "key": "1A"
+   }
+  ],
+  "informar": "tocados hace poco: Your Love (5 dias), Sizer y Aria (8 dias); 5 temas del 163 (Sizer, Olimpo, Amnesia, Aria, Your Love); sin pasadas de pros: Black Mirage, Sizer, Azal, Olimpo, Amnesia"
  }
 }

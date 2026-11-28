@@ -1,0 +1,203 @@
+{
+  "dj": "Nicolas Rada",
+  "evento": "Balance Croatia 003 (subido a trackid 2025-12)",
+  "fecha": "",
+  "fuente": "https://soundcloud.com/balance-series/balance-croatia-003-nicolas-rada",
+  "orden_confiable": true,
+  "n": 17,
+  "n_identificados": 17,
+  "n_huecos_id": 0,
+  "cobertura_datos": 0.118,
+  "tracks": [
+    {
+      "pos": 1,
+      "artist": "Traumhouse",
+      "title": "A Light Guides To The Core (Hugo Samba Extended Remix)",
+      "es_id": false,
+      "key": "Fm",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Traumhouse - A Light Guides To The Core (Hugo Samba Extended Remix)"
+    },
+    {
+      "pos": 2,
+      "artist": "Narik",
+      "title": "I Need You (Extended Mix)",
+      "es_id": false,
+      "key": "Fm",
+      "bpm": 121.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Narik - I Need You (Extended Mix)"
+    },
+    {
+      "pos": 3,
+      "artist": "Dex (AR)",
+      "title": "U&I (Extended Mix)",
+      "es_id": false,
+      "key": "Fm",
+      "bpm": 120.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Dex (AR) - U&I (Extended Mix)"
+    },
+    {
+      "pos": 4,
+      "artist": "Gowzer",
+      "title": "Disco Biscuit",
+      "es_id": false,
+      "key": "Fm",
+      "bpm": 121.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Gowzer - Disco Biscuit (Original Mix)"
+    },
+    {
+      "pos": 5,
+      "artist": "Chris Cargo",
+      "title": "Skydiver",
+      "es_id": false,
+      "key": "Fm",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Chris Cargo - Skydiver (Original Mix)"
+    },
+    {
+      "pos": 6,
+      "artist": "Stefan Soare",
+      "title": "Forest (Extended Mix)",
+      "es_id": false,
+      "key": "Fm",
+      "bpm": 126.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Stefan Soare - Forest (Extended Mix)"
+    },
+    {
+      "pos": 7,
+      "artist": "Julian Rodriguez",
+      "title": "Blue Note (Sinan Arsan Remix)",
+      "es_id": false,
+      "key": "Gm",
+      "bpm": 120.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Julian Rodriguez, Lightning Effect - Blue Note (Sinan Arsan Remix)"
+    },
+    {
+      "pos": 8,
+      "artist": "Julian Rodriguez",
+      "title": "Blue Note (Sinan Arsan Remix)",
+      "es_id": false,
+      "key": "Gm",
+      "bpm": 120.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Julian Rodriguez, Lightning Effect - Blue Note (Sinan Arsan Remix)"
+    },
+    {
+      "pos": 9,
+      "artist": "DAVI",
+      "title": "Among Us",
+      "es_id": false,
+      "key": "5A",
+      "bpm": 123.0,
+      "energy": 7.1,
+      "label": "Sudbeat Music",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 10,
+      "artist": "Sonicvibe, Yoni Yarchi",
+      "title": "Solara",
+      "es_id": false,
+      "key": "C",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Sonicvibe, Yoni Yarchi - Solara (Original Mix)"
+    },
+    {
+      "pos": 11,
+      "artist": "Gai Barone",
+      "title": "No Way",
+      "es_id": false,
+      "key": "Gm",
+      "bpm": 119.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Gai Barone - No Way (Original Mix)"
+    },
+    {
+      "pos": 12,
+      "artist": "Monuloku",
+      "title": "Around in Circles (Matías Delóngaro Remix)",
+      "es_id": false,
+      "key": "Gm",
+      "bpm": 120.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Monuloku - Around in Circles (Matías Delóngaro Remix)"
+    },
+    {
+      "pos": 13,
+      "artist": "Sistersweet",
+      "title": "Metamorphoses",
+      "es_id": false,
+      "key": "D",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Sistersweet - Metamorphoses (Original Mix)"
+    },
+    {
+      "pos": 14,
+      "artist": "Guy J",
+      "title": "Alive Again",
+      "es_id": false,
+      "key": "7A",
+      "bpm": 122.0,
+      "energy": 4.5,
+      "label": "Cocoon Recordings",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 15,
+      "artist": "Anonimat, Ilias Katelanos, Plecta",
+      "title": "Any Circumstance Left (Antrim Remix)",
+      "es_id": false,
+      "key": "Dm",
+      "bpm": 124.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Ilias Katelanos, Plecta, Anonimat - Any Circumstance Left (Antrim Remix)"
+    },
+    {
+      "pos": 16,
+      "artist": "SHRI (IND), Erit Lux",
+      "title": "Apasmara",
+      "es_id": false,
+      "key": "G",
+      "bpm": 125.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Louis Irvine - Apasmara"
+    },
+    {
+      "pos": 17,
+      "artist": "Fideksen",
+      "title": "If I Could",
+      "es_id": false,
+      "key": "Am",
+      "bpm": 118.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Fideksen - If I Could (Original Mix)"
+    }
+  ],
+  "orden_campos_revisado": true,
+  "cobertura_key": 1.0,
+  "cobertura_bpm": 1.0
+}

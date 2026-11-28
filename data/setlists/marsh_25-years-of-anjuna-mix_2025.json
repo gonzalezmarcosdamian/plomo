@@ -1,0 +1,148 @@
+{
+  "dj": "Marsh",
+  "evento": "25 Years Of Anjuna mix",
+  "fecha": "2025",
+  "fuente": "https://soundcloud.com/anjunadeep/25-years-of-anjuna-mixed-by-marsh",
+  "orden_confiable": true,
+  "n": 12,
+  "n_identificados": 12,
+  "n_huecos_id": 0,
+  "cobertura_datos": 0.0,
+  "tracks": [
+    {
+      "pos": 1,
+      "artist": "Above & Beyond",
+      "title": "Counting Down The Days (Marsh Remix)",
+      "es_id": false,
+      "key": "G#maj",
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Above & Beyond, Gemma Hayes, Marsh - Counting Down The Days (Marsh Remix)"
+    },
+    {
+      "pos": 2,
+      "artist": "Marsh",
+      "title": "Estes (Extended Mix)",
+      "es_id": false,
+      "key": "Ebm",
+      "bpm": 120.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Marsh - Estes (Extended Mix)"
+    },
+    {
+      "pos": 3,
+      "artist": "Martin Roth",
+      "title": "Beautiful Life",
+      "es_id": false,
+      "key": "Dm",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Martin Roth - Beautiful Life (Original Mix)"
+    },
+    {
+      "pos": 4,
+      "artist": "16BL",
+      "title": "Beat Organ",
+      "es_id": false,
+      "key": "C",
+      "bpm": 124.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "16BL - Beat Organ (Original Mix)"
+    },
+    {
+      "pos": 5,
+      "artist": "Alfred Taylor",
+      "title": "Kuza",
+      "es_id": false,
+      "key": "Dm",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Alfred Taylor - Kuza (Original Mix)"
+    },
+    {
+      "pos": 6,
+      "artist": "Solarity",
+      "title": "Stellwagen",
+      "es_id": false,
+      "key": "Am",
+      "bpm": 126.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Solarity - Stellwagen (Original Mix)"
+    },
+    {
+      "pos": 7,
+      "artist": "Dusky",
+      "title": "Mr Man",
+      "es_id": false,
+      "key": "Gm",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Dusky - Mr Man"
+    },
+    {
+      "pos": 8,
+      "artist": "Paronator",
+      "title": "No Gravity (Tom Middleton Liquatech Mix)",
+      "es_id": false,
+      "key": "F#m",
+      "bpm": 126.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Paronator - No Gravity (Tom Middleton Liquatech Mix)"
+    },
+    {
+      "pos": 9,
+      "artist": "Jaytech",
+      "title": "Pepe's Garden",
+      "es_id": false,
+      "key": "Bm",
+      "bpm": 126.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Jaytech - Pepe's Garden (Original Mix)"
+    },
+    {
+      "pos": 10,
+      "artist": "Marsh",
+      "title": "1992",
+      "es_id": false,
+      "key": "Em",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Marsh - 1992 (Extended Mix)"
+    },
+    {
+      "pos": 11,
+      "artist": "Above & Beyond",
+      "title": "Sun In Your Eyes (Marsh Remix)",
+      "es_id": false,
+      "key": "Cm",
+      "bpm": 126.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Above & Beyond - Sun In Your Eyes (Marsh Extended Mix)"
+    },
+    {
+      "pos": 12,
+      "artist": "Nox Vahn, Marsh",
+      "title": "Come Together (Nox Vahn & Marsh Revisit)",
+      "es_id": false,
+      "key": "7A",
+      "bpm": 119.97,
+      "energy": 4.7,
+      "fuente_datos": "biblioteca",
+      "label": "Reflections"
+    }
+  ],
+  "orden_campos_revisado": true,
+  "cobertura_key": 1.0,
+  "cobertura_bpm": 0.917
+}

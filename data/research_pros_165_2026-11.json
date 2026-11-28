@@ -1,0 +1,6833 @@
+{
+ "_que_es": "Research para iterar el set 165 (after de Navidad, progressive bien arriba, 2 h) contra 'nuestros DJ pro'. Pedido del DJ, 2026-11-27: 'itera nuestros dj pro con research por favor'.",
+ "generado": "2026-11-27",
+ "set_medido": "data/set_targets/set_165.json tal como estaba al cerrar (21 temas: v4 en prueba (2026-11-27): lentes de Cattaneo y Digweed + re) + la reserva vigente (pool_ids_v4) + lo que salio de la v2 y la v3",
+ "djs_de_referencia": [
+  "Hernan Cattaneo",
+  "Guy J",
+  "Cid Inc",
+  "Nick Warren",
+  "Kamilo Sanclemente",
+  "Ezequiel Arias",
+  "Simon Vuarambon",
+  "Emi Galvan",
+  "Paul Thomas",
+  "Marsh",
+  "D-Nox",
+  "Nicolas Rada",
+  "Agustin Pietrocola",
+  "Maze 28",
+  "Cendryma",
+  "Ruben Karapetyan",
+  "Nicolas Viana",
+  "Rauschhaus",
+  "Gorkiz",
+  "Andre Moret"
+ ],
+ "corpus": {
+  "sets_sin_duplicados": 230,
+  "de_djs_de_referencia": 175,
+  "de_referencia_12m": 57,
+  "de_referencia_6m": 29,
+  "por_fuente": {
+   "trackid": 152,
+   "set79": 40,
+   "setlists": 38
+  }
+ },
+ "metodo": "Un corpus unico de sets EN ORDEN de los 20 DJs de referencia (y su vecindario: Digweed, Sasha, Dilby, Antrim, Mantzur, Mellino...), con tres fuentes: (1) trackid.net, detalle de cada set con el minuto de cada deteccion; (2) set79.com, tracklists con minuto, BPM y key por fila, donde las filas sin nombre son temas no identificados; (3) los setlists que ya estaban en data/setlists. El mismo set suele estar en dos fuentes: se considera el mismo si comparten 60%+ de los titulos Y (20%+ de los pares consecutivos o el mismo nombre de evento), o la mitad de los pares, o mismo DJ y mismo nombre de evento (3+ palabras, 75% iguales). Calibrado en 14 pares conocidos: dos subidas del mismo set comparten 62-87% de titulos y 23-43% de pares; dos sets distintos del mismo DJ comparten hasta 67% de titulos pero 0-6% de pares. Se queda la version con minutos y mas identificados, y para buscar un tema se prueban tambien las otras subidas del mismo set (una deteccion que falta en set79 puede estar en trackid). Un tema del 165 se encuentra en un set si coincide el titulo base, al menos un artista y la version (remixer en el subtitulo; si el 165 tiene el original, la fuente no puede decir remix); si la fuente da el titulo pelado sin parentesis queda como 'la fuente no dice la version'. Antes/despues = la deteccion inmediata anterior/siguiente en el set, salteando repeticiones del mismo tema; si entre los dos hay mas de 3 minutos sin detectar se informa el hueco. Ademas, para cada tema se uso la busqueda inversa de trackid (todos los sets de cualquier DJ que lo tienen, 12 meses) para contar pasadas de no pros. Candidatos: todo tema que un DJ de referencia paso en el tercio alto de un set largo (cierre/after/club de 1h30 o mas, posicion >= 2/3) o en el 40% final de un programa, en sets de los ultimos 6 meses; mas los que sonaron pegados a un aprobado en cualquier fecha. Filtro: 122.5-126.5 BPM, genero progressive o melodic (salvo que esten pegados a un aprobado), con content_id de la biblioteca (key y BPM de Rekordbox, que mandan) o muzpa_id de la MISMA version (scratchpad/peak/mz.py, solo busqueda). Puntaje: 3 por DJ distinto que lo pasa arriba + 1 por pasada arriba + 1.5 por pasada arriba en un set de cierre/after + 6 por aprobado al que esta pegado en un pase real, todo por (0.5 + proporcion de pasadas arriba en 12 meses). Orden de la lista: primero los que estan en un pase real junto a un aprobado.",
+ "definiciones": {
+  "pos": "posicion relativa en el set: 0 = arranque, 1 = cierre. Con minutos: centro del tema / duracion del set; sin minutos (setlists del corpus): (orden - 0.5) / temas",
+  "tipo_set": "late = cierre/after/all night long/peak o 4 h o mas; club = set de club o festival; radio = programa o podcast; warm = warm up/opening. Sale del titulo y la duracion",
+  "tramo": "alto / alto_radio / medio / bajo / warm, con la misma regla del research del 22/11 (late: alto desde 0.25; club de 1h30+: alto desde 2/3; radio: alto desde 0.6)",
+  "tercio_alto": "para candidatos: late o club de 1h30 o mas con pos >= 2/3, o programa con pos >= 0.6",
+  "clase": "referencia = uno de los 20 DJs de research_tendencias; vecindario = Digweed, Sasha, Dilby, Antrim, Mantzur, Mellino, Seaman y el resto de la lista de analyze.py",
+  "fecha": "la del set si el titulo la trae; si no, set79 da la del set y trackid la de subida (marcado fecha_es = 'subida'). 12 meses = desde 2025-11-27; 6 meses = desde 2026-05-27",
+  "version": "'confirmada' = la fuente nombra la misma version; 'la fuente no dice la version' = titulo pelado (p.ej. trackid tiene 'Jamie Stevens - Tidings' sin remixer)",
+  "hueco_min": "minutos sin deteccion entre el tema y su vecino: si es grande, el vecino real puede ser un tema no identificado",
+  "lugar": "compara la posicion en el 165 con la posicion media de los pros (2+ pasadas y diferencia >= 0.3)",
+  "tocado_por_el_dj": "plomo.tocados.etiqueta sobre djmdHistory, en solo lectura con Rekordbox cerrado. Informa, no filtra",
+  "ya_paso_por_el_165": "el DJ ya lo escucho en el 165 y lo mando a cambio o a la reserva (escucha del 2026-11-27)"
+ },
+ "lectura": [
+  "Medido contra el set_165.json vigente al cierre (v4 en prueba, 21 temas). La v2 y la v3 tambien estan: lo que salio figura como grupo 'salio'.",
+  "Magma -> Songstar ya existe en un set real: Cattaneo b2b Imbernon, Fayer 6 h (17/10/2026), min 164-180 de 370: Grey Area (Simon), ID, Magma (COQUEIT), D-Nox & Elan Myles - Open Your Eyes, Songstar. En la v4 entre los dos va Pleyadian, sin ninguna pasada de pros. Open Your Eyes esta en la biblioteca (46325483, 125, 6A, Sprout, sin tocar).",
+  "Eterno -> Stella (Kolsch) de la v4 es el cierre real de Cattaneo: Sunsetstrip Dia 2 2025 (0.98) y 2026 (0.95-0.97), y en 2026 viene despues de Movin' Thru Your System (esta en la reserva). Stella es el ultimo tema de Cattaneo y Too High el ultimo de Marsh (0.98): la v4 tiene dos cierres en sus ultimos cuatro, con Jumbo y Your Love en el medio, sin evidencia de pros ahi (Jumbo: Rauschhaus abrio con el, 0.12; Your Love: ninguna pasada; los dos tienen pasadas solo de no pros o ninguna).",
+  "La entrada a Too High de los pros: Marsh en Loveland 2026 cierra HOSH - Midnight -> Ezequiel Arias & HANA - Go -> Marsh - Aloft -> Too High (Aloft solo lo detecta trackid, 2 min antes del final). Eze Arias b2b Marsh (Anjunadeep Open Air London 2026): Psychodelia -> Too High. Go (114323706, 124, 1A), Aloft (252909816, 126, 1A; E 0.6 en la biblioteca, parece el bug de energia) y Psychodelia (63212918, 125, 12A) estan en la biblioteca.",
+  "Songstar y Molicocha estan en el tercio alto de un after real: Marcelo Vasami b2b Nicolas Rada, Lemuria Boat Party 2026 (7.6 h), min 324-392 de 456: Girl on Fire (Dilby) -> Fortuna (HAFT Rmx) -> Road Brain -> Songstar -> Turned (Applescal) -> Delusional Wisp -> Moonrise (Rada) -> Molicocha -> Bluish (Andre Moret) -> Mutual Horizons (Rauschhaus Rmx) -> Life Is My Teacher (Simon Rmx).",
+  "Simulator Reset: Guy J b2b Guy Mantzur, Loveland 2026: Distant Memories (Guy Mantzur & Chicola Rmx, biblioteca 122576994, 7A como Simulator Reset) -> Simulator Reset -> Jamie Stevens & Meeting Molly - Illusionist (121 BPM). Una sola pasada.",
+  "Astronauts Nightmares (DJ Ruby): los pros lo ponen en el medio o arriba (Antrim 0.81 en un after de 5 h, D-Nox 0.66, Rada b2b Vasami 0.88 en Lemuria 2025, Eze Arias 0.42), salvo Rauschhaus que abrio con el (0.03). Eze Arias lo pasa despues de Luis Damora - Illuminate, que esta en la reserva. Es aprobado fijo en el #1: dato, no cambio.",
+  "State of Progression (0.47 de media, 7 pasadas) y Pantheon (Emi Galvan Rmx, 0.45, 5 pasadas: Emi, Sasha en un after, Kamilo en un after) estan donde los ponen los pros.",
+  "Sin ninguna pasada de pros en el corpus: Black Mirage, Pleyadian, Sizer, Azal, Olimpo (Berardi), Amnesia (Fuenka), Your Love; Aria (Gorkiz) una sola al 0.40 y Jumbo una al 0.12. Es 9 de 21 sin evidencia de uso arriba (puede ser cobertura: la escena BA esta poco en trackid y set79). Tocados: Sizer 6x (ultima hace 8 dias), Your Love 5x (5 dias), Aria 4x (8), Olimpo 4x (32), Amnesia 4x (27).",
+  "Reserva con evidencia de arriba: Movin' Thru Your System (6 pasadas en 12 meses: Cattaneo x3, D-Nox x2, Kamilo; pos media 0.78; es lo que Cattaneo pone antes de Eterno -> Stella), Coaster (Durante Rmx, D-Nox x2 al 0.62), Lose Your Mind (Cattaneo y Rauschhaus al 0.61). De arranque, no para el final: TPS - Control (Eze 0.04), Cosmic Dot (0.18-0.31), Beyond Perceptions (0.26), Raspberry Porridge (0.26)."
+ ],
+ "pases_alrededor": [
+  {
+   "pos_set": 1,
+   "tema": "Kamilo Sanclemente - Astronauts Nightmares (DJ Ruby Extended Remix)",
+   "content_id": "117129270",
+   "aprobado": true,
+   "n_pases": 7,
+   "pases": [
+    {
+     "dj": "D-Nox",
+     "clase": "referencia",
+     "set": "December 2025 D-Nox Dj Mix",
+     "fecha": "2025-12-16",
+     "fecha_es": "subida",
+     "tipo_set": "club",
+     "dur_h": 1.47,
+     "pos": 0.664,
+     "orden": "11/16",
+     "tramo": "alto_radio",
+     "version": "confirmada",
+     "antes": "Agustin Pietrocola - Damage",
+     "despues": "Cloaked - Corruscate (Extended Mix) (Extended Mix)",
+     "fuente": "trackid",
+     "url": "https://soundcloud.com/d-nox_official/december-2025-d-nox-dj-mix"
+    },
+    {
+     "dj": "Ezequiel Arias",
+     "clase": "referencia",
+     "set": "• Ezequiel Arias - Limbo #040 Live at Nom, Barcelona",
+     "fecha": "2025-10-18",
+     "fecha_es": "set",
+     "tipo_set": "club",
+     "dur_h": 2.99,
+     "pos": 0.421,
+     "orden": "15/38",
+     "tramo": "medio",
+     "version": "confirmada",
+     "antes": "Luis Damora - Illuminate",
+     "despues": "Federico Monachesi - Reperspective",
+     "fuente": "set79",
+     "url": "https://soundcloud.com/ezequiel_arias/ezequiel-arias-limbo-040-live-at-nom-barcelona"
+    },
+    {
+     "dj": "Antrim",
+     "clase": "vecindario",
+     "set": "ANTRIM - 5hs Set, Live at La Biblioteca x Somos Produce, Buenos Aires | 11.10.25.",
+     "fecha": "2025-10-11",
+     "fecha_es": "fecha del titulo",
+     "tipo_set": "late",
+     "dur_h": 4.97,
+     "pos": 0.815,
+     "orden": "41/43",
+     "tramo": "alto",
+     "version": "confirmada",
+     "antes": "Cendryma - Focus Bend (Tiefstone Remix)",
+     "despues": "Amtrac - Just (Patrice Baumel Extended Remix) (hueco de 7.4 min: puede faltar un tema no identificado)",
+     "fuente": "trackid",
+     "url": "https://www.youtube.com/watch?v=LYQc6deLUSI"
+    },
+    {
+     "dj": "Rauschhaus",
+     "clase": "referencia",
+     "set": "Rauschhaus | Mystic Creatures 2025 | Freaky Forest",
+     "fecha": "2025-09-10",
+     "fecha_es": "subida",
+     "tipo_set": "club",
+     "dur_h": 1.94,
+     "pos": 0.025,
+     "orden": "1/20",
+     "tramo": "bajo",
+     "version": "confirmada",
+     "antes": null,
+     "despues": "Maze 28 - Glacial",
+     "fuente": "trackid",
+     "url": "https://soundcloud.com/rauschhaus/rauschhaus-mystic-creatures-2025-freaky-forest"
+    },
+    {
+     "dj": "Nicolas Rada b2b Marcelo Vasami",
+     "clase": "referencia",
+     "set": "Marcelo Vasami B2B Nicolas Rada at Lemuria Boat Party 2025",
+     "fecha": "2025",
+     "fecha_es": "anio del titulo",
+     "tipo_set": "late",
+     "dur_h": 7.9,
+     "pos": 0.883,
+     "orden": "104/114",
+     "tramo": "alto",
+     "version": "confirmada",
+     "antes": "Suicide Sports Club - The Last Ghost in Town (Redanka remix)",
+     "despues": "Gehringer - Full Moon",
+     "fuente": "set79",
+     "url": "https://soundcloud.com/nicolasrada/marcelo-vasami-b2b-nicolas-lemuria2025"
+    },
+    {
+     "dj": "Kamilo Sanclemente",
+     "clase": "referencia",
+     "set": "Live From Balance Croatia 2025: Kamilo Sanclemente",
+     "fecha": "2025",
+     "fecha_es": "anio del titulo",
+     "tipo_set": "club",
+     "dur_h": 1.73,
+     "pos": 0.16,
+     "orden": "3/16",
+     "tramo": "bajo",
+     "version": "la fuente no dice la version",
+     "antes": "ID - ID",
+     "despues": "ID - ID",
+     "fuente": "set79",
+     "url": "https://soundcloud.com/balance-series/live-from-balance-croatia-2025-kamilo-sanclemente"
+    },
+    {
+     "dj": "Ruben Karapetyan",
+     "clase": "referencia",
+     "set": "Ruben Karapetyan live at ADE 2025  Amsterdam, Netherlands",
+     "fecha": "2025",
+     "fecha_es": "anio del titulo",
+     "tipo_set": "club",
+     "dur_h": 0.92,
+     "pos": 0.915,
+     "orden": "10/11",
+     "tramo": "alto_radio",
+     "version": "confirmada",
+     "antes": "Germán Guerrero & Byhon - Refraction (FSOE927)",
+     "despues": "Cloaked - Cascade (Extended Mix)",
+     "fuente": "set79",
+     "url": "https://soundcloud.com/ruben-karapetyan/ruben-karapetyan-live-at-ade"
+    }
+   ]
+  },
+  {
+   "pos_set": 2,
+   "tema": "Julian Nates - Simulator Reset (Original Mix)",
+   "content_id": "206315618",
+   "aprobado": true,
+   "n_pases": 1,
+   "pases": [
+    {
+     "dj": "Guy J b2b Guy Mantzur",
+     "clase": "referencia",
+     "set": "GUY J B2B GUY MANTZUR | LOVELAND FESTIVAL 2026",
+     "fecha": "2026-11-06",
+     "fecha_es": "subida",
+     "tipo_set": "club",
+     "dur_h": 1.9,
+     "pos": 0.734,
+     "orden": "10/13",
+     "tramo": "alto",
+     "version": "confirmada",
+     "antes": "Hernan Cattaneo, Hicky & Kalo, Guy Mantzur, Chicola - Distant Memories (Guy Mantzur & Chicola Remix)",
+     "despues": "Jamie Stevens, Meeting Molly - Illusionist",
+     "fuente": "trackid",
+     "url": "https://www.youtube.com/watch?v=dbgDKXuiIj0"
+    }
+   ]
+  },
+  {
+   "pos_set": 3,
+   "tema": "Melodiam (AR) - Molicocha (Extended Mix)",
+   "content_id": "263165508",
+   "aprobado": true,
+   "n_pases": 5,
+   "pases": [
+    {
+     "dj": "Nicolas Rada b2b Marcelo Vasami",
+     "clase": "referencia",
+     "set": "Marcelo Vasami B2B Nicolas Rada at Lemuria Boat Party 2026",
+     "fecha": "2026-10-29",
+     "fecha_es": "subida",
+     "tipo_set": "late",
+     "dur_h": 7.63,
+     "pos": 0.821,
+     "orden": "62/73",
+     "tramo": "alto",
+     "version": "confirmada",
+     "antes": "Nicolas Rada - Moonrise (hueco de 4.6 min: puede faltar un tema no identificado)",
+     "despues": "Andre Moret - Bluish (Extended Mix)",
+     "fuente": "trackid",
+     "url": "https://soundcloud.com/nicolasrada/marcelo-vasami-b2b-nicolas-rada-lemuria2026"
+    },
+    {
+     "dj": "Juan Pablo Torrez",
+     "clase": "vecindario",
+     "set": "Clubsonica Radio 074 - Juan Pablo Torrez & guest Melodiam (AR)",
+     "fecha": "2026-09-30",
+     "fecha_es": "subida",
+     "tipo_set": "radio",
+     "dur_h": 1.98,
+     "pos": 0.835,
+     "orden": "20/20",
+     "tramo": "alto_radio",
+     "version": "confirmada",
+     "antes": "Matt Oliver - Got to Have Your Lover",
+     "despues": null,
+     "fuente": "trackid",
+     "url": "https://soundcloud.com/juanpablotorrez/clubsonica-radio-074-juan-pablo-torrez-guest-melodiam-ar"
+    },
+    {
+     "dj": "Dmitry Molosh",
+     "clase": "vecindario",
+     "set": "Dmitry Molosh: Live from Balance Croatia 2026",
+     "fecha": "2026-08-27",
+     "fecha_es": "subida",
+     "tipo_set": "club",
+     "dur_h": 1.99,
+     "pos": 0.409,
+     "orden": "10/24",
+     "tramo": "medio",
+     "version": "confirmada",
+     "antes": "Dmitry Molosh - Dilemma",
+     "despues": "Agustin Pietrocola - Dissonant",
+     "fuente": "trackid",
+     "url": "https://soundcloud.com/balance-series/dmitry-molosh-live-from-balance-croatia"
+    },
+    {
+     "dj": "John Digweed",
+     "clase": "vecindario",
+     "set": "John Digweed - Transitiosn 1133",
+     "fecha": "2026-05-19",
+     "fecha_es": "subida",
+     "tipo_set": "club",
+     "dur_h": 1.0,
+     "pos": 0.526,
+     "orden": "4/8",
+     "tramo": "medio",
+     "version": "confirmada",
+     "antes": "Tristan Case - Aurora's Story (Barry Jamieson's Trashed Remix)",
+     "despues": "Mateo Balsa - Sunday Evening",
+     "fuente": "trackid",
+     "url": "https://soundcloud.com/john-digweed/john-digweed-transitiosn-1133"
+    },
+    {
+     "dj": "Mariano Mellino",
+     "clase": "vecindario",
+     "set": "Mariano Mellino - AUDIOHOLICS | MARIANO MELLINO @ ROSARIO, ARGENTINA 2026.",
+     "fecha": "2026",
+     "fecha_es": "anio del titulo",
+     "tipo_set": "club",
+     "dur_h": null,
+     "pos": 0.63,
+     "orden": "32/50",
+     "tramo": "medio",
+     "version": "confirmada",
+     "antes": "Martin Andrade, Yamil Soggetti - ID",
+     "despues": "Hot Tuneik, Amber Long - Peace Within",
+     "fuente": "setlists",
+     "url": "https://youtu.be/sZQZOdQkHWY"
+    }
+   ]
+  },
+  {
+   "pos_set": 4,
+   "tema": "Jamie Stevens - Tidings (Nick Warren & Nicolas Rada Remix)",
+   "content_id": "109086252",
+   "aprobado": false,
+   "n_pases": 4,
+   "pases": [
+    {
+     "dj": "D-Nox",
+     "clase": "referencia",
+     "set": "D-Nox Dj Mix October 2025",
+     "fecha": "2025-10-14",
+     "fecha_es": "subida",
+     "tipo_set": "club",
+     "dur_h": 1.41,
+     "pos": 0.19,
+     "orden": "3/11",
+     "tramo": "bajo",
+     "version": "la fuente no dice la version",
+     "antes": "Patch Park - Hips and Dips (Zankee Gulati Remix)",
+     "despues": "Island Hill, Panthera Krause - Landslide (Braxton Remix)",
+     "fuente": "trackid",
+     "url": "https://soundcloud.com/d-nox_official/d-nox-dj-mix-october-2025"
+    },
+    {
+     "dj": "Nicolas Rada",
+     "clase": "referencia",
+     "set": "Nicolas Rada: Live from Balance Croatia 2025",
+     "fecha": "2025-09-09",
+     "fecha_es": "subida",
+     "tipo_set": "club",
+     "dur_h": 2.08,
+     "pos": 0.24,
+     "orden": "6/24",
+     "tramo": "bajo",
+     "version": "la fuente no dice la version",
+     "antes": "Robert Babicz - Chill Grinder (hueco de 4.5 min: puede faltar un tema no identificado)",
+     "despues": "Gai Barone - Fractals (Haft Extended Remix) (Haft Extended Remix)",
+     "fuente": "trackid",
+     "url": "https://soundcloud.com/balance-series/nicolas-rada-live-from-balance-croatia-2025"
+    },
+    {
+     "dj": "Gorkiz",
+     "clase": "referencia",
+     "set": "#338 Gorkiz",
+     "fecha": "2025-09-07",
+     "fecha_es": "subida",
+     "tipo_set": "club",
+     "dur_h": 1.02,
+     "pos": 0.661,
+     "orden": "8/11",
+     "tramo": "alto_radio",
+     "version": "la fuente no dice la version",
+     "antes": "John Creamer & Stephane K. Feat. Nkemdi - I Wish You Were Here (Prosis Remix)",
+     "despues": "Sandra Collins, Micke - Thirteen (Quivver Remix)",
+     "fuente": "trackid",
+     "url": "https://soundcloud.com/musicuneednetwork/338-gorkiz"
+    },
+    {
+     "dj": "D-Nox",
+     "clase": "referencia",
+     "set": "D-Nox Progressive House Extended Set Underhertz (General Roca, Argentina)",
+     "fecha": null,
+     "fecha_es": "desconocida",
+     "tipo_set": "late",
+     "dur_h": 3.45,
+     "pos": 0.223,
+     "orden": "10/38",
+     "tramo": "medio",
+     "version": "confirmada",
+     "antes": "Golan Zocher - Frequencies",
+     "despues": "Island Hill & Panthera Krause - Landslide (Braxton Remix)",
+     "fuente": "set79",
+     "url": "https://soundcloud.com/d-nox_official/d-nox-progressive-house-extended-set-underhertz-general-roca-argentina"
+    }
+   ]
+  },
+  {
+   "pos_set": 5,
+   "tema": "84 Avenue, Jou Nielsen, Paul Ikky - Black Mirage (Durante Extended Remix)",
+   "content_id": "92905250",
+   "aprobado": false,
+   "n_pases": 0,
+   "pases": []
+  },
+  {
+   "pos_set": 6,
+   "tema": "D-Nox, Andre Moret - Shine (Extended Mix)",
+   "content_id": "112900288",
+   "aprobado": true,
+   "n_pases": 1,
+   "pases": [
+    {
+     "dj": "D-Nox",
+     "clase": "referencia",
+     "set": "D-Nox: Live From Balance Croatia 2025",
+     "fecha": "2025",
+     "fecha_es": "anio del titulo",
+     "tipo_set": "club",
+     "dur_h": 2.08,
+     "pos": 0.619,
+     "orden": "15/27",
+     "tramo": "medio",
+     "version": "confirmada",
+     "antes": "RÜFÜS DU SOL - Music is Better (Mixed)",
+     "despues": "Ramiro Alvarez, Luciano Capomassi & Andre Moret - Obsidian (feat. Lucio Mancilla) [Andre Moret Remix]",
+     "fuente": "set79",
+     "url": "https://soundcloud.com/balance-series/d-nox-live-from-balance-croatia-2025"
+    }
+   ]
+  },
+  {
+   "pos_set": 7,
+   "tema": "Golan Zocher, Ojeni, NETAAA - Magma (COQUEIT Extended Mix)",
+   "content_id": "200451700",
+   "aprobado": true,
+   "n_pases": 3,
+   "pases": [
+    {
+     "dj": "Emi Galvan",
+     "clase": "referencia",
+     "set": "Emi Galvan - Progressive House Dj Set - Palacio Alsina, Cordoba",
+     "fecha": "2026-11-10",
+     "fecha_es": "subida",
+     "tipo_set": "club",
+     "dur_h": 1.95,
+     "pos": 0.877,
+     "orden": "20/21",
+     "tramo": "alto",
+     "version": "confirmada",
+     "antes": "Nick Warren - Only I Know What You Said (Emi Galvan Remix)",
+     "despues": "Emi Galvan - Supernova",
+     "fuente": "trackid",
+     "url": "https://www.youtube.com/watch?v=Qo0REjle2Cw"
+    },
+    {
+     "dj": "Hernan Cattaneo",
+     "clase": "referencia",
+     "set": "HERNAN CATTANEO B2B EDU IMBERNON 17.10.2026 @ Fayer, Marina Beach Club Valencia",
+     "fecha": "2026-10-17",
+     "fecha_es": "set",
+     "tipo_set": "late",
+     "dur_h": 6.17,
+     "pos": 0.448,
+     "orden": "23/46",
+     "tramo": "alto",
+     "version": "confirmada",
+     "antes": "Simon Vuarambon - Grey Area (hueco de 11.9 min: puede faltar un tema no identificado)",
+     "despues": "D-Nox - Open Your Eyes (Extended Mix)",
+     "fuente": "trackid",
+     "url": "https://www.youtube.com/watch?v=lxSH3UmPnIA"
+    },
+    {
+     "dj": "Juan Pablo Torrez",
+     "clase": "vecindario",
+     "set": "Clubsonica Radio 074 - Juan Pablo Torrez & guest Melodiam (AR)",
+     "fecha": "2026-09-30",
+     "fecha_es": "subida",
+     "tipo_set": "radio",
+     "dur_h": 1.98,
+     "pos": 0.448,
+     "orden": "11/20",
+     "tramo": "medio",
+     "version": "confirmada",
+     "antes": "Naarly - looking for you (Hernan Cattaneo & Kevin Di Serna Remix)",
+     "despues": "Parallel Voices - On My Own",
+     "fuente": "trackid",
+     "url": "https://soundcloud.com/juanpablotorrez/clubsonica-radio-074-juan-pablo-torrez-guest-melodiam-ar"
+    }
+   ]
+  },
+  {
+   "pos_set": 8,
+   "tema": "Facundo Sval, Dion Paola (AUS) - Pleyadian (Original Mix)",
+   "content_id": "105773649",
+   "aprobado": false,
+   "n_pases": 0,
+   "pases": []
+  },
+  {
+   "pos_set": 9,
+   "tema": "Mercurio, Sasha - Songstar (Original Mix)",
+   "content_id": "13259915",
+   "aprobado": true,
+   "n_pases": 2,
+   "pases": [
+    {
+     "dj": "Nicolas Rada b2b Marcelo Vasami",
+     "clase": "referencia",
+     "set": "Marcelo Vasami B2B Nicolas Rada at Lemuria Boat Party 2026",
+     "fecha": "2026-10-29",
+     "fecha_es": "subida",
+     "tipo_set": "late",
+     "dur_h": 7.63,
+     "pos": 0.753,
+     "orden": "57/73",
+     "tramo": "alto",
+     "version": "confirmada",
+     "antes": "Hector Cortes - Road Brain (hueco de 4.0 min: puede faltar un tema no identificado)",
+     "despues": "Applescal - Turned",
+     "fuente": "trackid",
+     "url": "https://soundcloud.com/nicolasrada/marcelo-vasami-b2b-nicolas-rada-lemuria2026"
+    },
+    {
+     "dj": "Hernan Cattaneo",
+     "clase": "referencia",
+     "set": "HERNAN CATTANEO B2B EDU IMBERNON 17.10.2026 @ Fayer, Marina Beach Club Valencia",
+     "fecha": "2026-10-17",
+     "fecha_es": "set",
+     "tipo_set": "late",
+     "dur_h": 6.3,
+     "pos": 0.487,
+     "orden": "46/80",
+     "tramo": "alto",
+     "version": "confirmada",
+     "antes": "D'nox & Elan Myles - Open Your Eyes",
+     "despues": "ID - ID",
+     "fuente": "set79",
+     "url": "https://soundcloud.com/imbernonmusic/hernan-cattaneo-b2b-edu-1"
+    }
+   ]
+  },
+  {
+   "pos_set": 10,
+   "tema": "Agustin Pietrocola - Sizer (Original Mix)",
+   "content_id": "74740589",
+   "aprobado": false,
+   "n_pases": 0,
+   "pases": []
+  },
+  {
+   "pos_set": 11,
+   "tema": "Ruben Karapetyan - State of Progression (Dilby Extended Remix)",
+   "content_id": "140508748",
+   "aprobado": true,
+   "n_pases": 7,
+   "pases": [
+    {
+     "dj": "Hernan Cattaneo",
+     "clase": "referencia",
+     "set": "HERNAN CATTANEO B2B EDU IMBERNON 17.10.2026 @ Fayer, Marina Beach Club Valencia",
+     "fecha": "2026-10-17",
+     "fecha_es": "set",
+     "tipo_set": "late",
+     "dur_h": 6.3,
+     "pos": 0.246,
+     "orden": "21/80",
+     "tramo": "medio",
+     "version": "confirmada",
+     "antes": "Chris Fortier & Neil Kolo - All I Got (Chris Fortier 20yr Dub)",
+     "despues": "Chris Fortier & Neil Kolo - All I Got (Chris Fortier 20yr Dub)",
+     "fuente": "set79",
+     "url": "https://soundcloud.com/imbernonmusic/hernan-cattaneo-b2b-edu-1"
+    },
+    {
+     "dj": "Dilby",
+     "clase": "vecindario",
+     "set": "Dilby Live from Kater, Berlin - Something For The WKND 008",
+     "fecha": "2026-09-28",
+     "fecha_es": "subida",
+     "tipo_set": "club",
+     "dur_h": 2.99,
+     "pos": 0.153,
+     "orden": "12/45",
+     "tramo": "bajo",
+     "version": "confirmada",
+     "antes": "Dilby - My Soul (Extended Mix)",
+     "despues": "Mōiqe - Untamed (Extended Mix)",
+     "fuente": "trackid",
+     "url": "https://soundcloud.com/dilbydj/dilby-live-from-kater-berlin"
+    },
+    {
+     "dj": "Hernan Cattaneo",
+     "clase": "referencia",
+     "set": "HERNAN CATTANEO x DISTRIKT SOUTH | Copenhagen 2026",
+     "fecha": "2026-08-28",
+     "fecha_es": "subida",
+     "tipo_set": "club",
+     "dur_h": 1.24,
+     "pos": 0.009,
+     "orden": "1/10",
+     "tramo": "bajo",
+     "version": "confirmada",
+     "antes": null,
+     "despues": "Niko Garcia - The Charm (J.FIZ Remix)",
+     "fuente": "trackid",
+     "url": "https://www.youtube.com/watch?v=oJHofXU77oY"
+    },
+    {
+     "dj": "Hernan Cattaneo",
+     "clase": "referencia",
+     "set": "Hernan Cattaneo Live Set C.R.A.F.T. Boat Party Ibiza Global Radio - 04.08.2026",
+     "fecha": "2026-08-04",
+     "fecha_es": "set",
+     "tipo_set": "radio",
+     "dur_h": 2.98,
+     "pos": 0.841,
+     "orden": "15/16",
+     "tramo": "alto_radio",
+     "version": "confirmada",
+     "antes": "Fabri Lopez - Dubbel (Forerunners Remix)",
+     "despues": "Alexis Taylor - Time (feat. Pat Alvarez & The Blessed Madonna) (Sasha Dub) (hueco de 12.8 min: puede faltar un tema no identificado)",
+     "fuente": "trackid",
+     "url": "https://www.youtube.com/watch?v=fSka0IQAcdY"
+    },
+    {
+     "dj": "Dilby",
+     "clase": "vecindario",
+     "set": "MIXOLOGIC 013 - Dilby",
+     "fecha": "2026-07-10",
+     "fecha_es": "subida",
+     "tipo_set": "club",
+     "dur_h": 1.02,
+     "pos": 0.312,
+     "orden": "6/13",
+     "tramo": "medio",
+     "version": "confirmada",
+     "antes": "Doozie - A New Day (Extended Mix)",
+     "despues": "Dilby & Julian Millan - Full Hearts & Empty Pockets (Original Mix)",
+     "fuente": "trackid",
+     "url": "https://soundcloud.com/sudbeat/mixologic-013-dilby"
+    },
+    {
+     "dj": "Kamilo Sanclemente",
+     "clase": "referencia",
+     "set": "Kamilo Sanclemente at Skyline Glasgow 28 07 25",
+     "fecha": "2025-08-15",
+     "fecha_es": "subida",
+     "tipo_set": "late",
+     "dur_h": 4.86,
+     "pos": 0.506,
+     "orden": "21/43",
+     "tramo": "alto",
+     "version": "la fuente no dice la version",
+     "antes": "Guy Mantzur, Khen - Nothing Lasts",
+     "despues": "The Chemical Brothers - Escape Velocity (hueco de 8.9 min: puede faltar un tema no identificado)",
+     "fuente": "trackid",
+     "url": "https://soundcloud.com/kamilosanclemente/kamilo-sanclemente-at-skyline-glasgow-28-07-25"
+    },
+    {
+     "dj": "Kamilo Sanclemente",
+     "clase": "referencia",
+     "set": "Live From Balance Croatia 2025: Kamilo Sanclemente",
+     "fecha": "2025",
+     "fecha_es": "anio del titulo",
+     "tipo_set": "club",
+     "dur_h": 1.73,
+     "pos": 0.763,
+     "orden": "13/16",
+     "tramo": "alto",
+     "version": "la fuente no dice la version",
+     "antes": "Kamilo Sanclemente, Ernesto Romeo & Nattier - Eclareon (hueco de 6.0 min: puede faltar un tema no identificado)",
+     "despues": "ID - ID",
+     "fuente": "set79",
+     "url": "https://soundcloud.com/balance-series/live-from-balance-croatia-2025-kamilo-sanclemente"
+    }
+   ]
+  },
+  {
+   "pos_set": 12,
+   "tema": "Ruben Karapetyan - Pantheon (Emi Galvan Remix)",
+   "content_id": "39943002",
+   "aprobado": false,
+   "n_pases": 5,
+   "pases": [
+    {
+     "dj": "Emi Galvan",
+     "clase": "referencia",
+     "set": "Emi Galvan - Progressive House Dj Set - Palacio Alsina, Cordoba",
+     "fecha": "2026-11-10",
+     "fecha_es": "subida",
+     "tipo_set": "club",
+     "dur_h": 1.95,
+     "pos": 0.072,
+     "orden": "5/21",
+     "tramo": "bajo",
+     "version": "confirmada",
+     "antes": "Emi Galvan - Mily",
+     "despues": "Emi Galvan - I Wish",
+     "fuente": "trackid",
+     "url": "https://www.youtube.com/watch?v=Qo0REjle2Cw"
+    },
+    {
+     "dj": "Sasha",
+     "clase": "vecindario",
+     "set": "Live from Sasha Cathedral After Party, Sheffield (Oct 2026)",
+     "fecha": "2026-10-14",
+     "fecha_es": "subida",
+     "tipo_set": "late",
+     "dur_h": 1.55,
+     "pos": 0.47,
+     "orden": "9/12",
+     "tramo": "alto",
+     "version": "confirmada",
+     "antes": "Lloyd Barwood - Echoes Through You (Extended)",
+     "despues": "Boxer - Ease Yourself Back into Consciousness (hueco de 13.7 min: puede faltar un tema no identificado)",
+     "fuente": "trackid",
+     "url": "https://soundcloud.com/lloyd-barwood/live-from-sasha-cathedral"
+    },
+    {
+     "dj": "Kamilo Sanclemente",
+     "clase": "referencia",
+     "set": "Kamilo Sanclemente @ The Bow 2026",
+     "fecha": "2026-08-05",
+     "fecha_es": "subida",
+     "tipo_set": "late",
+     "dur_h": 4.51,
+     "pos": 0.492,
+     "orden": "10/28",
+     "tramo": "alto",
+     "version": "confirmada",
+     "antes": "Dilby - Trippin' (Extended Mix) (hueco de 5.7 min: puede faltar un tema no identificado)",
+     "despues": "Kamilo Sanclemente - Tribe",
+     "fuente": "trackid",
+     "url": "https://www.youtube.com/watch?v=eEdcyKwMCaI"
+    },
+    {
+     "dj": "Emi Galvan",
+     "clase": "referencia",
+     "set": "Balance Croatia 012: Emi Galvan",
+     "fecha": "2026-02-24",
+     "fecha_es": "subida",
+     "tipo_set": "club",
+     "dur_h": 1.06,
+     "pos": 0.341,
+     "orden": "7/13",
+     "tramo": "medio",
+     "version": "confirmada",
+     "antes": "Jerpa - What Can Young People Do (Matthew Sona Remix)",
+     "despues": "Tali Muss - Deep Down The Sun",
+     "fuente": "trackid",
+     "url": "https://soundcloud.com/balance-series/balance-croatia-012-emi-galvan"
+    },
+    {
+     "dj": "Emi Galvan",
+     "clase": "referencia",
+     "set": "Emi Galvan - Emi Galvan - Live at The Oasis Buenos Aires 27.12.2025 [Electronic Mus",
+     "fecha": "2025-12-27",
+     "fecha_es": "fecha del titulo",
+     "tipo_set": "club",
+     "dur_h": null,
+     "pos": 0.875,
+     "orden": "32/36",
+     "tramo": "alto",
+     "version": "confirmada",
+     "antes": "Damien N-Drix - Primah (Unreleased Remix)",
+     "despues": "Slavak - My Own Vision (Cosmonaut Remix)",
+     "fuente": "setlists",
+     "url": "https://youtu.be/CFjtbVPzu8o"
+    }
+   ]
+  },
+  {
+   "pos_set": 13,
+   "tema": "Tali Muss - Azal (Original Mix)",
+   "content_id": "100584240",
+   "aprobado": false,
+   "n_pases": 0,
+   "pases": []
+  },
+  {
+   "pos_set": 14,
+   "tema": "Tom Pavicich - Olimpo (Ignacio Berardi Remix)",
+   "content_id": "34012266",
+   "aprobado": false,
+   "n_pases": 0,
+   "pases": []
+  },
+  {
+   "pos_set": 15,
+   "tema": "Rockka - Amnesia (Fuenka Remix)",
+   "content_id": "216766461",
+   "aprobado": false,
+   "n_pases": 0,
+   "pases": []
+  },
+  {
+   "pos_set": 16,
+   "tema": "Andre Moret - Aria (Gorkiz Remix)",
+   "content_id": "225441549",
+   "aprobado": false,
+   "n_pases": 1,
+   "pases": [
+    {
+     "dj": "Gorkiz",
+     "clase": "referencia",
+     "set": "Gorkiz - @G.E 100 Extended Set 4H",
+     "fecha": null,
+     "fecha_es": "desconocida",
+     "tipo_set": "late",
+     "dur_h": 4.01,
+     "pos": 0.397,
+     "orden": "15/48",
+     "tramo": "alto",
+     "version": "confirmada",
+     "antes": "ID - ID (hueco de 12.0 min: puede faltar un tema no identificado)",
+     "despues": "Gorkiz & Tiefstone - Memorys (Radio Edit)",
+     "fuente": "set79",
+     "url": "https://soundcloud.com/gorkizmusic/gorkiz-g-e-100-extended-set-4h"
+    }
+   ]
+  },
+  {
+   "pos_set": 17,
+   "tema": "Ezequiel Arias - Eterno (Extended Mix)",
+   "content_id": "266443766",
+   "aprobado": false,
+   "n_pases": 4,
+   "pases": [
+    {
+     "dj": "Ezequiel Arias",
+     "clase": "referencia",
+     "set": "Ezequiel Arias - Metropolitano Rosario",
+     "fecha": "2026-06-27",
+     "fecha_es": "set",
+     "tipo_set": "club",
+     "dur_h": null,
+     "pos": 0.544,
+     "orden": "19/34",
+     "tramo": "medio",
+     "version": "confirmada",
+     "antes": "Guy J - Nirvana (Dub)",
+     "despues": "Ezequiel Arias - Go",
+     "fuente": "setlists",
+     "url": "https://www.youtube.com/watch?v=RxZQ9XOvSh8"
+    },
+    {
+     "dj": "Hernan Cattaneo",
+     "clase": "referencia",
+     "set": "Hernán Cattaneo SUNSETSTRIP Day 2 | 12/4-2026 | Buenos Aires | Tracklist",
+     "fecha": "2026-04-12",
+     "fecha_es": "fecha del titulo",
+     "tipo_set": "late",
+     "dur_h": 7.52,
+     "pos": 0.951,
+     "orden": "45/48",
+     "tramo": "alto",
+     "version": "confirmada",
+     "antes": "Jark Prongo - Movin' Thru Your System (Extended Mix) (hueco de 5.5 min: puede faltar un tema no identificado)",
+     "despues": "Jam & Spoon - Stella (Kölsch Remix Long)",
+     "fuente": "trackid",
+     "url": "https://www.youtube.com/watch?v=LftcHtL49w0"
+    },
+    {
+     "dj": "Ezequiel Arias",
+     "clase": "referencia",
+     "set": "Ezequiel Arias | Live at Metropolitano, Rosario (Argentina)",
+     "fecha": "2025-06-21",
+     "fecha_es": "subida",
+     "tipo_set": "club",
+     "dur_h": null,
+     "pos": 0.726,
+     "orden": "23/31",
+     "tramo": "alto",
+     "version": "confirmada",
+     "antes": "Ezequiel Arias - Delirio",
+     "despues": "Sasha - Bring On The Night-Time (Ezequiel Arias Edit)",
+     "fuente": "setlists",
+     "url": "https://www.youtube.com/watch?v=-engjCFawKQ"
+    },
+    {
+     "dj": "Hernan Cattaneo",
+     "clase": "referencia",
+     "set": "Hernán Cattaneo - Sunsetstrip 2025 - Dia 2 - Buenos Aires",
+     "fecha": "2025-05-02",
+     "fecha_es": "set",
+     "tipo_set": "late",
+     "dur_h": null,
+     "pos": 0.97,
+     "orden": "80/82",
+     "tramo": "alto",
+     "version": "confirmada",
+     "antes": "Sumo - Mejor No Hablar De Ciertas Cosas (Santi Lecot Edit)",
+     "despues": "Jam & Spoon - Stella (Kölsch Remix)",
+     "fuente": "setlists",
+     "url": "https://www.youtube.com/watch?v=LftcHtL49w0"
+    }
+   ]
+  },
+  {
+   "pos_set": 18,
+   "tema": "Jam & Spoon - Stella (Kolsch Remix Long)",
+   "content_id": "20081807",
+   "aprobado": false,
+   "n_pases": 2,
+   "pases": [
+    {
+     "dj": "Hernan Cattaneo",
+     "clase": "referencia",
+     "set": "Hernán Cattaneo SUNSETSTRIP Day 2 | 12/4-2026 | Buenos Aires | Tracklist",
+     "fecha": "2026-04-12",
+     "fecha_es": "fecha del titulo",
+     "tipo_set": "late",
+     "dur_h": 7.52,
+     "pos": 0.965,
+     "orden": "46/48",
+     "tramo": "alto",
+     "version": "confirmada",
+     "antes": "Ezequiel Arias - Eterno (Extended Mix)",
+     "despues": "Rogue Audio - Notes to a Future Self (Cass Is Broken Remix)",
+     "fuente": "trackid",
+     "url": "https://www.youtube.com/watch?v=LftcHtL49w0"
+    },
+    {
+     "dj": "Hernan Cattaneo",
+     "clase": "referencia",
+     "set": "Hernán Cattaneo - Sunsetstrip 2025 - Dia 2 - Buenos Aires",
+     "fecha": "2025-05-02",
+     "fecha_es": "set",
+     "tipo_set": "late",
+     "dur_h": null,
+     "pos": 0.982,
+     "orden": "81/82",
+     "tramo": "alto",
+     "version": "confirmada",
+     "antes": "Ezequiel Arias - Eterno",
+     "despues": "Rogue Audio & Ruby Rose - Notes To A Future Self (Cass Is Broken Remix)",
+     "fuente": "setlists",
+     "url": "https://www.youtube.com/watch?v=LftcHtL49w0"
+    }
+   ]
+  },
+  {
+   "pos_set": 19,
+   "tema": "Paul Thomas - Jumbo (Jamie Stevens Remix)",
+   "content_id": "83535228",
+   "aprobado": false,
+   "n_pases": 2,
+   "pases": [
+    {
+     "dj": "Rauschhaus",
+     "clase": "referencia",
+     "set": "Rauschhaus @ Utopia / 3000° Festival / 2026",
+     "fecha": "2026-08-10",
+     "fecha_es": "subida",
+     "tipo_set": "club",
+     "dur_h": 1.98,
+     "pos": 0.125,
+     "orden": "3/18",
+     "tramo": "bajo",
+     "version": "confirmada",
+     "antes": "Leonardo Britto - Quantum",
+     "despues": "Makebo - Storm (hueco de 5.5 min: puede faltar un tema no identificado)",
+     "fuente": "trackid",
+     "url": "https://soundcloud.com/rauschhaus/rauschhaus-utopia-3000"
+    },
+    {
+     "dj": "Kasey Taylor b2b Gai Barone",
+     "clase": "vecindario",
+     "set": "Balance Craotia 018: Kasey Taylor & Gai Barone",
+     "fecha": "2026-04-21",
+     "fecha_es": "subida",
+     "tipo_set": "club",
+     "dur_h": 3.29,
+     "pos": 0.604,
+     "orden": "14/24",
+     "tramo": "medio",
+     "version": "confirmada",
+     "antes": "Gai Barone - All About Her (Danny Bonnici Remix)",
+     "despues": "Kasey Taylor - Hocu Pocu (hueco de 10.6 min: puede faltar un tema no identificado)",
+     "fuente": "trackid",
+     "url": "https://soundcloud.com/balance-series/balance-croatia-kasey-gai"
+    }
+   ]
+  },
+  {
+   "pos_set": 20,
+   "tema": "D-Nox - Your Love (Extended Mix)",
+   "content_id": "208007595",
+   "aprobado": false,
+   "n_pases": 0,
+   "pases": []
+  },
+  {
+   "pos_set": 21,
+   "tema": "Marsh - Too High (Extended Mix)",
+   "content_id": "42183128",
+   "aprobado": true,
+   "n_pases": 3,
+   "pases": [
+    {
+     "dj": "Ezequiel Arias b2b Marsh",
+     "clase": "referencia",
+     "set": "Ezequiel Arias b2b Marsh | Anjunadeep Open Air: London 2026",
+     "fecha": "2026-10-07",
+     "fecha_es": "subida",
+     "tipo_set": "club",
+     "dur_h": 1.3,
+     "pos": 0.877,
+     "orden": "6/7",
+     "tramo": "alto_radio",
+     "version": "confirmada",
+     "antes": "Ezequiel Arias - Psychodelia (Extended Mix)",
+     "despues": null,
+     "fuente": "trackid",
+     "url": "https://soundcloud.com/anjunadeep/ezeb2bmarsh"
+    },
+    {
+     "dj": "Marsh",
+     "clase": "referencia",
+     "set": "MARSH - Loveland Festival 2026 (08-08-2026)",
+     "fecha": "2026-08-08",
+     "fecha_es": "set",
+     "tipo_set": "club",
+     "dur_h": 1.9,
+     "pos": 0.985,
+     "orden": "30/30",
+     "tramo": "alto",
+     "version": "confirmada",
+     "antes": "Ezequiel Arias - Go (feat. HANA) [Extended Mix]",
+     "despues": null,
+     "fuente": "set79",
+     "url": "https://soundcloud.com/user-945604548/marsh-loveland-festival-2026"
+    },
+    {
+     "dj": "Marsh",
+     "clase": "referencia",
+     "set": "Marsh DJ Set - Live From Visegrád Castle, Hungary",
+     "fecha": null,
+     "fecha_es": "desconocida",
+     "tipo_set": "club",
+     "dur_h": 1.92,
+     "pos": 0.976,
+     "orden": "24/24",
+     "tramo": "alto",
+     "version": "confirmada",
+     "antes": "Marsh - Aloft",
+     "despues": null,
+     "fuente": "set79",
+     "url": "https://soundcloud.com/markq/marsh-hungary-dj-set"
+    }
+   ]
+  }
+ ],
+ "pases_entre_temas_del_set_y_la_reserva": [
+  {
+   "primero": "Luis Damora - Illuminate",
+   "despues": "Kamilo Sanclemente - Astronauts Nightmares (DJ Ruby Extended Remix)",
+   "dj": "Ezequiel Arias",
+   "set": "• Ezequiel Arias - Limbo #040 Live at Nom, Barcelona",
+   "fecha": "2025-10-18",
+   "pos": 0.421,
+   "hueco_min": 1.2
+  },
+  {
+   "primero": "84 Avenue, Jou Nielsen, Paul Ikky - Black Mirage (Durante Extended Remix)",
+   "despues": "Marsh - Too High (Extended Mix)",
+   "dj": "(no pro)",
+   "set": "Michon Presents: Feelings Field Radio Show #084 (DI.FM)",
+   "fecha": "2026-10-05",
+   "pos": 0.203,
+   "hueco_min": 0.0
+  },
+  {
+   "primero": "Paul Thomas - Jumbo (Jamie Stevens Remix)",
+   "despues": "Mercurio, Sasha - Songstar (Original Mix)",
+   "dj": "(no pro)",
+   "set": "Budakid @ Into the Woods ADE Festival 2026",
+   "fecha": "2026-11-12",
+   "pos": 0.917,
+   "hueco_min": 0.1
+  },
+  {
+   "primero": "Jark Prongo - Movin' Thru Your System (Extended Mix)",
+   "despues": "Ezequiel Arias - Eterno (Extended Mix)",
+   "dj": "Hernan Cattaneo",
+   "set": "Hernán Cattaneo SUNSETSTRIP Day 2 | 12/4-2026 | Buenos Aires | Tracklist",
+   "fecha": "2026-04-12",
+   "pos": 0.951,
+   "hueco_min": 5.5
+  },
+  {
+   "primero": "Ezequiel Arias - Eterno (Extended Mix)",
+   "despues": "Jam & Spoon - Stella (Kölsch Remix Long)",
+   "dj": "Hernan Cattaneo",
+   "set": "Hernán Cattaneo SUNSETSTRIP Day 2 | 12/4-2026 | Buenos Aires | Tracklist",
+   "fecha": "2026-04-12",
+   "pos": 0.951,
+   "hueco_min": 0.0
+  },
+  {
+   "primero": "Ezequiel Arias - Eterno",
+   "despues": "Jam & Spoon - Stella (Kolsch Remix Long)",
+   "dj": "Hernan Cattaneo",
+   "set": "Hernán Cattaneo - Sunsetstrip 2025 - Dia 2 - Buenos Aires",
+   "fecha": "2025-05-02",
+   "pos": 0.982,
+   "hueco_min": null
+  },
+  {
+   "primero": "Guy J - No Drama (Original Mix)",
+   "despues": "Anonimat, Ilias Katelanos, Plecta - Coaster (Durante Remix)",
+   "dj": "(no pro)",
+   "set": "DAYS like NIGHTS 425 - El Ático, Mendoza, Argentina",
+   "fecha": "2026-01-05",
+   "pos": 0.919,
+   "hueco_min": 1.4
+  }
+ ],
+ "evidencia_por_tema": [
+  {
+   "grupo": "set",
+   "pos_set": 1,
+   "pos_rel_en_set": 0.02,
+   "tema": "Kamilo Sanclemente - Astronauts Nightmares (DJ Ruby Extended Remix)",
+   "content_id": "117129270",
+   "bpm": 123.0,
+   "key": "6A",
+   "sello": "Univack",
+   "aprobado": true,
+   "trackid_music_ids": [
+    1258474
+   ],
+   "referencia_12m": {
+    "n": 1,
+    "djs": {
+     "D-Nox": 1
+    },
+    "pos_media": 0.66,
+    "pos_min_max": [
+     0.664,
+     0.664
+    ],
+    "tipos": {
+     "club": 1
+    },
+    "en_cierre_after_peak": 0,
+    "tramo_alto": 1,
+    "arranque_lt_0.3": 0
+   },
+   "referencia_todo": {
+    "n": 6,
+    "djs": {
+     "D-Nox": 1,
+     "Ezequiel Arias": 1,
+     "Rauschhaus": 1,
+     "Nicolas Rada b2b Marcelo Vasami": 1,
+     "Kamilo Sanclemente": 1,
+     "Ruben Karapetyan": 1
+    },
+    "pos_media": 0.51,
+    "pos_min_max": [
+     0.025,
+     0.915
+    ],
+    "tipos": {
+     "club": 5,
+     "late": 1
+    },
+    "en_cierre_after_peak": 1,
+    "tramo_alto": 3,
+    "arranque_lt_0.3": 2
+   },
+   "vecindario_12m": {
+    "n": 0
+   },
+   "cualquier_dj_trackid_12m": {
+    "n": 11,
+    "n_pros_y_vecinos": 3,
+    "pos_media": 0.63,
+    "en_sets_late": 0
+   },
+   "lugar": "los pros lo ponen MAS ARRIBA que en el set",
+   "tocado_por_el_dj": "1x, ultima hace 39 dias"
+  },
+  {
+   "grupo": "set",
+   "pos_set": 2,
+   "pos_rel_en_set": 0.07,
+   "tema": "Julian Nates - Simulator Reset (Original Mix)",
+   "content_id": "206315618",
+   "bpm": 123.0,
+   "key": "7A",
+   "sello": "Rude Resonance",
+   "aprobado": true,
+   "trackid_music_ids": [
+    1566609
+   ],
+   "referencia_12m": {
+    "n": 1,
+    "djs": {
+     "Guy J b2b Guy Mantzur": 1
+    },
+    "pos_media": 0.73,
+    "pos_min_max": [
+     0.734,
+     0.734
+    ],
+    "tipos": {
+     "club": 1
+    },
+    "en_cierre_after_peak": 0,
+    "tramo_alto": 1,
+    "arranque_lt_0.3": 0
+   },
+   "referencia_todo": {
+    "n": 1,
+    "djs": {
+     "Guy J b2b Guy Mantzur": 1
+    },
+    "pos_media": 0.73,
+    "pos_min_max": [
+     0.734,
+     0.734
+    ],
+    "tipos": {
+     "club": 1
+    },
+    "en_cierre_after_peak": 0,
+    "tramo_alto": 1,
+    "arranque_lt_0.3": 0
+   },
+   "vecindario_12m": {
+    "n": 0
+   },
+   "cualquier_dj_trackid_12m": {
+    "n": 1,
+    "n_pros_y_vecinos": 1,
+    "pos_media": 0.73,
+    "en_sets_late": 0
+   },
+   "lugar": "una sola pasada: dato, no medida",
+   "tocado_por_el_dj": "sin tocar"
+  },
+  {
+   "grupo": "set",
+   "pos_set": 3,
+   "pos_rel_en_set": 0.12,
+   "tema": "Melodiam (AR) - Molicocha (Extended Mix)",
+   "content_id": "263165508",
+   "bpm": 123.0,
+   "key": "8A",
+   "sello": "Clubsonica Records",
+   "aprobado": true,
+   "trackid_music_ids": [
+    1513323
+   ],
+   "referencia_12m": {
+    "n": 1,
+    "djs": {
+     "Nicolas Rada b2b Marcelo Vasami": 1
+    },
+    "pos_media": 0.82,
+    "pos_min_max": [
+     0.821,
+     0.821
+    ],
+    "tipos": {
+     "late": 1
+    },
+    "en_cierre_after_peak": 1,
+    "tramo_alto": 1,
+    "arranque_lt_0.3": 0
+   },
+   "referencia_todo": {
+    "n": 1,
+    "djs": {
+     "Nicolas Rada b2b Marcelo Vasami": 1
+    },
+    "pos_media": 0.82,
+    "pos_min_max": [
+     0.821,
+     0.821
+    ],
+    "tipos": {
+     "late": 1
+    },
+    "en_cierre_after_peak": 1,
+    "tramo_alto": 1,
+    "arranque_lt_0.3": 0
+   },
+   "vecindario_12m": {
+    "n": 4,
+    "djs": {
+     "Juan Pablo Torrez": 1,
+     "Dmitry Molosh": 1,
+     "John Digweed": 1,
+     "Mariano Mellino": 1
+    },
+    "pos_media": 0.6,
+    "pos_min_max": [
+     0.409,
+     0.835
+    ],
+    "tipos": {
+     "radio": 1,
+     "club": 3
+    },
+    "en_cierre_after_peak": 0,
+    "tramo_alto": 1,
+    "arranque_lt_0.3": 0
+   },
+   "cualquier_dj_trackid_12m": {
+    "n": 8,
+    "n_pros_y_vecinos": 4,
+    "pos_media": 0.57,
+    "en_sets_late": 0
+   },
+   "lugar": "una sola pasada: dato, no medida",
+   "tocado_por_el_dj": "sin tocar"
+  },
+  {
+   "grupo": "set",
+   "pos_set": 4,
+   "pos_rel_en_set": 0.17,
+   "tema": "Jamie Stevens - Tidings (Nick Warren & Nicolas Rada Remix)",
+   "content_id": "109086252",
+   "bpm": 124.0,
+   "key": "8A",
+   "sello": "Music To Die For",
+   "aprobado": false,
+   "trackid_music_ids": [],
+   "referencia_12m": {
+    "n": 0
+   },
+   "referencia_todo": {
+    "n": 4,
+    "djs": {
+     "D-Nox": 2,
+     "Nicolas Rada": 1,
+     "Gorkiz": 1
+    },
+    "pos_media": 0.33,
+    "pos_min_max": [
+     0.19,
+     0.661
+    ],
+    "tipos": {
+     "club": 3,
+     "late": 1
+    },
+    "en_cierre_after_peak": 1,
+    "tramo_alto": 1,
+    "arranque_lt_0.3": 3
+   },
+   "vecindario_12m": {
+    "n": 0
+   },
+   "cualquier_dj_trackid_12m": {
+    "n": 0,
+    "n_pros_y_vecinos": 0,
+    "pos_media": null,
+    "en_sets_late": 0
+   },
+   "lugar": "coincide con donde lo ponen los pros",
+   "tocado_por_el_dj": "sin tocar"
+  },
+  {
+   "grupo": "set",
+   "pos_set": 5,
+   "pos_rel_en_set": 0.21,
+   "tema": "84 Avenue, Jou Nielsen, Paul Ikky - Black Mirage (Durante Extended Remix)",
+   "content_id": "92905250",
+   "bpm": 124.0,
+   "key": "11A",
+   "sello": "Univack",
+   "aprobado": false,
+   "trackid_music_ids": [
+    1516381
+   ],
+   "referencia_12m": {
+    "n": 0
+   },
+   "referencia_todo": {
+    "n": 0
+   },
+   "vecindario_12m": {
+    "n": 0
+   },
+   "cualquier_dj_trackid_12m": {
+    "n": 3,
+    "n_pros_y_vecinos": 0,
+    "pos_media": 0.52,
+    "en_sets_late": 0
+   },
+   "lugar": null,
+   "tocado_por_el_dj": "sin tocar"
+  },
+  {
+   "grupo": "set",
+   "pos_set": 6,
+   "pos_rel_en_set": 0.26,
+   "tema": "D-Nox, Andre Moret - Shine (Extended Mix)",
+   "content_id": "112900288",
+   "bpm": 124.0,
+   "key": "8A",
+   "sello": "Sprout",
+   "aprobado": true,
+   "trackid_music_ids": [
+    1268936
+   ],
+   "referencia_12m": {
+    "n": 0
+   },
+   "referencia_todo": {
+    "n": 1,
+    "djs": {
+     "D-Nox": 1
+    },
+    "pos_media": 0.62,
+    "pos_min_max": [
+     0.619,
+     0.619
+    ],
+    "tipos": {
+     "club": 1
+    },
+    "en_cierre_after_peak": 0,
+    "tramo_alto": 0,
+    "arranque_lt_0.3": 0
+   },
+   "vecindario_12m": {
+    "n": 0
+   },
+   "cualquier_dj_trackid_12m": {
+    "n": 2,
+    "n_pros_y_vecinos": 0,
+    "pos_media": 0.33,
+    "en_sets_late": 0
+   },
+   "lugar": "una sola pasada: dato, no medida",
+   "tocado_por_el_dj": "2x, ultima hace 19 dias"
+  },
+  {
+   "grupo": "set",
+   "pos_set": 7,
+   "pos_rel_en_set": 0.31,
+   "tema": "Golan Zocher, Ojeni, NETAAA - Magma (COQUEIT Extended Mix)",
+   "content_id": "200451700",
+   "bpm": 124.0,
+   "key": "9A",
+   "sello": "Clubsonica Records",
+   "aprobado": true,
+   "trackid_music_ids": [
+    1547104
+   ],
+   "referencia_12m": {
+    "n": 2,
+    "djs": {
+     "Emi Galvan": 1,
+     "Hernan Cattaneo": 1
+    },
+    "pos_media": 0.66,
+    "pos_min_max": [
+     0.448,
+     0.877
+    ],
+    "tipos": {
+     "club": 1,
+     "late": 1
+    },
+    "en_cierre_after_peak": 1,
+    "tramo_alto": 2,
+    "arranque_lt_0.3": 0
+   },
+   "referencia_todo": {
+    "n": 2,
+    "djs": {
+     "Emi Galvan": 1,
+     "Hernan Cattaneo": 1
+    },
+    "pos_media": 0.66,
+    "pos_min_max": [
+     0.448,
+     0.877
+    ],
+    "tipos": {
+     "club": 1,
+     "late": 1
+    },
+    "en_cierre_after_peak": 1,
+    "tramo_alto": 2,
+    "arranque_lt_0.3": 0
+   },
+   "vecindario_12m": {
+    "n": 1,
+    "djs": {
+     "Juan Pablo Torrez": 1
+    },
+    "pos_media": 0.45,
+    "pos_min_max": [
+     0.448,
+     0.448
+    ],
+    "tipos": {
+     "radio": 1
+    },
+    "en_cierre_after_peak": 0,
+    "tramo_alto": 0,
+    "arranque_lt_0.3": 0
+   },
+   "cualquier_dj_trackid_12m": {
+    "n": 3,
+    "n_pros_y_vecinos": 3,
+    "pos_media": 0.59,
+    "en_sets_late": 1
+   },
+   "lugar": "los pros lo ponen MAS ARRIBA que en el set",
+   "tocado_por_el_dj": "sin tocar"
+  },
+  {
+   "grupo": "set",
+   "pos_set": 8,
+   "pos_rel_en_set": 0.36,
+   "tema": "Facundo Sval, Dion Paola (AUS) - Pleyadian (Original Mix)",
+   "content_id": "105773649",
+   "bpm": 124.0,
+   "key": "11A",
+   "sello": "onedotsixtwo",
+   "aprobado": false,
+   "trackid_music_ids": [],
+   "referencia_12m": {
+    "n": 0
+   },
+   "referencia_todo": {
+    "n": 0
+   },
+   "vecindario_12m": {
+    "n": 0
+   },
+   "cualquier_dj_trackid_12m": {
+    "n": 0,
+    "n_pros_y_vecinos": 0,
+    "pos_media": null,
+    "en_sets_late": 0
+   },
+   "lugar": null,
+   "tocado_por_el_dj": "sin tocar"
+  },
+  {
+   "grupo": "set",
+   "pos_set": 9,
+   "pos_rel_en_set": 0.4,
+   "tema": "Mercurio, Sasha - Songstar (Original Mix)",
+   "content_id": "13259915",
+   "bpm": 125.0,
+   "key": "8A",
+   "sello": "Last Night On Earth",
+   "aprobado": true,
+   "trackid_music_ids": [
+    1562989
+   ],
+   "referencia_12m": {
+    "n": 2,
+    "djs": {
+     "Nicolas Rada b2b Marcelo Vasami": 1,
+     "Hernan Cattaneo": 1
+    },
+    "pos_media": 0.62,
+    "pos_min_max": [
+     0.487,
+     0.753
+    ],
+    "tipos": {
+     "late": 2
+    },
+    "en_cierre_after_peak": 2,
+    "tramo_alto": 2,
+    "arranque_lt_0.3": 0
+   },
+   "referencia_todo": {
+    "n": 2,
+    "djs": {
+     "Nicolas Rada b2b Marcelo Vasami": 1,
+     "Hernan Cattaneo": 1
+    },
+    "pos_media": 0.62,
+    "pos_min_max": [
+     0.487,
+     0.753
+    ],
+    "tipos": {
+     "late": 2
+    },
+    "en_cierre_after_peak": 2,
+    "tramo_alto": 2,
+    "arranque_lt_0.3": 0
+   },
+   "vecindario_12m": {
+    "n": 0
+   },
+   "cualquier_dj_trackid_12m": {
+    "n": 6,
+    "n_pros_y_vecinos": 2,
+    "pos_media": 0.6,
+    "en_sets_late": 1
+   },
+   "lugar": "coincide con donde lo ponen los pros",
+   "tocado_por_el_dj": "sin tocar"
+  },
+  {
+   "grupo": "set",
+   "pos_set": 10,
+   "pos_rel_en_set": 0.45,
+   "tema": "Agustin Pietrocola - Sizer (Original Mix)",
+   "content_id": "74740589",
+   "bpm": 123.0,
+   "key": "11A",
+   "sello": "UV Noir",
+   "aprobado": false,
+   "trackid_music_ids": [
+    1128790
+   ],
+   "referencia_12m": {
+    "n": 0
+   },
+   "referencia_todo": {
+    "n": 0
+   },
+   "vecindario_12m": {
+    "n": 0
+   },
+   "cualquier_dj_trackid_12m": {
+    "n": 0,
+    "n_pros_y_vecinos": 0,
+    "pos_media": null,
+    "en_sets_late": 0
+   },
+   "lugar": null,
+   "tocado_por_el_dj": "6x, ultima hace 8 dias"
+  },
+  {
+   "grupo": "set",
+   "pos_set": 11,
+   "pos_rel_en_set": 0.5,
+   "tema": "Ruben Karapetyan - State of Progression (Dilby Extended Remix)",
+   "content_id": "140508748",
+   "bpm": 125.0,
+   "key": "10A",
+   "sello": "UV",
+   "aprobado": true,
+   "trackid_music_ids": [
+    1441244
+   ],
+   "referencia_12m": {
+    "n": 3,
+    "djs": {
+     "Hernan Cattaneo": 3
+    },
+    "pos_media": 0.37,
+    "pos_min_max": [
+     0.009,
+     0.841
+    ],
+    "tipos": {
+     "late": 1,
+     "club": 1,
+     "radio": 1
+    },
+    "en_cierre_after_peak": 1,
+    "tramo_alto": 1,
+    "arranque_lt_0.3": 2
+   },
+   "referencia_todo": {
+    "n": 5,
+    "djs": {
+     "Hernan Cattaneo": 3,
+     "Kamilo Sanclemente": 2
+    },
+    "pos_media": 0.47,
+    "pos_min_max": [
+     0.009,
+     0.841
+    ],
+    "tipos": {
+     "late": 2,
+     "club": 2,
+     "radio": 1
+    },
+    "en_cierre_after_peak": 2,
+    "tramo_alto": 3,
+    "arranque_lt_0.3": 2
+   },
+   "vecindario_12m": {
+    "n": 2,
+    "djs": {
+     "Dilby": 2
+    },
+    "pos_media": 0.23,
+    "pos_min_max": [
+     0.153,
+     0.312
+    ],
+    "tipos": {
+     "club": 2
+    },
+    "en_cierre_after_peak": 0,
+    "tramo_alto": 0,
+    "arranque_lt_0.3": 1
+   },
+   "cualquier_dj_trackid_12m": {
+    "n": 13,
+    "n_pros_y_vecinos": 5,
+    "pos_media": 0.41,
+    "en_sets_late": 1
+   },
+   "lugar": "coincide con donde lo ponen los pros",
+   "tocado_por_el_dj": "sin tocar"
+  },
+  {
+   "grupo": "set",
+   "pos_set": 12,
+   "pos_rel_en_set": 0.55,
+   "tema": "Ruben Karapetyan - Pantheon (Emi Galvan Remix)",
+   "content_id": "39943002",
+   "bpm": 124.0,
+   "key": "9A",
+   "sello": "UV",
+   "aprobado": false,
+   "trackid_music_ids": [
+    1380734
+   ],
+   "referencia_12m": {
+    "n": 4,
+    "djs": {
+     "Emi Galvan": 3,
+     "Kamilo Sanclemente": 1
+    },
+    "pos_media": 0.45,
+    "pos_min_max": [
+     0.072,
+     0.875
+    ],
+    "tipos": {
+     "club": 3,
+     "late": 1
+    },
+    "en_cierre_after_peak": 1,
+    "tramo_alto": 2,
+    "arranque_lt_0.3": 1
+   },
+   "referencia_todo": {
+    "n": 4,
+    "djs": {
+     "Emi Galvan": 3,
+     "Kamilo Sanclemente": 1
+    },
+    "pos_media": 0.45,
+    "pos_min_max": [
+     0.072,
+     0.875
+    ],
+    "tipos": {
+     "club": 3,
+     "late": 1
+    },
+    "en_cierre_after_peak": 1,
+    "tramo_alto": 2,
+    "arranque_lt_0.3": 1
+   },
+   "vecindario_12m": {
+    "n": 1,
+    "djs": {
+     "Sasha": 1
+    },
+    "pos_media": 0.47,
+    "pos_min_max": [
+     0.47,
+     0.47
+    ],
+    "tipos": {
+     "late": 1
+    },
+    "en_cierre_after_peak": 1,
+    "tramo_alto": 1,
+    "arranque_lt_0.3": 0
+   },
+   "cualquier_dj_trackid_12m": {
+    "n": 7,
+    "n_pros_y_vecinos": 4,
+    "pos_media": 0.38,
+    "en_sets_late": 1
+   },
+   "lugar": "coincide con donde lo ponen los pros",
+   "tocado_por_el_dj": "sin tocar"
+  },
+  {
+   "grupo": "set",
+   "pos_set": 13,
+   "pos_rel_en_set": 0.6,
+   "tema": "Tali Muss - Azal (Original Mix)",
+   "content_id": "100584240",
+   "bpm": 123.0,
+   "key": "9A",
+   "sello": "Outta Limits",
+   "aprobado": false,
+   "trackid_music_ids": [
+    493195
+   ],
+   "referencia_12m": {
+    "n": 0
+   },
+   "referencia_todo": {
+    "n": 0
+   },
+   "vecindario_12m": {
+    "n": 0
+   },
+   "cualquier_dj_trackid_12m": {
+    "n": 0,
+    "n_pros_y_vecinos": 0,
+    "pos_media": null,
+    "en_sets_late": 0
+   },
+   "lugar": null,
+   "tocado_por_el_dj": "sin tocar"
+  },
+  {
+   "grupo": "set",
+   "pos_set": 14,
+   "pos_rel_en_set": 0.64,
+   "tema": "Tom Pavicich - Olimpo (Ignacio Berardi Remix)",
+   "content_id": "34012266",
+   "bpm": 123.0,
+   "key": "7A",
+   "sello": "AH Digital",
+   "aprobado": false,
+   "trackid_music_ids": [
+    1152770
+   ],
+   "referencia_12m": {
+    "n": 0
+   },
+   "referencia_todo": {
+    "n": 0
+   },
+   "vecindario_12m": {
+    "n": 0
+   },
+   "cualquier_dj_trackid_12m": {
+    "n": 0,
+    "n_pros_y_vecinos": 0,
+    "pos_media": null,
+    "en_sets_late": 0
+   },
+   "lugar": null,
+   "tocado_por_el_dj": "4x, ultima hace 32 dias"
+  },
+  {
+   "grupo": "set",
+   "pos_set": 15,
+   "pos_rel_en_set": 0.69,
+   "tema": "Rockka - Amnesia (Fuenka Remix)",
+   "content_id": "216766461",
+   "bpm": 123.0,
+   "key": "7A",
+   "sello": "Mango Alley",
+   "aprobado": false,
+   "trackid_music_ids": [
+    923202
+   ],
+   "referencia_12m": {
+    "n": 0
+   },
+   "referencia_todo": {
+    "n": 0
+   },
+   "vecindario_12m": {
+    "n": 0
+   },
+   "cualquier_dj_trackid_12m": {
+    "n": 0,
+    "n_pros_y_vecinos": 0,
+    "pos_media": null,
+    "en_sets_late": 0
+   },
+   "lugar": null,
+   "tocado_por_el_dj": "4x, ultima hace 27 dias"
+  },
+  {
+   "grupo": "set",
+   "pos_set": 16,
+   "pos_rel_en_set": 0.74,
+   "tema": "Andre Moret - Aria (Gorkiz Remix)",
+   "content_id": "225441549",
+   "bpm": 125.0,
+   "key": "6A",
+   "sello": "Nightcolours",
+   "aprobado": false,
+   "trackid_music_ids": [
+    1484807
+   ],
+   "referencia_12m": {
+    "n": 0
+   },
+   "referencia_todo": {
+    "n": 1,
+    "djs": {
+     "Gorkiz": 1
+    },
+    "pos_media": 0.4,
+    "pos_min_max": [
+     0.397,
+     0.397
+    ],
+    "tipos": {
+     "late": 1
+    },
+    "en_cierre_after_peak": 1,
+    "tramo_alto": 1,
+    "arranque_lt_0.3": 0
+   },
+   "vecindario_12m": {
+    "n": 0
+   },
+   "cualquier_dj_trackid_12m": {
+    "n": 1,
+    "n_pros_y_vecinos": 0,
+    "pos_media": 0.5,
+    "en_sets_late": 0
+   },
+   "lugar": "una sola pasada: dato, no medida",
+   "tocado_por_el_dj": "4x, ultima hace 8 dias"
+  },
+  {
+   "grupo": "set",
+   "pos_set": 17,
+   "pos_rel_en_set": 0.79,
+   "tema": "Ezequiel Arias - Eterno (Extended Mix)",
+   "content_id": "266443766",
+   "bpm": 124.0,
+   "key": "11A",
+   "sello": "Anjunadeep",
+   "aprobado": false,
+   "trackid_music_ids": [
+    1538725
+   ],
+   "referencia_12m": {
+    "n": 2,
+    "djs": {
+     "Ezequiel Arias": 1,
+     "Hernan Cattaneo": 1
+    },
+    "pos_media": 0.75,
+    "pos_min_max": [
+     0.544,
+     0.951
+    ],
+    "tipos": {
+     "club": 1,
+     "late": 1
+    },
+    "en_cierre_after_peak": 1,
+    "tramo_alto": 1,
+    "arranque_lt_0.3": 0
+   },
+   "referencia_todo": {
+    "n": 4,
+    "djs": {
+     "Ezequiel Arias": 2,
+     "Hernan Cattaneo": 2
+    },
+    "pos_media": 0.8,
+    "pos_min_max": [
+     0.544,
+     0.97
+    ],
+    "tipos": {
+     "club": 2,
+     "late": 2
+    },
+    "en_cierre_after_peak": 2,
+    "tramo_alto": 3,
+    "arranque_lt_0.3": 0
+   },
+   "vecindario_12m": {
+    "n": 0
+   },
+   "cualquier_dj_trackid_12m": {
+    "n": 2,
+    "n_pros_y_vecinos": 1,
+    "pos_media": 0.76,
+    "en_sets_late": 0
+   },
+   "lugar": "coincide con donde lo ponen los pros",
+   "tocado_por_el_dj": "sin tocar"
+  },
+  {
+   "grupo": "set",
+   "pos_set": 18,
+   "pos_rel_en_set": 0.83,
+   "tema": "Jam & Spoon - Stella (Kolsch Remix Long)",
+   "content_id": "20081807",
+   "bpm": 125.0,
+   "key": "1A",
+   "sello": "IPSO",
+   "aprobado": false,
+   "trackid_music_ids": [
+    870140,
+    33143,
+    228368,
+    559230
+   ],
+   "referencia_12m": {
+    "n": 1,
+    "djs": {
+     "Hernan Cattaneo": 1
+    },
+    "pos_media": 0.96,
+    "pos_min_max": [
+     0.965,
+     0.965
+    ],
+    "tipos": {
+     "late": 1
+    },
+    "en_cierre_after_peak": 1,
+    "tramo_alto": 1,
+    "arranque_lt_0.3": 0
+   },
+   "referencia_todo": {
+    "n": 2,
+    "djs": {
+     "Hernan Cattaneo": 2
+    },
+    "pos_media": 0.97,
+    "pos_min_max": [
+     0.965,
+     0.982
+    ],
+    "tipos": {
+     "late": 2
+    },
+    "en_cierre_after_peak": 2,
+    "tramo_alto": 2,
+    "arranque_lt_0.3": 0
+   },
+   "vecindario_12m": {
+    "n": 0
+   },
+   "cualquier_dj_trackid_12m": {
+    "n": 3,
+    "n_pros_y_vecinos": 2,
+    "pos_media": 0.87,
+    "en_sets_late": 0
+   },
+   "lugar": "coincide con donde lo ponen los pros",
+   "tocado_por_el_dj": "sin tocar"
+  },
+  {
+   "grupo": "set",
+   "pos_set": 19,
+   "pos_rel_en_set": 0.88,
+   "tema": "Paul Thomas - Jumbo (Jamie Stevens Remix)",
+   "content_id": "83535228",
+   "bpm": 124.0,
+   "key": "4A",
+   "sello": "UV",
+   "aprobado": false,
+   "trackid_music_ids": [
+    1402406
+   ],
+   "referencia_12m": {
+    "n": 1,
+    "djs": {
+     "Rauschhaus": 1
+    },
+    "pos_media": 0.12,
+    "pos_min_max": [
+     0.125,
+     0.125
+    ],
+    "tipos": {
+     "club": 1
+    },
+    "en_cierre_after_peak": 0,
+    "tramo_alto": 0,
+    "arranque_lt_0.3": 1
+   },
+   "referencia_todo": {
+    "n": 1,
+    "djs": {
+     "Rauschhaus": 1
+    },
+    "pos_media": 0.12,
+    "pos_min_max": [
+     0.125,
+     0.125
+    ],
+    "tipos": {
+     "club": 1
+    },
+    "en_cierre_after_peak": 0,
+    "tramo_alto": 0,
+    "arranque_lt_0.3": 1
+   },
+   "vecindario_12m": {
+    "n": 1,
+    "djs": {
+     "Kasey Taylor b2b Gai Barone": 1
+    },
+    "pos_media": 0.6,
+    "pos_min_max": [
+     0.604,
+     0.604
+    ],
+    "tipos": {
+     "club": 1
+    },
+    "en_cierre_after_peak": 0,
+    "tramo_alto": 0,
+    "arranque_lt_0.3": 0
+   },
+   "cualquier_dj_trackid_12m": {
+    "n": 10,
+    "n_pros_y_vecinos": 2,
+    "pos_media": 0.57,
+    "en_sets_late": 0
+   },
+   "lugar": "una sola pasada: dato, no medida",
+   "tocado_por_el_dj": "sin tocar"
+  },
+  {
+   "grupo": "set",
+   "pos_set": 20,
+   "pos_rel_en_set": 0.93,
+   "tema": "D-Nox - Your Love (Extended Mix)",
+   "content_id": "208007595",
+   "bpm": 124.0,
+   "key": "3A",
+   "sello": "Sprout",
+   "aprobado": false,
+   "trackid_music_ids": [
+    1262459
+   ],
+   "referencia_12m": {
+    "n": 0
+   },
+   "referencia_todo": {
+    "n": 0
+   },
+   "vecindario_12m": {
+    "n": 0
+   },
+   "cualquier_dj_trackid_12m": {
+    "n": 0,
+    "n_pros_y_vecinos": 0,
+    "pos_media": null,
+    "en_sets_late": 0
+   },
+   "lugar": null,
+   "tocado_por_el_dj": "5x, ultima hace 5 dias"
+  },
+  {
+   "grupo": "set",
+   "pos_set": 21,
+   "pos_rel_en_set": 0.98,
+   "tema": "Marsh - Too High (Extended Mix)",
+   "content_id": "42183128",
+   "bpm": 126.0,
+   "key": "1A",
+   "sello": "Marshan Records",
+   "aprobado": true,
+   "trackid_music_ids": [
+    1540590,
+    1555370
+   ],
+   "referencia_12m": {
+    "n": 2,
+    "djs": {
+     "Ezequiel Arias b2b Marsh": 1,
+     "Marsh": 1
+    },
+    "pos_media": 0.93,
+    "pos_min_max": [
+     0.877,
+     0.985
+    ],
+    "tipos": {
+     "club": 2
+    },
+    "en_cierre_after_peak": 0,
+    "tramo_alto": 2,
+    "arranque_lt_0.3": 0
+   },
+   "referencia_todo": {
+    "n": 3,
+    "djs": {
+     "Marsh": 2,
+     "Ezequiel Arias b2b Marsh": 1
+    },
+    "pos_media": 0.95,
+    "pos_min_max": [
+     0.877,
+     0.985
+    ],
+    "tipos": {
+     "club": 3
+    },
+    "en_cierre_after_peak": 0,
+    "tramo_alto": 3,
+    "arranque_lt_0.3": 0
+   },
+   "vecindario_12m": {
+    "n": 0
+   },
+   "cualquier_dj_trackid_12m": {
+    "n": 6,
+    "n_pros_y_vecinos": 2,
+    "pos_media": 0.74,
+    "en_sets_late": 0
+   },
+   "lugar": "coincide con donde lo ponen los pros",
+   "tocado_por_el_dj": "sin tocar"
+  },
+  {
+   "grupo": "reserva",
+   "pos_set": null,
+   "pos_rel_en_set": null,
+   "tema": "Molac - Crisopea (Ilias Katelanos & Plecta Remix)",
+   "content_id": "21782262",
+   "bpm": 124.0,
+   "key": "1A",
+   "sello": "Alquimia",
+   "aprobado": false,
+   "trackid_music_ids": [
+    1209420
+   ],
+   "referencia_12m": {
+    "n": 0
+   },
+   "referencia_todo": {
+    "n": 0
+   },
+   "vecindario_12m": {
+    "n": 0
+   },
+   "cualquier_dj_trackid_12m": {
+    "n": 0,
+    "n_pros_y_vecinos": 0,
+    "pos_media": null,
+    "en_sets_late": 0
+   },
+   "lugar": null,
+   "tocado_por_el_dj": "sin tocar"
+  },
+  {
+   "grupo": "reserva",
+   "pos_set": null,
+   "pos_rel_en_set": null,
+   "tema": "Rauschhaus, Greta Meier - Painting in the Sky (Kamilo Sanclemente & Jossem Extended Remix)",
+   "content_id": "138963589",
+   "bpm": 124.0,
+   "key": "1A",
+   "sello": "Plaisirs Sonores Records",
+   "aprobado": false,
+   "trackid_music_ids": [],
+   "referencia_12m": {
+    "n": 0
+   },
+   "referencia_todo": {
+    "n": 0
+   },
+   "vecindario_12m": {
+    "n": 0
+   },
+   "cualquier_dj_trackid_12m": {
+    "n": 0,
+    "n_pros_y_vecinos": 0,
+    "pos_media": null,
+    "en_sets_late": 0
+   },
+   "lugar": null,
+   "tocado_por_el_dj": "2x, ultima hace 19 dias"
+  },
+  {
+   "grupo": "reserva",
+   "pos_set": null,
+   "pos_rel_en_set": null,
+   "tema": "DAVI - Self CNTRL (Original Mix)",
+   "content_id": "16489024",
+   "bpm": 125.0,
+   "key": "1A",
+   "sello": "Variety Music",
+   "aprobado": false,
+   "trackid_music_ids": [
+    1274124
+   ],
+   "referencia_12m": {
+    "n": 1,
+    "djs": {
+     "Emi Galvan": 1
+    },
+    "pos_media": 0.93,
+    "pos_min_max": [
+     0.931,
+     0.931
+    ],
+    "tipos": {
+     "club": 1
+    },
+    "en_cierre_after_peak": 0,
+    "tramo_alto": 1,
+    "arranque_lt_0.3": 0
+   },
+   "referencia_todo": {
+    "n": 1,
+    "djs": {
+     "Emi Galvan": 1
+    },
+    "pos_media": 0.93,
+    "pos_min_max": [
+     0.931,
+     0.931
+    ],
+    "tipos": {
+     "club": 1
+    },
+    "en_cierre_after_peak": 0,
+    "tramo_alto": 1,
+    "arranque_lt_0.3": 0
+   },
+   "vecindario_12m": {
+    "n": 1,
+    "djs": {
+     "Dilby": 1
+    },
+    "pos_media": 0.49,
+    "pos_min_max": [
+     0.491,
+     0.491
+    ],
+    "tipos": {
+     "club": 1
+    },
+    "en_cierre_after_peak": 0,
+    "tramo_alto": 0,
+    "arranque_lt_0.3": 0
+   },
+   "cualquier_dj_trackid_12m": {
+    "n": 21,
+    "n_pros_y_vecinos": 1,
+    "pos_media": 0.48,
+    "en_sets_late": 0
+   },
+   "lugar": null,
+   "tocado_por_el_dj": "sin tocar"
+  },
+  {
+   "grupo": "reserva",
+   "pos_set": null,
+   "pos_rel_en_set": null,
+   "tema": "Jark Prongo, Hernan Cattaneo, Chocolate Puma, Brigado Crew - Movin' Thru Your System (Extended Mix) ",
+   "content_id": "149101778",
+   "bpm": 125.0,
+   "key": "1A",
+   "sello": "Armada Electronic Elements",
+   "aprobado": false,
+   "trackid_music_ids": [
+    303812,
+    485666,
+    948552
+   ],
+   "referencia_12m": {
+    "n": 6,
+    "djs": {
+     "Hernan Cattaneo": 3,
+     "D-Nox": 2,
+     "Kamilo Sanclemente": 1
+    },
+    "pos_media": 0.78,
+    "pos_min_max": [
+     0.556,
+     0.925
+    ],
+    "tipos": {
+     "club": 3,
+     "late": 3
+    },
+    "en_cierre_after_peak": 3,
+    "tramo_alto": 5,
+    "arranque_lt_0.3": 0
+   },
+   "referencia_todo": {
+    "n": 6,
+    "djs": {
+     "Hernan Cattaneo": 3,
+     "D-Nox": 2,
+     "Kamilo Sanclemente": 1
+    },
+    "pos_media": 0.78,
+    "pos_min_max": [
+     0.556,
+     0.925
+    ],
+    "tipos": {
+     "club": 3,
+     "late": 3
+    },
+    "en_cierre_after_peak": 3,
+    "tramo_alto": 5,
+    "arranque_lt_0.3": 0
+   },
+   "vecindario_12m": {
+    "n": 0
+   },
+   "cualquier_dj_trackid_12m": {
+    "n": 8,
+    "n_pros_y_vecinos": 6,
+    "pos_media": 0.71,
+    "en_sets_late": 1
+   },
+   "lugar": null,
+   "tocado_por_el_dj": "1x, ultima hace 65 dias"
+  },
+  {
+   "grupo": "reserva",
+   "pos_set": null,
+   "pos_rel_en_set": null,
+   "tema": "Callecat & Nick Varon - Beyond Perceptions (Hernan Cattaneo & Jamie Stevens Remix)",
+   "content_id": "250368587",
+   "bpm": 123.0,
+   "key": "4A",
+   "sello": "Manual Music",
+   "aprobado": false,
+   "trackid_music_ids": [
+    901393
+   ],
+   "referencia_12m": {
+    "n": 1,
+    "djs": {
+     "Hernan Cattaneo": 1
+    },
+    "pos_media": 0.26,
+    "pos_min_max": [
+     0.257,
+     0.257
+    ],
+    "tipos": {
+     "late": 1
+    },
+    "en_cierre_after_peak": 1,
+    "tramo_alto": 1,
+    "arranque_lt_0.3": 1
+   },
+   "referencia_todo": {
+    "n": 1,
+    "djs": {
+     "Hernan Cattaneo": 1
+    },
+    "pos_media": 0.26,
+    "pos_min_max": [
+     0.257,
+     0.257
+    ],
+    "tipos": {
+     "late": 1
+    },
+    "en_cierre_after_peak": 1,
+    "tramo_alto": 1,
+    "arranque_lt_0.3": 1
+   },
+   "vecindario_12m": {
+    "n": 0
+   },
+   "cualquier_dj_trackid_12m": {
+    "n": 2,
+    "n_pros_y_vecinos": 0,
+    "pos_media": 0.53,
+    "en_sets_late": 0
+   },
+   "lugar": null,
+   "tocado_por_el_dj": "sin tocar"
+  },
+  {
+   "grupo": "reserva",
+   "pos_set": null,
+   "pos_rel_en_set": null,
+   "tema": "Blancah, NeoClassic - Travessia (Hicky & Kalo Remix)",
+   "content_id": "22351229",
+   "bpm": 123.0,
+   "key": "5A",
+   "sello": "Movement Recordings",
+   "aprobado": false,
+   "trackid_music_ids": [
+    1425591
+   ],
+   "referencia_12m": {
+    "n": 0
+   },
+   "referencia_todo": {
+    "n": 0
+   },
+   "vecindario_12m": {
+    "n": 1,
+    "djs": {
+     "Mariano Mellino": 1
+    },
+    "pos_media": 0.81,
+    "pos_min_max": [
+     0.81,
+     0.81
+    ],
+    "tipos": {
+     "club": 1
+    },
+    "en_cierre_after_peak": 0,
+    "tramo_alto": 1,
+    "arranque_lt_0.3": 0
+   },
+   "cualquier_dj_trackid_12m": {
+    "n": 1,
+    "n_pros_y_vecinos": 0,
+    "pos_media": 0.33,
+    "en_sets_late": 1
+   },
+   "lugar": null,
+   "tocado_por_el_dj": "sin tocar"
+  },
+  {
+   "grupo": "reserva",
+   "pos_set": null,
+   "pos_rel_en_set": null,
+   "tema": "Luis Damora - Illuminate (Original Mix)",
+   "content_id": "38239187",
+   "bpm": 123.0,
+   "key": "5A",
+   "sello": "Vapour Recordings",
+   "aprobado": false,
+   "trackid_music_ids": [
+    1310566
+   ],
+   "referencia_12m": {
+    "n": 1,
+    "djs": {
+     "Cendryma": 1
+    },
+    "pos_media": 0.49,
+    "pos_min_max": [
+     0.488,
+     0.488
+    ],
+    "tipos": {
+     "club": 1
+    },
+    "en_cierre_after_peak": 0,
+    "tramo_alto": 0,
+    "arranque_lt_0.3": 0
+   },
+   "referencia_todo": {
+    "n": 3,
+    "djs": {
+     "Ezequiel Arias": 2,
+     "Cendryma": 1
+    },
+    "pos_media": 0.38,
+    "pos_min_max": [
+     0.249,
+     0.488
+    ],
+    "tipos": {
+     "club": 3
+    },
+    "en_cierre_after_peak": 0,
+    "tramo_alto": 0,
+    "arranque_lt_0.3": 1
+   },
+   "vecindario_12m": {
+    "n": 0
+   },
+   "cualquier_dj_trackid_12m": {
+    "n": 5,
+    "n_pros_y_vecinos": 1,
+    "pos_media": 0.5,
+    "en_sets_late": 0
+   },
+   "lugar": null,
+   "tocado_por_el_dj": "sin tocar"
+  },
+  {
+   "grupo": "reserva",
+   "pos_set": null,
+   "pos_rel_en_set": null,
+   "tema": "TPS - Control (Kostya Outta Remix)",
+   "content_id": "8218025",
+   "bpm": 123.0,
+   "key": "6A",
+   "sello": "RKP",
+   "aprobado": false,
+   "trackid_music_ids": [
+    1496537
+   ],
+   "referencia_12m": {
+    "n": 1,
+    "djs": {
+     "Ezequiel Arias": 1
+    },
+    "pos_media": 0.04,
+    "pos_min_max": [
+     0.044,
+     0.044
+    ],
+    "tipos": {
+     "club": 1
+    },
+    "en_cierre_after_peak": 0,
+    "tramo_alto": 0,
+    "arranque_lt_0.3": 1
+   },
+   "referencia_todo": {
+    "n": 2,
+    "djs": {
+     "Ezequiel Arias": 2
+    },
+    "pos_media": 0.04,
+    "pos_min_max": [
+     0.044,
+     0.044
+    ],
+    "tipos": {
+     "club": 2
+    },
+    "en_cierre_after_peak": 0,
+    "tramo_alto": 0,
+    "arranque_lt_0.3": 2
+   },
+   "vecindario_12m": {
+    "n": 0
+   },
+   "cualquier_dj_trackid_12m": {
+    "n": 3,
+    "n_pros_y_vecinos": 0,
+    "pos_media": 0.83,
+    "en_sets_late": 0
+   },
+   "lugar": null,
+   "tocado_por_el_dj": "sin tocar"
+  },
+  {
+   "grupo": "reserva",
+   "pos_set": null,
+   "pos_rel_en_set": null,
+   "tema": "Guy J - No Drama (Original Mix)",
+   "content_id": "63761198",
+   "bpm": 123.0,
+   "key": "6A",
+   "sello": "Global Underground",
+   "aprobado": false,
+   "trackid_music_ids": [
+    1302306
+   ],
+   "referencia_12m": {
+    "n": 0
+   },
+   "referencia_todo": {
+    "n": 2,
+    "djs": {
+     "Guy J": 2
+    },
+    "pos_media": 0.43,
+    "pos_min_max": [
+     0.179,
+     0.674
+    ],
+    "tipos": {
+     "late": 1,
+     "club": 1
+    },
+    "en_cierre_after_peak": 1,
+    "tramo_alto": 1,
+    "arranque_lt_0.3": 1
+   },
+   "vecindario_12m": {
+    "n": 0
+   },
+   "cualquier_dj_trackid_12m": {
+    "n": 4,
+    "n_pros_y_vecinos": 0,
+    "pos_media": 0.6,
+    "en_sets_late": 0
+   },
+   "lugar": null,
+   "tocado_por_el_dj": "sin tocar"
+  },
+  {
+   "grupo": "reserva",
+   "pos_set": null,
+   "pos_rel_en_set": null,
+   "tema": "Kamilo Sanclemente - Iceberg (HAFT Extended Remix)",
+   "content_id": "199367898",
+   "bpm": 124.0,
+   "key": "6A",
+   "sello": "Univack",
+   "aprobado": false,
+   "trackid_music_ids": [
+    1430095
+   ],
+   "referencia_12m": {
+    "n": 0
+   },
+   "referencia_todo": {
+    "n": 0
+   },
+   "vecindario_12m": {
+    "n": 2,
+    "djs": {
+     "Gai Barone": 1,
+     "Mariano Mellino": 1
+    },
+    "pos_media": 0.87,
+    "pos_min_max": [
+     0.868,
+     0.87
+    ],
+    "tipos": {
+     "radio": 1,
+     "club": 1
+    },
+    "en_cierre_after_peak": 0,
+    "tramo_alto": 2,
+    "arranque_lt_0.3": 0
+   },
+   "cualquier_dj_trackid_12m": {
+    "n": 4,
+    "n_pros_y_vecinos": 1,
+    "pos_media": 0.61,
+    "en_sets_late": 0
+   },
+   "lugar": null,
+   "tocado_por_el_dj": "sin tocar"
+  },
+  {
+   "grupo": "reserva",
+   "pos_set": null,
+   "pos_rel_en_set": null,
+   "tema": "Moshic - Love Made Me Do It (Guy J Remix)",
+   "content_id": "138530727",
+   "bpm": 124.0,
+   "key": "6A",
+   "sello": "Bedrock Records",
+   "aprobado": false,
+   "trackid_music_ids": [
+    961406
+   ],
+   "referencia_12m": {
+    "n": 1,
+    "djs": {
+     "Guy J": 1
+    },
+    "pos_media": 0.34,
+    "pos_min_max": [
+     0.343,
+     0.343
+    ],
+    "tipos": {
+     "club": 1
+    },
+    "en_cierre_after_peak": 0,
+    "tramo_alto": 0,
+    "arranque_lt_0.3": 0
+   },
+   "referencia_todo": {
+    "n": 5,
+    "djs": {
+     "Guy J": 3,
+     "Emi Galvan": 1,
+     "Kamilo Sanclemente": 1
+    },
+    "pos_media": 0.58,
+    "pos_min_max": [
+     0.154,
+     0.962
+    ],
+    "tipos": {
+     "club": 4,
+     "radio": 1
+    },
+    "en_cierre_after_peak": 0,
+    "tramo_alto": 2,
+    "arranque_lt_0.3": 1
+   },
+   "vecindario_12m": {
+    "n": 0
+   },
+   "cualquier_dj_trackid_12m": {
+    "n": 13,
+    "n_pros_y_vecinos": 2,
+    "pos_media": 0.48,
+    "en_sets_late": 1
+   },
+   "lugar": null,
+   "tocado_por_el_dj": "sin tocar"
+  },
+  {
+   "grupo": "reserva",
+   "pos_set": null,
+   "pos_rel_en_set": null,
+   "tema": "Cendryma - Wakefeld (Original Mix)",
+   "content_id": "75106655",
+   "bpm": 122.0,
+   "key": "7A",
+   "sello": "Transensations Records",
+   "aprobado": false,
+   "trackid_music_ids": [
+    1084884
+   ],
+   "referencia_12m": {
+    "n": 0
+   },
+   "referencia_todo": {
+    "n": 0
+   },
+   "vecindario_12m": {
+    "n": 0
+   },
+   "cualquier_dj_trackid_12m": {
+    "n": 1,
+    "n_pros_y_vecinos": 0,
+    "pos_media": 0.94,
+    "en_sets_late": 0
+   },
+   "lugar": null,
+   "tocado_por_el_dj": "1x, ultima hace 39 dias"
+  },
+  {
+   "grupo": "reserva",
+   "pos_set": null,
+   "pos_rel_en_set": null,
+   "tema": "Julian Nates, Julieta Kühnle - Fever (Extended Mix)",
+   "content_id": "253434682",
+   "bpm": 123.0,
+   "key": "7A",
+   "sello": "UV",
+   "aprobado": false,
+   "trackid_music_ids": [
+    1057863
+   ],
+   "referencia_12m": {
+    "n": 0
+   },
+   "referencia_todo": {
+    "n": 0
+   },
+   "vecindario_12m": {
+    "n": 0
+   },
+   "cualquier_dj_trackid_12m": {
+    "n": 0,
+    "n_pros_y_vecinos": 0,
+    "pos_media": null,
+    "en_sets_late": 0
+   },
+   "lugar": null,
+   "tocado_por_el_dj": "sin tocar"
+  },
+  {
+   "grupo": "reserva",
+   "pos_set": null,
+   "pos_rel_en_set": null,
+   "tema": "Ilias Katelanos, Plecta, Anonimat - Coaster (Durante Remix)",
+   "content_id": "33761156",
+   "bpm": 124.0,
+   "key": "7A",
+   "sello": "Warung Recordings",
+   "aprobado": false,
+   "trackid_music_ids": [
+    1270753
+   ],
+   "referencia_12m": {
+    "n": 2,
+    "djs": {
+     "D-Nox": 2
+    },
+    "pos_media": 0.62,
+    "pos_min_max": [
+     0.54,
+     0.692
+    ],
+    "tipos": {
+     "club": 1,
+     "late": 1
+    },
+    "en_cierre_after_peak": 1,
+    "tramo_alto": 2,
+    "arranque_lt_0.3": 0
+   },
+   "referencia_todo": {
+    "n": 2,
+    "djs": {
+     "D-Nox": 2
+    },
+    "pos_media": 0.62,
+    "pos_min_max": [
+     0.54,
+     0.692
+    ],
+    "tipos": {
+     "club": 1,
+     "late": 1
+    },
+    "en_cierre_after_peak": 1,
+    "tramo_alto": 2,
+    "arranque_lt_0.3": 0
+   },
+   "vecindario_12m": {
+    "n": 0
+   },
+   "cualquier_dj_trackid_12m": {
+    "n": 14,
+    "n_pros_y_vecinos": 2,
+    "pos_media": 0.53,
+    "en_sets_late": 1
+   },
+   "lugar": null,
+   "tocado_por_el_dj": "4x, ultima hace 8 dias"
+  },
+  {
+   "grupo": "reserva",
+   "pos_set": null,
+   "pos_rel_en_set": null,
+   "tema": "Maze 28 - Fogbows",
+   "content_id": "116807064",
+   "bpm": 122.0,
+   "key": "8A",
+   "sello": "Balkan Connection",
+   "aprobado": false,
+   "trackid_music_ids": [
+    714891
+   ],
+   "referencia_12m": {
+    "n": 0
+   },
+   "referencia_todo": {
+    "n": 2,
+    "djs": {
+     "Emi Galvan": 1,
+     "Maze 28": 1
+    },
+    "pos_media": 0.8,
+    "pos_min_max": [
+     0.75,
+     0.849
+    ],
+    "tipos": {
+     "club": 1,
+     "radio": 1
+    },
+    "en_cierre_after_peak": 0,
+    "tramo_alto": 2,
+    "arranque_lt_0.3": 0
+   },
+   "vecindario_12m": {
+    "n": 0
+   },
+   "cualquier_dj_trackid_12m": {
+    "n": 0,
+    "n_pros_y_vecinos": 0,
+    "pos_media": null,
+    "en_sets_late": 0
+   },
+   "lugar": null,
+   "tocado_por_el_dj": "5x, ultima hace 8 dias"
+  },
+  {
+   "grupo": "reserva",
+   "pos_set": null,
+   "pos_rel_en_set": null,
+   "tema": "Nila & Luis Damora - Safe From Harm (Original Mix)",
+   "content_id": "257002398",
+   "bpm": 123.0,
+   "key": "8A",
+   "sello": "onedotsixtwo",
+   "aprobado": false,
+   "trackid_music_ids": [
+    792011
+   ],
+   "referencia_12m": {
+    "n": 0
+   },
+   "referencia_todo": {
+    "n": 1,
+    "djs": {
+     "Hernan Cattaneo": 1
+    },
+    "pos_media": 0.62,
+    "pos_min_max": [
+     0.625,
+     0.625
+    ],
+    "tipos": {
+     "late": 1
+    },
+    "en_cierre_after_peak": 1,
+    "tramo_alto": 1,
+    "arranque_lt_0.3": 0
+   },
+   "vecindario_12m": {
+    "n": 0
+   },
+   "cualquier_dj_trackid_12m": {
+    "n": 1,
+    "n_pros_y_vecinos": 0,
+    "pos_media": 0.16,
+    "en_sets_late": 0
+   },
+   "lugar": null,
+   "tocado_por_el_dj": "sin tocar"
+  },
+  {
+   "grupo": "reserva",
+   "pos_set": null,
+   "pos_rel_en_set": null,
+   "tema": "Samuel (LK) - Pulse (Casnik Remix)",
+   "content_id": "132154683",
+   "bpm": 123.0,
+   "key": "8A",
+   "sello": "Droid9",
+   "aprobado": false,
+   "trackid_music_ids": [
+    1224413
+   ],
+   "referencia_12m": {
+    "n": 0
+   },
+   "referencia_todo": {
+    "n": 0
+   },
+   "vecindario_12m": {
+    "n": 0
+   },
+   "cualquier_dj_trackid_12m": {
+    "n": 1,
+    "n_pros_y_vecinos": 1,
+    "pos_media": 0.26,
+    "en_sets_late": 0
+   },
+   "lugar": null,
+   "tocado_por_el_dj": "1x, ultima hace 32 dias"
+  },
+  {
+   "grupo": "reserva",
+   "pos_set": null,
+   "pos_rel_en_set": null,
+   "tema": "Kasey Taylor, Stereo Underground - Lose Your Mind (Original Mix)",
+   "content_id": "32081699",
+   "bpm": 123.0,
+   "key": "9A",
+   "sello": "Vapour Recordings",
+   "aprobado": false,
+   "trackid_music_ids": [
+    1448087
+   ],
+   "referencia_12m": {
+    "n": 2,
+    "djs": {
+     "Rauschhaus": 1,
+     "Hernan Cattaneo": 1
+    },
+    "pos_media": 0.61,
+    "pos_min_max": [
+     0.531,
+     0.694
+    ],
+    "tipos": {
+     "club": 1,
+     "late": 1
+    },
+    "en_cierre_after_peak": 1,
+    "tramo_alto": 1,
+    "arranque_lt_0.3": 0
+   },
+   "referencia_todo": {
+    "n": 2,
+    "djs": {
+     "Rauschhaus": 1,
+     "Hernan Cattaneo": 1
+    },
+    "pos_media": 0.61,
+    "pos_min_max": [
+     0.531,
+     0.694
+    ],
+    "tipos": {
+     "club": 1,
+     "late": 1
+    },
+    "en_cierre_after_peak": 1,
+    "tramo_alto": 1,
+    "arranque_lt_0.3": 0
+   },
+   "vecindario_12m": {
+    "n": 1,
+    "djs": {
+     "Kasey Taylor b2b Gai Barone": 1
+    },
+    "pos_media": 0.86,
+    "pos_min_max": [
+     0.856,
+     0.856
+    ],
+    "tipos": {
+     "club": 1
+    },
+    "en_cierre_after_peak": 0,
+    "tramo_alto": 1,
+    "arranque_lt_0.3": 0
+   },
+   "cualquier_dj_trackid_12m": {
+    "n": 8,
+    "n_pros_y_vecinos": 3,
+    "pos_media": 0.63,
+    "en_sets_late": 0
+   },
+   "lugar": null,
+   "tocado_por_el_dj": "sin tocar"
+  },
+  {
+   "grupo": "reserva",
+   "pos_set": null,
+   "pos_rel_en_set": null,
+   "tema": "Ruben Karapetyan, Maze 28 - Cosmic Dot",
+   "content_id": "97553620",
+   "bpm": 123.0,
+   "key": "9A",
+   "sello": "Mango Alley",
+   "aprobado": false,
+   "trackid_music_ids": [
+    715427
+   ],
+   "referencia_12m": {
+    "n": 0
+   },
+   "referencia_todo": {
+    "n": 2,
+    "djs": {
+     "Hernan Cattaneo": 1,
+     "Kamilo Sanclemente b2b Emi Galvan": 1
+    },
+    "pos_media": 0.24,
+    "pos_min_max": [
+     0.176,
+     0.308
+    ],
+    "tipos": {
+     "club": 1,
+     "radio": 1
+    },
+    "en_cierre_after_peak": 0,
+    "tramo_alto": 0,
+    "arranque_lt_0.3": 1
+   },
+   "vecindario_12m": {
+    "n": 0
+   },
+   "cualquier_dj_trackid_12m": {
+    "n": 2,
+    "n_pros_y_vecinos": 0,
+    "pos_media": 0.77,
+    "en_sets_late": 0
+   },
+   "lugar": null,
+   "tocado_por_el_dj": "sin tocar"
+  },
+  {
+   "grupo": "reserva",
+   "pos_set": null,
+   "pos_rel_en_set": null,
+   "tema": "Julian Nates - A Better Place (Original Mix)",
+   "content_id": "210398572",
+   "bpm": 124.0,
+   "key": "9A",
+   "sello": "Mango Alley",
+   "aprobado": false,
+   "trackid_music_ids": [],
+   "referencia_12m": {
+    "n": 0
+   },
+   "referencia_todo": {
+    "n": 0
+   },
+   "vecindario_12m": {
+    "n": 0
+   },
+   "cualquier_dj_trackid_12m": {
+    "n": 0,
+    "n_pros_y_vecinos": 0,
+    "pos_media": null,
+    "en_sets_late": 0
+   },
+   "lugar": null,
+   "tocado_por_el_dj": "sin tocar"
+  },
+  {
+   "grupo": "reserva",
+   "pos_set": null,
+   "pos_rel_en_set": null,
+   "tema": "Juan Pablo Torrez, Kamilo Sanclemente - Deep Truth (Hernan Cattaneo & Marcelo Vasami Extended Mix)",
+   "content_id": "163084511",
+   "bpm": 124.0,
+   "key": "9A",
+   "sello": "Clubsonica Records",
+   "aprobado": false,
+   "trackid_music_ids": [
+    1179091
+   ],
+   "referencia_12m": {
+    "n": 0
+   },
+   "referencia_todo": {
+    "n": 5,
+    "djs": {
+     "Kamilo Sanclemente": 3,
+     "Nicolas Rada b2b Marcelo Vasami": 1,
+     "Hernan Cattaneo": 1
+    },
+    "pos_media": 0.58,
+    "pos_min_max": [
+     0.434,
+     0.851
+    ],
+    "tipos": {
+     "late": 2,
+     "club": 3
+    },
+    "en_cierre_after_peak": 2,
+    "tramo_alto": 3,
+    "arranque_lt_0.3": 0
+   },
+   "vecindario_12m": {
+    "n": 1,
+    "djs": {
+     "Juan Pablo Torrez": 1
+    },
+    "pos_media": 0.45,
+    "pos_min_max": [
+     0.447,
+     0.447
+    ],
+    "tipos": {
+     "radio": 1
+    },
+    "en_cierre_after_peak": 0,
+    "tramo_alto": 0,
+    "arranque_lt_0.3": 0
+   },
+   "cualquier_dj_trackid_12m": {
+    "n": 5,
+    "n_pros_y_vecinos": 4,
+    "pos_media": 0.6,
+    "en_sets_late": 0
+   },
+   "lugar": null,
+   "tocado_por_el_dj": "1x, ultima hace 106 dias"
+  },
+  {
+   "grupo": "reserva",
+   "pos_set": null,
+   "pos_rel_en_set": null,
+   "tema": "Rabiee Ahmad, Hassan Tariq Khan - In Another Time (Original Mix)",
+   "content_id": "221636509",
+   "bpm": 122.0,
+   "key": "10A",
+   "sello": "Fractal Noise Records",
+   "aprobado": false,
+   "trackid_music_ids": [
+    1308621
+   ],
+   "referencia_12m": {
+    "n": 0
+   },
+   "referencia_todo": {
+    "n": 0
+   },
+   "vecindario_12m": {
+    "n": 0
+   },
+   "cualquier_dj_trackid_12m": {
+    "n": 2,
+    "n_pros_y_vecinos": 0,
+    "pos_media": 0.51,
+    "en_sets_late": 0
+   },
+   "lugar": null,
+   "tocado_por_el_dj": "8x, ultima hace 5 dias"
+  },
+  {
+   "grupo": "reserva",
+   "pos_set": null,
+   "pos_rel_en_set": null,
+   "tema": "Redspace, SHERRNX - Against All Odds (Taylan Remix)",
+   "content_id": "187252698",
+   "bpm": 123.0,
+   "key": "11A",
+   "sello": "RKP",
+   "aprobado": false,
+   "trackid_music_ids": [
+    1538365
+   ],
+   "referencia_12m": {
+    "n": 0
+   },
+   "referencia_todo": {
+    "n": 0
+   },
+   "vecindario_12m": {
+    "n": 0
+   },
+   "cualquier_dj_trackid_12m": {
+    "n": 1,
+    "n_pros_y_vecinos": 0,
+    "pos_media": 0.61,
+    "en_sets_late": 0
+   },
+   "lugar": null,
+   "tocado_por_el_dj": "sin tocar"
+  },
+  {
+   "grupo": "reserva",
+   "pos_set": null,
+   "pos_rel_en_set": null,
+   "tema": "Kabi (AR) & Agustin Ficarra - The Return (Original Mix)",
+   "content_id": "256941427",
+   "bpm": 123.0,
+   "key": "11A",
+   "sello": "Plaisirs Sonores Records",
+   "aprobado": false,
+   "trackid_music_ids": [
+    678023
+   ],
+   "referencia_12m": {
+    "n": 0
+   },
+   "referencia_todo": {
+    "n": 0
+   },
+   "vecindario_12m": {
+    "n": 0
+   },
+   "cualquier_dj_trackid_12m": {
+    "n": 0,
+    "n_pros_y_vecinos": 0,
+    "pos_media": null,
+    "en_sets_late": 0
+   },
+   "lugar": null,
+   "tocado_por_el_dj": "sin tocar"
+  },
+  {
+   "grupo": "reserva",
+   "pos_set": null,
+   "pos_rel_en_set": null,
+   "tema": "Paul Thomas, Maze 28 - Abundance (Original Mix)",
+   "content_id": "142322723",
+   "bpm": 123.0,
+   "key": "11A",
+   "sello": "Mango Alley",
+   "aprobado": false,
+   "trackid_music_ids": [
+    1448216
+   ],
+   "referencia_12m": {
+    "n": 0
+   },
+   "referencia_todo": {
+    "n": 0
+   },
+   "vecindario_12m": {
+    "n": 0
+   },
+   "cualquier_dj_trackid_12m": {
+    "n": 3,
+    "n_pros_y_vecinos": 0,
+    "pos_media": 0.49,
+    "en_sets_late": 0
+   },
+   "lugar": null,
+   "tocado_por_el_dj": "2x, ultima hace 8 dias"
+  },
+  {
+   "grupo": "reserva",
+   "pos_set": null,
+   "pos_rel_en_set": null,
+   "tema": "Serious Dancers - Canopus (Extended Mix)",
+   "content_id": "202092683",
+   "bpm": 124.0,
+   "key": "11A",
+   "sello": "Univack",
+   "aprobado": false,
+   "trackid_music_ids": [],
+   "referencia_12m": {
+    "n": 0
+   },
+   "referencia_todo": {
+    "n": 0
+   },
+   "vecindario_12m": {
+    "n": 0
+   },
+   "cualquier_dj_trackid_12m": {
+    "n": 0,
+    "n_pros_y_vecinos": 0,
+    "pos_media": null,
+    "en_sets_late": 0
+   },
+   "lugar": null,
+   "tocado_por_el_dj": "sin tocar"
+  },
+  {
+   "grupo": "reserva",
+   "pos_set": null,
+   "pos_rel_en_set": null,
+   "tema": "Joplyn - Speak To Me ",
+   "content_id": "21210976",
+   "bpm": 125.0,
+   "key": "11A",
+   "sello": "Get Physical Music",
+   "aprobado": false,
+   "trackid_music_ids": [
+    258711
+   ],
+   "referencia_12m": {
+    "n": 0
+   },
+   "referencia_todo": {
+    "n": 0
+   },
+   "vecindario_12m": {
+    "n": 0
+   },
+   "cualquier_dj_trackid_12m": {
+    "n": 0,
+    "n_pros_y_vecinos": 0,
+    "pos_media": null,
+    "en_sets_late": 0
+   },
+   "lugar": null,
+   "tocado_por_el_dj": "sin tocar"
+  },
+  {
+   "grupo": "reserva",
+   "pos_set": null,
+   "pos_rel_en_set": null,
+   "tema": "Second Sine - Motor City (Sebastian Haas Remix) ",
+   "content_id": "89092658",
+   "bpm": 123.0,
+   "key": "12A",
+   "sello": "YOMO Records",
+   "aprobado": false,
+   "trackid_music_ids": [
+    210384
+   ],
+   "referencia_12m": {
+    "n": 0
+   },
+   "referencia_todo": {
+    "n": 1,
+    "djs": {
+     "Simon Vuarambon": 1
+    },
+    "pos_media": 0.6,
+    "pos_min_max": [
+     0.604,
+     0.604
+    ],
+    "tipos": {
+     "club": 1
+    },
+    "en_cierre_after_peak": 0,
+    "tramo_alto": 0,
+    "arranque_lt_0.3": 0
+   },
+   "vecindario_12m": {
+    "n": 0
+   },
+   "cualquier_dj_trackid_12m": {
+    "n": 0,
+    "n_pros_y_vecinos": 0,
+    "pos_media": null,
+    "en_sets_late": 0
+   },
+   "lugar": null,
+   "tocado_por_el_dj": "sin tocar"
+  },
+  {
+   "grupo": "reserva",
+   "pos_set": null,
+   "pos_rel_en_set": null,
+   "tema": "Praise (BR) - Kiwi (Extended Mix)",
+   "content_id": "261787150",
+   "bpm": 123.0,
+   "key": "5B",
+   "sello": "UV Noir",
+   "aprobado": false,
+   "trackid_music_ids": [],
+   "referencia_12m": {
+    "n": 0
+   },
+   "referencia_todo": {
+    "n": 0
+   },
+   "vecindario_12m": {
+    "n": 0
+   },
+   "cualquier_dj_trackid_12m": {
+    "n": 0,
+    "n_pros_y_vecinos": 0,
+    "pos_media": null,
+    "en_sets_late": 0
+   },
+   "lugar": null,
+   "tocado_por_el_dj": "1x, ultima hace 39 dias"
+  },
+  {
+   "grupo": "reserva",
+   "pos_set": null,
+   "pos_rel_en_set": null,
+   "tema": "Digital Mess - Raspberry Porridge (Cosmonaut Extended Remix)",
+   "content_id": "147366659",
+   "bpm": 123.0,
+   "key": "9B",
+   "sello": "Univack",
+   "aprobado": false,
+   "trackid_music_ids": [
+    1353870
+   ],
+   "referencia_12m": {
+    "n": 1,
+    "djs": {
+     "Emi Galvan": 1
+    },
+    "pos_media": 0.26,
+    "pos_min_max": [
+     0.264,
+     0.264
+    ],
+    "tipos": {
+     "club": 1
+    },
+    "en_cierre_after_peak": 0,
+    "tramo_alto": 0,
+    "arranque_lt_0.3": 1
+   },
+   "referencia_todo": {
+    "n": 1,
+    "djs": {
+     "Emi Galvan": 1
+    },
+    "pos_media": 0.26,
+    "pos_min_max": [
+     0.264,
+     0.264
+    ],
+    "tipos": {
+     "club": 1
+    },
+    "en_cierre_after_peak": 0,
+    "tramo_alto": 0,
+    "arranque_lt_0.3": 1
+   },
+   "vecindario_12m": {
+    "n": 0
+   },
+   "cualquier_dj_trackid_12m": {
+    "n": 2,
+    "n_pros_y_vecinos": 0,
+    "pos_media": 0.4,
+    "en_sets_late": 0
+   },
+   "lugar": null,
+   "tocado_por_el_dj": "sin tocar"
+  },
+  {
+   "grupo": "salio",
+   "pos_set": null,
+   "pos_rel_en_set": null,
+   "tema": "Henry Saiz - We Are All (Hernan Cattaneo & Kevin Di Serna)",
+   "content_id": "73245568",
+   "bpm": 125.0,
+   "key": "8A",
+   "sello": "Natura Sonoris",
+   "aprobado": false,
+   "trackid_music_ids": [
+    1549637
+   ],
+   "referencia_12m": {
+    "n": 1,
+    "djs": {
+     "Hernan Cattaneo": 1
+    },
+    "pos_media": 0.56,
+    "pos_min_max": [
+     0.564,
+     0.564
+    ],
+    "tipos": {
+     "late": 1
+    },
+    "en_cierre_after_peak": 1,
+    "tramo_alto": 1,
+    "arranque_lt_0.3": 0
+   },
+   "referencia_todo": {
+    "n": 1,
+    "djs": {
+     "Hernan Cattaneo": 1
+    },
+    "pos_media": 0.56,
+    "pos_min_max": [
+     0.564,
+     0.564
+    ],
+    "tipos": {
+     "late": 1
+    },
+    "en_cierre_after_peak": 1,
+    "tramo_alto": 1,
+    "arranque_lt_0.3": 0
+   },
+   "vecindario_12m": {
+    "n": 0
+   },
+   "cualquier_dj_trackid_12m": {
+    "n": 3,
+    "n_pros_y_vecinos": 1,
+    "pos_media": 0.43,
+    "en_sets_late": 1
+   },
+   "lugar": null,
+   "tocado_por_el_dj": null
+  },
+  {
+   "grupo": "salio",
+   "pos_set": null,
+   "pos_rel_en_set": null,
+   "tema": "Korolova & Monophase (IT) - Reactive (Extended Mix)",
+   "content_id": "189709057",
+   "bpm": 125.0,
+   "key": "8A",
+   "sello": "Captive Soul",
+   "aprobado": false,
+   "trackid_music_ids": [
+    653673
+   ],
+   "referencia_12m": {
+    "n": 0
+   },
+   "referencia_todo": {
+    "n": 0
+   },
+   "vecindario_12m": {
+    "n": 0
+   },
+   "cualquier_dj_trackid_12m": {
+    "n": 1,
+    "n_pros_y_vecinos": 0,
+    "pos_media": 0.21,
+    "en_sets_late": 0
+   },
+   "lugar": null,
+   "tocado_por_el_dj": null
+  },
+  {
+   "grupo": "salio",
+   "pos_set": null,
+   "pos_rel_en_set": null,
+   "tema": "Dave Seaman - Nightfalls (Dilby Remix)",
+   "content_id": "231382469",
+   "bpm": 125.0,
+   "key": "6A",
+   "sello": "Selador",
+   "aprobado": false,
+   "trackid_music_ids": [
+    1471422
+   ],
+   "referencia_12m": {
+    "n": 1,
+    "djs": {
+     "Hernan Cattaneo": 1
+    },
+    "pos_media": 0.22,
+    "pos_min_max": [
+     0.218,
+     0.218
+    ],
+    "tipos": {
+     "club": 1
+    },
+    "en_cierre_after_peak": 0,
+    "tramo_alto": 0,
+    "arranque_lt_0.3": 1
+   },
+   "referencia_todo": {
+    "n": 1,
+    "djs": {
+     "Hernan Cattaneo": 1
+    },
+    "pos_media": 0.22,
+    "pos_min_max": [
+     0.218,
+     0.218
+    ],
+    "tipos": {
+     "club": 1
+    },
+    "en_cierre_after_peak": 0,
+    "tramo_alto": 0,
+    "arranque_lt_0.3": 1
+   },
+   "vecindario_12m": {
+    "n": 3,
+    "djs": {
+     "Dave Seaman": 3
+    },
+    "pos_media": 0.48,
+    "pos_min_max": [
+     0.404,
+     0.555
+    ],
+    "tipos": {
+     "club": 1,
+     "warm": 1,
+     "radio": 1
+    },
+    "en_cierre_after_peak": 0,
+    "tramo_alto": 0,
+    "arranque_lt_0.3": 0
+   },
+   "cualquier_dj_trackid_12m": {
+    "n": 12,
+    "n_pros_y_vecinos": 4,
+    "pos_media": 0.62,
+    "en_sets_late": 0
+   },
+   "lugar": null,
+   "tocado_por_el_dj": null
+  },
+  {
+   "grupo": "salio",
+   "pos_set": null,
+   "pos_rel_en_set": null,
+   "tema": "Andy Woldman - Roots (Extended Mix)",
+   "content_id": "89377445",
+   "bpm": 125.0,
+   "key": "2A",
+   "sello": "The Soundgarden",
+   "aprobado": false,
+   "trackid_music_ids": [
+    1496548
+   ],
+   "referencia_12m": {
+    "n": 0
+   },
+   "referencia_todo": {
+    "n": 0
+   },
+   "vecindario_12m": {
+    "n": 0
+   },
+   "cualquier_dj_trackid_12m": {
+    "n": 1,
+    "n_pros_y_vecinos": 0,
+    "pos_media": 0.74,
+    "en_sets_late": 0
+   },
+   "lugar": null,
+   "tocado_por_el_dj": null
+  },
+  {
+   "grupo": "salio",
+   "pos_set": null,
+   "pos_rel_en_set": null,
+   "tema": "Etzu Mahkayah - Pekovanye",
+   "content_id": "spotify:3CSYzERH2FQ8SlIJr5ueHI",
+   "bpm": null,
+   "key": null,
+   "sello": null,
+   "aprobado": false,
+   "trackid_music_ids": [],
+   "referencia_12m": {
+    "n": 0
+   },
+   "referencia_todo": {
+    "n": 0
+   },
+   "vecindario_12m": {
+    "n": 0
+   },
+   "cualquier_dj_trackid_12m": {
+    "n": 0,
+    "n_pros_y_vecinos": 0,
+    "pos_media": null,
+    "en_sets_late": 0
+   },
+   "lugar": null,
+   "tocado_por_el_dj": null
+  },
+  {
+   "grupo": "salio",
+   "pos_set": null,
+   "pos_rel_en_set": null,
+   "tema": "Nicolas Viana - Fog Machine (Extended Mix)",
+   "content_id": "252350736",
+   "bpm": 124.0,
+   "key": "6B",
+   "sello": "Univack",
+   "aprobado": false,
+   "trackid_music_ids": [
+    1334366
+   ],
+   "referencia_12m": {
+    "n": 0
+   },
+   "referencia_todo": {
+    "n": 0
+   },
+   "vecindario_12m": {
+    "n": 0
+   },
+   "cualquier_dj_trackid_12m": {
+    "n": 2,
+    "n_pros_y_vecinos": 0,
+    "pos_media": 0.6,
+    "en_sets_late": 0
+   },
+   "lugar": null,
+   "tocado_por_el_dj": null
+  }
+ ],
+ "candidatos": [
+  {
+   "tema": "D'nox & Elan Myles - Open Your Eyes",
+   "content_id": "46325483",
+   "muzpa_id": null,
+   "muzpa_nombre": null,
+   "version_verificada": true,
+   "bpm": 125.0,
+   "key": "6A",
+   "menor": true,
+   "genero": "Progressive House",
+   "sello": "Sprout",
+   "publicado_muzpa": null,
+   "quien_lo_toca_arriba_6m": [
+    "D-Nox"
+   ],
+   "n_arriba_6m": 2,
+   "n_arriba_en_sets_late_6m": 0,
+   "n_pasadas_pros_12m": 3,
+   "share_arriba_12m": 0.67,
+   "pos_media_12m": 0.68,
+   "pase_real_junto_a_aprobado": [
+    {
+     "aprobado": "Golan Zocher, Ojeni, NETAAA - Magma (COQUEIT Extended Mix)",
+     "lado": "despues del aprobado",
+     "dj": "Hernan Cattaneo",
+     "set": "HERNAN CATTANEO B2B EDU IMBERNON 17.10.2026 @ Fayer, Marina Beach Club Valencia",
+     "fecha": "2026-10-17",
+     "pos": 0.448,
+     "hueco_min": 0.3
+    },
+    {
+     "aprobado": "Mercurio, Sasha - Songstar (Original Mix)",
+     "lado": "antes del aprobado",
+     "dj": "Hernan Cattaneo",
+     "set": "HERNAN CATTANEO B2B EDU IMBERNON 17.10.2026 @ Fayer, Marina Beach Club Valencia",
+     "fecha": "2026-10-17",
+     "pos": 0.487,
+     "hueco_min": 0.0
+    }
+   ],
+   "ya_paso_por_el_165": false,
+   "energia_percibida": null,
+   "tocado_por_el_dj": "sin tocar",
+   "score": 19.83,
+   "pasadas_arriba": [
+    {
+     "dj": "D-Nox",
+     "set": "D-Nox Set at We Shine 2026, Brazil [4K Progressive House & Techno] #dnox",
+     "fecha": "2026-11-08",
+     "tipo": "club",
+     "pos": 0.808,
+     "dur_h": 3.1
+    },
+    {
+     "dj": "D-Nox",
+     "set": "DNOX @ BALANCE Festival Croatia 2026",
+     "fecha": "2026-08-21",
+     "tipo": "club",
+     "pos": 0.745,
+     "dur_h": 2.0
+    }
+   ]
+  },
+  {
+   "tema": "Applescal - Turned",
+   "content_id": null,
+   "muzpa_id": 8955491,
+   "muzpa_nombre": "Applescal - Turned (Original Mix)",
+   "version_verificada": true,
+   "bpm": 126.0,
+   "key": "6A",
+   "menor": true,
+   "genero": "Progressive",
+   "sello": "Flores",
+   "publicado_muzpa": "2026-05-28",
+   "quien_lo_toca_arriba_6m": [
+    "Nicolas Rada b2b Marcelo Vasami"
+   ],
+   "n_arriba_6m": 1,
+   "n_arriba_en_sets_late_6m": 1,
+   "n_pasadas_pros_12m": 1,
+   "share_arriba_12m": 1.0,
+   "pos_media_12m": 0.77,
+   "pase_real_junto_a_aprobado": [
+    {
+     "aprobado": "Mercurio, Sasha - Songstar (Original Mix)",
+     "lado": "despues del aprobado",
+     "dj": "Nicolas Rada b2b Marcelo Vasami",
+     "set": "Marcelo Vasami B2B Nicolas Rada at Lemuria Boat Party 2026",
+     "fecha": "2026-10-29",
+     "pos": 0.753,
+     "hueco_min": 1.6
+    }
+   ],
+   "ya_paso_por_el_165": false,
+   "energia_percibida": null,
+   "tocado_por_el_dj": null,
+   "score": 17.25,
+   "pasadas_arriba": [
+    {
+     "dj": "Nicolas Rada b2b Marcelo Vasami",
+     "set": "Marcelo Vasami B2B Nicolas Rada at Lemuria Boat Party 2026",
+     "fecha": "2026-10-29",
+     "tipo": "late",
+     "pos": 0.768,
+     "dur_h": 7.6
+    }
+   ]
+  },
+  {
+   "tema": "Hernan Cattaneo, Hicky & Kalo, Guy Mantzur, Chicola - Distant Memories (Guy Mantzur & Chicola Remix)",
+   "content_id": "122576994",
+   "muzpa_id": null,
+   "muzpa_nombre": null,
+   "version_verificada": true,
+   "bpm": 123.0,
+   "key": "7A",
+   "menor": true,
+   "genero": "Progressive House",
+   "sello": "Watergate Records",
+   "publicado_muzpa": null,
+   "quien_lo_toca_arriba_6m": [
+    "Guy J b2b Guy Mantzur"
+   ],
+   "n_arriba_6m": 1,
+   "n_arriba_en_sets_late_6m": 0,
+   "n_pasadas_pros_12m": 1,
+   "share_arriba_12m": 1.0,
+   "pos_media_12m": 0.69,
+   "pase_real_junto_a_aprobado": [
+    {
+     "aprobado": "Julian Nates - Simulator Reset (Original Mix)",
+     "lado": "antes del aprobado",
+     "dj": "Guy J b2b Guy Mantzur",
+     "set": "GUY J B2B GUY MANTZUR | LOVELAND FESTIVAL 2026",
+     "fecha": "2026-11-06",
+     "pos": 0.734,
+     "hueco_min": -0.2
+    }
+   ],
+   "ya_paso_por_el_165": false,
+   "energia_percibida": null,
+   "tocado_por_el_dj": "sin tocar",
+   "score": 15.0,
+   "pasadas_arriba": [
+    {
+     "dj": "Guy J b2b Guy Mantzur",
+     "set": "GUY J B2B GUY MANTZUR | LOVELAND FESTIVAL 2026",
+     "fecha": "2026-11-06",
+     "tipo": "club",
+     "pos": 0.685,
+     "dur_h": 1.9
+    }
+   ]
+  },
+  {
+   "tema": "Emi Galvan - Supernova",
+   "content_id": "206841769",
+   "muzpa_id": null,
+   "muzpa_nombre": null,
+   "version_verificada": true,
+   "bpm": 123.0,
+   "key": "12B",
+   "menor": false,
+   "genero": "Organic House",
+   "sello": "Melody Of the Soul",
+   "publicado_muzpa": null,
+   "quien_lo_toca_arriba_6m": [
+    "Emi Galvan"
+   ],
+   "n_arriba_6m": 1,
+   "n_arriba_en_sets_late_6m": 0,
+   "n_pasadas_pros_12m": 2,
+   "share_arriba_12m": 0.5,
+   "pos_media_12m": 0.62,
+   "pase_real_junto_a_aprobado": [
+    {
+     "aprobado": "Golan Zocher, Ojeni, NETAAA - Magma (COQUEIT Extended Mix)",
+     "lado": "despues del aprobado",
+     "dj": "Emi Galvan",
+     "set": "Emi Galvan - Progressive House Dj Set - Palacio Alsina, Cordoba",
+     "fecha": "2026-11-10",
+     "pos": 0.877,
+     "hueco_min": 0.4
+    }
+   ],
+   "ya_paso_por_el_165": false,
+   "energia_percibida": null,
+   "tocado_por_el_dj": "sin tocar",
+   "score": 10.0,
+   "pasadas_arriba": [
+    {
+     "dj": "Emi Galvan",
+     "set": "Emi Galvan - Progressive House Dj Set - Palacio Alsina, Cordoba",
+     "fecha": "2026-11-10",
+     "tipo": "club",
+     "pos": 0.918,
+     "dur_h": 2.0
+    }
+   ]
+  },
+  {
+   "tema": "Nicolas Rada - Moonrise",
+   "content_id": "91857846",
+   "muzpa_id": null,
+   "muzpa_nombre": null,
+   "version_verificada": true,
+   "bpm": 123.0,
+   "key": "8A",
+   "menor": true,
+   "genero": "Progressive House",
+   "sello": "Vapour Recordings",
+   "publicado_muzpa": null,
+   "quien_lo_toca_arriba_6m": [
+    "Nicolas Rada b2b Marcelo Vasami"
+   ],
+   "n_arriba_6m": 1,
+   "n_arriba_en_sets_late_6m": 1,
+   "n_pasadas_pros_12m": 3,
+   "share_arriba_12m": 0.33,
+   "pos_media_12m": 0.6,
+   "pase_real_junto_a_aprobado": [
+    {
+     "aprobado": "Melodiam (AR) - Molicocha (Extended Mix)",
+     "lado": "antes del aprobado",
+     "dj": "Nicolas Rada b2b Marcelo Vasami",
+     "set": "Marcelo Vasami B2B Nicolas Rada at Lemuria Boat Party 2026",
+     "fecha": "2026-10-29",
+     "pos": 0.821,
+     "hueco_min": 4.6
+    }
+   ],
+   "ya_paso_por_el_165": false,
+   "energia_percibida": null,
+   "tocado_por_el_dj": "sin tocar",
+   "score": 9.58,
+   "pasadas_arriba": [
+    {
+     "dj": "Nicolas Rada b2b Marcelo Vasami",
+     "set": "Marcelo Vasami B2B Nicolas Rada at Lemuria Boat Party 2026",
+     "fecha": "2026-10-29",
+     "tipo": "late",
+     "pos": 0.8,
+     "dur_h": 7.6
+    }
+   ]
+  },
+  {
+   "tema": "Andre Moret - Bluish (Extended Mix)",
+   "content_id": null,
+   "muzpa_id": 8999355,
+   "muzpa_nombre": "Andre Moret - Bluish (Extended Mix)",
+   "version_verificada": true,
+   "bpm": 125.0,
+   "key": "8A",
+   "menor": true,
+   "genero": "Progressive",
+   "sello": "Sprout",
+   "publicado_muzpa": "2026-06-12",
+   "quien_lo_toca_arriba_6m": [
+    "Nicolas Rada b2b Marcelo Vasami"
+   ],
+   "n_arriba_6m": 1,
+   "n_arriba_en_sets_late_6m": 1,
+   "n_pasadas_pros_12m": 3,
+   "share_arriba_12m": 0.33,
+   "pos_media_12m": 0.3,
+   "pase_real_junto_a_aprobado": [
+    {
+     "aprobado": "Melodiam (AR) - Molicocha (Extended Mix)",
+     "lado": "despues del aprobado",
+     "dj": "Nicolas Rada b2b Marcelo Vasami",
+     "set": "Marcelo Vasami B2B Nicolas Rada at Lemuria Boat Party 2026",
+     "fecha": "2026-10-29",
+     "pos": 0.821,
+     "hueco_min": -0.1
+    }
+   ],
+   "ya_paso_por_el_165": false,
+   "energia_percibida": null,
+   "tocado_por_el_dj": null,
+   "score": 9.58,
+   "pasadas_arriba": [
+    {
+     "dj": "Nicolas Rada b2b Marcelo Vasami",
+     "set": "Marcelo Vasami B2B Nicolas Rada at Lemuria Boat Party 2026",
+     "fecha": "2026-10-29",
+     "tipo": "late",
+     "pos": 0.832,
+     "dur_h": 7.6
+    }
+   ]
+  },
+  {
+   "tema": "Ezequiel Arias - Psychodelia (Extended Mix)",
+   "content_id": "63212918",
+   "muzpa_id": null,
+   "muzpa_nombre": null,
+   "version_verificada": true,
+   "bpm": 125.0,
+   "key": "12A",
+   "menor": true,
+   "genero": "Progressive House",
+   "sello": "Anjunadeep",
+   "publicado_muzpa": null,
+   "quien_lo_toca_arriba_6m": [
+    "Kamilo Sanclemente"
+   ],
+   "n_arriba_6m": 1,
+   "n_arriba_en_sets_late_6m": 1,
+   "n_pasadas_pros_12m": 7,
+   "share_arriba_12m": 0.29,
+   "pos_media_12m": 0.64,
+   "pase_real_junto_a_aprobado": [
+    {
+     "aprobado": "Marsh - Too High (Extended Mix)",
+     "lado": "antes del aprobado",
+     "dj": "Ezequiel Arias b2b Marsh",
+     "set": "Ezequiel Arias b2b Marsh | Anjunadeep Open Air: London 2026",
+     "fecha": "2026-10-07",
+     "pos": 0.877,
+     "hueco_min": 0.0
+    }
+   ],
+   "ya_paso_por_el_165": false,
+   "energia_percibida": null,
+   "tocado_por_el_dj": "2x, ultima hace 163 dias",
+   "score": 9.04,
+   "pasadas_arriba": [
+    {
+     "dj": "Kamilo Sanclemente",
+     "set": "Kamilo Sanclemente @ The Bow 2026",
+     "fecha": "2026-08-05",
+     "tipo": "late",
+     "pos": 0.742,
+     "dur_h": 4.5
+    }
+   ]
+  },
+  {
+   "tema": "Simon Vuarambon - Grey Area",
+   "content_id": "237573926",
+   "muzpa_id": null,
+   "muzpa_nombre": null,
+   "version_verificada": true,
+   "bpm": 123.0,
+   "key": "3B",
+   "menor": false,
+   "genero": "Progressive House",
+   "sello": "Bedrock Records",
+   "publicado_muzpa": null,
+   "quien_lo_toca_arriba_6m": [],
+   "n_arriba_6m": 0,
+   "n_arriba_en_sets_late_6m": 0,
+   "n_pasadas_pros_12m": 1,
+   "share_arriba_12m": 1.0,
+   "pos_media_12m": 0.9,
+   "pase_real_junto_a_aprobado": [
+    {
+     "aprobado": "Golan Zocher, Ojeni, NETAAA - Magma (COQUEIT Extended Mix)",
+     "lado": "antes del aprobado",
+     "dj": "Hernan Cattaneo",
+     "set": "HERNAN CATTANEO B2B EDU IMBERNON 17.10.2026 @ Fayer, Marina Beach Club Valencia",
+     "fecha": "2026-10-17",
+     "pos": 0.448,
+     "hueco_min": 11.9
+    }
+   ],
+   "ya_paso_por_el_165": false,
+   "energia_percibida": null,
+   "tocado_por_el_dj": "sin tocar",
+   "score": 9.0,
+   "pasadas_arriba": []
+  },
+  {
+   "tema": "Ezequiel Arias - Go (feat. HANA) [Extended Mix]",
+   "content_id": "114323706",
+   "muzpa_id": null,
+   "muzpa_nombre": null,
+   "version_verificada": true,
+   "bpm": 124.0,
+   "key": "1A",
+   "menor": true,
+   "genero": "Melodic House & Techno",
+   "sello": "Anjunadeep",
+   "publicado_muzpa": null,
+   "quien_lo_toca_arriba_6m": [
+    "Marsh"
+   ],
+   "n_arriba_6m": 1,
+   "n_arriba_en_sets_late_6m": 0,
+   "n_pasadas_pros_12m": 3,
+   "share_arriba_12m": 0.33,
+   "pos_media_12m": 0.59,
+   "pase_real_junto_a_aprobado": [
+    {
+     "aprobado": "Marsh - Too High (Extended Mix)",
+     "lado": "antes del aprobado",
+     "dj": "Marsh",
+     "set": "MARSH - Loveland Festival 2026 (08-08-2026)",
+     "fecha": "2026-08-08",
+     "pos": 0.985,
+     "hueco_min": 2.2
+    }
+   ],
+   "ya_paso_por_el_165": false,
+   "energia_percibida": null,
+   "tocado_por_el_dj": "sin tocar",
+   "score": 8.33,
+   "pasadas_arriba": [
+    {
+     "dj": "Marsh",
+     "set": "MARSH - Loveland Festival 2026 (08-08-2026)",
+     "fecha": "2026-08-08",
+     "tipo": "club",
+     "pos": 0.928,
+     "dur_h": 1.9
+    }
+   ]
+  },
+  {
+   "tema": "Nick Warren - Only I Know What You Said (Emi Galvan Remix)",
+   "content_id": "261233289",
+   "muzpa_id": null,
+   "muzpa_nombre": null,
+   "version_verificada": true,
+   "bpm": 123.0,
+   "key": "8B",
+   "menor": false,
+   "genero": "Progressive House",
+   "sello": "The Soundgarden",
+   "publicado_muzpa": null,
+   "quien_lo_toca_arriba_6m": [
+    "Emi Galvan"
+   ],
+   "n_arriba_6m": 1,
+   "n_arriba_en_sets_late_6m": 0,
+   "n_pasadas_pros_12m": 3,
+   "share_arriba_12m": 0.33,
+   "pos_media_12m": 0.62,
+   "pase_real_junto_a_aprobado": [
+    {
+     "aprobado": "Golan Zocher, Ojeni, NETAAA - Magma (COQUEIT Extended Mix)",
+     "lado": "antes del aprobado",
+     "dj": "Emi Galvan",
+     "set": "Emi Galvan - Progressive House Dj Set - Palacio Alsina, Cordoba",
+     "fecha": "2026-11-10",
+     "pos": 0.877,
+     "hueco_min": 0.8
+    }
+   ],
+   "ya_paso_por_el_165": false,
+   "energia_percibida": null,
+   "tocado_por_el_dj": "sin tocar",
+   "score": 8.33,
+   "pasadas_arriba": [
+    {
+     "dj": "Emi Galvan",
+     "set": "Emi Galvan - Progressive House Dj Set - Palacio Alsina, Cordoba",
+     "fecha": "2026-11-10",
+     "tipo": "club",
+     "pos": 0.826,
+     "dur_h": 2.0
+    }
+   ]
+  },
+  {
+   "tema": "Gehringer - Full Moon",
+   "content_id": null,
+   "muzpa_id": 3137278,
+   "muzpa_nombre": "Gehringer - Full Moon (Original Mix)",
+   "version_verificada": true,
+   "bpm": 126.0,
+   "key": "5A",
+   "menor": true,
+   "genero": "Techno (Peak Time/Driving/Hard)",
+   "sello": "",
+   "publicado_muzpa": "2018-01-14",
+   "quien_lo_toca_arriba_6m": [],
+   "n_arriba_6m": 0,
+   "n_arriba_en_sets_late_6m": 0,
+   "n_pasadas_pros_12m": 0,
+   "share_arriba_12m": 0,
+   "pos_media_12m": null,
+   "pase_real_junto_a_aprobado": [
+    {
+     "aprobado": "Kamilo Sanclemente - Astronauts Nightmares (DJ Ruby Extended Remix)",
+     "lado": "despues del aprobado",
+     "dj": "Nicolas Rada b2b Marcelo Vasami",
+     "set": "Marcelo Vasami B2B Nicolas Rada at Lemuria Boat Party 2025",
+     "fecha": "2025",
+     "pos": 0.883,
+     "hueco_min": 1.0
+    }
+   ],
+   "ya_paso_por_el_165": false,
+   "energia_percibida": null,
+   "tocado_por_el_dj": null,
+   "score": 3.0,
+   "pasadas_arriba": []
+  },
+  {
+   "tema": "Dilby - My Soul (feat. C1) [Extended Mix]",
+   "content_id": "162786839",
+   "muzpa_id": null,
+   "muzpa_nombre": null,
+   "version_verificada": true,
+   "bpm": 125.0,
+   "key": "10A",
+   "menor": true,
+   "genero": "Deep House",
+   "sello": "Narratives",
+   "publicado_muzpa": null,
+   "quien_lo_toca_arriba_6m": [],
+   "n_arriba_6m": 0,
+   "n_arriba_en_sets_late_6m": 0,
+   "n_pasadas_pros_12m": 1,
+   "share_arriba_12m": 0.0,
+   "pos_media_12m": 0.23,
+   "pase_real_junto_a_aprobado": [
+    {
+     "aprobado": "Ruben Karapetyan - State of Progression (Dilby Extended Remix)",
+     "lado": "antes del aprobado",
+     "dj": "Dilby",
+     "set": "Dilby Live from Kater, Berlin - Something For The WKND 008",
+     "fecha": "2026-09-28",
+     "pos": 0.153,
+     "hueco_min": -1.9
+    }
+   ],
+   "ya_paso_por_el_165": false,
+   "energia_percibida": null,
+   "tocado_por_el_dj": "sin tocar",
+   "score": 3.0,
+   "pasadas_arriba": []
+  },
+  {
+   "tema": "Marsh - Aloft",
+   "content_id": "252909816",
+   "muzpa_id": null,
+   "muzpa_nombre": null,
+   "version_verificada": true,
+   "bpm": 126.0,
+   "key": "1A",
+   "menor": true,
+   "genero": "Progressive House",
+   "sello": "Marshan Records",
+   "publicado_muzpa": null,
+   "quien_lo_toca_arriba_6m": [],
+   "n_arriba_6m": 0,
+   "n_arriba_en_sets_late_6m": 0,
+   "n_pasadas_pros_12m": 0,
+   "share_arriba_12m": 0,
+   "pos_media_12m": null,
+   "pase_real_junto_a_aprobado": [
+    {
+     "aprobado": "Marsh - Too High (Extended Mix)",
+     "lado": "antes del aprobado",
+     "dj": "Marsh",
+     "set": "Marsh DJ Set - Live From Visegrád Castle, Hungary",
+     "fecha": null,
+     "pos": 0.976,
+     "hueco_min": 1.6
+    }
+   ],
+   "ya_paso_por_el_165": false,
+   "energia_percibida": null,
+   "tocado_por_el_dj": "sin tocar",
+   "score": 3.0,
+   "pasadas_arriba": []
+  },
+  {
+   "tema": "Agustin Pietrocola - Damage",
+   "content_id": null,
+   "muzpa_id": 8469435,
+   "muzpa_nombre": "Agustin Pietrocola - Damage (Original Mix)",
+   "version_verificada": true,
+   "bpm": 123.0,
+   "key": "1A",
+   "menor": true,
+   "genero": "Progressive",
+   "sello": "UV Noir",
+   "publicado_muzpa": "2025-11-28",
+   "quien_lo_toca_arriba_6m": [],
+   "n_arriba_6m": 0,
+   "n_arriba_en_sets_late_6m": 0,
+   "n_pasadas_pros_12m": 1,
+   "share_arriba_12m": 0.0,
+   "pos_media_12m": 0.61,
+   "pase_real_junto_a_aprobado": [
+    {
+     "aprobado": "Kamilo Sanclemente - Astronauts Nightmares (DJ Ruby Extended Remix)",
+     "lado": "antes del aprobado",
+     "dj": "D-Nox",
+     "set": "December 2025 D-Nox Dj Mix",
+     "fecha": "2025-12-16",
+     "pos": 0.664,
+     "hueco_min": -0.1
+    }
+   ],
+   "ya_paso_por_el_165": false,
+   "energia_percibida": null,
+   "tocado_por_el_dj": null,
+   "score": 3.0,
+   "pasadas_arriba": []
+  },
+  {
+   "tema": "Niko Garcia - The Charm (J.FIZ Remix)",
+   "content_id": null,
+   "muzpa_id": 9019392,
+   "muzpa_nombre": "Niko Garcia, Alain M. - The Charm (J.FIZ Remix)",
+   "version_verificada": true,
+   "bpm": 123.0,
+   "key": "11A",
+   "menor": true,
+   "genero": "Progressive",
+   "sello": "Starlight Music Group",
+   "publicado_muzpa": "2026-06-19",
+   "quien_lo_toca_arriba_6m": [],
+   "n_arriba_6m": 0,
+   "n_arriba_en_sets_late_6m": 0,
+   "n_pasadas_pros_12m": 1,
+   "share_arriba_12m": 0.0,
+   "pos_media_12m": 0.05,
+   "pase_real_junto_a_aprobado": [
+    {
+     "aprobado": "Ruben Karapetyan - State of Progression (Dilby Extended Remix)",
+     "lado": "despues del aprobado",
+     "dj": "Hernan Cattaneo",
+     "set": "HERNAN CATTANEO x DISTRIKT SOUTH | Copenhagen 2026",
+     "fecha": "2026-08-28",
+     "pos": 0.009,
+     "hueco_min": 0.3
+    }
+   ],
+   "ya_paso_por_el_165": false,
+   "energia_percibida": null,
+   "tocado_por_el_dj": null,
+   "score": 3.0,
+   "pasadas_arriba": []
+  },
+  {
+   "tema": "Kamilo Sanclemente - I House U",
+   "content_id": "100657729",
+   "muzpa_id": null,
+   "muzpa_nombre": null,
+   "version_verificada": true,
+   "bpm": 123.0,
+   "key": "5A",
+   "menor": true,
+   "genero": "Progressive House",
+   "sello": "Univack",
+   "publicado_muzpa": null,
+   "quien_lo_toca_arriba_6m": [
+    "Kamilo Sanclemente",
+    "Nicolas Rada b2b Marcelo Vasami"
+   ],
+   "n_arriba_6m": 2,
+   "n_arriba_en_sets_late_6m": 1,
+   "n_pasadas_pros_12m": 4,
+   "share_arriba_12m": 0.5,
+   "pos_media_12m": 0.62,
+   "pase_real_junto_a_aprobado": [],
+   "ya_paso_por_el_165": false,
+   "energia_percibida": null,
+   "tocado_por_el_dj": "sin tocar",
+   "score": 9.5,
+   "pasadas_arriba": [
+    {
+     "dj": "Nicolas Rada b2b Marcelo Vasami",
+     "set": "Marcelo Vasami B2B Nicolas Rada at Lemuria Boat Party 2026",
+     "fecha": "2026-10-29",
+     "tipo": "late",
+     "pos": 0.694,
+     "dur_h": 7.6
+    },
+    {
+     "dj": "Kamilo Sanclemente",
+     "set": "Kamilo Sanclemente: Live from Balance Croatia 2026",
+     "fecha": "2026-10-07",
+     "tipo": "club",
+     "pos": 0.765,
+     "dur_h": 2.0
+    }
+   ]
+  },
+  {
+   "tema": "D-Nox - I Love a Robot",
+   "content_id": null,
+   "muzpa_id": 8960239,
+   "muzpa_nombre": "D-Nox, Andre Moret - I Love a Robot (Original Mix)",
+   "version_verificada": true,
+   "bpm": 124.0,
+   "key": "1A",
+   "menor": true,
+   "genero": "Progressive",
+   "sello": "Balance Music",
+   "publicado_muzpa": "2026-05-30",
+   "quien_lo_toca_arriba_6m": [
+    "D-Nox",
+    "Kamilo Sanclemente"
+   ],
+   "n_arriba_6m": 2,
+   "n_arriba_en_sets_late_6m": 1,
+   "n_pasadas_pros_12m": 4,
+   "share_arriba_12m": 0.5,
+   "pos_media_12m": 0.66,
+   "pase_real_junto_a_aprobado": [],
+   "ya_paso_por_el_165": false,
+   "energia_percibida": null,
+   "tocado_por_el_dj": null,
+   "score": 9.5,
+   "pasadas_arriba": [
+    {
+     "dj": "Kamilo Sanclemente",
+     "set": "Kamilo Sanclemente @ The Bow 2026",
+     "fecha": "2026-08-05",
+     "tipo": "late",
+     "pos": 0.937,
+     "dur_h": 4.5
+    },
+    {
+     "dj": "D-Nox",
+     "set": "Selador Sessions 370 | D-Nox",
+     "fecha": "2026-06-12",
+     "tipo": "radio",
+     "pos": 0.761,
+     "dur_h": 1.0
+    }
+   ]
+  },
+  {
+   "tema": "Lloyd Barwood - Nothing Like It Was (Mixed)",
+   "content_id": "18318351",
+   "muzpa_id": null,
+   "muzpa_nombre": null,
+   "version_verificada": true,
+   "bpm": 125.0,
+   "key": "4A",
+   "menor": true,
+   "genero": "Progressive House",
+   "sello": "Last Night On Earth",
+   "publicado_muzpa": null,
+   "quien_lo_toca_arriba_6m": [
+    "Hernan Cattaneo"
+   ],
+   "n_arriba_6m": 1,
+   "n_arriba_en_sets_late_6m": 1,
+   "n_pasadas_pros_12m": 1,
+   "share_arriba_12m": 1.0,
+   "pos_media_12m": 0.71,
+   "pase_real_junto_a_aprobado": [],
+   "ya_paso_por_el_165": false,
+   "energia_percibida": null,
+   "tocado_por_el_dj": "sin tocar",
+   "score": 8.25,
+   "pasadas_arriba": [
+    {
+     "dj": "Hernan Cattaneo",
+     "set": "HERNAN CATTANEO B2B EDU IMBERNON 17.10.2026 @ Fayer, Marina Beach Club Valencia",
+     "fecha": "2026-10-17",
+     "tipo": "late",
+     "pos": 0.706,
+     "dur_h": 6.3
+    }
+   ]
+  },
+  {
+   "tema": "Guy J - My Existence",
+   "content_id": "218750662",
+   "muzpa_id": null,
+   "muzpa_nombre": null,
+   "version_verificada": true,
+   "bpm": 123.0,
+   "key": "5A",
+   "menor": true,
+   "genero": "Progressive House",
+   "sello": "Early Morning",
+   "publicado_muzpa": null,
+   "quien_lo_toca_arriba_6m": [
+    "Nicolas Rada b2b Marcelo Vasami"
+   ],
+   "n_arriba_6m": 1,
+   "n_arriba_en_sets_late_6m": 1,
+   "n_pasadas_pros_12m": 1,
+   "share_arriba_12m": 1.0,
+   "pos_media_12m": 0.68,
+   "pase_real_junto_a_aprobado": [],
+   "ya_paso_por_el_165": false,
+   "energia_percibida": null,
+   "tocado_por_el_dj": "sin tocar",
+   "score": 8.25,
+   "pasadas_arriba": [
+    {
+     "dj": "Nicolas Rada b2b Marcelo Vasami",
+     "set": "Marcelo Vasami B2B Nicolas Rada at Lemuria Boat Party 2026",
+     "fecha": "2026-10-29",
+     "tipo": "late",
+     "pos": 0.683,
+     "dur_h": 7.6
+    }
+   ]
+  },
+  {
+   "tema": "Alan Dixon - Gravity (Extended Mix)",
+   "content_id": null,
+   "muzpa_id": 8883771,
+   "muzpa_nombre": "Alan Dixon, Mojave Grey - Gravity (Extended Mix)",
+   "version_verificada": true,
+   "bpm": 123.0,
+   "key": "5A",
+   "menor": true,
+   "genero": "Melodic House/Techno",
+   "sello": "Armada Music",
+   "publicado_muzpa": "2026-04-19",
+   "quien_lo_toca_arriba_6m": [
+    "Nicolas Rada b2b Marcelo Vasami"
+   ],
+   "n_arriba_6m": 1,
+   "n_arriba_en_sets_late_6m": 1,
+   "n_pasadas_pros_12m": 1,
+   "share_arriba_12m": 1.0,
+   "pos_media_12m": 0.7,
+   "pase_real_junto_a_aprobado": [],
+   "ya_paso_por_el_165": false,
+   "energia_percibida": null,
+   "tocado_por_el_dj": null,
+   "score": 8.25,
+   "pasadas_arriba": [
+    {
+     "dj": "Nicolas Rada b2b Marcelo Vasami",
+     "set": "Marcelo Vasami B2B Nicolas Rada at Lemuria Boat Party 2026",
+     "fecha": "2026-10-29",
+     "tipo": "late",
+     "pos": 0.704,
+     "dur_h": 7.6
+    }
+   ]
+  },
+  {
+   "tema": "Dilby - Girl on Fire (Extended Mix)",
+   "content_id": null,
+   "muzpa_id": 8965407,
+   "muzpa_nombre": "Dilby, Martin Ka - Girl on Fire (Extended Mix)",
+   "version_verificada": true,
+   "bpm": 123.0,
+   "key": "8B",
+   "menor": false,
+   "genero": "Melodic House/Techno",
+   "sello": "Hollystone Records",
+   "publicado_muzpa": "2026-05-04",
+   "quien_lo_toca_arriba_6m": [
+    "Nicolas Rada b2b Marcelo Vasami"
+   ],
+   "n_arriba_6m": 1,
+   "n_arriba_en_sets_late_6m": 1,
+   "n_pasadas_pros_12m": 1,
+   "share_arriba_12m": 1.0,
+   "pos_media_12m": 0.71,
+   "pase_real_junto_a_aprobado": [],
+   "ya_paso_por_el_165": false,
+   "energia_percibida": null,
+   "tocado_por_el_dj": null,
+   "score": 8.25,
+   "pasadas_arriba": [
+    {
+     "dj": "Nicolas Rada b2b Marcelo Vasami",
+     "set": "Marcelo Vasami B2B Nicolas Rada at Lemuria Boat Party 2026",
+     "fecha": "2026-10-29",
+     "tipo": "late",
+     "pos": 0.713,
+     "dur_h": 7.6
+    }
+   ]
+  },
+  {
+   "tema": "Yves Eaux - Fortuna (HAFT Remix)",
+   "content_id": null,
+   "muzpa_id": 9168975,
+   "muzpa_nombre": "Tash, Yves Eaux - Fortuna (HAFT Remix)",
+   "version_verificada": true,
+   "bpm": 125.0,
+   "key": "5A",
+   "menor": true,
+   "genero": "Progressive",
+   "sello": "Movement Recordings",
+   "publicado_muzpa": "2026-08-15",
+   "quien_lo_toca_arriba_6m": [
+    "Nicolas Rada b2b Marcelo Vasami"
+   ],
+   "n_arriba_6m": 1,
+   "n_arriba_en_sets_late_6m": 1,
+   "n_pasadas_pros_12m": 1,
+   "share_arriba_12m": 1.0,
+   "pos_media_12m": 0.72,
+   "pase_real_junto_a_aprobado": [],
+   "ya_paso_por_el_165": false,
+   "energia_percibida": null,
+   "tocado_por_el_dj": null,
+   "score": 8.25,
+   "pasadas_arriba": [
+    {
+     "dj": "Nicolas Rada b2b Marcelo Vasami",
+     "set": "Marcelo Vasami B2B Nicolas Rada at Lemuria Boat Party 2026",
+     "fecha": "2026-10-29",
+     "tipo": "late",
+     "pos": 0.723,
+     "dur_h": 7.6
+    }
+   ]
+  },
+  {
+   "tema": "Kamilo Sanclemente - No Regrets (Mayro Extended Remix) (Mayro Extended Remix)",
+   "content_id": null,
+   "muzpa_id": 8888358,
+   "muzpa_nombre": "Kamilo Sanclemente - No Regrets (Mayro Extended Remix)",
+   "version_verificada": true,
+   "bpm": 124.0,
+   "key": "5A",
+   "menor": true,
+   "genero": "Progressive",
+   "sello": "Univack",
+   "publicado_muzpa": "2026-05-01",
+   "quien_lo_toca_arriba_6m": [
+    "Kamilo Sanclemente"
+   ],
+   "n_arriba_6m": 1,
+   "n_arriba_en_sets_late_6m": 1,
+   "n_pasadas_pros_12m": 1,
+   "share_arriba_12m": 1.0,
+   "pos_media_12m": 0.69,
+   "pase_real_junto_a_aprobado": [],
+   "ya_paso_por_el_165": false,
+   "energia_percibida": null,
+   "tocado_por_el_dj": null,
+   "score": 8.25,
+   "pasadas_arriba": [
+    {
+     "dj": "Kamilo Sanclemente",
+     "set": "Kamilo Sanclemente @ The Bow 2026",
+     "fecha": "2026-08-05",
+     "tipo": "late",
+     "pos": 0.686,
+     "dur_h": 4.5
+    }
+   ]
+  },
+  {
+   "tema": "Christian Smith - L'Amour Toujours (Kamilo Sanclemente Remix)",
+   "content_id": null,
+   "muzpa_id": 9000079,
+   "muzpa_nombre": "Christian Smith - L'Amour Toujours (Kamilo Sanclemente Remix)",
+   "version_verificada": true,
+   "bpm": 124.0,
+   "key": "1A",
+   "menor": true,
+   "genero": "Progressive",
+   "sello": "Tronic",
+   "publicado_muzpa": "2026-06-12",
+   "quien_lo_toca_arriba_6m": [
+    "Kamilo Sanclemente"
+   ],
+   "n_arriba_6m": 1,
+   "n_arriba_en_sets_late_6m": 1,
+   "n_pasadas_pros_12m": 1,
+   "share_arriba_12m": 1.0,
+   "pos_media_12m": 0.85,
+   "pase_real_junto_a_aprobado": [],
+   "ya_paso_por_el_165": false,
+   "energia_percibida": null,
+   "tocado_por_el_dj": null,
+   "score": 8.25,
+   "pasadas_arriba": [
+    {
+     "dj": "Kamilo Sanclemente",
+     "set": "Kamilo Sanclemente @ The Bow 2026",
+     "fecha": "2026-08-05",
+     "tipo": "late",
+     "pos": 0.85,
+     "dur_h": 4.5
+    }
+   ]
+  },
+  {
+   "tema": "Joseph Ashworth - Cobalt",
+   "content_id": null,
+   "muzpa_id": 5159983,
+   "muzpa_nombre": "Joseph Ashworth - Cobalt (Original Mix)",
+   "version_verificada": true,
+   "bpm": 125.0,
+   "key": "7B",
+   "menor": false,
+   "genero": "Melodic House/Techno",
+   "sello": "Siamese",
+   "publicado_muzpa": "2021-05-22",
+   "quien_lo_toca_arriba_6m": [
+    "D-Nox"
+   ],
+   "n_arriba_6m": 2,
+   "n_arriba_en_sets_late_6m": 0,
+   "n_pasadas_pros_12m": 2,
+   "share_arriba_12m": 1.0,
+   "pos_media_12m": 0.9,
+   "pase_real_junto_a_aprobado": [],
+   "ya_paso_por_el_165": false,
+   "energia_percibida": null,
+   "tocado_por_el_dj": null,
+   "score": 7.5,
+   "pasadas_arriba": [
+    {
+     "dj": "D-Nox",
+     "set": "D-NOX Live @ Levels Brazil | Progressive House & Melodic Techno",
+     "fecha": "2026-08-21",
+     "tipo": "club",
+     "pos": 0.896,
+     "dur_h": 2.5
+    },
+    {
+     "dj": "D-Nox",
+     "set": "D-NOX Live @ Levels Brazil | Progressive House & Melodic Techno",
+     "fecha": "2026-08-21",
+     "tipo": "club",
+     "pos": 0.908,
+     "dur_h": 2.5
+    }
+   ]
+  },
+  {
+   "tema": "HOSH & 1979 - Midnight (The Hanging Tree) [feat. Jalja]",
+   "content_id": null,
+   "muzpa_id": 4041484,
+   "muzpa_nombre": "Hosh & 1979 feat. Jalja - Midnight (The Hanging Tree Original Mix)",
+   "version_verificada": true,
+   "bpm": 124.0,
+   "key": "8A",
+   "menor": true,
+   "genero": "Progressive",
+   "sello": "INSTANT FRYHIDE",
+   "publicado_muzpa": "2020-01-19",
+   "quien_lo_toca_arriba_6m": [
+    "Marsh"
+   ],
+   "n_arriba_6m": 1,
+   "n_arriba_en_sets_late_6m": 0,
+   "n_pasadas_pros_12m": 1,
+   "share_arriba_12m": 1.0,
+   "pos_media_12m": 0.9,
+   "pase_real_junto_a_aprobado": [],
+   "ya_paso_por_el_165": false,
+   "energia_percibida": null,
+   "tocado_por_el_dj": null,
+   "score": 6.0,
+   "pasadas_arriba": [
+    {
+     "dj": "Marsh",
+     "set": "MARSH - Loveland Festival 2026 (08-08-2026)",
+     "fecha": "2026-08-08",
+     "tipo": "club",
+     "pos": 0.895,
+     "dur_h": 1.9
+    }
+   ]
+  },
+  {
+   "tema": "Tim Engelhardt - In Your Head",
+   "content_id": null,
+   "muzpa_id": 9165704,
+   "muzpa_nombre": "Tim Engelhardt - In Your Head (Extended Mix)",
+   "version_verificada": true,
+   "bpm": 125.0,
+   "key": "9A",
+   "menor": true,
+   "genero": "Melodic House/Techno",
+   "sello": "Get Physical Music",
+   "publicado_muzpa": "2026-08-01",
+   "quien_lo_toca_arriba_6m": [
+    "Hernan Cattaneo"
+   ],
+   "n_arriba_6m": 1,
+   "n_arriba_en_sets_late_6m": 0,
+   "n_pasadas_pros_12m": 1,
+   "share_arriba_12m": 1.0,
+   "pos_media_12m": 0.83,
+   "pase_real_junto_a_aprobado": [],
+   "ya_paso_por_el_165": false,
+   "energia_percibida": null,
+   "tocado_por_el_dj": null,
+   "score": 6.0,
+   "pasadas_arriba": [
+    {
+     "dj": "Hernan Cattaneo",
+     "set": "Hernan Cattaneo Live Set C.R.A.F.T. Boat Party Ibiza Global Radio - 04.08.2026",
+     "fecha": "2026-08-04",
+     "tipo": "radio",
+     "pos": 0.834,
+     "dur_h": 3.0
+    }
+   ]
+  },
+  {
+   "tema": "Harry Kaze - Sunlight",
+   "content_id": null,
+   "muzpa_id": 7976825,
+   "muzpa_nombre": "Harry Kaze - Sunlight (Original Mix)",
+   "version_verificada": true,
+   "bpm": 123.0,
+   "key": "10A",
+   "menor": true,
+   "genero": "Melodic House/Techno",
+   "sello": "Diynamic",
+   "publicado_muzpa": "2025-04-25",
+   "quien_lo_toca_arriba_6m": [
+    "Hernan Cattaneo"
+   ],
+   "n_arriba_6m": 1,
+   "n_arriba_en_sets_late_6m": 0,
+   "n_pasadas_pros_12m": 1,
+   "share_arriba_12m": 1.0,
+   "pos_media_12m": 0.93,
+   "pase_real_junto_a_aprobado": [],
+   "ya_paso_por_el_165": false,
+   "energia_percibida": null,
+   "tocado_por_el_dj": null,
+   "score": 6.0,
+   "pasadas_arriba": [
+    {
+     "dj": "Hernan Cattaneo",
+     "set": "NONCITIZENS x HUMANOS x HERNÁN CATTÁNEO — MALLORCA 2026",
+     "fecha": "2026-08-26",
+     "tipo": "club",
+     "pos": 0.932,
+     "dur_h": 2.6
+    }
+   ]
+  },
+  {
+   "tema": "Yahel - For the People (Sasi Remix)",
+   "content_id": null,
+   "muzpa_id": 8918176,
+   "muzpa_nombre": "Yahel, I.Zen - For the People (Sasi Remix)",
+   "version_verificada": true,
+   "bpm": 124.0,
+   "key": "8A",
+   "menor": true,
+   "genero": "Melodic House/Techno",
+   "sello": "Shamanic Tales",
+   "publicado_muzpa": "2026-05-14",
+   "quien_lo_toca_arriba_6m": [
+    "D-Nox"
+   ],
+   "n_arriba_6m": 1,
+   "n_arriba_en_sets_late_6m": 0,
+   "n_pasadas_pros_12m": 1,
+   "share_arriba_12m": 1.0,
+   "pos_media_12m": 0.72,
+   "pase_real_junto_a_aprobado": [],
+   "ya_paso_por_el_165": false,
+   "energia_percibida": null,
+   "tocado_por_el_dj": null,
+   "score": 6.0,
+   "pasadas_arriba": [
+    {
+     "dj": "D-Nox",
+     "set": "D-Nox at Crochestra Sao Paulo",
+     "fecha": "2026-10-20",
+     "tipo": "club",
+     "pos": 0.721,
+     "dur_h": 2.3
+    }
+   ]
+  },
+  {
+   "tema": "AFFKT - Mapa",
+   "content_id": null,
+   "muzpa_id": 8748696,
+   "muzpa_nombre": "AFFKT - Mapa (Original Mix)",
+   "version_verificada": true,
+   "bpm": 126.0,
+   "key": "6A",
+   "menor": true,
+   "genero": "Melodic House/Techno",
+   "sello": "Flores",
+   "publicado_muzpa": "2026-02-27",
+   "quien_lo_toca_arriba_6m": [
+    "D-Nox"
+   ],
+   "n_arriba_6m": 1,
+   "n_arriba_en_sets_late_6m": 0,
+   "n_pasadas_pros_12m": 1,
+   "share_arriba_12m": 1.0,
+   "pos_media_12m": 0.67,
+   "pase_real_junto_a_aprobado": [],
+   "ya_paso_por_el_165": false,
+   "energia_percibida": null,
+   "tocado_por_el_dj": null,
+   "score": 6.0,
+   "pasadas_arriba": [
+    {
+     "dj": "D-Nox",
+     "set": "D-NOX Live @ Levels Brazil | Progressive House & Melodic Techno",
+     "fecha": "2026-08-21",
+     "tipo": "club",
+     "pos": 0.674,
+     "dur_h": 2.5
+    }
+   ]
+  },
+  {
+   "tema": "Rauschhaus - I Am The Ocean",
+   "content_id": null,
+   "muzpa_id": 8862581,
+   "muzpa_nombre": "Rauschhaus - I Am The Ocean (Original Mix)",
+   "version_verificada": true,
+   "bpm": 123.0,
+   "key": "4A",
+   "menor": true,
+   "genero": "Progressive",
+   "sello": "Melody Of the Soul",
+   "publicado_muzpa": "2026-04-23",
+   "quien_lo_toca_arriba_6m": [
+    "Rauschhaus"
+   ],
+   "n_arriba_6m": 1,
+   "n_arriba_en_sets_late_6m": 0,
+   "n_pasadas_pros_12m": 1,
+   "share_arriba_12m": 1.0,
+   "pos_media_12m": 0.75,
+   "pase_real_junto_a_aprobado": [],
+   "ya_paso_por_el_165": false,
+   "energia_percibida": null,
+   "tocado_por_el_dj": null,
+   "score": 6.0,
+   "pasadas_arriba": [
+    {
+     "dj": "Rauschhaus",
+     "set": "Rauschhaus @ Utopia / 3000° Festival / 2026",
+     "fecha": "2026-08-10",
+     "tipo": "club",
+     "pos": 0.746,
+     "dur_h": 2.0
+    }
+   ]
+  },
+  {
+   "tema": "Christian Smith - Mileage Run (Dmitry Molosh Remix)",
+   "content_id": "257936464",
+   "muzpa_id": null,
+   "muzpa_nombre": null,
+   "version_verificada": true,
+   "bpm": 123.0,
+   "key": "4A",
+   "menor": true,
+   "genero": "Progressive House",
+   "sello": "Mango Alley",
+   "publicado_muzpa": null,
+   "quien_lo_toca_arriba_6m": [
+    "Rauschhaus"
+   ],
+   "n_arriba_6m": 1,
+   "n_arriba_en_sets_late_6m": 0,
+   "n_pasadas_pros_12m": 1,
+   "share_arriba_12m": 1.0,
+   "pos_media_12m": 0.89,
+   "pase_real_junto_a_aprobado": [],
+   "ya_paso_por_el_165": false,
+   "energia_percibida": null,
+   "tocado_por_el_dj": "sin tocar",
+   "score": 6.0,
+   "pasadas_arriba": [
+    {
+     "dj": "Rauschhaus",
+     "set": "Rauschhaus @ Utopia / 3000° Festival / 2026",
+     "fecha": "2026-08-10",
+     "tipo": "club",
+     "pos": 0.888,
+     "dur_h": 2.0
+    }
+   ]
+  },
+  {
+   "tema": "Federico Epis - Floyd",
+   "content_id": null,
+   "muzpa_id": 9207858,
+   "muzpa_nombre": "Federico Epis - Floyd (Original Mix)",
+   "version_verificada": true,
+   "bpm": 123.0,
+   "key": "8A",
+   "menor": true,
+   "genero": "Melodic House/Techno",
+   "sello": "Last Night On Earth",
+   "publicado_muzpa": "2026-08-28",
+   "quien_lo_toca_arriba_6m": [
+    "Guy J b2b Guy Mantzur"
+   ],
+   "n_arriba_6m": 1,
+   "n_arriba_en_sets_late_6m": 0,
+   "n_pasadas_pros_12m": 1,
+   "share_arriba_12m": 1.0,
+   "pos_media_12m": 0.91,
+   "pase_real_junto_a_aprobado": [],
+   "ya_paso_por_el_165": false,
+   "energia_percibida": null,
+   "tocado_por_el_dj": null,
+   "score": 6.0,
+   "pasadas_arriba": [
+    {
+     "dj": "Guy J b2b Guy Mantzur",
+     "set": "GUY J B2B GUY MANTZUR | LOVELAND FESTIVAL 2026",
+     "fecha": "2026-11-06",
+     "tipo": "club",
+     "pos": 0.912,
+     "dur_h": 1.9
+    }
+   ]
+  },
+  {
+   "tema": "Dabeat - Your Face (Extended Mix)",
+   "content_id": "160488360",
+   "muzpa_id": null,
+   "muzpa_nombre": null,
+   "version_verificada": true,
+   "bpm": 123.0,
+   "key": "4A",
+   "menor": true,
+   "genero": "Progressive House",
+   "sello": "Clubsonica Records",
+   "publicado_muzpa": null,
+   "quien_lo_toca_arriba_6m": [
+    "Kamilo Sanclemente"
+   ],
+   "n_arriba_6m": 1,
+   "n_arriba_en_sets_late_6m": 0,
+   "n_pasadas_pros_12m": 1,
+   "share_arriba_12m": 1.0,
+   "pos_media_12m": 0.9,
+   "pase_real_junto_a_aprobado": [],
+   "ya_paso_por_el_165": false,
+   "energia_percibida": null,
+   "tocado_por_el_dj": "sin tocar",
+   "score": 6.0,
+   "pasadas_arriba": [
+    {
+     "dj": "Kamilo Sanclemente",
+     "set": "Kamilo Sanclemente: Live from Balance Croatia 2026",
+     "fecha": "2026-10-07",
+     "tipo": "club",
+     "pos": 0.904,
+     "dur_h": 2.0
+    }
+   ]
+  },
+  {
+   "tema": "D-Nox, Ed Steele - Embrace Me",
+   "content_id": null,
+   "muzpa_id": 7695879,
+   "muzpa_nombre": "D-Nox, Ed Steele - Embrace Me (Original Mix)",
+   "version_verificada": true,
+   "bpm": 125.0,
+   "key": "2A",
+   "menor": true,
+   "genero": "Progressive",
+   "sello": "Einmusika Recordings",
+   "publicado_muzpa": "2024-12-07",
+   "quien_lo_toca_arriba_6m": [
+    "D-Nox"
+   ],
+   "n_arriba_6m": 1,
+   "n_arriba_en_sets_late_6m": 0,
+   "n_pasadas_pros_12m": 1,
+   "share_arriba_12m": 1.0,
+   "pos_media_12m": 0.65,
+   "pase_real_junto_a_aprobado": [],
+   "ya_paso_por_el_165": false,
+   "energia_percibida": null,
+   "tocado_por_el_dj": null,
+   "score": 6.0,
+   "pasadas_arriba": [
+    {
+     "dj": "D-Nox",
+     "set": "Selador Sessions 370 | D-Nox",
+     "fecha": "2026-06-12",
+     "tipo": "radio",
+     "pos": 0.646,
+     "dur_h": 1.0
+    }
+   ]
+  },
+  {
+   "tema": "D-Nox - Different Worlds",
+   "content_id": null,
+   "muzpa_id": 8960235,
+   "muzpa_nombre": "D-Nox, Andre Moret - Different Worlds (Original Mix)",
+   "version_verificada": true,
+   "bpm": 123.0,
+   "key": "2A",
+   "menor": true,
+   "genero": "Progressive",
+   "sello": "Balance Music",
+   "publicado_muzpa": "2026-05-30",
+   "quien_lo_toca_arriba_6m": [
+    "D-Nox"
+   ],
+   "n_arriba_6m": 1,
+   "n_arriba_en_sets_late_6m": 0,
+   "n_pasadas_pros_12m": 1,
+   "share_arriba_12m": 1.0,
+   "pos_media_12m": 0.88,
+   "pase_real_junto_a_aprobado": [],
+   "ya_paso_por_el_165": false,
+   "energia_percibida": null,
+   "tocado_por_el_dj": null,
+   "score": 6.0,
+   "pasadas_arriba": [
+    {
+     "dj": "D-Nox",
+     "set": "Selador Sessions 370 | D-Nox",
+     "fecha": "2026-06-12",
+     "tipo": "radio",
+     "pos": 0.875,
+     "dur_h": 1.0
+    }
+   ]
+  },
+  {
+   "tema": "Deestopia - Humanity (Jerome Isma-Ae Remix)",
+   "content_id": "149992581",
+   "muzpa_id": null,
+   "muzpa_nombre": null,
+   "version_verificada": true,
+   "bpm": 124.0,
+   "key": "2A",
+   "menor": true,
+   "genero": "Progressive House",
+   "sello": "Magical Comps",
+   "publicado_muzpa": null,
+   "quien_lo_toca_arriba_6m": [
+    "Ezequiel Arias"
+   ],
+   "n_arriba_6m": 1,
+   "n_arriba_en_sets_late_6m": 0,
+   "n_pasadas_pros_12m": 1,
+   "share_arriba_12m": 1.0,
+   "pos_media_12m": 0.75,
+   "pase_real_junto_a_aprobado": [],
+   "ya_paso_por_el_165": false,
+   "energia_percibida": null,
+   "tocado_por_el_dj": "sin tocar",
+   "score": 6.0,
+   "pasadas_arriba": [
+    {
+     "dj": "Ezequiel Arias",
+     "set": "Ezequiel Arias - Metropolitano Rosario",
+     "fecha": "2026-06-27",
+     "tipo": "club",
+     "pos": 0.75,
+     "dur_h": null
+    }
+   ]
+  },
+  {
+   "tema": "Kamilo Sanclemente - Canon",
+   "content_id": "250153001",
+   "muzpa_id": null,
+   "muzpa_nombre": null,
+   "version_verificada": true,
+   "bpm": 123.0,
+   "key": "9B",
+   "menor": false,
+   "genero": "Progressive House",
+   "sello": "Tronic",
+   "publicado_muzpa": null,
+   "quien_lo_toca_arriba_6m": [
+    "Hernan Cattaneo"
+   ],
+   "n_arriba_6m": 1,
+   "n_arriba_en_sets_late_6m": 0,
+   "n_pasadas_pros_12m": 1,
+   "share_arriba_12m": 1.0,
+   "pos_media_12m": 0.85,
+   "pase_real_junto_a_aprobado": [],
+   "ya_paso_por_el_165": false,
+   "energia_percibida": null,
+   "tocado_por_el_dj": "sin tocar",
+   "score": 6.0,
+   "pasadas_arriba": [
+    {
+     "dj": "Hernan Cattaneo",
+     "set": "Hernan Cattaneo - Resident 805",
+     "fecha": "2026-10-10",
+     "tipo": "radio",
+     "pos": 0.85,
+     "dur_h": null
+    }
+   ]
+  },
+  {
+   "tema": "André Moret - Now Is Just A Dream",
+   "content_id": null,
+   "muzpa_id": 9408158,
+   "muzpa_nombre": "Andre Moret - Now Is Just A Dream (Extended Mix)",
+   "version_verificada": true,
+   "bpm": 123.0,
+   "key": "8A",
+   "menor": true,
+   "genero": "Progressive",
+   "sello": "Melody Of the Soul",
+   "publicado_muzpa": "2026-11-25",
+   "quien_lo_toca_arriba_6m": [
+    "Hernan Cattaneo"
+   ],
+   "n_arriba_6m": 1,
+   "n_arriba_en_sets_late_6m": 0,
+   "n_pasadas_pros_12m": 1,
+   "share_arriba_12m": 1.0,
+   "pos_media_12m": 0.95,
+   "pase_real_junto_a_aprobado": [],
+   "ya_paso_por_el_165": false,
+   "energia_percibida": null,
+   "tocado_por_el_dj": null,
+   "score": 6.0,
+   "pasadas_arriba": [
+    {
+     "dj": "Hernan Cattaneo",
+     "set": "Hernan Cattaneo - Resident 806",
+     "fecha": "2026-10-17",
+     "tipo": "radio",
+     "pos": 0.95,
+     "dur_h": null
+    }
+   ]
+  },
+  {
+   "tema": "Heard Right - All Night Long",
+   "content_id": null,
+   "muzpa_id": 8611830,
+   "muzpa_nombre": "Heard Right - All Night Long (Extended Mix)",
+   "version_verificada": true,
+   "bpm": 124.0,
+   "key": "5A",
+   "menor": true,
+   "genero": "Melodic House/Techno",
+   "sello": "Interstellar Recordings (Insomniac)",
+   "publicado_muzpa": "2026-01-14",
+   "quien_lo_toca_arriba_6m": [
+    "D-Nox"
+   ],
+   "n_arriba_6m": 2,
+   "n_arriba_en_sets_late_6m": 0,
+   "n_pasadas_pros_12m": 3,
+   "share_arriba_12m": 0.67,
+   "pos_media_12m": 0.6,
+   "pase_real_junto_a_aprobado": [],
+   "ya_paso_por_el_165": false,
+   "energia_percibida": null,
+   "tocado_por_el_dj": null,
+   "score": 5.83,
+   "pasadas_arriba": [
+    {
+     "dj": "D-Nox",
+     "set": "D-Nox | Full 3-Hour Live Set @ Ephigenia São Paulo | Progressive House 2026",
+     "fecha": "2026-05-30",
+     "tipo": "club",
+     "pos": 0.715,
+     "dur_h": 3.1
+    },
+    {
+     "dj": "D-Nox",
+     "set": "D-NOX Live @ Levels Brazil | Progressive House & Melodic Techno",
+     "fecha": "2026-08-21",
+     "tipo": "club",
+     "pos": 0.787,
+     "dur_h": 2.5
+    }
+   ]
+  },
+  {
+   "tema": "D-Nox - Everglades (Extended Mix)",
+   "content_id": "235920832",
+   "muzpa_id": null,
+   "muzpa_nombre": null,
+   "version_verificada": true,
+   "bpm": 124.0,
+   "key": "2A",
+   "menor": true,
+   "genero": "Progressive House",
+   "sello": "Sprout",
+   "publicado_muzpa": null,
+   "quien_lo_toca_arriba_6m": [
+    "D-Nox"
+   ],
+   "n_arriba_6m": 2,
+   "n_arriba_en_sets_late_6m": 0,
+   "n_pasadas_pros_12m": 3,
+   "share_arriba_12m": 0.67,
+   "pos_media_12m": 0.65,
+   "pase_real_junto_a_aprobado": [],
+   "ya_paso_por_el_165": false,
+   "energia_percibida": null,
+   "tocado_por_el_dj": "sin tocar",
+   "score": 5.83,
+   "pasadas_arriba": [
+    {
+     "dj": "D-Nox",
+     "set": "D-NOX Live @ Levels Brazil | Progressive House & Melodic Techno",
+     "fecha": "2026-08-21",
+     "tipo": "club",
+     "pos": 0.977,
+     "dur_h": 2.5
+    },
+    {
+     "dj": "D-Nox",
+     "set": "DNOX @ BALANCE Festival Croatia 2026",
+     "fecha": "2026-08-21",
+     "tipo": "club",
+     "pos": 0.697,
+     "dur_h": 2.0
+    }
+   ]
+  },
+  {
+   "tema": "YOTTO - Come Back Baby",
+   "content_id": null,
+   "muzpa_id": 8827496,
+   "muzpa_nombre": "YOTTO - Come Back Baby (Extended Mix)",
+   "version_verificada": true,
+   "bpm": 125.0,
+   "key": "9A",
+   "menor": true,
+   "genero": "Progressive",
+   "sello": "Odd One Out",
+   "publicado_muzpa": "2026-04-09",
+   "quien_lo_toca_arriba_6m": [
+    "D-Nox"
+   ],
+   "n_arriba_6m": 2,
+   "n_arriba_en_sets_late_6m": 0,
+   "n_pasadas_pros_12m": 4,
+   "share_arriba_12m": 0.5,
+   "pos_media_12m": 0.63,
+   "pase_real_junto_a_aprobado": [],
+   "ya_paso_por_el_165": false,
+   "energia_percibida": null,
+   "tocado_por_el_dj": null,
+   "score": 5.0,
+   "pasadas_arriba": [
+    {
+     "dj": "D-Nox",
+     "set": "D-Nox Set at We Shine 2026, Brazil [4K Progressive House & Techno] #dnox",
+     "fecha": "2026-11-08",
+     "tipo": "club",
+     "pos": 0.946,
+     "dur_h": 3.1
+    },
+    {
+     "dj": "D-Nox",
+     "set": "D-Nox Set at We Shine 2026, Brazil [4K Progressive House & Techno] #dnox",
+     "fecha": "2026-11-08",
+     "tipo": "club",
+     "pos": 0.955,
+     "dur_h": 3.1
+    }
+   ]
+  },
+  {
+   "tema": "Marsh, Phenoir & Лео Вуд - In My Arms",
+   "content_id": null,
+   "muzpa_id": 9361911,
+   "muzpa_nombre": "Marsh, Leo Wood, Phenoir - In My Arms (Extended Mix)",
+   "version_verificada": true,
+   "bpm": 124.0,
+   "key": "10A",
+   "menor": true,
+   "genero": "Melodic House/Techno",
+   "sello": "Marshan Records",
+   "publicado_muzpa": "2026-11-03",
+   "quien_lo_toca_arriba_6m": [
+    "Marsh"
+   ],
+   "n_arriba_6m": 1,
+   "n_arriba_en_sets_late_6m": 0,
+   "n_pasadas_pros_12m": 2,
+   "share_arriba_12m": 0.5,
+   "pos_media_12m": 0.48,
+   "pase_real_junto_a_aprobado": [],
+   "ya_paso_por_el_165": false,
+   "energia_percibida": null,
+   "tocado_por_el_dj": null,
+   "score": 4.0,
+   "pasadas_arriba": [
+    {
+     "dj": "Marsh",
+     "set": "MARSH - Loveland Festival 2026 (08-08-2026)",
+     "fecha": "2026-08-08",
+     "tipo": "club",
+     "pos": 0.867,
+     "dur_h": 1.9
+    }
+   ]
+  },
+  {
+   "tema": "Marsh & Ferry Corsten - Attraction (Marsh's Mix)",
+   "content_id": "220272481",
+   "muzpa_id": null,
+   "muzpa_nombre": null,
+   "version_verificada": true,
+   "bpm": 126.0,
+   "key": "7A",
+   "menor": true,
+   "genero": "Progressive House",
+   "sello": "Anjunadeep",
+   "publicado_muzpa": null,
+   "quien_lo_toca_arriba_6m": [
+    "D-Nox"
+   ],
+   "n_arriba_6m": 1,
+   "n_arriba_en_sets_late_6m": 0,
+   "n_pasadas_pros_12m": 2,
+   "share_arriba_12m": 0.5,
+   "pos_media_12m": 0.73,
+   "pase_real_junto_a_aprobado": [],
+   "ya_paso_por_el_165": false,
+   "energia_percibida": null,
+   "tocado_por_el_dj": "sin tocar",
+   "score": 4.0,
+   "pasadas_arriba": [
+    {
+     "dj": "D-Nox",
+     "set": "D-Nox at Crochestra Sao Paulo",
+     "fecha": "2026-10-20",
+     "tipo": "club",
+     "pos": 0.845,
+     "dur_h": 2.3
+    }
+   ]
+  },
+  {
+   "tema": "Rikfell, D'nox & Kamilo Sanclemente - Cold (D-Nox, Kamilo Sanclemente Remix)",
+   "content_id": null,
+   "muzpa_id": 8107969,
+   "muzpa_nombre": "Rikfell - Cold (D-Nox, Kamilo Sanclemente Remix)",
+   "version_verificada": true,
+   "bpm": 124.0,
+   "key": "5B",
+   "menor": false,
+   "genero": "Progressive",
+   "sello": "Sprout",
+   "publicado_muzpa": "2025-06-27",
+   "quien_lo_toca_arriba_6m": [
+    "D-Nox"
+   ],
+   "n_arriba_6m": 1,
+   "n_arriba_en_sets_late_6m": 0,
+   "n_pasadas_pros_12m": 4,
+   "share_arriba_12m": 0.5,
+   "pos_media_12m": 0.58,
+   "pase_real_junto_a_aprobado": [],
+   "ya_paso_por_el_165": false,
+   "energia_percibida": null,
+   "tocado_por_el_dj": null,
+   "score": 4.0,
+   "pasadas_arriba": [
+    {
+     "dj": "D-Nox",
+     "set": "D-Nox Set at We Shine 2026, Brazil [4K Progressive House & Techno] #dnox",
+     "fecha": "2026-11-08",
+     "tipo": "club",
+     "pos": 0.837,
+     "dur_h": 3.1
+    }
+   ]
+  },
+  {
+   "tema": "Adriatique, WhoMadeWho, RÜFÜS DU SOL - Miracle - RÜFÜS DU SOL Remix",
+   "content_id": null,
+   "muzpa_id": 8523217,
+   "muzpa_nombre": "WhoMadeWho, Adriatique, RÜFÜS DU SOL - Miracle - RÜFÜS DU SOL Remix (Original Mix)",
+   "version_verificada": true,
+   "bpm": 123.0,
+   "key": "8B",
+   "menor": false,
+   "genero": "Melodic House/Techno",
+   "sello": "Rose Avenue Records",
+   "publicado_muzpa": "2023-10-13",
+   "quien_lo_toca_arriba_6m": [
+    "D-Nox"
+   ],
+   "n_arriba_6m": 1,
+   "n_arriba_en_sets_late_6m": 0,
+   "n_pasadas_pros_12m": 2,
+   "share_arriba_12m": 0.5,
+   "pos_media_12m": 0.7,
+   "pase_real_junto_a_aprobado": [],
+   "ya_paso_por_el_165": false,
+   "energia_percibida": null,
+   "tocado_por_el_dj": null,
+   "score": 4.0,
+   "pasadas_arriba": [
+    {
+     "dj": "D-Nox",
+     "set": "DNOX @ BALANCE Festival Croatia 2026",
+     "fecha": "2026-08-21",
+     "tipo": "club",
+     "pos": 0.968,
+     "dur_h": 2.0
+    }
+   ]
+  },
+  {
+   "tema": "Kostya Outta - If I Win (Cosmonaut Extended Remix) (Cosmonaut Extended Remix)",
+   "content_id": "151391665",
+   "muzpa_id": null,
+   "muzpa_nombre": null,
+   "version_verificada": true,
+   "bpm": 123.0,
+   "key": "12B",
+   "menor": false,
+   "genero": "Progressive House",
+   "sello": "Univack",
+   "publicado_muzpa": null,
+   "quien_lo_toca_arriba_6m": [
+    "D-Nox"
+   ],
+   "n_arriba_6m": 1,
+   "n_arriba_en_sets_late_6m": 0,
+   "n_pasadas_pros_12m": 2,
+   "share_arriba_12m": 0.5,
+   "pos_media_12m": 0.41,
+   "pase_real_junto_a_aprobado": [],
+   "ya_paso_por_el_165": false,
+   "energia_percibida": {
+    "veto": {
+     "alcance": "el set 150",
+     "fecha": "2026-10-01",
+     "textual": "if i win, nada que ver"
+    },
+    "nota": "temazo total, mi musica",
+    "favorito": true
+   },
+   "tocado_por_el_dj": "sin tocar",
+   "score": 4.0,
+   "pasadas_arriba": [
+    {
+     "dj": "D-Nox",
+     "set": "D-Nox at Crochestra Sao Paulo",
+     "fecha": "2026-10-20",
+     "tipo": "club",
+     "pos": 0.755,
+     "dur_h": 2.3
+    }
+   ]
+  },
+  {
+   "tema": "Christian Smith - Golden Point",
+   "content_id": null,
+   "muzpa_id": 8865717,
+   "muzpa_nombre": "Christian Smith - Golden Point (Original Mix)",
+   "version_verificada": true,
+   "bpm": 124.0,
+   "key": "6A",
+   "menor": true,
+   "genero": "Progressive",
+   "sello": "Bedrock",
+   "publicado_muzpa": "2026-04-24",
+   "quien_lo_toca_arriba_6m": [
+    "D-Nox"
+   ],
+   "n_arriba_6m": 1,
+   "n_arriba_en_sets_late_6m": 0,
+   "n_pasadas_pros_12m": 2,
+   "share_arriba_12m": 0.5,
+   "pos_media_12m": 0.66,
+   "pase_real_junto_a_aprobado": [],
+   "ya_paso_por_el_165": false,
+   "energia_percibida": null,
+   "tocado_por_el_dj": null,
+   "score": 4.0,
+   "pasadas_arriba": [
+    {
+     "dj": "D-Nox",
+     "set": "D-Nox | Full 3-Hour Live Set @ Ephigenia São Paulo | Progressive House 2026",
+     "fecha": "2026-05-30",
+     "tipo": "club",
+     "pos": 0.669,
+     "dur_h": 3.1
+    }
+   ]
+  },
+  {
+   "tema": "D-Nox - Music Matters",
+   "content_id": null,
+   "muzpa_id": 9332984,
+   "muzpa_nombre": "D-Nox, M.O.S. - Music Matters (Extended Mix)",
+   "version_verificada": true,
+   "bpm": 124.0,
+   "key": "1A",
+   "menor": true,
+   "genero": "Progressive",
+   "sello": "Melody Of the Soul",
+   "publicado_muzpa": "2026-06-19",
+   "quien_lo_toca_arriba_6m": [
+    "D-Nox"
+   ],
+   "n_arriba_6m": 1,
+   "n_arriba_en_sets_late_6m": 0,
+   "n_pasadas_pros_12m": 2,
+   "share_arriba_12m": 0.5,
+   "pos_media_12m": 0.67,
+   "pase_real_junto_a_aprobado": [],
+   "ya_paso_por_el_165": false,
+   "energia_percibida": null,
+   "tocado_por_el_dj": null,
+   "score": 4.0,
+   "pasadas_arriba": [
+    {
+     "dj": "D-Nox",
+     "set": "Selador Sessions 370 | D-Nox",
+     "fecha": "2026-06-12",
+     "tipo": "radio",
+     "pos": 0.961,
+     "dur_h": 1.0
+    }
+   ]
+  },
+  {
+   "tema": "Gorkiz & tavaresgui - Solar Wind",
+   "content_id": "4525148",
+   "muzpa_id": null,
+   "muzpa_nombre": null,
+   "version_verificada": true,
+   "bpm": 125.0,
+   "key": "8A",
+   "menor": true,
+   "genero": "Progressive House",
+   "sello": "Spiritual Enhancer",
+   "publicado_muzpa": null,
+   "quien_lo_toca_arriba_6m": [
+    "Hernan Cattaneo"
+   ],
+   "n_arriba_6m": 1,
+   "n_arriba_en_sets_late_6m": 0,
+   "n_pasadas_pros_12m": 3,
+   "share_arriba_12m": 0.33,
+   "pos_media_12m": 0.5,
+   "pase_real_junto_a_aprobado": [],
+   "ya_paso_por_el_165": false,
+   "energia_percibida": null,
+   "tocado_por_el_dj": "sin tocar",
+   "score": 3.33,
+   "pasadas_arriba": [
+    {
+     "dj": "Hernan Cattaneo",
+     "set": "Hernan Cattaneo - Resident 806",
+     "fecha": "2026-10-17",
+     "tipo": "radio",
+     "pos": 0.75,
+     "dur_h": null
+    }
+   ]
+  },
+  {
+   "tema": "Marsh - Beginnings",
+   "content_id": "123212388",
+   "muzpa_id": null,
+   "muzpa_nombre": null,
+   "version_verificada": true,
+   "bpm": 124.0,
+   "key": "9A",
+   "menor": true,
+   "genero": "Melodic House & Techno",
+   "sello": "Marshan Records",
+   "publicado_muzpa": null,
+   "quien_lo_toca_arriba_6m": [
+    "Marsh"
+   ],
+   "n_arriba_6m": 1,
+   "n_arriba_en_sets_late_6m": 0,
+   "n_pasadas_pros_12m": 3,
+   "share_arriba_12m": 0.33,
+   "pos_media_12m": 0.4,
+   "pase_real_junto_a_aprobado": [],
+   "ya_paso_por_el_165": false,
+   "energia_percibida": null,
+   "tocado_por_el_dj": "sin tocar",
+   "score": 3.33,
+   "pasadas_arriba": [
+    {
+     "dj": "Marsh",
+     "set": "MARSH - Loveland Festival 2026 (08-08-2026)",
+     "fecha": "2026-08-08",
+     "tipo": "club",
+     "pos": 0.718,
+     "dur_h": 1.9
+    }
+   ]
+  },
+  {
+   "tema": "Ezequiel Arias - Estimulo (Extended Mix)",
+   "content_id": "104948479",
+   "muzpa_id": null,
+   "muzpa_nombre": null,
+   "version_verificada": true,
+   "bpm": 125.0,
+   "key": "7A",
+   "menor": true,
+   "genero": "Progressive House",
+   "sello": "Anjunadeep",
+   "publicado_muzpa": null,
+   "quien_lo_toca_arriba_6m": [
+    "Ezequiel Arias"
+   ],
+   "n_arriba_6m": 1,
+   "n_arriba_en_sets_late_6m": 0,
+   "n_pasadas_pros_12m": 3,
+   "share_arriba_12m": 0.33,
+   "pos_media_12m": 0.66,
+   "pase_real_junto_a_aprobado": [],
+   "ya_paso_por_el_165": false,
+   "energia_percibida": null,
+   "tocado_por_el_dj": "sin tocar",
+   "score": 3.33,
+   "pasadas_arriba": [
+    {
+     "dj": "Ezequiel Arias",
+     "set": "Ezequiel Arias - Metropolitano Rosario",
+     "fecha": "2026-06-27",
+     "tipo": "club",
+     "pos": 0.956,
+     "dur_h": null
+    }
+   ]
+  },
+  {
+   "tema": "Kamilo Sanclemente, Mauro Aguirre - Goldes Eyes",
+   "content_id": "100368572",
+   "muzpa_id": null,
+   "muzpa_nombre": null,
+   "version_verificada": true,
+   "bpm": 123.0,
+   "key": "6A",
+   "menor": true,
+   "genero": "Progressive House",
+   "sello": "Sudbeat Music",
+   "publicado_muzpa": null,
+   "quien_lo_toca_arriba_6m": [
+    "Kamilo Sanclemente"
+   ],
+   "n_arriba_6m": 1,
+   "n_arriba_en_sets_late_6m": 0,
+   "n_pasadas_pros_12m": 3,
+   "share_arriba_12m": 0.33,
+   "pos_media_12m": 0.38,
+   "pase_real_junto_a_aprobado": [],
+   "ya_paso_por_el_165": false,
+   "energia_percibida": null,
+   "tocado_por_el_dj": "sin tocar",
+   "score": 3.33,
+   "pasadas_arriba": [
+    {
+     "dj": "Kamilo Sanclemente",
+     "set": "Kamilo Sanclemente: Live from Balance Croatia 2026",
+     "fecha": "2026-10-07",
+     "tipo": "club",
+     "pos": 0.718,
+     "dur_h": 2.0
+    }
+   ]
+  },
+  {
+   "tema": "Kamilo Sanclemente - Tribe",
+   "content_id": "246737613",
+   "muzpa_id": null,
+   "muzpa_nombre": null,
+   "version_verificada": true,
+   "bpm": 123.0,
+   "key": "7B",
+   "menor": false,
+   "genero": "Progressive House",
+   "sello": "Univack",
+   "publicado_muzpa": null,
+   "quien_lo_toca_arriba_6m": [
+    "Kamilo Sanclemente"
+   ],
+   "n_arriba_6m": 1,
+   "n_arriba_en_sets_late_6m": 0,
+   "n_pasadas_pros_12m": 4,
+   "share_arriba_12m": 0.25,
+   "pos_media_12m": 0.54,
+   "pase_real_junto_a_aprobado": [],
+   "ya_paso_por_el_165": false,
+   "energia_percibida": null,
+   "tocado_por_el_dj": "sin tocar",
+   "score": 3.0,
+   "pasadas_arriba": [
+    {
+     "dj": "Kamilo Sanclemente",
+     "set": "Kamilo Sanclemente: Live from Balance Croatia 2026",
+     "fecha": "2026-10-07",
+     "tipo": "club",
+     "pos": 0.672,
+     "dur_h": 2.0
+    }
+   ]
+  }
+ ],
+ "setlists_cargados": [
+  {
+   "archivo": "data/setlists/andre-moret_mixologic-014.json",
+   "dj": "Andre Moret",
+   "evento": "Mixologic 014",
+   "fecha": null,
+   "n": 18,
+   "n_identificados": 18,
+   "huecos_id": 0,
+   "cobertura_key": 0.944,
+   "cobertura_bpm": 0.944,
+   "fuente": "https://soundcloud.com/sudbeat/mixologic-014-andre-moret"
+  },
+  {
+   "archivo": "data/setlists/cendryma_352-subido-a-trackid-2025-12.json",
+   "dj": "Cendryma",
+   "evento": "#352 (subido a trackid 2025-12)",
+   "fecha": null,
+   "n": 14,
+   "n_identificados": 14,
+   "huecos_id": 0,
+   "cobertura_key": 1.0,
+   "cobertura_bpm": 1.0,
+   "fuente": "https://soundcloud.com/musicuneednetwork/352-cendryma"
+  },
+  {
+   "archivo": "data/setlists/cendryma_brcast-135-subido-a-trackid-2025-08.json",
+   "dj": "Cendryma",
+   "evento": "BRCast #135 (subido a trackid 2025-08)",
+   "fecha": null,
+   "n": 12,
+   "n_identificados": 12,
+   "huecos_id": 0,
+   "cobertura_key": 0.75,
+   "cobertura_bpm": 0.75,
+   "fuente": "https://soundcloud.com/bangaloreravecommunity/brcast-bangalore-rave"
+  },
+  {
+   "archivo": "data/setlists/cendryma_dj-set-27-feb-2026_2026-02-27.json",
+   "dj": "Cendryma",
+   "evento": "DJ Set 27 Feb 2026",
+   "fecha": "2026-02-27",
+   "n": 18,
+   "n_identificados": 18,
+   "huecos_id": 0,
+   "cobertura_key": 0.833,
+   "cobertura_bpm": 0.833,
+   "fuente": "https://soundcloud.com/cendrymamusic/cendryma-dj-set-27-feb-2026"
+  },
+  {
+   "archivo": "data/setlists/cendryma_dj-set-14-nov-2026_2026-11-14.json",
+   "dj": "Cendryma",
+   "evento": "DJ Set 14 Nov 2026",
+   "fecha": "2026-11-14",
+   "n": 35,
+   "n_identificados": 25,
+   "huecos_id": 10,
+   "cobertura_key": 0.96,
+   "cobertura_bpm": 0.96,
+   "fuente": "https://soundcloud.com/cendrymamusic/cendryma-dj-set-14-nov-2026"
+  },
+  {
+   "archivo": "data/setlists/d-nox_underhertz-general-roca.json",
+   "dj": "D-Nox",
+   "evento": "Underhertz General Roca",
+   "fecha": null,
+   "n": 38,
+   "n_identificados": 36,
+   "huecos_id": 2,
+   "cobertura_key": 0.889,
+   "cobertura_bpm": 0.889,
+   "fuente": "https://soundcloud.com/d-nox_official/d-nox-progressive-house-extended-set-underhertz-general-roca-argentina"
+  },
+  {
+   "archivo": "data/setlists/d-nox_crochestra-sao-paulo-subido-a-trackid-2026-10.json",
+   "dj": "D-Nox",
+   "evento": "Crochestra Sao Paulo (subido a trackid 2026-10)",
+   "fecha": null,
+   "n": 26,
+   "n_identificados": 25,
+   "huecos_id": 1,
+   "cobertura_key": 0.96,
+   "cobertura_bpm": 0.96,
+   "fuente": "https://soundcloud.com/d-nox_official/d-nox-at-crochestra-sao-paulo"
+  },
+  {
+   "archivo": "data/setlists/d-nox_dnox-balance-festival-croatia-2026-subido-a-trackid-2026-08.json",
+   "dj": "D-Nox",
+   "evento": "DNOX @ BALANCE Festival Croatia 2026 (subido a trackid 2026-08)",
+   "fecha": null,
+   "n": 23,
+   "n_identificados": 23,
+   "huecos_id": 0,
+   "cobertura_key": 0.913,
+   "cobertura_bpm": 0.913,
+   "fuente": "https://soundcloud.com/d-nox_official/dnox-balance-2026"
+  },
+  {
+   "archivo": "data/setlists/d-nox_balance-croatia-027-subido-a-trackid-2025-06.json",
+   "dj": "D-Nox",
+   "evento": "Balance Croatia 027 (subido a trackid 2025-06)",
+   "fecha": null,
+   "n": 17,
+   "n_identificados": 17,
+   "huecos_id": 0,
+   "cobertura_key": 0.824,
+   "cobertura_bpm": 0.824,
+   "fuente": "https://soundcloud.com/balance-series/balance-croatia-027-d-nox"
+  },
+  {
+   "archivo": "data/setlists/d-nox_december-2025-dj-mix-subido-a-trackid-2025-12.json",
+   "dj": "D-Nox",
+   "evento": "December 2025 Dj Mix (subido a trackid 2025-12)",
+   "fecha": null,
+   "n": 16,
+   "n_identificados": 16,
+   "huecos_id": 0,
+   "cobertura_key": 1.0,
+   "cobertura_bpm": 1.0,
+   "fuente": "https://soundcloud.com/d-nox_official/december-2025-d-nox-dj-mix"
+  },
+  {
+   "archivo": "data/setlists/d-nox_dj-mix-october-2025-subido-a-trackid-2025-10.json",
+   "dj": "D-Nox",
+   "evento": "Dj Mix October 2025 (subido a trackid 2025-10)",
+   "fecha": null,
+   "n": 11,
+   "n_identificados": 11,
+   "huecos_id": 0,
+   "cobertura_key": 1.0,
+   "cobertura_bpm": 1.0,
+   "fuente": "https://soundcloud.com/d-nox_official/d-nox-dj-mix-october-2025"
+  },
+  {
+   "archivo": "data/setlists/d-nox_universo-paralello-2025_2025.json",
+   "dj": "D-Nox",
+   "evento": "Universo Paralello 2025",
+   "fecha": "2025",
+   "n": 32,
+   "n_identificados": 31,
+   "huecos_id": 1,
+   "cobertura_key": 0.839,
+   "cobertura_bpm": 0.839,
+   "fuente": "https://soundcloud.com/d-nox_official/d-nox-live-set-universo-paralello-2025-soundcloud24bit"
+  },
+  {
+   "archivo": "data/setlists/d-nox_balance-croatia-2025_2025.json",
+   "dj": "D-Nox",
+   "evento": "Balance Croatia 2025",
+   "fecha": "2025",
+   "n": 27,
+   "n_identificados": 24,
+   "huecos_id": 3,
+   "cobertura_key": 0.917,
+   "cobertura_bpm": 0.917,
+   "fuente": "https://soundcloud.com/balance-series/d-nox-live-from-balance-croatia-2025"
+  },
+  {
+   "archivo": "data/setlists/d-nox_caos-club-campinas_2025-05-17.json",
+   "dj": "D-Nox",
+   "evento": "Caos Club Campinas",
+   "fecha": "2025-05-17",
+   "n": 23,
+   "n_identificados": 23,
+   "huecos_id": 0,
+   "cobertura_key": 1.0,
+   "cobertura_bpm": 1.0,
+   "fuente": "https://soundcloud.com/d-nox_official/d-nox-caos-club-campinas-17-5"
+  },
+  {
+   "archivo": "data/setlists/d-nox_we-shine-2026-brazil_2026.json",
+   "dj": "D-Nox",
+   "evento": "We Shine 2026 Brazil",
+   "fecha": "2026",
+   "n": 31,
+   "n_identificados": 29,
+   "huecos_id": 2,
+   "cobertura_key": 0.931,
+   "cobertura_bpm": 0.931,
+   "fuente": "https://www.youtube.com/watch?v=GcDtZA_Xvxk"
+  },
+  {
+   "archivo": "data/setlists/d-nox_dedge_2026-01-25.json",
+   "dj": "D-Nox",
+   "evento": "Dedge",
+   "fecha": "2026-01-25",
+   "n": 42,
+   "n_identificados": 34,
+   "huecos_id": 8,
+   "cobertura_key": 0.853,
+   "cobertura_bpm": 0.853,
+   "fuente": "https://soundcloud.com/d-nox_official/d-nox-dj-set-dedge-25-01-1"
+  },
+  {
+   "archivo": "data/setlists/d-nox-b2b-zac_warung-tour-2025_2025.json",
+   "dj": "D-Nox b2b ZAC",
+   "evento": "Warung Tour 2025",
+   "fecha": "2025",
+   "n": 38,
+   "n_identificados": 37,
+   "huecos_id": 1,
+   "cobertura_key": 0.892,
+   "cobertura_bpm": 0.892,
+   "fuente": "https://www.youtube.com/watch?v=OTV1dnmbcTY"
+  },
+  {
+   "archivo": "data/setlists/emi-galvan_fruta-dahaus-cordoba-subido-a-trackid-2025-07.json",
+   "dj": "Emi Galvan",
+   "evento": "Fruta Dahaus Cordoba (subido a trackid 2025-07)",
+   "fecha": null,
+   "n": 30,
+   "n_identificados": 28,
+   "huecos_id": 2,
+   "cobertura_key": 0.929,
+   "cobertura_bpm": 0.929,
+   "fuente": "https://soundcloud.com/emigalvan/emi-galvan-live-at-fruta-dahaus-cordoba"
+  },
+  {
+   "archivo": "data/setlists/emi-galvan_palacio-alsina-cordoba.json",
+   "dj": "Emi Galvan",
+   "evento": "Palacio Alsina Cordoba",
+   "fecha": null,
+   "n": 23,
+   "n_identificados": 21,
+   "huecos_id": 2,
+   "cobertura_key": 0.905,
+   "cobertura_bpm": 0.905,
+   "fuente": "https://www.youtube.com/watch?v=Qo0REjle2Cw"
+  },
+  {
+   "archivo": "data/setlists/emi-galvan_balance-croatia-012-subido-a-trackid-2026-02.json",
+   "dj": "Emi Galvan",
+   "evento": "Balance Croatia 012 (subido a trackid 2026-02)",
+   "fecha": null,
+   "n": 13,
+   "n_identificados": 13,
+   "huecos_id": 0,
+   "cobertura_key": 1.0,
+   "cobertura_bpm": 1.0,
+   "fuente": "https://soundcloud.com/balance-series/balance-croatia-012-emi-galvan"
+  },
+  {
+   "archivo": "data/setlists/emi-galvan_the-bow-buenos-aires_2025-08-30.json",
+   "dj": "Emi Galvan",
+   "evento": "The Bow Buenos Aires",
+   "fecha": "2025-08-30",
+   "n": 46,
+   "n_identificados": 35,
+   "huecos_id": 11,
+   "cobertura_key": 0.971,
+   "cobertura_bpm": 0.971,
+   "fuente": "https://www.youtube.com/watch?v=RJ4jKGM_Agw"
+  },
+  {
+   "archivo": "data/setlists/emi-galvan-b2b-kamilo-sanclemente_flowing-56-live-in-albania.json",
+   "dj": "Emi Galvan b2b Kamilo Sanclemente",
+   "evento": "Flowing 56 Live in Albania",
+   "fecha": null,
+   "n": 30,
+   "n_identificados": 29,
+   "huecos_id": 1,
+   "cobertura_key": 0.862,
+   "cobertura_bpm": 0.862,
+   "fuente": "https://soundcloud.com/emigalvan/emi-galvan-flowing-episode-56"
+  },
+  {
+   "archivo": "data/setlists/ezequiel-arias_audioholics-forja-cordoba.json",
+   "dj": "Ezequiel Arias",
+   "evento": "Audioholics Forja Cordoba",
+   "fecha": null,
+   "n": 23,
+   "n_identificados": 20,
+   "huecos_id": 3,
+   "cobertura_key": 0.85,
+   "cobertura_bpm": 0.85,
+   "fuente": "https://soundcloud.com/mclazza/audioholics-ezequiel-arias"
+  },
+  {
+   "archivo": "data/setlists/ezequiel-arias_limbo-041-warm-up-for-hernan-cattaneo-jurere.json",
+   "dj": "Ezequiel Arias",
+   "evento": "Limbo 041 Warm Up for Hernan Cattaneo Jurere",
+   "fecha": null,
+   "n": 23,
+   "n_identificados": 17,
+   "huecos_id": 6,
+   "cobertura_key": 0.882,
+   "cobertura_bpm": 0.882,
+   "fuente": "https://soundcloud.com/ezequiel_arias/ezequiel-arias-limbo-041-warm-up-for-hernan-cattaneo-jurere"
+  },
+  {
+   "archivo": "data/setlists/ezequiel-arias_balance-croatia-021-subido-a-trackid-2025-05.json",
+   "dj": "Ezequiel Arias",
+   "evento": "Balance Croatia 021 (subido a trackid 2025-05)",
+   "fecha": null,
+   "n": 10,
+   "n_identificados": 10,
+   "huecos_id": 0,
+   "cobertura_key": 1.0,
+   "cobertura_bpm": 1.0,
+   "fuente": "https://soundcloud.com/balance-series/balance-croatia-021-ezequiel-arias"
+  },
+  {
+   "archivo": "data/setlists/ezequiel-arias_limbo-039-cordoba-w-john-digweed_2025-01-18.json",
+   "dj": "Ezequiel Arias",
+   "evento": "Limbo 039 Cordoba w John Digweed",
+   "fecha": "2025-01-18",
+   "n": 22,
+   "n_identificados": 20,
+   "huecos_id": 2,
+   "cobertura_key": 0.95,
+   "cobertura_bpm": 0.95,
+   "fuente": "https://soundcloud.com/ezequiel_arias/ezequiel-arias-limbo-039-live-in-cordoba-w-john-digweed"
+  },
+  {
+   "archivo": "data/setlists/ezequiel-arias_limbo-040-nom-barcelona_2025-10-18.json",
+   "dj": "Ezequiel Arias",
+   "evento": "Limbo 040 Nom Barcelona",
+   "fecha": "2025-10-18",
+   "n": 38,
+   "n_identificados": 35,
+   "huecos_id": 3,
+   "cobertura_key": 0.914,
+   "cobertura_bpm": 0.914,
+   "fuente": "https://soundcloud.com/ezequiel_arias/ezequiel-arias-limbo-040-live-at-nom-barcelona"
+  },
+  {
+   "archivo": "data/setlists/gorkiz_g-e-100-extended-set-4h.json",
+   "dj": "Gorkiz",
+   "evento": "G.E 100 Extended Set 4h",
+   "fecha": null,
+   "n": 48,
+   "n_identificados": 40,
+   "huecos_id": 8,
+   "cobertura_key": 0.875,
+   "cobertura_bpm": 0.875,
+   "fuente": "https://soundcloud.com/gorkizmusic/gorkiz-g-e-100-extended-set-4h"
+  },
+  {
+   "archivo": "data/setlists/gorkiz_338-subido-a-trackid-2025-09.json",
+   "dj": "Gorkiz",
+   "evento": "#338 (subido a trackid 2025-09)",
+   "fecha": null,
+   "n": 11,
+   "n_identificados": 11,
+   "huecos_id": 0,
+   "cobertura_key": 0.909,
+   "cobertura_bpm": 0.909,
+   "fuente": "https://soundcloud.com/musicuneednetwork/338-gorkiz"
+  },
+  {
+   "archivo": "data/setlists/guy-j_amsterdam-boat-party-by-watt-subido-a-trackid-2025-04.json",
+   "dj": "Guy J",
+   "evento": "Amsterdam Boat Party by WATT (subido a trackid 2025-04)",
+   "fecha": null,
+   "n": 16,
+   "n_identificados": 15,
+   "huecos_id": 1,
+   "cobertura_key": 0.867,
+   "cobertura_bpm": 0.867,
+   "fuente": "https://soundcloud.com/guy-j/guy-j-live-from-amsterdam-boat-party-by-watt"
+  },
+  {
+   "archivo": "data/setlists/guy-j_may-into-the-rhythm-mix-subido-a-trackid-2025-05.json",
+   "dj": "Guy J",
+   "evento": "May Into the Rhythm Mix (subido a trackid 2025-05)",
+   "fecha": null,
+   "n": 11,
+   "n_identificados": 11,
+   "huecos_id": 0,
+   "cobertura_key": 1.0,
+   "cobertura_bpm": 1.0,
+   "fuente": "https://soundcloud.com/guy-j/guy-j-may-into-the-rhythm-mix"
+  },
+  {
+   "archivo": "data/setlists/guy-j_forja-cordoba_2025-07-12.json",
+   "dj": "Guy J",
+   "evento": "Forja Cordoba",
+   "fecha": "2025-07-12",
+   "n": 75,
+   "n_identificados": 75,
+   "huecos_id": 0,
+   "cobertura_key": 0.773,
+   "cobertura_bpm": 0.773,
+   "fuente": "https://soundcloud.com/jnkarlos/guy-j-live-forja-12-jul-2025"
+  },
+  {
+   "archivo": "data/setlists/guy-j_alma-de-mar-silk-beach-club-buzios_2026-04-04.json",
+   "dj": "Guy J",
+   "evento": "Alma De Mar Silk Beach Club Buzios",
+   "fecha": "2026-04-04",
+   "n": 39,
+   "n_identificados": 35,
+   "huecos_id": 4,
+   "cobertura_key": 0.857,
+   "cobertura_bpm": 0.857,
+   "fuente": "https://soundcloud.com/120bpm-238035343/guy-j-live-alma-de-mar-silk"
+  },
+  {
+   "archivo": "data/setlists/hernan-cattaneo_balance-croatia-026-hernan-cattaneo-subido-a-trackid-2025-06.json",
+   "dj": "Hernan Cattaneo",
+   "evento": "Balance Croatia 026: Hernán Cattáneo (subido a trackid 2025-06)",
+   "fecha": null,
+   "n": 16,
+   "n_identificados": 15,
+   "huecos_id": 1,
+   "cobertura_key": 0.933,
+   "cobertura_bpm": 0.933,
+   "fuente": "https://soundcloud.com/balance-series/balance-croatia-026-hernan-cattaneo"
+  },
+  {
+   "archivo": "data/setlists/hernan-cattaneo_het-sieraad-amsterdam_2024-04-05.json",
+   "dj": "Hernan Cattaneo",
+   "evento": "Het Sieraad Amsterdam",
+   "fecha": "2024-04-05",
+   "n": 30,
+   "n_identificados": 30,
+   "huecos_id": 0,
+   "cobertura_key": 0.9,
+   "cobertura_bpm": 0.9,
+   "fuente": "https://soundcloud.com/hernancattaneo/hernan-cattaneo-live-at-het-sieraad-amsterdam-april-5-2024-watt-events"
+  },
+  {
+   "archivo": "data/setlists/hernan-cattaneo_noncitizens-x-humanos-mallorca-2026_2026.json",
+   "dj": "Hernan Cattaneo",
+   "evento": "Noncitizens x Humanos Mallorca 2026",
+   "fecha": "2026",
+   "n": 38,
+   "n_identificados": 37,
+   "huecos_id": 1,
+   "cobertura_key": 0.946,
+   "cobertura_bpm": 0.946,
+   "fuente": "https://www.youtube.com/watch?v=YIyttBM-Rjk"
+  },
+  {
+   "archivo": "data/setlists/hernan-cattaneo_sunsetstrip-buenos-aires-dia-1_2026-04-11.json",
+   "dj": "Hernan Cattaneo",
+   "evento": "Sunsetstrip Buenos Aires Dia 1",
+   "fecha": "2026-04-11",
+   "n": 64,
+   "n_identificados": 47,
+   "huecos_id": 17,
+   "cobertura_key": 0.766,
+   "cobertura_bpm": 0.766,
+   "fuente": "https://soundcloud.com/hernancattaneofans/hernancattaneo-sunsetstripba"
+  },
+  {
+   "archivo": "data/setlists/hernan-cattaneo_craft-boat-party-ibiza_2026-08-04.json",
+   "dj": "Hernan Cattaneo",
+   "evento": "CRAFT Boat Party Ibiza",
+   "fecha": "2026-08-04",
+   "n": 38,
+   "n_identificados": 30,
+   "huecos_id": 8,
+   "cobertura_key": 0.8,
+   "cobertura_bpm": 0.8,
+   "fuente": "https://soundcloud.com/pesheto/hernan-cattaneo-live-set-c-r-a"
+  },
+  {
+   "archivo": "data/setlists/kamilo-sanclemente_balance-croatia-2025_2025.json",
+   "dj": "Kamilo Sanclemente",
+   "evento": "Balance Croatia 2025",
+   "fecha": "2025",
+   "n": 16,
+   "n_identificados": 11,
+   "huecos_id": 5,
+   "cobertura_key": 0.818,
+   "cobertura_bpm": 0.818,
+   "fuente": "https://soundcloud.com/balance-series/live-from-balance-croatia-2025-kamilo-sanclemente"
+  },
+  {
+   "archivo": "data/setlists/kamilo-sanclemente_skyline-glasgow_2025-07-28.json",
+   "dj": "Kamilo Sanclemente",
+   "evento": "Skyline Glasgow",
+   "fecha": "2025-07-28",
+   "n": 48,
+   "n_identificados": 43,
+   "huecos_id": 5,
+   "cobertura_key": 0.86,
+   "cobertura_bpm": 0.86,
+   "fuente": "https://soundcloud.com/kamilosanclemente/kamilo-sanclemente-at-skyline-glasgow-28-07-25"
+  },
+  {
+   "archivo": "data/setlists/kamilo-sanclemente_mijito-rooftop-medellin-part-1_2025-09-20.json",
+   "dj": "Kamilo Sanclemente",
+   "evento": "Mijito Rooftop Medellin Part 1",
+   "fecha": "2025-09-20",
+   "n": 17,
+   "n_identificados": 17,
+   "huecos_id": 0,
+   "cobertura_key": 0.882,
+   "cobertura_bpm": 0.882,
+   "fuente": "https://soundcloud.com/alejandro-chaves-8/kamilo-sanclemente-live-mijito-club-part-1-sept-20-2025"
+  },
+  {
+   "archivo": "data/setlists/maezbi-b2b-nicolas-viana_la-biblioteca-x-progressive-argentina_2026-04.json",
+   "dj": "MAEZBI b2b Nicolas Viana",
+   "evento": "La Biblioteca x Progressive Argentina",
+   "fecha": "2026-04",
+   "n": 45,
+   "n_identificados": 39,
+   "huecos_id": 6,
+   "cobertura_key": 0.974,
+   "cobertura_bpm": 0.923,
+   "fuente": "https://www.youtube.com/watch?v=5IFklTBMteU"
+  },
+  {
+   "archivo": "data/setlists/marcelo-vasami-b2b-nicolas-rada_lemuria-boat-party-2025_2025.json",
+   "dj": "Marcelo Vasami b2b Nicolas Rada",
+   "evento": "Lemuria Boat Party 2025",
+   "fecha": "2025",
+   "n": 114,
+   "n_identificados": 106,
+   "huecos_id": 8,
+   "cobertura_key": 0.915,
+   "cobertura_bpm": 0.915,
+   "fuente": "https://soundcloud.com/nicolasrada/marcelo-vasami-b2b-nicolas-lemuria2025"
+  },
+  {
+   "archivo": "data/setlists/marcelo-vasami-b2b-nicolas-rada_lemuria-boat-party-2026_2026.json",
+   "dj": "Marcelo Vasami b2b Nicolas Rada",
+   "evento": "Lemuria Boat Party 2026",
+   "fecha": "2026",
+   "n": 81,
+   "n_identificados": 73,
+   "huecos_id": 8,
+   "cobertura_key": 0.945,
+   "cobertura_bpm": 0.945,
+   "fuente": "https://soundcloud.com/nicolasrada/marcelo-vasami-b2b-nicolas-rada-lemuria2026"
+  },
+  {
+   "archivo": "data/setlists/marsh_visegrad-castle-hungary.json",
+   "dj": "Marsh",
+   "evento": "Visegrad Castle Hungary",
+   "fecha": null,
+   "n": 24,
+   "n_identificados": 24,
+   "huecos_id": 0,
+   "cobertura_key": 0.917,
+   "cobertura_bpm": 0.917,
+   "fuente": "https://soundcloud.com/markq/marsh-hungary-dj-set"
+  },
+  {
+   "archivo": "data/setlists/marsh_anjunadeep-open-air-seattle-at-gas-works-park-subido-a-trackid-2025-04.json",
+   "dj": "Marsh",
+   "evento": "Anjunadeep Open Air: Seattle at Gas Works Park (subido a trackid 2025-04)",
+   "fecha": null,
+   "n": 23,
+   "n_identificados": 20,
+   "huecos_id": 3,
+   "cobertura_key": 0.95,
+   "cobertura_bpm": 0.95,
+   "fuente": "https://soundcloud.com/anjunadeep/marsh-anjunadeep-open-air-seattle-at-gas-works-park"
+  },
+  {
+   "archivo": "data/setlists/marsh_hotel-californian_2024.json",
+   "dj": "Marsh",
+   "evento": "Hotel Californian",
+   "fecha": "2024",
+   "n": 44,
+   "n_identificados": 44,
+   "huecos_id": 0,
+   "cobertura_key": 0.705,
+   "cobertura_bpm": 0.705,
+   "fuente": "https://soundcloud.com/at_the_plowman/marsh-live-set-at-hotel"
+  },
+  {
+   "archivo": "data/setlists/marsh_25-years-of-anjuna-mix_2025.json",
+   "dj": "Marsh",
+   "evento": "25 Years Of Anjuna mix",
+   "fecha": "2025",
+   "n": 12,
+   "n_identificados": 12,
+   "huecos_id": 0,
+   "cobertura_key": 1.0,
+   "cobertura_bpm": 0.917,
+   "fuente": "https://soundcloud.com/anjunadeep/25-years-of-anjuna-mixed-by-marsh"
+  },
+  {
+   "archivo": "data/setlists/marsh_leonardslee-gardens-uk_2025-12-09.json",
+   "dj": "Marsh",
+   "evento": "Leonardslee Gardens UK",
+   "fecha": "2025-12-09",
+   "n": 26,
+   "n_identificados": 25,
+   "huecos_id": 1,
+   "cobertura_key": 0.76,
+   "cobertura_bpm": 0.76,
+   "fuente": "https://soundcloud.com/120bpm-238035343/marsh-live-leonardslee-gardens-united-kingdom-2025-12-09-with-tracklist"
+  },
+  {
+   "archivo": "data/setlists/marsh_pontcysyllte-aqueduct-wales_2026-07-24.json",
+   "dj": "Marsh",
+   "evento": "Pontcysyllte Aqueduct Wales",
+   "fecha": "2026-07-24",
+   "n": 27,
+   "n_identificados": 25,
+   "huecos_id": 2,
+   "cobertura_key": 0.88,
+   "cobertura_bpm": 0.88,
+   "fuente": "https://soundcloud.com/user-945604548/marsh-dj-set-live-from"
+  },
+  {
+   "archivo": "data/setlists/marsh_loveland-festival-2026_2026-08-08.json",
+   "dj": "Marsh",
+   "evento": "Loveland Festival 2026",
+   "fecha": "2026-08-08",
+   "n": 30,
+   "n_identificados": 30,
+   "huecos_id": 0,
+   "cobertura_key": 0.8,
+   "cobertura_bpm": 0.8,
+   "fuente": "https://soundcloud.com/user-945604548/marsh-loveland-festival-2026"
+  },
+  {
+   "archivo": "data/setlists/maze-28_eg-records-series-subido-a-trackid-2026-01.json",
+   "dj": "Maze 28",
+   "evento": "EG Records Series (subido a trackid 2026-01)",
+   "fecha": null,
+   "n": 11,
+   "n_identificados": 11,
+   "huecos_id": 0,
+   "cobertura_key": 1.0,
+   "cobertura_bpm": 1.0,
+   "fuente": "https://soundcloud.com/egpodcast/eg-records-series-maze-28-2026"
+  },
+  {
+   "archivo": "data/setlists/nick-warren_balance-croatia-2025-subido-a-trackid-2025-09.json",
+   "dj": "Nick Warren",
+   "evento": "Balance Croatia 2025 (subido a trackid 2025-09)",
+   "fecha": null,
+   "n": 33,
+   "n_identificados": 27,
+   "huecos_id": 6,
+   "cobertura_key": 0.852,
+   "cobertura_bpm": 0.815,
+   "fuente": "https://soundcloud.com/balance-series/live-from-balance-croatia-2025-nick-warren"
+  },
+  {
+   "archivo": "data/setlists/nick-warren_ad-sidera-sunsets-panama_2025-02-22.json",
+   "dj": "Nick Warren",
+   "evento": "Ad Sidera Sunsets Panama",
+   "fecha": "2025-02-22",
+   "n": 39,
+   "n_identificados": 34,
+   "huecos_id": 5,
+   "cobertura_key": 0.853,
+   "cobertura_bpm": 0.853,
+   "fuente": "https://soundcloud.com/120bpm-238035343/nick-warren-live-ad-sidera-sunsets-panama-2025-02-22-with-tracklist"
+  },
+  {
+   "archivo": "data/setlists/nick-warren_metropolitano-rosario-part-1_2025-03-08.json",
+   "dj": "Nick Warren",
+   "evento": "Metropolitano Rosario Part 1",
+   "fecha": "2025-03-08",
+   "n": 23,
+   "n_identificados": 20,
+   "huecos_id": 3,
+   "cobertura_key": 0.85,
+   "cobertura_bpm": 0.85,
+   "fuente": "https://soundcloud.com/djnickwarren/nick-warren-live-at-metropolitano-rosario-march-8th-2025-part-one"
+  },
+  {
+   "archivo": "data/setlists/nicolas-rada_balance-croatia-2025-subido-a-trackid-2025-09.json",
+   "dj": "Nicolas Rada",
+   "evento": "Balance Croatia 2025 (subido a trackid 2025-09)",
+   "fecha": null,
+   "n": 24,
+   "n_identificados": 24,
+   "huecos_id": 0,
+   "cobertura_key": 0.875,
+   "cobertura_bpm": 0.875,
+   "fuente": "https://soundcloud.com/balance-series/nicolas-rada-live-from-balance-croatia-2025"
+  },
+  {
+   "archivo": "data/setlists/nicolas-rada_balance-croatia-003-subido-a-trackid-2025-12.json",
+   "dj": "Nicolas Rada",
+   "evento": "Balance Croatia 003 (subido a trackid 2025-12)",
+   "fecha": null,
+   "n": 17,
+   "n_identificados": 17,
+   "huecos_id": 0,
+   "cobertura_key": 1.0,
+   "cobertura_bpm": 1.0,
+   "fuente": "https://soundcloud.com/balance-series/balance-croatia-003-nicolas-rada"
+  },
+  {
+   "archivo": "data/setlists/nicolas-rada_oblivion-57-las-palapas-mendoza_2025-02-01.json",
+   "dj": "Nicolas Rada",
+   "evento": "Oblivion 57 Las Palapas Mendoza",
+   "fecha": "2025-02-01",
+   "n": 33,
+   "n_identificados": 31,
+   "huecos_id": 2,
+   "cobertura_key": 0.903,
+   "cobertura_bpm": 0.903,
+   "fuente": "https://soundcloud.com/nicolasrada/oblivion-episode-57-live-at-las-palapas-mendoza-01022025"
+  },
+  {
+   "archivo": "data/setlists/nicolas-rada_balance-croatia-2026_2026.json",
+   "dj": "Nicolas Rada",
+   "evento": "Balance Croatia 2026",
+   "fecha": "2026",
+   "n": 23,
+   "n_identificados": 20,
+   "huecos_id": 3,
+   "cobertura_key": 0.75,
+   "cobertura_bpm": 0.75,
+   "fuente": "https://soundcloud.com/balance-series/nicolas-rada-live-from-balance-croatia"
+  },
+  {
+   "archivo": "data/setlists/nicolas-rada_oblivion-59-la-biblioteca-all-night-long_2026-04-04.json",
+   "dj": "Nicolas Rada",
+   "evento": "Oblivion 59 La Biblioteca All Night Long",
+   "fecha": "2026-04-04",
+   "n": 75,
+   "n_identificados": 69,
+   "huecos_id": 6,
+   "cobertura_key": 0.899,
+   "cobertura_bpm": 0.884,
+   "fuente": "https://soundcloud.com/nicolasrada/oblivion-episode-59-live-at-la"
+  },
+  {
+   "archivo": "data/setlists/nicolas-rada_oblivion-60-house-of-yes-new-york_2026-05-17.json",
+   "dj": "Nicolas Rada",
+   "evento": "Oblivion 60 House Of Yes New York",
+   "fecha": "2026-05-17",
+   "n": 31,
+   "n_identificados": 31,
+   "huecos_id": 0,
+   "cobertura_key": 0.935,
+   "cobertura_bpm": 0.935,
+   "fuente": "https://soundcloud.com/nicolasrada/oblivion-episode-60-live-at-nyc"
+  },
+  {
+   "archivo": "data/setlists/nicolas-viana_private-party_2025-01-11.json",
+   "dj": "Nicolas Viana",
+   "evento": "Private Party",
+   "fecha": "2025-01-11",
+   "n": 34,
+   "n_identificados": 33,
+   "huecos_id": 1,
+   "cobertura_key": 0.848,
+   "cobertura_bpm": 0.848,
+   "fuente": "https://soundcloud.com/nicolasvianadj/nicolas-viana-live-private-party-11-01-2025"
+  },
+  {
+   "archivo": "data/setlists/paul-thomas_balance-selections-353-subido-a-trackid-2026-01.json",
+   "dj": "Paul Thomas",
+   "evento": "Balance Selections 353 (subido a trackid 2026-01)",
+   "fecha": null,
+   "n": 16,
+   "n_identificados": 16,
+   "huecos_id": 0,
+   "cobertura_key": 0.812,
+   "cobertura_bpm": 0.812,
+   "fuente": "https://soundcloud.com/balance-series/balance-selections-353-paul-thomas"
+  },
+  {
+   "archivo": "data/setlists/rauschhaus_3000-festival-2025-utopia_2025.json",
+   "dj": "Rauschhaus",
+   "evento": "3000 Festival 2025 Utopia",
+   "fecha": "2025",
+   "n": 32,
+   "n_identificados": 32,
+   "huecos_id": 0,
+   "cobertura_key": 0.938,
+   "cobertura_bpm": 0.938,
+   "fuente": "https://soundcloud.com/rauschhaus/rauschhaus-3000-festival-2025-utopia"
+  },
+  {
+   "archivo": "data/setlists/rauschhaus_mystic-creatures-2025-freaky-forest_2025.json",
+   "dj": "Rauschhaus",
+   "evento": "Mystic Creatures 2025 Freaky Forest",
+   "fecha": "2025",
+   "n": 22,
+   "n_identificados": 20,
+   "huecos_id": 2,
+   "cobertura_key": 1.0,
+   "cobertura_bpm": 1.0,
+   "fuente": "https://soundcloud.com/rauschhaus/rauschhaus-mystic-creatures-2025-freaky-forest"
+  },
+  {
+   "archivo": "data/setlists/rauschhaus_utopia-3000-festival-2026_2026.json",
+   "dj": "Rauschhaus",
+   "evento": "Utopia 3000 Festival 2026",
+   "fecha": "2026",
+   "n": 18,
+   "n_identificados": 18,
+   "huecos_id": 0,
+   "cobertura_key": 1.0,
+   "cobertura_bpm": 1.0,
+   "fuente": "https://soundcloud.com/rauschhaus/rauschhaus-utopia-3000"
+  },
+  {
+   "archivo": "data/setlists/ruben-karapetyan_ade-2025-amsterdam_2025.json",
+   "dj": "Ruben Karapetyan",
+   "evento": "ADE 2025 Amsterdam",
+   "fecha": "2025",
+   "n": 11,
+   "n_identificados": 11,
+   "huecos_id": 0,
+   "cobertura_key": 0.636,
+   "cobertura_bpm": 0.636,
+   "fuente": "https://soundcloud.com/ruben-karapetyan/ruben-karapetyan-live-at-ade"
+  },
+  {
+   "archivo": "data/setlists/simon-vuarambon_pm-buenos-aires-w-guy-j_2023-09-23.json",
+   "dj": "Simon Vuarambon",
+   "evento": "PM Buenos Aires w Guy J",
+   "fecha": "2023-09-23",
+   "n": 38,
+   "n_identificados": 32,
+   "huecos_id": 6,
+   "cobertura_key": 0.75,
+   "cobertura_bpm": 0.719,
+   "fuente": "https://soundcloud.com/simonvuarambon/pm2023"
+  },
+  {
+   "archivo": "data/setlists/simon-vuarambon_metropolitano-rosario-w-john-digweed_2025-01-25.json",
+   "dj": "Simon Vuarambon",
+   "evento": "Metropolitano Rosario w John Digweed",
+   "fecha": "2025-01-25",
+   "n": 20,
+   "n_identificados": 12,
+   "huecos_id": 8,
+   "cobertura_key": 0.833,
+   "cobertura_bpm": 0.833,
+   "fuente": "https://soundcloud.com/simonvuarambon/metropolitano"
+  },
+  {
+   "archivo": "data/setlists/simon-vuarambon_bedrock-showcase-sydney_2025-04-26.json",
+   "dj": "Simon Vuarambon",
+   "evento": "Bedrock Showcase Sydney",
+   "fecha": "2025-04-26",
+   "n": 28,
+   "n_identificados": 23,
+   "huecos_id": 5,
+   "cobertura_key": 0.957,
+   "cobertura_bpm": 0.957,
+   "fuente": "https://soundcloud.com/simonvuarambon/bedrocksydney"
+  }
+ ],
+ "fuentes": [
+  "trackid.net API publica: /api/public/audiostreams?keywords=<dj>&pageSize=50&currentPage=<n> (30 busquedas nuevas hoy + 46 cacheadas del 22/11), /api/public/audiostreams/<slug> (detalle con startTime/endTime de cada tema; 129 bajados hoy, 452+ en cache), /api/public/musictracks?keywords=<artista titulo> y /api/public/audiostreams?musicTrackId=<id> (busqueda inversa de los 53 temas)",
+  "set79.com: /dj/<nombre> (21 DJs) y /tracklist/<url de soundcloud> (41 tracklists). HTML plano, sin Cloudflare: una fila <tr class='track-row'> por tema con data-track-start, data-end-time-str, data-track-name ('Titulo - Artista', al reves) y celdas de BPM y key; las filas sin nombre son temas no identificados",
+  "data/setlists/ (los 65 que habia; 64 con orden confiable)",
+  "Muzpa, endpoint de busqueda via scripts/muzpa_download.get_session (scratchpad/peak/mz.py, con cache): 118 candidatos resueltos con version estricta. No se bajo nada",
+  "Biblioteca: data/pool.json (2026-11-27 19:44) para content_id, BPM, key de Rekordbox, genero y sello; djmdHistory via plomo.tocados (sqlcipher3, mode=ro, Rekordbox verificado cerrado)",
+  "data/energia_percibida.json (vetos y notas del DJ) y data/set_configs/165_after_bibi.json (lo que el DJ ya mando a cambio)"
+ ],
+ "fuentes_no_leidas": [
+  {
+   "fuente": "Beatport y 1001tracklists",
+   "que_se_probo": "nada nuevo: el encargo dice que ya se probo (Cloudflare e interstitial)",
+   "resultado": "fuera; set79 + trackid cubren los mismos sets de SoundCloud/YouTube"
+  },
+  {
+   "fuente": "trackid: version de Tidings",
+   "que_se_probo": "musictracks?keywords=Tidings y 'Jamie Stevens Tidings'",
+   "resultado": "solo existe 'Jamie Stevens - Tidings' sin remixer (22 pasadas). No se puede saber si es el remix de Nick Warren & Nicolas Rada: sus pasadas quedan como 'la fuente no dice la version'"
+  },
+  {
+   "fuente": "trackid: temas que no estan",
+   "que_se_probo": "musictracks por titulo y por artista + titulo",
+   "resultado": "Painting in the Sky (Kamilo Sanclemente & Jossem Rmx): trackid solo tiene el Extended y el remix de Gai Barone. A Better Place (Original): solo los remixes de Peter Makto & Matthew Sona y de ANUQRAM. Pleyadian, Canopus, Kiwi y Pekovanye: no hay ningun musictrack"
+  },
+  {
+   "fuente": "set79: sets de Simon Vuarambon con identificacion < 60%",
+   "que_se_probo": "bajar y contar filas con nombre",
+   "resultado": "fuera: Palacio Alsina 01.08.2025 (6/19), Metropolitano sin fecha (11/27), Palacio Alsina sin fecha (6/17), BNP Forja 2023 (5/9), The Bow 2017 (7/12), Textures 'Ascetic Journey' (8/14), Metropolitano 2026 (18/33, ya estaba cargado desde YouTube), Transitions guest mix 2026 (2/6). En trackid: Palacio Alsina 2025 (39% del tiempo), Metropolitano 2026 (15%), Transitions 2026 (18%). Stereo Montreal 2024 y Dahaus 20.12.2025 ya estaban cargados"
+  },
+  {
+   "fuente": "set79: 'Breakout Live @ Simon Vuarambon All Night Long presented by Odeysse'",
+   "que_se_probo": "leer la descripcion de la pagina",
+   "resultado": "es el set de apertura de Breakout en la noche de Simon, no de Simon. Fuera del corpus y de la carga"
+  },
+  {
+   "fuente": "atribuciones falsas por nombre",
+   "que_se_probo": "revisar titulos y temas de los sets con nombres de referencia",
+   "resultado": "fuera: 'Dropout Marsh' (otro artista, bass music), 'Sounds on Screen: Paul Thomas Anderson' (el cineasta), 'Nyasa #021 - Kamilo Castaneda', compilados 'feat. A, B, C' y 'Top 50', una noche con 4 DJs en el titulo (Skyline 26.10.25) y 'UV Radio 388' (una hora es de DJ Ruby)"
+  },
+  {
+   "fuente": "fechas en el HTML de set79",
+   "que_se_probo": "grep de fechas en las paginas sin fecha",
+   "resultado": "'2026-07-01' y '2026-02-06' aparecen en todas: son del codigo de la pagina (un aviso de menu y uno de Spotify), no fechas de sets. Mismo falso positivo que framework.js en 1001tracklists. Esos sets quedan sin fecha o con el anio del titulo"
+  },
+  {
+   "fuente": "audio de los candidatos",
+   "que_se_probo": "nada: el encargo prohibe bajar audio",
+   "resultado": "los candidatos que no estan en la biblioteca no tienen rango dinamico, breakdown ni color medidos; antes de importarlos hay que pasarles reverse_engineer.py (el 165 v2 separo aprobados de cambios por rango <= 5.7 dB y breakdown <= 39)"
+  },
+  {
+   "fuente": "set79: Maze 28 & Ricky Ryan @ New Romantics (noviembre 2026)",
+   "que_se_probo": "bajar el tracklist",
+   "resultado": "2 filas: no sirve"
+  }
+ ]
+}

@@ -1,0 +1,412 @@
+{
+  "dj": "Simon Vuarambon",
+  "evento": "PM Buenos Aires w Guy J",
+  "fecha": "2023-09-23",
+  "fuente": "https://soundcloud.com/simonvuarambon/pm2023",
+  "orden_confiable": true,
+  "n": 38,
+  "n_identificados": 32,
+  "n_huecos_id": 6,
+  "cobertura_datos": 0.062,
+  "tracks": [
+    {
+      "pos": 1,
+      "artist": "Nu",
+      "title": "Who Loves the Sun feat. Jo.Ke",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 2,
+      "artist": "ID",
+      "title": "ID",
+      "es_id": true,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 3,
+      "artist": "Mood II Swing",
+      "title": "Closer (feat. Carole Sylvan) [The Deepshakerz Extended Rework]",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 4,
+      "artist": "ID",
+      "title": "ID",
+      "es_id": true,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 5,
+      "artist": "Brian David",
+      "title": "Unknown track of Inefable",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 6,
+      "artist": "Giovanni Molinaro",
+      "title": "Otoponoz (Improved Mix)",
+      "es_id": false,
+      "key": "Fmaj",
+      "bpm": 124.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Giovanni Molinaro - Otoponoz (Improved Mix)"
+    },
+    {
+      "pos": 7,
+      "artist": "Janeret",
+      "title": "Neptune",
+      "es_id": false,
+      "key": "Gm",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Janeret - Neptune"
+    },
+    {
+      "pos": 8,
+      "artist": "ID",
+      "title": "ID",
+      "es_id": true,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 9,
+      "artist": "Give It Up (Audiofly Remix)",
+      "title": "Bambook",
+      "es_id": false,
+      "key": "9B",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "set79"
+    },
+    {
+      "pos": 10,
+      "artist": "Masters At Work",
+      "title": "To Be in Love (MAW '99 Mix) [feat. India]",
+      "es_id": false,
+      "key": "5A",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "set79"
+    },
+    {
+      "pos": 11,
+      "artist": "ID",
+      "title": "Walmanner  Living In Matrix",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 12,
+      "artist": "Soma",
+      "title": "Carlos A",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 13,
+      "artist": "Giovanni Molinaro",
+      "title": "Otoponoz (Improved Mix)",
+      "es_id": false,
+      "key": "Fmaj",
+      "bpm": 124.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Giovanni Molinaro - Otoponoz (Improved Mix)"
+    },
+    {
+      "pos": 14,
+      "artist": "Jonny Calypso",
+      "title": "Teenager 2K15",
+      "es_id": false,
+      "key": "9A",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "set79"
+    },
+    {
+      "pos": 15,
+      "artist": "Makebo & Volen Sentir",
+      "title": "Alchemist",
+      "es_id": false,
+      "key": "C",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Volen Sentir, Makebo - Alchemist (Original Mix)"
+    },
+    {
+      "pos": 16,
+      "artist": "ID",
+      "title": "ID",
+      "es_id": true,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 17,
+      "artist": "Jacob Phono & Bee Lincoln",
+      "title": "Dwarf Rebels",
+      "es_id": false,
+      "key": "Amaj",
+      "bpm": 124.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Bee Lincoln, Jacob Phono - Dwarf Rebels (Original Mix)"
+    },
+    {
+      "pos": 18,
+      "artist": "ID",
+      "title": "ID",
+      "es_id": true,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 19,
+      "artist": "Makebo & Volen Sentir",
+      "title": "Alchemist",
+      "es_id": false,
+      "key": "C",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Volen Sentir, Makebo - Alchemist (Original Mix)"
+    },
+    {
+      "pos": 20,
+      "artist": "ID",
+      "title": "Little Helper 341-2",
+      "es_id": false,
+      "key": "Fm",
+      "bpm": 125.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Ohmme - Little Helper 341-2 (Original Mix)"
+    },
+    {
+      "pos": 21,
+      "artist": "Davide Di Blasi",
+      "title": "Binary House",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 22,
+      "artist": "Just Be",
+      "title": "Snakes in the Bed",
+      "es_id": false,
+      "key": "C#min",
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Just Be - Snakes In The Bed (Original Mix)"
+    },
+    {
+      "pos": 23,
+      "artist": "Planet Soul",
+      "title": "Set U Free (Fever Mix)",
+      "es_id": false,
+      "key": "Abm",
+      "bpm": 126.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "planet soul - set u free (fever mix)"
+    },
+    {
+      "pos": 24,
+      "artist": "PMA [LIES028]",
+      "title": "Greg Beato",
+      "es_id": false,
+      "key": "4B",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "set79"
+    },
+    {
+      "pos": 25,
+      "artist": "ID",
+      "title": "ID",
+      "es_id": true,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 26,
+      "artist": "Simon Vuarambon",
+      "title": "Mature Simplicity",
+      "es_id": false,
+      "key": "11A",
+      "bpm": 120.0,
+      "energy": 6.6,
+      "label": "Lost Miracle",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 27,
+      "artist": "Alex Dolby & Santos",
+      "title": "Raw Road (Carlo Lio Remix)",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 28,
+      "artist": "Simon Vuarambon",
+      "title": "Mature Simplicity",
+      "es_id": false,
+      "key": "11A",
+      "bpm": 120.0,
+      "energy": 6.6,
+      "label": "Lost Miracle",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 29,
+      "artist": "Gregory S.",
+      "title": "Mind Games",
+      "es_id": false,
+      "key": "11A",
+      "bpm": 121.0,
+      "energy": null,
+      "fuente_datos": "set79"
+    },
+    {
+      "pos": 30,
+      "artist": "Ramses",
+      "title": "Township Rebellion",
+      "es_id": false,
+      "key": "5A",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "set79"
+    },
+    {
+      "pos": 31,
+      "artist": "Gregory S.",
+      "title": "Mind Games",
+      "es_id": false,
+      "key": "11A",
+      "bpm": 121.0,
+      "energy": null,
+      "fuente_datos": "set79"
+    },
+    {
+      "pos": 32,
+      "artist": "ARTN",
+      "title": "Blue Frog",
+      "es_id": false,
+      "key": "F#m",
+      "bpm": 121.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "ARTN - Blue Frog"
+    },
+    {
+      "pos": 33,
+      "artist": "ID",
+      "title": "Come With Me (Radio Mix)",
+      "es_id": false,
+      "key": "Gb",
+      "bpm": 124.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Burlyaev, Dada Rave - Come with Me (Radio Edit)"
+    },
+    {
+      "pos": 34,
+      "artist": "Paperclip People",
+      "title": "Throw (Slam's RTM Remix)",
+      "es_id": false,
+      "key": "Am",
+      "bpm": 127.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Paperclip People - Throw (Slam's RTM Remix)"
+    },
+    {
+      "pos": 35,
+      "artist": "Rift (Alex O'Rion Remix)",
+      "title": "Matt Lange",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 36,
+      "artist": "Blanka Barbara",
+      "title": "Descending Into Heaven (Bondarev Remix)",
+      "es_id": false,
+      "key": "F#m",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Blanka Barbara - Descending Into Heaven (Bondarev Remix)"
+    },
+    {
+      "pos": 37,
+      "artist": "Crazibiza & House of Prayers",
+      "title": "Ain't No Sunshine (House of Prayers Poolside Edit)",
+      "es_id": false,
+      "key": "Bbm",
+      "bpm": 124.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Crazibiza, House of Prayers  - Ain't No Sunshine (House of Prayers Poolside Edit)"
+    },
+    {
+      "pos": 38,
+      "artist": "Jonny Calypso",
+      "title": "Teenager 2K15",
+      "es_id": false,
+      "key": "9A",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "set79"
+    }
+  ],
+  "orden_campos_revisado": true,
+  "cobertura_key": 0.75,
+  "cobertura_bpm": 0.719
+}

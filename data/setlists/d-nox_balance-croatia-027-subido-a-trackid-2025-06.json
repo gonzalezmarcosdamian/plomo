@@ -1,0 +1,200 @@
+{
+  "dj": "D-Nox",
+  "evento": "Balance Croatia 027 (subido a trackid 2025-06)",
+  "fecha": "",
+  "fuente": "https://soundcloud.com/balance-series/balance-croatia-027-d-nox",
+  "orden_confiable": true,
+  "n": 17,
+  "n_identificados": 17,
+  "n_huecos_id": 0,
+  "cobertura_datos": 0.118,
+  "tracks": [
+    {
+      "pos": 1,
+      "artist": "D-Nox",
+      "title": "Heartbeat",
+      "es_id": false,
+      "key": "Gbm",
+      "bpm": 124.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "D-Nox - Heartbeat (Original Mix)"
+    },
+    {
+      "pos": 2,
+      "artist": "D-Nox",
+      "title": "A Day by the Ocean",
+      "es_id": false,
+      "key": "Abm",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "D-Nox - A Day by the Ocean (Original Mix)"
+    },
+    {
+      "pos": 3,
+      "artist": "RIKFELL",
+      "title": "Cold (D-Nox, Kamilo Sanclemente Remix)",
+      "es_id": false,
+      "key": "Eb",
+      "bpm": 124.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Rikfell - Cold (D-Nox, Kamilo Sanclemente Remix)"
+    },
+    {
+      "pos": 4,
+      "artist": "Underworld",
+      "title": "Dark & Long (Dark Train / Remastered 2014)",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 5,
+      "artist": "Underworld",
+      "title": "Dark & Long (Remastered)",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 6,
+      "artist": "K3V (SL), Jayy Vibes",
+      "title": "Kingdom of Dreams (Juan Ibanez Remix)",
+      "es_id": false,
+      "key": "5B",
+      "bpm": 122.0,
+      "energy": 7.3,
+      "label": "onedotsixtwo",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 7,
+      "artist": "Morttagua",
+      "title": "Telos (Alex O'Rion Remix)",
+      "es_id": false,
+      "key": "Bbm",
+      "bpm": 121.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Morttagua - Telos (Alex O'Rion Remix)"
+    },
+    {
+      "pos": 8,
+      "artist": "Nicolas Viana",
+      "title": "Luminor",
+      "es_id": false,
+      "key": "5B",
+      "bpm": 122.0,
+      "energy": 6.1,
+      "label": "Sendas",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 9,
+      "artist": "Kasey Taylor, Gai Barone",
+      "title": "Soul Mystique feat. Wilma (AU)",
+      "es_id": false,
+      "key": "Bbm",
+      "bpm": 120.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Kasey Taylor, Gai Barone - Soul Mystique feat. Wilma (AU Original Mix)"
+    },
+    {
+      "pos": 10,
+      "artist": "IPeiqi",
+      "title": "The Harbour (Extended Mix)",
+      "es_id": false,
+      "key": "Fm",
+      "bpm": 125.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "IPeiqi - The Harbour (Extended Mix)"
+    },
+    {
+      "pos": 11,
+      "artist": "Kamilo Sanclemente",
+      "title": "Whale Voices (Nicolas Viana Extended Remix) (Nicolas Viana Extended Remix)",
+      "es_id": false,
+      "key": "Fm",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Kamilo Sanclemente - Whale Voices (Nicolas Viana Extended Remix)"
+    },
+    {
+      "pos": 12,
+      "artist": "Matthew Sona",
+      "title": "Mystiko",
+      "es_id": false,
+      "key": "Cm",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Matthew Sona - Mystiko (Original Mix)"
+    },
+    {
+      "pos": 13,
+      "artist": "Arodes, PÆDE",
+      "title": "Radiance (Extended Mix)",
+      "es_id": false,
+      "key": "Gm",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Arodes, PÆDE - Radiance (Extended Mix)"
+    },
+    {
+      "pos": 14,
+      "artist": "HotLap, Ajna (BE), Samm (BE)",
+      "title": "Back Up",
+      "es_id": false,
+      "key": "D",
+      "bpm": 120.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "HotLap, Ajna (BE), Benni Ola, Samm (BE) - Back Up (Original Mix)"
+    },
+    {
+      "pos": 15,
+      "artist": "Yet More, EdOne",
+      "title": "Everybody Love (Yo Speed Remix)",
+      "es_id": false,
+      "key": "Fm",
+      "bpm": 130.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "EdOne, Yet More - Everybody Love (Yo Speed Remix)"
+    },
+    {
+      "pos": 16,
+      "artist": "DJ T., Get Physical Radio",
+      "title": "Funk On You (Emanuel Satie Remix - Mixed - May 2025)",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 17,
+      "artist": "Red Led (IL)",
+      "title": "Sandbox",
+      "es_id": false,
+      "key": "Am",
+      "bpm": 128.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Red Led (IL) - Sandbox"
+    }
+  ],
+  "orden_campos_revisado": true,
+  "cobertura_key": 0.824,
+  "cobertura_bpm": 0.824
+}

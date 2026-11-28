@@ -1,0 +1,133 @@
+{
+  "dj": "Ruben Karapetyan",
+  "evento": "ADE 2025 Amsterdam",
+  "fecha": "2025",
+  "fuente": "https://soundcloud.com/ruben-karapetyan/ruben-karapetyan-live-at-ade",
+  "orden_confiable": true,
+  "n": 11,
+  "n_identificados": 11,
+  "n_huecos_id": 0,
+  "cobertura_datos": 0.091,
+  "tracks": [
+    {
+      "pos": 1,
+      "artist": "Ruben Karapetyan",
+      "title": "The Ways (ULF001)",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 2,
+      "artist": "Ruben Karapetyan",
+      "title": "ID (ULF001)",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 3,
+      "artist": "Agustin Bertolotti",
+      "title": "Dockers (ALPHA21 & Junior (SL) Remix)",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 4,
+      "artist": "Redspace & Kvint",
+      "title": "Rocking on a Ship (Extended Mix)",
+      "es_id": false,
+      "key": "Gm",
+      "bpm": 121.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Redspace, Kvint - Rocking on a Ship (Extended Mix)"
+    },
+    {
+      "pos": 5,
+      "artist": "Shyro & AÍRWAVÉ (SL)",
+      "title": "Timelines (VegaZ Remix)",
+      "es_id": false,
+      "key": "Gm",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "SHYRO, AÍRWAVÉ (SL) - Timelines (VegaZ Remix)"
+    },
+    {
+      "pos": 6,
+      "artist": "Claudio Cornejo & Redspace",
+      "title": "Xarion (Redspace & 4T6 Remix)",
+      "es_id": false,
+      "key": "6A",
+      "bpm": 121.0,
+      "energy": 6.2,
+      "fuente_datos": "biblioteca",
+      "label": "Mango Alley"
+    },
+    {
+      "pos": 7,
+      "artist": "Cloaked",
+      "title": "Compress",
+      "es_id": false,
+      "key": "Gm",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Cloaked - Compress (Original Mix)"
+    },
+    {
+      "pos": 8,
+      "artist": "Ivan Lozano",
+      "title": "Volantis",
+      "es_id": false,
+      "key": "Gm",
+      "bpm": 121.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Ivan Lozano - Volantis (Original Mix)"
+    },
+    {
+      "pos": 9,
+      "artist": "Germán Guerrero & Byhon",
+      "title": "Refraction (FSOE927)",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 10,
+      "artist": "Kamilo Sanclemente",
+      "title": "Astronauts Nightmares (DJ Ruby Extended Remix)",
+      "es_id": false,
+      "key": "6A",
+      "bpm": 123.0,
+      "energy": 7.4,
+      "label": "Univack",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 11,
+      "artist": "Cloaked",
+      "title": "Cascade (Extended Mix)",
+      "es_id": false,
+      "key": "Gm",
+      "bpm": 121.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Cloaked - Cascade (Extended Mix)"
+    }
+  ],
+  "orden_campos_revisado": true,
+  "cobertura_key": 0.636,
+  "cobertura_bpm": 0.636
+}

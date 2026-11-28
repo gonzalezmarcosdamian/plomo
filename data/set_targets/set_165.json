@@ -7,7 +7,7 @@
  ],
  "max_per_artist": 4,
  "keep_order": true,
- "_nota": "v3 (2026-11-27), after de Bibi en Navidad. Sobre la v2: Abundance a la reserva ('buenisimo pero no tiene el mismo groove que molicocha'), We Are All y Reactive ('muy tecno') cambiados, Pekovanye a la reserva de Spotify, D-Nox - Your Love entra antes de Too High ('traelo al set', lo toca al 92% de sus tandas). Entran Tidings (Nick Warren & Nicolas Rada Rmx; bajo como Molicocha), Fog Machine (Nicolas Viana) y Sizer. OK de la referencia contra 65 setlists y sus tandas. Criterio en data/set_configs/165_after_bibi.json.",
+ "_nota": "v4 (2026-11-27), after de Bibi en Navidad. 22 temas, 2:02:54 mezclados con la tecnica del DJ (mezclar.py). Lentes de Cattaneo (cierre con clasico: Eterno -> Stella, su cierre real de Sunsetstrip; Open Your Eyes entre Magma y Songstar, su pase real del Fayer; Nothing Like It Was) y Digweed (Olimpo -> Amnesia -> Aria, pases del DJ; Jumbo, su 'heroico'); revisor (Olimpo antes que Amnesia). OK de la referencia contra 395 ventanas de pros y sus tandas en las 8 medidas. Criterio en data/set_configs/165_after_bibi.json.",
  "tracks": [
   {
    "artist": "Kamilo Sanclemente",
@@ -45,9 +45,9 @@
    "content_id": "200451700"
   },
   {
-   "artist": "Nicolas Viana",
-   "title": "Fog Machine (Extended Mix)",
-   "content_id": "252350736"
+   "artist": "D-Nox, Elan Myles",
+   "title": "Open Your Eyes (Extended Mix)",
+   "content_id": "46325483"
   },
   {
    "artist": "Mercurio, Sasha",
@@ -65,14 +65,14 @@
    "content_id": "140508748"
   },
   {
-   "artist": "Facundo Sval, Dion Paola (AUS)",
-   "title": "Pleyadian (Original Mix)",
-   "content_id": "105773649"
+   "artist": "Ruben Karapetyan",
+   "title": "Pantheon (Emi Galvan Remix)",
+   "content_id": "39943002"
   },
   {
-   "artist": "Rockka",
-   "title": "Amnesia (Fuenka Remix)",
-   "content_id": "216766461"
+   "artist": "Tali Muss",
+   "title": "Azal (Original Mix)",
+   "content_id": "100584240"
   },
   {
    "artist": "Tom Pavicich",
@@ -80,19 +80,34 @@
    "content_id": "34012266"
   },
   {
+   "artist": "Rockka",
+   "title": "Amnesia (Fuenka Remix)",
+   "content_id": "216766461"
+  },
+  {
    "artist": "Andre Moret",
    "title": "Aria (Gorkiz Remix)",
    "content_id": "225441549"
   },
   {
-   "artist": "Dave Seaman",
-   "title": "Nightfalls (Dilby Remix)",
-   "content_id": "231382469"
+   "artist": "Ezequiel Arias",
+   "title": "Eterno (Extended Mix)",
+   "content_id": "266443766"
   },
   {
-   "artist": "Andy Woldman",
-   "title": "Roots (Extended Mix)",
-   "content_id": "89377445"
+   "artist": "Jam & Spoon",
+   "title": "Stella (Kolsch Remix Long)",
+   "content_id": "20081807"
+  },
+  {
+   "artist": "Paul Thomas",
+   "title": "Jumbo (Jamie Stevens Remix)",
+   "content_id": "83535228"
+  },
+  {
+   "artist": "Lloyd Barwood",
+   "title": "Nothing Like It Was (Original Mix)",
+   "content_id": "18318351"
   },
   {
    "artist": "D-Nox",

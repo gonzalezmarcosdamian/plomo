@@ -1,0 +1,223 @@
+{
+  "dj": "Simon Vuarambon",
+  "evento": "Metropolitano Rosario w John Digweed",
+  "fecha": "2025-01-25",
+  "fuente": "https://soundcloud.com/simonvuarambon/metropolitano",
+  "orden_confiable": true,
+  "n": 20,
+  "n_identificados": 12,
+  "n_huecos_id": 8,
+  "cobertura_datos": 0.167,
+  "tracks": [
+    {
+      "pos": 1,
+      "artist": "ID",
+      "title": "ID",
+      "es_id": true,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 2,
+      "artist": "Hermanez",
+      "title": "Gamma Ray",
+      "es_id": false,
+      "key": "6A",
+      "bpm": 123.0,
+      "energy": 5.9,
+      "label": "Mooizo",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 3,
+      "artist": "ID",
+      "title": "ID",
+      "es_id": true,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 4,
+      "artist": "ID",
+      "title": "ID",
+      "es_id": true,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 5,
+      "artist": "The Sun (Drums Mix) slowed by kirman",
+      "title": "DJ Chus & Dennis Cruz",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 6,
+      "artist": "Give It Up (Audiofly Remix)",
+      "title": "Bambook",
+      "es_id": false,
+      "key": "9B",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "set79"
+    },
+    {
+      "pos": 7,
+      "artist": "Nestor Arriaga & Za__Paradigma",
+      "title": "Carefully Chosen (Alex Sounds Remix)",
+      "es_id": false,
+      "key": "Gm",
+      "bpm": 118.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Nestor Arriaga & Za__Paradigma - Carefully Chosen (Alex Sounds Remix)"
+    },
+    {
+      "pos": 8,
+      "artist": "ID",
+      "title": "ID",
+      "es_id": true,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 9,
+      "artist": "Jerome Isma-Ae",
+      "title": "Baharat (Ruben Karapetyan Remix)",
+      "es_id": false,
+      "key": "7A",
+      "bpm": 123.0,
+      "energy": 7.7,
+      "label": "JEE Productions",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 10,
+      "artist": "ID",
+      "title": "ID",
+      "es_id": true,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 11,
+      "artist": "Carlos [Soma]",
+      "title": "Heiko Laux and Steve Rachmad",
+      "es_id": false,
+      "key": "9B",
+      "bpm": 126.0,
+      "energy": null,
+      "fuente_datos": "set79"
+    },
+    {
+      "pos": 12,
+      "artist": "Ric Niels",
+      "title": "Dracarys",
+      "es_id": false,
+      "key": "Dm",
+      "bpm": 121.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Ric Niels - Dracarys "
+    },
+    {
+      "pos": 13,
+      "artist": "ID",
+      "title": "ID",
+      "es_id": true,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 14,
+      "artist": "Dzo 729",
+      "title": "Ba Xolele (feat. Guyu Payne & Young Stunna)",
+      "es_id": false,
+      "key": "6A",
+      "bpm": 113.0,
+      "energy": null,
+      "fuente_datos": "set79"
+    },
+    {
+      "pos": 15,
+      "artist": "ID",
+      "title": "ID",
+      "es_id": true,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 16,
+      "artist": "Supacooks",
+      "title": "Levitation",
+      "es_id": false,
+      "key": "Dm",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Supacooks - Levitation (Original Mix)"
+    },
+    {
+      "pos": 17,
+      "artist": "Bend",
+      "title": "Ultrademon",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 18,
+      "artist": "Supacooks",
+      "title": "Levitation",
+      "es_id": false,
+      "key": "Dm",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Supacooks - Levitation (Original Mix)"
+    },
+    {
+      "pos": 19,
+      "artist": "ID",
+      "title": "ID",
+      "es_id": true,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 20,
+      "artist": "Essco",
+      "title": "Headspace (Ewan Rill Remix)",
+      "es_id": false,
+      "key": "F#m",
+      "bpm": 119.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Essco - Headspace (Ewan Rill Remix)"
+    }
+  ],
+  "orden_campos_revisado": true,
+  "cobertura_key": 0.833,
+  "cobertura_bpm": 0.833
+}

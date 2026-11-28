@@ -1,0 +1,210 @@
+{
+  "dj": "Andre Moret",
+  "evento": "Mixologic 014",
+  "fecha": "",
+  "fuente": "https://soundcloud.com/sudbeat/mixologic-014-andre-moret",
+  "orden_confiable": true,
+  "n": 18,
+  "n_identificados": 18,
+  "n_huecos_id": 0,
+  "cobertura_datos": 0.111,
+  "tracks": [
+    {
+      "pos": 1,
+      "artist": "Munir Amastha",
+      "title": "Can You Feel the Night (One Opinion Remix) [feat. Sauli Harper]",
+      "es_id": false,
+      "key": "1B",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "set79"
+    },
+    {
+      "pos": 2,
+      "artist": "D'nox & Andre Moret",
+      "title": "Velvet",
+      "es_id": false,
+      "key": "B",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "D-Nox, Andre Moret - Velvet (Extended Mix)"
+    },
+    {
+      "pos": 3,
+      "artist": "Munir Amastha",
+      "title": "Can You Feel the Night (One Opinion Remix) [feat. Sauli Harper]",
+      "es_id": false,
+      "key": "1B",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "set79"
+    },
+    {
+      "pos": 4,
+      "artist": "D'nox & Andre Moret",
+      "title": "Velvet",
+      "es_id": false,
+      "key": "B",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "D-Nox, Andre Moret - Velvet (Extended Mix)"
+    },
+    {
+      "pos": 5,
+      "artist": "Munir Amastha",
+      "title": "Can You Feel the Night (One Opinion Remix) [feat. Sauli Harper]",
+      "es_id": false,
+      "key": "1B",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "set79"
+    },
+    {
+      "pos": 6,
+      "artist": "D'nox & Andre Moret",
+      "title": "Velvet",
+      "es_id": false,
+      "key": "B",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "D-Nox, Andre Moret - Velvet (Extended Mix)"
+    },
+    {
+      "pos": 7,
+      "artist": "Andre Moret",
+      "title": "Gaxyda",
+      "es_id": false,
+      "key": "10A",
+      "bpm": 122.0,
+      "energy": 4.9,
+      "label": "Sudbeat Music",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 8,
+      "artist": "André Moret",
+      "title": "Dance With Me",
+      "es_id": false,
+      "key": "F#m",
+      "bpm": 124.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Kevin de Vries - Dance With Me"
+    },
+    {
+      "pos": 9,
+      "artist": "Solee",
+      "title": "Shanti",
+      "es_id": false,
+      "key": "Cm",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Solee - Shanti (Intro Dub)"
+    },
+    {
+      "pos": 10,
+      "artist": "Andre Moret",
+      "title": "Kamik",
+      "es_id": false,
+      "key": "Em",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Andre Moret - Kamik (Extended Mix)"
+    },
+    {
+      "pos": 11,
+      "artist": "Kamilo Sanclemente",
+      "title": "Azure",
+      "es_id": false,
+      "key": "D#min",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Kamilo Sanclemente - Azure (Original Mix)"
+    },
+    {
+      "pos": 12,
+      "artist": "Dilby & Martin Ka",
+      "title": "Moving Through",
+      "es_id": false,
+      "key": "Am",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Dilby, Martin Ka - Moving Through (Extended Mix)"
+    },
+    {
+      "pos": 13,
+      "artist": "Andre Moret",
+      "title": "Kryon",
+      "es_id": false,
+      "key": "7A",
+      "bpm": 123.0,
+      "energy": 6.0,
+      "label": "Sudbeat Music",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 14,
+      "artist": "Gai Barone, Greta Meier, D'nox & Andre Moret",
+      "title": "Elysium (D-Nox & Andre Moret Remix)",
+      "es_id": false,
+      "key": "Dm",
+      "bpm": 125.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Gai Barone, Greta Meier - Elysium (D-Nox & Andre Moret Remix)"
+    },
+    {
+      "pos": 15,
+      "artist": "Kaosklap",
+      "title": "Road to Nowhere",
+      "es_id": false,
+      "key": "Dm",
+      "bpm": 120.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Kaosklap - Road To Nowhere (Original Mix)"
+    },
+    {
+      "pos": 16,
+      "artist": "Ed Steele & Anna Speedy",
+      "title": "Unknown track of Don ' t Leave Me ( D - Nox & André Moret Remix )",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 17,
+      "artist": "Qubiko",
+      "title": "Desire",
+      "es_id": false,
+      "key": "Emin",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Qubiko - Desire (Original Mix)"
+    },
+    {
+      "pos": 18,
+      "artist": "D'nox & Andre Moret",
+      "title": "Last Ray of Sun (Extended)",
+      "es_id": false,
+      "key": "Gm",
+      "bpm": 124.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "D-Nox, Andre Moret - Last Ray of Sun (Extended)"
+    }
+  ],
+  "orden_campos_revisado": true,
+  "cobertura_key": 0.944,
+  "cobertura_bpm": 0.944
+}

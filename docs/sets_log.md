@@ -3737,7 +3737,7 @@ la cuota de la app (26/10 ~11:40) desde el borrador, mismo orden.
 ## Set 165. 165. After Bibi · Progressive bien arriba — 2h — Navidad
 **Armado:** 2026-11-27  
 **Duracion:** 2.0h  
-**Tracks:** 19  
+**Tracks:** 22  
 **BPM range:** 100-140  
 
 | # | Artist | Title | BPM | E |
@@ -3749,25 +3749,29 @@ la cuota de la app (26/10 ~11:40) desde el borrador, mismo orden.
 | 5 | 84 Avenue, Jou Nielsen, Paul Ikky | Black Mirage (Durante Extended Remix) | 124 | 5.9 |
 | 6 | D-Nox, Andre Moret | Shine (Extended Mix) | 124 | 7.4 |
 | 7 | Golan Zocher, Ojeni, NETAAA | Magma (COQUEIT Extended Mix) | 124 | 6.2 |
-| 8 | Nicolas Viana | Fog Machine (Extended Mix) | 124 | 5.8 |
+| 8 | D-Nox, Elan Myles | Open Your Eyes (Extended Mix) | 125 | 5.8 |
 | 9 | Mercurio, Sasha | Songstar (Original Mix) | 125 | 5.9 |
 | 10 | Agustin Pietrocola | Sizer (Original Mix) | 123 | 5.2 |
 | 11 | Ruben Karapetyan | State of Progression (Dilby Extended Remix) | 125 | 5.6 |
-| 12 | Facundo Sval, Dion Paola (AUS) | Pleyadian (Original Mix) | 124 | 6.0 |
-| 13 | Rockka | Amnesia (Fuenka Remix) | 123 | 7.2 |
+| 12 | Ruben Karapetyan | Pantheon (Emi Galvan Remix) | 124 | 6.3 |
+| 13 | Tali Muss | Azal (Original Mix) | 123 | 7.2 |
 | 14 | Tom Pavicich | Olimpo (Ignacio Berardi Remix) | 123 | 7.9 |
-| 15 | Andre Moret | Aria (Gorkiz Remix) | 125 | 5.8 |
-| 16 | Dave Seaman | Nightfalls (Dilby Remix) | 125 | 5.2 |
-| 17 | Andy Woldman | Roots (Extended Mix) | 125 | 4.8 |
-| 18 | D-Nox | Your Love (Extended Mix) | 124 | 5.6 |
-| 19 | Marsh | Too High (Extended Mix) | 126 | 5.1 |
+| 15 | Rockka | Amnesia (Fuenka Remix) | 123 | 7.2 |
+| 16 | Andre Moret | Aria (Gorkiz Remix) | 125 | 5.8 |
+| 17 | Ezequiel Arias | Eterno (Extended Mix) | 124 | 5.9 |
+| 18 | Jam & Spoon | Stella (Kolsch Remix Long) | 125 | 4.9 |
+| 19 | Paul Thomas | Jumbo (Jamie Stevens Remix) | 124 | 6.1 |
+| 20 | Lloyd Barwood | Nothing Like It Was (Original Mix) | 125 | 5.4 |
+| 21 | D-Nox | Your Love (Extended Mix) | 124 | 5.6 |
+| 22 | Marsh | Too High (Extended Mix) | 126 | 5.1 |
 
 **Para que:** after en lo de Bibi en Navidad ("una fecha core para mi"), progressive bien arriba.
-**v3 (2026-11-27):** fijos los aprobados (1-3 "marcan el set", Shine, Magma, Songstar, State of Progression, Too High) y D-Nox - Your Love,
-que el DJ pidio ("traelo al set") y toca al 92% de sus tandas. Abundance a la reserva ("no tiene el mismo groove que molicocha");
-We Are All y Reactive ("muy tecno") cambiados; Pekovanye a la reserva de Spotify. Entran Tidings (Nick Warren & Nicolas Rada Rmx),
-Fog Machine (Nicolas Viana) y Sizer. OK de la referencia contra 65 setlists y sus tandas. 19 temas, 2.16 h.
-**Spotify:** https://open.spotify.com/playlist/3fEprSiMFhjpqJ6EXUoKq8 (19/19). **Reserva:** "165 · Pool · After Bibi · Navidad" (Rekordbox, 31)
-y "[POOL] 165 · After Bibi · Navidad" en Spotify (32, con Pekovanye). **Pen:** todavia con la v1; se actualiza al cerrar la lista.
-**Criterio:** `data/set_configs/165_after_bibi.json`.
+**v4 (2026-11-27):** 22 temas, 2:02:54 mezclados con la tecnica del DJ. Aprobados fijos (1-3, Shine, Magma, Songstar, State of Progression,
+Your Love pedido por el, Too High). Lentes: Cattaneo (Eterno -> Stella, su cierre real; Open Your Eyes entre Magma y Songstar, su pase del
+Fayer; Nothing Like It Was) y Digweed (Olimpo -> Amnesia -> Aria, pases del DJ; Jumbo, su "heroico"). OK de la referencia contra 395
+ventanas de pros y sus tandas. Renders: 12 de 15 cambios nuevos ok; Eterno -> Stella da 3.2 dB y pozo (lo hace Cattaneo); Amnesia -> Aria
+y lo que entra a Songstar dan medicion vacia (intro larga).
+**Spotify:** https://open.spotify.com/playlist/3fEprSiMFhjpqJ6EXUoKq8 (22/22; Stella, Shine, Open Your Eyes, Songstar y Your Love en edit).
+**Reserva:** "165 · Pool · After Bibi · Navidad" (Rekordbox, 36) y "[POOL] 165 · After Bibi · Navidad" (Spotify, 37 con Pekovanye).
+**Pen:** todavia con la v1; se actualiza al cerrar la lista. **Criterio:** `data/set_configs/165_after_bibi.json`.
 

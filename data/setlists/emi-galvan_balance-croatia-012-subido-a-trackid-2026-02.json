@@ -1,0 +1,159 @@
+{
+  "dj": "Emi Galvan",
+  "evento": "Balance Croatia 012 (subido a trackid 2026-02)",
+  "fecha": "",
+  "fuente": "https://soundcloud.com/balance-series/balance-croatia-012-emi-galvan",
+  "orden_confiable": true,
+  "n": 13,
+  "n_identificados": 13,
+  "n_huecos_id": 0,
+  "cobertura_datos": 0.154,
+  "tracks": [
+    {
+      "pos": 1,
+      "artist": "Miss Melera",
+      "title": "Silk",
+      "es_id": false,
+      "key": "G",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Miss Melera - Silk (Original Mix)"
+    },
+    {
+      "pos": 2,
+      "artist": "Juan Yarin",
+      "title": "If I Could Stop The Sunset (Roy Rosenfeld Remix)",
+      "es_id": false,
+      "key": "Fm",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Juan Yarin - If I Could Stop The Sunset (Roy Rosenfeld Remix)"
+    },
+    {
+      "pos": 3,
+      "artist": "Juan Yarin",
+      "title": "If I Could Stop The Sunset (Roy Rosenfeld Remix)",
+      "es_id": false,
+      "key": "Fm",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Juan Yarin - If I Could Stop The Sunset (Roy Rosenfeld Remix)"
+    },
+    {
+      "pos": 4,
+      "artist": "Dulus",
+      "title": "Keytar",
+      "es_id": false,
+      "key": "Cm",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Dulus - Keytar (Original Mix)"
+    },
+    {
+      "pos": 5,
+      "artist": "Facundo Navarro",
+      "title": "Ravens & Sirens (Extended Mix)",
+      "es_id": false,
+      "key": "C",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Facundo Navarro, Facundo Sval - Ravens & Sirens (Extended Mix)"
+    },
+    {
+      "pos": 6,
+      "artist": "Jerpa",
+      "title": "What Can Young People Do (Matthew Sona Remix)",
+      "es_id": false,
+      "key": "Gm",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Uros Bosnjak, Jerpa - What Can Young People Do (Matthew Sona Remix)"
+    },
+    {
+      "pos": 7,
+      "artist": "Ruben Karapetyan",
+      "title": "Pantheon (Emi Galvan Remix)",
+      "es_id": false,
+      "key": "9A",
+      "bpm": 124.0,
+      "energy": 6.3,
+      "label": "UV",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 8,
+      "artist": "Tali Muss",
+      "title": "Deep Down The Sun",
+      "es_id": false,
+      "key": "F",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Tali Muss, Halishan - Deep Down The Sun (Original Mix)"
+    },
+    {
+      "pos": 9,
+      "artist": "Cook Strummer",
+      "title": "Bon Voyage (Lauer Remix)",
+      "es_id": false,
+      "key": "F",
+      "bpm": 132.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Freudenthal, Cook Strummer - Bon Voyage (Lauer Remix)"
+    },
+    {
+      "pos": 10,
+      "artist": "Steve Parry",
+      "title": "Freeze",
+      "es_id": false,
+      "key": "8A",
+      "bpm": 124.0,
+      "energy": 5.0,
+      "label": "Selador",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 11,
+      "artist": "Greg Ochman",
+      "title": "From Many Moons",
+      "es_id": false,
+      "key": "Am",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Greg Ochman - From Many Moons (Original Mix)"
+    },
+    {
+      "pos": 12,
+      "artist": "Johannes Brecht",
+      "title": "Dreamin'",
+      "es_id": false,
+      "key": "Em",
+      "bpm": 124.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Johannes Brecht - Dreamin' (Original Mix)"
+    },
+    {
+      "pos": 13,
+      "artist": "Hernan Cattaneo",
+      "title": "Attention (Hernan Cattaneo & Mercurio Remix)",
+      "es_id": false,
+      "key": "A",
+      "bpm": 124.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Mercurio, Hernan Cattaneo, HVOB - Attention (Hernan Cattaneo & Mercurio Remix - Club Edit)"
+    }
+  ],
+  "orden_campos_revisado": true,
+  "cobertura_key": 1.0,
+  "cobertura_bpm": 1.0
+}

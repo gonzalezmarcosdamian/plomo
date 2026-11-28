@@ -1,0 +1,190 @@
+{
+  "dj": "Hernan Cattaneo",
+  "evento": "Balance Croatia 026: Hernán Cattáneo (subido a trackid 2025-06)",
+  "fecha": "",
+  "fuente": "https://soundcloud.com/balance-series/balance-croatia-026-hernan-cattaneo",
+  "orden_confiable": true,
+  "n": 16,
+  "n_identificados": 15,
+  "n_huecos_id": 1,
+  "cobertura_datos": 0.133,
+  "tracks": [
+    {
+      "pos": 1,
+      "artist": "Sarcasmo",
+      "title": "Control (Navar Remix)",
+      "es_id": false,
+      "key": "Cm",
+      "bpm": 124.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Sarcasmo, Violeta Reynal - Control (Navar Remix)"
+    },
+    {
+      "pos": 2,
+      "artist": "Sarcasmo",
+      "title": "Control (Navar Remix)",
+      "es_id": false,
+      "key": "Cm",
+      "bpm": 124.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Sarcasmo, Violeta Reynal - Control (Navar Remix)"
+    },
+    {
+      "pos": 3,
+      "artist": "Luis Damora",
+      "title": "Lasting Memories (Extended Mix)",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 4,
+      "artist": "Temple Gate",
+      "title": "Pure Distance (Zankee Gulati Remix)",
+      "es_id": false,
+      "key": "Fm",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Temple Gate - Pure Distance (Zankee Gulati Remix)"
+    },
+    {
+      "pos": 5,
+      "artist": "Benja Molina",
+      "title": "Astrea",
+      "es_id": false,
+      "key": "3A",
+      "bpm": 122.0,
+      "energy": 5.3,
+      "label": "UV Noir",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 6,
+      "artist": "Solis [US]",
+      "title": "Lumina (Extended Mix) (Extended Mix)",
+      "es_id": false,
+      "key": "Bb",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Solis [US] - Lumina (Extended Mix)"
+    },
+    {
+      "pos": 7,
+      "artist": "ID",
+      "title": "ID",
+      "es_id": true,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 8,
+      "artist": "Born of Blades",
+      "title": "Snafu (Gai Barone Remix)",
+      "es_id": false,
+      "key": "Fm",
+      "bpm": 124.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Born of Blades - Snafu (Gai Barone Remix)"
+    },
+    {
+      "pos": 9,
+      "artist": "Christian Hornbostel",
+      "title": "Chamaeleon",
+      "es_id": false,
+      "key": "Bbm",
+      "bpm": 124.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Christian Hornbostel - Chamaeleon (Original Mix)"
+    },
+    {
+      "pos": 10,
+      "artist": "Carerra, Tavares",
+      "title": "Sand",
+      "es_id": false,
+      "key": "Fm",
+      "bpm": 124.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Carerra & Tavares - Sand (Original Mix)"
+    },
+    {
+      "pos": 11,
+      "artist": "BLANCAh",
+      "title": "Estranha Calmaria (NeoClassic Remix)",
+      "es_id": false,
+      "key": "C",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Blancah - Estranha Calmaria (NeoClassic Remix)"
+    },
+    {
+      "pos": 12,
+      "artist": "BLANCAh",
+      "title": "Estranha Calmaria (NeoClassic Remix)",
+      "es_id": false,
+      "key": "C",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Blancah - Estranha Calmaria (NeoClassic Remix)"
+    },
+    {
+      "pos": 13,
+      "artist": "Christian Hornbostel",
+      "title": "Libra",
+      "es_id": false,
+      "key": "Fm",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Christian Hornbostel - Libra (Original Mix)"
+    },
+    {
+      "pos": 14,
+      "artist": "Hobin Rude",
+      "title": "Blurred Reverie",
+      "es_id": false,
+      "key": "4A",
+      "bpm": 123.0,
+      "energy": 5.2,
+      "label": "Protagonist Recordings",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 15,
+      "artist": "Rolasoul",
+      "title": "Phoenix (Hernan Cattaneo & Mercurio Remix)",
+      "es_id": false,
+      "key": "Fm",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Rolasoul - Phoenix (Hernan Cattaneo & Mercurio Remix)"
+    },
+    {
+      "pos": 16,
+      "artist": "Spooky",
+      "title": "Belong (Unbroken One Remix)",
+      "es_id": false,
+      "key": "Fm",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Spooky - Belong (Unbroken One Remix)"
+    }
+  ],
+  "orden_campos_revisado": true,
+  "cobertura_key": 0.933,
+  "cobertura_bpm": 0.933
+}

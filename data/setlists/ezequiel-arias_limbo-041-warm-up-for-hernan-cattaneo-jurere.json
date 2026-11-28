@@ -1,0 +1,258 @@
+{
+  "dj": "Ezequiel Arias",
+  "evento": "Limbo 041 Warm Up for Hernan Cattaneo Jurere",
+  "fecha": "",
+  "fuente": "https://soundcloud.com/ezequiel_arias/ezequiel-arias-limbo-041-warm-up-for-hernan-cattaneo-jurere",
+  "orden_confiable": true,
+  "n": 23,
+  "n_identificados": 17,
+  "n_huecos_id": 6,
+  "cobertura_datos": 0.059,
+  "tracks": [
+    {
+      "pos": 1,
+      "artist": "ID",
+      "title": "ID",
+      "es_id": true,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 2,
+      "artist": "Mike Kohl",
+      "title": "Crystal Water (Extended Mix)",
+      "es_id": false,
+      "key": "Fm",
+      "bpm": 120.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Mike Kohl - Crystal Water (Extended Mix)"
+    },
+    {
+      "pos": 3,
+      "artist": "GMJ & Matter",
+      "title": "Keepers",
+      "es_id": false,
+      "key": "Gm",
+      "bpm": 120.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "GMJ, Matter - Keepers (Original Mix)"
+    },
+    {
+      "pos": 4,
+      "artist": "ID",
+      "title": "ID",
+      "es_id": true,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 5,
+      "artist": "Mike Rish",
+      "title": "Spinakopt",
+      "es_id": false,
+      "key": "Abm",
+      "bpm": 120.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Mike Rish - Spinakopt (Original Mix)"
+    },
+    {
+      "pos": 6,
+      "artist": "ID",
+      "title": "ID",
+      "es_id": true,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 7,
+      "artist": "Jan Blomqvist",
+      "title": "Underwater",
+      "es_id": false,
+      "key": "Fm",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Jan Blomqvist - Underwater (Original Mix)"
+    },
+    {
+      "pos": 8,
+      "artist": "Haft",
+      "title": "Radiant",
+      "es_id": false,
+      "key": "G",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "HAFT - Radiant (Original Mix)"
+    },
+    {
+      "pos": 9,
+      "artist": "Haft",
+      "title": "Eventura",
+      "es_id": false,
+      "key": "Dm",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "HAFT - Eventura (Original Mix)"
+    },
+    {
+      "pos": 10,
+      "artist": "Haft",
+      "title": "Radiant",
+      "es_id": false,
+      "key": "G",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "HAFT - Radiant (Original Mix)"
+    },
+    {
+      "pos": 11,
+      "artist": "Haft",
+      "title": "Eventura",
+      "es_id": false,
+      "key": "Dm",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "HAFT - Eventura (Original Mix)"
+    },
+    {
+      "pos": 12,
+      "artist": "Haft",
+      "title": "Radiant",
+      "es_id": false,
+      "key": "G",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "HAFT - Radiant (Original Mix)"
+    },
+    {
+      "pos": 13,
+      "artist": "Haft",
+      "title": "Eventura",
+      "es_id": false,
+      "key": "Dm",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "HAFT - Eventura (Original Mix)"
+    },
+    {
+      "pos": 14,
+      "artist": "Haft",
+      "title": "Radiant",
+      "es_id": false,
+      "key": "G",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "HAFT - Radiant (Original Mix)"
+    },
+    {
+      "pos": 15,
+      "artist": "Haft",
+      "title": "Traverse",
+      "es_id": false,
+      "key": "8A",
+      "bpm": 122.0,
+      "energy": 4.7,
+      "label": "Vapour Recordings",
+      "fuente_datos": "biblioteca"
+    },
+    {
+      "pos": 16,
+      "artist": "Michael A & Kebin van Reeken",
+      "title": "Zero Dawn (Kebin Van Reekan Remix)",
+      "es_id": false,
+      "key": "12B",
+      "bpm": 121.0,
+      "energy": null,
+      "fuente_datos": "set79"
+    },
+    {
+      "pos": 17,
+      "artist": "Marcos Barrios, Len Mora & Joaquin Postigo",
+      "title": "Tribaile (Len Mora & Joaquin Postigo)",
+      "es_id": false,
+      "key": "5B",
+      "bpm": 124.0,
+      "energy": null,
+      "fuente_datos": "set79"
+    },
+    {
+      "pos": 18,
+      "artist": "Michael A & Kebin van Reeken",
+      "title": "Zero Dawn (Kebin Van Reekan Remix)",
+      "es_id": false,
+      "key": "12B",
+      "bpm": 121.0,
+      "energy": null,
+      "fuente_datos": "set79"
+    },
+    {
+      "pos": 19,
+      "artist": "ID",
+      "title": "ID",
+      "es_id": true,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 20,
+      "artist": "Jamie Stevens & Zankee Gulati",
+      "title": "Unknown track of ( Extended Mix )",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 21,
+      "artist": "ID",
+      "title": "ID",
+      "es_id": true,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 22,
+      "artist": "Fede Frostl",
+      "title": "Fede Fröstl for Sonido Selecto - La Plata Argentina, 27.2.26",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 23,
+      "artist": "ID",
+      "title": "ID",
+      "es_id": true,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    }
+  ],
+  "orden_campos_revisado": true,
+  "cobertura_key": 0.882,
+  "cobertura_bpm": 0.882
+}

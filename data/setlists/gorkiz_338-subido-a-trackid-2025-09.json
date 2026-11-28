@@ -1,0 +1,136 @@
+{
+  "dj": "Gorkiz",
+  "evento": "#338 (subido a trackid 2025-09)",
+  "fecha": "",
+  "fuente": "https://soundcloud.com/musicuneednetwork/338-gorkiz",
+  "orden_confiable": true,
+  "n": 11,
+  "n_identificados": 11,
+  "n_huecos_id": 0,
+  "cobertura_datos": 0.0,
+  "tracks": [
+    {
+      "pos": 1,
+      "artist": "MiekeJames, Hello Shadow",
+      "title": "Dembow",
+      "es_id": false,
+      "key": "Eb",
+      "bpm": 120.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "MiekeJames, Hello Shadow - Dembow (Original Mix)"
+    },
+    {
+      "pos": 2,
+      "artist": "Praise (BR)",
+      "title": "Nfs",
+      "es_id": false,
+      "key": "Ebm",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Praise (BR) - Nfs (Original Mix)"
+    },
+    {
+      "pos": 3,
+      "artist": "Ramiro Flores",
+      "title": "Reedem",
+      "es_id": false,
+      "key": "Ebm",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Ramiro Flores - Reedem (Original Mix)"
+    },
+    {
+      "pos": 4,
+      "artist": "Mr. Mojo (DE), MiekeJames",
+      "title": "Senses (Kyotto Extended Remix)",
+      "es_id": false,
+      "key": "Fm",
+      "bpm": 120.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Mr. Mojo (DE), MiekeJames - Senses (Kyotto Extended Remix)"
+    },
+    {
+      "pos": 5,
+      "artist": "Nikhila Hashen",
+      "title": "The Void (Juan Deminicis Remix)",
+      "es_id": false,
+      "key": "Cm",
+      "bpm": 122.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Nikhila Hashen - The Void (Juan Deminicis Remix)"
+    },
+    {
+      "pos": 6,
+      "artist": "Nahue Sintes, JOSEFINA",
+      "title": "Another Life (Gav Easby Remix)",
+      "es_id": false,
+      "key": "Gm",
+      "bpm": 124.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Nahue Sintes, JOSEFINA - Another Life (Gav Easby Remix)"
+    },
+    {
+      "pos": 7,
+      "artist": "John Creamer & Stephane K. Feat. Nkemdi",
+      "title": "I Wish You Were Here (Prosis Remix)",
+      "es_id": false,
+      "key": null,
+      "bpm": null,
+      "energy": null,
+      "fuente_datos": null
+    },
+    {
+      "pos": 8,
+      "artist": "Jamie Stevens",
+      "title": "Tidings",
+      "es_id": false,
+      "key": "Em",
+      "bpm": 119.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Jamie Stevens - Tidings (Original Mix)"
+    },
+    {
+      "pos": 9,
+      "artist": "Sandra Collins, Micke",
+      "title": "Thirteen (Quivver Remix)",
+      "es_id": false,
+      "key": "C",
+      "bpm": 123.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Sandra Collins & Micke - Thirteen (Quivver Remix)"
+    },
+    {
+      "pos": 10,
+      "artist": "Soulmac, DAANN",
+      "title": "Ravena (Andre Moret Remix)",
+      "es_id": false,
+      "key": "Cm",
+      "bpm": 120.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Soulmac, DAANN - Ravena (Andre Moret Remix)"
+    },
+    {
+      "pos": 11,
+      "artist": "Carlos A",
+      "title": "What Is Music",
+      "es_id": false,
+      "key": "Fm",
+      "bpm": 121.0,
+      "energy": null,
+      "fuente_datos": "muzpa",
+      "muzpa_fullname": "Carlos A - What Is Music "
+    }
+  ],
+  "orden_campos_revisado": true,
+  "cobertura_key": 0.909,
+  "cobertura_bpm": 0.909
+}
