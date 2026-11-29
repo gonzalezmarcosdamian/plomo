@@ -158,7 +158,7 @@ def main() -> None:
     a = ap.parse_args()
     leer = lambda p: json.loads(p.read_text(encoding="utf-8"))  # noqa: E731
     receta = armar(leer(a.loop), leer(a.forma))
-    destino = a.salida or SALIDA / f"{receta['nombre']}.json"
+    destino = (a.salida or SALIDA / f"{receta['nombre']}.json").resolve()
     destino.parent.mkdir(parents=True, exist_ok=True)
     destino.write_text(json.dumps(receta, ensure_ascii=False, indent=1), encoding="utf-8")
     seg = receta["compases"] * PULSOS_POR_COMPAS * 60 / receta["bpm"]

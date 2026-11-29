@@ -36,13 +36,26 @@ def curva(ruta: Path, desde: float, compases: int, bpm: float) -> np.ndarray:
     return np.array(fuera)
 
 
+def sumar(a: np.ndarray, b: np.ndarray) -> np.ndarray:
+    """Dos curvas de nivel por compas (dB) sumadas en potencia."""
+    return 10 * np.log10(10 ** (a / 10) + 10 ** (b / 10))
+
+
+def _par(r: np.ndarray, p: np.ndarray) -> dict:
+    r_rel, p_rel = r - r.max(), p - p.max()          # la forma, no el nivel absoluto
+    corr = float(np.corrcoef(r_rel, p_rel)[0, 1]) if r_rel.std() and p_rel.std() else 0.0
+    return {"correlacion": round(corr, 2), "desvio_db": round(float(np.abs(r_rel - p_rel).mean()), 1)}
+
+
 def comparar(real: dict[str, np.ndarray], propio: dict[str, np.ndarray]) -> dict[str, dict]:
-    fuera = {}
-    for bus, stem in PARES.items():
-        r, p = real[stem], propio[bus]
-        r_rel, p_rel = r - r.max(), p - p.max()          # la forma, no el nivel absoluto
-        corr = float(np.corrcoef(r_rel, p_rel)[0, 1]) if r_rel.std() and p_rel.std() else 0.0
-        fuera[bus] = {"correlacion": round(corr, 2), "desvio_db": round(float(np.abs(r_rel - p_rel).mean()), 1)}
+    """Con un stem `voces` propio y `vocals` del real, las voces se comparan aparte y tambien
+    sumadas a lo melodico: el real las tiene en otro stem de Demucs, y comparar un melodico
+    con voces contra uno sin voces daba correlacion 0 (a5, 2026-11-29)."""
+    fuera = {bus: _par(real[stem], propio[bus]) for bus, stem in PARES.items()}
+    if "voces" in propio and "vocals" in real:
+        fuera["voces"] = _par(real["vocals"], propio["voces"])
+        fuera["melodico+voces"] = _par(sumar(real["other"], real["vocals"]),
+                                       sumar(propio["melodico"], propio["voces"]))
     return fuera
 
 
@@ -57,6 +70,9 @@ def main() -> None:
     a = ap.parse_args()
     real = {s: curva(a.real / f"{s}.wav", a.real_desde, a.compases, a.bpm) for s in PARES.values()}
     propio = {b: curva(a.propio / f"{b}.wav", a.propio_desde, a.compases, a.bpm) for b in PARES}
+    if (a.propio / "voces.wav").exists() and (a.real / "vocals.wav").exists():
+        real["vocals"] = curva(a.real / "vocals.wav", a.real_desde, a.compases, a.bpm)
+        propio["voces"] = curva(a.propio / "voces.wav", a.propio_desde, a.compases, a.bpm)
     for bus, v in comparar(real, propio).items():
         print(f"  {bus:<9} correlacion {v['correlacion']:+.2f}   desvio medio {v['desvio_db']:5.1f} dB")
 

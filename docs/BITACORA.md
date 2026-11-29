@@ -9,6 +9,58 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-11-29 — "escucha mejora, escucha mejora": nueve vueltas medidas contra el real, de a4b a a8b
+
+El DJ sobre a4b: "no esta mal, pero necesitamos varias iteraciones, hacelas, escucha mejora, escucha mejora". Nueve
+experimentos pre-registrados (E034-E042 en `data/aprendizaje/experimentos.json`), cada uno medido contra Interlocutor
+antes de pasar al siguiente. Sin agentes: todo con las lentes y la vara.
+
+**Lo que se encontro y se arreglo, en orden:**
+- **E034, el grave estaba al reves.** El bajo en Re1 con el sub-oscilador del patch en 18 Hz (+5.5 dB en 20-40 Hz) y el
+  kick con la cola cortada a 170 ms. El real tiene el kick en 49 Hz con cola larga y el bajo en 73. Loop nuevo
+  `calco-v1c`: bajo en Re2 con `HPF24` en 50 Hz y -8 dB en 300 Hz, kick sin cola. El kick ahora ataca en 27-30 ms
+  (real 30) y cae 20 dB en 250 ms (real 292); antes 12 y 115. El drop subio 1 dB.
+- **E035-E036, el breakdown por stem.** El drone ahora sigue al melodico del real (correlacion -0.01 -> 0.96): clima en
+  el 24-29 cuando la bateria esta en lo mas bajo. La bateria ya no queda en silencio en el 24-30. Las voces van por su
+  bus (`voces`) y `fidelidad_forma.py` las compara con el stem de voces del real.
+- **Medio compas de corrimiento.** Los stems del real se leian desde 10.04 s y el drop caia en el compas 39.48. Desde
+  E037 se leen desde 9.02 (alineados por el primer golpe del drop). Con eso aparecio que las frases de voz entraban un
+  compas antes y que el agujero del real dura dos compases.
+- **E037-E038, el agujero.** El real son 2 compases sin grave con los agudos 2-3 dB SOBRE el drop (un riser) y la voz,
+  y el drop entra en el 1 sin pickup. Fuente nueva `ruido` en el motor para el riser. Salto de entrada al drop 7.9 ->
+  9.4 dB (real 9.55), agujero -8.9 (real -8.5).
+- **E039, la intro.** Con Demucs de la intro real: es la bateria del drop con el sub cortado en ~80 Hz, mas un rodado en
+  Re, pareja 32 compases, sin bajo. Medios de la intro contra el drop -12.5 -> -4.7 dB (real ~-2.6).
+- **E040, la forma del real**: 232 compases (7:36) con el breakdown corto de 16 y el drop de 16 antes del grande, drop
+  de 48 con una bajada de 16, salida con bajo. Error mio: `cambios.ganancia_db` reemplaza la ganancia del loop, no
+  suma, y la intro quedo mas brillante (ver APRENDIZAJES).
+- **E041, balance kick/bajo.** Con Demucs de los dos lados, en 40-150 Hz el bajo quedaba 9.1 dB bajo la bateria (real
+  4.8). Loop `calco-v1d`: bajo +3, kick -2; "nivel bajo vs bat" -7.89 -> -4.43 (real -4.20).
+- **E042**, la intro con las ganancias bien y los lugares donde el kick pesaba como todo el grave.
+
+**a8b contra Interlocutor, compas a compas en los 232:** curva total correlacion 0.96 y 1.06 -> 0.70 dB de desvio
+(a8), grave 0.93, agudos 0.76, ancho 0.85. El breakdown grande: bateria 0.93 (desvio 1.8 dB), bajo 0.94, melodico
+0.92 (1.3 dB). Breakdown 3.5 LUFS bajo el drop (real 3.3).
+
+**Lo que sigue mal, medido:**
+- El drop queda en -9.2 LUFS (real -7.8): el master satura en -8.1.
+- 250-400 Hz +4.8 dB sobre el real, de los armonicos del bajo.
+- Los agudos al final de la intro, 2.7 dB arriba del real.
+- El rearmado del breakdown corto (78-79), 4 dB bajo.
+- Las frases de voz se apagan en un compas; las del real duran dos.
+
+**Codigo:**
+- `estudio.py`: el `LadderFilter` acepta el modo como texto (`"HPF24"`) y hay una fuente `ruido` con semilla.
+- `fidelidad_forma.py`: compara las voces (y melodico+voces) cuando hay stem de voces.
+- `arreglo.py`: `--salida` relativa ya no rompe.
+- Tests: 70 en verde (estudio, arreglo, fidelidad).
+
+**Disco:** volvio a 1.8 GB libres por los renders intermedios (~700 MB cada uno con stems). Se borraron a5 a a8: se
+rearman con su receta. Quedan a4b, lo ultimo que escucho el DJ, y a8b.
+
+
+---
+
 ## 2026-11-28 (3) — escuchar a3 antes que el DJ: el problema era la forma y el master, no el kick
 
 El DJ: "haceme escuchar luego de que vos escuchaste". Medí a3 con las herramientas de las lentes (`kick.py`,

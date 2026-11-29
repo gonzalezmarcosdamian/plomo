@@ -471,3 +471,47 @@ class TestMasterPorVentana:
         y = out["master"]
         distancia = lufs_integrado(y[:, sr * 8:].T, sr) - lufs_integrado(y[:, :sr * 8].T, sr)
         assert distancia == pytest.approx(8.0, abs=0.5)
+
+
+class TestFiltroEmpinado:
+    """El HighpassFilter de pedalboard es de 6 dB/oct: a 28 Hz no le sacaba nada al sub de
+    18 y 37 Hz del bajo (2026-11-28, a4b). El LadderFilter en HPF24 si corta."""
+
+    def test_el_modo_se_escribe_como_texto(self):
+        fx = estudio.efecto({"tipo": "LadderFilter", "mode": "HPF24", "cutoff_hz": 50}, 122)
+        assert fx.mode == estudio.pedalboard.LadderFilter.Mode.HPF24
+
+    def test_hpf24_corta_una_octava_abajo_mucho_mas_que_el_de_6db(self):
+        sr = 44100
+        t = np.arange(sr) / sr
+        x = np.vstack([np.sin(2 * np.pi * 36.7 * t)] * 2).astype(np.float32)
+
+        def nivel(spec):
+            y = estudio.cadena(x, [spec], [], 122, sr)[:, sr // 2:]
+            return 20 * np.log10(np.sqrt((y ** 2).mean()) / np.sqrt((x[:, sr // 2:] ** 2).mean()))
+
+        suave = nivel({"tipo": "HighpassFilter", "cutoff_frequency_hz": 73})
+        empinado = nivel({"tipo": "LadderFilter", "mode": "HPF24", "cutoff_hz": 73})
+        assert empinado < suave - 8
+
+
+class TestFuenteRuido:
+    """2026-11-29: el agujero del real son 2 compases sin grave con los agudos 2-3 dB ARRIBA
+    del drop (un riser). El ruido sale del motor con semilla, sin un wav suelto que no esta en git."""
+
+    def test_suena_lo_que_dura_la_nota_y_nada_fuera(self):
+        f = {"tipo": "ruido", "semilla": 3}
+        notas = [estudio.Nota(4.0, 4.0, 60, 127)]
+        y = estudio.fuente_ruido(f, notas, int(estudio.segundos(12, 120) * 44100), 120, 44100)
+        a, b = int(estudio.segundos(4, 120) * 44100), int(estudio.segundos(8, 120) * 44100)
+        assert np.abs(y[:, :a]).max() == 0
+        assert np.sqrt((y[:, a:b] ** 2).mean()) > 0.1
+        assert np.abs(y[:, b + 10:]).max() == 0
+
+    def test_misma_semilla_mismo_ruido_y_estereo_decorrelado(self):
+        f = {"tipo": "ruido", "semilla": 7}
+        notas = [estudio.Nota(0.0, 2.0, 60, 100)]
+        a = estudio.fuente_ruido(f, notas, 44100, 120, 44100)
+        b = estudio.fuente_ruido(f, notas, 44100, 120, 44100)
+        assert np.array_equal(a, b)
+        assert abs(np.corrcoef(a[0, :22050], a[1, :22050])[0, 1]) < 0.1

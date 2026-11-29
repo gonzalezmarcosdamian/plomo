@@ -1604,5 +1604,488 @@
    "fuente": "scratchpad medir_e032.py sobre a4.wav y a4b.wav; ruido = resolucion de la medida (cache + master determinista)"
   },
   "cerrado": "2026-11-28"
+ },
+ {
+  "id": "E034",
+  "fecha": "2026-11-29",
+  "hora": "2026-11-29T00:01:21",
+  "agente": "orquestador",
+  "objeto": "musica",
+  "sobre": "arreglo_calco_v5",
+  "receta": "arreglo_calco_v5",
+  "base": "a4b",
+  "rama": "a5",
+  "metodo": "analisis-por-sintesis",
+  "hipotesis": "El drop no pasa de -10 LUFS porque el grave esta al reves que en el real: el bajo en Re1 (37 Hz) con un sub-oscilador en 18 Hz pone +5.5 dB en 20-40 Hz, que no se oye y se come el techo, y el kick (73 Hz) tiene la cola cortada a 170 ms. El real tiene el kick en 49 Hz con cola larga y el bajo en 73. Medido en el loop: saturacion -9.1 -> -7.8 LUFS, distancia 1.12 -> 0.93",
+  "cambio": "loop calco-v1c: bajo altura_fija 38 + LadderFilter HPF24 50 Hz + PeakFilter 300 Hz -8 dB; kick sin cola y LadderFilter HPF24 32 Hz; forma v5 con los mismos filtros en las variantes",
+  "prediccion": [
+   {
+    "dimension": "LUFS drop",
+    "direccion": "+",
+    "umbral": -9.0
+   },
+   {
+    "dimension": "kick caida20_ms",
+    "direccion": "+",
+    "umbral": 200.0
+   },
+   {
+    "dimension": "banda 20-40 vs real dB",
+    "direccion": "-",
+    "umbral": 2.0
+   },
+   {
+    "dimension": "LUFS drop menos bd",
+    "direccion": "~"
+   },
+   {
+    "dimension": "correlacion bateria bd",
+    "direccion": "~"
+   }
+  ],
+  "refuta_si": "el drop no llega a -9 LUFS, o el kick no cae despues de 200 ms, o 20-40 Hz queda mas de 2 dB arriba del real",
+  "estado": "mixta",
+  "resultado": {
+   "predicciones": [
+    "LUFS drop: -10 -> -9.06 (falla)",
+    "kick caida20_ms: 114 -> 250 (acierta)",
+    "banda 20-40 vs real dB: 5.5 -> -2.3 (acierta)",
+    "LUFS drop menos bd: 2.87 -> 4.58 (se movio; ruido 0.1)",
+    "correlacion bateria bd: 0.87 -> 0.86 (nulo, como se predijo; ruido 0.03)"
+   ],
+   "distancia": null,
+   "laterales": [],
+   "fuente": "scratchpad medir_a.py sobre a4b.wav y a5.wav; laterales: ataque 12->27 ms (real 30), golpe 6.8->7.9 (real 8.5), bajo sobre mezcla 1.9->3.4 (real 3.1), grave de la intro -0.8->-3.4 (real -8), salida al nivel del drop (real -0.1 a -2.9)"
+  },
+  "cerrado": "2026-11-29"
+ },
+ {
+  "id": "E035",
+  "fecha": "2026-11-29",
+  "hora": "2026-11-29T00:07:22",
+  "agente": "orquestador",
+  "objeto": "musica",
+  "sobre": "arreglo_calco_v6",
+  "receta": "arreglo_calco_v6",
+  "base": "a5",
+  "rama": "a6",
+  "metodo": "analisis-por-sintesis",
+  "hipotesis": "El breakdown suena mal porque sus capas no hacen lo que hace el real compas a compas: el drone arranca 7 dB bajo y queda plano sin clima en el 24-29 (donde el real tiene su maximo con la bateria en lo mas bajo), la bateria arranca entera (el real 7 dB abajo), queda en silencio digital en el 24-30 (el real a -25) y el rearmado se pasa (-7.6 contra -12.6), y el ultimo tramo queda solo 6 dB bajo el drop (real 9.6)",
+  "cambio": "forma v6: voces a su bus; drone con la curva del melodico real (-4 -> -1.5 -> -7 -> -2 -> 0 en 24-29 -> -26 al final), +2 dB; kick_sale arranca -6; shaker_sale entero con piso -22; hats/shaker rearman a -8; redoble hasta -10",
+  "prediccion": [
+   {
+    "dimension": "correlacion melodico+voces bd",
+    "direccion": "+",
+    "umbral": 0.6
+   },
+   {
+    "dimension": "desvio bateria bd dB",
+    "direccion": "-",
+    "umbral": 4.5
+   },
+   {
+    "dimension": "LUFS drop menos bd",
+    "direccion": "-",
+    "umbral": 4.0
+   },
+   {
+    "dimension": "salto entrada drop dB",
+    "direccion": "+",
+    "umbral": 8.0
+   },
+   {
+    "dimension": "LUFS drop",
+    "direccion": "~"
+   }
+  ],
+  "refuta_si": "la capa melodica con voces no pasa 0.6 de correlacion con el real, o la bateria no baja de 4.5 dB de desvio, o el drop no entra con 8 dB de salto",
+  "estado": "mixta",
+  "resultado": {
+   "predicciones": [
+    "correlacion melodico+voces bd: 0.41 -> 0.53 (falla)",
+    "desvio bateria bd dB: 6.9 -> 5.1 (falla)",
+    "LUFS drop menos bd: 4.53 -> 4.42 (falla)",
+    "salto entrada drop dB: 6.22 -> 7.85 (falla)",
+    "LUFS drop: -9.11 -> -9.11 (nulo, como se predijo; ruido 0.05)"
+   ],
+   "distancia": null,
+   "laterales": [],
+   "fuente": "scratchpad medir_a.py (D0=104, B0=64) sobre a5 y a6; laterales: melodico sin voces contra other -0.01 -> 0.96 (desvio 5.0 -> 1.5 dB); voces contra vocals 0.70 con desvio 13.9 porque el vocals de Demucs tiene piso de fuga -15..-24 y las voces propias silencio; bateria 24-29 sigue a -41 contra -23 del real (el shaker solo a -22 de volumen queda 20 dB abajo de lo pensado)"
+  },
+  "cerrado": "2026-11-29"
+ },
+ {
+  "id": "E036",
+  "fecha": "2026-11-29",
+  "hora": "2026-11-29T00:09:41",
+  "agente": "orquestador",
+  "objeto": "musica",
+  "sobre": "arreglo_calco_v6b",
+  "receta": "arreglo_calco_v6b",
+  "base": "a6",
+  "rama": "a6b",
+  "metodo": "analisis-por-sintesis",
+  "hipotesis": "En a6 la cama de bateria del 16-30 quedo 5-18 dB bajo el real porque se calibro a ojo: el shaker a -22 de volumen queda a -41 del drop. Con la cama calibrada por lo medido (hats+shaker a 0 dB = ~-17) y el drone que se va mas tarde y +1.5 dB, el breakdown sigue al real tambien en bateria y en nivel",
+  "cambio": "forma v6b: hats y shaker sin hueco con cama -2..-8..-6..-12..-10; clap hasta el compas 24; kick_sale -6/-12/-20; redoble hasta -13; drone -16.5 dB y su final 3-5 dB mas arriba",
+  "prediccion": [
+   {
+    "dimension": "desvio bateria bd dB",
+    "direccion": "-",
+    "umbral": 4.0
+   },
+   {
+    "dimension": "LUFS drop menos bd",
+    "direccion": "-",
+    "umbral": 3.8
+   },
+   {
+    "dimension": "correlacion melodico bd",
+    "direccion": "~"
+   },
+   {
+    "dimension": "LUFS drop",
+    "direccion": "~"
+   }
+  ],
+  "refuta_si": "el desvio de bateria no baja de 4 dB, o el breakdown no sube a menos de 3.8 LUFS del drop, o se rompe la curva melodica",
+  "estado": "confirmada",
+  "resultado": {
+   "predicciones": [
+    "desvio bateria bd dB: 5.1 -> 2.2 (acierta)",
+    "LUFS drop menos bd: 4.42 -> 3.16 (acierta)",
+    "correlacion melodico bd: 0.96 -> 0.96 (nulo, como se predijo; ruido 0.03)",
+    "LUFS drop: -9.11 -> -9.11 (nulo, como se predijo; ruido 0.05)"
+   ],
+   "distancia": null,
+   "laterales": [],
+   "fuente": "scratchpad medir_a.py y tabla_bd.py sobre a6 y a6b; lateral: la cama quedo +2.5..+7.5 dB sobre el real en el 21-34 (la estimacion hats+shaker a 0 dB = -17 era -11)"
+  },
+  "cerrado": "2026-11-29"
+ },
+ {
+  "id": "E037",
+  "fecha": "2026-11-29",
+  "hora": "2026-11-29T00:15:45",
+  "agente": "orquestador",
+  "objeto": "musica",
+  "sobre": "arreglo_calco_v6c",
+  "receta": "arreglo_calco_v6c",
+  "base": "a6b",
+  "rama": "a6c",
+  "metodo": "analisis-por-sintesis",
+  "hipotesis": "El drop entra con 7.9 dB de salto (real 9.6) porque la ultima frase de voz pega en el compas 37, un compas antes que en el real (todas las frases estan un compas adelantadas), y porque el agujero es otra cosa: el real son 2 compases sin grave con los agudos 2-3 dB sobre el drop (riser), sin pickup; el nuestro es 1 compas oscuro, medio de silencio y medio de drop entero",
+  "cambio": "forma v6c: agujero de 2 compases con riser de ruido (HPF24 1.5->7 kHz, -18 dB) y la ultima voz; sin pickup; voces +1 compas; cama de bateria del 22-30 -4 dB; kick_sale un poco mas alto en 7-13; final del drone mas tarde. Medida: stems del real desde 9.02 s (alineados por el primer golpe del drop)",
+  "prediccion": [
+   {
+    "dimension": "salto entrada drop dB",
+    "direccion": "+",
+    "umbral": 8.8
+   },
+   {
+    "dimension": "agujero re drop dB",
+    "direccion": "+",
+    "umbral": -9.5
+   },
+   {
+    "dimension": "correlacion voces bd",
+    "direccion": "+",
+    "umbral": 0.7
+   },
+   {
+    "dimension": "desvio bateria bd dB",
+    "direccion": "-",
+    "umbral": 3.0
+   },
+   {
+    "dimension": "correlacion melodico bd",
+    "direccion": "~"
+   },
+   {
+    "dimension": "LUFS drop menos bd",
+    "direccion": "~"
+   }
+  ],
+  "refuta_si": "el drop no entra con 8.8 dB de salto, o las voces no pasan 0.7 de correlacion con las del real ya alineadas, o la bateria no baja de 3 dB de desvio",
+  "estado": "mixta",
+  "resultado": {
+   "predicciones": [
+    "salto entrada drop dB: 7.92 -> 7.54 (falla)",
+    "agujero re drop dB: -10.3 -> -4.29 (acierta)",
+    "correlacion voces bd: 0.43 -> 0.68 (falla)",
+    "desvio bateria bd dB: 4 -> 2.7 (acierta)",
+    "correlacion melodico bd: 0.92 -> 0.85 (se movio; ruido 0.03)",
+    "LUFS drop menos bd: 3.16 -> 3.32 (se movio; ruido 0.1)"
+   ],
+   "distancia": null,
+   "laterales": [],
+   "fuente": "medir_a.py con REAL_DESDE=9.02 sobre a6b y a6c. OJO: la prediccion del agujero estaba mal escrita (umbral minimo, sin techo): da 'acierta' pero se paso 4 dB del real (-8.5); por tiempos, el compas 102 queda a -4 total porque la ultima voz entra entera; los agudos +0.6..+1.6 (real +0.1..+3.2) estan bien. melodicos+voces -0.03 -> 0.78"
+  },
+  "cerrado": "2026-11-29"
+ },
+ {
+  "id": "E038",
+  "fecha": "2026-11-29",
+  "hora": "2026-11-29T00:18:26",
+  "agente": "orquestador",
+  "objeto": "musica",
+  "sobre": "arreglo_calco_v6d",
+  "receta": "arreglo_calco_v6d",
+  "base": "a6c",
+  "rama": "a6d",
+  "metodo": "analisis-por-sintesis",
+  "hipotesis": "En a6c el agujero queda a -4 del drop (real -8.5) por la voz que entra entera, y el melodico del agujero queda +5/+12 dB sobre el real por la cola del drone; el riser se apaga en el segundo compas cuando el real crece. Corrigiendo eso el drop entra con el salto del real",
+  "cambio": "forma v6d: voz2_agujero -5 dB; riser -8 -> 0 en 6 pulsos y se sostiene, filtro 1.2 -> 4.5 kHz; drone -8/-18/-40 en los ultimos 4 pulsos",
+  "prediccion": [
+   {
+    "dimension": "agujero re drop dB",
+    "direccion": "-",
+    "umbral": -7.0
+   },
+   {
+    "dimension": "salto entrada drop dB",
+    "direccion": "+",
+    "umbral": 8.8
+   },
+   {
+    "dimension": "desvio melodico bd dB",
+    "direccion": "-",
+    "umbral": 1.3
+   },
+   {
+    "dimension": "LUFS drop menos bd",
+    "direccion": "~"
+   }
+  ],
+  "refuta_si": "el agujero no baja de -7 del drop (o pasa de -10), o el salto no llega a 8.8 dB",
+  "estado": "mixta",
+  "resultado": {
+   "predicciones": [
+    "agujero re drop dB: -4.29 -> -8.91 (acierta)",
+    "salto entrada drop dB: 7.54 -> 9.4 (acierta)",
+    "desvio melodico bd dB: 1.6 -> 2.1 (falla)",
+    "LUFS drop menos bd: 3.32 -> 3.23 (nulo, como se predijo; ruido 0.1)"
+   ],
+   "distancia": null,
+   "laterales": [],
+   "fuente": "medir_a.py REAL_DESDE=9.02 y por_tiempo.py sobre a6c y a6d; real: agujero -8.52, salto 9.55, drop-bd 3.27"
+  },
+  "cerrado": "2026-11-29"
+ },
+ {
+  "id": "E039",
+  "fecha": "2026-11-29",
+  "hora": "2026-11-29T00:23:16",
+  "agente": "orquestador",
+  "objeto": "musica",
+  "sobre": "arreglo_calco_v7",
+  "receta": "arreglo_calco_v7",
+  "base": "a6d",
+  "rama": "a7",
+  "metodo": "analisis-por-sintesis",
+  "hipotesis": "La intro no se parece al real porque es al reves: el real es la bateria del drop con el sub cortado (80-2000 Hz iguales al drop, <50 Hz -27) mas un rodado tonal en other, parejo 32 compases; la nuestra es un kick con sub que se abre y casi nada de medios (-12.5 dB en 125-1000 contra el drop, real ~-2.6)",
+  "cambio": "forma v7: kick_intro con HPF24 85 Hz fijo y volumen parejo -1; clap en la intro; rodado_intro (Oberheim Dreams, LPF 500) con el dibujo del real; drone del agujero -6/-10/-20",
+  "prediccion": [
+   {
+    "dimension": "medios intro-drop 125-1000 dB",
+    "direccion": "+",
+    "umbral": -6.0
+   },
+   {
+    "dimension": "grave intro 24-32 re p95",
+    "direccion": "-",
+    "umbral": -6.0
+   },
+   {
+    "dimension": "sub intro-drop 25-63 dB",
+    "direccion": "-",
+    "umbral": -16.0
+   },
+   {
+    "dimension": "subida agudos intro dB",
+    "direccion": "~"
+   },
+   {
+    "dimension": "desvio melodico bd dB",
+    "direccion": "-",
+    "umbral": 1.8
+   },
+   {
+    "dimension": "salto entrada drop dB",
+    "direccion": "~"
+   }
+  ],
+  "refuta_si": "los medios de la intro no llegan a 6 dB del drop, o el grave de la intro no baja de -6, o el sub no baja de -16",
+  "estado": "mixta",
+  "resultado": {
+   "predicciones": [
+    "medios intro-drop 125-1000 dB: -12.5 -> -4.7 (acierta)",
+    "grave intro 24-32 re p95: -3.4 -> -10.5 (acierta)",
+    "sub intro-drop 25-63 dB: -11.1 -> -16.3 (acierta)",
+    "subida agudos intro dB: 2.84 -> 2.56 (se movio; ruido 0.1)",
+    "desvio melodico bd dB: 2.1 -> 1.4 (acierta)",
+    "salto entrada drop dB: 9.4 -> 9.01 (se movio; ruido 0.2)"
+   ],
+   "distancia": null,
+   "laterales": [],
+   "fuente": "medir_a.py REAL_DESDE=9.02 sobre a6d y a7; real: medios intro-drop ~-2.6, grave intro -8.7, sub ~-22; Demucs de la intro real en postproduction/stems/htdemucs/..._0_66_..."
+  },
+  "cerrado": "2026-11-29"
+ },
+ {
+  "id": "E040",
+  "fecha": "2026-11-29",
+  "hora": "2026-11-29T00:26:54",
+  "agente": "orquestador",
+  "objeto": "musica",
+  "sobre": "arreglo_calco_v8",
+  "receta": "arreglo_calco_v8",
+  "base": "a7",
+  "rama": "a8",
+  "metodo": "analisis-por-sintesis",
+  "hipotesis": "Con las secciones ya calcadas, lo que falta para que el arreglo sea el del real es la forma: el real dura 232 compases con un breakdown corto y un drop de 16 antes del grande, un drop de 48 con una bajada de 16, y una salida con bajo; el nuestro dura 168 y va del groove al breakdown grande. La intro sobra de ancho (0.69 contra 0.32-0.45) y de agudos (-0.1 contra -2.7)",
+  "cambio": "forma v8: secciones del real (32/12/4/16/16/16/38/2/32/16/8/8/32); breakdown corto con kick que se va en 6 compases y cama de hats que baja y vuelve; drone_bd1; rodado_lleno; bajada con kick filtrado; salida con bajo; intro hats/shaker -2.5 dB y rodado_intro ancho 0.5",
+  "prediccion": [
+   {
+    "dimension": "compases",
+    "direccion": "=",
+    "umbral": 233.0
+   },
+   {
+    "dimension": "LUFS integrado",
+    "direccion": "+",
+    "umbral": -10.3
+   },
+   {
+    "dimension": "ancho intro",
+    "direccion": "-",
+    "umbral": 0.5
+   },
+   {
+    "dimension": "agudos intro fin re p95",
+    "direccion": "-",
+    "umbral": -1.5
+   },
+   {
+    "dimension": "desvio melodico bd dB",
+    "direccion": "~"
+   },
+   {
+    "dimension": "salto entrada drop dB",
+    "direccion": "~"
+   }
+  ],
+  "refuta_si": "el integrado no sube a -10.3 (el real -9.36), o la intro no baja de 0.5 de ancho o de -1.5 dB de agudos, o se rompe el breakdown grande",
+  "estado": "mixta",
+  "resultado": {
+   "predicciones": [
+    "compases: 169 -> 233 (acierta)",
+    "LUFS integrado: -10.7 -> -10.5 (falla)",
+    "ancho intro: 0.69 -> 0.66 (falla)",
+    "agudos intro fin re p95: -0.11 -> 0.85 (falla)",
+    "desvio melodico bd dB: 1.4 -> 1.3 (nulo, como se predijo; ruido 0.1)",
+    "salto entrada drop dB: 9.01 -> 9.04 (nulo, como se predijo; ruido 0.2)"
+   ],
+   "distancia": null,
+   "laterales": [],
+   "fuente": "medir_a.py 136 96 sobre a8. ERROR DE RECETA que invalida 2 predicciones: 'cambios.ganancia_db' REEMPLAZA la ganancia del loop, no suma; hat_intro quedo -2.5 (era -6, +3.5 dB) y shaker_intro -2.5 (era -13, +10.5 dB): los agudos de la intro subieron en vez de bajar. El integrado no sube porque el drop esta topado por la saturacion del master (-8.06). Lateral, forma entera contra el real (232 compases): total corr 0.88 desvio 1.06 dB, grave 0.91, agudos 0.56, ancho 0.67"
+  },
+  "cerrado": "2026-11-29"
+ },
+ {
+  "id": "E041",
+  "fecha": "2026-11-29",
+  "hora": "2026-11-29T00:32:55",
+  "agente": "orquestador",
+  "objeto": "musica",
+  "sobre": "calco_interlocutor",
+  "receta": "calco_interlocutor",
+  "base": "v1c_p300",
+  "rama": "v1d",
+  "metodo": "ablacion",
+  "hipotesis": "El grave del loop lo lleva el kick: con Demucs de los dos lados el bajo queda 9.1 dB bajo la bateria en 40-150 Hz y en el real 4.8. Subir el bajo 3 dB y bajar el kick 2 acerca el calco (la vara ya marcaba nivel bajo vs bat -2.8 dB corto)",
+  "cambio": "calco-v1d: bajo ganancia_db +3 (0 -> 3), kick -2 (-2 -> -4)",
+  "prediccion": [
+   {
+    "dimension": "distancia",
+    "direccion": "-"
+   },
+   {
+    "dimension": "nivel bajo vs bat",
+    "direccion": "+"
+   }
+  ],
+  "refuta_si": "la distancia del calco sube, o el nivel del bajo contra la bateria no se acerca al real",
+  "estado": "mixta",
+  "resultado": {
+   "predicciones": [
+    "distancia: 0.926 -> 0.922 (dentro del ruido, rango entre replicas 0.033)",
+    "nivel bajo vs bat: -7.89 -> -4.43 (acierta)"
+   ],
+   "distancia": null,
+   "laterales": [],
+   "fuente": "comparar_calco.py calco_v1d.json v1c_p300 v1d; real nivel bajo vs bat -4.20; lateral: 315 Hz +3.5 -> +4.6 dB (armonicos del bajo)"
+  },
+  "cerrado": "2026-11-29"
+ },
+ {
+  "id": "E042",
+  "fecha": "2026-11-29",
+  "hora": "2026-11-29T00:37:01",
+  "agente": "orquestador",
+  "objeto": "musica",
+  "sobre": "arreglo_calco_v8b",
+  "receta": "arreglo_calco_v8b",
+  "base": "a8",
+  "rama": "a8b",
+  "metodo": "analisis-por-sintesis",
+  "hipotesis": "Con la forma del real puesta, lo que la separa compas a compas son cuatro lugares donde el kick nuestro pesa como todo el grave (el del real queda ~-8): bajon 46-47, breakdown corto, bajada y los 2 compases finales; mas la intro con las ganancias mal puestas. Con el loop v1d (bajo +3, kick -2) y esas secciones corregidas, la forma entera sigue al real",
+  "cambio": "loop calco-v1d; forma v8b (bajon 2 sin kick, kick_bd1 desde -7, cama1 hasta -10, kick filtrado 70 Hz en la bajada, salida sin kick/bajo al final, intro hats -8.5 shaker -15.5 mas angosta)",
+  "prediccion": [
+   {
+    "dimension": "forma total desvio",
+    "direccion": "-",
+    "umbral": 0.8
+   },
+   {
+    "dimension": "forma grave corr",
+    "direccion": "+",
+    "umbral": 0.94
+   },
+   {
+    "dimension": "forma agudos corr",
+    "direccion": "+",
+    "umbral": 0.65
+   },
+   {
+    "dimension": "ancho intro",
+    "direccion": "-",
+    "umbral": 0.5
+   },
+   {
+    "dimension": "agudos intro fin re p95",
+    "direccion": "-",
+    "umbral": -1.5
+   },
+   {
+    "dimension": "desvio melodico bd dB",
+    "direccion": "~"
+   }
+  ],
+  "refuta_si": "la forma entera no baja de 0.8 dB de desvio o el grave no pasa 0.94 de correlacion, o la intro sigue ancha (>0.5) o brillante (>-1.5)",
+  "estado": "mixta",
+  "resultado": {
+   "predicciones": [
+    "forma total desvio: 1.06 -> 0.7 (acierta)",
+    "forma grave corr: 0.91 -> 0.93 (falla)",
+    "forma agudos corr: 0.56 -> 0.76 (acierta)",
+    "ancho intro: 0.66 -> 0.44 (acierta)",
+    "agudos intro fin re p95: 0.85 -> 0.05 (falla)",
+    "desvio melodico bd dB: 1.3 -> 1.3 (nulo, como se predijo; ruido 0.1)"
+   ],
+   "distancia": null,
+   "laterales": [],
+   "fuente": "forma_vs_real.py y medir_a.py 136 96 sobre a8 y a8b; laterales: forma total corr 0.88 -> 0.96, ancho corr 0.67 -> 0.85; kick caida20 252 -> 212, bajo sobre mezcla 3.4 -> 2.6 (real 3.1); lo que mas se aleja: rearmado del breakdown corto (78-79, -4 dB), voces del grande (123, 128, +3.5), fin del drop (167, +4), los 2 compases finales (-4)"
+  },
+  "cerrado": "2026-11-29"
  }
 ]

@@ -8,6 +8,75 @@ peor que ninguno, porque se aplica con confianza.
 
 ---
 
+## La referencia se alinea por un golpe, no por un numero
+
+**Que paso.** Durante todo el calco del breakdown (2026-11-28 y 29) los stems de Demucs del real se leian desde
+10.04 s, un numero que venia de antes. Medido, el primer golpe del drop caia en el compas 39.48 del stem, no en el
+40: la referencia estaba medio compas corrida. Con eso las cuatro frases de voz "entraban un compas antes que las
+del real", la bateria del principio del breakdown "estaba 6 dB alta" y el agujero parecia de un compas. Alineado
+por el golpe (9.02 s), las voces caian un compas antes de verdad, pero la bateria estaba casi bien y el agujero
+era de dos compases.
+
+**Por que.** Una curva por compas corrida medio compas mezcla cada compas con el vecino: las transiciones se
+corren y se ablandan, y cualquier correlacion contra ella mide la mitad de lo que deberia. Un desfasaje asi no se
+ve en el numero final: da correlaciones de 0.7 en vez de 0.9 y parece un defecto de la copia.
+
+**Como se aplica.**
+- Antes de comparar curvas por compas, ubicar el mismo evento en los dos lados (el primer golpe del drop, el
+  agujero) y alinear por ahi. Un offset heredado se verifica cada vez que cambia el fragmento.
+- Si una comparacion da "todo un poco corrido en el mismo sentido", sospechar de la alineacion antes que del
+  arreglo.
+
+---
+
+## Un pasaaltos suave no saca un sub, y el patch puede traer uno escondido
+
+**Que paso.** El drop no pasaba de -10 LUFS (2026-11-28). En 20-40 Hz habia +5.5 dB contra el real. El bajo
+estaba en Re1 (37 Hz) y el patch de Surge ("Basses/Theme") trae un sub-oscilador una octava abajo: aun tocando
+Re2 el pico del stem quedaba en 37 Hz. El pasaaltos de 28 Hz que tenia el kick era el `HighpassFilter` de
+pedalboard, de 6 dB por octava: no le sacaba nada. Con el bajo en Re2 y un `LadderFilter` en `HPF24` a 50 Hz, el
+master pudo subir 1.3 dB antes de saturar y la distancia del calco bajo de 1.12 a 0.93.
+
+**Por que.** El grave que no se oye se come el techo igual: el limitador ve los picos del sub, el LUFS casi no lo
+cuenta (la ponderacion K lo atenua). Y la nota escrita no dice donde esta la energia: lo dice el espectro del stem.
+
+**Como se aplica.**
+- Para saber donde esta el grave, medir el pico espectral de cada stem contra el de la referencia (kick y bajo
+  por separado), no leer la altura de la nota.
+- Un corte de graves de verdad es de 24 dB/oct (`{"tipo": "LadderFilter", "mode": "HPF24"}`). El
+  `HighpassFilter` de 6 dB/oct sirve para inclinar, no para sacar.
+
+---
+
+## Una prediccion de un solo lado no ve que te pasaste
+
+**Que paso.** En E037 (2026-11-29) predije "el agujero queda a -9.5 dB del drop o mas". Quedo a -4.3: la
+prediccion dio "acierta" y el agujero estaba 4 dB mas fuerte que el real (-8.5). Lo vi midiendo por tiempos, no
+por el registro.
+
+**Por que.** Cuando el objetivo es parecerse a una referencia, el error tiene dos lados. Un umbral minimo solo
+cuida uno, y el cambio que se pasa de largo cuenta como acierto.
+
+**Como se aplica.** Si la meta es un valor del real, la prediccion se escribe contra el desvio (`|x - real|`
+baja) o con los dos umbrales, y en el cierre se anota el valor del real al lado.
+
+---
+
+## Un "cambios" reemplaza el campo: lo relativo se calcula desde la base
+
+**Que paso.** En la forma v8 (2026-11-29) quise bajar 2.5 dB los hats y el shaker de la intro y escribi
+`cambios.ganancia_db = -2.5`. `cambios` REEMPLAZA el campo del loop: los hats pasaron de -6 a -2.5 (+3.5 dB) y el
+shaker de -13 a -2.5 (+10.5 dB). Los agudos de la intro subieron en vez de bajar, y dos predicciones del
+experimento quedaron invalidas.
+
+**Por que.** Una variante es la pista base con campos pisados, no con campos sumados. Escribir el delta en vez del
+valor final es el error natural, y no falla: suena distinto y nada avisa.
+
+**Como se aplica.** Un cambio relativo se escribe como valor final leyendo la base (`base['hat']['ganancia_db'] -
+2.5`), y despues de armar se imprime el campo resultante antes de renderizar.
+
+---
+
 ## Un master a LUFS integrado nivela las secciones de un tema largo
 
 **Que paso.** La maqueta a3 (2026-11-28) se masterizaba a -9 LUFS medidos sobre el tema entero. El drop ya

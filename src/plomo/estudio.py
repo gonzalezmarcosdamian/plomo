@@ -203,6 +203,25 @@ def fuente_sample(f: dict, notas: list[Nota], n: int, bpm: float, sr: int) -> np
     return salida
 
 
+def fuente_ruido(f: dict, notas: list[Nota], n: int, bpm: float, sr: int) -> np.ndarray:
+    """Ruido blanco estereo decorrelado mientras dura cada nota, con semilla: el riser de un
+    agujero (2026-11-29) sin depender de un wav suelto. El filtro y la rampa van en la cadena."""
+    rng = np.random.default_rng(f.get("semilla", 0))
+    salida = np.zeros((2, n), dtype=np.float32)
+    for nota in notas:
+        i = int(round(segundos(nota.inicio, bpm) * sr))
+        j = min(n, int(round(segundos(nota.inicio + nota.dur, bpm) * sr)))
+        if i >= n or j <= i:
+            continue
+        x = rng.standard_normal((2, j - i)).astype(np.float32) * 0.25 * (nota.vel / 127.0)
+        fundido = min(j - i, int(_FUNDIDO_S * sr))
+        if fundido:
+            x[:, :fundido] *= np.linspace(0, 1, fundido, dtype=np.float32)
+            x[:, -fundido:] *= np.linspace(1, 0, fundido, dtype=np.float32)
+        salida[:, i:j] += x
+    return salida
+
+
 _SURGE: dict[str, object] = {}
 
 
@@ -283,7 +302,10 @@ def efecto(spec: dict, bpm: float):
     kwargs = {k: v for k, v in spec.items() if k != "tipo"}
     if "delay_seconds" in kwargs:
         kwargs["delay_seconds"] = duracion_musical(kwargs["delay_seconds"], bpm)
-    return getattr(pedalboard, spec["tipo"])(**kwargs)
+    clase = getattr(pedalboard, spec["tipo"])
+    if isinstance(kwargs.get("mode"), str):    # LadderFilter: "HPF24", el unico pasaaltos empinado
+        kwargs["mode"] = getattr(clase.Mode, kwargs["mode"])
+    return clase(**kwargs)
 
 
 def cadena(audio: np.ndarray, specs: list[dict], autos: list[dict], bpm: float,
@@ -383,6 +405,8 @@ def render_pista(pista: dict, notas: list[Nota], disparos: list[float] | None,
     f = pista["fuente"]
     if f["tipo"] == "sample":
         audio = fuente_sample(f, notas, n, bpm, sr)
+    elif f["tipo"] == "ruido":
+        audio = fuente_ruido(f, notas, n, bpm, sr)
     else:
         audio = fuente_vst(f, notas, n, bpm, sr, por["fuente"])
     audio = cadena(audio, pista.get("cadena", []), por["cadena"], bpm, sr)
