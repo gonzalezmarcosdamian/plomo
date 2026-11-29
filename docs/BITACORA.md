@@ -9,6 +9,38 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-11-29 — "usa otros efectos, usa ableton": los stems del estudio por los efectos de Live (kml13L)
+
+El DJ sobre kml11: "usa otros efectos, usa ableton, mejora, itera". Live corre en Trial (no guarda ni exporta) y
+el puente OSC no escribe automatizacion ni llega al master, asi que el reparto quedo asi: el estudio hace la
+musica y el movimiento y exporta los stems SECOS (sin sus reverbs ni delays); Live pone el color con una cadena
+fija por stem; se graba el master por Resampling; en Python se alinea la toma y se le pone el master del estudio.
+Todo en `scripts/live_efectos.py`, con la cadena como receta (`data/estudio/live/cadena_vN.json`) y un handler
+nuevo en el remote script (`/live/clip_slot/create_audio_clip`, Live 12).
+
+**Tres pasadas en tiempo real** (7.5 min cada una), medidas con `traducir.py` sobre el drop contra Keep My Letters:
+- **kml11L1** (cadena_v1): Drum Buss + Glue en la bateria, Saturator en el bajo, Chorus-Ensemble + Echo + Hybrid
+  Reverb en lo melodico y las voces. La cresta de la bateria quedo igual al real (9.9 dB, era 9.7) y el
+  sidechain de la bateria de -9 a -15 (real -20.5).
+- **kml12L** (cadena_v2 + sidechain del bajo 20 dB y de hats 12 en el estudio): sidechain del bajo -22 (real -28),
+  ancho del melodico en medios 0.36 (real 0.48). El drop quedo 2-4 dB brillante en 2-8 kHz.
+- **kml13L** (cadena_v3): ancho del melodico 0.51 (Utility al 140%). E048 refutada: bajando el drive del Drum
+  Buss y la saturacion del bajo el brillo del drop no bajo (4-8 kHz de +4.1 a +3.5): viene de las colas de eco y
+  reverb de voces y melodico. Un shelf de master lo arreglaba en el drop y oscurecia el groove (que ya esta mas
+  oscuro que el real): el exceso es de una seccion, no del tema, y se descarto.
+
+**Errores de la vuelta.** El Decay de la Hybrid Reverb quedo en 60 s y el Transients del Drum Buss al maximo en la
+primera preparacion: la pantalla de Live cambia de unidad (ms/s, Hz/kHz) o el rango no es el que se supone; ahora
+van en crudo (`raw:`) o por Hz. El Utility no se aplico en la v2 (el parametro es "Stereo Width"). Y el disco se
+lleno DOS veces: la toma de la v1 se perdio con "Live no solto el archivo", que en realidad era disco lleno
+(`render.py` ahora lo dice). Lo que lo lleno es el scratchpad de otra sesion de plomo (4.7 GB y creciendo);
+de esta se borro el cache del estudio (6 GB, se regenera) y los renders intermedios.
+
+`postproduction/render/estudio/arreglo_kml12_live/kml13L.wav` es la version con Ableton; kml11 (efectos del
+estudio) queda para comparar. Live quedo abierto con el set armado (stems + cadena v3).
+
+---
+
 ## 2026-11-29 — "EMPEORO, no tan robotico": de los promedios de Simon al calco de un tema suyo entero (kml11)
 
 El DJ sobre vu4: "escucha uno real escucha este compara e itera, hasta que tengan misma estructura y efectos y

@@ -171,6 +171,21 @@ class BrowserHandler(AbletonOSCHandler):
             track.delete_clip(clips[idx])
             return (pista, "ok", idx)
 
+        # -- un WAV del disco como clip de sesion ---------------------------
+        # Para pasar los stems del estudio por los efectos de Live (2026-11-29, el
+        # DJ: "usa otros efectos, usa ableton"). Live 12 tiene
+        # `ClipSlot.create_audio_clip(path)`; AbletonOSC no lo expone. Devuelve el
+        # error como texto: una excepcion en un handler no contesta y el cliente
+        # espera el timeout entero sin saber por que.
+        def crear_clip_de_audio(params):
+            pista, slot, ruta = int(params[0]), int(params[1]), str(params[2])
+            try:
+                self.song.tracks[pista].clip_slots[slot].create_audio_clip(ruta)
+                return (pista, slot, "ok")
+            except Exception as e:
+                return (pista, slot, "error: %s" % e)
+
+        self.osc_server.add_handler("/live/clip_slot/create_audio_clip", crear_clip_de_audio)
         self.osc_server.add_handler("/live/arrangement/delete_clip", a_borrar_clip)
         self.osc_server.add_handler("/live/master/get/output", master_salida)
         self.osc_server.add_handler("/live/master/set/output_channel", master_poner_salida)

@@ -85,12 +85,12 @@ if AJ.get('efectos'):                                 # traducir.py sobre el dro
         P[n]['humano']['feel_ms'] = f
     P['shaker']['patron'] = {**P['shaker']['patron'], 'pasos': [0, 2, 4, 5, 6, 8, 10, 12, 13, 14],
                              'acentos': {'0': 110, '2': 90, '4': 110, '5': 40, '6': 90, '8': 110, '10': 90, '12': 110, '13': 40, '14': 90}}
-    P['bajo']['sidechain'] = {'desde': 'kick', 'profundidad_db': 14, 'release_ms': 250}
+    P['bajo']['sidechain'] = {'desde': 'kick', 'profundidad_db': AJ.get('sc_bajo', 14), 'release_ms': 250}
     P['bajo']['ancho'] = 0.0
     P['bajo']['cadena'] = P['bajo']['cadena'] + [{'tipo': 'LadderFilter', 'mode': 'LPF24', 'cutoff_hz': 450}]
     P['pad']['sidechain'] = {**P['pad']['sidechain'], 'profundidad_db': 2}
     for n in ('hat', 'shaker'):
-        P[n]['sidechain'] = {'desde': 'kick', 'profundidad_db': 8, 'release_ms': 250}
+        P[n]['sidechain'] = {'desde': 'kick', 'profundidad_db': AJ.get('sc_hats', 8), 'release_ms': 250}
     P['hat']['cadena'] = list(P['hat'].get('cadena', [])) + [{'tipo': 'HighShelfFilter', 'cutoff_frequency_hz': 6000, 'gain_db': -3}]
     for n, a in (('hat', 0.6), ('shaker', 0.6), ('clap', 0.5), ('textura', 0.2)):
         P[n]['ancho'] = a

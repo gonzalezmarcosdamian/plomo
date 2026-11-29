@@ -8,6 +8,38 @@ peor que ninguno, porque se aplica con confianza.
 
 ---
 
+## Live sin exportar: stems secos adentro, Resampling afuera, el master en Python
+
+**Que paso.** Con Live en Trial y un puente OSC que no escribe automatizacion ni llega al master (2026-11-29), los
+efectos de Live igual se pudieron usar: el estudio exporta los stems sin sus reverbs ni delays, cada uno entra a
+Live como clip de audio (Live 12: `ClipSlot.create_audio_clip`), pasa por una cadena fija de dispositivos, y el
+master se graba por Resampling. La toma se alinea contra la suma de los stems por correlacion (la escena arranca
+hasta un compas tarde) y se le pone el master del estudio.
+
+**Por que.** El movimiento (curvas, filtros que se mueven) necesita automatizacion y eso lo tiene el estudio; el
+color (compresion, saturacion, reverbs) no necesita moverse y eso lo puede poner Live. Separar las dos cosas
+evita pelear con lo que el puente no puede.
+
+**Como se aplica.** `scripts/live_efectos.py <stems secos> <cadena.json>`. Los parametros de Live se ajustan al
+valor que muestra la pantalla, pero los que cambian de unidad (ms/s, Hz/kHz) o tienen rango -1..1 o son listas se
+escriben en crudo (`raw:`) o por Hz: la busqueda por pantalla dejo un Decay en 60 s y un Transients al maximo.
+Leer SIEMPRE lo que quedo (el script lo imprime) antes de grabar 7 minutos.
+
+---
+
+## El brillo de una seccion no se arregla en el master
+
+**Que paso.** Con los efectos de Live el drop quedo 3.5 dB brillante en 4-8 kHz contra Keep My Letters y el
+groove 7 dB oscuro en 8-16 kHz. Bajar el drive y la saturacion no movio el drop (E048, refutada): el brillo eran las
+colas de eco y reverb de voces y melodico, que suenan en el drop y no en el groove. Un shelf de master arreglaba el
+drop y hundia el groove.
+
+**Como se aplica.** Antes de corregir un balance espectral, ver si el desvio tiene el mismo signo en todas las
+secciones. Si cambia de seccion en seccion, la causa es una capa que entra y sale: se corrige en esa capa (el
+filtro del eco, el EQ de la reverb), no en el master.
+
+---
+
 ## Los promedios de un estilo no suenan a un tema
 
 **Que paso.** El 2026-11-29 la maqueta se llevo al rango (IQR) de 24 temas de Simon Vuarambon en 15 de 18 rasgos:

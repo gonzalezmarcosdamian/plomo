@@ -1,0 +1,104 @@
+{
+ "que_es": "Tercera cadena (kml13L): la v2 dejo el drop 2-4 dB brillante en 2-8 kHz contra Keep My Letters (drive del Drum Buss y saturacion del bajo) y el Utility sin aplicar (el parametro es Stereo Width).",
+ "pistas": [
+  {
+   "nombre": "Bateria",
+   "stem": "bateria",
+   "efectos": [
+    {
+     "nombre": "Drum Buss",
+     "parametros": {
+      "Drive": 6,
+      "Transients": "raw:0.15",
+      "Boom Amt": 0,
+      "Damping Freq": 9000,
+      "Dry/Wet": 100
+     }
+    },
+    {
+     "nombre": "Glue Compressor",
+     "parametros": {
+      "Threshold": -14,
+      "Ratio": 2,
+      "Attack": "raw:5",
+      "Output": 0,
+      "Dry/Wet": 100
+     }
+    }
+   ]
+  },
+  {
+   "nombre": "Bajo",
+   "stem": "bajo",
+   "efectos": [
+    {
+     "nombre": "Saturator",
+     "parametros": {
+      "Drive": 2.5,
+      "Output": -2.5,
+      "Dry/Wet": 45
+     }
+    }
+   ]
+  },
+  {
+   "nombre": "Melodico",
+   "stem": "melodico",
+   "efectos": [
+    {
+     "nombre": "Chorus-Ensemble",
+     "parametros": {
+      "Dry/Wet": 40
+     }
+    },
+    {
+     "nombre": "Echo",
+     "parametros": {
+      "Feedback": 30,
+      "Dry Wet": 10
+     }
+    },
+    {
+     "nombre": "Hybrid Reverb",
+     "parametros": {
+      "Dry/Wet": 14,
+      "Decay": "raw:0.30",
+      "Bass Mono": "raw:1"
+     }
+    },
+    {
+     "nombre": "Utility",
+     "parametros": {
+      "Stereo Width": 140
+     }
+    }
+   ]
+  },
+  {
+   "nombre": "Voces",
+   "stem": "voces",
+   "efectos": [
+    {
+     "nombre": "Echo",
+     "parametros": {
+      "Feedback": 40,
+      "Dry Wet": 22
+     }
+    },
+    {
+     "nombre": "Hybrid Reverb",
+     "parametros": {
+      "Dry/Wet": 26,
+      "Decay": "raw:0.40",
+      "Bass Mono": "raw:1"
+     }
+    }
+   ]
+  },
+  {
+   "nombre": "Textura",
+   "stem": "fx",
+   "efectos": []
+  }
+ ]
+}

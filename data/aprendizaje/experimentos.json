@@ -2391,5 +2391,55 @@
   ],
   "refuta_si": "el DJ dice que suena igual o mas robotico que a8b, o que empeoro",
   "estado": "abierto"
+ },
+ {
+  "id": "E048",
+  "fecha": "2026-11-29",
+  "hora": "2026-11-29T14:35:36",
+  "agente": "orquestador",
+  "objeto": "musica",
+  "sobre": "arreglo_kml12",
+  "receta": "arreglo_kml12",
+  "base": "kml12L",
+  "rama": "kml13L",
+  "metodo": "hipotetico-deductivo",
+  "hipotesis": "La segunda pasada por Live dejo el drop 2-4 dB brillante en 2-8 kHz contra Keep My Letters; viene del drive del Drum Buss y de la saturacion del bajo, no de las reverbs. Bajando el drive (10->6%), cerrando el damping del Drum Buss en 9 kHz y saturando menos el bajo, el brillo del drop vuelve sin perder la cresta de la bateria (9.9-10.5) ni el sidechain ganado",
+  "cambio": "cadena_v3: Drum Buss drive 6% damping 9 kHz, Saturator drive 2.5 dB wet 45%, Echo melodico 10%, Utility Stereo Width 140% en melodico",
+  "prediccion": [
+   {
+    "dimension": "drop 4-8k vs KML",
+    "direccion": "-",
+    "umbral": 2.0
+   },
+   {
+    "dimension": "drop 2-4k vs KML",
+    "direccion": "-",
+    "umbral": 1.0
+   },
+   {
+    "dimension": "cresta bateria",
+    "direccion": "~"
+   },
+   {
+    "dimension": "ancho melodico medios",
+    "direccion": "+",
+    "umbral": 0.4
+   }
+  ],
+  "refuta_si": "el drop sigue mas de 2 dB brillante en 4-8 kHz o el ancho del melodico no pasa 0.4",
+  "estado": "mixta",
+  "sin_ruido": true,
+  "resultado": {
+   "predicciones": [
+    "drop 4-8k vs KML: 4.1 -> 3.5 (falla)",
+    "drop 2-4k vs KML: 2.2 -> 1.7 (falla)",
+    "cresta bateria: 10.5 -> 9.8 (se movio; ruido 0)",
+    "ancho melodico medios: 0.36 -> 0.51 (acierta)"
+   ],
+   "distancia": null,
+   "laterales": [],
+   "fuente": "vs_kml (espectro por seccion contra KML, mismas ventanas) y traducir.py sobre el drop de kml12L.wav y kml13L.wav"
+  },
+  "cerrado": "2026-11-29"
  }
 ]

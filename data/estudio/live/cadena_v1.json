@@ -1,0 +1,97 @@
+{
+ "que_es": "Primera cadena de Live sobre los stems secos de kml11 (2026-11-29, el DJ: 'usa otros efectos, usa ableton'). Pegamento y empuje en la bateria, saturacion en el bajo, coro + eco + reverb hibrida en lo melodico y las voces. Valores moderados: los de traducir.py sobre Keep My Letters dicen reverb corta (0.23 s de cola en lo melodico) y bateria comprimida (cresta 9.9 dB).",
+ "pistas": [
+  {
+   "nombre": "Bateria",
+   "stem": "bateria",
+   "efectos": [
+    {
+     "nombre": "Drum Buss",
+     "parametros": {
+      "Drive": 10,
+      "Transients": "raw:0.15",
+      "Boom Amt": 0,
+      "Dry/Wet": 100
+     }
+    },
+    {
+     "nombre": "Glue Compressor",
+     "parametros": {
+      "Threshold": -14,
+      "Ratio": 2,
+      "Attack": "raw:5",
+      "Output": 0,
+      "Dry/Wet": 100
+     }
+    }
+   ]
+  },
+  {
+   "nombre": "Bajo",
+   "stem": "bajo",
+   "efectos": [
+    {
+     "nombre": "Saturator",
+     "parametros": {
+      "Drive": 4,
+      "Output": -4,
+      "Dry/Wet": 60
+     }
+    }
+   ]
+  },
+  {
+   "nombre": "Melodico",
+   "stem": "melodico",
+   "efectos": [
+    {
+     "nombre": "Chorus-Ensemble",
+     "parametros": {
+      "Dry/Wet": 25
+     }
+    },
+    {
+     "nombre": "Echo",
+     "parametros": {
+      "Feedback": 35,
+      "Dry Wet": 15
+     }
+    },
+    {
+     "nombre": "Hybrid Reverb",
+     "parametros": {
+      "Dry/Wet": 18,
+      "Decay": "raw:0.39",
+      "Bass Mono": "raw:1"
+     }
+    }
+   ]
+  },
+  {
+   "nombre": "Voces",
+   "stem": "voces",
+   "efectos": [
+    {
+     "nombre": "Echo",
+     "parametros": {
+      "Feedback": 40,
+      "Dry Wet": 22
+     }
+    },
+    {
+     "nombre": "Hybrid Reverb",
+     "parametros": {
+      "Dry/Wet": 30,
+      "Decay": "raw:0.46",
+      "Bass Mono": "raw:1"
+     }
+    }
+   ]
+  },
+  {
+   "nombre": "Textura",
+   "stem": "fx",
+   "efectos": []
+  }
+ ]
+}

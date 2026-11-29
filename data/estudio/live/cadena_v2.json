@@ -1,0 +1,103 @@
+{
+ "que_es": "Segunda cadena (kml12L): contra traducir.py de Keep My Letters, la v1 dejaba la reverb del melodico larga (0.37 s de cola contra 0.23) y el melodico angosto en medios (0.24 contra 0.48). Reverb mas corta y menos humeda, mas coro, Utility al 140%; voces con reverb mas corta.",
+ "pistas": [
+  {
+   "nombre": "Bateria",
+   "stem": "bateria",
+   "efectos": [
+    {
+     "nombre": "Drum Buss",
+     "parametros": {
+      "Drive": 10,
+      "Transients": "raw:0.15",
+      "Boom Amt": 0,
+      "Dry/Wet": 100
+     }
+    },
+    {
+     "nombre": "Glue Compressor",
+     "parametros": {
+      "Threshold": -14,
+      "Ratio": 2,
+      "Attack": "raw:5",
+      "Output": 0,
+      "Dry/Wet": 100
+     }
+    }
+   ]
+  },
+  {
+   "nombre": "Bajo",
+   "stem": "bajo",
+   "efectos": [
+    {
+     "nombre": "Saturator",
+     "parametros": {
+      "Drive": 4,
+      "Output": -4,
+      "Dry/Wet": 60
+     }
+    }
+   ]
+  },
+  {
+   "nombre": "Melodico",
+   "stem": "melodico",
+   "efectos": [
+    {
+     "nombre": "Chorus-Ensemble",
+     "parametros": {
+      "Dry/Wet": 40
+     }
+    },
+    {
+     "nombre": "Echo",
+     "parametros": {
+      "Feedback": 30,
+      "Dry Wet": 12
+     }
+    },
+    {
+     "nombre": "Hybrid Reverb",
+     "parametros": {
+      "Dry/Wet": 14,
+      "Decay": "raw:0.30",
+      "Bass Mono": "raw:1"
+     }
+    },
+    {
+     "nombre": "Utility",
+     "parametros": {
+      "Width": 140
+     }
+    }
+   ]
+  },
+  {
+   "nombre": "Voces",
+   "stem": "voces",
+   "efectos": [
+    {
+     "nombre": "Echo",
+     "parametros": {
+      "Feedback": 40,
+      "Dry Wet": 22
+     }
+    },
+    {
+     "nombre": "Hybrid Reverb",
+     "parametros": {
+      "Dry/Wet": 26,
+      "Decay": "raw:0.40",
+      "Bass Mono": "raw:1"
+     }
+    }
+   ]
+  },
+  {
+   "nombre": "Textura",
+   "stem": "fx",
+   "efectos": []
+  }
+ ]
+}

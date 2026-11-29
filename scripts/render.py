@@ -270,6 +270,14 @@ def copiar_liberado(origen: Path, destino: Path, espera_s: float = 25.0) -> None
             shutil.copy(origen, destino)
             sf.info(destino)
             return
+        except OSError as e:
+            # Disco lleno no es "Live no lo solto" (2026-11-29: el mensaje viejo mando a buscar un archivo
+            # trabado cuando faltaba espacio). Se corta enseguida: reintentar no libera nada.
+            if getattr(e, "errno", None) == 28:
+                sys.exit(f"  disco lleno: no hay lugar para copiar {origen.name}")
+            if time.time() > fin:
+                sys.exit(f"  Live no solto {origen} en {espera_s:.0f}s")
+            time.sleep(1.0)
         except Exception:
             if time.time() > fin:
                 sys.exit(f"  Live no solto {origen} en {espera_s:.0f}s")
