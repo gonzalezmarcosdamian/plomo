@@ -13,7 +13,17 @@ El ganador es una HIPOTESIS: hay que meterlo en una rama y medirla entera con
         --campo fuente.patch --stem bass --banda 30 400 \\
         --valores "Basses/Deep End" "Basses/Sub 1" "Basses/Rubber Bass"
     python scripts/barrido.py <receta> --pista kick --campo fuente.archivo --stem drums \\
-        --banda 30 150 --valores-de "core:One Shots/Drums/Kick" --cuantos 25
+        --banda 30 400 --valores-de "core:One Shots/Drums/Kick" --cuantos 800 --sin-cadena
+    python scripts/barrido.py <receta> --pista bajo --campo fuente.patch --stem bass --banda 30 2000 \\
+        --patches "(bass|bajo)" --cuantos 600 --sin-cadena
+    python scripts/barrido.py <receta> --pista hat --campo fuente.archivo --stem drums --banda 5000 11000 \\
+        --con kick clap shaker --valores-de "core:One Shots/Drums/Hihat" --cuantos 900
+
+La banda cubre el instrumento ENTERO: el kick que gano en 30-150 Hz puso +9.6 dB en 125 Hz en la mezcla, porque su
+cuerpo vive en 125-250 (2026-11-29). Con --con suena el resto del kit, que es lo que tiene el stem real. Sin cache a
+proposito: cientos de candidatos llenaban el disco. Va de a UN proceso con Surge, dos como mucho: cuatro en paralelo
+llevaron la RAM al limite y el pagefile se comio el disco. "Black-Sided Sun/Pads/Early Electronic 1" cuelga el
+render: no tiene timeout por candidato.
 """
 from __future__ import annotations
 
@@ -79,6 +89,10 @@ def _stem_ref(receta: dict, stem: str) -> np.ndarray:
 def _valores(a: argparse.Namespace) -> list[str]:
     if a.valores:
         return a.valores
+    if a.patches:
+        import re
+        from plomo import vst
+        return [k for k in vst.indice_patches() if re.search(a.patches, k, re.I)][:a.cuantos]
     carpeta = estudio.ruta_sample(a.valores_de)
     archivos = sorted(p for p in carpeta.iterdir() if p.suffix.lower() in EXTENSIONES)
     prefijo = a.valores_de.rstrip("/") + "/"
@@ -94,7 +108,12 @@ def main() -> None:
     ap.add_argument("--banda", type=float, nargs=2, required=True)
     ap.add_argument("--valores", nargs="+")
     ap.add_argument("--valores-de", dest="valores_de", help="carpeta core:... con samples")
+    ap.add_argument("--patches", help="regex sobre los patches de Surge, p.ej. '(^|/)bass'")
     ap.add_argument("--cuantos", type=int, default=30)
+    ap.add_argument("--con", nargs="+", help="pistas que siguen sonando, p.ej. el resto de la bateria: el stem real "
+                                              "de drums tiene todo el kit y un clap solo no se compara contra eso")
+    ap.add_argument("--sin-cadena", dest="sin_cadena", action="store_true",
+                    help="compara la fuente sin la cadena de la pista: la cadena se afino para el sonido viejo")
     ap.add_argument("--json", type=Path, help="guarda el ranking")
     a = ap.parse_args()
 
@@ -102,8 +121,11 @@ def main() -> None:
     lo, hi = a.banda
     ref = rasgos(_stem_ref(receta, a.stem), lo, hi)
     pista = receta["pistas"][a.pista]
-    solo = [a.pista] + ([pista["sidechain"]["desde"]] if pista.get("sidechain") and
-                        pista["sidechain"]["desde"] in receta["pistas"] else [])
+    disparo = ([pista["sidechain"]["desde"]] if pista.get("sidechain") and
+               pista["sidechain"]["desde"] in receta["pistas"] else [])
+    con = [c for c in (a.con or []) if c != a.pista]
+    solo = list(dict.fromkeys([a.pista] + disparo + con))
+    callada = [d for d in disparo if d not in con]      # dispara el sidechain pero no suena
     bus = pista.get("bus", "melodico")
     filas = []
     for valor in _valores(a):
@@ -112,17 +134,19 @@ def main() -> None:
             rama["pistas"][otra]["mute"] = False
         rama["pistas"] = {k: v for k, v in rama["pistas"].items() if k in solo}
         rama["master"] = {"omitir": True}
-        if a.pista != solo[-1] and len(solo) > 1:
-            rama["pistas"][solo[1]]["ganancia_db"] = -120.0       # dispara, no suena
+        if a.sin_cadena:
+            rama["pistas"][a.pista]["cadena"] = []
+        for d in callada:
+            rama["pistas"][d]["ganancia_db"] = -120.0
         try:
-            stems = estudio.render(rama)["stems"]
+            stems = estudio.render(rama, usar_cache=False)["stems"]   # sin cache: cientos de candidatos llenaron el disco
         except Exception as e:  # noqa: BLE001 — un candidato roto no corta el barrido
             print(f"  FALLA {valor}: {e}")
             continue
         y = librosa.resample(stems[bus].mean(axis=0), orig_sr=estudio.SR, target_sr=SR)
         c = rasgos(y, lo, hi)
         filas.append((puntaje(ref, c), valor, c))
-        print(f"  {filas[-1][0]:6.2f}  {valor}")
+        print(f"  {filas[-1][0]:6.2f}  {valor}", flush=True)   # a un log: sin flush no se ve el avance
     filas.sort(key=lambda f: f[0])
     print(f"\n  referencia ({a.stem} {lo:.0f}-{hi:.0f} Hz): cresta {ref['cresta']:.1f}  "
           f"centroide {ref['centroide']:.0f}  cobertura {ref['cobertura']:.0%}")

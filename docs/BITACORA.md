@@ -9,6 +9,54 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-11-29 — "fijate un tema de simon y usa esos instrumentos": cada fuente elegida contra Keep My Letters (kml17L)
+
+**Que usa Simon.** La unica entrevista que hay (Electronic Groove, en su estudio de Buenos Aires): Moog Minitaur,
+Access Virus Snow, un teclado Yamaha y plugins sobre una UAD Apollo, con monitores Focal. No tenemos ninguno.
+Medido sobre Keep My Letters (que es un remix suyo): el bajo es corto, casi todo en 55-110 Hz, y se abre en el drop;
+lo melodico son acordes sostenidos en 220-880 Hz.
+
+**El barrido.** Cada candidato toca las mismas notas de 8 compases del drop (164-171) y se compara contra el stem de
+Demucs de KML (`barrido.py`, con tres opciones nuevas: `--patches` regex sobre Surge, `--sin-cadena`, `--con` para que
+suene el resto del kit; y sin cache, que con cientos de candidatos llenaba el disco):
+
+| pista | candidatos | ganador | antes |
+|---|---|---|---|
+| kick (30-150 Hz) | 375 | Kick Mainz 0.56 | Rerubbed Punch 1.07 |
+| clap (700-5000, con el kit) | 234 | Clap Flange Hint 0.39 | 909 Reviv 0.78 |
+| hat (5-11 kHz, con el kit) | 786 | Hihat Closed Mid Noise 0.31 | Closed Taka Harmony 1.48 |
+| shaker | 146 | Maracas Hard 0.32 (el mismo) | |
+| bajo (30-2000) | 529 | Luna/Basses/Vaguely Latelyish 0.62 | Basses/Theme 1.21 |
+| pad (150-8000) | 559 de 951 | Kuniklo/Pads/After Warp 0.56 | Polysynths/Melon 0.62 (empate: se queda) |
+
+Los 16 patches "Moog" de Surge midieron 1.17 a 4.6 contra el bajo; los tipo Virus/Juno, 0.91 o peor en los acordes.
+
+**Cuatro vueltas por Live (cadena_v3), medidas contra KML** con el timbre por stem de Demucs y el espectro de la
+mezcla por seccion:
+- **kml14L (E049, refutada):** kick, clap, hat y bajo nuevos, sin la EQ del sonido viejo y con el RMS igualado. Bajo
+  2.31 -> 1.77 y hat 1.54 -> 0.87, pero el clap empeoro (0.62 -> 1.30), el breakdown quedo +6/+7 dB en 2-4 kHz (el
+  bajo sin su pasabajos de 450 Hz sube 25-47 dB arriba de 1 kHz) y el drop +8 en 125 (el cuerpo del kick Mainz).
+- **kml15L (E050, mixta):** vuelve el clap 909 con su cadena; bajo con -5 dB en 250 y pasabajos en 1.8 kHz; kick
+  -5 dB en 125. El breakdown vuelve (2-4 kHz de +6.6 a +2.8) y el bajo llega a 1.26; el drop sigue +7.2 en 125.
+- **kml16L (E051, mixta):** el kick que gana el barrido en 30-400 Hz (Slam SP 2) pone MAS cuerpo en la mezcla: el
+  drop a +10.1 en 125. Se descarta.
+- **kml17L (E052, refutada en su prediccion):** Mainz con -9 dB en 150 Hz. El 125 del drop baja apenas (7.2 -> 6.7):
+  lo suman tres capas (bajo, bateria y lo melodico, 3-5 dB cada una en su forma). En kml13L ya era +5.6.
+
+kml17L queda como la version: timbre total contra KML 9.77 (kml13L 12.35); kick 0.87, bajo 1.28, hat 0.97, clap
+1.02. Pendiente: el 125 Hz del drop, y la voz (3-5 puntos: no es la de Hyunji-A).
+
+**Errores de la vuelta.** El barrido de los pads en un solo proceso iba a tardar hora y media; partido en cuatro, la
+RAM quedo en 1.8 GB y Windows agrando el pagefile a 22.8 GB: el disco paso de 8.3 GB a 56 MB y el render de kml14
+fallo al escribir. Se cortaron los cuatro procesos y se borraron renders de versiones ya escuchadas (vu4, a4b, los
+audios de la ronda 1 de Interlocutor, el cache). Un patch ("Black-Sided Sun/Pads/Early Electronic 1") cuelga el
+render. La salida del barrido no tenia flush: durante 40 minutos no se pudo ver cuanto faltaba.
+
+`postproduction/render/estudio/arreglo_kml17_live/kml17L.wav`; kml13L queda para comparar. Live quedo abierto con
+los stems de kml17 y la cadena v3.
+
+---
+
 ## 2026-11-29 — "usa otros efectos, usa ableton": los stems del estudio por los efectos de Live (kml13L)
 
 El DJ sobre kml11: "usa otros efectos, usa ableton, mejora, itera". Live corre en Trial (no guarda ni exporta) y

@@ -33,6 +33,13 @@ def _listar_patches(prefijo: str) -> None:
     print(f"\n  {len(claves)} patches")
 
 
+def seco(receta: dict) -> dict:
+    """La receta sin envios ni retornos, en `<nombre>_seco`: lo que pone el color lo pone Live."""
+    fuera = {**receta, "retornos": {}, "nombre": receta["nombre"] + "_seco"}
+    fuera["pistas"] = {k: {c: v for c, v in p.items() if c != "envios"} for k, p in receta["pistas"].items()}
+    return fuera
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("receta", type=Path, nargs="?")
@@ -44,6 +51,8 @@ def main() -> None:
     ap.add_argument("--rerender", help="pistas (coma) que se renderizan de nuevo aunque esten en cache")
     ap.add_argument("--sin-cache", dest="sin_cache", action="store_true",
                     help="renderiza todas las pistas de nuevo (para medir el ruido entre replicas)")
+    ap.add_argument("--seco", action="store_true",
+                    help="sin envios ni retornos (reverb, delay): los stems para los efectos de Live (live_efectos.py)")
     args = ap.parse_args()
 
     if args.patches is not None:
@@ -53,6 +62,9 @@ def main() -> None:
         sys.exit(f"no existe la receta {args.receta}")
 
     receta = estudio.aplicar_cambios(json.loads(args.receta.read_text(encoding="utf-8")), args.cambios)
+    if args.seco:
+        receta = seco(receta)
+        args.cambios = args.cambios + ["sin envios ni retornos"]
     t = time.time()
     resultado = estudio.render(receta, solo=args.solo.split(",") if args.solo else None,
                                usar_cache=not args.sin_cache,

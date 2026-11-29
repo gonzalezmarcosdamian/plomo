@@ -2441,5 +2441,185 @@
    "fuente": "vs_kml (espectro por seccion contra KML, mismas ventanas) y traducir.py sobre el drop de kml12L.wav y kml13L.wav"
   },
   "cerrado": "2026-11-29"
+ },
+ {
+  "id": "E049",
+  "fecha": "2026-11-29",
+  "hora": "2026-11-29T16:28:42",
+  "agente": "orquestador",
+  "objeto": "musica",
+  "sobre": "arreglo_kml12",
+  "receta": "arreglo_kml12",
+  "base": "kml13L",
+  "rama": "kml14L",
+  "metodo": "barrido",
+  "hipotesis": "El DJ: 'fijate un tema de simon y usa esos instrumentos'. Simon produce con un Moog Minitaur, un Virus Snow y plugins (entrevista en Electronic Groove). Elegir cada fuente por barrido contra los stems de Keep My Letters (las mismas notas del drop, sin la cadena) acerca el timbre de cada instrumento separado por Demucs al del real, sin romper el balance de la mezcla",
+  "cambio": "kick, clap, hat, bajo y pad: el ganador del barrido de cada uno (kick 375, clap 234, hats 786 samples; 529 patches de bajo, 951 de pads/keys/polysynths); misma cadena de Live v3",
+  "prediccion": [
+   {
+    "dimension": "timbre total vs KML",
+    "direccion": "-",
+    "umbral": 2.0
+   },
+   {
+    "dimension": "timbre hat vs KML",
+    "direccion": "-",
+    "umbral": 0.5
+   },
+   {
+    "dimension": "timbre bajo vs KML",
+    "direccion": "-",
+    "umbral": 0.5
+   },
+   {
+    "dimension": "cresta bateria",
+    "direccion": "~"
+   }
+  ],
+  "refuta_si": "el timbre total no baja 2 puntos, o un instrumento cambiado queda mas de 0.3 peor que en kml13L",
+  "estado": "refutada",
+  "resultado": {
+   "predicciones": [
+    "timbre total vs KML: 12.3 -> 11.1 (falla)",
+    "timbre hat vs KML: 1.54 -> 0.87 (falla)",
+    "timbre bajo vs KML: 2.31 -> 1.77 (dentro del ruido, rango entre replicas 0.6)",
+    "cresta bateria: 9.8 -> 12.1 (se movio; ruido 0)"
+   ],
+   "distancia": null,
+   "laterales": [],
+   "fuente": "timbre_vs_kml (rasgos y puntaje de barrido.py por stem de Demucs, drop 164-180) y traducir.py sobre kml13L.wav y kml14L.wav. Ruido: la voz, que no cambio, se movio 0.64. Ademas de la fuente se saco la EQ del sonido viejo a kick, clap, hat y bajo (el barrido los eligio sin cadena) y se igualo el RMS. El clap empeoro 0.62->1.30 (refuta_si). El bajo sin el LPF450 sube 25-47 dB arriba de 1 kHz (brillo del breakdown) y el kick Mainz sin EQ +9.6 dB en 125 Hz (exceso del drop)"
+  },
+  "cerrado": "2026-11-29"
+ },
+ {
+  "id": "E050",
+  "fecha": "2026-11-29",
+  "hora": "2026-11-29T18:02:35",
+  "agente": "orquestador",
+  "objeto": "musica",
+  "sobre": "arreglo_kml12",
+  "receta": "arreglo_kml12",
+  "base": "kml14L",
+  "rama": "kml15L",
+  "metodo": "causa-raiz",
+  "hipotesis": "E049 dejo el drop +8 dB en 125 Hz y el breakdown +6/+7 en 2-4 kHz contra KML. Las causas medidas son las EQ sacadas: el kick Mainz +5 dB en 125 Hz y el bajo nuevo +5 dB en 125-500 Hz (forma del stem de Demucs contra el de KML), y el clap Flange Hint brillante en la mezcla. Corrigiendo cada uno en su capa (kick: -5 dB en 125; bajo: -5 dB en 250 y pasabajos en 1.8 kHz; clap: vuelve el 909 con su cadena) la mezcla vuelve al real sin perder lo que ganaron el bajo y los hats",
+  "cambio": "kick cadena HPF32 + Peak 125 Hz -5 dB q1; bajo cadena HPF50 + Peak 250 -5 q0.7 + LPF24 1800; clap 909 Reviv con HighShelf 1500 -8 y LPF 2500; ganancias igualadas por RMS",
+  "prediccion": [
+   {
+    "dimension": "drop 125 vs KML",
+    "direccion": "-",
+    "umbral": 3.0
+   },
+   {
+    "dimension": "breakdown 2-4k vs KML",
+    "direccion": "-",
+    "umbral": 3.0
+   },
+   {
+    "dimension": "timbre clap vs KML",
+    "direccion": "-",
+    "umbral": 0.4
+   },
+   {
+    "dimension": "cresta bateria",
+    "direccion": "-",
+    "umbral": 1.0
+   }
+  ],
+  "refuta_si": "el drop sigue mas de 5 dB arriba en 125 Hz, o el breakdown mas de 4 dB arriba en 2-4 kHz",
+  "estado": "mixta",
+  "resultado": {
+   "predicciones": [
+    "drop 125 vs KML: 8 -> 7.2 (falla)",
+    "breakdown 2-4k vs KML: 6.65 -> 2.8 (acierta)",
+    "timbre clap vs KML: 1.3 -> 1.25 (dentro del ruido, rango entre replicas 0.6)",
+    "cresta bateria: 12.1 -> 11.7 (falla)"
+   ],
+   "distancia": null,
+   "laterales": [],
+   "fuente": "vs_kml (mezcla por octava contra KML: breakdown 2-4k = media de las bandas 2000 y 4000), timbre_vs_kml y traducir.py sobre kml14L.wav y kml15L.wav. El 125 del drop es el cuerpo del kick Mainz: el stem seco de bateria tiene +6.7 dB en 125-250 contra kml12 (el barrido del kick miraba 30-150 Hz). La banda 'clap' 700-5000 del stem drums no aisla el clap: con el 909 de vuelta no volvio a 0.62 porque el hat nuevo suena en esa banda"
+  },
+  "cerrado": "2026-11-29"
+ },
+ {
+  "id": "E051",
+  "fecha": "2026-11-29",
+  "hora": "2026-11-29T18:17:53",
+  "agente": "orquestador",
+  "objeto": "musica",
+  "sobre": "arreglo_kml12",
+  "receta": "arreglo_kml12",
+  "base": "kml15L",
+  "rama": "kml16L",
+  "metodo": "causa-raiz",
+  "hipotesis": "El drop de kml15L sigue +7.2 dB en 125 Hz contra KML; el stem de bateria tiene +6.7 dB en 125-250 contra kml12: es el cuerpo del kick Mainz, que el barrido en 30-150 Hz no veia. El kick que gana el barrido en 30-400 (Kick Slam SP 2, 0.57; Mainz 0.81) baja ese exceso sin EQ",
+  "cambio": "kick Kick Slam SP 2 sin EQ (solo el HPF que la forma automatiza), ganancia igualada por RMS",
+  "prediccion": [
+   {
+    "dimension": "drop 125 vs KML",
+    "direccion": "-",
+    "umbral": 3.0
+   },
+   {
+    "dimension": "timbre kick vs KML",
+    "direccion": "~"
+   },
+   {
+    "dimension": "cresta bateria",
+    "direccion": "-",
+    "umbral": 1.0
+   }
+  ],
+  "refuta_si": "el drop sigue mas de 5 dB arriba en 125 Hz",
+  "estado": "mixta",
+  "resultado": {
+   "predicciones": [
+    "drop 125 vs KML: 7.2 -> 10.1 (falla)",
+    "timbre kick vs KML: 1.04 -> 1.27 (nulo, como se predijo; ruido 0.6)",
+    "cresta bateria: 11.7 -> 12.2 (falla)"
+   ],
+   "distancia": null,
+   "laterales": [],
+   "fuente": "vs_kml, timbre_vs_kml y traducir.py sobre kml15L.wav y kml16L.wav. El barrido compara la FORMA del kick solo contra el stem de drums entero en 30-400 Hz; no predice cuanto cuerpo pone en la mezcla: Slam SP 2 gano (0.57) y puso +8.7 dB en 125 Hz en el stem de Demucs"
+  },
+  "cerrado": "2026-11-29"
+ },
+ {
+  "id": "E052",
+  "fecha": "2026-11-29",
+  "hora": "2026-11-29T18:31:17",
+  "agente": "orquestador",
+  "objeto": "musica",
+  "sobre": "arreglo_kml12",
+  "receta": "arreglo_kml12",
+  "base": "kml15L",
+  "rama": "kml17L",
+  "metodo": "causa-raiz",
+  "hipotesis": "En kml15L la forma del stem de bateria contra KML, desde su pico en 40-63 Hz, tiene 125-250 Hz unos 4 dB arriba (el cuerpo del kick Mainz) y el drop queda +7.2 dB en 125. Un corte mas ancho y hondo en el kick (Peak 150 Hz -9 dB q0.8 en vez de 125 Hz -5 q1) baja ese exceso sin tocar el pico de 40-63",
+  "cambio": "kick Mainz: PeakFilter 150 Hz -9 dB q 0.8 (reemplaza 125 -5 q1); misma ganancia",
+  "prediccion": [
+   {
+    "dimension": "drop 125 vs KML",
+    "direccion": "-",
+    "umbral": 2.5
+   },
+   {
+    "dimension": "drop 40 vs KML",
+    "direccion": "~"
+   }
+  ],
+  "refuta_si": "el drop sigue mas de 5 dB arriba en 125 Hz o el de 40 Hz baja mas de 2 dB",
+  "estado": "refutada",
+  "sin_ruido": true,
+  "resultado": {
+   "predicciones": [
+    "drop 125 vs KML: 7.2 -> 6.7 (falla)",
+    "drop 40 vs KML: 0.8 -> 0.5 (se movio; ruido 0)"
+   ],
+   "distancia": null,
+   "laterales": [],
+   "fuente": "vs_kml y forma_stem sobre kml15L.wav y kml17L.wav. La forma del stem de bateria en 125 Hz bajo de +4.1 a +3.0 contra KML, pero el 125 del drop lo suman tres capas: bajo +3.4, bateria +3.0 y other +5 en su forma. En kml13L ya era +5.6. Timbre total contra KML 9.77, el mejor de la serie (kml13L 12.35)"
+  },
+  "cerrado": "2026-11-29"
  }
 ]

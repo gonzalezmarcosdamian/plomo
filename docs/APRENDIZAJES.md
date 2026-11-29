@@ -8,6 +8,48 @@ peor que ninguno, porque se aplica con confianza.
 
 ---
 
+## Un sonido elegido solo se vuelve a medir en la mezcla, y en toda la banda donde vive
+
+**Que paso.** Para "usa los instrumentos de Simon" (2026-11-29) cada fuente se eligio por `barrido.py` contra los
+stems de Keep My Letters, sin la cadena de la pista. Tres cosas salieron mal en la mezcla y ninguna se veia en el
+barrido: el clap que gano solo (0.39) quedo peor que el viejo en la mezcla (0.62 -> 1.30); el kick que gano en
+30-150 Hz puso +9.6 dB en 125 Hz, porque su cuerpo vive en 125-250 y la banda no lo miraba; y sacarle a cada pista
+la EQ del sonido viejo dejo el bajo nuevo +25-47 dB arriba de 1 kHz, que es el brillo que aparecio en el breakdown.
+
+**Por que.** El barrido compara FORMA en una banda, no nivel ni lo que pasa afuera de la banda, y no ve lo que
+Demucs hace con la mezcla entera. Una fuente elegida sin cadena tampoco trae su EQ: la vieja estaba afinada para
+otro sonido.
+
+**Como se aplica.** La banda del barrido cubre todo el instrumento (kick 30-400, no 30-150). El ganador entra con su
+volumen igualado por RMS y sin la EQ vieja, y despues se mide la FORMA de su stem de Demucs contra la del real en la
+mezcla (`forma por octava`): lo que sobra o falta ahi es la EQ nueva. Un sonido no queda elegido hasta pasar la
+mezcla.
+
+---
+
+## Lo que el artista dice que usa no es una receta
+
+**Que paso.** Simon Vuarambon produce con un Moog Minitaur y un Virus Snow (la unica entrevista que hay). Los 16
+patches "Moog" de Surge midieron entre 1.17 y 4.6 contra el bajo de Keep My Letters; el mas parecido (0.62) se llama
+"Vaguely Latelyish" y no tiene nada de Moog en el nombre. Los tipo Virus/Juno tampoco ganaron en los acordes.
+
+**Como se aplica.** El equipo de un productor sirve para saber donde buscar, no para elegir. Se elige midiendo
+contra un tema suyo; el nombre del patch no dice como suena.
+
+---
+
+## El disco que desaparece puede ser el pagefile
+
+**Que paso.** Con cuatro procesos de Surge en paralelo (1.3 GB cada uno) y un render largo, la RAM quedo en 1.8 GB
+libres y Windows agrando `C:\pagefile.sys` a 22.8 GB: el disco paso de 8.3 GB libres a 56 MB en quince minutos sin
+que ninguna carpeta creciera, y el render fallo al escribir.
+
+**Como se aplica.** Si el disco se vacia y las carpetas no explican la diferencia, mirar `pagefile.sys` y la RAM
+libre antes de borrar nada. Los barridos con Surge van de a dos procesos como mucho. El pagefile vuelve a su tamano
+al reiniciar.
+
+---
+
 ## Live sin exportar: stems secos adentro, Resampling afuera, el master en Python
 
 **Que paso.** Con Live en Trial y un puente OSC que no escribe automatizacion ni llega al master (2026-11-29), los

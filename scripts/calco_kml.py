@@ -109,6 +109,12 @@ if 'clap_lpf' in AJ:
     P['clap']['cadena'][-1]['cutoff_hz'] = AJ['clap_lpf']
 for n, v in (('hat', AJ.get('vel_hat', 14)), ('shaker', AJ.get('vel_shaker', 16)), ('clap', 10)):
     P[n]['humano'] = {**P[n]['humano'], 'vel': v}
+for n, f in AJ.get('fuentes', {}).items():   # el sonido de cada uno elegido por barrido contra los stems de KML (E049)
+    P[n]['fuente'] = {**P[n]['fuente'], **f}  # se mezcla igual que en barrido.py: raiz y ataque se quedan
+for n, c in AJ.get('cadenas', {}).items():   # el barrido elige la fuente SIN cadena: la EQ del sonido viejo se va, quedan
+    P[n]['cadena'] = c                        # los filtros que la forma automatiza (efecto 0 del kick y del bajo)
+for n, db in AJ.get('ganancia_fuente', {}).items():   # mismo RMS que el sonido viejo: el balance por seccion no se mueve
+    P[n]['ganancia_db'] = round(P[n].get('ganancia_db', 0) + db, 1)
 loop.update(nombre=f'kml_v{N}', version=f'kml-v{N}', linaje=loop['linaje'] + ['vu-v4'],
             que_es='Loop del calco de Keep My Letters: sonido de vu-v4, bajo y acordes transcriptos de KML, hats con su patron.')
 escribir(RAIZ / f'data/estudio/versiones/kml_v{N}.json', loop)
