@@ -2359,5 +2359,37 @@
    "fuente": "reverse_engineer.py sobre vu3.wav y vu4.wav contra 24 recetas de Vuarambon; drop con lab_drop.medir"
   },
   "cerrado": "2026-11-29"
+ },
+ {
+  "id": "E047",
+  "fecha": "2026-11-29",
+  "hora": "2026-11-29T13:42:30",
+  "agente": "orquestador",
+  "objeto": "musica",
+  "sobre": "arreglo_kml11",
+  "receta": "arreglo_kml11",
+  "base": "vu4",
+  "rama": "kml11",
+  "metodo": "analisis-por-sintesis",
+  "hipotesis": "El DJ sobre vu4: 'EMPEORO ... no tan robotico ... misma estructura y efectos y todo'. Los promedios de 24 temas no suenan a un tema. Calcando UN tema real entero (Keep My Letters, Simon Vuarambon Remix): cada pista con la curva compas a compas de su stem Demucs, bajo y acordes transcriptos (32 compases), su tonalidad, sus efectos medidos con traducir.py (sidechain, feel, filtro, ancho) y su balance por seccion, suena menos robotico que a8b y vu4. Las medidas de robotico ya se vieron (barrido kml1-kml11, sin pre-registro): esta prediccion es sobre el oido del DJ",
+  "cambio": "loop kml-v11 (32 compases, Do menor, bajo y acordes de KML, hats con su patron, feel adelantado, sidechain del bajo 14 dB, bajo mono con LPF 450, pad con el filtro del other de KML); forma arreglo_kml11 (224 compases, una seccion, 21 pistas con curvas del real, voces corridas, risers, fill cada 16)",
+  "prediccion": [
+   {
+    "dimension": "veredicto DJ (menos robotico que a8b)",
+    "direccion": "+"
+   },
+   {
+    "dimension": "clones_%",
+    "direccion": "-",
+    "umbral": 13.0
+   },
+   {
+    "dimension": "repeticion16",
+    "direccion": "-",
+    "umbral": 0.93
+   }
+  ],
+  "refuta_si": "el DJ dice que suena igual o mas robotico que a8b, o que empeoro",
+  "estado": "abierto"
  }
 ]

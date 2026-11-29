@@ -8,6 +8,59 @@ peor que ninguno, porque se aplica con confianza.
 
 ---
 
+## Los promedios de un estilo no suenan a un tema
+
+**Que paso.** El 2026-11-29 la maqueta se llevo al rango (IQR) de 24 temas de Simon Vuarambon en 15 de 18 rasgos:
+balance espectral, ancho, largo del breakdown, drop final, LUFS, kick. El DJ: "EMPEORO, no tan robotico". Despues
+se calco UN tema suyo entero (Keep My Letters): la curva de cada stem compas a compas, su bajo y sus acordes, sus
+efectos medidos, su balance por seccion. Lo robotico medido bajo de 33% de compases clonados a 3%.
+
+**Por que.** Un promedio no tiene musica: ningun tema de Simon tiene el balance mediano, el ancho mediano y la
+forma mediana a la vez, y lo que hace que un tema suene vivo (que algo se abra durante 30 compases, que el bombo se
+vaya en 6, que la voz cante ahi) no aparece en ningun rasgo global. Un tema real es una solucion coherente; un
+promedio de veinte es una lista de restricciones.
+
+**Como se aplica.** Para "que suene a X": elegir un tema de X (uno que el DJ marco), separarlo entero con Demucs
+y calcar su mapa por stem (`mapa_stems.py`, `calco_kml.py`), su material (`copiar_tema.py`) y sus efectos
+(`traducir.py`). El rango del estilo sirve para no arreglar lo que esta bien, no como objetivo.
+
+---
+
+## Lo robotico se mide: clones, dinamica de golpes, y la bateria adelante
+
+**Que paso.** Contra Keep My Letters, a8b y vu4 tenian el micro-tiempo del real (~9 ms) y aun asi sonaban a
+maquina. Lo que los separaba: 33% de compases identicos al de 16 despues (el real 13%: el loop teselado), golpes
+que variaban 2.1-2.3 dB de intensidad (el real 3.3), y una mezcla con la bateria adelante: bajo 4-5 dB y melodico
+4-6 dB por debajo del real en todas las secciones. Un loop de bateria quieto adelante y la musica atras.
+
+**Como se aplica.** `robotico.py` en cada vuelta (clones, repeticion a 16, dinamica, micro-tiempo, novedad) y el
+nivel de cada stem por seccion contra el real. Un loop de 16 compases da clones a 16 por construccion: el loop
+tiene que ser mas largo que la ventana que se compara (con 32 compases, 0-3%).
+
+---
+
+## Una curva por compas interpolada llena los agujeros
+
+**Que paso.** kml1 seguia la curva del real con un punto por compas y rampa lineal entre puntos. Donde el real
+salta (el agujero antes del drop, la vuelta del bombo en el compas 80) la rampa subia todo durante el compas
+anterior: el agujero quedaba lleno y la entrada perdia el salto.
+
+**Como se aplica.** Al convertir una curva medida por compas en automatizacion, donde salta mas de ~6 dB de un
+compas al otro se sostiene el valor hasta el borde (escalon); la rampa solo donde el real tambien rampea.
+
+---
+
+## Demucs reparte distinto la mezcla propia: separar las dos antes de comparar balances
+
+**Que paso.** Nuestros stems son los buses puros y los del real salen de Demucs. Separando tambien kml3 con Demucs,
+Demucs le corria +2 dB al bajo (se lleva parte del bombo) y +1.4-3.4 al melodico respecto de los buses. Sin esa
+correccion los +4 dB que "faltaban" de bajo y melodico eran +2.
+
+**Como se aplica.** Para comparar el balance entre stems contra un real separado con Demucs, separar UNA vez la
+mezcla propia con Demucs, medir la diferencia con los buses y descontarla en las vueltas siguientes.
+
+---
+
 ## Un estilo es un rango de muchos temas, no un tema
 
 **Que paso.** La maqueta se midio durante dos dias contra Interlocutor (Kebin Van Reeken), y todo lo que no se le
@@ -21,9 +74,16 @@ veinte, lo que todos comparten se vuelve un rango estrecho (el pico grave de Sim
 temas, en cualquier tonalidad: es el bombo) y lo que varia se vuelve un rango ancho que no hay que perseguir
 (su 20-40 Hz va de -5 a +5.5).
 
+**Correccion, el mismo dia.** vu4 entro al IQR de Simon en 15 de 18 rasgos y el DJ dijo "EMPEORO, no tan
+robotico". Lo que se sostiene es la mitad del diagnostico: medir contra un tema solo confunde sus rarezas con el
+estilo. Lo que no se sostiene es la receta: llevar los promedios globales (balance, ancho, proporciones de forma)
+al rango del estilo NO hace que algo suene a ese estilo, y puede empeorarlo. Ver "Los promedios de un estilo no
+suenan a un tema".
+
 **Como se aplica.**
-- Para "que suene como X", medir todos los temas de X que haya (`vara_estilo.py`, `perfil_estilo.py`) y apuntar al
-  IQR, no a la mediana ni a un tema. Un rasgo de IQR ancho no es parte del estilo.
+- Para saber que es parte de un estilo, medir todos los temas de X que haya (`vara_estilo.py`, `perfil_estilo.py`):
+  un rasgo de IQR ancho no es parte del estilo, y lo que se iba a "arreglar" puede estar adentro.
+- Para que algo SUENE como X, calcar un tema de X entero (ver arriba), no perseguir el IQR.
 - Un tema solo sirve para copiar una forma o un gesto (el calco), no para decidir si algo esta bien.
 - Antes de "arreglar" algo medido contra una referencia, ver si el estilo lo tiene.
 

@@ -33,5 +33,14 @@
   "textual": "me gusto mas este break down pero le falta, mejoro 2 puntos de 10",
   "puntaje_relativo": "+2/10 respecto del breakdown de a1",
   "lectura": "el breakdown calcado por inventario (a2b) gusta mas que el inventado (a1, 'SUPER mal'), +2 de 10; todavia le falta. Primer dato numerico del oido del DJ: sirve para calibrar un oido automatico."
+ },
+ {
+  "fecha": "2026-11-29",
+  "etiqueta": "vu4",
+  "seccion": "tema entero",
+  "comparado_con": "a8b",
+  "textual": "escucha uno real escucha este compara e itera, hasta que tengan misma estructura y efectos y todo, no tan robotico , EMPEORO",
+  "puntaje_relativo": "peor que a8b",
+  "lectura": "vu4 metio la maqueta en el IQR de 24 temas de Vuarambon en 15 de 18 rasgos (balance, ancho, forma, kick) y al oido EMPEORO respecto de a8b: los promedios de un estilo no son sonar a un tema. Pide calcar UN tema real entero (estructura, efectos, todo) y que no sea robotico."
  }
 ]

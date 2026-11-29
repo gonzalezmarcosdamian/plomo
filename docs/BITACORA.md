@@ -9,6 +9,50 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-11-29 — "EMPEORO, no tan robotico": de los promedios de Simon al calco de un tema suyo entero (kml11)
+
+El DJ sobre vu4: "escucha uno real escucha este compara e itera, hasta que tengan misma estructura y efectos y
+todo, no tan robotico, EMPEORO". vu4 estaba adentro del rango de 24 temas de Vuarambon en 15 de 18 rasgos y al
+oido era peor que a8b. Se volvio al metodo que funciono con Interlocutor: calcar UN tema entero. Se eligio **Keep
+My Letters (Tantum, Hyunji-A - Simon Vuarambon Remix)**: esta en "Mi Sonido", va a 122 BPM y de ahi salio la
+frase del bajo.
+
+**"Robotico" con numero** (`scripts/robotico.py`). Lo que separaba al real de a8b y vu4 no era el micro-tiempo
+(~9 ms los tres) sino los clones (33% de compases iguales al de 16 despues, KML 13%) y la dinamica de los golpes
+(2.1-2.3 dB contra 3.3). vu4 salio un poco peor que a8b en las dos, como lo escucho el DJ.
+
+**El mapa del real** (`scripts/mapa_stems.py` sobre el Demucs del tema entero): en KML nada se prende y se apaga
+en bloque. El bombo se va en 6 compases en el respiro, el melodico se abre durante 30, la percusion baja 11 dB
+antes del breakdown, en el breakdown el clap sigue y el bombo queda en -17, la voz canta casi todo el breakdown
+y los primeros 16 del drop, el melodico se cierra durante 20 compases despues.
+
+**Once vueltas medidas, kml1-kml11** (barrido, sin pre-registro; `scripts/calco_kml.py`):
+- kml1: una sola seccion de 224 compases, cada pista con la curva de su stem. Estructura: kick, clap y bajo con
+  correlacion 0.95-0.99 contra el real. Pero la curva interpolada entraba en rampa y llenaba el agujero.
+- kml2-3: escalones donde el real salta, clap y pad en la banda del real, voces corridas que rotan, bajo y
+  acordes transcriptos de 16 compases (`copiar_tema.py`), fill cada 16.
+- kml4-5: el balance. La mezcla estaba dominada por la bateria: bajo 4-5 dB y melodico 4-6 dB por debajo del
+  real en todas las secciones. Separando tambien la propia con Demucs se midio lo que Demucs le corre (+2 dB al
+  bajo y al melodico) y con eso el balance quedo a menos de 1 dB del real.
+- kml6-7: los efectos medidos con `traducir.py` en los dos drops: clap y percusion empujan 4.5 ms (los nuestros
+  arrastraban 5-6), sidechain del bajo -27.7 dB (el nuestro -18), bajo mono, el melodico casi no bombea (-1.7),
+  reverb mas corta, hats que bombean con el bombo, filtro del pad que sigue el brillo del real. El limitador
+  paso de recortar 11.8 dB a 6.9.
+- kml8: la tonalidad del real (Do menor). kml9-11: loop de 32 compases (cuatro transcripciones), grave del
+  melodico afuera (el other del real no tiene grave), sub del bajo bajo control en el breakdown.
+
+**kml11** (`postproduction/render/estudio/arreglo_kml11/kml11.wav`, 7:21): contra el mapa de KML, correlacion
+0.90-0.99 por columna y 2.4 dB de desvio medio; balance por seccion a menos de 1.5 dB en groove y drop; LUFS a
+menos de 1.6 dB por seccion; clones 3% (a8b 33%), repeticion a 16 compases 0.90 (KML 0.86). Afuera: el melodico
+2-3 dB de mas en breakdown y respiro, la dinamica de los golpes se paso (4.4 contra 3.3), la novedad por minuto
+(0.27 contra 0.94) y el sub del breakdown (+8 dB en 20-40 Hz, del sub-oscilador del patch del bajo).
+
+Pre-registrado E047 ANTES de que lo escuche el DJ: que suena menos robotico que a8b. Lo cierra su veredicto.
+El disco se lleno a mitad de un render (0.01 GB): se borraron los renders intermedios y las maquetas viejas
+v1-v4 (se rearman con su receta); quedan a4b, a8b, vu4 y kml11.
+
+---
+
 ## 2026-11-29 — "hacelo parecido a los temas de simon vaurambon": la vara pasa a ser un estilo, de a8b a vu4
 
 El DJ sobre a8b: "itera una vez mas, va muy mejor", y en medio de la vuelta: "hacelo parecido a los temas de simon
