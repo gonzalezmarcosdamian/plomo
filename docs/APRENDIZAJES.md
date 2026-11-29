@@ -8,6 +8,60 @@ peor que ninguno, porque se aplica con confianza.
 
 ---
 
+## Un estilo es un rango de muchos temas, no un tema
+
+**Que paso.** La maqueta se midio durante dos dias contra Interlocutor (Kebin Van Reeken), y todo lo que no se le
+parecia se trataba como defecto: se saco "barro" de 250-400 Hz, se subio el bajo a Re2. Cuando el DJ pidio el
+sonido de Simon Vuarambon (2026-11-29) se midieron 24 temas suyos: ese barro esta adentro de su rango, y lo que de
+verdad separaba la maqueta de el (sub, aire, ancho, la forma) no aparecia contra Interlocutor porque Interlocutor
+tambien lo tenia. Contra el IQR de Simon, Interlocutor mismo cae afuera en 9 de 18 rasgos.
+
+**Por que.** Un tema solo mezcla el estilo con sus rarezas, y no hay forma de separarlas mirando ese tema. Con
+veinte, lo que todos comparten se vuelve un rango estrecho (el pico grave de Simon cae en 47-51 Hz en 24 de 24
+temas, en cualquier tonalidad: es el bombo) y lo que varia se vuelve un rango ancho que no hay que perseguir
+(su 20-40 Hz va de -5 a +5.5).
+
+**Como se aplica.**
+- Para "que suene como X", medir todos los temas de X que haya (`vara_estilo.py`, `perfil_estilo.py`) y apuntar al
+  IQR, no a la mediana ni a un tema. Un rasgo de IQR ancho no es parte del estilo.
+- Un tema solo sirve para copiar una forma o un gesto (el calco), no para decidir si algo esta bien.
+- Antes de "arreglar" algo medido contra una referencia, ver si el estilo lo tiene.
+
+---
+
+## El ancho que no se mueve esta en otra pista: medir la correlacion por bus
+
+**Que paso.** El grave de vu2 media 0.95 de correlacion L/R (Simon 0.99). Se hizo mono el grave del bus melodico,
+que tenia los sintes con chorus, y el numero no se movio (E045, refutada). Medido por bus, el melodico ya estaba
+casi mono en el drop; el estereo estaba en el bus del BAJO (0.86), porque el patch de Surge lo trae. Mono el bajo
+hasta 250 Hz: 0.99.
+
+**Por que.** La correlacion de la mezcla la pone la pista estereo mas fuerte en esa banda, y en el grave esa es el
+bajo aunque uno "sepa" que el bajo es mono. Un patch o un sample pueden traer chorus, unison o un Haas escondido.
+
+**Como se aplica.**
+- Antes de cambiar el ancho de nada, medir la correlacion por bus en la banda que falla (los stems de cada render
+  lo permiten) y tocar el que la baja.
+- Lo mismo para un exceso de banda: el 400-630 del drop no era el rodado que se sospechaba sino el pad, con un
+  barrido de pasaaltos hasta 100 Hz que nadie miraba. El aporte por pista (render solo con el kick, por el
+  sidechain) lo dice en 20 segundos.
+
+---
+
+## Un laboratorio chico no mide la misma ventana que el tema
+
+**Que paso.** En el laboratorio de 16 compases del drop (2026-11-29) el 400-630 Hz quedo adentro del rango de
+Simon (+0.6). En el render entero, medido del compas 8 al 24 del drop como se mide a Simon, dio +2.5. En esos
+compases suena el rodado que se abre y el pad barre su pasaaltos; en los primeros 16 no del todo.
+
+**Por que.** Las capas que entran o se abren a mitad de seccion no estan en la ventana corta, y la ventana del
+laboratorio no era la de la vara.
+
+**Como se aplica.** El laboratorio sirve para descartar rapido; lo que decide se confirma en el render largo, en
+la MISMA ventana en que se midio la referencia. Si difieren, la diferencia dice que capa entra despues.
+
+---
+
 ## La referencia se alinea por un golpe, no por un numero
 
 **Que paso.** Durante todo el calco del breakdown (2026-11-28 y 29) los stems de Demucs del real se leian desde

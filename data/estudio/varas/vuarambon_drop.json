@@ -1,0 +1,582 @@
+{
+ "que_es": "drop final de los temas de Simon Vuarambon (16 compases desde drop+8), bandas normalizadas a 1-2 kHz",
+ "bandas_hz": [
+  20,
+  40,
+  63,
+  125,
+  250,
+  400,
+  630,
+  1000,
+  2000,
+  4000,
+  8000,
+  16000
+ ],
+ "p25": [
+  -5.2,
+  13.76,
+  9.44,
+  5.24,
+  -0.68,
+  -2.42,
+  -1.71,
+  0.0,
+  -3.13,
+  -1.58,
+  -2.76
+ ],
+ "mediana": [
+  0.6,
+  16.2,
+  13.38,
+  6.76,
+  2.06,
+  0.12,
+  -0.74,
+  0.0,
+  -2.32,
+  0.55,
+  -0.95
+ ],
+ "p75": [
+  5.55,
+  18.4,
+  14.77,
+  8.56,
+  4.56,
+  0.93,
+  0.07,
+  0.0,
+  -1.22,
+  1.18,
+  0.25
+ ],
+ "lufs_drop": [
+  -8.91,
+  -8.1,
+  -7.84
+ ],
+ "pico_grave_hz": [
+  46.8,
+  48.8,
+  50.8
+ ],
+ "corr_medio": [
+  0.54,
+  0.62,
+  0.81
+ ],
+ "corr_aire": [
+  0.42,
+  0.7,
+  0.83
+ ],
+ "temas": [
+  {
+   "archivo": "Josh Wink, Simon Vuarambon - Metro (Simon Vuarambon Rework) ",
+   "bpm": 123.0,
+   "bandas": [
+    0.16,
+    10.88,
+    8.55,
+    4.09,
+    -0.64,
+    -2.44,
+    -4.06,
+    0.0,
+    -2.8,
+    1.81,
+    0.45
+   ],
+   "lufs_drop": -7.15,
+   "pico_grave_hz": 47.5,
+   "corr_medio": 0.7,
+   "corr_aire": 0.91
+  },
+  {
+   "archivo": "Simon Vaurambon - Leman (Original Mix) [Shanti Radio Moscow]",
+   "bpm": 120.2,
+   "bandas": [
+    12.33,
+    18.76,
+    14.73,
+    7.85,
+    -2.21,
+    -5.08,
+    -2.19,
+    0.0,
+    -0.08,
+    3.67,
+    4.7
+   ],
+   "lufs_drop": -10.25,
+   "pico_grave_hz": 52.0,
+   "corr_medio": 0.36,
+   "corr_aire": 0.43
+  },
+  {
+   "archivo": "Simon Vuarambon - Lazos (Original Mix) [Peace Symphonies].mp",
+   "bpm": 120.2,
+   "bandas": [
+    -7.0,
+    13.62,
+    9.47,
+    2.79,
+    -2.46,
+    -1.05,
+    0.03,
+    0.0,
+    -3.12,
+    -1.25,
+    -0.6
+   ],
+   "lufs_drop": -8.92,
+   "pico_grave_hz": 50.0,
+   "corr_medio": 0.26,
+   "corr_aire": 0.83
+  },
+  {
+   "archivo": "Simon Vuarambon - Alcyon  [All Day I Dream].mp3",
+   "bpm": 120.2,
+   "bandas": [
+    0.66,
+    18.01,
+    14.89,
+    9.01,
+    2.37,
+    -2.93,
+    -3.59,
+    0.0,
+    -0.49,
+    1.47,
+    0.01
+   ],
+   "lufs_drop": -8.08,
+   "pico_grave_hz": 50.0,
+   "corr_medio": 0.61,
+   "corr_aire": 0.71
+  },
+  {
+   "archivo": "Simon Vuarambon - Prodiga [Moments].mp3",
+   "bpm": 123.0,
+   "bandas": [
+    5.35,
+    16.19,
+    13.75,
+    8.41,
+    4.8,
+    0.84,
+    0.41,
+    0.0,
+    -1.33,
+    -1.57,
+    -4.92
+   ],
+   "lufs_drop": -7.85,
+   "pico_grave_hz": 46.8,
+   "corr_medio": 0.86,
+   "corr_aire": 0.78
+  },
+  {
+   "archivo": "Simon Vuarambon - DEC (Original Mix) [SCI+TEC].mp3",
+   "bpm": 120.2,
+   "bandas": [
+    7.02,
+    16.59,
+    14.48,
+    8.3,
+    2.05,
+    -2.45,
+    -3.28,
+    0.0,
+    -1.96,
+    2.32,
+    -0.96
+   ],
+   "lufs_drop": -9.08,
+   "pico_grave_hz": 44.4,
+   "corr_medio": 0.59,
+   "corr_aire": 0.49
+  },
+  {
+   "archivo": "Simon Vuarambon - Estigia (Extended Mix) [Global Underground",
+   "bpm": 120.2,
+   "bandas": [
+    -7.02,
+    19.24,
+    13.0,
+    9.57,
+    1.98,
+    0.43,
+    -0.75,
+    0.0,
+    -1.44,
+    0.75,
+    0.66
+   ],
+   "lufs_drop": -8.6,
+   "pico_grave_hz": 46.4,
+   "corr_medio": 0.8,
+   "corr_aire": 0.95
+  },
+  {
+   "archivo": "Simon Vuarambon - Kaskazi [TRYBESof].mp3",
+   "bpm": 123.0,
+   "bandas": [
+    4.32,
+    14.5,
+    15.46,
+    5.4,
+    3.55,
+    -3.64,
+    -1.35,
+    0.0,
+    -4.13,
+    -1.89,
+    -2.41
+   ],
+   "lufs_drop": -9.3,
+   "pico_grave_hz": 58.3,
+   "corr_medio": 0.59,
+   "corr_aire": 0.63
+  },
+  {
+   "archivo": "Simon Vuarambon - Mars (Original Mix) [SCI+TEC].mp3",
+   "bpm": 123.0,
+   "bandas": [
+    -2.83,
+    19.79,
+    14.34,
+    6.48,
+    6.83,
+    2.99,
+    3.41,
+    0.0,
+    -3.0,
+    -0.56,
+    -1.09
+   ],
+   "lufs_drop": -7.99,
+   "pico_grave_hz": 53.3,
+   "corr_medio": 0.91,
+   "corr_aire": 0.79
+  },
+  {
+   "archivo": "Simon Vuarambon - Strange Way (Original Mix) [Moments].mp3",
+   "bpm": 120.2,
+   "bandas": [
+    7.47,
+    20.15,
+    17.79,
+    10.78,
+    4.48,
+    2.05,
+    0.19,
+    0.0,
+    1.15,
+    3.17,
+    1.76
+   ],
+   "lufs_drop": -8.1,
+   "pico_grave_hz": 44.0,
+   "corr_medio": 0.54,
+   "corr_aire": 0.3
+  },
+  {
+   "archivo": "Simon Vuarambon - Grey Area (Original Mix) [Bedrock Records]",
+   "bpm": 123.0,
+   "bandas": [
+    -8.35,
+    11.54,
+    9.33,
+    4.01,
+    0.29,
+    0.14,
+    -3.52,
+    0.0,
+    -2.13,
+    0.8,
+    -2.12
+   ],
+   "lufs_drop": -8.1,
+   "pico_grave_hz": 47.2,
+   "corr_medio": 0.87,
+   "corr_aire": 0.41
+  },
+  {
+   "archivo": "Miss Kittin - Life Is My Teacher (Simon Vuarambon Remix) [SC",
+   "bpm": 123.0,
+   "bandas": [
+    0.53,
+    12.45,
+    11.05,
+    6.53,
+    4.81,
+    -1.27,
+    -1.61,
+    0.0,
+    -0.87,
+    1.02,
+    -1.11
+   ],
+   "lufs_drop": -6.98,
+   "pico_grave_hz": 46.8,
+   "corr_medio": 0.74,
+   "corr_aire": 0.4
+  },
+  {
+   "archivo": "Simon Vuarambon - Stamina (Extended Mix) [Global Underground",
+   "bpm": 120.2,
+   "bandas": [
+    -1.43,
+    16.19,
+    10.64,
+    6.95,
+    -1.63,
+    -0.57,
+    -1.83,
+    0.0,
+    -5.13,
+    -3.44,
+    -5.15
+   ],
+   "lufs_drop": -8.11,
+   "pico_grave_hz": 48.4,
+   "corr_medio": 0.27,
+   "corr_aire": 0.46
+  },
+  {
+   "archivo": "Simon Vuarambon - Quimera (Original Mix) [Shanti Radio Mosco",
+   "bpm": 120.2,
+   "bandas": [
+    -6.24,
+    14.0,
+    8.99,
+    1.94,
+    2.06,
+    -2.42,
+    -0.45,
+    0.0,
+    -3.17,
+    -3.42,
+    -4.09
+   ],
+   "lufs_drop": -8.9,
+   "pico_grave_hz": 48.4,
+   "corr_medio": 0.73,
+   "corr_aire": 0.37
+  },
+  {
+   "archivo": "Tantum, Hyunji-A - Keep My Letters (Simon Vuarambon Remix) [",
+   "bpm": 123.0,
+   "bandas": [
+    -4.41,
+    13.81,
+    8.72,
+    3.46,
+    2.07,
+    0.57,
+    0.37,
+    0.0,
+    -3.22,
+    -2.89,
+    -3.81
+   ],
+   "lufs_drop": -8.13,
+   "pico_grave_hz": 50.8,
+   "corr_medio": 0.83,
+   "corr_aire": 0.77
+  },
+  {
+   "archivo": "Anthony Pappa, Fauxplay - Forever Seeking (Simon Vuarambon R",
+   "bpm": 123.0,
+   "bandas": [
+    -8.85,
+    15.95,
+    9.35,
+    5.85,
+    -1.51,
+    0.1,
+    -1.63,
+    0.0,
+    -1.47,
+    1.09,
+    -0.61
+   ],
+   "lufs_drop": -8.09,
+   "pico_grave_hz": 49.2,
+   "corr_medio": 0.62,
+   "corr_aire": 0.91
+  },
+  {
+   "archivo": "New Jackson - The Night Mail (Simon Vuarambon Remix) [diviin",
+   "bpm": 123.0,
+   "bandas": [
+    4.29,
+    18.62,
+    14.28,
+    10.25,
+    6.2,
+    5.48,
+    0.68,
+    0.0,
+    -2.77,
+    0.47,
+    -0.94
+   ],
+   "lufs_drop": -7.64,
+   "pico_grave_hz": 49.2,
+   "corr_medio": 0.52,
+   "corr_aire": 0.49
+  },
+  {
+   "archivo": "Simon Vuarambon & Tantum - Lake Of Fire [Bedrock Records].mp",
+   "bpm": 123.0,
+   "bandas": [
+    6.15,
+    19.39,
+    16.25,
+    10.75,
+    8.82,
+    0.61,
+    -0.6,
+    0.0,
+    -4.26,
+    1.02,
+    2.23
+   ],
+   "lufs_drop": -7.79,
+   "pico_grave_hz": 46.8,
+   "corr_medio": 0.39,
+   "corr_aire": 0.23
+  },
+  {
+   "archivo": "Simon Vuarambon - Diafana (Original Mix) [Moments].mp3",
+   "bpm": 120.2,
+   "bandas": [
+    10.01,
+    16.2,
+    14.32,
+    10.68,
+    5.65,
+    2.26,
+    -0.47,
+    0.0,
+    -1.89,
+    1.69,
+    0.29
+   ],
+   "lufs_drop": -7.76,
+   "pico_grave_hz": 60.5,
+   "corr_medio": 0.79,
+   "corr_aire": 0.69
+  },
+  {
+   "archivo": "Simon Vuarambon - Quiral [Moments].mp3",
+   "bpm": 123.0,
+   "bandas": [
+    2.55,
+    13.38,
+    11.18,
+    5.38,
+    2.97,
+    4.25,
+    0.81,
+    0.0,
+    -4.19,
+    -1.97,
+    -5.05
+   ],
+   "lufs_drop": -7.04,
+   "pico_grave_hz": 50.8,
+   "corr_medio": 0.89,
+   "corr_aire": 0.85
+  },
+  {
+   "archivo": "Simon Vuarambon - 1996 (Original Mix) [Shanti Radio Moscow].",
+   "bpm": 123.0,
+   "bandas": [
+    1.64,
+    17.12,
+    12.36,
+    6.89,
+    0.81,
+    0.2,
+    -1.67,
+    0.0,
+    -0.32,
+    0.2,
+    -1.16
+   ],
+   "lufs_drop": -9.04,
+   "pico_grave_hz": 50.8,
+   "corr_medio": 0.58,
+   "corr_aire": 0.78
+  },
+  {
+   "archivo": "Simon Vuarambon & Tantum - Zenith [Bedrock Records].mp3",
+   "bpm": 120.2,
+   "bandas": [
+    8.16,
+    18.33,
+    14.94,
+    6.64,
+    -2.56,
+    -2.86,
+    -0.73,
+    0.0,
+    -2.89,
+    -0.06,
+    0.24
+   ],
+   "lufs_drop": -8.31,
+   "pico_grave_hz": 45.6,
+   "corr_medio": 0.47,
+   "corr_aire": 0.37
+  },
+  {
+   "archivo": "Anthony Pappa, Fauxplay - Forever Seeking (Simon Vuarambon D",
+   "bpm": 123.0,
+   "bandas": [
+    -20.53,
+    6.84,
+    4.96,
+    4.82,
+    -0.79,
+    -1.53,
+    -1.66,
+    0.0,
+    -2.5,
+    -1.59,
+    -9.5
+   ],
+   "lufs_drop": -10.94,
+   "pico_grave_hz": 46.4,
+   "corr_medio": 0.58,
+   "corr_aire": 0.83
+  },
+  {
+   "archivo": "Simon Vuarambon - Yield (Original Mix) [Moments].mp3",
+   "bpm": 120.2,
+   "bandas": [
+    -4.86,
+    18.04,
+    16.71,
+    7.36,
+    4.05,
+    1.21,
+    -0.58,
+    0.0,
+    -0.44,
+    0.63,
+    0.06
+   ],
+   "lufs_drop": -8.68,
+   "pico_grave_hz": 49.6,
+   "corr_medio": 0.91,
+   "corr_aire": 0.87
+  }
+ ]
+}

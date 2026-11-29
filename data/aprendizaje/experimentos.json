@@ -2087,5 +2087,277 @@
    "fuente": "forma_vs_real.py y medir_a.py 136 96 sobre a8 y a8b; laterales: forma total corr 0.88 -> 0.96, ancho corr 0.67 -> 0.85; kick caida20 252 -> 212, bajo sobre mezcla 3.4 -> 2.6 (real 3.1); lo que mas se aleja: rearmado del breakdown corto (78-79, -4 dB), voces del grande (123, 128, +3.5), fin del drop (167, +4), los 2 compases finales (-4)"
   },
   "cerrado": "2026-11-29"
+ },
+ {
+  "id": "E043",
+  "fecha": "2026-11-29",
+  "hora": "2026-11-29T12:43:28",
+  "agente": "orquestador",
+  "objeto": "musica",
+  "sobre": "arreglo_vu1",
+  "receta": "arreglo_vu1",
+  "base": "a8b",
+  "rama": "vu1",
+  "metodo": "analisis-por-sintesis",
+  "hipotesis": "El DJ pidio 'hacelo parecido a los temas de simon vaurambon'. Contra 24 temas suyos (IQR), a8b cae afuera en balance (sub 28% vs 47-60, bajo 57% vs 30-42, aire 6.1% vs 2.4-4.8), ancho (corr L/R medios 0.18 vs 0.47-0.74) y forma (breakdown de 35 compases a 0.44 vs 19-30 a 0.51-0.57; drop final 57 vs 64-76; 96 compases flojos vs 34-53). El sonido ajustado en el laboratorio del drop (11/11 bandas adentro) mas su forma y su frase de bajo lo meten en su rango en el tema entero, no solo en el drop",
+  "cambio": "loop vu-v1 (kick un semitono abajo y -5 dB en 85 Hz, bajo con la frase de Vuarambon en Re2 y 500 Hz -3, ancho 0.3-0.8, reverb width 0.3, clip en bateria -7 y bajo -8, shelf 1800 -3.5, saturacion 0.5); forma arreglo_vu1 (212 compases, breakdown 22+2 en el 116, drop final 72, intro con bombo entero, respiro de 4)",
+  "prediccion": [
+   {
+    "dimension": "bal_sub",
+    "direccion": "+",
+    "umbral": 40.0
+   },
+   {
+    "dimension": "bal_bajo",
+    "direccion": "-",
+    "umbral": 45.0
+   },
+   {
+    "dimension": "bal_aire",
+    "direccion": "-",
+    "umbral": 4.8
+   },
+   {
+    "dimension": "ancho_medio",
+    "direccion": "+",
+    "umbral": 0.4
+   },
+   {
+    "dimension": "ancho_aire",
+    "direccion": "+",
+    "umbral": 0.4
+   },
+   {
+    "dimension": "bd_mayor_comp",
+    "direccion": "-",
+    "umbral": 30.0
+   },
+   {
+    "dimension": "bd_mayor_pos",
+    "direccion": "+",
+    "umbral": 0.51
+   },
+   {
+    "dimension": "drop_final_comp",
+    "direccion": "+",
+    "umbral": 64.0
+   },
+   {
+    "dimension": "compases_bajo_0.5",
+    "direccion": "-",
+    "umbral": 53.0
+   },
+   {
+    "dimension": "lufs",
+    "direccion": "+",
+    "umbral": -9.65
+   },
+   {
+    "dimension": "drop bandas fuera",
+    "direccion": "-",
+    "umbral": 2.0
+   }
+  ],
+  "refuta_si": "el balance de sub no pasa 40% o el de bajo no baja de 45%, o la forma medida no da un breakdown de <=30 compases despues de 0.51, o el drop del tema entero deja mas de 2 bandas fuera del IQR de Simon",
+  "estado": "mixta",
+  "sin_ruido": true,
+  "resultado": {
+   "predicciones": [
+    "bal_sub: 27.6 -> 38.4 (falla)",
+    "bal_bajo: 56.9 -> 48.5 (falla)",
+    "bal_aire: 6.1 -> 3.5 (acierta)",
+    "ancho_medio: 0.18 -> 0.64 (acierta)",
+    "ancho_aire: 0.11 -> 0.62 (acierta)",
+    "bd_mayor_comp: 35 -> 20 (acierta)",
+    "bd_mayor_pos: 0.44 -> 0.57 (acierta)",
+    "drop_final_comp: 57 -> 73 (acierta)",
+    "compases_bajo_0.5: 96 -> 27 (acierta)",
+    "lufs: -10.9 -> -9.5 (acierta)",
+    "drop bandas fuera: 6 -> 2 (acierta)"
+   ],
+   "distancia": null,
+   "laterales": [],
+   "fuente": "reverse_engineer.py sobre a8b.wav y vu1.wav, comparado con 24 recetas de Vuarambon de data/recetas/lib (perfil_vu.py); drop con lab_drop.medir contra vu/vara_drop.json"
+  },
+  "cerrado": "2026-11-29"
+ },
+ {
+  "id": "E044",
+  "fecha": "2026-11-29",
+  "hora": "2026-11-29T12:48:00",
+  "agente": "orquestador",
+  "objeto": "musica",
+  "sobre": "arreglo_vu2",
+  "receta": "arreglo_vu2",
+  "base": "vu1",
+  "rama": "vu2",
+  "metodo": "analisis-por-sintesis",
+  "hipotesis": "Lo que E043 dejo fuera del IQR de Simon tiene dos causas medidas: el breakdown grande queda a 0.62 del drop (Simon 0.33) porque el bombo sigue 10 compases y entra el bajo en bloques del calco de Interlocutor; y el reparto sub/bajo 38/48 (Simon 53/38) porque el grave del drop esta 2.2 dB corto en 40-63 y 1.5 alto en 63-250. Sacando el bombo y el bajo del breakdown y moviendo el grave hacia el bombo, la energia del breakdown, los compases flojos, el rango dinamico y el sub entran en su rango sin sacar al drop del suyo",
+  "cambio": "vu-v2: bombo +3 dB en 50 Hz, bajo -1.5, clip bateria -6; forma vu2: kick_sale 4 compases, clap_sale 8, bajo_sale 3, bajo_bd -20, rodado +5 (era +8) y ancho 0.4, drone ancho 1.0",
+  "prediccion": [
+   {
+    "dimension": "bd_energia_re_drop",
+    "direccion": "-",
+    "umbral": 0.45
+   },
+   {
+    "dimension": "compases_bajo_0.5",
+    "direccion": "+",
+    "umbral": 34.0
+   },
+   {
+    "dimension": "rango_din",
+    "direccion": "+",
+    "umbral": 4.7
+   },
+   {
+    "dimension": "bal_sub",
+    "direccion": "+",
+    "umbral": 42.0
+   },
+   {
+    "dimension": "bal_bajo",
+    "direccion": "-",
+    "umbral": 46.0
+   },
+   {
+    "dimension": "bal_medio",
+    "direccion": "-",
+    "umbral": 9.0
+   },
+   {
+    "dimension": "ancho_bajo",
+    "direccion": "+",
+    "umbral": 0.95
+   },
+   {
+    "dimension": "drop bandas fuera",
+    "direccion": "="
+   }
+  ],
+  "refuta_si": "el breakdown no baja de 0.45 del drop, o los compases flojos se pasan de 53, o el drop del tema entero deja mas de 2 bandas fuera del IQR de Simon",
+  "estado": "mixta",
+  "sin_ruido": true,
+  "resultado": {
+   "predicciones": [
+    "bd_energia_re_drop: 0.64 -> 0.53 (falla)",
+    "compases_bajo_0.5: 27 -> 34 (acierta)",
+    "rango_din: 4 -> 4.1 (falla)",
+    "bal_sub: 38.4 -> 49 (acierta)",
+    "bal_bajo: 48.5 -> 40.7 (acierta)",
+    "bal_medio: 9.5 -> 7.2 (acierta)",
+    "ancho_bajo: 0.93 -> 0.95 (acierta)",
+    "drop bandas fuera: 2 -> 3 (acierta)"
+   ],
+   "distancia": null,
+   "laterales": [],
+   "fuente": "reverse_engineer.py sobre vu1.wav y vu2.wav contra 24 recetas de Vuarambon (perfil_vu.py); drop con lab_drop.medir"
+  },
+  "cerrado": "2026-11-29"
+ },
+ {
+  "id": "E045",
+  "fecha": "2026-11-29",
+  "hora": "2026-11-29T12:51:50",
+  "agente": "orquestador",
+  "objeto": "musica",
+  "sobre": "arreglo_vu3",
+  "receta": "arreglo_vu3",
+  "base": "vu2",
+  "rama": "vu3",
+  "metodo": "causa-raiz",
+  "hipotesis": "Medido por bus compas a compas, el breakdown de vu2 queda a 0.53 del drop por las voces (los tres picos de la curva caen donde entran) y el drone 3-6 dB sobre su nivel del drop; el 400-630 del drop por el rodado abierto a 4.2 kHz; el ancho del grave por el chorus estereo de Melon y Oberheim. Bajando voces y drone, cerrando el rodado y haciendo mono el grave del bus melodico, entran sin sacar el balance de su rango",
+  "cambio": "voces -19 (eran -15), drone -2 dB, rodado +2 dB (era +5) con techo 2.5 kHz, buses.melodico.mono_hasta_hz 180 (estudio.mono_grave, nuevo)",
+  "prediccion": [
+   {
+    "dimension": "bd_energia_re_drop",
+    "direccion": "-",
+    "umbral": 0.45
+   },
+   {
+    "dimension": "ancho_bajo",
+    "direccion": "+",
+    "umbral": 0.97
+   },
+   {
+    "dimension": "drop bandas fuera",
+    "direccion": "-",
+    "umbral": 1.0
+   },
+   {
+    "dimension": "rango_din",
+    "direccion": "+",
+    "umbral": 4.3
+   },
+   {
+    "dimension": "bal_medio",
+    "direccion": "~"
+   }
+  ],
+  "refuta_si": "el breakdown no baja de 0.45 del drop o el grave no pasa 0.97 de correlacion",
+  "estado": "refutada",
+  "sin_ruido": true,
+  "resultado": {
+   "predicciones": [
+    "bd_energia_re_drop: 0.53 -> 0.46 (falla)",
+    "ancho_bajo: 0.95 -> 0.95 (dentro del ruido, rango entre replicas 0)",
+    "drop bandas fuera: 3 -> 4 (falla)",
+    "rango_din: 4.1 -> 4.2 (falla)",
+    "bal_medio: 7.2 -> 6.5 (se movio; ruido 0)"
+   ],
+   "distancia": null,
+   "laterales": [],
+   "fuente": "reverse_engineer.py sobre vu2.wav y vu3.wav contra 24 recetas de Vuarambon; drop con lab_drop.medir; stems de vu3 por bus (corr 60-250: suma 0.98, bajo 0.86)"
+  },
+  "cerrado": "2026-11-29"
+ },
+ {
+  "id": "E046",
+  "fecha": "2026-11-29",
+  "hora": "2026-11-29T12:55:50",
+  "agente": "orquestador",
+  "objeto": "musica",
+  "sobre": "arreglo_vu4",
+  "receta": "arreglo_vu4",
+  "base": "vu3",
+  "rama": "vu4",
+  "metodo": "causa-raiz",
+  "hipotesis": "El mono del bus melodico no movio el ancho del grave porque el estereo esta en el BAJO (Surge Theme, 0.86 en 60-250); y el 400-630 del drop no es el rodado sino el pad, que barre su pasaaltos hasta 100 Hz en cada ciclo (-2.2 dB, dos tercios de la banda). Frenando el barrido en 550 Hz y haciendo mono el bajo, el drop entra en el IQR de Simon y el grave queda mono",
+  "cambio": "pad: barrido 1200->550 (era ->100); buses.bajo.mono_hasta_hz 250",
+  "prediccion": [
+   {
+    "dimension": "ancho_bajo",
+    "direccion": "+",
+    "umbral": 0.97
+   },
+   {
+    "dimension": "drop bandas fuera",
+    "direccion": "-",
+    "umbral": 2.0
+   },
+   {
+    "dimension": "bal_medio",
+    "direccion": "-"
+   },
+   {
+    "dimension": "bd_energia_re_drop",
+    "direccion": "~"
+   }
+  ],
+  "refuta_si": "el grave no pasa 0.97 o el 400-630 del drop sigue fuera del IQR",
+  "estado": "mixta",
+  "sin_ruido": true,
+  "resultado": {
+   "predicciones": [
+    "ancho_bajo: 0.95 -> 0.99 (acierta)",
+    "drop bandas fuera: 4 -> 2 (acierta)",
+    "bal_medio: 6.5 -> 5.6 (acierta)",
+    "bd_energia_re_drop: 0.46 -> 0.47 (se movio; ruido 0)"
+   ],
+   "distancia": null,
+   "laterales": [],
+   "fuente": "reverse_engineer.py sobre vu3.wav y vu4.wav contra 24 recetas de Vuarambon; drop con lab_drop.medir"
+  },
+  "cerrado": "2026-11-29"
  }
 ]

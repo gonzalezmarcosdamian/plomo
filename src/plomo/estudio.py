@@ -349,6 +349,19 @@ def sidechain(n: int, disparos_s: list[float], sc: dict, sr: int, largo_ciclo: i
     return gan
 
 
+def mono_grave(x: np.ndarray, hasta_hz: float, sr: int) -> np.ndarray:
+    """El LADO (L-R) sin lo que esta debajo de `hasta_hz`: el grave queda mono y el resto
+    conserva su ancho; el centro no se toca.
+
+    Por que existe: Simon Vuarambon mide 0.99 de correlacion L/R en 60-250 Hz sobre 24 temas
+    (2026-11-29) y el arreglo vu2 0.95, porque los sintes de Surge (Melon, Oberheim Dreams)
+    traen chorus estereo hasta el grave. `ancho` no sirve: angosta todas las frecuencias."""
+    from scipy.signal import butter, sosfilt
+    medio, lado = (x[0] + x[1]) / 2, (x[0] - x[1]) / 2
+    lado = sosfilt(butter(4, hasta_hz, "highpass", fs=sr, output="sos"), lado)
+    return np.vstack([medio + lado, medio - lado]).astype(np.float32)
+
+
 def panear(x: np.ndarray, pan: float, ancho: float = 1.0) -> np.ndarray:
     medio, lado = (x[0] + x[1]) / 2, (x[0] - x[1]) / 2 * ancho
     l, r = medio + lado, medio - lado
@@ -546,6 +559,8 @@ def render(receta: dict, solo: list[str] | None = None, sr: int = SR,
     for bus, senal in buses.items():
         spec = receta.get("buses", {}).get(bus, {})
         senal = cadena(senal, spec.get("cadena", []), [], bpm, sr)
+        if spec.get("mono_hasta_hz"):
+            senal = mono_grave(senal, spec["mono_hasta_hz"], sr)
         senal = senal * 10 ** (spec.get("ganancia_db", 0.0) / 20.0)
         stems[bus] = _plegar(senal, ciclo) if circular else senal
     suma = sum(stems.values())

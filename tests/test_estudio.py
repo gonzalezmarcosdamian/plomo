@@ -515,3 +515,38 @@ class TestFuenteRuido:
         b = estudio.fuente_ruido(f, notas, 44100, 120, 44100)
         assert np.array_equal(a, b)
         assert abs(np.corrcoef(a[0, :22050], a[1, :22050])[0, 1]) < 0.1
+
+
+class TestMonoGrave:
+    """Simon Vuarambon mide 0.99 de correlacion L/R en 60-250 Hz (24 temas, 2026-11-29); vu2
+    0.95, porque los sintes de Surge (Melon, Oberheim) traen chorus estereo hasta el grave.
+    `mono_hasta_hz` en un bus filtra el LADO debajo de esa frecuencia: el grave queda mono y
+    el resto conserva su ancho."""
+
+    @staticmethod
+    def _corr(x, a, b, sr):
+        from scipy.signal import butter, sosfilt
+        sos = butter(4, [a, b], "bandpass", fs=sr, output="sos")
+        return float(np.corrcoef(sosfilt(sos, x[0]), sosfilt(sos, x[1]))[0, 1])
+
+    def test_el_grave_queda_mono_y_el_agudo_conserva_el_ancho(self):
+        sr = 44100
+        rng = np.random.default_rng(1)
+        x = rng.standard_normal((2, sr)).astype(np.float32) * 0.1     # L y R independientes
+        y = estudio.mono_grave(x, 200, sr)
+        assert self._corr(y, 60, 120, sr) > 0.97
+        assert abs(self._corr(y, 2000, 8000, sr) - self._corr(x, 2000, 8000, sr)) < 0.05
+
+    def test_el_centro_no_se_toca(self):
+        sr = 44100
+        t = np.arange(sr) / sr
+        x = np.vstack([np.sin(2 * np.pi * 50 * t)] * 2).astype(np.float32)
+        assert np.allclose(estudio.mono_grave(x, 200, sr), x, atol=1e-6)
+
+    def test_un_bus_con_mono_hasta_hz_lo_aplica(self):
+        receta = {"bpm": 122, "compases": 1, "circular": False, "master": {"omitir": True},
+                  "buses": {"melodico": {"mono_hasta_hz": 200}},
+                  "pistas": {"r": {"bus": "melodico", "fuente": {"tipo": "ruido", "semilla": 2},
+                                   "notas": [[0, 4, 60, 127]]}}}
+        y = estudio.render(receta, usar_cache=False)["stems"]["melodico"]
+        assert self._corr(y, 60, 120, 44100) > 0.97

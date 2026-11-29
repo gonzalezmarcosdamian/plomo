@@ -9,6 +9,48 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-11-29 — "hacelo parecido a los temas de simon vaurambon": la vara pasa a ser un estilo, de a8b a vu4
+
+El DJ sobre a8b: "itera una vez mas, va muy mejor", y en medio de la vuelta: "hacelo parecido a los temas de simon
+vaurambon". Se dejo de medir contra Interlocutor y se midio contra **24 temas de Vuarambon** (los de la biblioteca,
+originales y remixes): su receta del indice de forma (`data/recetas/lib`) y su drop final.
+
+**Lo que dijo la vara nueva.** Contra el rango de Simon (IQR), a8b caia afuera en 13 de 18 rasgos e Interlocutor en
+9. Simon es mucho mas sub (53% de la energia bajo 60 Hz, a8b 28%), mas oscuro (aire 3%, a8b 6%), con medios y aire
+mas angostos (correlacion L/R 0.6-0.7, a8b 0.1-0.2), un solo breakdown de ~24 compases que arranca a 0.55 del tema
+(a8b 35 a 0.44), un drop final de ~70 (a8b 57) y la mitad de compases flojos (44 contra 96). Su pico grave cae en
+47-51 Hz en todos los temas, en cualquier tonalidad: es el bombo. El "barro" de 250-400 Hz que se venia sacando
+contra Interlocutor esta ADENTRO del rango de Simon.
+
+**Cuatro vueltas, E043-E046**, despues de ~30 variantes en un laboratorio de 16 compases del drop (`lab_drop.py`):
+- **vu1 (E043, mixta)**: sonido y forma de Simon. Kick un semitono abajo (pico 53 -> 49 Hz) y -5 dB en 85 Hz; el
+  bajo con la frase de Vuarambon de `idea.py` (anclas 2-5-7-13-15, 6.75 notas por compas, 15% en pulso; antes
+  calcado de Interlocutor, casi todo en pulso); ancho 0.3-0.8 y reverb mas angosta; clip en los buses de bateria y
+  bajo; shelf de -3.5 dB desde 1.8 kHz. Forma de 212 compases: intro con el bombo entero, respiro de 4, breakdown
+  grande comprimido de 38 a 22 + agujero en el 116, drop final de 72 sin bajada. Entraron forma, aire, ancho y
+  LUFS; el reparto sub/bajo no, y los compases flojos se pasaron al otro lado (27, Simon 34-53).
+- **vu2 (E044, mixta)**: breakdown sin bombo despues del compas 4 y sin los bloques de bajo del calco; bombo +3 dB
+  en 50 Hz, bajo -1.5. Entra todo el balance (sub 49, bajo 41, medio 7.2, aire 2.9).
+- **vu3 (E045, refutada)**: voces -4 y drone -2 en el breakdown, rodado -3, y mono el grave del bus melodico
+  (`mono_hasta_hz`, nuevo en el motor). El breakdown bajo de 0.53 a 0.46 pero no entro; el ancho del grave no se
+  movio, porque el estereo no estaba ahi.
+- **vu4 (E046, mixta)**: el estereo del grave era el BAJO (Surge Theme, 0.86 en 60-250) y el 400-630 del drop era el
+  pad, que barria su pasaaltos hasta 100 Hz en cada ciclo (-2.2 dB, dos tercios de la banda). Barrido frenado en
+  550 Hz y bajo mono hasta 250: grave 0.99 (Simon 0.98-1.0), medios 5.6%.
+
+**vu4 contra Simon** (`postproduction/render/estudio/arreglo_vu4/vu4.wav`, 6:57): adentro del IQR en 15 de 18 rasgos
+del tema entero y en 9 de 11 bandas del drop. El kick queda en el rango de cinco temas suyos en ataque (21 ms),
+caida (280 ms a -20 dB), golpe (8.3 dB) y bajo sobre la mezcla (2.2 dB). Afuera: rango dinamico 3.9 dB (Simon
+4.7-9.3), breakdown a 0.47 del drop (0.28-0.45), medios un poco angostos (0.77, techo 0.74), y en el drop 63-125 Hz
++0.7 y 2-4 kHz +0.5 sobre el p75.
+
+**Herramientas que quedan**: `scripts/vara_estilo.py` (la vara del drop de un artista, guardada en
+`data/estudio/varas/vuarambon_drop.json`), `scripts/perfil_estilo.py` (un tema entero contra las recetas del
+artista) y `scripts/lab_drop.py` (variantes de 16 compases contra la vara). Renders vu1-vu3 borrados: se rearman con
+`arreglo.py` + `estudio.py` desde su receta.
+
+---
+
 ## 2026-11-29 — "escucha mejora, escucha mejora": nueve vueltas medidas contra el real, de a4b a a8b
 
 El DJ sobre a4b: "no esta mal, pero necesitamos varias iteraciones, hacelas, escucha mejora, escucha mejora". Nueve
