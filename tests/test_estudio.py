@@ -550,3 +550,19 @@ class TestMonoGrave:
                                    "notas": [[0, 4, 60, 127]]}}}
         y = estudio.render(receta, usar_cache=False)["stems"]["melodico"]
         assert self._corr(y, 60, 120, 44100) > 0.97
+
+
+class TestFuenteAudio:
+    """Una toma de Ableton entra entera desde el compas 0 y la pista le pone ganancia y curvas."""
+
+    def test_suena_desde_el_cero_salteando_desde_s_y_con_el_largo_del_render(self, tmp_path):
+        import soundfile as sf
+        sr = 8000
+        x = np.zeros((sr * 3, 2), dtype=np.float32)
+        x[sr // 2] = 1.0                                   # un impulso en 0.5 s
+        sf.write(tmp_path / "toma.wav", x, sr)
+        y = estudio.fuente_audio({"archivo": str(tmp_path / "toma.wav"), "desde_s": 0.25}, sr * 2, sr)
+        assert y.shape == (2, sr * 2)
+        assert int(np.argmax(np.abs(y[0]))) == sr // 4    # 0.5 s - 0.25 s
+        z = estudio.fuente_audio({"archivo": str(tmp_path / "toma.wav"), "ganancia_db": -6.0206}, sr, sr)
+        assert np.isclose(np.abs(z).max(), 0.5, atol=1e-3)

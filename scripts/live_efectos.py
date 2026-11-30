@@ -41,6 +41,9 @@ PRIMERA = 4               # las pistas 0-3 son las del set vacio; la 2 graba (Re
 
 def preparar(live: Live, stems: Path, cadena: dict) -> list[int]:
     """Una pista de audio por stem, con su WAV en el slot 0, sin warping, y su cadena de efectos."""
+    for t in reversed(range(PRIMERA, live.n_pistas())):     # pueden ser las MIDI de live_instrumentos.py: se
+        live.enviar("/live/song/delete_track", t)            # rehacen todas, un clip de audio no entra en una MIDI
+        time.sleep(0.4)
     pistas = []
     for k, p in enumerate(cadena["pistas"]):
         t = PRIMERA + k

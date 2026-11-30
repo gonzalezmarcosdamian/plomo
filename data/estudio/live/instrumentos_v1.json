@@ -1,0 +1,12 @@
+{
+ "que_es": "Instrumentos de Ableton para el calco de KML (2026-11-30, el DJ: 'cambia enfoque con los instrumentos por que suena mal'). Elegidos por barrido en Live contra los stems de KML (live_instrumentos.py barrido): bajo Saw Filter Bass (sierra con filtro, como un Moog; centroide 225 contra 245 del real), pad Slow Pad (1.06, el mejor de 12), bateria AG Techno Kit entero (3.89; el kick suena 49% como los cortos de Simon, el 909 76%). Las cadenas dejan solo los filtros que la forma automatiza.",
+ "pistas": {
+  "kick": {"preset": "AG Techno Kit.adg", "categoria": "drums", "altura": 36, "cadena": [{"tipo": "LadderFilter", "mode": "HPF24", "cutoff_hz": 32}]},
+  "clap": {"preset": "AG Techno Kit.adg", "categoria": "drums", "altura": 39, "cadena": []},
+  "hat": {"preset": "AG Techno Kit.adg", "categoria": "drums", "altura": 42, "cadena": [{"tipo": "HighpassFilter", "cutoff_frequency_hz": 300}]},
+  "shaker": {"preset": "AG Techno Kit.adg", "categoria": "drums", "altura": 44, "cadena": [{"tipo": "HighpassFilter", "cutoff_frequency_hz": 300}]},
+  "hat_abierto": {"preset": "AG Techno Kit.adg", "categoria": "drums", "altura": 46},
+  "bajo": {"preset": "Saw Filter Bass.adv", "categoria": "instruments", "cadena": [{"tipo": "LadderFilter", "mode": "HPF24", "cutoff_hz": 50}]},
+  "pad": {"preset": "Slow Pad.adv", "categoria": "instruments"}
+ }
+}

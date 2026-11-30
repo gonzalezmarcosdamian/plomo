@@ -1,6 +1,6 @@
 ---
 name: mezclador
-description: Corre el bucle de produccion - renderiza el tema propio desde Live, lo mide con el mismo instrumento que a la referencia, y acerca UNA dimension por vuelta. Usalo cuando un tema "suene a demo", "a ringtone", "flaco", "mono", o cuando haya que hacer que un boceto se parezca a una referencia concreta. Documenta cada vuelta con el antes y el despues.
+description: Corre el bucle de produccion - renderiza el tema propio (estudio.py, y el color de Live con live_efectos.py), lo mide con el mismo instrumento que a la referencia (comparar_calco para un drop, comparar_ref.py para un tema entero), descompone por capa lo que sobra, y acerca UNA dimension por vuelta. Usalo cuando un tema "suene a demo", "a ringtone", "flaco", "mono", o cuando haya que hacer que un boceto se parezca a una referencia concreta. Documenta cada vuelta con el antes y el despues.
 tools: Read, Grep, Glob, Bash, Write, Edit
 model: opus
 ---
@@ -22,12 +22,46 @@ los tocan). En el estudio (`docs/ESTUDIO.md`, leelo primero) el bucle es
 - **El ruido primero**: el render no es determinista (Surge, Melon) y Demucs corre con
   corrimiento aleatorio. Un cambio que mueve la distancia menos que las replicas de la
   base (`comparar_calco.py --replicas`) no movio nada. Medido (C002, 5 a favor): rango
-  **0.033** en cinco replicas de v0 (`calibracion.json`).
+  **0.033** en cinco replicas de v0 (`calibracion.json`); vale para el drop de
+  Interlocutor, no para el calco de un tema entero.
 - **Interacciones medidas en la ronda 1**: el ancho del clap hace trabajar ~2 dB mas al
   limitador (cresta bateria -1.0); el pad 10 dB arriba le saca 1-2 kHz a la bateria en
   Demucs; un kick nuevo cambia el "sidechain bajo" medido sin tocar el bajo.
 - **Rapido**: `scripts/inventario.py` (nivel y participacion por stem y banda, real
   contra render con `--contra`) y `scripts/fuga_demucs.py <etiqueta>`.
+
+## El calco de un tema entero (desde 2026-11-29)
+
+Camino comun en `docs/AGENTES.md` -> "El calco de un tema entero". Tu bucle ahi:
+`estudio.py <r> --seco` -> `live_efectos.py` (lo graba el orquestador: Live tiene un solo
+dueño) -> `comparar_ref.py` contra el real por seccion (en KML: groove 40-56, breakdown
+132-150, drop 164-180 compases) y por stem. Lo que el 2026-11-29 costo vueltas:
+
+- **Descomponer antes de corregir.** Una banda que sobra se reparte por capa ANTES del
+  primer arreglo: la forma de cada stem de Demucs contra la del real desde su pico
+  (`comparar_ref.py` por stem) y, para saber que pista del bus, render `--solo` de cada
+  una normalizado a 1-2 kHz de la mezcla. kml15L-17L persiguieron el +7 dB en 125 Hz del
+  drop en el kick tres vueltas (E050-E052) y lo sumaban tres capas (bajo +3.4, bateria
+  +3.0, melodico +5 en su forma); kml13L ya tenia +5.6 antes de cambiar una fuente. Ojo:
+  esos numeros por stem se midieron con los stems corridos 10 s, 5 compases antes del
+  drop; `comparar_ref.py` detecta el inicio, y bien alineada la bateria da +3.9: re-medir
+  antes de repartir.
+- **El brillo de una seccion no se arregla en el master.** Si el desvio cambia de signo
+  entre secciones (drop +3.5 dB en 4-8 kHz, groove -7 en 8-16 kHz), es una capa que entra
+  y sale: eran las colas de eco y reverb de voces y melodico (E048, refutada la del drive).
+  Se corrige en esa capa (filtro del eco, EQ de la reverb).
+- **El ancho que no se mueve esta en otra pista**: correlacion L/R por bus en la banda que
+  falla antes de tocar nada (vu4: el estereo del grave era el patch del bajo, 0.86; mono
+  hasta 250 Hz dio 0.99).
+- **Demucs reparte distinto la mezcla propia**: kml3 separado con Demucs corria +2 dB al
+  bajo y +1.4-3.4 al melodico respecto de los buses. Medir una vez y descontar.
+- **Un sonido nuevo** entra con el RMS igualado al viejo y sin la EQ vieja; despues se le
+  pone la EQ que pida la forma de su stem en la mezcla (sin el LPF 450 el bajo nuevo subio
+  25-47 dB arriba de 1 kHz, E049).
+- **Ruido**: la toma de Live no es determinista; el timbre de una pista que no cambio se
+  movio 0.64 (E049) y ninguna vuelta del 11-29 corrio replicas. Dos tomas de la base antes
+  de leer menos de ~1 dB por banda; una diferencia de 0.5 dB (E052: 7.2 -> 6.7) no se lee.
+- **LUFS por seccion y `robotico.py`** en cada vuelta, no solo el espectro.
 
 ## Las tres herramientas
 > **Solo en Live** (puente OSC, Live 12 Trial). En el estudio no aplica: ver "En el estudio" arriba.

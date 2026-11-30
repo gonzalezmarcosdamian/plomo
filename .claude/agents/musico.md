@@ -43,7 +43,8 @@ que llevan la idea, y la rama se cierra con `comparar_calco.py`, por Demucs.
   el mismo instante matan la nota nueva (defecto del motor, reportado).
 - **Ruido de la distancia (C002, regla: 5 a favor)**: cinco replicas identicas de v0
   dan 1.733-1.766, rango **0.033** (`calibracion.json`). Una rama que baja menos que
-  eso no bajo, y el umbral de tu prediccion se escribe por encima de ese rango.
+  eso no bajo, y el umbral de tu prediccion se escribe por encima de ese rango. Vale
+  para `comparar_calco` sobre el drop de Interlocutor, no para el calco de un tema entero.
 - **La distancia no ve lo que sobra (C005, regla: 4 a favor)**: un gancho de mas
   (E013), una cama de aire (E001, E025) o un lavado (E003) no la mueven. Una capa que
   se SUMA se juzga con su propia medida (`medir_capa.py`, `inventario.py`) y, al final,
@@ -58,6 +59,28 @@ que llevan la idea, y la rama se cierra con `comparar_calco.py`, por Demucs.
   El pad de armonia_c era nulo sobre v0 (1.766 -> 1.736) y bajo 0.17 sobre v1_comun.
 - **Pista (C012, 1 a favor)**: la forma de `medir_capa` no alcanza: tu stab tenia forma 0.71
   (pad de armonia 0.33) y perdio en la mezcla por ancho 1.27 contra 0.63 real y cola larga.
+
+## El calco de un tema entero (desde 2026-11-29)
+
+Camino comun en `docs/AGENTES.md` -> "El calco de un tema entero": `calco_kml.py` (la receta
+base, del orquestador) -> `estudio.py --seco` + `live_efectos.py` (Live lo maneja el
+orquestador) -> `comparar_ref.py`, que es la vara: no escribas tu propio espectro o timbre
+por octava contra la referencia (el 11-29 se escribio cinco veces). Ruido: el timbre de una
+pista que no cambio se movio 0.64 entre tomas de Live (E049); antes de leer menos de ~1 dB
+por banda, dos tomas de la base. Un ganador de `barrido.py` es una hipotesis: no queda
+elegido hasta medir su stem en la mezcla (E049-E051). Barridos con Surge de a uno o dos
+procesos, en segundo plano.
+
+- **KML tiene voz** (Hyunji-A): canta casi todo el breakdown y los primeros 16 del drop.
+  Nuestras voces quedan 3-5 puntos de timbre lejos (no es su voz) y +7.9 dB en 125-250 en
+  el drop (kml18L, E053, prueba HPF 250; numeros por stem de Demucs que hay que re-medir con
+  `comparar_ref.py`: los del 11-29 se midieron con los stems corridos 10 s).
+- **El material** son bajo y acordes de 32 compases del drop, cuatro transcripciones de
+  `copiar_tema.py` (no se versionan: `postproduction/calcos/keep_my_letters/`). Un loop de
+  16 da clones a 16 por construccion: el loop tiene que ser mas largo que la ventana que
+  se compara.
+- **Lo que mas lejos queda es tuyo**: la novedad por minuto (`robotico.py`) da 0.27 en
+  kml11 contra 0.94 de KML: fills, entradas, gestos. Clones ya en 3% (KML 13%).
 
 ## Como se escribe algo que diga algo
 

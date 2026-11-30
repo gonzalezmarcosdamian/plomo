@@ -27,7 +27,14 @@
    "elegir_lavado.py",
    "ajustar_lavado2.py",
    "determinismo.py"
-  ]
+  ],
+  "costo_medido": {
+   "contexto_leido_M": 10.34,
+   "salida_k": 127.8,
+   "eq_M": 1.97,
+   "turnos": 65,
+   "fuente": "transcript subagents/agent-a985b438c819dbfb1.jsonl (2026-11-30, arquitecto r3)"
+  }
  },
  {
   "fecha": "2026-11-28",
@@ -52,7 +59,14 @@
    "caida2.py",
    "sub_dist.py",
    "rama_bc.py"
-  ]
+  ],
+  "costo_medido": {
+   "contexto_leido_M": 22.21,
+   "salida_k": 130.0,
+   "eq_M": 3.21,
+   "turnos": 115,
+   "fuente": "transcript subagents/agent-ac01a41e8af812f17.jsonl (2026-11-30, arquitecto r3)"
+  }
  },
  {
   "fecha": "2026-11-28",
@@ -75,7 +89,14 @@
    "rapido.py",
    "arm_tempo_fijo.py",
    "picos.py (pisado por otro agente)"
-  ]
+  ],
+  "costo_medido": {
+   "contexto_leido_M": 21.71,
+   "salida_k": 156.5,
+   "eq_M": 3.3,
+   "turnos": 115,
+   "fuente": "transcript subagents/agent-aa67a776bcb6457e7.jsonl (2026-11-30, arquitecto r3)"
+  }
  },
  {
   "fecha": "2026-11-28",
@@ -98,7 +119,14 @@
    "pistas2.py",
    "solo.py",
    "sim.py"
-  ]
+  ],
+  "costo_medido": {
+   "contexto_leido_M": 19.42,
+   "salida_k": 173.5,
+   "eq_M": 3.16,
+   "turnos": 104,
+   "fuente": "transcript subagents/agent-aa61a15101575d93b.jsonl (2026-11-30, arquitecto r3)"
+  }
  },
  {
   "fecha": "2026-11-28",
@@ -112,7 +140,14 @@
   "experimentos": [],
   "aporte": "12 hallazgos cuantificados, workflow v2 en 5 fases (~800k tokens contra ~1.45M), 11 cambios priorizados, plantillas de brief y reporte",
   "mejora_distancia": null,
-  "nota": "se paso del presupuesto pedido (120k)"
+  "nota": "se paso del presupuesto pedido (120k)",
+  "costo_medido": {
+   "contexto_leido_M": 2.4,
+   "salida_k": 34.3,
+   "eq_M": 0.6,
+   "turnos": 18,
+   "fuente": "transcript subagents/agent-a6d18fe730192b3e8.jsonl (2026-11-30, arquitecto r3)"
+  }
  },
  {
   "fecha": "2026-11-28",
@@ -142,7 +177,14 @@
    "bajo/analizar_bajo.py",
    "bajo/parciales_drums.py",
    "bajo/pyin_check.py"
-  ]
+  ],
+  "costo_medido": {
+   "contexto_leido_M": 20.68,
+   "salida_k": 128.4,
+   "eq_M": 3.01,
+   "turnos": 118,
+   "fuente": "transcript subagents/agent-a96fae8ca75a563a2.jsonl (2026-11-30, arquitecto r3)"
+  }
  },
  {
   "fecha": "2026-11-28",
@@ -158,7 +200,14 @@
   "aporte": "3 medidores comunes con 32 tests (9 s); validados contra lo medido a mano en r1: bajo D1 con 2do armonico dominante, hats coherencia L-R 0.11, forma del pad v0 0.49 (musico 0.51), bus bajo de r1_bajo_c 69-90% a other en 150 Hz-1 kHz",
   "mejora_distancia": "no aplica (iteracion de sistema; se mide con E015-E017 en la ronda 2)",
   "herramientas_propias_en_scratch": [],
-  "nota": "cifras de la notificacion de cierre (el agente las habia estimado en ~125k/33/26)"
+  "nota": "cifras de la notificacion de cierre (el agente las habia estimado en ~125k/33/26)",
+  "costo_medido": {
+   "contexto_leido_M": 4.74,
+   "salida_k": 76.4,
+   "eq_M": 1.04,
+   "turnos": 41,
+   "fuente": "transcript subagents/agent-a673bd88928d68344.jsonl (2026-11-30, arquitecto r3)"
+  }
  },
  {
   "fecha": "2026-11-28",
@@ -184,7 +233,14 @@
   "herramientas_propias_en_scratch": [
    "scratchpad/aprendizaje/diff.py (que pistas cambia cada rama contra v0; combinar.py lo hace por dentro pero no lo imprime sin combinar)"
   ],
-  "nota": "cifras de la notificacion; el agente se habia estimado ~115k (se subestimo 55%)"
+  "nota": "cifras de la notificacion; el agente se habia estimado ~115k (se subestimo 55%)",
+  "costo_medido": {
+   "contexto_leido_M": 6.9,
+   "salida_k": 65.5,
+   "eq_M": 1.21,
+   "turnos": 59,
+   "fuente": "transcript subagents/agent-a09d5ed3065349ef4.jsonl (2026-11-30, arquitecto r3)"
+  }
  },
  {
   "fecha": "2026-11-28",
@@ -193,7 +249,14 @@
   "tokens": 96938,
   "herramientas": 21,
   "minutos": 10.4,
-  "aporte": "brusco = ataque instantaneo (2.5 dB del pico a los 2 ms, pico a 11 ms; Hernan 30-37 ms) + cola de sub 250 ms (Hernan 121-147) + a pleno desde el compas 0; volador: intro sin paciencia, breakdown poco hondo, poco aire"
+  "aporte": "brusco = ataque instantaneo (2.5 dB del pico a los 2 ms, pico a 11 ms; Hernan 30-37 ms) + cola de sub 250 ms (Hernan 121-147) + a pleno desde el compas 0; volador: intro sin paciencia, breakdown poco hondo, poco aire",
+  "costo_medido": {
+   "contexto_leido_M": 1.23,
+   "salida_k": 42.3,
+   "eq_M": 0.44,
+   "turnos": 21,
+   "fuente": "transcript subagents/agent-a91e6a56088d9d668.jsonl (2026-11-30, arquitecto r3)"
+  }
  },
  {
   "fecha": "2026-11-28",
@@ -202,7 +265,14 @@
   "tokens": 130811,
   "herramientas": 33,
   "minutos": 11.2,
-  "aporte": "intro 0.90 del pico contra 0.42-0.46 del real; breakdown -2.4 dB contra -7.1; kick +8.3 dB sobre el bajo contra +3.9; bombeo 9.9 contra 4.7; hats cortados de golpe"
+  "aporte": "intro 0.90 del pico contra 0.42-0.46 del real; breakdown -2.4 dB contra -7.1; kick +8.3 dB sobre el bajo contra +3.9; bombeo 9.9 contra 4.7; hats cortados de golpe",
+  "costo_medido": {
+   "contexto_leido_M": 2.61,
+   "salida_k": 60.1,
+   "eq_M": 0.71,
+   "turnos": 33,
+   "fuente": "transcript subagents/agent-ac40aa3bad779359c.jsonl (2026-11-30, arquitecto r3)"
+  }
  },
  {
   "fecha": "2026-11-28",
@@ -211,6 +281,120 @@
   "tokens": 168464,
   "herramientas": 41,
   "minutos": 19.8,
-  "aporte": "el limitador de pedalboard trae un compresor 4:1 fijo sobre -10 dBFS: comprime ~4 dB siempre; bus bajo +1.8 dB (1.119 -> 1.108, ruido 0)"
+  "aporte": "el limitador de pedalboard trae un compresor 4:1 fijo sobre -10 dBFS: comprime ~4 dB siempre; bus bajo +1.8 dB (1.119 -> 1.108, ruido 0)",
+  "costo_medido": {
+   "contexto_leido_M": 3.96,
+   "salida_k": 63.9,
+   "eq_M": 0.91,
+   "turnos": 39,
+   "fuente": "transcript subagents/agent-a8853527fce49e8e1.jsonl (2026-11-30, arquitecto r3)"
+  }
+ },
+ {
+  "fecha": "2026-11-29",
+  "ronda": "calco kml (sin agentes)",
+  "agente": "orquestador",
+  "tarea": "a5->a8b contra Interlocutor, vu1->vu4 contra el IQR de Simon, calco de Keep My Letters kml1->kml11, efectos de Live kml11L->13L, barrido de fuentes y kml14L->17L",
+  "tokens": null,
+  "herramientas": 482,
+  "minutos": 313,
+  "estimado": false,
+  "ramas": 30,
+  "experimentos": [
+   "E034",
+   "E035",
+   "E036",
+   "E037",
+   "E038",
+   "E039",
+   "E040",
+   "E041",
+   "E042",
+   "E043",
+   "E044",
+   "E045",
+   "E046",
+   "E047",
+   "E048",
+   "E049",
+   "E050",
+   "E051",
+   "E052"
+  ],
+  "aporte": "calco de un tema entero (calco_kml.py), color de Live (live_efectos.py, estudio --seco), barrido con --patches/--sin-cadena/--con, robotico.py, mapa_stems.py; kml17L timbre total contra KML 9.77 (kml13L 12.35; medido con los stems corridos 10 s: bien alineado 10.24, segun comparar_ref.py); 8 lecciones en APRENDIZAJES. Aciertos con umbral: 17/30 (E034-E042), 18/25 (E043-E046), 2/11 (E048-E052)",
+  "mejora_distancia": "no comparable (la vara cambio tres veces: comparar_calco, IQR de Simon, vs_kml/timbre_vs_kml); 125 Hz del drop +6.7 dB sin resolver",
+  "herramientas_propias_en_scratch": [
+   "vs_kml.py (21 corridas)",
+   "medir_a.py (23)",
+   "timbre_vs_kml.py (6)",
+   "forma_stem.py (5)",
+   "nivel_fuentes.py (4)",
+   "stems_bandas.py (3)",
+   "bandas_stems.py (2, el mismo medidor que stems_bandas reescrito 4.5 h despues)",
+   "espectro_drop.py (3)",
+   "solo_pistas.py (3)",
+   "balance_grave.py",
+   "barrido_grave.py",
+   "drop_tema.py",
+   "por_tiempo.py",
+   "que_toca.py",
+   "receta_barrido_kml.py",
+   "pad_partes.py"
+  ],
+  "costo_medido": {
+   "contexto_leido_M": 135.76,
+   "salida_k": 598.2,
+   "eq_M": 17.92,
+   "turnos": 463,
+   "contexto_p90_k": 526,
+   "sondeos": 43,
+   "fuente": "transcript 179a116a (orquestador), 2026-11-28 21:36 a 2026-11-29 19:00 ART; minutos = activos (pausas < 10 min)"
+  },
+  "nota": "medido por el arquitecto en la r3 (2026-11-30); minutos activos, no de pared (la sesion duro 21 h con la noche en el medio)"
+ },
+ {
+  "fecha": "2026-11-30",
+  "ronda": "r3 repo",
+  "agente": "tecnico",
+  "tarea": "scripts/comparar_ref.py desde vs_kml/timbre_vs_kml/forma_stem (E054) y timeout por candidato en barrido.py con trabajador persistente (E055)",
+  "tokens": "pendiente",
+  "herramientas": "pendiente",
+  "minutos": "pendiente",
+  "experimentos": [
+   "E054",
+   "E055"
+  ],
+  "aporte": "pendiente",
+  "nota": "entrada dejada por el arquitecto; la completa el orquestador con la notificacion de cierre y costo_medido del transcript"
+ },
+ {
+  "fecha": "2026-11-30",
+  "ronda": "r3 repo",
+  "agente": "arquitecto",
+  "tarea": "auditar el trabajo del 2026-11-29 (orquestador solo), poner al dia 7 definiciones de produccion, docs/AGENTES.md, plantilla_brief y la unidad de costo de corridas.json",
+  "tokens": 255000,
+  "herramientas": 85,
+  "minutos": 17,
+  "estimado": true,
+  "ramas": 0,
+  "experimentos": [
+   "E056",
+   "E057"
+  ],
+  "aporte": "costo del 11-29 medido del transcript por fase (17.9 M eq = la ronda 1 entera; 2/11 predicciones en la fase de barrido y mezcla; 43 sondeos; el espectro por octava escrito 5 veces); la unidad 'tokens' de corridas.json es el ultimo contexto (11 de 11 coinciden exacto) y se agrego costo_medido a las 11 corridas viejas; seccion 'El calco de un tema entero' en productor, mezclador, aprendizaje, bateria, bajo, armonia, musico y en AGENTES.md; los numeros por stem del 11-29 marcados como corridos 10 s (hallazgo del tecnico en comparar_ref.py)",
+  "mejora_distancia": "no aplica (iteracion de sistema; se mide con E056 y E057)",
+  "herramientas_propias_en_scratch": [
+   "arquitecto/costo.py (costo de un transcript: contexto leido, salida, eq)",
+   "arquitecto/fases.py (costo por franja horaria)",
+   "arquitecto/backfill.py"
+  ],
+  "costo_medido": {
+   "contexto_leido_M": 12.17,
+   "salida_k": 79.9,
+   "eq_M": 1.9,
+   "turnos": 69,
+   "fuente": "transcript subagents/agent-a63de7f5c47e14a2a.jsonl, medido a los 15 min (faltaban unos turnos)"
+  },
+  "nota": "estimado previo por corridas.json (C006): ~170-185k ultimo contexto y 0.6-1.0 M eq como las dos anteriores; salio ~255k y ~2.0 M eq (el doble), por leer el transcript del orquestador"
  }
 ]

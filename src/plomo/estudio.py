@@ -203,6 +203,15 @@ def fuente_sample(f: dict, notas: list[Nota], n: int, bpm: float, sr: int) -> np
     return salida
 
 
+def fuente_audio(f: dict, n: int, sr: int) -> np.ndarray:
+    """Un archivo entero desde el compas 0 (lo que toco un instrumento de Ableton, grabado por
+    `live_instrumentos.py`): las notas ya estan adentro; la pista le pone cadena, curvas y sidechain.
+    `desde_s` saltea el principio del archivo (la toma de Live arranca antes que el tema)."""
+    x = cargar_sample(f["archivo"], sr)
+    x = x[:, int(f.get("desde_s", 0.0) * sr):]
+    return _ajustar_largo(x, n) * float(10 ** (f.get("ganancia_db", 0.0) / 20))
+
+
 def fuente_ruido(f: dict, notas: list[Nota], n: int, bpm: float, sr: int) -> np.ndarray:
     """Ruido blanco estereo decorrelado mientras dura cada nota, con semilla: el riser de un
     agujero (2026-11-29) sin depender de un wav suelto. El filtro y la rampa van en la cadena."""
@@ -418,6 +427,8 @@ def render_pista(pista: dict, notas: list[Nota], disparos: list[float] | None,
     f = pista["fuente"]
     if f["tipo"] == "sample":
         audio = fuente_sample(f, notas, n, bpm, sr)
+    elif f["tipo"] == "audio":
+        audio = fuente_audio(f, n, sr)
     elif f["tipo"] == "ruido":
         audio = fuente_ruido(f, notas, n, bpm, sr)
     else:
@@ -464,6 +475,9 @@ def _clave_pista(pista: dict, disparos: list[float] | None, receta: dict, n: int
     h = hashlib.sha256(json.dumps(pista, sort_keys=True, default=str).encode())
     if "midi" in pista:
         h.update((RAIZ / pista["midi"]).read_bytes())
+    if pista.get("fuente", {}).get("tipo") == "audio":     # una toma nueva con el mismo nombre no es la misma pista
+        st = ruta_sample(pista["fuente"]["archivo"]).stat()
+        h.update(f"{st.st_size}:{st.st_mtime_ns}".encode())
     h.update(json.dumps([receta["bpm"], receta["compases"], n, ciclo, sr, disparos]).encode())
     h.update(_VERSION_MOTOR.encode())
     return h.hexdigest()[:24]

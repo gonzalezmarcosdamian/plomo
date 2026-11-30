@@ -29,7 +29,8 @@ de los dos lados).
   `bateria` antes de escribirlo (entra uno solo; se decide por ablacion).
 - **Ruido de la distancia (C002, regla: 5 a favor)**: cinco replicas identicas de v0
   dan 1.733-1.766, rango **0.033** (`calibracion.json`). Una rama que baja menos que
-  eso no bajo, y el umbral de tu prediccion se escribe por encima de ese rango.
+  eso no bajo, y el umbral de tu prediccion se escribe por encima de ese rango. Vale
+  para `comparar_calco` sobre el drop de Interlocutor, no para el calco de un tema entero.
 - **Un desvio raro es primero del camino (C004, regla: 3 a favor)**: la ventana, el
   tempo o el stem por el que se midio. Tres de los cuatro defectos de la ronda 1 eran
   referencia y render medidos por caminos distintos (E019, ventana int(desde), 76.95 BPM).
@@ -38,6 +39,33 @@ de los dos lados).
   1.3 de mas por compas (E022, E024). En v1 lo da el pad de armonia y la perc no esta.
 - **Probar primero (C009, 2 a favor)**: una capa se juzga sobre la base que va a tener.
   El pad de armonia_c era nulo sobre v0 (1.766 -> 1.736) y bajo 0.17 sobre v1_comun.
+
+## El calco de un tema entero (desde 2026-11-29)
+
+Camino comun en `docs/AGENTES.md` -> "El calco de un tema entero": `calco_kml.py` (la receta
+base, del orquestador) -> `estudio.py --seco` + `live_efectos.py` (Live lo maneja el
+orquestador) -> `comparar_ref.py`, que es la vara: no escribas tu propio espectro o timbre
+por octava contra la referencia (el 11-29 se escribio cinco veces). Ruido: el timbre de una
+pista que no cambio se movio 0.64 entre tomas de Live (E049); antes de leer menos de ~1 dB
+por banda, dos tomas de la base. Un ganador de `barrido.py` es una hipotesis: no queda
+elegido hasta medir su stem en la mezcla (E049-E051). Barridos con Surge de a uno o dos
+procesos, en segundo plano.
+
+- **Tu pista en KML**: el pad Polysynths/Melon (0.62) empato con Kuniklo/Pads/After Warp
+  (0.56 en el barrido de 559 de 951 patches): se quedo Melon. Los tipo Virus/Juno, 0.91 o
+  peor. "Black-Sided Sun/Pads/Early Electronic 1" cuelga el render.
+- **Lo melodico de KML** son acordes sostenidos en 220-880 Hz; el stem other del real no
+  tiene grave (el grave del melodico se saco en kml9-11); se abre durante 30 compases y se
+  cierra durante 20. Ancho en medios del real 0.48 (Utility "Stereo Width" 140% en Live: 0.51).
+- **El 125 Hz del drop** (+6.7 en kml17L, mezcla): el melodico aportaria +5 en su forma (E052,
+  medido con los stems corridos 10 s, 5 compases antes del drop; `comparar_ref.py` detecta
+  el inicio, y bien alineada la bateria da +3.9: re-medir antes de repartir).
+  kml18L (E053, abierto) prueba el HPF del bus de 150 a 220 Hz.
+- **El brillo del drop** eran las colas de eco y reverb del melodico y las voces (E048): se
+  corrige en el filtro del eco o la EQ de la reverb, no en el master.
+- Lo que se mueve tambien suma: el pad que barria su pasaaltos hasta 100 Hz ponia dos
+  tercios del 400-630 del drop (vu4).
+- **Demucs le corre +1.4-3.4 dB al melodico de la mezcla propia** (kml3): descontalo.
 
 ## La duracion decide mas que las notas
 

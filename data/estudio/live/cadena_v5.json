@@ -1,0 +1,105 @@
+{
+ "que_es": "Tercera cadena (kml13L): la v2 dejo el drop 2-4 dB brillante en 2-8 kHz contra Keep My Letters (drive del Drum Buss y saturacion del bajo) y el Utility sin aplicar (el parametro es Stereo Width).",
+ "pistas": [
+  {
+   "nombre": "Bateria",
+   "stem": "bateria",
+   "efectos": [
+    {
+     "nombre": "Drum Buss",
+     "parametros": {
+      "Drive": 6,
+      "Transients": "raw:0.15",
+      "Boom Amt": 0,
+      "Damping Freq": 9000,
+      "Dry/Wet": 100
+     }
+    },
+    {
+     "nombre": "Glue Compressor",
+     "parametros": {
+      "Threshold": -14,
+      "Ratio": 2,
+      "Attack": "raw:5",
+      "Output": 0,
+      "Dry/Wet": 100
+     }
+    }
+   ]
+  },
+  {
+   "nombre": "Bajo",
+   "stem": "bajo",
+   "efectos": [
+    {
+     "nombre": "Saturator",
+     "parametros": {
+      "Drive": 2.5,
+      "Output": -2.5,
+      "Dry/Wet": 45
+     }
+    }
+   ]
+  },
+  {
+   "nombre": "Melodico",
+   "stem": "melodico",
+   "efectos": [
+    {
+     "nombre": "Chorus-Ensemble",
+     "parametros": {
+      "Dry/Wet": 40
+     }
+    },
+    {
+     "nombre": "Echo",
+     "parametros": {
+      "Feedback": 30,
+      "Dry Wet": 5
+     }
+    },
+    {
+     "nombre": "Hybrid Reverb",
+     "parametros": {
+      "Dry/Wet": 4,
+      "Decay": "raw:0.30",
+      "Bass Mono": "raw:1"
+     }
+    },
+    {
+     "nombre": "Utility",
+     "parametros": {
+      "Stereo Width": 100
+     }
+    }
+   ]
+  },
+  {
+   "nombre": "Voces",
+   "stem": "voces",
+   "efectos": [
+    {
+     "nombre": "Echo",
+     "parametros": {
+      "Feedback": 40,
+      "Dry Wet": 22
+     }
+    },
+    {
+     "nombre": "Hybrid Reverb",
+     "parametros": {
+      "Dry/Wet": 26,
+      "Decay": "raw:0.40",
+      "Bass Mono": "raw:1"
+     }
+    }
+   ]
+  },
+  {
+   "nombre": "Textura",
+   "stem": "fx",
+   "efectos": []
+  }
+ ],
+ "nota": "v4 (2026-11-30): lo melodico casi seco. Los cinco originales de Simon medidos con traducir.py (Grey Area, Lake Of Fire, Prodiga, Diafana, Stamina) tienen la cola del melodico en 0.05 s; kml18L 0.22 (KML 0.23, la excepcion). v5: Utility al 100% (kml20L con el Slow Pad de Live dio correlacion 0.35 en el breakdown, KML 0.83)."
+}

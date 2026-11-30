@@ -8,6 +8,59 @@ peor que ninguno, porque se aplica con confianza.
 
 ---
 
+## Antes de iterar el sonido, verificar que la musica este en fase con el real
+
+**Que paso.** Dieciocho versiones del calco de Keep My Letters (2026-11-28 a 11-30) se iteraron en timbre, efectos
+y mezcla con el bajo y los acordes 4 compases corridos: el loop se repetia desde el compas 0 del tema y la
+transcripcion arrancaba en el 164. El bajo tocaba debajo de acordes que no eran los suyos y el drop entraba a mitad
+de la progresion. Se encontro midiendo el croma por compas contra el real: -0.17 en fase, +0.80 corrido 4.
+
+**Por que.** Todas las varas que se usaban (espectro por octava, timbre por stem, balance por seccion) son ciegas
+a la altura: dos temas con las mismas notas corridas miden igual.
+
+**Como se aplica.** Antes de la primera vuelta de sonido, croma por compas de bajo y acordes contra el real, con
+corrimientos de -8 a +8 compases: si el maximo no esta en 0, la musica esta corrida. Y siempre que un material
+transcripto de un compas N se repita en un loop, el loop tiene que caer con N en su lugar.
+
+---
+
+## Varios temas del artista para rasgos discretos; uno solo copia sus excepciones
+
+**Que paso.** Calcando un solo tema (KML) se copio su cola de reverb de 0.23 s en el melodico. En cinco originales
+de Simon esa cola es 0.05 s en los cinco: KML era la excepcion. Con el kick (suena 40-63% del pulso) y los
+fantasmas de semicorchea de la percusion paso lo mismo.
+
+**Como se aplica.** No contradice "los promedios de un estilo no suenan a un tema": el promedio del espectro no
+sirve como objetivo. Lo que si sirve de varios temas son los rasgos DISCRETOS de produccion (cola de reverb, largo
+del kick, patron de fantasmas, cuanto bombea cada capa): si aparecen en todos, son del productor; si el tema que se
+calca no los tiene, el calco esta copiando una excepcion. `traducir.py` sobre el drop de cada uno los da.
+
+---
+
+## Live graba varias pistas a la vez si se arman al final
+
+**Que paso.** Para que los instrumentos los toque Ableton (2026-11-30) cada pista MIDI con su preset se graba por
+una pista de audio que la toma de entrada. Tres trampas: cargar un preset por el browser selecciona y auto-arma su
+pista MIDI y desarma las de grabacion; mandar 8000 notas de a una por OSC atraganta a Live; y Live escribe y
+renombra las tomas recien al deshacerlas, asi que una diferencia de conjuntos de archivos las pierde.
+
+**Como se aplica.** `scripts/live_instrumentos.py`: las pistas de grabacion se arman despues de cargar todo y se
+verifica el armado; las notas van de a 64 por mensaje esperando respuesta entre tandas; las tomas se buscan por
+nombre de pista y fecha despues de deshacer; una pista "Marca" con un rim en el pulso 0 da el inicio exacto; un
+Utility a -6 dB despues de cada instrumento evita que la toma llegue a 0 dBFS.
+
+---
+
+## Excluir por nombre en robocopy excluye sin distinguir mayusculas
+
+**Que paso.** El respaldo excluia las Vistas (hardlinks de la biblioteca) con `/XD Vistas`; robocopy tambien
+salteo `.claude/skills/vistas`, y la verificacion en Python (que si distingue) lo dio por faltante.
+
+**Como se aplica.** Lo que se excluye por ser de un lugar se excluye por RUTA completa; por nombre solo lo que se
+llama igual en todos lados (.venv, __pycache__), y comparado igual en la copia y en la verificacion.
+
+---
+
 ## Un sonido elegido solo se vuelve a medir en la mezcla, y en toda la banda donde vive
 
 **Que paso.** Para "usa los instrumentos de Simon" (2026-11-29) cada fuente se eligio por `barrido.py` contra los

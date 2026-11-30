@@ -11,7 +11,9 @@ un lugar donde la proxima sesion lo use. Corres todo con `./.venv/Scripts/python
 
 Leé antes de tocar nada: `docs/ESTUDIO.md` (el motor y el ciclo), el estado del
 registro (`python scripts/aprender.py estado`) y la ultima medida de la rama
-vigente (`postproduction/render/estudio/<receta>/<etiqueta>_medida.json`).
+vigente (`postproduction/render/estudio/<receta>/<etiqueta>_medida.json` para un drop
+contra `comparar_calco`; para el calco de un tema entero, la salida de `comparar_ref.py`:
+ver "El calco de un tema entero" abajo).
 
 ---
 
@@ -25,7 +27,7 @@ la respuesta.
 | nivel | instrumento | que dice | su trampa |
 |---|---|---|---|
 | 1 | `escuchar.py` sobre MIDI | defectos de arreglo que una persona nombra | no ve ausencias: un tema puede pasar todo y no decir nada (2026-09-08) |
-| 2 | `comparar_calco.py` | distancia a UN tema real, por dimension | acercarse en todo a uno es copiar a ese, no sonar al genero |
+| 2 | `comparar_calco.py` (un drop) / `comparar_ref.py` (un tema entero, por seccion y por stem) | distancia a UN tema real, por dimension | acercarse en todo a uno es copiar a ese, no sonar al genero |
 | 3 | hold-out (otra referencia) | si lo aprendido vale fuera del tema de donde salio | pocas referencias medidas: decilo |
 | 4 | `prueba_ciega.py` con el DJ | si se distingue del real | pocos pares: la suerte pesa, leer `p_adivinando` |
 
@@ -62,12 +64,19 @@ Reproducir un tema real con el motor y medir el residuo. Lo que se cierra, se
 entendio; lo que no cierra por mas ramas que se abran, es lo que todavia no se sabe
 hacer, y ESE es el proximo tema de estudio. El calco es un ejercicio: no se publica
 (la melodia y el arreglo son ajenos), y su receta lo dice.
+**Desde el 2026-11-29 se calca un tema ENTERO** (su mapa por stem compas a compas, su
+material, sus efectos, su balance por seccion), no los promedios de un estilo: vu4 entro al
+IQR de 24 temas de Simon en 15 de 18 rasgos y el DJ dijo "EMPEORO, no tan robotico". El
+rango del estilo sirve para no arreglar lo que esta bien, no como objetivo.
 
 ### 5. Barrido y busqueda — para elegir entre muchos, nunca a ojo
 3563 patches de Surge y cientos de samples: elegir a ojo es volver a las constantes
 escritas a mano. Se renderiza la misma frase con N candidatos y se rankea contra el
 stem real. El ganador del barrido es una HIPOTESIS para la mezcla entera, no una
-conclusion. **El error que evita:** el ganador de un barrido sobre 3 casos que era
+conclusion. Medido el 2026-11-29 (E049-E051): el clap que gano solo (0.39) empeoro la
+mezcla 0.62 -> 1.30, y el kick que gano en 30-400 Hz puso +8.7 dB en 125. El barrido
+compara FORMA en una banda: no ve nivel, ni lo que pasa afuera de la banda, ni lo que
+Demucs hace con la mezcla entera. La banda cubre el instrumento entero. **El error que evita:** el ganador de un barrido sobre 3 casos que era
 ruido (`APRENDIZAJES.md`, "Tres casos no son una muestra").
 
 ### 6. Validacion con referencias no usadas (hold-out) — antes de llamarlo regla
@@ -179,6 +188,28 @@ Las reglas son las mismas que para una rama musical:
 
 ---
 
+## El calco de un tema entero (desde 2026-11-29)
+
+El camino y sus comandos estan en `docs/AGENTES.md` -> "El calco de un tema entero"; la
+auditoria de ese dia, en "Que va a un agente y que no". Lo que te toca como metodo:
+
+- **Pre-registro tambien en las vueltas rapidas.** kml1-kml11 fueron once vueltas sin
+  registrar ("barrido, sin pre-registro"): de ahi no salio ninguna calibracion. Una vuelta
+  rapida se registra igual, aunque la prediccion sea una sola dimension.
+- **Fase 0 de la vara nueva.** `comparar_ref.py` no tiene controles todavia: el timbre de
+  una pista que no cambio se movio 0.64 entre tomas de Live (E049) y E048/E052 se cerraron
+  sin ruido. Antes de repartir: dos tomas de la base por el mismo camino y el ruido por
+  banda y por stem.
+- **La calibracion del orquestador ese dia**: 17 de 30 predicciones con umbral en a5-a8b,
+  18 de 25 en vu1-vu4, y **2 de 11 en la fase del barrido y la mezcla (E048-E052)**: lo que
+  peor se predijo fue el efecto de un sonido nuevo en una banda de la mezcla. Ahi el
+  primer paso es descomponer por capa, no corregir.
+- **El veredicto del DJ sobre el calco esta abierto (E047)**: que calcar un tema entero
+  suena menos robotico lo dicen las medidas (clones 33% -> 3%), no todavia su oido.
+- Lecciones del 11-29 en `docs/APRENDIZAJES.md` (las primeras ocho), cada una con 1-3
+  casos: van a las definiciones como "probar primero", no como regla, hasta sostenerse
+  en otra vuelta.
+
 ## La vuelta, completa
 
 ```
@@ -204,6 +235,8 @@ Las reglas son las mismas que para una rama musical:
 | gancho, lead, melodia ataques, frase | `musico` |
 | balance tonal, niveles entre grupos, ancho de la mezcla, master | `mezclador` |
 | capas que faltan, que es cada sonido de la referencia, familias de timbre | `productor` |
+| una banda que sobra y la suman varias capas (el 125 Hz del drop de kml17L) | `mezclador`, que descompone por capa ANTES de corregir y le pasa a cada especialista su parte |
+| la cadena de Live y las tomas (`live_efectos.py`) | el orquestador: Live tiene un solo dueño |
 | ¿se le puede mostrar al DJ? | `revisor` |
 
 `guitarra`, `digweed` y `hernan` no entran en un calco de progressive sin guitarra;

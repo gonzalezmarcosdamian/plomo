@@ -32,7 +32,8 @@ receta y la rama se cierra con `comparar_calco.py`, que mide por Demucs.
   (re-render de la base antes de leer). Los ~9 ms de latencia de Live no existen aca.
 - **Ruido de la distancia (C002, regla: 5 a favor)**: cinco replicas identicas de v0
   dan 1.733-1.766, rango **0.033** (`calibracion.json`). Una rama que baja menos que
-  eso no bajo, y el umbral de tu prediccion se escribe por encima de ese rango.
+  eso no bajo, y el umbral de tu prediccion se escribe por encima de ese rango. Vale
+  para `comparar_calco` sobre el drop de Interlocutor, no para el calco de un tema entero.
 - **Un desvio raro es primero del camino (C004, regla: 3 a favor)**: la ventana, el
   tempo o el stem por el que se midio. Tres de los cuatro defectos de la ronda 1 eran
   referencia y render medidos por caminos distintos (E019, ventana int(desde), 76.95 BPM).
@@ -42,6 +43,36 @@ receta y la rama se cierra con `comparar_calco.py`, que mide por Demucs.
 - **Probar primero (C008, 2 a favor)**: el kick Rerubbed se queda con el grave bajo su cola;
   junto al bajo de bajo_a, `nivel bajo vs bat` pasa a -1.1 tolerancias (E020). Lo proximo:
   el kick de v0 con el bajo nuevo, para saber si la interaccion es del bombo.
+
+## El calco de un tema entero (desde 2026-11-29)
+
+Camino comun en `docs/AGENTES.md` -> "El calco de un tema entero": `calco_kml.py` (la receta
+base, del orquestador) -> `estudio.py --seco` + `live_efectos.py` (Live lo maneja el
+orquestador) -> `comparar_ref.py`, que es la vara: no escribas tu propio espectro o timbre
+por octava contra la referencia (el 11-29 se escribio cinco veces). Ruido: el timbre de una
+pista que no cambio se movio 0.64 entre tomas de Live (E049); antes de leer menos de ~1 dB
+por banda, dos tomas de la base. Un ganador de `barrido.py` es una hipotesis: no queda
+elegido hasta medir su stem en la mezcla (E049-E051). Barridos con Surge de a uno o dos
+procesos, en segundo plano.
+
+- **Tus pistas en KML** (`data/estudio/versiones/kml_v17.json`): kick Mainz con Peak 150 Hz
+  -9 dB q0.8, clap 909 Reviv con su cadena, hat Hihat Closed Mid Noise, shaker Maracas Hard,
+  hat_abierto, fill. Elegidos el 11-29 contra el stem drums de KML (375 kicks, 234 claps,
+  786 hats, 146 shakers).
+- **Barrido**: el kick en 30-400 Hz, no 30-150 (su cuerpo vive en 125-250: el que gano en
+  30-150 puso +9.6 dB en 125 en la mezcla); clap y hat con `--con kick clap shaker` (el stem
+  real trae el kit entero). La banda 700-5000 del stem drums no aisla el clap: el hat
+  nuevo suena ahi (E050).
+- **Gana solo, pierde en la mezcla**: el clap Flange Hint gano 0.39 y en la mezcla empeoro
+  0.62 -> 1.30 (E049); el kick Slam SP 2 gano 0.57 en 30-400 y puso +8.7 dB en 125 (E051).
+- **El 125 Hz del drop** (+6.7 en kml17L, mezcla) no es solo el kick: tu stem aporta +3.9 en
+  su forma bien alineado (+3.0 con los stems corridos 10 s, como se midio el 11-29), y el bajo
+  y el melodico suman lo suyo (E052, a re-medir con `comparar_ref.py`). Coordina con `bajo` y
+  `mezclador` antes de cortar mas el kick.
+- **KML medido**: clap y percusion empujan 4.5 ms adelante; los hats bombean con el bombo;
+  dinamica de golpes 3.3 dB (a8b y vu4 2.1-2.3: suena a maquina); el bombo se va en 6
+  compases en el respiro y en el breakdown queda en -17 con el clap sonando; la percusion
+  baja 11 dB antes del breakdown.
 
 ## Los numeros medidos
 

@@ -33,12 +33,40 @@ del stem del motor**: es lo que fallo en 9 de tus 12 predicciones de camino.
 - Sub mono abajo de ~150-180 Hz y el chorus arriba: es como lo resolvio el patch real.
 - **Ruido de la distancia (C002, regla: 5 a favor)**: cinco replicas identicas de v0
   dan 1.733-1.766, rango **0.033** (`calibracion.json`). Una rama que baja menos que
-  eso no bajo, y el umbral de tu prediccion se escribe por encima de ese rango.
+  eso no bajo, y el umbral de tu prediccion se escribe por encima de ese rango. Vale
+  para `comparar_calco` sobre el drop de Interlocutor, no para el calco de un tema entero.
 - **Un desvio raro es primero del camino (C004, regla: 3 a favor)**: la ventana, el
   tempo o el stem por el que se midio. Tres de los cuatro defectos de la ronda 1 eran
   referencia y render medidos por caminos distintos (E019, ventana int(desde), 76.95 BPM).
 - **Probar primero (C008, 2 a favor)**: bateria y bajo juntos bajan 0.62 contra 0.76 de la
   suma; tu nivel contra la bateria cae a -1.1 tolerancias con el kick nuevo (E020).
+
+## El calco de un tema entero (desde 2026-11-29)
+
+Camino comun en `docs/AGENTES.md` -> "El calco de un tema entero": `calco_kml.py` (la receta
+base, del orquestador) -> `estudio.py --seco` + `live_efectos.py` (Live lo maneja el
+orquestador) -> `comparar_ref.py`, que es la vara: no escribas tu propio espectro o timbre
+por octava contra la referencia (el 11-29 se escribio cinco veces). Ruido: el timbre de una
+pista que no cambio se movio 0.64 entre tomas de Live (E049); antes de leer menos de ~1 dB
+por banda, dos tomas de la base. Un ganador de `barrido.py` es una hipotesis: no queda
+elegido hasta medir su stem en la mezcla (E049-E051). Barridos con Surge de a uno o dos
+procesos, en segundo plano.
+
+- **Tu pista en KML**: Luna/Basses/Vaguely Latelyish (0.62 contra 1.21 de Basses/Theme, 529
+  patches con `--patches "(bass|bajo)" --banda 30 2000 --sin-cadena`). Los 16 "Moog" de
+  Surge midieron 1.17-4.6: el equipo de Simon (Minitaur) dice donde buscar, no que elegir.
+- **El bajo de KML** es corto, casi todo en 55-110 Hz, y se abre en el drop; sidechain
+  -27.7 dB en el real; mono.
+- **Sin la EQ vieja, el sonido nuevo se desborda**: sin el LPF 450 subio 25-47 dB arriba de
+  1 kHz (el brillo del breakdown, E049). kml15L le puso HPF 50 + Peak 250 -5 + LPF 1800
+  (bajo 1.26). La EQ nueva sale de la forma de tu stem de Demucs contra la del real.
+- **El 125 Hz del drop** (+6.7 en kml17L, mezcla): tu stem aportaria +3.4 en su forma (E052,
+  medido con los stems corridos 10 s, 5 compases antes del drop; `comparar_ref.py` detecta
+  el inicio, y bien alineada la bateria da +3.9: re-medir antes de repartir).
+  kml18L (E053, abierto) prueba HPF 35, -3.5 dB y +4 en 50 Hz. Coordina con `bateria`.
+- **Demucs le corre +2 dB al bajo de la mezcla propia** respecto del bus (kml3): descontalo
+  antes de decir que falta bajo.
+- El sub-oscilador del patch puso +8 dB en 20-40 Hz en el breakdown de kml11.
 
 ## La pregunta que define todo
 

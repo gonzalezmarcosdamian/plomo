@@ -9,6 +9,56 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-11-30 — disco externo y respaldo, el repo con agentes, y el calco con la armonia en fase e instrumentos de Ableton
+
+**El disco.** El DJ enchufo un Toshiba MG03ACA300 de 3 TB por USB (D:, NTFS, 2.2 TB libres; sin errores en el log
+de Windows; el SMART no se lee sin administrador) con respaldos viejos de 2021-2023. Pidio "hace segun la
+recomendacion de expertos": regla 3-2-1. `scripts/respaldo_externo.py` COPIA (no mueve), nunca borra en el destino,
+deja afuera lo regenerable y los secretos, y verifica leyendo de vuelta con hash; deja un manifiesto por fuente en
+`D:\Respaldo PC`. Primera corrida: biblioteca 25 532 archivos (59.3 GB), Rekordbox 33 245 (4.8 GB), Musica 1389
+(33.0 GB), plomo 32 594 (120.6 GB), Ableton, Escritorio, Imagenes y Videos: 0 faltantes y 0 distintos salvo
+`.claude/skills/vistas`, que se salteaba porque las Vistas se excluian por NOMBRE y robocopy no distingue
+mayusculas (ahora por ruta; copiada y verificada a mano). Tambien se subieron a GitHub 32 commits que estaban solo
+en la PC (el repo es publico: se revisaron los 340 archivos buscando secretos antes).
+
+**El repo con agentes (ronda r3, `data/aprendizaje/rondas/r3_repo.md`).** El `arquitecto` midio el 11-29: 17.9 M
+tokens equivalentes en una sesion sola (lo mismo que la ronda 1 entera), 42 scripts en el scratchpad, la vara nueva
+sin fase 0, y las siete definiciones de produccion viejas; las actualizo (productor, mezclador, aprendizaje,
+bateria, bajo, armonia, musico) y `docs/AGENTES.md` (E056, E057). El `tecnico` hizo `scripts/comparar_ref.py`
+(mezcla por octava, timbre y forma por stem contra una referencia, detectando donde empiezan los stems) y el
+timeout por candidato de `barrido.py` en un proceso hijo (E054, E055). Encontro que los numeros de timbre y forma
+de kml14-kml18 se midieron con los stems corridos 10 s (traducir corta con margen): kml17L da 10.24, no 9.77.
+
+**El calco.** El DJ sobre kml17L: "sigue siendo choto escucha mas temas de simon e itera el nuestro", y despues
+"cambia enfoque con los instrumentos por que suena mal".
+- **E053 (kml18, refutada):** tres capas en el 125 Hz del drop; bajo de 6.7 a 5.4 y aparecio sub en 20 Hz.
+- **E058 (kml19, confirmada): la armonia estaba 4 compases corrida desde kml1.** El loop de 32 compases se teselaba
+  desde el compas 0 del tema (una vuelta empieza en el 160) y la transcripcion arranca en el 164. Croma por compas
+  contra KML: bajo -0.17 en fase y +0.80 corrido 4; acordes 0.49 y 0.71. `calco_kml.py fase_real` rota el loop:
+  bajo 0.81, acordes 0.69; el drop de kml19L queda con 2 bandas a mas de 2 dB, el mejor de la serie.
+- **Cinco originales de Simon** (Grey Area, Lake Of Fire, Prodiga, Diafana, Stamina) con `traducir.py`: la cola
+  del melodico es 0.05 s en los cinco (KML 0.23 era la excepcion), el kick suena 40-63% del pulso (el nuestro 72%),
+  la percusion lleva fantasmas de semicorchea en la segunda mitad del compas y el melodico bombea 5-9 dB. De ahi
+  `cadena_v4` (melodico casi seco) y los rasgos que quedan pendientes en
+  `data/estudio/calcos/keep_my_letters/pendiente_rasgos_simon_originales.json`.
+- **Instrumentos de Ableton (`scripts/live_instrumentos.py`):** una pista MIDI por instrumento con un preset de
+  Live, cada una grabada por una pista de audio que la toma de entrada ("Post FX"), todas en UNA pasada; el estudio
+  las toma como fuente "audio" y les pone la forma. Barrido en Live contra los stems de KML: bajo Saw Filter Bass
+  (sierra con filtro, como un Moog), pad Slow Pad (1.06, el mejor de 12), bateria AG Techno Kit.
+  - kml20L (E059): el medidor empeora (15.57): kick de AG ruidoso, bajo sin sub por el HPF de 50, breakdown con
+    correlacion 0.35 (Slow Pad + Utility 140%).
+  - kml21L (E060, mixta): kick del estudio, HPF del bajo en 30, Utility 100%: kick 0.70 y melodico 0.84 (los
+    mejores de la serie), 40 Hz del drop de -4.6 a -0.8, breakdown 0.60.
+  - kml22L (E061): la voz de KML (Demucs) en vez de frases de la Core Library, solo para juzgar los instrumentos
+    (ejercicio, no se publica), y el melodico al 75%. Timbre total 12.14 -> 6.50 (voz 6.16 -> 0.62, melodico 0.61), breakdown con correlacion 0.92. La voz quedo fuerte porque el bus de voces conservaba el +4 dB en 2 kHz de las frases viejas. kml23L (E062): sin esa EQ y la voz -4 dB, el drop queda con 3 bandas a mas de 2 dB y el 125 Hz en +1.9 (de +6.7 en kml17L), el mejor drop de la serie; timbre total 6.72; el breakdown sigue +2.1 LU arriba del real. kml23L es la version para escuchar; kml19L (armonia en fase con los instrumentos viejos) queda para comparar.
+
+**Errores de la vuelta.** Medir los stems corridos 10 s cinco vueltas. Iterar mezcla dieciocho versiones con la
+armonia corrida medio ciclo, sin haber mirado nunca el croma contra el real. En Live: cargar un preset auto-arma su
+pista y desarma las de grabacion (se arman al final), 8000 notas de a una atragantan a Live (van de a 64), y Live
+renombra las tomas al deshacerlas (se buscan por nombre y fecha). El PC se reinicio a la manana y Live quedo cerrado.
+
+---
+
 ## 2026-11-29 — "fijate un tema de simon y usa esos instrumentos": cada fuente elegida contra Keep My Letters (kml17L)
 
 **Que usa Simon.** La unica entrevista que hay (Electronic Groove, en su estudio de Buenos Aires): Moog Minitaur,

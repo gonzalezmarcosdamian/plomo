@@ -80,7 +80,9 @@ cientifico) y `prueba_ciega.py` (el oido del DJ)— que usa el agente `aprendiza
 Y tres medidores comunes, con test, que salieron de lo que cinco agentes midieron
 cada uno por su lado en la ronda 1: `inventario.py` (que hay por stem, banda, paso y
 compas), `medir_capa.py` (una capa con `--solo` contra el stem real, sin Demucs) y
-`fuga_demucs.py` (a que stem manda Demucs cada bus).
+`fuga_demucs.py` (a que stem manda Demucs cada bus). Eso es para un drop de 16 compases
+contra `comparar_calco.py`; para calcar un tema ENTERO el camino es otro: ver "El calco de
+un tema entero" mas abajo.
 
 Viven en `.claude/skills/<nombre>/SKILL.md`.
 
@@ -110,6 +112,93 @@ con otra ventana). Desde la ronda 2:
   `separar.py`, la receta base) tienen un solo dueño, el orquestador: un agente que
   encuentra un defecto lo reporta y no lo arregla.
 - Una iteracion de arquitectura por ronda; lo demas, declarado como confundido.
+- **El costo se mide en contexto leido, no en "tokens" de la notificacion.** Los tokens que
+  da el cierre de un agente son el contexto de su ULTIMO turno: el productor de la ronda 1
+  reporto 267k y leyo 10.3 M a lo largo de 65 turnos. Desde la r3, cada entrada de
+  `data/agentes/corridas.json` lleva `costo_medido` sacado del transcript: contexto leido,
+  salida y **equivalentes** (lectura de cache x0.1, escritura de cache x1.25, entrada x1,
+  salida x5; la unidad es un token de entrada). La ronda 1 entera fueron ~17.5 M eq, no 1.47 M.
+
+**Estado (2026-11-30):** la ronda 2 en fases lanzo 1 de los 4 especialistas planeados (el
+`mezclador`); desde ahi los experimentos E032-E053 los hizo el orquestador solo. El workflow
+v2 nunca corrio entero: E015-E017 siguen abiertos y no se pueden cerrar como estan escritos.
+
+---
+
+## El calco de un tema entero (desde 2026-11-29)
+
+El camino vigente para "que suene a X" (`docs/APRENDIZAJES.md`: "Los promedios de un estilo
+no suenan a un tema"). Se eligio despues del "EMPEORO" del DJ sobre vu4; el veredicto del DJ
+sobre el calco mismo sigue abierto (E047). Referencia en uso: Keep My Letters (Tantum,
+Hyunji-A - Simon Vuarambon Remix), 122 BPM, grilla desde 0.32 s, stems en
+`postproduction/stems/htdemucs/Tantum__Hyunji-A_-_Keep_My_Letters__Simo_0_446_1792419586_s0`.
+
+| paso | comando | dueño | sale |
+|---|---|---|---|
+| 1 mapa del real | `separar.py` del tema entero; `mapa_stems.py <stems> 122 0.32 --json <salida>` | `productor` | `data/estudio/calcos/<tema>/mapa.json`: que suena en cada compas, por stem y banda |
+| 2 calco | `calco_kml.py N <ajustes_kmlN.json>` -> `arreglo.py` -> `estudio.py` | orquestador (receta base) | la forma con la curva de cada stem, el material de `copiar_tema.py`, los efectos medidos con `traducir.py` |
+| 3 color en Live | `estudio.py <r> --seco`; `live_efectos.py <stems secos> data/estudio/live/cadena_vN.json --receta <r> --salida <dir> --etiqueta <x>L` | orquestador: **Live tiene un solo dueño** | toma por Resampling en tiempo real (7.5 min por tema), alineada, con el master del estudio |
+| 4 fuentes | `barrido.py <receta de 8 compases del drop> --pista <p> --patches/--valores-de ... --sin-cadena [--con ...]` | lo propone el especialista de la capa; corre en segundo plano | un ranking contra el stem de Demucs del real: una HIPOTESIS para la mezcla |
+| 5 vara | `comparar_ref.py <wav> --stems <Demucs propio> --json <salida> [--base <json anterior>]` (mezcla por octava, LUFS y ancho por seccion; timbre y forma por stem; detecta el inicio de los stems), `robotico.py`, `comparar_mapas.py` | la leen todos; no se cambia a mitad de ronda | el desvio por seccion y por capa |
+
+Lo que costo aprender el 11-29, para no pagarlo de nuevo:
+
+- **Fase 0 tambien para esta vara.** La toma de Live no es determinista y el timbre de una
+  pista que no cambio (la voz) se movio 0.64 entre tomas (E049). Ninguna vuelta del 11-29
+  corrio replicas (E048 y E052 se cerraron sin ruido). Antes de leer menos de ~1 dB en una
+  banda o 0.6 de timbre: dos tomas de la base por el mismo camino.
+- **Una banda que sobra se descompone por capa ANTES del primer arreglo.** El +6.7 dB en
+  125 Hz del drop se persiguio tres vueltas en el kick (E050-E052) y eran tres capas (bajo
+  +3.4, bateria +3.0, melodico +5 en su forma); kml13L, antes del barrido, ya tenia +5.6.
+  Y los numeros por stem de ese dia (timbre y forma) se midieron con los stems corridos
+  10 s, 5 compases antes del drop: `separar.py` arranca la carpeta 10 s antes de su `desde`.
+  Bien alineado, el timbre total de kml17L da 10.24 (no 9.77) y la forma de la bateria en
+  125 Hz +3.9 (no +3.0). Es el cuarto defecto de la familia C004 (referencia y render por
+  caminos distintos); `comparar_ref.py` ahora detecta el inicio y corta si no coincide.
+  El medidor por pista (`solo_pistas.py`, render `--solo` normalizado a la mezcla) existia
+  desde las 12:27 y no se uso en esa fase.
+- **Un sonido elegido solo se vuelve a medir en la mezcla**, en toda la banda donde vive
+  (E049-E051: el clap ganador 0.39 empeoro la mezcla 0.62 -> 1.30).
+- **`robotico.py` y `comparar_mapas.py` en cada vuelta**: el 11-29 dejaron de correrse a las
+  14:48, y las cuatro vueltas siguientes se leyeron solo por espectro y timbre.
+- **Barridos**: de a uno o dos procesos con Surge (cuatro llevaron el pagefile a 22.8 GB y
+  llenaron el disco); los de samples (kick, clap, hat, shaker) no cargan Surge. En segundo
+  plano, con la notificacion de fin: nada de `until`/`sleep` para esperar.
+
+### Que va a un agente y que no (auditoria del 2026-11-29)
+
+El 11-29 (de las 21:36 del 28 a las 19:00 del 29) el orquestador trabajo solo: 463 turnos,
+482 llamadas, ~5.2 h activas, 19 experimentos registrados (E034-E052) y 11 vueltas sin
+registrar (kml1-kml11). Leyo 136 M de contexto y escribio 598k: **~17.9 M eq, lo mismo que
+la ronda 1 entera** (cinco especialistas, aprendizaje y arquitecto, ~17.5 M eq). Por fase,
+del transcript de la sesion:
+
+| fase | experimentos | llamadas | min activos | M eq | contexto por turno | ¿agente? |
+|---|---|---|---|---|---|---|
+| a5 -> a8b | E034-E042 | 119 | 56 | 4.0 | 234k | no: cada vuelta salia de la medida anterior |
+| vu1 -> vu4 | E043-E046 | 83 | 40 | 2.9 | 238k | no |
+| kml1 -> kml11 | sin registrar; E047 | 70 | 46 | 3.6 | 400k | no, pero pre-registrado y en contexto nuevo |
+| Live kml11L -> 13L | E048 | 52 | 51 | 3.1 | **536k** | no (Live tiene un dueño), en contexto nuevo |
+| barridos + kml14L -> 17L | E049-E052 (2 de 11 predicciones) | 158 | 120 | 4.3 | 237k | barridos: fuera del contexto; el 125 Hz: `mezclador` con descomposicion por capa |
+
+1. **Queda en el orquestador** la vuelta en serie de causa raiz, donde cada hipotesis sale de
+   la medida anterior o del oido del DJ, y todo lo que pase por Live. Una vuelta suya costo
+   0.4-1.1 M eq; un especialista de la ronda 1, ~3 M eq por tres ramas.
+2. **Va afuera lo mecanico y largo**: los barridos de cientos de candidatos, con
+   `run_in_background` y la notificacion de fin. Si hay que filtrar o elegir, un agente con
+   modelo chico. El 11-29 hubo 43 sondeos (3.1 por trabajo largo) que releyeron 12.5 M de
+   contexto, el 7% del dia (E057).
+3. **Va a un especialista** el diagnostico con varias capas en juego (una banda que suman
+   bajo, bateria y melodico), con la descomposicion por capa como primer paso. Con la
+   definicion vieja no convenia delegarlo: un agente con definicion vieja es peor que
+   ninguno. Las siete definiciones de produccion se pusieron al dia en la r3 (E056).
+4. **Contexto nuevo cuando cambia la referencia o el metodo** (el 11-29 cambio cuatro
+   veces: Interlocutor, el IQR de Simon, KML, Live, el barrido): un traspaso escrito y una
+   sesion o un agente nuevos. A 536k por turno cada llamada cuesta ~60k eq; a 237k, ~27k.
+5. **Lo que se mide dos veces va a `scripts/` el mismo dia.** El espectro por octava contra
+   el real se escribio cinco veces en el scratchpad (`espectro_drop`, `stems_bandas`,
+   `bandas_stems`, `forma_stem`, `vs_kml`); `stems_bandas.py` (12:22) y `bandas_stems.py`
+   (18:00) son el mismo medidor reescrito en la misma sesion. Ahora es `comparar_ref.py`.
 
 ---
 
@@ -226,9 +315,13 @@ lineas, no valia sumar `mido` al proyecto por eso.
 
 ### El DAW
 
-Ableton Live 12 Trial esta en `C:\ProgramData\Ableton\Live 12 Trial\`. Hoy el
-agente no lo controla: entrega `.mid` que se arrastran a Live. Los otros dos
-caminos, si alguna vez se decide dar el paso:
+Ableton Live 12 Trial esta en `C:\ProgramData\Ableton\Live 12 Trial\`.
+**Actualizado 2026-11-30:** el puente OSC ya existe (`src/plomo/live.py` + el
+Remote Script de `remote_scripts/abletonosc`, con handlers propios como
+`/live/clip_slot/create_audio_clip`), y desde el 2026-11-29 Live pone el color del
+calco: `scripts/live_efectos.py` (ver "El calco de un tema entero"). Lo que el
+puente no hace: automatizacion, returns ni master. Lo que sigue abajo es la
+evaluacion original de los dos caminos:
 
 - **MCP** — `ahujasid/ableton-mcp`, un Remote Script que abre un socket dentro de
   Live. Se copia en

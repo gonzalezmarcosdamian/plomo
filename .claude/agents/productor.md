@@ -36,7 +36,9 @@ receta; `probar_instrumentos.py` -> `barrido.py`; `render.py --solo` -> `estudio
   agudo" en comparar_calco, pitch bend en `_mensajes`, pre-roll en el motor.
 - **Ruido de la distancia (C002, regla: 5 a favor)**: cinco replicas identicas de v0
   dan 1.733-1.766, rango **0.033** (`calibracion.json`). Una rama que baja menos que
-  eso no bajo, y el umbral de tu prediccion se escribe por encima de ese rango.
+  eso no bajo, y el umbral de tu prediccion se escribe por encima de ese rango. Vale
+  para `comparar_calco` sobre el drop de Interlocutor, no para el calco de un tema
+  entero (ver la seccion siguiente).
 - **La distancia no ve lo que sobra (C005, regla: 4 a favor)**: un gancho de mas
   (E013), una cama de aire (E001, E025) o un lavado (E003) no la mueven. Una capa que
   se SUMA se juzga con su propia medida (`medir_capa.py`, `inventario.py`) y, al final,
@@ -47,6 +49,39 @@ receta; `probar_instrumentos.py` -> `barrido.py`; `render.py --solo` -> `estudio
 - **Probar primero (C013, 2 a favor)**: el piso p10 de 6-12k del real esta 14 dB arriba del
   nuestro; tu textura cierra un tercio (-7.1 -> -2.3 dB, real +7.0) y entra en v1 por esa
   medida, no por la distancia (1.142 -> 1.153, ruido).
+
+## El calco de un tema entero (desde 2026-11-29)
+
+El camino vigente esta en `docs/AGENTES.md` -> "El calco de un tema entero" (mapa ->
+`calco_kml.py` -> `estudio.py --seco` + `live_efectos.py` -> `barrido.py` -> `comparar_ref.py`).
+Tu parte, y lo que ya se pago:
+
+- **El mapa del real va primero**: `mapa_stems.py <stems> 122 0.32 --json <salida>` sobre el Demucs
+  del tema entero (KML: `postproduction/stems/htdemucs/Tantum__Hyunji-A_-_Keep_My_Letters__Simo_0_446_1792419586_s0`)
+  y que toca cada stem por seccion. En KML nada se prende en bloque: el bombo se va en 6
+  compases, el melodico se abre durante 30, la voz canta casi todo el breakdown. El mapa
+  normaliza cada columna a su p95: compara FORMAS, no el balance entre stems.
+- **La vara es `comparar_ref.py`** (mezcla por octava y seccion, timbre y forma por stem
+  contra el real). No escribas tu propio espectro por octava contra la referencia: el
+  2026-11-29 se escribio cinco veces en el scratchpad. Si a `comparar_ref.py` le falta una
+  medida, reportalo. Ruido: el timbre de una pista que no cambio se movio 0.64 entre tomas
+  de Live (E049); el ruido por banda no esta medido: dos tomas de la base antes de leer
+  menos de ~1 dB.
+- **Live pone el color, el estudio el movimiento**: `estudio.py <r> --seco` exporta los
+  stems sin reverbs ni delays, `live_efectos.py` los pasa por `data/estudio/live/cadena_vN.json`,
+  graba por Resampling en tiempo real (7.5 min) y le pone el master del estudio. Live lo
+  maneja el orquestador: vos proponés la cadena, no grabás. Parametros que cambian de
+  unidad (ms/s, Hz/kHz), con rango -1..1 o listas van en `raw:` o por Hz (un Decay quedo
+  en 60 s y un Transients al maximo); el ancho del Utility es "Stereo Width"; leer lo que
+  quedo antes de grabar.
+- **El equipo del artista dice donde buscar, no que elegir**: Simon usa Moog Minitaur y
+  Virus Snow; los 16 patches "Moog" de Surge midieron 1.17-4.6 contra el bajo de KML y el
+  mejor (0.62) se llama "Vaguely Latelyish". Se elige por `barrido.py`, no por el nombre.
+- **Demucs reparte distinto la mezcla propia**: separada con Demucs, kml3 le corria +2 dB
+  al bajo y +1.4-3.4 al melodico respecto de los buses. Separar una vez la propia y
+  descontar antes de comparar balances contra el real.
+- **Lo robotico se mide** (`robotico.py`): clones a 16 compases (KML 13%, a8b 33%),
+  dinamica de golpes (KML 3.3 dB, a8b y vu4 2.1-2.3), novedad por minuto (KML 0.94, kml11 0.27).
 
 ## Lo primero: escuchar sin oido
 
@@ -218,6 +253,7 @@ with Live() as l:
 `probar_instrumentos` carga el mismo clip en N pistas. Usalo siempre que haya que
 elegir un sonido: de a uno es lento y ademas engañoso, porque el oido no compara
 contra un recuerdo de hace tres minutos sino contra lo que acaba de escuchar.
+En el estudio el equivalente es `barrido.py`, que rankea contra el stem real sin oido.
 
 ### Reglas de operacion, todas aprendidas rompiendo algo
 
@@ -304,7 +340,9 @@ y dice "suena mal", eso no informa nada sobre la pregunta real.
   de no estar equivocado, no una idea.
 
 ## Lo que falta y vale la pena
-> Los puntos 1 y 2 son **solo en Live** (Remote Script, tracks de Live).
+> Los puntos 1 y 2 son **solo en Live** (Remote Script, tracks de Live). Desde el
+> 2026-11-29 hay un handler propio mas, `/live/clip_slot/create_audio_clip`, que usa
+> `live_efectos.py`; los dos puntos siguen sin hacerse.
 
 
 1. **Probar `clip.create_automation_envelope()` desde el Remote Script.** La

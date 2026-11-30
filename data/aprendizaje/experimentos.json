@@ -2621,5 +2621,414 @@
    "fuente": "vs_kml y forma_stem sobre kml15L.wav y kml17L.wav. La forma del stem de bateria en 125 Hz bajo de +4.1 a +3.0 contra KML, pero el 125 del drop lo suman tres capas: bajo +3.4, bateria +3.0 y other +5 en su forma. En kml13L ya era +5.6. Timbre total contra KML 9.77, el mejor de la serie (kml13L 12.35)"
   },
   "cerrado": "2026-11-29"
+ },
+ {
+  "id": "E053",
+  "fecha": "2026-11-30",
+  "hora": "2026-11-30T10:55:47",
+  "agente": "orquestador",
+  "objeto": "musica",
+  "sobre": "arreglo_kml12",
+  "receta": "arreglo_kml12",
+  "base": "kml17L",
+  "rama": "kml18L",
+  "metodo": "causa-raiz",
+  "hipotesis": "El drop de kml17L esta +6.7 dB en 125-250 Hz contra KML. Por stem de Demucs, en dB contra la mezcla en 1-2 kHz: el bajo tiene -2.7 en 40-63 y +3/+4 en 63-500 (el HPF de 50 Hz a 24 dB se come el sub donde KML tiene su pico), las voces +7.9 en 125-250 y lo melodico +7.4. Corrigiendo cada capa (bajo: HPF 35, -3.5 dB y +4 dB en 50 Hz; voces: HPF 250; melodico: HPF del bus 150->220) el drop vuelve a menos de +3.5 en 125 sin perder sub",
+  "cambio": "bajo_hpf [35,90], ganancia_fuente bajo -9.1, cadena bajo + Peak 50 Hz +4 q1.2; voces_hpf 250; melodico_hpf 220",
+  "prediccion": [
+   {
+    "dimension": "drop 125 vs KML",
+    "direccion": "-",
+    "umbral": 3.2
+   },
+   {
+    "dimension": "drop 63 vs KML",
+    "direccion": "-",
+    "umbral": 1.5
+   },
+   {
+    "dimension": "drop 40 vs KML",
+    "direccion": "~"
+   },
+   {
+    "dimension": "bandas >2dB en las tres secciones",
+    "direccion": "-",
+    "umbral": 2.0
+   }
+  ],
+  "refuta_si": "el drop sigue mas de +4 dB en 125 Hz, o el 40 Hz baja mas de 2 dB",
+  "estado": "refutada",
+  "sin_ruido": true,
+  "resultado": {
+   "predicciones": [
+    "drop 125 vs KML: 6.7 -> 5.4 (falla)",
+    "drop 63 vs KML: 3.3 -> 4.5 (falla)",
+    "drop 40 vs KML: 0.5 -> 1.5 (se movio; ruido 0)",
+    "bandas >2dB en las tres secciones: 20 -> 17 (falla)"
+   ],
+   "distancia": null,
+   "laterales": [],
+   "fuente": "vs_kml (mezcla entera, offsets correctos) sobre kml17L.wav y kml18L.wav. Las premisas por stem (voces +7.9, melodico +7.4) se midieron con los stems de Demucs corridos 10 s (traducir corta con margen; lo encontro el arquitecto): no son confiables. Efecto lateral: drop 20 Hz de +2.0 a +7.2 (el HPF del bajo a 35 deja pasar el sub de Do1)"
+  },
+  "cerrado": "2026-11-30"
+ },
+ {
+  "id": "E054",
+  "fecha": "2026-11-30",
+  "hora": "2026-11-30T11:00:49",
+  "agente": "tecnico",
+  "objeto": "codigo",
+  "sobre": "comparar_ref.py",
+  "receta": null,
+  "base": "scratch_2026-11-29",
+  "rama": "comparar_ref",
+  "metodo": "control",
+  "hipotesis": "Un comparar_ref.py generico (referencia, corrimiento, bpm y ventanas por argumento o JSON; mezcla, timbre y forma apagables) con el mismo codigo de medicion que vs_kml, timbre_vs_kml y forma_stem reproduce sus numeros sobre kml17L con las mismas entradas (stems desde 322.35), y su chequeo del inicio de los stems (suma de stems contra la mezcla) encuentra 312.35, el inicio real del recorte de Demucs",
+  "cambio": "scripts/comparar_ref.py nuevo + tests/test_comparar_ref.py",
+  "prediccion": [
+   {
+    "dimension": "drop 125 vs KML",
+    "direccion": "~"
+   },
+   {
+    "dimension": "timbre total vs KML",
+    "direccion": "~"
+   },
+   {
+    "dimension": "forma drums 125 vs KML",
+    "direccion": "~"
+   },
+   {
+    "dimension": "inicio stems kml17L",
+    "direccion": "~"
+   }
+  ],
+  "refuta_si": "alguno de los tres numeros difiere en mas de 0.05 del script viejo con las mismas entradas, o el chequeo del inicio da otro valor que 312.35 (+-0.01)",
+  "estado": "confirmada",
+  "resultado": {
+   "predicciones": [
+    "drop 125 vs KML: 6.7 -> 6.75 (nulo, como se predijo; ruido 0.05)",
+    "timbre total vs KML: 9.77 -> 9.77 (nulo, como se predijo; ruido 0.05)",
+    "forma drums 125 vs KML: 3 -> 2.99 (nulo, como se predijo; ruido 0.05)",
+    "inicio stems kml17L: 312 -> 312 (nulo, como se predijo; ruido 0.01)"
+   ],
+   "distancia": null,
+   "laterales": [],
+   "fuente": "vs_kml/timbre_vs_kml/forma_stem (salida impresa, .1f/.2f) contra comparar_ref.py --stems-desde 322.35 --forzar-desde sobre kml17L.wav y kml17L_322_35_*; el inicio base sale de correlacionar el recorte postproduction/stems/kml17L_322_35_*.wav contra kml17L.wav. Hallazgo: los numeros viejos usaban 322.35 (desde de traducir) y la carpeta empieza en 312.35 (margen de 10 s): alineado da timbre 10.24 (bass 1.41, kick 0.88, hat 1.00) y forma drums 125 +3.9; kml13L tambien corrido (empieza en 312.60): 12.35 -> 12.38. 9 tests en verde (tests/test_comparar_ref.py)"
+  },
+  "cerrado": "2026-11-30"
+ },
+ {
+  "id": "E055",
+  "fecha": "2026-11-30",
+  "hora": "2026-11-30T11:00:57",
+  "agente": "tecnico",
+  "objeto": "codigo",
+  "sobre": "barrido.py timeout",
+  "receta": null,
+  "base": "barrido_sin_timeout",
+  "rama": "barrido_trabajador",
+  "metodo": "hipotetico-deductivo",
+  "hipotesis": "Cargar Surge XT en un proceso nuevo cuesta 10 s o mas (vst.py dice ~20), asi que un proceso hijo por candidato es inviable con cientos de candidatos; un trabajador hijo PERSISTENTE (Surge cargado una vez, se mata y se relanza solo si un candidato pasa el timeout) agrega menos de 0.5 s por candidato y corta un colgado en el timeout",
+  "cambio": "barrido.py: render en un proceso hijo persistente con --timeout, --saltar y lista COLGADOS fija; tests en tests/test_barrido.py",
+  "prediccion": [
+   {
+    "dimension": "segundos de un proceso nuevo con Surge",
+    "direccion": "+",
+    "umbral": 10.0
+   },
+   {
+    "dimension": "segundos extra por candidato con trabajador",
+    "direccion": "~"
+   },
+   {
+    "dimension": "colgado cortado por el timeout",
+    "direccion": "+",
+    "umbral": 1.0
+   }
+  ],
+  "refuta_si": "Surge carga en menos de 10 s en un proceso nuevo (entonces alcanza un proceso por candidato), o el trabajador agrega mas de 0.5 s por candidato, o un candidato colgado (simulado) no se corta en el timeout",
+  "estado": "confirmada",
+  "resultado": {
+   "predicciones": [
+    "segundos de un proceso nuevo con Surge: 1.24 -> 31.9 (acierta)",
+    "segundos extra por candidato con trabajador: 0 -> 0.0025 (nulo, como se predijo; ruido 0.5)",
+    "colgado cortado por el timeout: 0 -> 1 (acierta)"
+   ],
+   "distancia": null,
+   "laterales": [],
+   "fuente": "Medido 2026-11-30 en procesos nuevos: vst.cargar('Surge XT') 14.9 y 15.2 s; primer patch (Luna/Basses/Vaguely Latelyish) 16.7 s; los siguientes 1.24 y 0.17 s (base = un candidato con Surge ya cargado). Trabajador: 20 idas y vueltas con calco_interlocutor.json y 400k muestras, 3.1 ms contra 0.6 ms directo. tests/test_barrido.py::test_un_candidato_colgado_se_corta_en_el_timeout_y_el_siguiente_anda corta un sleep(600) en el timeout de 2 s y el hijo nuevo anda (5 tests en verde)"
+  },
+  "cerrado": "2026-11-30"
+ },
+ {
+  "id": "E056",
+  "fecha": "2026-11-30",
+  "hora": "2026-11-30T11:02:47",
+  "agente": "arquitecto",
+  "objeto": "agente",
+  "sobre": "definiciones de produccion: el calco de un tema entero",
+  "receta": null,
+  "base": "definiciones 2026-11-28",
+  "rama": "definiciones r3",
+  "metodo": "hipotetico-deductivo",
+  "hipotesis": "Las 7 definiciones de produccion (productor, mezclador, aprendizaje, bateria, bajo, armonia, musico) no conocen el camino del 2026-11-29 (calco_kml, estudio --seco + live_efectos, barrido con --patches/--sin-cadena/--con, comparar_ref) y miden con la vara del drop de Interlocutor (comparar_calco, ruido 0.033 de calibracion.json). Ese dia el mismo medidor (espectro por octava contra el real normalizado a 1-2 kHz) se escribio 5 veces en el scratchpad (espectro_drop, stems_bandas, bandas_stems, forma_stem, vs_kml), dos de ellas en la misma sesion con 4.5 h de diferencia. Con las definiciones al dia y la herramienta nombrada, el primer agente de produccion que trabaje sobre el calco de KML no reescribe ese medidor y llega rapido a su primera medida. Efecto medido de la misma clase: ninguno (P8, la seccion 'En el estudio' de i1, nunca se probo: E016 sigue abierto porque la ronda 2 lanzo 1 de 4 especialistas); por C006 los umbrales van holgados.",
+  "cambio": "seccion 'El calco de un tema entero' en las 7 definiciones + seccion comun en docs/AGENTES.md + plantilla_brief con la vara del tema entero",
+  "prediccion": [
+   {
+    "dimension": "medidores duplicados en el scratch del agente",
+    "direccion": "-",
+    "umbral": 0.0
+   },
+   {
+    "dimension": "minutos hasta la primera medida contra KML",
+    "direccion": "-",
+    "umbral": 10.0
+   }
+  ],
+  "refuta_si": "el primer agente de produccion lanzado sobre el calco de KML escribe en su scratch un medidor de espectro o timbre por octava contra la referencia, o mide KML con comparar_calco/calibracion.json de Interlocutor, o tarda mas de 10 min en su primera medida",
+  "estado": "abierto"
+ },
+ {
+  "id": "E057",
+  "fecha": "2026-11-30",
+  "hora": "2026-11-30T11:02:48",
+  "agente": "arquitecto",
+  "objeto": "agente",
+  "sobre": "esperas y contexto del orquestador",
+  "receta": null,
+  "base": "orquestador 2026-11-29",
+  "rama": "proximo dia de iteracion del tema",
+  "metodo": "hipotetico-deductivo",
+  "hipotesis": "El 2026-11-29 el orquestador espero 7 pasadas de Live y ~7 barridos con 43 sondeos (until/sleep/tail: 3.1 por trabajo largo) que releyeron 12.5 M de contexto (1.25 M equivalentes, 7% del dia), y trabajo con contexto p90 de 526k por turno (11-28: 654k); la fase de Live corrio a 536k por turno (60k equivalentes por llamada, contra 27k en la fase siguiente despues de compactar). Con la regla de docs/AGENTES.md (esperar con run_in_background y la notificacion; contexto nuevo con traspaso escrito cuando cambia la referencia o el metodo; barridos mecanicos fuera del contexto del orquestador) el proximo dia comparable sondea menos y recorta la cola de contexto. Medido del transcript de la sesion. Efecto medido de la clase mas cercana: E018 entrego 47% de la reduccion predicha; la prediccion ingenua (0 sondeos, p90 250k) se escribe a la mitad.",
+  "cambio": "docs/AGENTES.md: seccion 'Que va a un agente y que no' (esperas, contexto, barridos, inventario de capas antes de corregir una banda)",
+  "prediccion": [
+   {
+    "dimension": "sondeos por trabajo largo",
+    "direccion": "-",
+    "umbral": 1.0
+   },
+   {
+    "dimension": "contexto p90 por turno (k)",
+    "direccion": "-",
+    "umbral": 400.0
+   }
+  ],
+  "refuta_si": "en el proximo dia de iteracion del tema con al menos 4 trabajos largos (pasada de Live o barrido) hay mas de 1 sondeo por trabajo largo, o el p90 del contexto por turno pasa de 400k",
+  "estado": "abierto"
+ },
+ {
+  "id": "E058",
+  "fecha": "2026-11-30",
+  "hora": "2026-11-30T11:15:51",
+  "agente": "orquestador",
+  "objeto": "musica",
+  "sobre": "arreglo_kml12",
+  "receta": "arreglo_kml12",
+  "base": "kml17L",
+  "rama": "kml19L",
+  "metodo": "causa-raiz",
+  "hipotesis": "El bajo y los acordes del calco estan 4 compases corridos contra Keep My Letters desde kml1: el loop de 32 compases se tesela desde el compas 0 del tema (una vuelta empieza en el 160) y la transcripcion arranca en el 164. Croma por compas en el drop: bajo -0.17 en fase y +0.80 corrido 4; acordes 0.49 y 0.71. Rotando las notas del loop 4 compases (164 mod 32) la armonia cae donde la del real y la frase arranca con el drop",
+  "cambio": "calco_kml.py fase_real: rota 4 compases las notas de todas las pistas del loop y el colchon usa el acorde del compas real; resto igual a kml17",
+  "prediccion": [
+   {
+    "dimension": "croma bajo vs KML en fase",
+    "direccion": "+",
+    "umbral": 0.6
+   },
+   {
+    "dimension": "croma acordes vs KML en fase",
+    "direccion": "+",
+    "umbral": 0.15
+   },
+   {
+    "dimension": "drop 125 vs KML",
+    "direccion": "~"
+   }
+  ],
+  "refuta_si": "el croma del bajo en fase no pasa 0.6, o el de los acordes no pasa 0.6",
+  "estado": "mixta",
+  "sin_ruido": true,
+  "resultado": {
+   "predicciones": [
+    "croma bajo vs KML en fase: -0.16 -> 0.81 (acierta)",
+    "croma acordes vs KML en fase: 0.49 -> 0.69 (acierta)",
+    "drop 125 vs KML: no se midio"
+   ],
+   "distancia": null,
+   "laterales": [],
+   "fuente": "croma CQT por compas de los stems secos (melodico, bajo) contra other/bass de Demucs de KML, drop 164-179, en fase; en 184-199 bajo 0.62->0.75 y acordes 0.23->0.38. La armonia estaba 4 compases corrida desde kml1"
+  },
+  "cerrado": "2026-11-30"
+ },
+ {
+  "id": "E059",
+  "fecha": "2026-11-30",
+  "hora": "2026-11-30T11:59:33",
+  "agente": "orquestador",
+  "objeto": "musica",
+  "sobre": "arreglo_kml19",
+  "receta": "arreglo_kml19",
+  "base": "kml19L",
+  "rama": "kml20L",
+  "metodo": "hipotetico-deductivo",
+  "hipotesis": "El DJ: 'cambia enfoque con los instrumentos por que suena mal'. Los patches de Surge y los one-shots de la Core Library suenan baratos aunque midan cerca de KML. Con instrumentos de Ableton (presets de disenadores: Saw Filter Bass, Slow Pad, AG Techno Kit) tocando las mismas notas, grabados en una pasada y con la forma puesta por el estudio, el tema suena mejor al oido aunque el medidor de timbre no mejore",
+  "cambio": "live_instrumentos.py tocar con instrumentos_v1.json: kick, clap, hat, shaker, hat abierto, bajo y pad salen de Live; la forma, las curvas, el sidechain y el master los pone el estudio; efectos de Live con cadena_v4",
+  "prediccion": [
+   {
+    "dimension": "veredicto del DJ contra kml17L",
+    "direccion": "+"
+   },
+   {
+    "dimension": "timbre total vs KML",
+    "direccion": "~"
+   }
+  ],
+  "refuta_si": "el DJ lo escucha igual o peor que kml17L",
+  "estado": "refutada",
+  "sin_ruido": true,
+  "resultado": {
+   "predicciones": [
+    "veredicto del DJ contra kml17L: no se midio",
+    "timbre total vs KML: 10.2 -> 15.6 (se movio; ruido 0)"
+   ],
+   "distancia": null,
+   "laterales": [],
+   "fuente": "comparar_ref (stems alineados) sobre kml17L y kml20L. Al medidor le va peor: kick de AG Techno ruidoso (cresta 3.8 vs 12.1), bajo sin sub (-9 dB en 40-63) por el HPF de 50, breakdown con correlacion 0.35 (Slow Pad + Utility 140%). El veredicto del DJ, que es lo que se predijo, queda pendiente de kml21L"
+  },
+  "cerrado": "2026-11-30"
+ },
+ {
+  "id": "E060",
+  "fecha": "2026-11-30",
+  "hora": "2026-11-30T12:37:01",
+  "agente": "orquestador",
+  "objeto": "musica",
+  "sobre": "arreglo_kml20",
+  "receta": "arreglo_kml20",
+  "base": "kml20L",
+  "rama": "kml21L",
+  "metodo": "causa-raiz",
+  "hipotesis": "kml20L con instrumentos de Live tiene tres cosas rotas medidas contra KML: el kick de AG Techno ruidoso, el bajo sin sub por el HPF de 50 Hz y el breakdown casi fuera de fase por el Utility al 140% sobre un pad ya ancho. Volviendo al kick del estudio, bajando el HPF del bajo a 30 y el Utility a 100% se corrigen sin perder los instrumentos de Live",
+  "cambio": "kick de kml19 (Mainz con su EQ); HPF del bajo 30 Hz (la forma lo sigue subiendo a 90 donde el real filtra); cadena_v5 con Utility 100%",
+  "prediccion": [
+   {
+    "dimension": "breakdown corr vs KML",
+    "direccion": "+",
+    "umbral": 0.3
+   },
+   {
+    "dimension": "drop 40 vs KML",
+    "direccion": "+",
+    "umbral": 3.0
+   },
+   {
+    "dimension": "timbre kick vs KML",
+    "direccion": "-",
+    "umbral": 1.0
+   }
+  ],
+  "refuta_si": "la correlacion del breakdown no pasa 0.65 o el 40 Hz del drop sigue mas de 3 dB abajo",
+  "estado": "mixta",
+  "sin_ruido": true,
+  "resultado": {
+   "predicciones": [
+    "breakdown corr vs KML: 0.35 -> 0.6 (acierta)",
+    "drop 40 vs KML: -4.6 -> -0.8 (falla)",
+    "timbre kick vs KML: 2.31 -> 0.7 (acierta)"
+   ],
+   "distancia": null,
+   "laterales": [],
+   "fuente": "comparar_ref sobre kml20L y kml21L (stems alineados). El Slow Pad de Live trae su propio ancho: con el Utility al 100% el breakdown sigue en 0.60 (KML 0.83). Melodico 0.84, el mejor de la serie; la voz 6.16 es lo mas lejano"
+  },
+  "cerrado": "2026-11-30"
+ },
+ {
+  "id": "E061",
+  "fecha": "2026-11-30",
+  "hora": "2026-11-30T12:50:31",
+  "agente": "orquestador",
+  "objeto": "musica",
+  "sobre": "arreglo_kml21",
+  "receta": "arreglo_kml21",
+  "base": "kml21L",
+  "rama": "kml22L",
+  "metodo": "ablacion",
+  "hipotesis": "La voz del calco (frases de la Core Library) mide 6.16 contra la de KML y puede tapar el juicio sobre los instrumentos. Con la voz real (Demucs de KML, sin efectos encima) y el melodico al 75% de ancho, el timbre de voces cae y el breakdown se acerca a la correlacion del real, sin mover el resto",
+  "cambio": "voz1-6 y voz_agujero afuera; voz_kml = vocals.wav de Demucs de KML (fuente audio, desde 0.32 s); cadena_v6: Utility 75%, voces sin eco ni reverb de Live",
+  "prediccion": [
+   {
+    "dimension": "timbre vocals vs KML",
+    "direccion": "-",
+    "umbral": 3.0
+   },
+   {
+    "dimension": "breakdown corr vs KML",
+    "direccion": "+",
+    "umbral": 0.1
+   },
+   {
+    "dimension": "timbre bass vs KML",
+    "direccion": "~"
+   }
+  ],
+  "refuta_si": "el timbre de voces no baja de 3, o la correlacion del breakdown no pasa 0.70",
+  "estado": "mixta",
+  "sin_ruido": true,
+  "resultado": {
+   "predicciones": [
+    "timbre vocals vs KML: 6.16 -> 0.62 (acierta)",
+    "breakdown corr vs KML: 0.6 -> 0.92 (acierta)",
+    "timbre bass vs KML: 1.88 -> 1.72 (se movio; ruido 0)"
+   ],
+   "distancia": null,
+   "laterales": [],
+   "fuente": "comparar_ref (stems alineados) sobre kml21L y kml22L. Timbre total 12.14 -> 6.50, el mejor de la serie. Efecto lateral: la voz queda fuerte (breakdown +2.9 LU contra KML): el bus de voces seguia con el +4 dB en 2 kHz de las frases viejas"
+  },
+  "cerrado": "2026-11-30"
+ },
+ {
+  "id": "E062",
+  "fecha": "2026-11-30",
+  "hora": "2026-11-30T13:02:58",
+  "agente": "orquestador",
+  "objeto": "musica",
+  "sobre": "arreglo_kml22",
+  "receta": "arreglo_kml22",
+  "base": "kml22L",
+  "rama": "kml23L",
+  "metodo": "causa-raiz",
+  "hipotesis": "En kml22L la voz real queda fuerte (breakdown +2.9 LU contra KML, el drop hundido en graves al normalizar en 1-2 kHz) porque el bus de voces conserva el +4 dB en 2 kHz de las frases viejas. Sin esa EQ y con la voz -4 dB, el balance vuelve al del real",
+  "cambio": "bus voces sin cadena; voz_kml -4 dB",
+  "prediccion": [
+   {
+    "dimension": "breakdown LUFS vs KML",
+    "direccion": "-",
+    "umbral": 2.0
+   },
+   {
+    "dimension": "drop 40 vs KML",
+    "direccion": "+",
+    "umbral": 5.0
+   },
+   {
+    "dimension": "timbre vocals vs KML",
+    "direccion": "~"
+   }
+  ],
+  "refuta_si": "el breakdown sigue mas de 1.5 LU arriba o el 40 Hz del drop mas de 4 dB abajo",
+  "estado": "refutada",
+  "sin_ruido": true,
+  "resultado": {
+   "predicciones": [
+    "breakdown LUFS vs KML: 2.9 -> 2.1 (falla)",
+    "drop 40 vs KML: -10.3 -> -5.3 (falla)",
+    "timbre vocals vs KML: 0.62 -> 1 (se movio; ruido 0)"
+   ],
+   "distancia": null,
+   "laterales": [],
+   "fuente": "comparar_ref sobre kml22L y kml23L. Drop con 3 bandas a mas de 2 dB y 125 Hz en +1.9 (de +6.7 en kml17L): el mejor drop de la serie; timbre total 6.72. El breakdown sigue +2.1 LU arriba del real"
+  },
+  "cerrado": "2026-11-30"
  }
 ]

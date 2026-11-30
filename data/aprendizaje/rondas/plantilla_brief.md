@@ -13,10 +13,15 @@ numeros, su presupuesto). Workflow en fases: `docs/AGENTES.md` -> "Las rondas de
 
 ## Fase 0 — calibracion (la corre el orquestador ANTES de repartir)
 
+La vara es `comparar_calco.py` para un drop de 16 compases y `comparar_ref.py` para un tema
+entero (`docs/AGENTES.md` -> "El calco de un tema entero"). Con cualquiera de las dos, el
+ruido se mide por el MISMO camino que van a usar las ramas: si pasan por Live, las replicas
+son tomas de Live (no deterministas: el timbre de una pista quieta se movio 0.64, E049).
+
 | control | comando | resultado | lectura |
 |---|---|---|---|
 | control positivo (el real contra otra ventana suya) | `comparar_calco.py ...` | distancia ___, ___ fuera | el piso de la vara |
-| replicas de la base (>= 3 re-renders sin cambios) | `comparar_calco.py <r> v0 --replicas` | ruido de la distancia ___ | menos que esto no es un cambio |
+| replicas de la base (>= 3 re-renders sin cambios; >= 2 tomas si pasa por Live) | `comparar_calco.py <r> v0 --replicas` o `comparar_ref.py` sobre cada toma | ruido de la distancia ___ (o por banda / por stem) | menos que esto no es un cambio |
 | ventana y tempo | `--ventana-exacta`, bpm de la receta | ___ | mismo arranque y largo de los dos lados |
 
 **Dimensiones que no se leen esta ronda** (ruido >= tolerancia, o el control positivo
@@ -49,8 +54,13 @@ de la Fase 0, devolve lo que tengas. Maximo 3 ramas.
   real, sin Demucs; incluye el proxy de forma. Descarta rapido; no cierra.
 - `scripts/fuga_demucs.py <etiqueta>` — a que stem manda Demucs cada bus, por banda.
 - `scripts/barrido.py` — rankea patches/samples contra el stem real (reemplazos).
-- `scripts/comparar_calco.py` — la lectura que cierra una rama. `scripts/aprender.py` —
+- `scripts/comparar_calco.py` — la lectura que cierra una rama de un drop. `scripts/aprender.py` —
   pre-registro y cierre.
+- Tema entero: `scripts/comparar_ref.py` (mezcla por octava y seccion, timbre y forma por
+  stem), `scripts/robotico.py`, `scripts/mapa_stems.py` + `scripts/comparar_mapas.py`,
+  `scripts/calco_kml.py`, `scripts/live_efectos.py` (solo el orquestador: Live tiene un dueño).
+- Las esperas (render, toma de Live, barrido) van con `run_in_background` y la notificacion
+  de fin, no con `until`/`sleep`: cada sondeo relee todo el contexto.
 
 Si te falta una medida, escribila en **`<scratchpad>/<tu agente>/`** (nunca en la raiz
 del scratchpad: en la ronda 1 a armonia le pisaron `picos.py`) y nombrala en el reporte.
@@ -80,3 +90,7 @@ descubierta). Van a todos los afectados a la vez y dicen: **no cambies lo pre-re
 
 Suma de techos: ___ tokens, ___ min de pared. Ronda 1: 1.47 M tokens y 73 min de pared (el mas largo, bajo), cinco
 especialistas sin techo, contra E015: < 800k y < 60 min.
+Ojo con la unidad: los "tokens" del cierre de un agente son su ultimo contexto, no lo que
+costo. El costo es `costo_medido.eq_M` de `data/agentes/corridas.json` (ronda 1: ~17.5 M eq;
+el orquestador solo el 2026-11-29: ~17.9 M eq). Un techo de 150k "tokens" por agente es,
+medido, ~1 M eq (el mezclador de la r2 reporto 168k y costo 0.91 M eq; el bateria de la r1, 305k y 3.2 M eq).

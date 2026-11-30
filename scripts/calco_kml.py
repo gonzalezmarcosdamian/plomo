@@ -103,6 +103,9 @@ if 'sub_vel' in AJ:                                   # las notas de sub (Re1) d
     P['bajo']['notas'] = [[i, d, h, AJ['sub_vel'] if h <= 24 + TR else v] for i, d, h, v in P['bajo']['notas']]
 if 'voces_presencia' in AJ:
     loop['buses'].setdefault('voces', {})['cadena'] = [{'tipo': 'PeakFilter', 'cutoff_frequency_hz': 2000, 'gain_db': AJ['voces_presencia'], 'q': 0.7}]
+if 'voces_hpf' in AJ:                                 # la voz de KML casi no tiene 125-250; las nuestras +7.9 dB (E053)
+    loop['buses'].setdefault('voces', {})['cadena'] = ([{'tipo': 'LadderFilter', 'mode': 'HPF24', 'cutoff_hz': AJ['voces_hpf']}]
+                                                       + loop['buses']['voces'].get('cadena', []))
 if 'bus_bajo' in AJ:                                  # el clip del bajo distorsiona si el bajo sube
     loop['buses']['bajo']['cadena'] = AJ['bus_bajo']
 if 'clap_lpf' in AJ:
@@ -115,6 +118,18 @@ for n, c in AJ.get('cadenas', {}).items():   # el barrido elige la fuente SIN ca
     P[n]['cadena'] = c                        # los filtros que la forma automatiza (efecto 0 del kick y del bajo)
 for n, db in AJ.get('ganancia_fuente', {}).items():   # mismo RMS que el sonido viejo: el balance por seccion no se mueve
     P[n]['ganancia_db'] = round(P[n].get('ganancia_db', 0) + db, 1)
+for n, pat in AJ.get('patrones', {}).items():   # los fantasmas de semicorchea de los originales de Simon (E059)
+    P[n]['patron'] = {**P[n]['patron'], **pat, 'compases': CICLO}
+for n, db in AJ.get('sidechain', {}).items():   # cuanto bombea cada pista con el bombo
+    P[n]['sidechain'] = {**P[n].get('sidechain', {'desde': 'kick', 'release_ms': 250}), 'profundidad_db': db}
+# La transcripcion arranca en el compas 164 de KML, pero el loop se tesela desde el compas 0 del tema: sin rotar, en el
+# 164 suena el compas 4 del loop (= el 168 del real) y toda la armonia queda medio ciclo corrida contra la forma (bajo
+# -0.17 de croma en fase, +0.80 corrido 4; E058). FASE es el compas del loop donde tiene que caer el 164.
+FASE = 164 % CICLO if AJ.get('fase_real') else 0
+if FASE:
+    for p in P.values():
+        if 'notas' in p:
+            p['notas'] = sorted([[round((n[0] + 4 * FASE) % (4 * CICLO), 4), *n[1:]] for n in p['notas']], key=lambda n: n[0])
 loop.update(nombre=f'kml_v{N}', version=f'kml-v{N}', linaje=loop['linaje'] + ['vu-v4'],
             que_es='Loop del calco de Keep My Letters: sonido de vu-v4, bajo y acordes transcriptos de KML, hats con su patron.')
 escribir(RAIZ / f'data/estudio/versiones/kml_v{N}.json', loop)
@@ -168,7 +183,8 @@ if AJ.get('efectos'):
 T['rodado'] = rod
 dr = copy.deepcopy(viejo['drone'])                               # el colchon sigue la progresion de KML
 zonas = [c for c in range(NB) if col('m_mid')[c] > -9]
-dr['notas'] = [[4 * c, 3.9, h - 12 if h > 62 else h, 80] for c in zonas for h in ACORDES16[c % CICLO] + [ACORDES16[c % CICLO][0] - 12]]
+acorde = lambda c: ACORDES16[(c - FASE) % CICLO]   # noqa: E731  el acorde que suena en el compas c del tema
+dr['notas'] = [[4 * c, 3.9, h - 12 if h > 62 else h, 80] for c in zonas for h in acorde(c) + [acorde(c)[0] - 12]]
 dr['automatizacion'] = [{'objetivo': 'volumen', 'puntos': curva('m_hi', OFF.get('drone', 0))},
                         {'objetivo': 'cadena', 'efecto': 0, 'param': 'cutoff_frequency_hz',
                          'puntos': [[4 * i, float(round(900 + 8000 * (10 ** (min(x, 0) / 20)), 0))] for i, x in enumerate(col('m_hi'))]}]
