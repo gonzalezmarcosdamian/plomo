@@ -3030,5 +3030,279 @@
    "fuente": "comparar_ref sobre kml22L y kml23L. Drop con 3 bandas a mas de 2 dB y 125 Hz en +1.9 (de +6.7 en kml17L): el mejor drop de la serie; timbre total 6.72. El breakdown sigue +2.1 LU arriba del real"
   },
   "cerrado": "2026-11-30"
+ },
+ {
+  "id": "E063",
+  "fecha": "2026-11-30",
+  "hora": "2026-11-30T14:42:21",
+  "agente": "orquestador",
+  "objeto": "musica",
+  "sobre": "arreglo_kml24",
+  "receta": "arreglo_kml24",
+  "base": "kml23L",
+  "rama": "kml24L",
+  "metodo": "causa-raiz",
+  "hipotesis": "kml23L suena horrible (el DJ) porque la grilla de KML que uso todo el calco estaba 110 ms tarde (0.32 s; el bombo real arranca en 0.21): la transcripcion cuantizo el bajo una semicorchea antes, asi que el bajo golpeaba en la semicorchea anterior a cada bombo (sin sidechain, porque el release ya habia vuelto), y la voz real entraba 110 ms adelantada. Con el ritmo del bajo medido en el stem del real con la grilla buena (ritmo_real.py) y la voz en 0.21, el groove bajo-bombo es el del real",
+  "cambio": "bajo: ritmo de ritmo_real.py (golpes en semicorcheas 2,4,7,10,12,15; ninguno en los tiempos), alturas de la transcripcion corrida +0.25; toma nueva de Saw Filter Bass; voz_kml desde_s 0.32 -> 0.21; todo lo demas igual que kml23L",
+  "prediccion": [
+   {
+    "dimension": "F1 golpes bajo vs KML",
+    "direccion": "+",
+    "umbral": 0.8
+   },
+   {
+    "dimension": "golpes del bajo en los tiempos",
+    "direccion": "-",
+    "umbral": 0.1
+   },
+   {
+    "dimension": "veredicto del DJ",
+    "direccion": "+"
+   }
+  ],
+  "refuta_si": "el F1 del ritmo del bajo de kml24L contra el stem de KML queda abajo de 0.7, o el DJ lo escucha igual o peor que kml23L",
+  "estado": "mixta",
+  "sin_ruido": true,
+  "resultado": {
+   "predicciones": [
+    "F1 golpes bajo vs KML: 0.45 -> 0.81 (acierta)",
+    "golpes del bajo en los tiempos: 0.31 -> 0 (acierta)",
+    "veredicto del DJ: no se midio"
+   ],
+   "distancia": null,
+   "laterales": [],
+   "fuente": "qa_tema.py sobre las mezclas secas con stems (2026-11-30)"
+  },
+  "cerrado": "2026-11-30"
+ },
+ {
+  "id": "E064",
+  "fecha": "2026-11-30",
+  "hora": "2026-11-30T15:22:38",
+  "agente": "orquestador",
+  "objeto": "musica",
+  "sobre": "arreglo_kml25",
+  "receta": "arreglo_kml25",
+  "base": "kml24",
+  "rama": "kml25",
+  "metodo": "causa-raiz",
+  "hipotesis": "Lo que el DJ oye en kml23L tiene causas medidas: (1) 'las voces primeras estan mal': el loop del drop teselado no tiene los acuerdos del real en 44% de los compases (40% de los compases con voz); reordenando los compases del loop por el croma del real coincide 93%. (2) 'el groove es como un ringtone': el Drum Buss de Live recorta arriba de 9 kHz (8-16 kHz -6.5 dB en el groove), el bajo tiene 5-7 dB de mas en 125-400 Hz, el kick -2 dB, la voz 6-8 dB arriba y los hats son 8 de 16 semicorcheas con acentos fijos contra 13 de 16 con acentos que cambian en el real",
+  "cambio": "resecuenciar.py sobre bajo, pad, drone y rodado; hats en 16 semicorcheas con los acentos del real compas a compas (groove_real, sin micro-tiempo); shaker y bajo con los acentos del real; bajo -6 dB en 250 Hz; kick +2 dB; voz -6 dB; Drum Buss sin damping (cadena_v7)",
+  "prediccion": [
+   {
+    "dimension": "armonia frac compases con el acorde del real",
+    "direccion": "+",
+    "umbral": 0.85
+   },
+   {
+    "dimension": "voz sobre otro acorde",
+    "direccion": "-",
+    "umbral": 0.1
+   },
+   {
+    "dimension": "espectro groove octavas a >2 dB",
+    "direccion": "-",
+    "umbral": 2.0
+   },
+   {
+    "dimension": "ritmo hats vs real",
+    "direccion": "+",
+    "umbral": 0.85
+   },
+   {
+    "dimension": "veredicto del DJ",
+    "direccion": "+"
+   }
+  ],
+  "refuta_si": "la armonia queda abajo de 0.8, la voz sobre otro acorde arriba de 0.15, o el DJ sigue oyendo las primeras voces mal o el groove como ringtone",
+  "estado": "mixta",
+  "sin_ruido": true,
+  "resultado": {
+   "predicciones": [
+    "armonia frac compases con el acorde del real: 0.56 -> 0.88 (acierta)",
+    "voz sobre otro acorde: 0.4 -> 0.25 (falla)",
+    "espectro groove octavas a >2 dB: no se midio",
+    "ritmo hats vs real: 0.83 -> 0.75 (falla)",
+    "veredicto del DJ: no se midio"
+   ],
+   "distancia": null,
+   "laterales": [],
+   "fuente": "qa_tema.py sobre las mezclas secas con stems (2026-11-30)"
+  },
+  "cerrado": "2026-11-30"
+ },
+ {
+  "id": "E065",
+  "fecha": "2026-11-30",
+  "hora": "2026-11-30T15:37:39",
+  "agente": "orquestador",
+  "objeto": "musica",
+  "sobre": "arreglo_kml26",
+  "receta": "arreglo_kml26",
+  "base": "kml25",
+  "rama": "kml26",
+  "metodo": "causa-raiz",
+  "hipotesis": "En kml25 quedaron tres fallas medidas: la voz sobre otro acorde en 25% (primeras frases 73-78) porque el premio de frase eligio compases peores habiendo uno que coincidia y porque algunos acordes del real no estan en el loop sin transportar; el ritmo del bajo bajo 0.93 -> 0.82 por mudar compases enteros; y las semicorcheas 'e' de los hats no suenan por el sidechain de 12 dB mientras las 'a' suenan de mas por la respuesta del kit. Castigo + transportes + bajo con solo alturas + sidechain 3 dB + curva de velocidad lo corrigen",
+  "cambio": "resecuenciar --transportar --solo-alturas bajo (castigo 1.0 a compases bajo 0.6, costo de transporte 0.15); hats groove_vel 8-127 ^1.3; sidechain hats y shaker 3 dB",
+  "prediccion": [
+   {
+    "dimension": "voz sobre otro acorde",
+    "direccion": "-",
+    "umbral": 0.1
+   },
+   {
+    "dimension": "armonia frac compases con el acorde del real",
+    "direccion": "+",
+    "umbral": 0.9
+   },
+   {
+    "dimension": "ritmo drop bajo (stems)",
+    "direccion": "+",
+    "umbral": 0.88
+   },
+   {
+    "dimension": "ritmo groove hats (stems)",
+    "direccion": "+",
+    "umbral": 0.85
+   }
+  ],
+  "refuta_si": "la voz sobre otro acorde no baja de 0.15 o el ritmo de hats o bajo no sube de 0.8",
+  "estado": "mixta",
+  "sin_ruido": true,
+  "resultado": {
+   "predicciones": [
+    "voz sobre otro acorde: 0.25 -> 0.18 (falla)",
+    "armonia frac compases con el acorde del real: 0.88 -> 0.89 (falla)",
+    "ritmo drop bajo (stems): 0.82 -> 0.94 (acierta)",
+    "ritmo groove hats (stems): 0.75 -> 0.81 (falla)"
+   ],
+   "distancia": null,
+   "laterales": [],
+   "fuente": "qa_tema.py sobre las mezclas secas con stems (2026-11-30)"
+  },
+  "cerrado": "2026-11-30"
+ },
+ {
+  "id": "E066",
+  "fecha": "2026-11-30",
+  "hora": "2026-11-30T15:56:21",
+  "agente": "orquestador",
+  "objeto": "musica",
+  "sobre": "arreglo_kml27",
+  "receta": "arreglo_kml27",
+  "base": "kml26",
+  "rama": "kml27",
+  "metodo": "causa-raiz",
+  "hipotesis": "En kml26 las primeras voces (73-79) siguieron sobre otro acorde porque el catalogo eligio esos compases por un Sol que ponia el BAJO, y en 71-79 el bajo esta apagado: el pad quedo en Sib contra Do menor del real. Eligiendo por el melodico solo donde el bajo no suena, y transportando solo dentro de Do menor, la voz cae sobre su acorde",
+  "cambio": "resecuenciar: catalogo por capa (melodico + bajo solo donde suena), transportes prohibidos si sacan notas de Do menor; tomas nuevas de bajo y pad",
+  "prediccion": [
+   {
+    "dimension": "voz sobre otro acorde",
+    "direccion": "-",
+    "umbral": 0.08
+   },
+   {
+    "dimension": "armonia frac compases con el acorde del real",
+    "direccion": "+",
+    "umbral": 0.9
+   },
+   {
+    "dimension": "veredicto del DJ sobre las primeras voces",
+    "direccion": "+"
+   }
+  ],
+  "refuta_si": "los compases 73-79 siguen en la lista de voz sobre otro acorde, o la fraccion no baja de 0.12",
+  "estado": "mixta",
+  "sin_ruido": true,
+  "resultado": {
+   "predicciones": [
+    "voz sobre otro acorde: 0.18 -> 0.03 (acierta)",
+    "armonia frac compases con el acorde del real: 0.89 -> 0.97 (acierta)",
+    "veredicto del DJ sobre las primeras voces: no se midio"
+   ],
+   "distancia": null,
+   "laterales": [],
+   "fuente": "qa_tema.py sobre las mezclas secas con stems (2026-11-30)"
+  },
+  "cerrado": "2026-11-30"
+ },
+ {
+  "id": "E067",
+  "fecha": "2026-11-30",
+  "hora": "2026-11-30T16:32:19",
+  "agente": "orquestador",
+  "objeto": "musica",
+  "sobre": "arreglo_kml29",
+  "receta": "arreglo_kml29",
+  "base": "kml27",
+  "rama": "kml29",
+  "metodo": "causa-raiz",
+  "hipotesis": "El DJ sobre kml27: 'despues del drop se desprolija, la siento a destiempo en la parte de mayor energia'. Causas medidas: las capas llegan tarde contra el real (kick +15, hats +27, bajo +29; la voz en 0) por la latencia de cada toma de Live contra sus notas y la rampa de ataque del kick; y los hats tocaban el patron al reves porque sus acentos salian de la fuerza de ataque y no del nivel. Alineando cada capa y tomando los acentos por nivel, la base queda en tiempo con la voz y el patron de hats es el del real",
+  "cambio": "desde_s de cada toma corregido por su latencia y la base adelantada 14.5 ms (kick por notas), bajo/clap/shaker 8.7 ms mas; hats con groove_nivel (acento por nivel del real, 0.19 dB por punto de velocidad); QA con tiempo por capa y ritmo de hats por nivel",
+  "prediccion": [
+   {
+    "dimension": "tiempo kick vs real (drop) ms",
+    "direccion": "~",
+    "umbral": 6.0
+   },
+   {
+    "dimension": "tiempo bajo vs real (drop) ms",
+    "direccion": "~",
+    "umbral": 6.0
+   },
+   {
+    "dimension": "tiempo hats vs real (drop) ms",
+    "direccion": "~",
+    "umbral": 6.0
+   },
+   {
+    "dimension": "ritmo drop hats (stems)",
+    "direccion": "+",
+    "umbral": 0.85
+   },
+   {
+    "dimension": "veredicto del DJ sobre el drop",
+    "direccion": "+"
+   }
+  ],
+  "refuta_si": "alguna capa queda a mas de 8 ms del real en el drop, o el ritmo de hats por nivel no pasa de 0.8, o el DJ lo sigue sintiendo a destiempo",
+  "estado": "abierto"
+ },
+ {
+  "id": "E068",
+  "fecha": "2026-11-30",
+  "hora": "2026-11-30T17:16:00",
+  "agente": "orquestador",
+  "objeto": "musica",
+  "sobre": "arreglo_kml30",
+  "receta": "arreglo_kml30",
+  "base": "kml29L",
+  "rama": "kml30L",
+  "metodo": "causa-raiz",
+  "hipotesis": "El DJ sobre kml29: 'mejoro, pero le falta, itera'. Medido: a la base del groove le falta el golpe de contratiempo del real (300 Hz-8 kHz a -5 dB: hat abierto + percusion; el nuestro -31), el 2 y el 4 sin aire (clap oscuro), el kick y el clap con 6-9 dB de caja en 300 Hz-3 kHz, el bajo con sub de mas (20-40 Hz +5 dB) y balance por seccion corrido (hats del breakdown +4, voz del breakdown +3, melodico del groove -3). Con hat abierto + pandereta en los contratiempos, capa de aire en el 2 y el 4, EQ de kick y clap por celdas, HPF del bajo en 36 Hz y calibrar_forma, la base se parece a la del real",
+  "cambio": "hat abierto (one-shot) y pandereta (la de mejor calce con lo que faltaba, 0.997) en todos los contratiempos; Snare Succinct arriba de 2 kHz en el 2 y el 4; kick -8 dB en 150, -6 en 700, LPF 2.5k; clap -12 en 500, -4 en 1.8k, +6 arriba de 6k; bajo HPF 36; calibrar_forma.py; hats del breakdown -6",
+  "prediccion": [
+   {
+    "dimension": "celdas bateria dentro de 5 dB del real",
+    "direccion": "+",
+    "umbral": 0.9
+   },
+   {
+    "dimension": "espectro groove octavas a >2 dB",
+    "direccion": "-",
+    "umbral": 3.0
+   },
+   {
+    "dimension": "espectro drop octavas a >2 dB",
+    "direccion": "~",
+    "umbral": 2.0
+   },
+   {
+    "dimension": "veredicto del DJ sobre la base del groove",
+    "direccion": "+"
+   }
+  ],
+  "refuta_si": "el espectro del groove queda con 4 o mas octavas a >2 dB, o el DJ no oye la base mejor que en kml29L",
+  "estado": "abierto"
  }
 ]

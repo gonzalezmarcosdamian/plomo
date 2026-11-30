@@ -566,3 +566,9 @@ class TestFuenteAudio:
         assert int(np.argmax(np.abs(y[0]))) == sr // 4    # 0.5 s - 0.25 s
         z = estudio.fuente_audio({"archivo": str(tmp_path / "toma.wav"), "ganancia_db": -6.0206}, sr, sr)
         assert np.isclose(np.abs(z).max(), 0.5, atol=1e-3)
+
+    def test_una_toma_no_se_cachea(self, tmp_path, monkeypatch):
+        monkeypatch.setattr(estudio, "CACHE_PISTAS", tmp_path / "_cache")
+        monkeypatch.setattr(estudio, "render_pista", lambda *a, **k: np.zeros((2, 10), dtype=np.float32))
+        estudio._pista({"fuente": {"tipo": "audio", "archivo": "x.wav"}}, [], None, {}, 10, 0, 8000, True)
+        assert not (tmp_path / "_cache").exists()

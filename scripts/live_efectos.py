@@ -161,6 +161,8 @@ def main() -> None:
     R.copiar_liberado(wav, cruda)
     toma, sr_t = sf.read(cruda, always_2d=True)
     toma = toma.T
+    if toma.shape[1] / sr_t < suma.shape[1] / sr - 1:   # Live freno solo a los 319 s de 444 (kml24L, 2026-11-30)
+        sys.exit(f"  la toma de Live dura {toma.shape[1] / sr_t:.0f} s y el tema {suma.shape[1] / sr:.0f} s: grabar de nuevo")
     if sr_t != sr:
         from scipy.signal import resample_poly
         from math import gcd

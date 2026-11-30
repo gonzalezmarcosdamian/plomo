@@ -42,7 +42,8 @@ import render as R  # noqa: E402  (_wavs, copiar_liberado)
 
 PRIMERA = 4                     # las pistas 0-3 son las del set vacio
 MARCA = {"nombre": "Marca", "preset": "909 Core Kit.adg", "categoria": "drums", "notas": [(0.0, 0.25, 37, 127)]}
-MARGEN_DB = -6.0               # Utility despues de cada instrumento: la toma no llega a 0 dBFS
+MARGEN_DB = -12.0              # Utility despues de cada instrumento: la toma no llega a 0 dBFS (con -6 el Saw Filter
+                               # Bass seguia dejando 200-1100 muestras en 0 dBFS, kml24-kml26)
 UMBRAL_MARCA_DB = -30.0        # contra el pico de la propia Marca: antes del rim no suena nada
 
 
@@ -298,7 +299,7 @@ def main() -> None:
     b.add_argument("--compases", type=int, default=8)
     b.add_argument("--ref-stems", type=Path,
                    default=Path("postproduction/stems/htdemucs/Tantum__Hyunji-A_-_Keep_My_Letters__Simo_0_446_1792419586_s0"))
-    b.add_argument("--ref-corrimiento", type=float, default=0.32)
+    b.add_argument("--ref-corrimiento", type=float, default=0.21)   # el bombo de KML; 0.32 era 110 ms tarde
     b.add_argument("--salida", type=Path, default=RAIZ / "postproduction/render/estudio/barrido_live")
     b.add_argument("--analizar", action="store_true", help="no graba: rankea las tomas que ya estan en --salida")
     t = sub.add_parser("tocar")

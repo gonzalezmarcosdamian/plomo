@@ -16,6 +16,10 @@ Los MIDI son transcripciones de un tema comercial: no se versionan (postproducti
 Se regeneran con, por ejemplo,
     python scripts/copiar_tema.py "<Keep My Letters.mp3>" --desde 322.9 --compases 8 --bpm 122 --salida postproduction/calcos/keep_my_letters/kml_midi
 (y 338.6, 354.4, 370.1 para kml_midi2..4: compases 164, 172, 180 y 188 con la grilla en 0.32 s).
+OJO: la grilla real de KML esta en 0.21 s, no en 0.32: el bombo arranca 110 ms antes (medido en el stem de bateria,
+compases 20, 100, 170 y 200, 2026-11-30). 110 ms son 0.9 semicorcheas a 122 BPM, asi que la transcripcion cuantizo
+cada nota del bajo UNA SEMICORCHEA ANTES de donde esta (kml1-kml23 tocaron el bajo adelantado contra el bombo).
+`grilla_real` la corre +0.25 pulsos; una transcripcion nueva se hace con --desde 322.79 (= 0.21 + 164 compases).
 
     python scripts/calco_kml.py 11 data/estudio/calcos/keep_my_letters/ajustes_kml11.json
     python scripts/arreglo.py data/estudio/versiones/kml_v11.json data/estudio/formas/arreglo_kml11.json
@@ -52,12 +56,24 @@ BAJO8 = [  # (pulso en el compas, dur, altura) transcripto de KML +2 st; Do#1 ->
 ACORDES8 = [[60, 64, 67], [57, 60, 64], [50, 53, 57], [57, 62, 64], [57, 62, 64], [57, 60, 64, 67], [60, 64, 67], [55, 60, 62]]
 sys.path.insert(0, str(RAIZ / 'src'))
 from plomo.midi import leer as leer_midi
+CORRIMIENTO = 0.25 if AJ.get('grilla_real') else 0.0   # ver el docstring: la transcripcion se hizo con la grilla 110 ms tarde
 def _midi(nombre):                       # compases 164-171 y 172-179 de KML, +2 st; Do#1 (25) es Do1 con la afinacion alta
     fuera = []
     for k, d in enumerate(('kml_midi', 'kml_midi2', 'kml_midi3', 'kml_midi4')[:CICLO // 8]):
-        fuera += [[i + 32 * k, du, (24 if a == 25 else a) + TR, v] for i, du, a, v in leer_midi(MIDI / d / nombre)[2]]
-    return fuera
+        fuera += [[round((i + CORRIMIENTO + 32 * k) % (4 * CICLO), 4), du, (24 if a == 25 else a) + TR, v]
+                  for i, du, a, v in leer_midi(MIDI / d / nombre)[2]]
+    return sorted(fuera, key=lambda n: n[0])
 P['bajo']['notas'] = [[round(i, 4), d, h, 100 if abs((i % 4) - 0.5) < 1e-6 or abs((i % 4) - 2.5) < 1e-6 else 88] for i, d, h, _ in _midi('02_bajo.mid')]
+if AJ.get('bajo_ritmo_real'):   # el RITMO medido en el stem del real con la grilla buena (ritmo_real.py); las ALTURAS de la
+    RITMO = leer(MIDI / 'ritmo_bajo.json')   # transcripcion corrida. Aun corrida, la transcripcion acertaba 45% de los
+    viejas = P['bajo']['notas']               # golpes: notas en el tiempo fuerte que el real no tiene (el bombo filtrado)
+    golpes = [(4 * j + k / 4, RITMO['fuerza'][j][k]) for j, gs in enumerate(RITMO['golpes'][:CICLO]) for k in gs]
+    tope = max(f for _, f in golpes)
+    def _altura(t):
+        sonando = [n for n in viejas if n[0] - 0.13 <= t < n[0] + n[1] + 0.13] or viejas
+        return min(sonando, key=lambda n: abs(n[0] - t))[2]
+    P['bajo']['notas'] = [[round(t, 4), round(min(0.46, (golpes[(i + 1) % len(golpes)][0] - t) % (4 * CICLO) - 0.02), 4),
+                           _altura(t), int(84 + 26 * f / tope)] for i, (t, f) in enumerate(golpes)]
 ACORDES16 = [sorted(h for i, _, h, _ in _midi('01_acordes.mid') if c * 4 <= i < c * 4 + 4) for c in range(CICLO)]
 loop['compases'] = CICLO
 for n in ('kick', 'clap', 'hat', 'shaker'):
@@ -122,6 +138,39 @@ for n, pat in AJ.get('patrones', {}).items():   # los fantasmas de semicorchea d
     P[n]['patron'] = {**P[n]['patron'], **pat, 'compases': CICLO}
 for n, db in AJ.get('sidechain', {}).items():   # cuanto bombea cada pista con el bombo
     P[n]['sidechain'] = {**P[n].get('sidechain', {'desde': 'kick', 'release_ms': 250}), 'profundidad_db': db}
+# El GROOVE del real (el DJ sobre kml23L: "todo suena muy robotico"): cada nota toma el ACENTO que tiene esa
+# semicorchea en ESE compas del stem del real (ritmo_real.py), y el micro-tiempo TIPICO de esa semicorchea (fijo, no
+# compas a compas): la investigacion de pares (data/aprendizaje/rondas/r4_research_pares.md) no encuentra que correr
+# notas suba el groove, y en dos estudios lo baja; lo que suena tocado es el acento. Reemplaza al 'humano' al azar.
+GROOVE_VEL = (36, 120)
+def _patron_a_notas(p):
+    pat = p['patron']; acc = pat.get('acentos', {})
+    return [[c * 4 + k / 4, pat.get('dur', 0.25), pat.get('altura', 42), acc.get(str(k), pat.get('vel', 100))]
+            for c in range(CICLO) for k in pat['pasos']]
+for n, archivo in AJ.get('groove_real', {}).items():
+    G = leer(MIDI / archivo); F = np.array(G['fuerza'])[:CICLO]; D = np.array(G['desvio_ms'])[:CICLO]
+    fuertes = F >= np.median(F)
+    tipico = [float(np.median(D[:, k][fuertes[:, k]])) if fuertes[:, k].any() else 0.0 for k in range(16)]
+    techo = float(np.percentile(F, 95))
+    L = np.array(G['nivel_db'])[:CICLO] if 'nivel_db' in G else None
+    ref_nivel = float(np.percentile(L, 95)) if L is not None else 0.0
+    if 'patron' in P[n]:
+        P[n]['notas'] = _patron_a_notas(P[n]); P[n].pop('patron')
+    nuevas = []
+    for t, d, h, v in P[n]['notas']:
+        j, k = divmod(int(round(t * 4)) % (16 * CICLO), 16)
+        # el micro-tiempo medido tiene el sesgo de la ventana de onset_strength (-8.7 ms en el bombo del real, que cae
+        # en la grilla por definicion) y en otras bandas puede ser otro: se aplica solo si se pide
+        ms = tipico[k] if AJ.get('groove_tiempo') else 0.0
+        if n in AJ.get('groove_nivel', {}):           # el acento por NIVEL del real (ritmo_real nivel_db) y la respuesta del
+            lo, hi, pend = AJ['groove_nivel'][n]       # instrumento en dB por punto de velocidad (hat de AG Techno Kit: 0.19).
+            vel = min(hi, max(lo, hi + (L[j, k] - ref_nivel) / pend))   # La fuerza de ataque no es el volumen (ritmo_real).
+        else:
+            lo, hi, curva = AJ.get('groove_vel', {}).get(n, (*GROOVE_VEL, 1.0))
+            vel = lo + (hi - lo) * min(1.0, F[j, k] / techo) ** curva
+        nuevas.append([round((t + ms / 1000 * loop['bpm'] / 60) % (4 * CICLO), 4), d, h, int(round(vel))])
+    P[n]['notas'] = sorted(nuevas, key=lambda x: x[0])
+    P[n].pop('humano', None)
 # La transcripcion arranca en el compas 164 de KML, pero el loop se tesela desde el compas 0 del tema: sin rotar, en el
 # 164 suena el compas 4 del loop (= el 168 del real) y toda la armonia queda medio ciclo corrida contra la forma (bajo
 # -0.17 de croma en fase, +0.80 corrido 4; E058). FASE es el compas del loop donde tiene que caer el 164.

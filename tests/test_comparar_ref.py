@@ -142,7 +142,7 @@ def test_el_json_pisa_a_kml_y_los_argumentos_pisan_al_json(tmp_path):
     assert (ref.nombre, ref.bpm, ref.corrimiento) == ("X", 128.0, 0.1)
     assert ref.ventanas == {"drop": (9, 17), "intro": (0, 8)}
     assert ref.seccion == "intro"                       # sin seccion_stems: la ultima ventana
-    assert cr.leer_config(None) is cr.REF_KML and cr.REF_KML["referencia"]["corrimiento"] == 0.32
+    assert cr.leer_config(None) is cr.REF_KML and cr.REF_KML["referencia"]["corrimiento"] == 0.21
 
 
 def test_los_observados_los_lee_aprender():

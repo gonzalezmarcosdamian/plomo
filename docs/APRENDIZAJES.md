@@ -8,6 +8,57 @@ peor que ninguno, porque se aplica con confianza.
 
 ---
 
+## La fuerza de ataque no es el volumen: el acento se mide en nivel
+
+**Que paso.** Para copiar los acentos de los hats de Keep My Letters (2026-11-30) se uso la fuerza de ataque
+(`librosa.onset.onset_strength`) de cada semicorchea. Daba la semicorchea "e" al 53% del contratiempo; medida como
+nivel (dB RMS de los primeros 30 ms) esta 18 dB abajo. Cuatro versiones tocaron el patron al reves (las "e" fuertes y
+las "a" suaves) y la metrica de QA, hecha con la misma fuerza, no lo veia.
+
+**Por que.** La fuerza de ataque es el AUMENTO de energia, promediado en bandas de mel en escala logaritmica: depende
+de lo que sonaba justo antes y de bandas casi vacias, no de cuanto suena el golpe.
+
+**Como se aplica.** Para saber SI hay un golpe y donde cae, fuerza de ataque. Para cuanto suena (acento, velocity,
+balance por semicorchea), nivel en una ventana corta despues de la grilla (`ritmo_real.niveles_db`). Y la velocity
+se traduce con la respuesta medida del instrumento (el hat de AG Techno Kit: 0.19 dB por punto), no linealmente.
+
+---
+
+## Las tomas de Live salen tarde contra sus notas, y cada instrumento distinto
+
+**Que paso.** El DJ sobre kml27: "la siento a destiempo en la parte de mayor energia". Midiendo cada toma contra sus
+propias notas MIDI: hats +20 ms, bajo +12, shaker +6, clap -6 (aunque hats, shaker y clap son del mismo kit), y el
+kick del estudio +8.7 contra el real -5.8 por una rampa de ataque de 28 ms. Contra el real, en el drop: kick +15 ms,
+hats +27, bajo +29, y la voz (la del real) en 0.
+
+**Como se aplica.** Despues de grabar una toma, medir su corrimiento contra sus notas y correr su `desde_s`; despues,
+el tiempo de cada capa contra la misma capa del real en el drop (`qa_tema.py`, "tiempo por capa", tope 6 ms). Un
+desfase de 10-15 ms entre capas no se ve en ninguna metrica de espectro ni de ritmo promedio, y se oye como desprolijo
+justo donde suena todo junto.
+
+---
+
+## La grilla se mide en el bombo del stem, antes de transcribir nada
+
+**Que paso.** Veinticuatro versiones del calco de Keep My Letters (2026-11-28 a 11-30) usaron la grilla del real en
+0.32 s. El bombo arranca en 0.21 s: 110 ms antes, 0.9 de semicorchea a 122 BPM. La transcripcion cuantizo cada nota
+del bajo una semicorchea antes de donde estaba, asi que el bajo golpeaba justo antes de cada bombo, fuera del
+sidechain, y la voz real entraba adelantada. El DJ: "es horrible". Las varas de timbre y de espectro decian que
+kml23L era la mejor de la serie, porque 110 ms no cambian ni el espectro ni el croma por compas.
+
+**Por que.** Un error de grilla menor a un pulso no lo ve ninguna medida por compas ni por ventana larga, y la
+grilla se habia sacado una vez, a ojo, y nunca se verifico. Ademas el transcriptor pone notas donde el stem tiene
+ataque, y en un stem de bajo de Demucs el bombo filtrado tambien es ataque: aun corrida, la transcripcion acertaba
+45% de los golpes del bajo.
+
+**Como se aplica.** Antes de transcribir o de comparar ritmo contra un real: el ataque del stem de bateria en grave
+tiene que caer en las semicorcheas 0, 4, 8 y 12 de cada compas (`scripts/ritmo_real.py` lo verifica y corta si no).
+El ritmo de un instrumento se mide directo del stem, semicorchea por semicorchea; las alturas pueden venir de la
+transcripcion. Y siempre que una vara diga "mejor" y el oido diga "horrible", buscar primero lo que la vara no ve
+(tiempo, afinacion, fase), no una dimension mas de timbre.
+
+---
+
 ## Antes de iterar el sonido, verificar que la musica este en fase con el real
 
 **Que paso.** Dieciocho versiones del calco de Keep My Letters (2026-11-28 a 11-30) se iteraron en timbre, efectos

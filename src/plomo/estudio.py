@@ -488,8 +488,8 @@ def _pista(pista: dict, notas: list[Nota], disparos: list[float] | None, receta:
     """La pista renderizada, del cache si ya se hizo igual (P3 del arquitecto, ronda 1:
     Surge no es determinista, y sin esto base y rama difieren tambien en lo que no se
     cambio)."""
-    if not usar_cache:
-        return render_pista(pista, notas, disparos, receta, n, ciclo, sr)
+    if not usar_cache or pista.get("fuente", {}).get("tipo") == "audio":   # una toma es determinista y leerla es
+        return render_pista(pista, notas, disparos, receta, n, ciclo, sr)   # barato: cachearla eran 149 MB por pista
     ruta = CACHE_PISTAS / f"{_clave_pista(pista, disparos, receta, n, ciclo, sr)}.npy"
     guardado = _leer_cache(ruta)
     if guardado is not None:
@@ -499,7 +499,8 @@ def _pista(pista: dict, notas: list[Nota], disparos: list[float] | None, receta:
     return audio
 
 
-CACHE_MAX_BYTES = 6 * 1024 ** 3     # el 2026-11-28 el cache llego a 14.5 GB y lleno el disco C:
+CACHE_MAX_BYTES = 3 * 1024 ** 3     # el 2026-11-28 el cache llego a 14.5 GB y lleno el disco C:; el 11-30, con 6 GB de
+                                    # tope y las tomas de Live cacheadas, dejo C: en 0.2 GB y el render sin memoria
 
 
 def _leer_cache(ruta: Path) -> np.ndarray | None:

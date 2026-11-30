@@ -1,0 +1,89 @@
+{
+ "que_es": "Septima cadena (kml25, 2026-11-30): la v6 con el Drum Buss sin damping. El 'Damping Freq' en 9 kHz (puesto en la v3 contra el brillo de 2-8 kHz, que no toca) es un pasabajos sobre toda la bateria: el groove de kml23L quedaba -6.5 dB en 8-16 kHz contra KML con los hats secos +5 dB. El DJ: 'el groove es como un ringtone'.",
+ "pistas": [
+  {
+   "nombre": "Bateria",
+   "stem": "bateria",
+   "efectos": [
+    {
+     "nombre": "Drum Buss",
+     "parametros": {
+      "Drive": 6,
+      "Transients": "raw:0.15",
+      "Boom Amt": 0,
+      "Damping Freq": 20000,
+      "Dry/Wet": 100
+     }
+    },
+    {
+     "nombre": "Glue Compressor",
+     "parametros": {
+      "Threshold": -14,
+      "Ratio": 2,
+      "Attack": "raw:5",
+      "Output": 0,
+      "Dry/Wet": 100
+     }
+    }
+   ]
+  },
+  {
+   "nombre": "Bajo",
+   "stem": "bajo",
+   "efectos": [
+    {
+     "nombre": "Saturator",
+     "parametros": {
+      "Drive": 2.5,
+      "Output": -2.5,
+      "Dry/Wet": 45
+     }
+    }
+   ]
+  },
+  {
+   "nombre": "Melodico",
+   "stem": "melodico",
+   "efectos": [
+    {
+     "nombre": "Chorus-Ensemble",
+     "parametros": {
+      "Dry/Wet": 40
+     }
+    },
+    {
+     "nombre": "Echo",
+     "parametros": {
+      "Feedback": 30,
+      "Dry Wet": 5
+     }
+    },
+    {
+     "nombre": "Hybrid Reverb",
+     "parametros": {
+      "Dry/Wet": 4,
+      "Decay": "raw:0.30",
+      "Bass Mono": "raw:1"
+     }
+    },
+    {
+     "nombre": "Utility",
+     "parametros": {
+      "Stereo Width": 75
+     }
+    }
+   ]
+  },
+  {
+   "nombre": "Voces",
+   "stem": "voces",
+   "efectos": []
+  },
+  {
+   "nombre": "Textura",
+   "stem": "fx",
+   "efectos": []
+  }
+ ],
+ "nota": "v4 (2026-11-30): lo melodico casi seco. Los cinco originales de Simon medidos con traducir.py (Grey Area, Lake Of Fire, Prodiga, Diafana, Stamina) tienen la cola del melodico en 0.05 s; kml18L 0.22 (KML 0.23, la excepcion). v5: Utility al 100% (kml20L con el Slow Pad de Live dio correlacion 0.35 en el breakdown, KML 0.83). v6: Utility 75% (el Slow Pad trae su propio ancho: corr 0.60 en el breakdown con 100%); voces sin efectos (es la voz real, ya mezclada)."
+}

@@ -9,6 +9,50 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-11-30 (tarde) — la grilla estaba 110 ms corrida, la armonia del real compas por compas, y un QA que mide lo que se oye
+
+**El DJ sobre kml23L:** "itera por que es horrible", "osea lejos estamos", y escuchando: "la segunda frase esta bastante
+bien las voces", "las voces primeras estan mal", "todo suena muy robotico, mejora qa", "el groove es como un ringtone,
+mejora la base del groove baterias kick pianos", "estructuralmente esta mejorando", "mejora el qa". Pidio research de
+gente que haga lo mismo (`data/aprendizaje/rondas/r4_research_pares.md`, agente research).
+
+**La causa del "horrible" (E063).** La grilla de KML que uso todo el calco (0.32 s) estaba 110 ms tarde: el bombo
+arranca en 0.21 s (stem de bateria, compases 20, 100, 170 y 200). La transcripcion cuantizo el bajo una semicorchea
+antes de donde estaba: el bajo golpeaba justo antes de cada bombo, fuera del sidechain; y la voz real entraba 110 ms
+adelantada. El bajo del real es `...x..x....x..x.` (con fantasmas en las semicorcheas 2 y 10) y nunca toca en los
+tiempos; aun corrida, la transcripcion acertaba 45% (pone notas donde el bombo se filtra al stem de bajo).
+`scripts/ritmo_real.py` mide el ritmo de un stem por semicorchea con la grilla verificada en el bombo (corta si no
+cae en los tiempos) y `calco_kml.py grilla_real / bajo_ritmo_real` toma el ritmo del real y las alturas de la
+transcripcion. Se corrigio tambien la grilla de `comparar_ref.py` y del barrido de `live_instrumentos.py`.
+
+**El QA (`scripts/qa_tema.py`).** Compuerta antes de hacerle escuchar algo: con los stems secos mide la armonia compas
+por compas en todo el tema (croma de bajo + melodico contra bass + other del real) y cuantos compases con voz caen
+sobre otro acorde, el desfase de la voz por tramo, el ritmo por seccion stem contra stem, el espectro por seccion, lo
+robotico y las muestras en 0 dBFS; BLOQUEADO sale con 1. Sobre kml23 encontro lo que el DJ oyo: voz -110 ms en todas
+las secciones, bajo -0.2/-0.4 de ritmo, armonia 56% y 40% de los compases con voz sobre otro acorde. `robotico.py`
+NO veia lo que el DJ llama robotico (kml23L tenia menos compases clonados que el real).
+
+**Las primeras voces (E064-E066).** El loop del drop teselado no tiene los acordes del real en todas partes.
+`scripts/resecuenciar.py` elige para cada compas el compas del loop que suena mas parecido al real (Viterbi con
+premio por seguir la frase), con castigo a los compases ajenos, transportes solo dentro de Do menor, el catalogo por
+capa (en 71-79 el bajo esta apagado: elegir por un Sol que ponia el bajo dejo el pad en Sib) y el bajo conservando su
+ritmo y cambiando solo alturas. Armonia 56% -> 97%, voz sobre otro acorde 40% -> 3%, ritmo del bajo en el drop 0.93.
+
+**El ringtone.** Medido en el groove de kml23L contra KML: 40-63 Hz -7.8 dB, 63-125 -5.5, 8-16 kHz -6.5 y casi mono.
+Capa por capa: el Drum Buss de Live tenia "Damping Freq" en 9 kHz (un pasabajos sobre toda la bateria: `cadena_v7`
+lo abre), el bajo Saw Filter Bass tenia 5-7 dB de mas en 125-400 Hz (recorte en 250 Hz), el kick -2 dB y la voz 6-8 dB
+arriba del balance del real. Los hats pasan a 16 semicorcheas con los acentos del real compas a compas (groove_real;
+el micro-tiempo no se aplica: el metodo tiene un sesgo de -8.7 ms y la investigacion dice que el acento es lo que
+importa), con la curva de velocidad del kit y el sidechain de hats en 3 dB (12 dB mataban las semicorcheas "e").
+
+**Disco y memoria.** C: llego a 0.2 GB y un render se quedo sin memoria: el cache del estudio guardaba 149 MB por
+cada toma de Live (ahora no se cachean y el tope bajo a 3 GB); Live corto dos pasadas de efectos a los 300-319 s
+(`live_efectos.py` ahora corta si la toma es mas corta que el tema). Se borraron intermedios propios ya medidos.
+
+**Donde quedo.** kml29L (`postproduction/render/estudio/arreglo_kml29_live/kml29L.wav`): todas las capas en tiempo con el real (kick 0, hats -3, perc +6, bajo 0 ms), armonia 97%, voz sobre otro acorde 3%, hats por nivel 0.98-0.99, espectro del drop con 2 octavas a mas de 2 dB. kml30L (`arreglo_kml30_live/kml30L.wav`) le suma la base del groove que el DJ pidio: el golpe de contratiempo del real (hat abierto + la pandereta que mejor calza con lo que faltaba, elegida por espectro entre las panderetas de la Core Library), aire en el 2 y el 4 (Snare Succinct arriba de 2 kHz), kick y clap sin caja (EQ por celdas golpe x banda contra el real), el HPF del bajo por seccion (la forma lo automatizaba en 30 Hz y pisaba el valor fijo) y `scripts/calibrar_forma.py` (balance por seccion contra el stem del real); pero el espectro del drop quedo con 5 octavas afuera (8-16 kHz -2.7, 40-63 -3.1). Se le pone al DJ kml30L contra kml29L para que elija la base. Pendiente: un ajuste sistematico de EQ por seccion (no a mano), los hats del breakdown (0.4: el real cambia de patron ahi) y el timbre del pluck (rodado) que el DJ llamo pianos.
+
+---
+
 ## 2026-11-30 — disco externo y respaldo, el repo con agentes, y el calco con la armonia en fase e instrumentos de Ableton
 
 **El disco.** El DJ enchufo un Toshiba MG03ACA300 de 3 TB por USB (D:, NTFS, 2.2 TB libres; sin errores en el log

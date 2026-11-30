@@ -19,7 +19,8 @@ Timbre y forma miran una sola ventana (--seccion, por defecto drop) y piden la c
     python scripts/comparar_ref.py <wav nuevo> --stems <carpeta> --base kml17L_ref.json   # --observado listo
     python scripts/comparar_ref.py <wav> --config <json> --ventana drop 96 112   # otra referencia u otra ventana
 
-La referencia por defecto es Keep My Letters (`REF_KML`): el mp3 con la grilla corrida 0.32 s, 122 BPM, ventanas
+La referencia por defecto es Keep My Letters (`REF_KML`): el mp3 con la grilla en 0.21 s (el bombo; hasta 2026-11-30 decia
+0.32, 110 ms tarde), 122 BPM, ventanas
 groove 40-56, breakdown 132-150 y drop 164-180, y los stems de Demucs del tema entero (empiezan en 0). Otra va en un
 JSON con la misma forma que `REF_KML` (o bajo la clave "comparar_ref" de unos ajustes); los argumentos pisan al JSON.
 
@@ -76,7 +77,7 @@ REF_KML = {
     "referencia": {
         "archivo": str(MUSIC_LIBRARY_ROOT / "Biblioteca" / "2026" /
                        "Tantum, Hyunji-A - Keep My Letters (Simon Vuarambon Remix) [keep my letters].mp3"),
-        "corrimiento": 0.32,
+        "corrimiento": 0.21,
         "stems": "postproduction/stems/htdemucs/Tantum__Hyunji-A_-_Keep_My_Letters__Simo_0_446_1792419586_s0",
         "stems_desde": 0.0,
     },
