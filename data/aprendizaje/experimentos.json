@@ -3266,7 +3266,22 @@
    }
   ],
   "refuta_si": "alguna capa queda a mas de 8 ms del real en el drop, o el ritmo de hats por nivel no pasa de 0.8, o el DJ lo sigue sintiendo a destiempo",
-  "estado": "abierto"
+  "estado": "refutada",
+  "sin_ruido": true,
+  "resultado": {
+   "predicciones": [
+    "tiempo kick vs real (drop) ms: 15 -> 0 (se movio; ruido 0)",
+    "tiempo bajo vs real (drop) ms: 29 -> 0 (se movio; ruido 0)",
+    "tiempo hats vs real (drop) ms: 27 -> -2.9 (se movio; ruido 0)",
+    "ritmo drop hats (stems): ? -> 0.99 (base kml27 sin registro; pasa el umbral 0.85)",
+    "veredicto del DJ: sobre kml29 contra kml27 \"mejoro, pero le falta itera\" (2026-11-30); escuchando kml29L antes que kml30L: \"no gusta el 29\" (2026-12-01)"
+   ],
+   "distancia": null,
+   "laterales": [],
+   "fuente": "qa_tema.py: kml29L.qa.json (rama); la base kml27 es la medicion registrada en la hipotesis de E067",
+   "nota": "El REFUTADA automatico viene de como se cargo la prediccion: direccion \"~\" con umbral 6 queria decir \"a menos de 6 ms del real\" y aprender.py lo lee como \"no se mueve\". Contra el refuta_si escrito: ninguna capa queda a mas de 8 ms (maximo 2.9), el ritmo de hats del drop es 0.99, y el DJ no volvio a decir destiempo; dijo \"mejoro, pero le falta\". En el tiempo se sostiene. Pero kml29 como tema no le gusta. Dato lateral, no conclusion: el QA de espectro del drop pasaba en kml29L (2 octavas) y fallaba en kml30L (5), y la que no le gusto es kml29L."
+  },
+  "cerrado": "2026-12-01"
  },
  {
   "id": "E068",
