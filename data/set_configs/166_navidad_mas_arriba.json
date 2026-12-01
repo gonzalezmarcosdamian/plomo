@@ -23,5 +23,14 @@
   "Bluish en Spotify solo como edit",
   "Reborn, Tangiers, Giza, Neurotransmitter ya los toco (informa, no filtra)"
  ],
- "pendiente": "escucha del DJ en Spotify; despues revisor, Rekordbox y pen"
+ "pendiente": "escucha del DJ en Spotify; despues revisor, Rekordbox y pen",
+ "renders_v2": {
+  "ok": 19,
+  "revisar": [
+   "2->3 Neurotransmitter -> Love Made Me Do It (10:47): NaN, ventana corta",
+   "6->7 Tangiers -> Against All Odds (35:00): salto 2.1 dB",
+   "13->14 Babylon -> Giza (73:41): NaN, ventana corta"
+  ],
+  "choques_de_bajos": 0
+ }
 }
