@@ -3319,5 +3319,71 @@
   ],
   "refuta_si": "el espectro del groove queda con 4 o mas octavas a >2 dB, o el DJ no oye la base mejor que en kml29L",
   "estado": "abierto"
+ },
+ {
+  "id": "E069",
+  "fecha": "2026-12-01",
+  "hora": "2026-12-01T17:45:05",
+  "agente": "curador",
+  "objeto": "algoritmo",
+  "sobre": "armado del set 166 (modelo 165, mas energia por evidencia de pases y tandas)",
+  "receta": null,
+  "base": "165",
+  "rama": "166",
+  "metodo": "triangulacion",
+  "hipotesis": "Elegir por evidencia de intensidad (lugar en sets de pros y en sus tandas) con los mismos filtros de sostener del 165 (rango<=5.7, breakdown<=39) da un set que el DJ escucha mas arriba sin subir el tempo",
+  "cambio": "seleccion: pos de pros y tandas >= 0.7 pesa mas que la familia de los 3 primeros; BPM fijo 123-126",
+  "prediccion": [
+   {
+    "dimension": "share_arriba",
+    "direccion": "+"
+   },
+   {
+    "dimension": "pos_pros_mediana",
+    "direccion": "+"
+   },
+   {
+    "dimension": "bpm_mediana",
+    "direccion": "~"
+   },
+   {
+    "dimension": "veredicto_dj",
+    "direccion": "+"
+   }
+  ],
+  "refuta_si": "el DJ dice que el 166 no esta mas arriba que el 165, o la mediana de BPM sube mas de 0.5",
+  "estado": "abierto"
+ },
+ {
+  "id": "E070",
+  "fecha": "2026-12-01",
+  "hora": "2026-12-01T20:00:44",
+  "agente": "curador",
+  "objeto": "algoritmo",
+  "sobre": "reemplazos de los 5 huecos del 165 (perfil de energia aprendido de lo que saco)",
+  "receta": null,
+  "base": "sacados",
+  "rama": "reemplazos",
+  "metodo": "hipotetico-deductivo",
+  "hipotesis": "Lo que el DJ saco del 165 (Tidings, Black Mirage, Shine, Songstar, Azal) tiene menos tiempo en drop (0.18) y menos aire (3.8) que los 17 que dejo (0.31 y 4.9). Reemplazos con drop>=0.28 y aire>=4.3 los valida",
+  "cambio": "seleccion de huecos por perfil drop/aire/color + evidencia + groove con vecinos",
+  "prediccion": [
+   {
+    "dimension": "drop_mediana",
+    "direccion": "+",
+    "umbral": 0.28
+   },
+   {
+    "dimension": "aire_mediana",
+    "direccion": "+",
+    "umbral": 4.3
+   },
+   {
+    "dimension": "validados_por_el_dj",
+    "direccion": "+"
+   }
+  ],
+  "refuta_si": "el DJ vuelve a sacar 2 o mas de los 5 reemplazos",
+  "estado": "abierto"
  }
 ]

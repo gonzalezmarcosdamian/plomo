@@ -508,6 +508,26 @@ el arquitecto 33%, aprendizaje 55%.
 
 ---
 
+## 2026-12-01 — 165 v6 con los huecos llenos y 166, alternativa más arriba, en Spotify
+
+- **Spotify al día.** Las 27 listas coinciden con su receta. Lo que marcaba el validador en el 159 y el 162 eran claves
+  viejas del cache, no temas cambiados.
+- **165 v6.** "saque de 165 los que no van tenes que remplazar y subir energia en esos huecos, lo que deje esta
+  validado".
+  - Salieron Tidings, Black Mirage, Shine, Songstar y Azal.
+  - Lo que sacó tiene menos tiempo en drop y menos aire que lo que dejó: 0.18 contra 0.31, y 3.8 contra 4.9 (E070).
+  - Los reemplazos tienen ese perfil: Cosmos, Lunar Circuit, Initiation, Roots, Motor City y Control.
+  - 23 temas y 2:04:04 mezclados, juez OK, en Spotify.
+- **166.** "modelo 165 pero mas energia aun, no mas rapido". Es una alternativa al 165 que puede usar su reserva.
+  - El revisor bloqueó la v1 por evidencia floja y mal citada, una apertura de warm-up y Deep Truth sin segmentar.
+  - Con evidencia robusta (2 o más DJs independientes arriba), el 165 ya tenía el mejor material de pico.
+  - De 25 temas bajados con pases de pros pasaron 5. Los pros ponen arriba temas con breakdown largo, rango alto y
+    color oscuro, lo contrario de lo que pide el DJ.
+  - La v2 sale del perfil de energía más la evidencia: 23 temas, 2:06:17, juez OK, último tercio de 124 a 126, en
+    Spotify.
+- **Flujo.** "es mucho lo que tardas asique hace mas eficiente el flujo". Desde ahora cada vuelta de set va con juez,
+  renders y a Spotify. El revisor completo queda para antes de Rekordbox y el pen.
+
 ## 2026-11-28 — set 165 v5: salen Eskimo y Stella, Too High a la reserva, cierra Your Love
 
 "del 165 cambia eskimo", "magma viene volando y este hace un freno", "cambia stella". Los dos son cambios, no

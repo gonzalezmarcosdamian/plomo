@@ -1,0 +1,1073 @@
+{
+ "_que_es": "Candidatos de pico para el set 166 (Navidad, alternativa al 165): 'modelo 165 pero mas energia aun, no mas rapido'. Temas que NO estan en la biblioteca, en Muzpa, con pases ARRIBA de 2+ DJs de referencia o del vecindario en los ultimos 18 meses. Pedido del 2026-12-01; el revisor habia bloqueado la version anterior (batch_166) por evidencia floja: un pase.",
+ "generado": "2026-12-01",
+ "criterio_de_evidencia": {
+  "arriba": "pos >= 0.6, con pos = indice / (n - 1) entre los temas identificados del set (sin filas ID; una deteccion repetida seguida cuenta una vez; si el tema vuelve mas tarde, vale la primera)",
+  "ventana": "sets desde 2025-06-01. Fecha del titulo, la del set en set79 o la de subida en trackid. Un set fechado solo por el anio 2025 cuenta si el evento tiene mes conocido (Balance Croatia y Loveland en agosto, ADE en octubre); si no, no cuenta. Sin fecha, no cuenta",
+  "quien_cuenta": "DJs de referencia (los 20 de research_pros_161.djs_de_referencia + los que nombra el encargo: Digweed, Mayro, Martin Fredes, Mellino, Gai Barone, Molosh, Durante) o del vecindario (el resto del alias de peak/analyze.py: Sasha, Dave Seaman, Khen, Mantzur...)",
+  "no_cuentan": [
+   "el propio artista o remixer pasando su tema (tambien si esta en un b2b)",
+   "el programa del artista del tema (Selador Sessions = Dave Seaman, Transitions = Digweed, Oblivion = Rada, Limbo = Eze Arias, Flowing = Emi Galvan, Patterns = Gai Barone, 'X invites/presents')",
+   "el podcast o evento del sello del tema: el titulo, el canal o la URL del set nombran el sello (Balance Croatia con un tema de Balance Music, Mixologic en el canal de Sudbeat, Anjunadeep Open Air con un tema de Anjunadeep)",
+   "el dueno del sello (Hernan Cattaneo: sudbeat, John Digweed: bedrock, Guy J: lostfound/lostandfound, Nick Warren: soundgarden, Sasha: lastnightonearth, Dave Seaman: selador, D-Nox: sprout, Marsh: marshan, Eelke Kleijn: dayslikenights, Hraach: lostmiracle): es promocion propia, lo mismo que el podcast del sello. Si se quiere relajar, esos pases estan en pases_que_no_cuentan con el motivo",
+   "warm-ups y partes sueltas de un set ('Part 1', '1/2'): su tramo alto no es el de la noche",
+   "en Transitions, solo la primera hora es de Digweed; la segunda es del invitado",
+   "el mismo set dos veces (dos fuentes o dos detecciones): un pase por DJ y set; mismo DJ el mismo dia = mismo set"
+  ],
+  "independientes": "grupos de interpretes sin nadie en comun y en sets distintos: Rada y Rada b2b Vasami son el mismo DJ; Guy J b2b Mantzur y Cattaneo son dos",
+  "lista_principal": "2+ DJs independientes arriba",
+  "un_solo_dj": "1 DJ independiente arriba en 2+ sets distintos",
+  "orden": "DJs independientes (desc), despues posicion mediana de los pases arriba (mas arriba primero)"
+ },
+ "filtros_del_tema": [
+  "no esta en data/pool.json por titulo base + un artista (cualquier version); Songstar e I Love a Robot ya estan con otro nombre",
+  "no es de los 13 bajados hoy (data/batch_166.txt)",
+  "titulo no vetado ni cambiado en energia_percibida (Breathe, Fortuna, Before the Sun, NotKansas, Jolie Fille, Open Your Eyes, Reactive, We Are All, Desert Sunrise, Ultimate Sin, Eskimo, Stella, Pantheon, Paradise, Supernova), en ninguna version",
+  "ni Tronic ni Christian Smith",
+  "en Muzpa con la misma version que pasan los pros; genero Muzpa 'Progressive' (no Melodic House/Techno); 123-126 BPM y tonalidad menor (Camelot A) segun Muzpa",
+  "artista (o remixer) o sello en data/mundo_propio.json"
+ ],
+ "lectura": [
+  "Con la vara del encargo entran 5 temas a la lista principal y 7 a 'un solo DJ': 12 en total, menos que los 15-25 pedidos. No se relajo ningun filtro para llegar al numero: lo que queda a un filtro de distancia esta en cerca_no_entran, con el motivo.",
+  "Lo que mas recorta no es la evidencia sino el tema: de los temas con 2+ DJs independientes arriba, la mayoria cae por genero en Muzpa (Melodic House/Techno, House, Indie Dance), por 122 BPM o por estar fuera de mundo_propio. EMPHI - The Watcher es el caso mas claro: 4 DJs independientes arriba (Molosh, Eze Arias, Rada, Viana) y 122 BPM en Muzpa.",
+  "De los 12, 0 ya figuraban como candidatos en los research del 161, 164 o 165 (campo ya_propuesto_en).",
+  "Busqueda inversa (trackid por musicTrackId y set79 por nombre exacto) sobre los 119 candidatos que ya pasaban el filtro del tema: sumo 2 sets de trackid y 3 de set79 que no estaban. El corpus ya cubria casi todo lo que esas fuentes tienen de estos DJs; no hay mas evidencia ahi para promover temas de un pase."
+ ],
+ "metodo": "(1) Corpus del 161 (352 sets) + busqueda fresca en trackid por DJ (64 consultas) + paginas de DJ de set79 (34 DJs) + el feed RSS oficial de Resident (74 episodios desde 2025-06, tracklist numerado) + busqueda inversa en trackid (musicTrackId) y en set79 (/track/<Titulo - Artista>) de los candidatos. Deduplicado con las reglas del 161 (titulos y pares consecutivos compartidos, mismo DJ y evento) mas mismo DJ con fechas a 3 dias y la mitad de los titulos. (2) Quien toca: el titulo del set, con correcciones nuevas: Durante y Mayro en el alias; homonimos fuera (Sasha Crush/Geyer/Carassi/Foam, Marsh Crane); 'w John Digweed', 'feat X', 'Warm up for X' no hacen tocar a X; en Transitions el invitado nombrado antes del titulo es el que toca; y si el canal de trackid es de otro artista que se pasa a si mismo 2+ veces, el set es suyo (asi salio 'Live from Sasha Cathedral After Party', que es de Lloyd Barwood). (3) Pases y conteo segun criterio_de_evidencia. (4) Filtros del tema y Muzpa (solo el endpoint de busqueda, con cache; si los pros pasan la Extended y Muzpa la tiene, va la Extended).",
+ "fuentes": [
+  "scratchpad/pros161/corpus.json (352 sets: trackid, set79, Lost Miracle Radio, data/setlists)",
+  "trackid.net API publica: /api/public/audiostreams?keywords=<dj> (64 busquedas, 4 paginas), /api/public/audiostreams/<slug> (detalle con minuto), /api/public/musictracks?keywords= y /api/public/audiostreams?musicTrackId= (busqueda inversa de 119 candidatos)",
+  "set79.com: /dj/<nombre> (34 DJs), /tracklist/<ruta> (133 + 19 tracklists nuevos), /track/<Titulo - Artista> (busqueda inversa por nombre exacto, hasta 7 variantes por tema)",
+  "podcast.hernancattaneo.com/feed.xml: Resident 735-812 con tracklist numerado",
+  "Muzpa: endpoint de busqueda via scripts/muzpa_download.get_session (scratchpad/peak/mz.py). Nada se bajo",
+  "data/pool.json (biblioteca), data/batch_166.txt (bajados hoy), data/mundo_propio.json, data/energia_percibida.json (vetos), research_pros_161/164/165 (ya propuestos)"
+ ],
+ "fuentes_no_leidas": [
+  {
+   "fuente": "1001tracklists y Beatport",
+   "resultado": "fuera: Cloudflare (lo dice el agente research)"
+  },
+  {
+   "fuente": "Mixcloud API",
+   "que_se_probo": "cloudcasts de 25 cuentas de los DJs de referencia",
+   "resultado": "sin sets desde 2025-06 salvo Resident (ya leido por el feed) y un Patterns de Gai Barone"
+  },
+  {
+   "fuente": "sets sin fecha o fechados solo con el anio 2025",
+   "resultado": "no cuentan (Lemuria Boat Party 2025, Anjunadeep Malta 2025, setlists de Mellino sin fecha...). Ninguno le daria a un candidato que pasa el filtro del tema un segundo DJ independiente"
+  }
+ ],
+ "corpus": {
+  "sets_sin_duplicados": 651,
+  "sets_de_pros_y_vecindario": 550,
+  "en_ventana_con_fecha_verificable": 379,
+  "usables_para_arriba (sin warm-ups ni partes sueltas)": 362,
+  "por_fuente_en_ventana": {
+   "trackid": 249,
+   "resident_rss": 70,
+   "set79": 44,
+   "setlists": 16
+  },
+  "por_dj_en_ventana": {
+   "Hernan Cattaneo": 86,
+   "John Digweed": 71,
+   "Dave Seaman": 27,
+   "D-Nox": 13,
+   "Kamilo Sanclemente": 10,
+   "Marsh": 9,
+   "Martin Fredes": 9,
+   "Cendryma": 7,
+   "Ezequiel Arias": 6,
+   "Gai Barone": 6,
+   "Nicolas Rada": 5,
+   "Guy J": 5,
+   "Facundo Mohrr": 5,
+   "Khen": 5,
+   "Maze 28": 5,
+   "Sasha": 5,
+   "Rauschhaus": 5,
+   "Emi Galvan": 5,
+   "Simon Vuarambon": 5,
+   "John Digweed b2b Sasha": 5,
+   "Colyn": 5,
+   "Eelke Kleijn": 5,
+   "Kevin Di Serna": 5,
+   "Dilby": 4,
+   "Dmitry Molosh": 4,
+   "Antrim": 3,
+   "Volen Sentir": 3,
+   "Guy Mantzur": 3,
+   "Juan Pablo Torrez": 3,
+   "Mariano Mellino": 3,
+   "Jamie Stevens": 3,
+   "Danny Howells": 3,
+   "Hobin Rude": 3,
+   "Nicolas Rada b2b Marcelo Vasami": 2,
+   "Nick Warren": 2,
+   "Kasey Taylor b2b Gai Barone": 2,
+   "Hernan Cattaneo b2b Nick Warren": 2,
+   "Guy J b2b Guy Mantzur": 2,
+   "Eli Nissan": 2,
+   "Gorkiz": 2,
+   "Andre Moret": 2,
+   "Dowden": 2,
+   "Tim Green": 2,
+   "Ruben Karapetyan": 1,
+   "Nicolas Viana": 1,
+   "Paul Thomas": 1,
+   "Kasper Koman": 1,
+   "Agustin Pietrocola": 1,
+   "Chicola": 1,
+   "Ezequiel Arias b2b Marsh": 1,
+   "John Digweed b2b Hernan Cattaneo": 1,
+   "Mayro": 1,
+   "Kasey Taylor": 1,
+   "John Digweed b2b Dave Seaman": 1,
+   "John Digweed b2b Jamie Stevens": 1,
+   "John Digweed b2b Marcelo Vasami": 1,
+   "John Digweed b2b Tim Green": 1,
+   "Henry Saiz": 1,
+   "Ezequiel Arias b2b Durante": 1,
+   "Soundexile": 1,
+   "Tom Pavicich": 1
+  },
+  "sin_contar_por_fecha": {
+   "antes de 2025-06": 84,
+   "sin fecha": 76,
+   "solo el anio 2025: no se sabe si es desde junio": 11
+  },
+  "agregados_hoy": {
+   "corpus_del_161": 352,
+   "trackid_busqueda_por_dj": 135,
+   "resident_feed_oficial": 70,
+   "set79": 94
+  }
+ },
+ "descartes_antes_de_muzpa (temas con algun pase de pro)": {
+  "en la biblioteca": 283,
+  "bajado hoy (batch_166)": 9,
+  "vetado o cambiado por el DJ (titulo)": 8,
+  "Tronic / Christian Smith": 3,
+  "ya en la biblioteca con otro nombre": 1
+ },
+ "descartes": {
+  "un solo pase arriba que cuenta": 1173,
+  "fuera de mundo_propio (sello de trackid; no se busco en Muzpa)": 14,
+  "genero en Muzpa: Melodic House/Techno": 12,
+  "BPM de Muzpa fuera de 123-126": 10,
+  "no esta en Muzpa (con la misma version)": 7,
+  "genero en Muzpa: Electronica": 3,
+  "fuera de mundo_propio": 3,
+  "genero en Muzpa: House": 3,
+  "genero en Muzpa: Tech House": 2,
+  "genero en Muzpa: Indie Dance": 2,
+  "genero en Muzpa: Afro House": 2,
+  "genero en Muzpa: Deep House": 1,
+  "tonalidad mayor (B)": 1,
+  "BPM de set79 fuera de 121-128 (no se busco en Muzpa)": 1
+ },
+ "principal": [
+  {
+   "tema": "Amtrac - Just (Patrice Baumel Extended Remix)",
+   "muzpa_nombre": "Amtrac - Just (Patrice Baumel Remix)",
+   "muzpa_id": 8244584,
+   "en_muzpa": true,
+   "bpm": 125,
+   "key": "4A",
+   "sello": "Crosstown Rebels",
+   "genero_muzpa": "Progressive",
+   "publicado_muzpa": "2025-08-29",
+   "fuente_bpm_key": "Muzpa (la key de Rekordbox manda al mezclar y puede no coincidir)",
+   "n_djs_independientes": 3,
+   "djs_independientes": [
+    "Antrim",
+    "Khen",
+    "Nick Warren"
+   ],
+   "n_sets_arriba": 3,
+   "pos_mediana": 0.926,
+   "pases_arriba": [
+    {
+     "dj": "Antrim",
+     "set": "ANTRIM - 5hs Set, Live at La Biblioteca x Somos Produce, Buenos Aires | 11.10.25.",
+     "fecha": "2025-10-11",
+     "fecha_es": "fecha del titulo",
+     "pos": 0.975,
+     "orden": "40/41",
+     "tipo_set": "late",
+     "dur_h": 5.0,
+     "fuente": "trackid",
+     "url": "https://www.youtube.com/watch?v=LYQc6deLUSI"
+    },
+    {
+     "dj": "Khen",
+     "set": "Khen Live @ Desert In Me, Palacio Alsina Buenos Aires, Argentina 2025-08-01 with tracklist",
+     "fecha": "2025-08-01",
+     "fecha_es": "set",
+     "pos": 0.926,
+     "orden": "26/28",
+     "tipo_set": "club",
+     "dur_h": 3.0,
+     "fuente": "set79",
+     "url": "https://soundcloud.com/120bpm-238035343/khen-live-desert-in-me-palacio-alsina-buenos-aires-argentina-2025-08-01-with-tracklist"
+    },
+    {
+     "dj": "Nick Warren",
+     "set": "Live From Balance Croatia 2025: Nick Warren",
+     "fecha": "2025-09-02",
+     "fecha_es": "subida",
+     "pos": 0.654,
+     "orden": "18/27",
+     "tipo_set": "club",
+     "dur_h": 3.0,
+     "fuente": "trackid",
+     "url": "https://soundcloud.com/balance-series/live-from-balance-croatia-2025-nick-warren"
+    }
+   ],
+   "pases_que_no_cuentan": [],
+   "de_su_mundo": {
+    "artistas": [],
+    "sello": "Crosstown Rebels"
+   },
+   "ya_propuesto_en": [],
+   "notas": []
+  },
+  {
+   "tema": "Togni - Core Heat (Extended Mix)",
+   "muzpa_nombre": "Togni, Anonimat - Core Heat (Extended Mix)",
+   "muzpa_id": 8905157,
+   "en_muzpa": true,
+   "bpm": 124,
+   "key": "1A",
+   "sello": "Plaisirs Sonores Records",
+   "genero_muzpa": "Progressive",
+   "publicado_muzpa": "2026-05-09",
+   "fuente_bpm_key": "Muzpa (la key de Rekordbox manda al mezclar y puede no coincidir)",
+   "n_djs_independientes": 2,
+   "djs_independientes": [
+    "Guy Mantzur",
+    "Martin Fredes"
+   ],
+   "n_sets_arriba": 2,
+   "pos_mediana": 0.959,
+   "pases_arriba": [
+    {
+     "dj": "Guy Mantzur",
+     "set": "GUY MANTZUR  | LIVE SET POP UP - Palacio Municipal de Morón - 01.10",
+     "fecha": "2026-11-11",
+     "fecha_es": "subida",
+     "pos": 1.0,
+     "orden": "11/11",
+     "tipo_set": "club",
+     "dur_h": 2.2,
+     "fuente": "trackid",
+     "url": "https://www.youtube.com/watch?v=xnj0wC7o2T0"
+    },
+    {
+     "dj": "Martin Fredes",
+     "set": "Live From Balance Croatia 2025: Martin Fredes",
+     "fecha": "2025-09-01",
+     "fecha_es": "subida",
+     "pos": 0.917,
+     "orden": "12/13",
+     "tipo_set": "club",
+     "dur_h": 1.0,
+     "fuente": "trackid",
+     "url": "https://soundcloud.com/balance-series/live-from-balance-croatia-2025-martin-fredes"
+    }
+   ],
+   "pases_que_no_cuentan": [],
+   "de_su_mundo": {
+    "artistas": [],
+    "sello": "Plaisirs Sonores Records"
+   },
+   "ya_propuesto_en": [],
+   "notas": [
+    "1 de 2 pases arriba no dicen la version, y Muzpa tiene tambien: Hernan Cattaneo & Marcelo Vasami Extended Remix"
+   ]
+  },
+  {
+   "tema": "L.GU., Pete K - This Moment (Extended Mix)",
+   "muzpa_nombre": "Pete K, L.GU. - This Moment (Extended Mix)",
+   "muzpa_id": 8343399,
+   "en_muzpa": true,
+   "bpm": 124,
+   "key": "11A",
+   "sello": "Colorize (Enhanced)",
+   "genero_muzpa": "Progressive",
+   "publicado_muzpa": "2025-10-10",
+   "fuente_bpm_key": "Muzpa (la key de Rekordbox manda al mezclar y puede no coincidir)",
+   "n_djs_independientes": 2,
+   "djs_independientes": [
+    "Andre Moret",
+    "Marsh"
+   ],
+   "n_sets_arriba": 2,
+   "pos_mediana": 0.866,
+   "pases_arriba": [
+    {
+     "dj": "Andre Moret",
+     "set": "641: André Moret",
+     "fecha": "2025-11-03",
+     "fecha_es": "subida",
+     "pos": 0.875,
+     "orden": "8/9",
+     "tipo_set": "club",
+     "dur_h": 1.2,
+     "fuente": "trackid",
+     "url": "https://soundcloud.com/alaplay/641-andre-moret"
+    },
+    {
+     "dj": "Marsh",
+     "set": "Marsh Live @ Leonardslee Gardens, United Kingdom 2025-12-09 with tracklist",
+     "fecha": "2025-12-09",
+     "fecha_es": "set",
+     "pos": 0.857,
+     "orden": "19/22",
+     "tipo_set": "club",
+     "dur_h": 2.0,
+     "fuente": "set79",
+     "url": "https://soundcloud.com/120bpm-238035343/marsh-live-leonardslee-gardens-united-kingdom-2025-12-09-with-tracklist"
+    }
+   ],
+   "pases_que_no_cuentan": [],
+   "de_su_mundo": {
+    "artistas": [],
+    "sello": "Colorize (Enhanced)"
+   },
+   "ya_propuesto_en": [],
+   "notas": []
+  },
+  {
+   "tema": "Lloyd Barwood - Chain Of Thoughts (Extended)",
+   "muzpa_nombre": "Lloyd Barwood - Chain Of Thoughts (Original Mix)",
+   "muzpa_id": 8381770,
+   "en_muzpa": true,
+   "bpm": 125,
+   "key": "4A",
+   "sello": "Last Night On Earth",
+   "genero_muzpa": "Progressive",
+   "publicado_muzpa": "2025-10-24",
+   "fuente_bpm_key": "Muzpa (la key de Rekordbox manda al mezclar y puede no coincidir)",
+   "n_djs_independientes": 2,
+   "djs_independientes": [
+    "Dave Seaman",
+    "Nicolas Viana"
+   ],
+   "n_sets_arriba": 2,
+   "pos_mediana": 0.8,
+   "pases_arriba": [
+    {
+     "dj": "Dave Seaman",
+     "set": "Selador Sessions 334 | Dave Seaman's Radio Therapy",
+     "fecha": "2025-10-02",
+     "fecha_es": "subida",
+     "pos": 0.6,
+     "orden": "4/6",
+     "tipo_set": "radio",
+     "dur_h": 1.0,
+     "fuente": "trackid",
+     "url": "https://soundcloud.com/selador-recordings/selador-sessions-334-dave"
+    },
+    {
+     "dj": "Nicolas Viana",
+     "set": "MAEZBI b2b NICOLAS VIANA Live Set @ La Biblioteca x Progressive Argentina, Buenos Aires 02.04.26",
+     "fecha": "2026-04-02",
+     "fecha_es": "fecha del titulo",
+     "pos": 1.0,
+     "orden": "34/34",
+     "tipo_set": "club",
+     "dur_h": 4.0,
+     "fuente": "trackid",
+     "url": "https://www.youtube.com/watch?v=5IFklTBMteU"
+    }
+   ],
+   "pases_que_no_cuentan": [],
+   "de_su_mundo": {
+    "artistas": [
+     "lloyd barwood"
+    ],
+    "sello": "Last Night On Earth"
+   },
+   "ya_propuesto_en": [],
+   "notas": [
+    "Dave Seaman: el set tiene solo 6 temas identificados (Selador Sessions 334 | Dave Seaman's Radio Therapy)"
+   ]
+  },
+  {
+   "tema": "Dosem - Levitize (Extended Mix)",
+   "muzpa_nombre": "Dosem - Levitize (Extended Mix)",
+   "muzpa_id": 8713192,
+   "en_muzpa": true,
+   "bpm": 125,
+   "key": "3A",
+   "sello": "Anjunadeep",
+   "genero_muzpa": "Progressive",
+   "publicado_muzpa": "2026-02-26",
+   "fuente_bpm_key": "Muzpa (la key de Rekordbox manda al mezclar y puede no coincidir)",
+   "n_djs_independientes": 2,
+   "djs_independientes": [
+    "Hernan Cattaneo",
+    "Marsh"
+   ],
+   "n_sets_arriba": 2,
+   "pos_mediana": 0.734,
+   "pases_arriba": [
+    {
+     "dj": "Hernan Cattaneo",
+     "set": "Hernan Cattaneo - Resident Episode 811",
+     "fecha": "2026-11-21",
+     "fecha_es": "episodio (feed oficial)",
+     "pos": 0.667,
+     "orden": "7/10",
+     "tipo_set": "radio",
+     "dur_h": 1.0,
+     "fuente": "resident_rss",
+     "url": "https://podcast.hernancattaneo.com/feed.xml"
+    },
+    {
+     "dj": "Marsh",
+     "set": "MARSH - Lightning in a Bottle 2026 Exclusive Mix Tracklist",
+     "fecha": "2026",
+     "fecha_es": "anio del titulo (2026)",
+     "pos": 0.8,
+     "orden": "9/11",
+     "tipo_set": "club",
+     "dur_h": 0.9,
+     "fuente": "set79",
+     "url": "https://soundcloud.com/thedolab/marsh"
+    }
+   ],
+   "pases_que_no_cuentan": [],
+   "de_su_mundo": {
+    "artistas": [
+     "dosem"
+    ],
+    "sello": "Anjunadeep"
+   },
+   "ya_propuesto_en": [],
+   "notas": []
+  }
+ ],
+ "un_solo_dj": [
+  {
+   "tema": "Matter & Dimuth K - Road to stanton moor (Cortona Remix)",
+   "muzpa_nombre": "Matter, Dimuth K - Road to Stanton Moor (Cortona Remix)",
+   "muzpa_id": 9279323,
+   "en_muzpa": true,
+   "bpm": 125,
+   "key": "9A",
+   "sello": "onedotsixtwo",
+   "genero_muzpa": "Progressive",
+   "publicado_muzpa": "2026-09-26",
+   "fuente_bpm_key": "Muzpa (la key de Rekordbox manda al mezclar y puede no coincidir)",
+   "n_djs_independientes": 1,
+   "djs_independientes": [
+    "Hernan Cattaneo"
+   ],
+   "n_sets_arriba": 2,
+   "pos_mediana": 0.945,
+   "pases_arriba": [
+    {
+     "dj": "Hernan Cattaneo",
+     "set": "Hernan Cattaneo - Resident Episode 747",
+     "fecha": "2025-08-30",
+     "fecha_es": "episodio (feed oficial)",
+     "pos": 0.889,
+     "orden": "9/10",
+     "tipo_set": "radio",
+     "dur_h": 1.0,
+     "fuente": "resident_rss",
+     "url": "https://podcast.hernancattaneo.com/feed.xml"
+    },
+    {
+     "dj": "Hernan Cattaneo",
+     "set": "Hernan Cattaneo - Resident Episode 750",
+     "fecha": "2025-09-20",
+     "fecha_es": "episodio (feed oficial)",
+     "pos": 1.0,
+     "orden": "9/9",
+     "tipo_set": "radio",
+     "dur_h": 1.0,
+     "fuente": "resident_rss",
+     "url": "https://podcast.hernancattaneo.com/feed.xml"
+    }
+   ],
+   "pases_que_no_cuentan": [],
+   "de_su_mundo": {
+    "artistas": [
+     "matter"
+    ],
+    "sello": "onedotsixtwo"
+   },
+   "ya_propuesto_en": [],
+   "notas": []
+  },
+  {
+   "tema": "André Moret - Enough (Agustin Pietrocola Remix)",
+   "muzpa_nombre": "Andre Moret - Enough (Agustin Pietrocola Remix)",
+   "muzpa_id": 9076899,
+   "en_muzpa": true,
+   "bpm": 123,
+   "key": "3A",
+   "sello": "Nightcolours",
+   "genero_muzpa": "Progressive",
+   "publicado_muzpa": "2026-06-28",
+   "fuente_bpm_key": "Muzpa (la key de Rekordbox manda al mezclar y puede no coincidir)",
+   "n_djs_independientes": 1,
+   "djs_independientes": [
+    "Martin Fredes"
+   ],
+   "n_sets_arriba": 2,
+   "pos_mediana": 0.944,
+   "pases_arriba": [
+    {
+     "dj": "Martin Fredes",
+     "set": "Martin Fredes @La Biblioteca Buenos Aires Junio 2026",
+     "fecha": "2026-06-30",
+     "fecha_es": "subida",
+     "pos": 0.944,
+     "orden": "18/19",
+     "tipo_set": "club",
+     "dur_h": 3.1,
+     "fuente": "trackid",
+     "url": "https://www.youtube.com/watch?v=y_fMoosi3AM"
+    },
+    {
+     "dj": "Martin Fredes",
+     "set": "Martin Fredes live at The Soundgarden Cova Santa Ibiza with Hernan Cattaneo & Nick Warren",
+     "fecha": "2026-07-10",
+     "fecha_es": "subida",
+     "pos": 0.944,
+     "orden": "18/19",
+     "tipo_set": "club",
+     "dur_h": 1.6,
+     "fuente": "trackid",
+     "url": "https://soundcloud.com/martin_fredes/martin-fredes-live-at-the"
+    }
+   ],
+   "pases_que_no_cuentan": [],
+   "de_su_mundo": {
+    "artistas": [
+     "agustin pietrocola"
+    ],
+    "sello": "Nightcolours"
+   },
+   "ya_propuesto_en": [],
+   "notas": [
+    "Martin Fredes: set de la misma noche que Hernan Cattaneo & Nick Warren: puede haber sido el arranque"
+   ]
+  },
+  {
+   "tema": "Boxer - Ease Yourself Back into Consciousness",
+   "muzpa_nombre": "Boxer - Ease Yourself Back into Consciousness (Original Mix)",
+   "muzpa_id": 8993423,
+   "en_muzpa": true,
+   "bpm": 125,
+   "key": "8A",
+   "sello": "Houstrike",
+   "genero_muzpa": "Progressive",
+   "publicado_muzpa": "2026-06-10",
+   "fuente_bpm_key": "Muzpa (la key de Rekordbox manda al mezclar y puede no coincidir)",
+   "n_djs_independientes": 1,
+   "djs_independientes": [
+    "Dave Seaman"
+   ],
+   "n_sets_arriba": 2,
+   "pos_mediana": 0.847,
+   "pases_arriba": [
+    {
+     "dj": "Dave Seaman",
+     "set": "Selador Sessions 382 | Dave Seaman's Radio Therapy",
+     "fecha": "2026-09-03",
+     "fecha_es": "subida",
+     "pos": 0.75,
+     "orden": "7/9",
+     "tipo_set": "radio",
+     "dur_h": 1.0,
+     "fuente": "trackid",
+     "url": "https://soundcloud.com/selador-recordings/selador-sessions-382-dave"
+    },
+    {
+     "dj": "Dave Seaman",
+     "set": "Dave Seaman B2B Anthony Pappa: Live from Balance Croatia 2026",
+     "fecha": "2026-11-23",
+     "fecha_es": "subida",
+     "pos": 0.944,
+     "orden": "18/19",
+     "tipo_set": "club",
+     "dur_h": 3.0,
+     "fuente": "trackid",
+     "url": "https://soundcloud.com/balance-series/dave-seaman-b2b-anthony-pappa-balance-croatia-2026"
+    }
+   ],
+   "pases_que_no_cuentan": [],
+   "de_su_mundo": {
+    "artistas": [
+     "boxer"
+    ],
+    "sello": null
+   },
+   "ya_propuesto_en": [],
+   "notas": []
+  },
+  {
+   "tema": "Rolasoul - Phoenix",
+   "muzpa_nombre": "Rolasoul - Phoenix (Original Mix)",
+   "muzpa_id": 8092074,
+   "en_muzpa": true,
+   "bpm": 123,
+   "key": "4A",
+   "sello": "Plastic Fantastic Records",
+   "genero_muzpa": "Progressive",
+   "publicado_muzpa": "2025-06-20",
+   "fuente_bpm_key": "Muzpa (la key de Rekordbox manda al mezclar y puede no coincidir)",
+   "n_djs_independientes": 1,
+   "djs_independientes": [
+    "Mariano Mellino"
+   ],
+   "n_sets_arriba": 2,
+   "pos_mediana": 0.822,
+   "pases_arriba": [
+    {
+     "dj": "Mariano Mellino",
+     "set": "AUDIOHOLICS × MARIANO MELLINO | EPISODE 0032025 | ROSARIO",
+     "fecha": "2025-07-27",
+     "fecha_es": "subida",
+     "pos": 0.697,
+     "orden": "24/34",
+     "tipo_set": "late",
+     "dur_h": 4.0,
+     "fuente": "trackid",
+     "url": "https://www.youtube.com/watch?v=9mt_4awCom0"
+    },
+    {
+     "dj": "Mariano Mellino",
+     "set": "Live From Balance Croatia 2025: Mariano Mellino",
+     "fecha": "2025-08-27",
+     "fecha_es": "subida",
+     "pos": 0.947,
+     "orden": "19/20",
+     "tipo_set": "club",
+     "dur_h": 2.4,
+     "fuente": "trackid",
+     "url": "https://soundcloud.com/balance-series/live-from-balance-croatia-2025-mariano-mellino"
+    }
+   ],
+   "pases_que_no_cuentan": [],
+   "de_su_mundo": {
+    "artistas": [],
+    "sello": "Plastic Fantastic Records"
+   },
+   "ya_propuesto_en": [],
+   "notas": [
+    "2 de 2 pases arriba no dicen la version, y Muzpa tiene tambien: Hernan Cattaneo & Mercurio Remix"
+   ]
+  },
+  {
+   "tema": "John Digweed, Marc Romboy, Nick Muir - Sigani Meomchun (Extended Mix)",
+   "muzpa_nombre": "Nick Muir, Marc Romboy, John Digweed - Sigani Meomchun (Extended Mix)",
+   "muzpa_id": 8537630,
+   "en_muzpa": true,
+   "bpm": 126,
+   "key": "9A",
+   "sello": "Bedrock",
+   "genero_muzpa": "Progressive",
+   "publicado_muzpa": "2025-12-20",
+   "fuente_bpm_key": "Muzpa (la key de Rekordbox manda al mezclar y puede no coincidir)",
+   "n_djs_independientes": 1,
+   "djs_independientes": [
+    "Hernan Cattaneo"
+   ],
+   "n_sets_arriba": 2,
+   "pos_mediana": 0.795,
+   "pases_arriba": [
+    {
+     "dj": "Hernan Cattaneo",
+     "set": "Hernan Cattaneo: Live from Balance Croatia 2025",
+     "fecha": "2025-08",
+     "fecha_es": "mes del evento",
+     "pos": 0.923,
+     "orden": "25/27",
+     "tipo_set": "club",
+     "dur_h": 3.0,
+     "fuente": "trackid",
+     "url": "https://www.youtube.com/watch?v=dbUFAdSM6MA"
+    },
+    {
+     "dj": "Hernan Cattaneo",
+     "set": "Hernan Cattaneo - Resident Episode 751",
+     "fecha": "2025-09-27",
+     "fecha_es": "episodio (feed oficial)",
+     "pos": 0.667,
+     "orden": "7/10",
+     "tipo_set": "radio",
+     "dur_h": 1.0,
+     "fuente": "resident_rss",
+     "url": "https://podcast.hernancattaneo.com/feed.xml"
+    }
+   ],
+   "pases_que_no_cuentan": [
+    {
+     "dj": "John Digweed",
+     "set": "John Digweed - Forja (Argentina) 20-06-2025 - Full Set",
+     "fecha": "2025-06-20",
+     "pos": 0.939,
+     "motivo": "propio artista o remixer (John Digweed)"
+    },
+    {
+     "dj": "John Digweed",
+     "set": "John Digweed - Transitions 1095",
+     "fecha": "2025-08-25",
+     "pos": 0.833,
+     "motivo": "propio artista o remixer (John Digweed)"
+    },
+    {
+     "dj": "John Digweed b2b Sasha",
+     "set": "Sasha & Digweed @bolivarbeachclub  Athens 07 Jun 25",
+     "fecha": "2025-07-09",
+     "pos": 0.75,
+     "motivo": "propio artista o remixer (John Digweed)"
+    }
+   ],
+   "de_su_mundo": {
+    "artistas": [],
+    "sello": "Bedrock"
+   },
+   "ya_propuesto_en": [],
+   "notas": [
+    "1 de 2 pases arriba no dicen la version, y Muzpa tiene tambien: Maxim Lany Remix, Synthapella, Synthapella Synthapella"
+   ]
+  },
+  {
+   "tema": "Aubrey Fry - Begone (Nick Stoynoff Remix)",
+   "muzpa_nombre": "Aubrey Fry - Begone (Nick Stoynoff Remix)",
+   "muzpa_id": 7689973,
+   "en_muzpa": true,
+   "bpm": 123,
+   "key": "9A",
+   "sello": "Bedrock",
+   "genero_muzpa": "Progressive",
+   "publicado_muzpa": "2024-12-07",
+   "fuente_bpm_key": "Muzpa (la key de Rekordbox manda al mezclar y puede no coincidir)",
+   "n_djs_independientes": 1,
+   "djs_independientes": [
+    "Mariano Mellino"
+   ],
+   "n_sets_arriba": 2,
+   "pos_mediana": 0.785,
+   "pases_arriba": [
+    {
+     "dj": "Mariano Mellino",
+     "set": "AUDIOHOLICS × MARIANO MELLINO | EPISODE 0032025 | ROSARIO",
+     "fecha": "2025-07-27",
+     "fecha_es": "subida",
+     "pos": 0.939,
+     "orden": "32/34",
+     "tipo_set": "late",
+     "dur_h": 4.0,
+     "fuente": "trackid",
+     "url": "https://www.youtube.com/watch?v=9mt_4awCom0"
+    },
+    {
+     "dj": "Mariano Mellino",
+     "set": "Live From Balance Croatia 2025: Mariano Mellino",
+     "fecha": "2025-08-27",
+     "fecha_es": "subida",
+     "pos": 0.632,
+     "orden": "13/20",
+     "tipo_set": "club",
+     "dur_h": 2.4,
+     "fuente": "trackid",
+     "url": "https://soundcloud.com/balance-series/live-from-balance-croatia-2025-mariano-mellino"
+    }
+   ],
+   "pases_que_no_cuentan": [],
+   "de_su_mundo": {
+    "artistas": [],
+    "sello": "Bedrock"
+   },
+   "ya_propuesto_en": [],
+   "notas": []
+  },
+  {
+   "tema": "Zehv - Are We Dreaming",
+   "muzpa_nombre": "Zehv - Are We Dreaming (Original Mix)",
+   "muzpa_id": 7734567,
+   "en_muzpa": true,
+   "bpm": 124,
+   "key": "6A",
+   "sello": "PURRFECTION",
+   "genero_muzpa": "Progressive",
+   "publicado_muzpa": "2024-11-28",
+   "fuente_bpm_key": "Muzpa (la key de Rekordbox manda al mezclar y puede no coincidir)",
+   "n_djs_independientes": 1,
+   "djs_independientes": [
+    "Khen"
+   ],
+   "n_sets_arriba": 2,
+   "pos_mediana": 0.69,
+   "pases_arriba": [
+    {
+     "dj": "Khen",
+     "set": "Balance Croatia 030: Khen",
+     "fecha": "2025-07-01",
+     "fecha_es": "subida",
+     "pos": 0.75,
+     "orden": "4/5",
+     "tipo_set": "club",
+     "dur_h": 1.1,
+     "fuente": "trackid",
+     "url": "https://soundcloud.com/balance-series/balance-croatia-030-khen"
+    },
+    {
+     "dj": "Khen",
+     "set": "Khen Live @ Desert In Me, Palacio Alsina Buenos Aires, Argentina 2025-08-01 with tracklist",
+     "fecha": "2025-08-01",
+     "fecha_es": "set",
+     "pos": 0.63,
+     "orden": "18/28",
+     "tipo_set": "club",
+     "dur_h": 3.0,
+     "fuente": "set79",
+     "url": "https://soundcloud.com/120bpm-238035343/khen-live-desert-in-me-palacio-alsina-buenos-aires-argentina-2025-08-01-with-tracklist"
+    }
+   ],
+   "pases_que_no_cuentan": [],
+   "de_su_mundo": {
+    "artistas": [],
+    "sello": "PURRFECTION"
+   },
+   "ya_propuesto_en": [],
+   "notas": [
+    "2 de 2 pases arriba no dicen la version, y Muzpa tiene tambien: Forty Cats Remix",
+    "Khen: el set tiene solo 5 temas identificados (Balance Croatia 030: Khen)"
+   ]
+  }
+ ],
+ "cerca_no_entran": {
+  "_que_es": "NO se proponen: tienen la evidencia (2+ DJs arriba) pero fallan un filtro del tema por poco (BPM 121-122/127, fuera de su mundo, Melodic House/Techno en Muzpa) o solo entran si cuenta el dueno del sello. Quedan para que el DJ decida si algun filtro se mueve",
+  "temas": [
+   {
+    "tema": "EMPHI - The Watcher",
+    "muzpa_nombre": "EMPHI - The Watcher (Original Mix)",
+    "bpm": 122,
+    "key": "8A",
+    "sello": "Melorama Música",
+    "genero_muzpa": "Progressive",
+    "no_entra_por": "BPM 122 fuera de 123-126",
+    "n_djs_independientes": 4,
+    "djs_independientes": [
+     "Dmitry Molosh",
+     "Ezequiel Arias",
+     "Nicolas Rada",
+     "Nicolas Viana"
+    ],
+    "pases_arriba": [
+     "Dmitry Molosh 1.0 - Dmitry Molosh - Live from Warsaw by Chromatic [24.04.2026] (2026-04-24)",
+     "Ezequiel Arias 0.688 - • Ezequiel Arias - Limbo #040 Live at Nom, Barcelona (2025-10-18)",
+     "Nicolas Rada 0.731 - Oblivion Episode #59 Live at La Biblioteca All Night Long 04.04.26 (2026-04-04)",
+     "Nicolas Viana 0.727 - MAEZBI b2b NICOLAS VIANA Live Set @ La Biblioteca x Progressive Argent (2026-04-02)"
+    ]
+   },
+   {
+    "tema": "Jamie Stevens - With You",
+    "muzpa_nombre": "Jamie Stevens - With You (Original Mix)",
+    "bpm": 125,
+    "key": "10A",
+    "sello": "Music To Die For Recordings",
+    "genero_muzpa": "Melodic House/Techno",
+    "no_entra_por": "genero en Muzpa: Melodic House/Techno",
+    "n_djs_independientes": 3,
+    "djs_independientes": [
+     "Gai Barone b2b Kasey Taylor",
+     "John Digweed",
+     "Martin Fredes"
+    ],
+    "pases_arriba": [
+     "John Digweed 0.909 - John Digweed - Transitions 1130 ( Bedrock Sunset Cruise Miami with Joh (2026-04-25)",
+     "Kasey Taylor b2b Gai Barone 0.955 - Balance Craotia 018: Kasey Taylor & Gai Barone (2026-04-21)",
+     "Martin Fredes 0.75 - Martin Fredes B2B Unai Garcia | Progressive House Live DJ Set @ Jodita (2026-06-26)"
+    ]
+   },
+   {
+    "tema": "Monojoke & Amaare - Departure (Extended Mix)",
+    "muzpa_nombre": "Monojoke, Amaare - Departure (Extended Mix)",
+    "bpm": 122,
+    "key": "7A",
+    "sello": "Univack",
+    "genero_muzpa": "Progressive",
+    "no_entra_por": "BPM 122 fuera de 123-126",
+    "n_djs_independientes": 2,
+    "djs_independientes": [
+     "Dave Seaman",
+     "Nicolas Rada"
+    ],
+    "pases_arriba": [
+     "Dave Seaman 0.714 - Selador Sessions 371 | Dave Seaman (2026-06-19)",
+     "Nicolas Rada 0.657 - Oblivion Episode #59 Live at La Biblioteca All Night Long 04.04.26 (2026-04-04)"
+    ]
+   },
+   {
+    "tema": "HOSH & 1979 - Midnight (The Hanging Tree) [feat. Jalja]",
+    "muzpa_nombre": "Hosh & 1979 feat. Jalja - Midnight (The Hanging Tree Original Mix)",
+    "bpm": 124,
+    "key": "8A",
+    "sello": "INSTANT FRYHIDE",
+    "genero_muzpa": "Progressive",
+    "no_entra_por": "ni el artista ni el sello estan en mundo_propio",
+    "n_djs_independientes": 2,
+    "djs_independientes": [
+     "Cendryma",
+     "Marsh"
+    ],
+    "pases_arriba": [
+     "Cendryma 0.727 - Cendryma - DJ Set: 21 Sept 2025 Tracklist (2025-09-21)",
+     "Marsh 0.929 - MARSH - Loveland Festival 2026 (08-08-2026) (2026-08-08)"
+    ]
+   },
+   {
+    "tema": "Dmitry Molosh - Color (Extended Mix)",
+    "muzpa_nombre": "Dmitry Molosh - Color (Extended Mix)",
+    "bpm": 121,
+    "key": "10A",
+    "sello": "Proton Music",
+    "genero_muzpa": "Progressive",
+    "no_entra_por": "BPM 121 fuera de 123-126",
+    "n_djs_independientes": 2,
+    "djs_independientes": [
+     "Antrim",
+     "Cendryma"
+    ],
+    "pases_arriba": [
+     "Antrim 0.875 - ANTRIM - 5hs Set, Live at La Biblioteca x Somos Produce, Buenos Aires  (2025-10-11)",
+     "Cendryma 0.857 - Cendryma - DJ Set: 27 Feb 2026 (2026-02-27)"
+    ]
+   },
+   {
+    "tema": "Luciano Pelliza - Solvent Frequencies",
+    "muzpa_nombre": "Luciano Pelliza - Solvent Frequencies (Original Mix)",
+    "bpm": 123,
+    "key": "8A",
+    "sello": "Or Two Strangers",
+    "genero_muzpa": "Progressive",
+    "no_entra_por": "ni el artista ni el sello estan en mundo_propio",
+    "n_djs_independientes": 2,
+    "djs_independientes": [
+     "D-Nox",
+     "Kamilo Sanclemente"
+    ],
+    "pases_arriba": [
+     "D-Nox 0.8 - D-Nox Dj Mix October 2025 (2025-10-14)",
+     "Kamilo Sanclemente 0.625 - Live From Balance Croatia 2025: Kamilo Sanclemente (2025-08)"
+    ]
+   },
+   {
+    "tema": "Yunus Guvenen - Space 6AM",
+    "muzpa_nombre": "Yunus Guvenen - Space 6AM (Original Mix)",
+    "bpm": 124,
+    "key": "1A",
+    "sello": "Bedrock",
+    "genero_muzpa": "Melodic House/Techno",
+    "no_entra_por": "genero en Muzpa: Melodic House/Techno",
+    "n_djs_independientes": 2,
+    "djs_independientes": [
+     "Dave Seaman",
+     "Facundo Mohrr"
+    ],
+    "pases_arriba": [
+     "Dave Seaman 0.6 - Selador Sessions 360 | Dave Seaman's Radio Therapy (2026-04-02)",
+     "Facundo Mohrr 0.978 - Passionaria x Facundo Mohrr - 10HS Set Live (09/05/2026) (2026-05-09)"
+    ]
+   },
+   {
+    "tema": "Dave Walker, Fordal - Quantum Verse",
+    "muzpa_nombre": "Dave Walker, Fordal - Quantum Verse (Original Mix)",
+    "bpm": 122,
+    "key": "4A",
+    "sello": "Forensic Records",
+    "genero_muzpa": "Progressive",
+    "no_entra_por": "BPM 122 fuera de 123-126",
+    "n_djs_independientes": 2,
+    "djs_independientes": [
+     "Dave Seaman",
+     "Martin Fredes"
+    ],
+    "pases_arriba": [
+     "Dave Seaman 0.741 - DAVE SEAMAN - Global Underground Cape Town '25 Anniversary mix (Live @ (2025-11-03)",
+     "Martin Fredes 0.714 - Martin Fredes live at La Biblioteca - Extended Set 19/12/2025 (2025-12-19)"
+    ]
+   },
+   {
+    "tema": "Larrosa (AR), Nico Sparvieri, SACK (AR) - 'Euphoria’",
+    "muzpa_nombre": "Nico Sparvieri, Larrosa (AR), SACK (AR) - Euphoria (Original Mix)",
+    "bpm": 125,
+    "key": "6A",
+    "sello": "Last Night On Earth",
+    "genero_muzpa": "Melodic House/Techno",
+    "no_entra_por": "genero en Muzpa: Melodic House/Techno",
+    "n_djs_independientes": 2,
+    "djs_independientes": [
+     "Hernan Cattaneo",
+     "Marcelo Vasami"
+    ],
+    "pases_arriba": [
+     "Hernan Cattaneo 0.778 - Hernan Cattaneo - Resident Episode 746 (2025-08-23)",
+     "Marcelo Vasami 0.75 - Transitions with John Digweed and Marcelo Vasami (2026-01-09)"
+    ]
+   },
+   {
+    "tema": "Peter Makto & Matthew Sona - Clouds Below",
+    "muzpa_nombre": "Peter Makto, Matthew Sona - Clouds Below (Original Mix)",
+    "bpm": 122,
+    "key": "6A",
+    "sello": "Mango Alley",
+    "genero_muzpa": "Progressive",
+    "no_entra_por": "BPM 122 fuera de 123-126",
+    "n_djs_independientes": 2,
+    "djs_independientes": [
+     "Dave Seaman",
+     "Hernan Cattaneo"
+    ],
+    "pases_arriba": [
+     "Dave Seaman 0.9 - Selador Sessions 369 | Dave Seaman's Radio Therapy (2026-06-04)",
+     "Hernan Cattaneo 0.778 - Hernan Cattaneo - Resident Episode 790 (2026-06-27)"
+    ]
+   },
+   {
+    "tema": "Kostya Outta - Feel It",
+    "muzpa_nombre": "Kostya Outta - Feel It (Original Mix)",
+    "bpm": 122,
+    "key": "12A",
+    "sello": "Warung Recordings",
+    "genero_muzpa": "Progressive",
+    "no_entra_por": "BPM 122 fuera de 123-126",
+    "n_djs_independientes": 2,
+    "djs_independientes": [
+     "Antrim",
+     "Hernan Cattaneo"
+    ],
+    "pases_arriba": [
+     "Antrim 0.833 - Antrim Live at Sundance Festival 2026 - Albania Tracklist (2026)",
+     "Hernan Cattaneo 0.778 - Hernan Cattaneo - Resident Episode 796 (2026-08-08)"
+    ]
+   },
+   {
+    "tema": "Ian O'Donovan - Prodigal Sun",
+    "muzpa_nombre": "Ian O'Donovan - Prodigal Sun (Original Mix)",
+    "bpm": 124,
+    "key": "5A",
+    "sello": "Bedrock",
+    "genero_muzpa": "Progressive",
+    "no_entra_por": "entraria si contara el pase del dueno del sello: John Digweed 0.9 (John Digweed - Transitions1118 ( Live from Coda To)",
+    "n_djs_independientes": 1,
+    "djs_independientes": [
+     "Marsh"
+    ],
+    "pases_arriba": [
+     "Marsh 0.714 - Marsh Live @ Leonardslee Gardens, United Kingdom 2025-12-09 with track (2025-12-09)"
+    ]
+   }
+  ]
+ }
+}

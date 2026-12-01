@@ -1,0 +1,27 @@
+{
+ "num": 166,
+ "name": "166. After Bibi · Progressive más arriba — 2h — Navidad",
+ "textual": "hace un nuevo set como el 165 que ya esta validado pero aun mas arriba dentro del genero y tambien mandalo a spoty fijate si necesitas bajar nueva musica lo que necesites y hacelo como 166 navidad o el que corresponda, modelo 165 pero mas energia aun , no mas rapido (2026-12-01)",
+ "decisiones_del_dj": [
+  "alternativa al 165 (elegir uno), puede usar su reserva",
+  "buscar y bajar mas temas de pico con evidencia de varios DJs",
+  "es mucho lo que tardas asique hace mas eficiente el flujo"
+ ],
+ "hipotesis": [
+  "E069 (evidencia de intensidad)",
+  "E070 (perfil de energia aprendido de lo que saco del 165)"
+ ],
+ "v1": "bloqueada por el revisor: arrancaba con temas de apertura, cierre con evidencia mal citada, Deep Truth sin segmentacion, 6 de la reserva del 165 sin avisar, 'mas arriba' no robusto (pases del propio artista y sets duplicados)",
+ "hallazgos": [
+  "con evidencia robusta (2+ DJs independientes arriba) el 165 tiene 7/22 y la biblioteca, fuera del 165, 2: el 165 ya tiene el mejor material de pico",
+  "de 25 temas bajados con pases de pros (batch_166, batch_166b) pasan los filtros de sostener 5: lo que los pros ponen arriba suele tener breakdown largo, rango alto y color oscuro, lo contrario de lo que pide el DJ",
+  "lo que el DJ saco del 165 tiene menos tiempo en drop (0.18 vs 0.31) y menos aire (3.8 vs 4.9) que lo que dejo: perfil de energia (E070)"
+ ],
+ "v2": "23 temas, 2:06:17 con su tecnica, juez de pros y de sus tandas OK, groove max 1.33, ultimo tercio 124-126, cierra Now Is Just A Dream (Cattaneo 0.95). Sin temas del 165; de su reserva: Love Made Me Do It, Travessia, Self CNTRL, Against All Odds",
+ "avisos": [
+  "Permission (Albuquerque) es cantado y tiene el E del bug",
+  "Bluish en Spotify solo como edit",
+  "Reborn, Tangiers, Giza, Neurotransmitter ya los toco (informa, no filtra)"
+ ],
+ "pendiente": "escucha del DJ en Spotify; despues revisor, Rekordbox y pen"
+}

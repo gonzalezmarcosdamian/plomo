@@ -1,0 +1,128 @@
+{
+  "name": "166. After Bibi · Progressive más arriba — 2h — Navidad",
+  "duration_h": 2.0,
+  "bpm_range": [
+    100,
+    140
+  ],
+  "max_per_artist": 4,
+  "keep_order": true,
+  "_nota": "Alternativa al 165 para Navidad ('modelo 165 pero mas energia aun, no mas rapido', 2026-12-01). Perfil de energia aprendido de lo que el DJ saco del 165 (mas tiempo en drop, mas aire, color) + pases de pros y sus tandas. Sin temas del 165. 2:06:17 con su tecnica; juez OK. Criterio en data/set_configs/166_navidad_mas_arriba.json",
+  "tracks": [
+    {
+      "artist": "Emi Galvan",
+      "title": "Reborn (Original Mix)",
+      "content_id": "211760669"
+    },
+    {
+      "artist": "Ruben Karapetyan",
+      "title": "Neurotransmitter (Extended Mix)",
+      "content_id": "126363"
+    },
+    {
+      "artist": "Moshic",
+      "title": "Love Made Me Do It (Guy J Remix)",
+      "content_id": "138530727"
+    },
+    {
+      "artist": "Kamilo Sanclemente",
+      "title": "Get Down (Original Mix) ",
+      "content_id": "174069173"
+    },
+    {
+      "artist": "Guy J",
+      "title": "My Existence (Original Mix)",
+      "content_id": "218750662"
+    },
+    {
+      "artist": "Kamilo Sanclemente",
+      "title": "Tangiers (Original Mix)",
+      "content_id": "145310718"
+    },
+    {
+      "artist": "Redspace, SHERRNX",
+      "title": "Against All Odds (Taylan Remix)",
+      "content_id": "187252698"
+    },
+    {
+      "artist": "Khen",
+      "title": "She's Like (Original Mix)",
+      "content_id": "41084918"
+    },
+    {
+      "artist": "Blancah, NeoClassic",
+      "title": "Travessia (Hicky & Kalo Remix)",
+      "content_id": "22351229"
+    },
+    {
+      "artist": "Essco",
+      "title": "Headspace ",
+      "content_id": "220938997"
+    },
+    {
+      "artist": "Ezequiel Arias",
+      "title": "Perfect Dream (Extended Mix)",
+      "content_id": "254804732"
+    },
+    {
+      "artist": "Agustin Pietrocola",
+      "title": "Amethyst (Original Mix)",
+      "content_id": "188192990"
+    },
+    {
+      "artist": "Khen",
+      "title": "Babylon (Volen Sentir Remix)",
+      "content_id": "14692204"
+    },
+    {
+      "artist": "Christopher Erre, Greta Meier",
+      "title": "Giza (Agustin Pietrocola Remix)",
+      "content_id": "116310879"
+    },
+    {
+      "artist": "Dabeat",
+      "title": "Parallel Particles (Extended Mix)",
+      "content_id": "233898799"
+    },
+    {
+      "artist": "Mayro",
+      "title": "Harvest (Original Mix)",
+      "content_id": "186594533"
+    },
+    {
+      "artist": "Quivver",
+      "title": "Illusions (Extended Mix)",
+      "content_id": "18566477"
+    },
+    {
+      "artist": "Durante, Mayro",
+      "title": "Mantra (Extended Mix)",
+      "content_id": "147555802"
+    },
+    {
+      "artist": "Albuquerque",
+      "title": "Permission (Original Mix)",
+      "content_id": "228175080"
+    },
+    {
+      "artist": "DAVI",
+      "title": "Self CNTRL (Original Mix)",
+      "content_id": "16489024"
+    },
+    {
+      "artist": "Andre Moret",
+      "title": "Bluish (Extended Mix)",
+      "content_id": "206829202"
+    },
+    {
+      "artist": "Ezequiel Arias",
+      "title": "Estimulo (Extended Mix)",
+      "content_id": "104948479"
+    },
+    {
+      "artist": "Andre Moret",
+      "title": "Now Is Just A Dream (Extended Mix)",
+      "content_id": "261537111"
+    }
+  ]
+}

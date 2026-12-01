@@ -335,7 +335,7 @@
    "por_medida": false
   }
  ],
- "pendiente": "2026-11-28: v5 en Spotify y Rekordbox. Falta el pen (borrar el 165 en las dos bibliotecas y SYNC) y la escucha.",
+ "pendiente": "2026-12-01: v6 en Spotify; falta escucha, Rekordbox y pen",
  "contexto": "after en lo de Bibi en Navidad: 'el set de after bibi sera de navidad una fecha core para mi' (el DJ, 2026-11-27)",
  "escucha": [
   {
@@ -1274,5 +1274,20 @@
   ],
   "spotify": "Songstar ahora en Extended (el cache tenia el edit de 3:24); Shine, Crisopea y Your Love solo existen en edit",
   "correccion": "Perfect Dream iba 10 de 13 en el set 136, no cerrando. Los NaN de los renders salen de ventanas cortas: no son ok."
+ },
+ "vuelta_6": {
+  "fecha": "2026-12-01",
+  "textual": "ademas saque de 165 los que no van tenes que remplazar y subir energia en esos huecos , lo que deje esta validado",
+  "sacados": [
+   "Tidings",
+   "Black Mirage",
+   "Shine",
+   "Songstar",
+   "Azal"
+  ],
+  "entran": "Cosmos (DJ Ruby Rmx), Lunar Circuit, Initiation entre Molicocha y Magma; Roots despues de Magma (drop 45%, pros 0.80); Motor City y Control entre A Better Place y Olimpo (Roots, Motor City y Control salen de la reserva)",
+  "criterio": "perfil de energia de lo que dejo vs lo que saco (drop>=0.28, aire>=4.3, color>=0.6; E070) + evidencia + groove con los vecinos; los 17 que dejo no se tocan",
+  "resultado": "23 temas, 2:04:04 con su tecnica, juez OK; a escuchar: Cosmos -> Lunar Circuit 2.5 dB y Roots -> Sizer 3.2 dB",
+  "pendiente": "escucha; despues Rekordbox y pen"
  }
 }
