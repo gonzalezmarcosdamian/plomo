@@ -9,6 +9,63 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-12-01 — C: de 2 GB a 108.7 GB libres: se borro lo regenerable, los masters al disco externo
+
+**El DJ:** "libera espacio coherentemente". Despues, a la propuesta: "los master pasalos al rigido, las mezclas borralas
+y stock pixabay tambien borralos, descargas borra tambien, lo de voz dejalo lo uso en otros". Y: "documenta todo para
+saber que hicimos".
+
+**Vuelta 1: lo que se rehace solo (31 GB, sin consultar).** Criterio: se va lo que un script regenera solo o lo que
+quedo superado y ningun archivo vigente cita.
+
+| GB | Que | Por que se pudo |
+|---|---|---|
+| 4.5 | `postproduction/stems/*.wav` (537 recortes) | entrada de Demucs; sus stems ya estaban separados |
+| 11.5 | `stems/htdemucs`: 336 separaciones de referencias anteriores a noviembre | cache: `separar.py` las rehace si se piden |
+| 2.1 | `stems/htdemucs`: 90 separaciones de renders propios (kml*, v*, r1_*) | la clave lleva la fecha del wav, que ya no existe: nadie las relee |
+| 3.1 | `render/estudio/_cache` | `estudio.py` la rehace |
+| 1.7 | estudio: kml11, kml12, kml17, kml19, kml23 live, `arreglo_kml11`, `arreglo_calco_v8b`, `arreglo_kml29_seco` | versiones ya escuchadas |
+| 1.8 | estudio: 15 tomas de `kml20/24/25/26/27_tomas` | ningun arreglo vigente (kml29, kml30) las cita |
+| 0.9 | estudio: `arreglo_kml30_seco` menos `seco2_stems` | el seco vigente es seco2 |
+| 2.2 | `mixes/*_transicion_*.wav` (84) | `mezclar.py --transicion N`; los .json quedan |
+| 2.8 | modelos `laion/larger_clap_music` y `clap-htsat-unfused` | `oido.py` y `critico.py` usan `clap-htsat-fused` |
+| 0.4 | Temp: OCCT, pytest | corridas terminadas |
+
+Quedo:
+- lo citado en el repo y las separaciones de noviembre (KML entero, Vuarambon, Interlocutor);
+- `arreglo_kml29_live/kml29L.wav` y `arreglo_kml30_live/kml30L.wav`;
+- las 6 tomas que esos arreglos usan: `kml20_tomas/clap` y `hat_abierto`, `kml25_tomas/shaker`, `kml27_tomas/bajo` y
+  `pad`, `kml29_tomas/hat`;
+- el catalogo `arreglo_kml24_seco` y `arreglo_kml30_seco/seco2_stems`.
+
+**Vuelta 2: lo que decidio el DJ.**
+- **Mezclas** `mixes/148,150,153,157,159_mix.wav` (7.3 GB): borradas de C:. Los .json de cada mezcla quedan, y
+  `mezclar.py` las rehace desde la biblioteca. Tambien quedan en `D:\Respaldo PC\plomo\postproduction\mixes`, porque el
+  respaldo nunca borra en destino.
+- **Stock** `stock/pixabay` (239 clips, 24.2 GB): borrado de C:. Las hojas de contacto (`stock/hoja_*.jpg`) y
+  `stock/detecciones` quedan. Los clips estan en `D:\Respaldo PC\plomo\postproduction\stock\pixabay` y en Pixabay.
+- **Masters de las Sessions** (`video/*.mov`, 33.1 GB: session_01 a 05, session_04_naturaleza, 2026-09-23_atardecer):
+  se compararon por SHA-256 contra `D:\Respaldo PC\plomo\postproduction\video`, iguales, y se borraron de C:. **Desde
+  hoy la UNICA copia sin perdida esta en D:.** YouTube tiene la comprimida. `postproduction/video/DONDE_ESTAN_LOS_MASTERS.txt`
+  lo dice. Si un script los necesita (`paquete_session.py --video`), se copian de vuelta o se le pasa la ruta de D:.
+- **Descargas** (8256 archivos, 15.1 GB): se copio entera a `D:\Respaldo PC\Descargas (2026-12-01)`, se verifico archivo por archivo
+  por SHA-256, y se borro de C: solo lo verificado. Tenia cosas que no estaban en ningun otro lado: videos del
+  telefono, fotos, PDFs, los videos para anuncio del 19/11 y un backup de Rekordbox de enero. Por eso no se borro
+  sin copia; la copia de D: se puede borrar cuando el DJ quiera.
+- **Modelos de voz** (whisper y faster-whisper, ~7 GB en `~/.cache`): quedan, los usa en otros proyectos.
+
+**No se toco:** la carpeta temporal de la otra sesion (`da730f35…`, 4.8 GB), otros scratchpads, master.db y
+Rekordbox, ni los respaldos viejos del DJ en D:.
+
+**Pendiente:**
+- tope y poda para el cache de Demucs;
+- que `separar.py` borre su recorte despues de separar (asi se juntaron 4.5 GB);
+- repetir `respaldo_externo.py` y desenchufar D:.
+
+Leccion en APRENDIZAJES: "Liberar espacio: se borra lo que se rehace solo; lo unico se copia y se verifica antes".
+
+---
+
 ## 2026-11-30 (tarde) — la grilla estaba 110 ms corrida, la armonia del real compas por compas, y un QA que mide lo que se oye
 
 **El DJ sobre kml23L:** "itera por que es horrible", "osea lejos estamos", y escuchando: "la segunda frase esta bastante

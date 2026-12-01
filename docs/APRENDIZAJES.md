@@ -8,6 +8,33 @@ peor que ninguno, porque se aplica con confianza.
 
 ---
 
+## Liberar espacio: se borra lo que se rehace solo; lo unico se copia y se verifica antes
+
+**Que paso.** El 2026-12-01 C: tenia 2 GB libres y el DJ pidio "libera espacio coherentemente". 31 GB eran caches y
+versiones superadas que un script rehace solo:
+- el cache de Demucs (`separar.py`): 16 GB, con entradas de renders propios que ya no existian, mas 4.5 GB de recortes
+  de entrada que nadie vuelve a leer;
+- el cache del estudio;
+- transiciones de prueba de las mezclas.
+
+Otros 64 GB no tenian quien los rehiciera: masters de video, mezclas, stock y Descargas.
+
+**Por que.** Si se borra sin clasificar, se va algo unico. Si no se borra nada, el disco se llena y rompe los renders:
+hubo MemoryError y tomas cortadas. Ademas, cuando la clave de un cache incluye la fecha del archivo (`separar.py`), la
+entrada de un render que despues se piso queda huerfana para siempre: nadie la vuelve a pedir y nadie la borra.
+
+**Como se aplica.**
+- Clasificar por si tiene regenerador, no por tamano. Se borra sin preguntar:
+  - lo que un script rehace solo: cache, recorte, prueba;
+  - una version superada que ningun archivo vigente cita (grep en `data/`, `docs/`, `.claude/` y en los arreglos
+    vigentes).
+- Lo que no tiene regenerador se consulta. Si sale de C:, primero se copia a otro disco y se compara archivo por archivo
+  por SHA-256. Despues se borra solo lo verificado.
+- Avisar cuando la copia del disco externo queda como la UNICA, porque cambia lo que significa perder ese disco.
+- Todo cache lleva tope: ver "Un cache sin tope es un disco lleno con retraso". El de Demucs todavia no lo tiene.
+
+---
+
 ## La fuerza de ataque no es el volumen: el acento se mide en nivel
 
 **Que paso.** Para copiar los acentos de los hats de Keep My Letters (2026-11-30) se uso la fuerza de ataque
