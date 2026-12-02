@@ -52,6 +52,16 @@
    "Coaster: lo toco hace 13 dias (4 veces)",
    "Permission cantado y con el E del bug",
    "las dos lentes coinciden: el 166 no esta mas arriba que el 165 por evidencia; lo decide su oido"
-  ]
+  ],
+  "renders": {
+   "ok": 18,
+   "revisar": [
+    "2->3 Get Down -> Smooth (12:52): salto 2.5 dB",
+    "3->4 Smooth -> Love Made Me Do It (18:04): NaN, ventana corta",
+    "11->12 Neurotransmitter -> Giza (64:35): NaN, ventana corta",
+    "13->14 Parallel Particles -> Illusions (75:46): golpe 7 ms"
+   ],
+   "choques_de_bajos": 0
+  }
  }
 }
