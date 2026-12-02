@@ -9,6 +9,34 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-12-02 — Set 167, arriba y colorido, en Spotify
+
+**El DJ:** "hace un 167 bien arriba como el 166 pero bien colorido no muy oscuro".
+
+**Material.** En la biblioteca habia 14 temas coloridos con el perfil de energia y sin usar en el 165, 166, 164 ni 161.
+Radar de Muzpa (120 dias) sobre 43 artistas con color mediano >= 0.7 en la biblioteca (`data/radar_167_coloridos.txt`):
+88 lanzamientos, 34 menores y nuevos. Afuera los afro/organicos de Soundscool, uno con voz y un remix de Iovino. Se
+bajaron e importaron 27 con `importar.py --batch`, y entraron 4: Through The Clouds, Stable Euphoria, Kohannya
+(Taylan Remix) y Empathy. Los demas quedaron afuera por poco sub, por color o porque Rekordbox los dio en mayor.
+
+**Seleccion.** Igual que el 166: el perfil de lo que el DJ dejo en el 165 (drop 31%, aire 5.0), con color mediano 0.86
+(el 166 tiene 0.68). Para llegar a 23 temas se aflojo el sub a 35 y se sumaron 5 Melodic House & Techno del lado
+Anjunadeep/Colyn/Bedrock: Heaven Scent, Calling, Ruff, Venere y The Future Is the Past. Antes de publicar salio I House U,
+que tiene la melodia grave y voz (lo oscuro que pidio evitar). Entro Corbiere.
+
+**Medido.** 23 temas, 2:06:42 con su tecnica, 22/22 transiciones ok. Juez: OK, con los pros y sus tandas adentro y
+Simon afuera como siempre. La rueda quedo en la mediana de los pros (tres o mas: 0.45, escalera 2). El BPM sube de 123
+a 126. Cierran Venere, Come Back Baby y Skywalkers, los de pases mas altos en pros (0.89, 0.77, 0.92).
+
+**Spotify:** 22/23 en https://open.spotify.com/playlist/5sOTPlzof8WIM97h01EhD6. Stable Euphoria (Protagonist,
+salio el 1/12 en Muzpa) todavia no esta en Spotify. Se busco por artista+titulo, `track:`, titulo+sello y en el catalogo
+del artista: su ultimo lanzamiento ahi es Flow / Through The Clouds, del 20/11. Volver a sincronizar en unos dias.
+
+Pendiente: su escucha, y despues el revisor, Rekordbox y el pen. Criterio completo en
+`data/set_configs/167_arriba_colorido.json`.
+
+---
+
 ## 2026-12-01 — C: de 2 GB a 108.7 GB libres: se borro lo regenerable, los masters al disco externo
 
 **El DJ:** "libera espacio coherentemente". Despues, a la propuesta: "los master pasalos al rigido, las mezclas borralas

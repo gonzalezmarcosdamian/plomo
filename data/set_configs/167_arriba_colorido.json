@@ -1,0 +1,81 @@
+{
+ "num": 167,
+ "name": "167. Progressive arriba y colorido — 2h",
+ "textual": "hace un 167 bien arriba como el 166 pero bien colorido no muy oscuro (2026-12-02)",
+ "decisiones_del_dj": [
+  "bien arriba como el 166",
+  "bien colorido, no muy oscuro",
+  "flujo eficiente: juez + renders y a Spotify; revisor antes de Rekordbox/pen"
+ ],
+ "hipotesis": [
+  "E070 (perfil de energia de lo que dejo del 165) aplicado a un set colorido"
+ ],
+ "criterio": {
+  "filtros": "Progressive House (5 Melodic House & Techno del lado Anjunadeep/Colyn/Bedrock), menor, 123-126, rango<=6.2, breakdown<=39, sub>=35, drop>=16%, aire>=3.8, color>=0.5, sin melodia grave (capa_melodica p20), sin notas de cambio/veto, sin Tronic",
+  "excluidos": "temas de los sets 165, 166 (vecinos), 164 y 161",
+  "topes": "2 por artista contando remixers, 3 por sello"
+ },
+ "descargas": "27 lanzamientos del radar de 43 artistas coloridos (data/radar_167_coloridos.txt, data/batch_167.txt); entraron 4: Through The Clouds, Stable Euphoria, Kohannya (Taylan Remix), Empathy",
+ "perfil_v1": {
+  "color_mediana": 0.86,
+  "color_p25": 0.77,
+  "drop_mediana": 0.31,
+  "aire_mediana": 5.0,
+  "color_166": 0.68
+ },
+ "v1": {
+  "temas": 23,
+  "duracion": "2:06:42",
+  "transiciones_ok": "22/22",
+  "juez": "OK (pros y tandas adentro; Simon fuera como siempre)",
+  "rueda": {
+   "quieta": 0.23,
+   "un_paso": 0.14,
+   "dos": 0.18,
+   "tres_o_mas": 0.45,
+   "escalera": 2
+  },
+  "cambios": [
+   "I House U afuera antes de publicar: melodia grave y voz (lo oscuro que pidio evitar); entra Corbiere"
+  ],
+  "orden": [
+   "1. Ezequiel Arias - So Many Stars (Extended Mix) | So Many Stars: abre (pros 0.06)",
+   "2. Kamilo Sanclemente, Mauro Aguirre - Looking For You (Extended Mix) | Looking For You: col 0.94",
+   "3. Guy Mantzur, Khen - Shine Tomorrow (Original Mix) | Shine Tomorrow",
+   "4. Sudhaus & The Wash - Spectron (DJ Ruby Remix) | Spectron (DJ Ruby)",
+   "5. Hernan Cattaneo, Khen - Rogelito (Original Mix) | Rogelito",
+   "6. This Guy Ben - Pulente (Extended Mix) | Pulente: col 0.96",
+   "7. Emi Galvan - Empathy (Extended Mix) | Empathy: nuevo de Emi Galvan, aire 8.5",
+   "8. Blake Jarrell - In the End You'll Know (Original Mix) | In the End You'll Know: col 0.88",
+   "9. Nick Warren - Big Down (Original Mix) | Big Down: drop 55%",
+   "10. Marsh - Calling (Extended Mix) | Calling (Marsh): drop 42%",
+   "11. This Guy Ben - Corbiere (Extended Mix) | Corbiere: col 0.70 (entra por I House U, melodia grave)",
+   "12. Fran Baigo - Levitate (Original Mix) | Levitate: pros 0.56",
+   "13. Bedrock - Heaven Scent (Eagles & Butterflies Remix) | Heaven Scent: col 0.98",
+   "14. Rauschhaus, Peer Kusiv - Mesopotamia (Extended Mix) | Mesopotamia: col 0.92",
+   "15. Ed Steele, Anna Speedy - Don't Leave Me (D-Nox & André Moret Extended Remix) | Don't Leave Me: pros 0.62",
+   "16. Sashy, Solvān - Kohannya (Taylan Remix) | Kohannya (Taylan): nuevo",
+   "17. Colyn - The Future Is the Past | The Future Is the Past: drop 66%",
+   "18. Kostya Outta - Stable Euphoria (Extended Mix)  | Stable Euphoria: nuevo",
+   "19. Kit Lawson - Ruff (Original Mix) | Ruff: col 0.96",
+   "20. Kostya Outta - Through The Clouds (Original Mix) | Through The Clouds: nuevo, drop 43%",
+   "21. BOg, GHEIST - Venere | Venere: pros 0.89",
+   "22. YOTTO - Come Back Baby (Extended Mix) | Come Back Baby: pros 0.77",
+   "23. M.O.S. - Skywalkers (Extended Mix) | Skywalkers: pros 0.92"
+  ]
+ },
+ "avisos": [
+  "5 temas con genero Melodic House & Techno: Heaven Scent, Calling, Ruff, Venere, The Future Is the Past",
+  "ya tocados: So Many Stars (03/09), Looking For You (2 veces, 18/09), Don't Leave Me (17/06), Mesopotamia (30/06), Rogelito (31/10), Levitate y The Future Is the Past (23/09)",
+  "Looking For You esta en el 163; Rogelito en el 148 (Session)"
+ ],
+ "pendiente": [
+  "escucha del DJ en Spotify",
+  "revisor antes de Rekordbox y pen"
+ ],
+ "spotify": {
+  "playlist": "5sOTPlzof8WIM97h01EhD6",
+  "temas": "22/23",
+  "falta": "Stable Euphoria: todavia no esta en Spotify (salio el 1/12 en Muzpa; probado artista+titulo, track:, titulo+sello y catalogo del artista, ultimo ahi Flow / Through The Clouds 20/11)"
+ }
+}
