@@ -23,7 +23,7 @@
   "Bluish en Spotify solo como edit",
   "Reborn, Tangiers, Giza, Neurotransmitter ya los toco (informa, no filtra)"
  ],
- "pendiente": "escucha del 166 v3 en Spotify; despues revisor, Rekordbox y pen",
+ "pendiente": "escucha del 166 v4; despues revisor, Rekordbox y pen",
  "renders_v2": {
   "ok": 19,
   "revisar": [
@@ -63,5 +63,15 @@
    ],
    "choques_de_bajos": 0
   }
+ },
+ "v4": {
+  "fecha": "2026-12-02",
+  "textual": "saque algunos del 166, fijate acomodalo",
+  "sacados": [
+   "Parallel Particles",
+   "Illusions"
+  ],
+  "entra": "Fever (Julian Nates): perfil, sin voz; la biblioteca filtrada ya no tiene otro que empalme",
+  "resultado": "22 temas, 2:02:39, juez OK"
  }
 }
