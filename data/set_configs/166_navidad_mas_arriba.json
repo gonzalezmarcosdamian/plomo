@@ -23,7 +23,7 @@
   "Bluish en Spotify solo como edit",
   "Reborn, Tangiers, Giza, Neurotransmitter ya los toco (informa, no filtra)"
  ],
- "pendiente": "escucha del DJ en Spotify; despues revisor, Rekordbox y pen",
+ "pendiente": "escucha del 166 v3 en Spotify; despues revisor, Rekordbox y pen",
  "renders_v2": {
   "ok": 19,
   "revisar": [
@@ -32,5 +32,26 @@
    "13->14 Babylon -> Giza (73:41): NaN, ventana corta"
   ],
   "choques_de_bajos": 0
+ },
+ "v3": {
+  "fecha": "2026-12-02",
+  "textual": "saque algunos de los sets, reiteralos analizalos y actualizalos 1 vez, correle los agenes dj pro",
+  "sacados": [
+   "My Existence (Guy J)",
+   "She's Like (Khen)",
+   "Babylon (Khen, Volen Sentir Rmx)"
+  ],
+  "lentes": {
+   "digweed": "165: pico en Jumbo (86%), final cumple; frena Molicocha -> Cosmos -> Lunar Circuit (punto a escuchar). 166: no esta mas arriba que el 165, es distinto (1/20 con evidencia robusta contra 7/23)",
+   "hernan": "165 sin cambios (reemplazos siguen el groove, key acompana). 166: mas lleno que mas arriba; sin clasico en el cierre"
+  },
+  "entran": "Smooth (Maezbi, Viana; lente Digweed), Pulse (Casnik Rmx; lente Cattaneo), Coaster (Durante Rmx, favorito; lente Cattaneo). El lugar de Babylon queda sin reemplazo",
+  "resultado": "23 temas, 2:06:49, juez OK (el primer orden daba escalera 4: se reordeno con el optimizador), groove max 1.21",
+  "avisos": [
+   "Pulse: en el 150 dijo 'cambiame pulse por the silver lily' (cambio, no veto)",
+   "Coaster: lo toco hace 13 dias (4 veces)",
+   "Permission cantado y con el E del bug",
+   "las dos lentes coinciden: el 166 no esta mas arriba que el 165 por evidencia; lo decide su oido"
+  ]
  }
 }
