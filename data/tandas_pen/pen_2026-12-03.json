@@ -1,0 +1,194 @@
+{
+ "fuente": "pen D:/PIONEER/rekordbox/export.pdb (tablas 11-12, historial del CDJ), leido el 2026-12-03 antes de pisar el pen",
+ "contexto": "el DJ dijo antes de la fecha: 'voy a probar lo que armamos de organico y el de navidad'. Rekordbox no los habia importado (ultimo historial importado: 2026-11-27).",
+ "historias": [
+  {
+   "nombre_en_pen": "HISTORY 001",
+   "temas": [
+    {
+     "pos": 1,
+     "title": "Ango (Club Mix)",
+     "content_id": "121190158",
+     "artist": "Khen",
+     "ambiguo": null
+    },
+    {
+     "pos": 2,
+     "title": "A Million Cascades (Original Mix)",
+     "content_id": "134416571",
+     "artist": "Sébastien Léger, Dulus",
+     "ambiguo": null
+    },
+    {
+     "pos": 3,
+     "title": "Aurum (Original Mix) ",
+     "content_id": "38408410",
+     "artist": "Different Ray",
+     "ambiguo": null
+    },
+    {
+     "pos": 4,
+     "title": "33rd (Ric Niels & Dowden Remix)",
+     "content_id": "15764819",
+     "artist": "Hobin Rude",
+     "ambiguo": null
+    },
+    {
+     "pos": 5,
+     "title": "Back In The Days (Original Mix)",
+     "content_id": "196269285",
+     "artist": "Khen",
+     "ambiguo": null
+    },
+    {
+     "pos": 6,
+     "title": "Devine (Original Mix)",
+     "content_id": "254106191",
+     "artist": "Yuvèe",
+     "ambiguo": null
+    },
+    {
+     "pos": 7,
+     "title": "Guarana (Extended Mix)",
+     "content_id": "226809369",
+     "artist": "Sebastien Leger, Roy Rosenfeld, Lost Miracle",
+     "ambiguo": null
+    },
+    {
+     "pos": 8,
+     "title": "For Another Storm (Cendryma Extended Mix)",
+     "content_id": "69309836",
+     "artist": "Julian Nates, Julieta Kühnle, Cendryma",
+     "ambiguo": null
+    },
+    {
+     "pos": 9,
+     "title": "Mistily (Extended Mix)",
+     "content_id": "133983297",
+     "artist": "Sebastien Leger, Lost Miracle",
+     "ambiguo": null
+    },
+    {
+     "pos": 10,
+     "title": "Blaze (Original Mix)",
+     "content_id": "262198258",
+     "artist": "Nicolas Viana",
+     "ambiguo": null
+    },
+    {
+     "pos": 11,
+     "title": "The Youth Substance (Original Mix)",
+     "content_id": "66270346",
+     "artist": "Noraj Cue, John Woods",
+     "ambiguo": null
+    },
+    {
+     "pos": 12,
+     "title": "Rocking Boat",
+     "content_id": "194123706",
+     "artist": "Kasper Koman",
+     "ambiguo": null
+    },
+    {
+     "pos": 13,
+     "title": "Rosea (D-Nox, Kamilo Sanclemente Extended Remix)",
+     "content_id": "82276459",
+     "artist": "Artic White",
+     "ambiguo": null
+    },
+    {
+     "pos": 14,
+     "title": "Anagram (Original Mix)",
+     "content_id": "100255710",
+     "artist": "Kamilo Sanclemente",
+     "ambiguo": null
+    },
+    {
+     "pos": 15,
+     "title": "Son of Sun (Original Mix)",
+     "content_id": "226428612",
+     "artist": "Sebastien Leger",
+     "ambiguo": null
+    },
+    {
+     "pos": 16,
+     "title": "Tool 6666 (Original Mix)",
+     "content_id": "14062148",
+     "artist": "Gorje Hewek",
+     "ambiguo": null
+    },
+    {
+     "pos": 17,
+     "title": "Aura (Original Mix)",
+     "content_id": null,
+     "artist": null,
+     "ambiguo": [
+      "167801376",
+      "184188342"
+     ]
+    },
+    {
+     "pos": 18,
+     "title": "Bambook",
+     "content_id": "244737150",
+     "artist": "Eli Nissan",
+     "ambiguo": null
+    },
+    {
+     "pos": 19,
+     "title": "Blazing Ice",
+     "content_id": "198986596",
+     "artist": "Sébastien Léger",
+     "ambiguo": null
+    }
+   ]
+  },
+  {
+   "nombre_en_pen": "HISTORY 002",
+   "temas": [
+    {
+     "pos": 1,
+     "title": "Simulator Reset (Original Mix)",
+     "content_id": "206315618",
+     "artist": "Julian Nates",
+     "ambiguo": null
+    },
+    {
+     "pos": 2,
+     "title": "Molicocha (Extended Mix)",
+     "content_id": "263165508",
+     "artist": "Melodiam (AR)",
+     "ambiguo": null
+    },
+    {
+     "pos": 3,
+     "title": "Shine (Extended Mix)",
+     "content_id": "112900288",
+     "artist": "D-Nox, Andre Moret",
+     "ambiguo": null
+    },
+    {
+     "pos": 4,
+     "title": "Songstar (Original Mix)",
+     "content_id": "13259915",
+     "artist": "Mercurio, Sasha",
+     "ambiguo": null
+    },
+    {
+     "pos": 5,
+     "title": "I WISH I COULD FLY (Extended)",
+     "content_id": "92503804",
+     "artist": "àmou",
+     "ambiguo": null
+    },
+    {
+     "pos": 6,
+     "title": "Where Is Home (Matthias Meyer Remix)",
+     "content_id": "187186336",
+     "artist": "Guy Mantzur, Khen",
+     "ambiguo": null
+    }
+   ]
+  }
+ ]
+}

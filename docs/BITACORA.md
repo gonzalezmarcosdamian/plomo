@@ -9,6 +9,42 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-12-03 — Pen listo para pisar todo: biblioteca vieja aparte, historiales de la fecha rescatados
+
+**El DJ:** "quiero pisar todo en el sync, dejalo como para hacer sync de todo".
+
+**Por que no alcanzaba con borrar unas listas.** Se comparo el pen contra la coleccion con
+`scratchpad/s168/comparar_pen.py`. Lee export.pdb, que es poco confiable al final de cada lista, y compara por ruta
+normalizada. Resultado:
+- 187 listas iguales y 63 viejas, entre ellas las [PEAK+] duplicadas en el pen.
+- 3 que faltan: 166, 167 y 168.
+- 5 que ya no existen en la coleccion: 150, 151, 152, 158 Grey Matter y un Sunset.
+
+Como el Sync Manager no pisa listas que ya estan en el pen, la unica forma de pisar todo es que el pen arranque sin
+biblioteca.
+
+**Antes de tocarlo: los historiales del CDJ.** El pen tenia dos historiales que Rekordbox nunca importo (el ultimo
+importado era del 27/11). Son de la fecha en que el DJ probo "lo que armamos de organico y el de navidad":
+- HISTORY 001: 19 temas. Ango, A Million Cascades, Aurum, 33rd, Back In The Days, Guarana, For Another Storm,
+  Rosea, Aura, Bambook…
+- HISTORY 002: 6 temas. Simulator Reset, Molicocha, Shine, Songstar, I Wish I Could Fly, Where Is Home. Despues
+  saco Shine y Songstar del 165.
+
+Quedaron en `data/tandas_pen/pen_2026-12-03.json`, con content_id (falta solo Aura, ambiguo). La base del pen esta
+copiada en `outputs/pen_backup_2026-12-03/`.
+
+**Lo que se movio.** Se movio, sin borrar, a `D:\_biblioteca_vieja_2026-12-03\`: PIONEER\rekordbox, PIONEER\USBANLZ,
+PIONEER\Artwork y Contents (33 GB). Quedaron en su lugar:
+- los ajustes de los CDJ (DEVSETTING, MYSETTING, DJMMYSETTING, djprofile.nxs) y `extracted`;
+- "PIONEER REC\REC001.WAV" (278 MB, unos 26 minutos, probablemente la grabacion de la fecha);
+- "ALPHATHETA REC" y SHORTS.
+
+**Lo que hace el DJ.** Abre Rekordbox con el pen, tilda en el Sync Manager Pro DJ Library, MI SONIDO y Sessions, aprieta
+SYNC (copia todo de nuevo, unos 35 GB) y cierra Rekordbox, que escribe el pen al cerrarse. Despues se verifica con
+comparar_pen. La carpeta vieja se borra recien con el pen validado.
+
+---
+
 ## 2026-12-03 — 168 con lo depurado del 166 y 167, y Navidad entera en Rekordbox
 
 **El DJ:** "ya depure 166 y 167 , quiero que con esa musica armemos el 168 y traigamos d nox your love de el 165 ,
