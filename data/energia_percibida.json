@@ -683,7 +683,9 @@
   "E_calc": 6.3,
   "nota": "coaster muy bien",
   "favorito": true,
-  "fuente": "escucha del 149, 2026-09-30"
+  "fuente": "escucha del 149, 2026-09-30",
+  "nota_166_3": "cambio en el 166 — lo saco el DJ de Spotify: 'ya depure 166 y 167'",
+  "_no_es_veto": true
  },
  "64362623": {
   "artist": "Emi Galvan",
@@ -1160,7 +1162,8 @@
   "title": "Pulse (Casnik Remix)",
   "nota": "cambiame pulse por the silver lily",
   "cambiado_en": "set 150",
-  "_no_es_veto": "pidio CAMBIARLO, no lo rechazo: no dijo nada de lo que el tema ES. Sigue en el 151. Pedir cambiar un tema no es rechazarlo."
+  "_no_es_veto": "pidio CAMBIARLO, no lo rechazo: no dijo nada de lo que el tema ES. Sigue en el 151. Pedir cambiar un tema no es rechazarlo.",
+  "nota_166_3": "cambio en el 166 — lo saco el DJ de Spotify: 'ya depure 166 y 167'"
  },
  "77712466": {
   "artist": "Kasper Koman",
@@ -1392,7 +1395,8 @@
   "E_calc": 6.6,
   "nota_165": "pool en el 165 (reserva del after de Navidad) — textual: '15 pool'",
   "fuente_165": "escucha del 165 v1, 2026-11-27",
-  "_no_es_veto": true
+  "_no_es_veto": true,
+  "nota_166_3": "cambio en el 166 — lo saco el DJ de Spotify: 'ya depure 166 y 167'"
  },
  "149101778": {
   "artist": "Jark Prongo, Hernan Cattaneo, Chocolate Puma, Brigado Crew",
@@ -1550,6 +1554,108 @@
   "artist": "Quivver",
   "title": "Illusions (Extended Mix)",
   "nota_166_2": "cambio en el 166 — lo saco el DJ de Spotify: 'saque algunos del 166, fijate acomodalo'",
+  "_no_es_veto": true
+ },
+ "58922837": {
+  "artist": "Paul Thomas, Dylhen",
+  "title": "Cosmos (DJ Ruby Remix)",
+  "nota_165_4": "cambio en el 165 — lo saco el DJ de Spotify (2026-12-03, junto con la depuracion del 166 y 167)",
+  "_no_es_veto": true
+ },
+ "74712366": {
+  "artist": "Durante, Emi Galvan",
+  "title": "Lunar Circuit (Extended Mix)",
+  "nota_165_4": "cambio en el 165 — lo saco el DJ de Spotify (2026-12-03, junto con la depuracion del 166 y 167)",
+  "_no_es_veto": true
+ },
+ "41309264": {
+  "artist": "Rockka",
+  "title": "Initiation",
+  "nota_165_4": "cambio en el 165 — lo saco el DJ de Spotify (2026-12-03, junto con la depuracion del 166 y 167)",
+  "_no_es_veto": true
+ },
+ "220938997": {
+  "artist": "Essco",
+  "title": "Headspace ",
+  "nota_166_3": "cambio en el 166 — lo saco el DJ de Spotify: 'ya depure 166 y 167'",
+  "_no_es_veto": true
+ },
+ "187252698": {
+  "artist": "Redspace, SHERRNX",
+  "title": "Against All Odds (Taylan Remix)",
+  "nota_166_3": "cambio en el 166 — lo saco el DJ de Spotify: 'ya depure 166 y 167'",
+  "_no_es_veto": true
+ },
+ "186594533": {
+  "artist": "Mayro",
+  "title": "Harvest (Original Mix)",
+  "nota_166_3": "cambio en el 166 — lo saco el DJ de Spotify: 'ya depure 166 y 167'",
+  "_no_es_veto": true
+ },
+ "243361136": {
+  "artist": "Ezequiel Arias",
+  "title": "So Many Stars (Extended Mix)",
+  "nota_167": "cambio en el 167 — lo saco el DJ de Spotify: 'ya depure 166 y 167'",
+  "_no_es_veto": true
+ },
+ "173790116": {
+  "artist": "Hernan Cattaneo, Khen",
+  "title": "Rogelito (Original Mix)",
+  "nota_167": "cambio en el 167 — lo saco el DJ de Spotify: 'ya depure 166 y 167'",
+  "_no_es_veto": true
+ },
+ "165735808": {
+  "artist": "Blake Jarrell",
+  "title": "In the End You'll Know (Original Mix)",
+  "nota_167": "cambio en el 167 — lo saco el DJ de Spotify: 'ya depure 166 y 167'",
+  "_no_es_veto": true
+ },
+ "255108048": {
+  "artist": "Nick Warren",
+  "title": "Big Down (Original Mix)",
+  "nota_167": "cambio en el 167 — lo saco el DJ de Spotify: 'ya depure 166 y 167'",
+  "_no_es_veto": true
+ },
+ "28625929": {
+  "artist": "Marsh",
+  "title": "Calling (Extended Mix)",
+  "nota_167": "cambio en el 167 — lo saco el DJ de Spotify: 'ya depure 166 y 167'",
+  "_no_es_veto": true
+ },
+ "82641093": {
+  "artist": "This Guy Ben",
+  "title": "Corbiere (Extended Mix)",
+  "nota_167": "cambio en el 167 — lo saco el DJ de Spotify: 'ya depure 166 y 167'",
+  "_no_es_veto": true
+ },
+ "131326922": {
+  "artist": "Bedrock",
+  "title": "Heaven Scent (Eagles & Butterflies Remix)",
+  "nota_167": "cambio en el 167 — lo saco el DJ de Spotify: 'ya depure 166 y 167'",
+  "_no_es_veto": true
+ },
+ "109636107": {
+  "artist": "Colyn",
+  "title": "The Future Is the Past",
+  "nota_167": "cambio en el 167 — lo saco el DJ de Spotify: 'ya depure 166 y 167'",
+  "_no_es_veto": true
+ },
+ "29068811": {
+  "artist": "Kit Lawson",
+  "title": "Ruff (Original Mix)",
+  "nota_167": "cambio en el 167 — lo saco el DJ de Spotify: 'ya depure 166 y 167'",
+  "_no_es_veto": true
+ },
+ "242995421": {
+  "artist": "BOg, GHEIST",
+  "title": "Venere",
+  "nota_167": "cambio en el 167 — lo saco el DJ de Spotify: 'ya depure 166 y 167'",
+  "_no_es_veto": true
+ },
+ "51109653": {
+  "artist": "YOTTO",
+  "title": "Come Back Baby (Extended Mix)",
+  "nota_167": "cambio en el 167 — lo saco el DJ de Spotify: 'ya depure 166 y 167'",
   "_no_es_veto": true
  }
 }

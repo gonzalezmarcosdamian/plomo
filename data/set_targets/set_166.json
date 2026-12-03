@@ -1,13 +1,13 @@
 {
-  "name": "166. After Bibi · Progressive más arriba — 2h — Navidad",
-  "duration_h": 2.0,
+  "name": "166. After Bibi · Progressive más arriba — 1h30 — Navidad",
+  "duration_h": 1.45,
   "bpm_range": [
     100,
     140
   ],
   "max_per_artist": 4,
   "keep_order": true,
-  "_nota": "Alternativa al 165 para Navidad ('modelo 165 pero mas energia aun, no mas rapido', 2026-12-01). Perfil de energia aprendido de lo que el DJ saco del 165 (mas tiempo en drop, mas aire, color) + pases de pros y sus tandas. Sin temas del 165. 2:06:17 con su tecnica; juez OK. Criterio en data/set_configs/166_navidad_mas_arriba.json",
+  "_nota": "Alternativa al 165 para Navidad ('modelo 165 pero mas energia aun, no mas rapido', 2026-12-01). Perfil de energia aprendido de lo que el DJ saco del 165 (mas tiempo en drop, mas aire, color) + pases de pros y sus tandas. Sin temas del 165. 2:06:17 con su tecnica; juez OK. Criterio en data/set_configs/166_navidad_mas_arriba.json | 2026-12-03: depurado por el DJ en Spotify (22 -> 16); Spotify manda. Renombrado (antes '166. After Bibi · Progressive más arriba — 2h — Navidad'): la duracion del nombre sigue a la lista depurada (estimada con la proporcion del render del 168).",
   "tracks": [
     {
       "artist": "Emi Galvan",
@@ -50,11 +50,6 @@
       "content_id": "188192990"
     },
     {
-      "artist": "Samuel (LK)",
-      "title": "Pulse (Casnik Remix)",
-      "content_id": "132154683"
-    },
-    {
       "artist": "Andre Moret",
       "title": "Bluish (Extended Mix)",
       "content_id": "206829202"
@@ -65,34 +60,14 @@
       "content_id": "254804732"
     },
     {
-      "artist": "Essco",
-      "title": "Headspace ",
-      "content_id": "220938997"
-    },
-    {
       "artist": "Blancah, NeoClassic",
       "title": "Travessia (Hicky & Kalo Remix)",
       "content_id": "22351229"
     },
     {
-      "artist": "Redspace, SHERRNX",
-      "title": "Against All Odds (Taylan Remix)",
-      "content_id": "187252698"
-    },
-    {
       "artist": "Julian Nates, Julieta Kühnle",
       "title": "Fever (Extended Mix)",
       "content_id": "253434682"
-    },
-    {
-      "artist": "Mayro",
-      "title": "Harvest (Original Mix)",
-      "content_id": "186594533"
-    },
-    {
-      "artist": "Ilias Katelanos, Plecta, Anonimat",
-      "title": "Coaster (Durante Remix)",
-      "content_id": "33761156"
     },
     {
       "artist": "Durante, Mayro",
@@ -103,11 +78,6 @@
       "artist": "Albuquerque",
       "title": "Permission (Original Mix)",
       "content_id": "228175080"
-    },
-    {
-      "artist": "DAVI",
-      "title": "Self CNTRL (Original Mix)",
-      "content_id": "16489024"
     },
     {
       "artist": "Ezequiel Arias",

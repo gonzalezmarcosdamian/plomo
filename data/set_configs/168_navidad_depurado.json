@@ -1,0 +1,58 @@
+{
+ "num": 168,
+ "name": "168. After Bibi · Lo depurado del 166 y 167 + Your Love — 2h30 — Navidad",
+ "textual": "ya depure 166 y 167 , quiero que con esa musica armemos el 168 y traigamos d nox your love de el 165 , decime si nos da como quedaria todo ? dejame el set en spoty los demas no los toques, y dejame listo rekor para sync, con todos estos sets en la fecha navidad (2026-12-03)",
+ "material": "16 del 166 depurado + 11 del 167 depurado + Your Love (D-Nox, del 165)",
+ "orden": "opt168.py con las ventanas del 166 y 167; Your Love fijo al cierre; Now Is Just A Dream (cerraba el 166) al tramo 0.45-0.8; Through The Clouds (3A, como Your Love) al final; Skywalkers solo empalma de groove con Your Love (0.89), por eso va anteultimo",
+ "v1": {
+  "temas": 28,
+  "duracion": "2:32:24",
+  "transiciones_ok": "27/27",
+  "juez": "OK (pros y tandas adentro; Simon fuera)",
+  "rueda": {
+   "quieta": 0.26,
+   "un_paso": 0.26,
+   "dos": 0.07,
+   "tres_o_mas": 0.41,
+   "escalera": 3
+  },
+  "orden": [
+   "1. Guy Mantzur, Khen - Shine Tomorrow (Original Mix) (167, 8A 123)",
+   "2. Emi Galvan - Reborn (Original Mix) (166, 8A 124)",
+   "3. Kamilo Sanclemente, Mauro Aguirre - Looking For You (Extended Mix) (167, 5A 123)",
+   "4. Maezbi, Nicolas Viana - Smooth (Original Mix) (166, 5A 123)",
+   "5. Kamilo Sanclemente - Tangiers (Original Mix) (166, 4A 123)",
+   "6. Ruben Karapetyan - Neurotransmitter (Extended Mix) (166, 6A 123)",
+   "7. Christopher Erre, Greta Meier - Giza (Agustin Pietrocola Remix) (166, 5A 123)",
+   "8. Sudhaus & The Wash - Spectron (DJ Ruby Remix) (167, 6A 123)",
+   "9. Kamilo Sanclemente - Get Down (Original Mix)  (166, 5A 123)",
+   "10. Blancah, NeoClassic - Travessia (Hicky & Kalo Remix) (166, 5A 123)",
+   "11. Agustin Pietrocola - Amethyst (Original Mix) (166, 8A 123)",
+   "12. Ezequiel Arias - Perfect Dream (Extended Mix) (166, 4A 124)",
+   "13. Emi Galvan - Empathy (Extended Mix) (167, 9A 123)",
+   "14. Andre Moret - Now Is Just A Dream (Extended Mix) (166, 9A 123)",
+   "15. Fran Baigo - Levitate (Original Mix) (167, 12A 123)",
+   "16. Ed Steele, Anna Speedy - Don't Leave Me (D-Nox & André Moret Extended Remix) (167, 7A 123)",
+   "17. Julian Nates, Julieta Kühnle - Fever (Extended Mix) (166, 7A 123)",
+   "18. Rauschhaus, Peer Kusiv - Mesopotamia (Extended Mix) (167, 7A 123)",
+   "19. Moshic - Love Made Me Do It (Guy J Remix) (166, 6A 124)",
+   "20. Durante, Mayro - Mantra (Extended Mix) (166, 6A 124)",
+   "21. Sashy, Solvān - Kohannya (Taylan Remix) (167, 2A 124)",
+   "22. This Guy Ben - Pulente (Extended Mix) (167, 4A 124)",
+   "23. Andre Moret - Bluish (Extended Mix) (166, 8A 125)",
+   "24. Ezequiel Arias - Estimulo (Extended Mix) (166, 7A 125)",
+   "25. Albuquerque - Permission (Original Mix) (166, 6A 126)",
+   "26. Kostya Outta - Through The Clouds (Original Mix) (167, 3A 124)",
+   "27. M.O.S. - Skywalkers (Extended Mix) (167, 7A 126)",
+   "28. D-Nox - Your Love (Extended Mix) (165, 3A 124)"
+  ]
+ },
+ "avisos": [
+  "Kamilo Sanclemente 3 temas y Andre Moret 3 contando su remix de Don't Leave Me: dentro del tope de 4 de la regla, separados en el orden",
+  "Through The Clouds 3A -> Skywalkers 7A -> Your Love 3A: 4 pasos de rueda cada uno; groove 1.80 y 0.89; render ok",
+  "Travessia, Love Made Me Do It y Fever tambien estan en el pool del 165"
+ ],
+ "pendiente": [
+  "escucha del DJ en Spotify"
+ ]
+}

@@ -1,19 +1,14 @@
 {
-  "name": "167. Progressive arriba y colorido — 2h",
-  "duration_h": 2.0,
+  "name": "167. After Bibi · Progressive arriba y colorido — 1h — Navidad",
+  "duration_h": 1.0,
   "bpm_range": [
     100,
     140
   ],
   "max_per_artist": 4,
   "keep_order": true,
-  "_nota": "'hace un 167 bien arriba como el 166 pero bien colorido no muy oscuro' (2026-12-02). Mismo perfil de energia que lo que el DJ dejo en el 165 (drop 31%, aire 5.0) con color mediano 0.86 (el 166 tiene 0.68); sin melodia grave. Sin temas del 165, 166, 164 ni 161. 2:06:42 con su tecnica, 22/22 transiciones ok; juez OK. Criterio en data/set_configs/167_arriba_colorido.json",
+  "_nota": "'hace un 167 bien arriba como el 166 pero bien colorido no muy oscuro' (2026-12-02). Mismo perfil de energia que lo que el DJ dejo en el 165 (drop 31%, aire 5.0) con color mediano 0.86 (el 166 tiene 0.68); sin melodia grave. Sin temas del 165, 166, 164 ni 161. 2:06:42 con su tecnica, 22/22 transiciones ok; juez OK. Criterio en data/set_configs/167_arriba_colorido.json | 2026-12-03: depurado por el DJ en Spotify (23 -> 11); Spotify manda. Renombrado (antes '167. Progressive arriba y colorido — 2h'): la duracion del nombre sigue a la lista depurada (estimada con la proporcion del render del 168).",
   "tracks": [
-    {
-      "artist": "Ezequiel Arias",
-      "title": "So Many Stars (Extended Mix)",
-      "content_id": "243361136"
-    },
     {
       "artist": "Kamilo Sanclemente, Mauro Aguirre",
       "title": "Looking For You (Extended Mix)",
@@ -30,11 +25,6 @@
       "content_id": "105189053"
     },
     {
-      "artist": "Hernan Cattaneo, Khen",
-      "title": "Rogelito (Original Mix)",
-      "content_id": "173790116"
-    },
-    {
       "artist": "This Guy Ben",
       "title": "Pulente (Extended Mix)",
       "content_id": "126903064"
@@ -45,34 +35,9 @@
       "content_id": "142248341"
     },
     {
-      "artist": "Blake Jarrell",
-      "title": "In the End You'll Know (Original Mix)",
-      "content_id": "165735808"
-    },
-    {
-      "artist": "Nick Warren",
-      "title": "Big Down (Original Mix)",
-      "content_id": "255108048"
-    },
-    {
-      "artist": "Marsh",
-      "title": "Calling (Extended Mix)",
-      "content_id": "28625929"
-    },
-    {
-      "artist": "This Guy Ben",
-      "title": "Corbiere (Extended Mix)",
-      "content_id": "82641093"
-    },
-    {
       "artist": "Fran Baigo",
       "title": "Levitate (Original Mix)",
       "content_id": "221831821"
-    },
-    {
-      "artist": "Bedrock",
-      "title": "Heaven Scent (Eagles & Butterflies Remix)",
-      "content_id": "131326922"
     },
     {
       "artist": "Rauschhaus, Peer Kusiv",
@@ -90,34 +55,9 @@
       "content_id": "236258526"
     },
     {
-      "artist": "Colyn",
-      "title": "The Future Is the Past",
-      "content_id": "109636107"
-    },
-    {
-      "artist": "Kostya Outta",
-      "title": "Stable Euphoria (Extended Mix) ",
-      "content_id": "240092593"
-    },
-    {
-      "artist": "Kit Lawson",
-      "title": "Ruff (Original Mix)",
-      "content_id": "29068811"
-    },
-    {
       "artist": "Kostya Outta",
       "title": "Through The Clouds (Original Mix)",
       "content_id": "251497279"
-    },
-    {
-      "artist": "BOg, GHEIST",
-      "title": "Venere",
-      "content_id": "242995421"
-    },
-    {
-      "artist": "YOTTO",
-      "title": "Come Back Baby (Extended Mix)",
-      "content_id": "51109653"
     },
     {
       "artist": "M.O.S.",

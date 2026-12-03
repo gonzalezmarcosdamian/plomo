@@ -9,6 +9,44 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-12-03 — 168 con lo depurado del 166 y 167, y Navidad entera en Rekordbox
+
+**El DJ:** "ya depure 166 y 167 , quiero que con esa musica armemos el 168 y traigamos d nox your love de el 165 ,
+decime si nos da como quedaria todo ? dejame el set en spoty los demas no los toques, y dejame listo rekor para sync,
+con todos estos sets en la fecha navidad".
+
+**Lo que dejo en Spotify** (sin cambiar el orden):
+- 166: 22 -> 16.
+- 167: 23 -> 11.
+- 165: 23 -> 20; salieron Cosmos, Lunar Circuit e Initiation.
+
+Las recetas copian esas listas. Lo que saco quedo en `energia_percibida.json` como cambio, no como veto (nota_165_4,
+nota_166_3, nota_167). Stable Euphoria quedo afuera: nunca estuvo en Spotify y no la pudo escuchar.
+
+**168.** Los 16 del 166, los 11 del 167 y Your Love cerrando, como en el 165. Ordenado con las ventanas de los dos sets:
+- Now Is Just A Dream (cerraba el 166) baja al medio.
+- Through The Clouds (3A, como Your Love) va al final.
+- Skywalkers es tan ralo (densidad 7.7) que solo empalma de groove con Your Love (0.89), y por eso va anteultimo.
+
+Medido: 2:32:24 con su tecnica, 27/27 transiciones ok, juez OK. En Spotify, 28/28:
+https://open.spotify.com/playlist/2BLgzcuz1hI8sTVTFN64pS. Las listas de Spotify del 165, 166 y 167 no se tocaron.
+
+**Revisor:** primero BLOQUEADO, por dos motivos:
+- Los nombres decian "2h" y el 166 dura 1:27, el 167 1:00 y el 165 1:48. Es el error del 108.
+- Un parentesis mio se habia colado en un campo `textual`.
+
+Se corrigio y quedo APROBADO. Los nombres nuevos llevan la duracion real, y el 167 suma "After Bibi" y "Navidad". En
+Spotify esas tres listas siguen con el nombre viejo hasta su proximo sync.
+
+**Rekordbox** (backup `antes-sets-navidad-165-168`):
+- build_set 165, 166, 167 y 168 con `--renombrar`. Los cuatro estan en "0 Fechas" y coinciden con su receta.
+- El pool del 165 bajo de 36 a 33: salieron Roots, Control y Motor City, que estan dentro del 165.
+- Travessia, Love Made Me Do It y Fever siguen en el pool y tambien estan en el 168.
+
+**Pen:** lo sincroniza el DJ. Antes tiene que borrar ahi el 165 viejo y el pool viejo, en las dos bibliotecas.
+
+---
+
 ## 2026-12-02 — Set 167, arriba y colorido, en Spotify
 
 **El DJ:** "hace un 167 bien arriba como el 166 pero bien colorido no muy oscuro".

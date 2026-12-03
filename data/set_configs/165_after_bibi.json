@@ -1289,5 +1289,18 @@
   "criterio": "perfil de energia de lo que dejo vs lo que saco (drop>=0.28, aire>=4.3, color>=0.6; E070) + evidencia + groove con los vecinos; los 17 que dejo no se tocan",
   "resultado": "23 temas, 2:04:04 con su tecnica, juez OK; a escuchar: Cosmos -> Lunar Circuit 2.5 dB y Roots -> Sizer 3.2 dB",
   "pendiente": "escucha; despues Rekordbox y pen"
+ },
+ "vuelta_7": {
+  "fecha": "2026-12-03",
+  "textual": "ya depure 166 y 167",
+  "temas": 20,
+  "sacados_por_el_dj": [
+   "Paul Thomas, Dylhen - Cosmos (DJ Ruby Remix)",
+   "Durante, Emi Galvan - Lunar Circuit (Extended Mix)",
+   "Rockka - Initiation"
+  ],
+  "nota": "Spotify manda: la receta copia la lista depurada, mismo orden",
+  "nota_165": "el 165 no lo nombro, pero en Spotify llego con 3 temas menos (Cosmos, Lunar Circuit, Initiation)",
+  "nombre_nuevo": "165. After Bibi · Progressive bien arriba — 1h50 — Navidad"
  }
 }

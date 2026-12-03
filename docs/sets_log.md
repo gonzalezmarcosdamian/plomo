@@ -3749,10 +3749,10 @@ Linea Zero y Kashmir. OK de la referencia (pros y sus tandas) y sin rachas de ba
 **Criterio:** `data/set_configs/164_organic_session06.json` (vuelta_2).
 
 
-## Set 165. 165. After Bibi · Progressive bien arriba — 2h — Navidad
-**Armado:** 2026-11-28  
-**Duracion:** 2.0h  
-**Tracks:** 22  
+## Set 165. 165. After Bibi · Progressive bien arriba — 1h50 — Navidad
+**Armado:** 2026-12-03  
+**Duracion:** 1.8h  
+**Tracks:** 20  
 **BPM range:** 100-140  
 
 | # | Artist | Title | BPM | E |
@@ -3760,23 +3760,106 @@ Linea Zero y Kashmir. OK de la referencia (pros y sus tandas) y sin rachas de ba
 | 1 | Kamilo Sanclemente | Astronauts Nightmares (DJ Ruby Extended Remix) | 123 | 7.4 |
 | 2 | Julian Nates | Simulator Reset (Original Mix) | 123 | 5.3 |
 | 3 | Melodiam (AR) | Molicocha (Extended Mix) | 123 | 6.1 |
-| 4 | Jamie Stevens | Tidings (Nick Warren & Nicolas Rada Remix) | 124 | 4.7 |
-| 5 | 84 Avenue, Jou Nielsen, Paul Ikky | Black Mirage (Durante Extended Remix) | 124 | 5.9 |
-| 6 | D-Nox, Andre Moret | Shine (Extended Mix) | 124 | 7.4 |
-| 7 | Golan Zocher, Ojeni, NETAAA | Magma (COQUEIT Extended Mix) | 124 | 6.2 |
-| 8 | Mercurio, Sasha | Songstar (Original Mix) | 125 | 5.9 |
-| 9 | Agustin Pietrocola | Sizer (Original Mix) | 123 | 5.2 |
-| 10 | Ruben Karapetyan | State of Progression (Dilby Extended Remix) | 125 | 5.6 |
-| 11 | Julian Nates | A Better Place (Original Mix) | 124 | 5.2 |
-| 12 | Tali Muss | Azal (Original Mix) | 123 | 7.2 |
-| 13 | Tom Pavicich | Olimpo (Ignacio Berardi Remix) | 123 | 7.9 |
-| 14 | Rockka | Amnesia (Fuenka Remix) | 123 | 7.2 |
-| 15 | Gonzalo Cotroneo | Thrill (Extended Mix) | 122 | 7.2 |
-| 16 | Andre Moret | Aria (Gorkiz Remix) | 125 | 5.8 |
-| 17 | Ezequiel Arias | Eterno (Extended Mix) | 124 | 5.9 |
-| 18 | Molac | Crisopea (Ilias Katelanos & Plecta Remix) | 124 | 5.2 |
-| 19 | Paul Thomas | Jumbo (Jamie Stevens Remix) | 124 | 6.1 |
-| 20 | Lloyd Barwood | Nothing Like It Was (Original Mix) | 125 | 5.4 |
-| 21 | Jody Wisternoff, PROFF, James Grant, Siobhan Wilson, Takeshi Furukawa | Mui (Ezequiel Arias Extended Mix) | 125 | 5.5 |
-| 22 | D-Nox | Your Love (Extended Mix) | 124 | 5.6 |
+| 4 | Golan Zocher, Ojeni, NETAAA | Magma (COQUEIT Extended Mix) | 124 | 6.2 |
+| 5 | Andy Woldman | Roots (Extended Mix) | 125 | 4.8 |
+| 6 | Agustin Pietrocola | Sizer (Original Mix) | 123 | 5.2 |
+| 7 | Ruben Karapetyan | State of Progression (Dilby Extended Remix) | 125 | 5.6 |
+| 8 | Julian Nates | A Better Place (Original Mix) | 124 | 5.2 |
+| 9 | Second Sine | Motor City (Sebastian Haas Remix)  | 123 | 6.1 |
+| 10 | TPS | Control (Kostya Outta Remix) | 123 | 5.4 |
+| 11 | Tom Pavicich | Olimpo (Ignacio Berardi Remix) | 123 | 7.9 |
+| 12 | Rockka | Amnesia (Fuenka Remix) | 123 | 7.2 |
+| 13 | Gonzalo Cotroneo | Thrill (Extended Mix) | 122 | 7.2 |
+| 14 | Andre Moret | Aria (Gorkiz Remix) | 125 | 5.8 |
+| 15 | Ezequiel Arias | Eterno (Extended Mix) | 124 | 5.9 |
+| 16 | Molac | Crisopea (Ilias Katelanos & Plecta Remix) | 124 | 5.2 |
+| 17 | Paul Thomas | Jumbo (Jamie Stevens Remix) | 124 | 6.1 |
+| 18 | Lloyd Barwood | Nothing Like It Was (Original Mix) | 125 | 5.4 |
+| 19 | Jody Wisternoff, PROFF, James Grant, Siobhan Wilson, Takeshi Furukawa | Mui (Ezequiel Arias Extended Mix) | 125 | 5.5 |
+| 20 | D-Nox | Your Love (Extended Mix) | 124 | 5.6 |
+
+
+## Set 166. 166. After Bibi · Progressive más arriba — 1h30 — Navidad
+**Armado:** 2026-12-03  
+**Duracion:** 1.45h  
+**Tracks:** 16  
+**BPM range:** 100-140  
+
+| # | Artist | Title | BPM | E |
+|---|--------|-------|-----|---|
+| 1 | Emi Galvan | Reborn (Original Mix) | 124 | 5.2 |
+| 2 | Kamilo Sanclemente | Get Down (Original Mix)  | 123 | 4.9 |
+| 3 | Maezbi, Nicolas Viana | Smooth (Original Mix) | 123 | 6.8 |
+| 4 | Kamilo Sanclemente | Tangiers (Original Mix) | 123 | 6.9 |
+| 5 | Moshic | Love Made Me Do It (Guy J Remix) | 124 | 5.7 |
+| 6 | Ruben Karapetyan | Neurotransmitter (Extended Mix) | 123 | 5.2 |
+| 7 | Christopher Erre, Greta Meier | Giza (Agustin Pietrocola Remix) | 123 | 5.4 |
+| 8 | Agustin Pietrocola | Amethyst (Original Mix) | 123 | 5.2 |
+| 9 | Andre Moret | Bluish (Extended Mix) | 125 | 6.8 |
+| 10 | Ezequiel Arias | Perfect Dream (Extended Mix) | 124 | 6.8 |
+| 11 | Blancah, NeoClassic | Travessia (Hicky & Kalo Remix) | 123 | 7.9 |
+| 12 | Julian Nates, Julieta Kühnle | Fever (Extended Mix) | 123 | 5.7 |
+| 13 | Durante, Mayro | Mantra (Extended Mix) | 124 | 6.0 |
+| 14 | Albuquerque | Permission (Original Mix) | 126 | 1.4 |
+| 15 | Ezequiel Arias | Estimulo (Extended Mix) | 125 | 2.2 |
+| 16 | Andre Moret | Now Is Just A Dream (Extended Mix) | 123 | 6.2 |
+
+
+## Set 167. 167. After Bibi · Progressive arriba y colorido — 1h — Navidad
+**Armado:** 2026-12-03  
+**Duracion:** 1.0h  
+**Tracks:** 11  
+**BPM range:** 100-140  
+
+| # | Artist | Title | BPM | E |
+|---|--------|-------|-----|---|
+| 1 | Kamilo Sanclemente, Mauro Aguirre | Looking For You (Extended Mix) | 123 | 6.9 |
+| 2 | Guy Mantzur, Khen | Shine Tomorrow (Original Mix) | 123 | 4.5 |
+| 3 | Sudhaus & The Wash | Spectron (DJ Ruby Remix) | 123 | 5.9 |
+| 4 | This Guy Ben | Pulente (Extended Mix) | 124 | 6.4 |
+| 5 | Emi Galvan | Empathy (Extended Mix) | 123 | 6.0 |
+| 6 | Fran Baigo | Levitate (Original Mix) | 123 | 6.1 |
+| 7 | Rauschhaus, Peer Kusiv | Mesopotamia (Extended Mix) | 123 | 5.3 |
+| 8 | Ed Steele, Anna Speedy | Don't Leave Me (D-Nox & André Moret Extended Remix) | 123 | 4.9 |
+| 9 | Sashy, Solvān | Kohannya (Taylan Remix) | 124 | 6.7 |
+| 10 | Kostya Outta | Through The Clouds (Original Mix) | 124 | 5.0 |
+| 11 | M.O.S. | Skywalkers (Extended Mix) | 126 | 5.6 |
+
+
+## Set 168. 168. After Bibi · Lo depurado del 166 y 167 + Your Love — 2h30 — Navidad
+**Armado:** 2026-12-03  
+**Duracion:** 2.5h  
+**Tracks:** 28  
+**BPM range:** 100-140  
+
+| # | Artist | Title | BPM | E |
+|---|--------|-------|-----|---|
+| 1 | Guy Mantzur, Khen | Shine Tomorrow (Original Mix) | 123 | 4.5 |
+| 2 | Emi Galvan | Reborn (Original Mix) | 124 | 5.2 |
+| 3 | Kamilo Sanclemente, Mauro Aguirre | Looking For You (Extended Mix) | 123 | 6.9 |
+| 4 | Maezbi, Nicolas Viana | Smooth (Original Mix) | 123 | 6.8 |
+| 5 | Kamilo Sanclemente | Tangiers (Original Mix) | 123 | 6.9 |
+| 6 | Ruben Karapetyan | Neurotransmitter (Extended Mix) | 123 | 5.2 |
+| 7 | Christopher Erre, Greta Meier | Giza (Agustin Pietrocola Remix) | 123 | 5.4 |
+| 8 | Sudhaus & The Wash | Spectron (DJ Ruby Remix) | 123 | 5.9 |
+| 9 | Kamilo Sanclemente | Get Down (Original Mix)  | 123 | 4.9 |
+| 10 | Blancah, NeoClassic | Travessia (Hicky & Kalo Remix) | 123 | 7.9 |
+| 11 | Agustin Pietrocola | Amethyst (Original Mix) | 123 | 5.2 |
+| 12 | Ezequiel Arias | Perfect Dream (Extended Mix) | 124 | 6.8 |
+| 13 | Emi Galvan | Empathy (Extended Mix) | 123 | 6.0 |
+| 14 | Andre Moret | Now Is Just A Dream (Extended Mix) | 123 | 6.2 |
+| 15 | Fran Baigo | Levitate (Original Mix) | 123 | 6.1 |
+| 16 | Ed Steele, Anna Speedy | Don't Leave Me (D-Nox & André Moret Extended Remix) | 123 | 4.9 |
+| 17 | Julian Nates, Julieta Kühnle | Fever (Extended Mix) | 123 | 5.7 |
+| 18 | Rauschhaus, Peer Kusiv | Mesopotamia (Extended Mix) | 123 | 5.3 |
+| 19 | Moshic | Love Made Me Do It (Guy J Remix) | 124 | 5.7 |
+| 20 | Durante, Mayro | Mantra (Extended Mix) | 124 | 6.0 |
+| 21 | Sashy, Solvān | Kohannya (Taylan Remix) | 124 | 6.7 |
+| 22 | This Guy Ben | Pulente (Extended Mix) | 124 | 6.4 |
+| 23 | Andre Moret | Bluish (Extended Mix) | 125 | 6.8 |
+| 24 | Ezequiel Arias | Estimulo (Extended Mix) | 125 | 2.2 |
+| 25 | Albuquerque | Permission (Original Mix) | 126 | 1.4 |
+| 26 | Kostya Outta | Through The Clouds (Original Mix) | 124 | 5.0 |
+| 27 | M.O.S. | Skywalkers (Extended Mix) | 126 | 5.6 |
+| 28 | D-Nox | Your Love (Extended Mix) | 124 | 5.6 |
 

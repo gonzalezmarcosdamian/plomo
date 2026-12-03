@@ -1,13 +1,13 @@
 {
-  "name": "165. After Bibi · Progressive bien arriba — 2h — Navidad",
-  "duration_h": 2.0,
+  "name": "165. After Bibi · Progressive bien arriba — 1h50 — Navidad",
+  "duration_h": 1.8,
   "bpm_range": [
     100,
     140
   ],
   "max_per_artist": 4,
   "keep_order": true,
-  "_nota": "v4 (2026-11-27), after de Bibi en Navidad. 22 temas, 2:02:54 mezclados con la tecnica del DJ (mezclar.py). Lentes de Cattaneo (cierre con clasico: Eterno -> Stella, su cierre real de Sunsetstrip; Open Your Eyes entre Magma y Songstar, su pase real del Fayer; Nothing Like It Was) y Digweed (Olimpo -> Amnesia -> Aria, pases del DJ; Jumbo, su 'heroico'); revisor (Olimpo antes que Amnesia). OK de la referencia contra 395 ventanas de pros y sus tandas en las 8 medidas. Criterio en data/set_configs/165_after_bibi.json. 'cambia phantheon lo toque muchas veces': entra Julian Nates - A Better Place (9A, 124). 'open you ice cambialo el breakdown es demasiado largo quiero sostener': entra John Cosani, Mariano Mellino - Eskimo (9A, 123, sostiene).",
+  "_nota": "v4 (2026-11-27), after de Bibi en Navidad. 22 temas, 2:02:54 mezclados con la tecnica del DJ (mezclar.py). Lentes de Cattaneo (cierre con clasico: Eterno -> Stella, su cierre real de Sunsetstrip; Open Your Eyes entre Magma y Songstar, su pase real del Fayer; Nothing Like It Was) y Digweed (Olimpo -> Amnesia -> Aria, pases del DJ; Jumbo, su 'heroico'); revisor (Olimpo antes que Amnesia). OK de la referencia contra 395 ventanas de pros y sus tandas en las 8 medidas. Criterio en data/set_configs/165_after_bibi.json. 'cambia phantheon lo toque muchas veces': entra Julian Nates - A Better Place (9A, 124). 'open you ice cambialo el breakdown es demasiado largo quiero sostener': entra John Cosani, Mariano Mellino - Eskimo (9A, 123, sostiene). | 2026-12-03: depurado por el DJ en Spotify (23 -> 20); Spotify manda. Renombrado (antes '165. After Bibi · Progressive bien arriba — 2h — Navidad'): la duracion del nombre sigue a la lista depurada (estimada con la proporcion del render del 168).",
   "tracks": [
     {
       "artist": "Kamilo Sanclemente",
@@ -23,21 +23,6 @@
       "artist": "Melodiam (AR)",
       "title": "Molicocha (Extended Mix)",
       "content_id": "263165508"
-    },
-    {
-      "artist": "Paul Thomas, Dylhen",
-      "title": "Cosmos (DJ Ruby Remix)",
-      "content_id": "58922837"
-    },
-    {
-      "artist": "Durante, Emi Galvan",
-      "title": "Lunar Circuit (Extended Mix)",
-      "content_id": "74712366"
-    },
-    {
-      "artist": "Rockka",
-      "title": "Initiation",
-      "content_id": "41309264"
     },
     {
       "artist": "Golan Zocher, Ojeni, NETAAA",
