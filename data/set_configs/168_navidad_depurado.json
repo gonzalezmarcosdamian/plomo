@@ -54,5 +54,60 @@
  ],
  "pendiente": [
   "escucha del DJ en Spotify"
- ]
+ ],
+ "curado_spotify_2026-12-09": {
+  "textual": "si esta bien lo que saque , es un curado",
+  "sacados": [
+   "Spectron (DJ Ruby Remix)",
+   "Perfect Dream",
+   "Fever",
+   "Bluish",
+   "Skywalkers"
+  ]
+ },
+ "v2": {
+  "fecha": "2026-12-09",
+  "textual": "quiero que revisemos el 165 y el 168 , del 165 me gustan los 3 primeros temas, el 168 quiero cambiar algunos temas, neurotrasmis y el de blancah tambien, como podemos meter del 165 eso que me gusto ?",
+  "plan_aprobado": "si",
+  "cambios": [
+   "abren Astronauts Nightmares, Simulator Reset y Molicocha, en el orden del 165 (6A-7A-8A)",
+   "salen Neurotransmitter y Travessia (cambio, no veto)",
+   "Get Down queda: el DJ no dijo sacarlo; Kamilo en 4, el tope de la regla"
+  ],
+  "orden": "opt168.py con apertura y cierre fijos (Through The Clouds -> Your Love) y castigo nuevo por repetir artista a 2-3 temas (Kamilo quedaba en 1, 4, 6 y 8; quedo en 1, 5, 11 y 17)",
+  "temas": 24,
+  "duracion": "2:12:24",
+  "transiciones_ok": "23/23",
+  "juez": "OK (pros y tandas adentro)",
+  "orden_final": [
+   "1. Kamilo Sanclemente - Astronauts Nightmares (DJ Ruby Extended Remix) (6A 123)",
+   "2. Julian Nates - Simulator Reset (Original Mix) (7A 123)",
+   "3. Melodiam (AR) - Molicocha (Extended Mix) (8A 123)",
+   "4. Maezbi, Nicolas Viana - Smooth (Original Mix) (5A 123)",
+   "5. Kamilo Sanclemente, Mauro Aguirre - Looking For You (Extended Mix) (5A 123)",
+   "6. Moshic - Love Made Me Do It (Guy J Remix) (6A 124)",
+   "7. Emi Galvan - Empathy (Extended Mix) (9A 123)",
+   "8. Agustin Pietrocola - Amethyst (Original Mix) (8A 123)",
+   "9. Christopher Erre, Greta Meier - Giza (Agustin Pietrocola Remix) (5A 123)",
+   "10. Guy Mantzur, Khen - Shine Tomorrow (Original Mix) (8A 123)",
+   "11. Kamilo Sanclemente - Get Down (Original Mix)  (5A 123)",
+   "12. Emi Galvan - Reborn (Original Mix) (8A 124)",
+   "13. Ed Steele, Anna Speedy - Don't Leave Me (D-Nox & André Moret Extended Remix) (7A 123)",
+   "14. Andre Moret - Now Is Just A Dream (Extended Mix) (9A 123)",
+   "15. Fran Baigo - Levitate (Original Mix) (12A 123)",
+   "16. Rauschhaus, Peer Kusiv - Mesopotamia (Extended Mix) (7A 123)",
+   "17. Kamilo Sanclemente - Tangiers (Original Mix) (4A 123)",
+   "18. This Guy Ben - Pulente (Extended Mix) (4A 124)",
+   "19. Sashy, Solvān - Kohannya (Taylan Remix) (2A 124)",
+   "20. Durante, Mayro - Mantra (Extended Mix) (6A 124)",
+   "21. Albuquerque - Permission (Original Mix) (6A 126)",
+   "22. Ezequiel Arias - Estimulo (Extended Mix) (7A 125)",
+   "23. Kostya Outta - Through The Clouds (Original Mix) (3A 124)",
+   "24. D-Nox - Your Love (Extended Mix) (3A 124)"
+  ],
+  "avisos": [
+   "el 165 y el 168 comparten apertura (3) y cierre (Your Love)",
+   "saltos de groove mas altos: Amethyst -> Giza 1.48 y Giza -> Shine Tomorrow 1.56; render ok"
+  ]
+ }
 }

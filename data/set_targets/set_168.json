@@ -1,28 +1,28 @@
 {
-  "name": "168. After Bibi · Lo depurado del 166 y 167 + Your Love — 2h30 — Navidad",
-  "duration_h": 2.5,
+  "name": "168. After Bibi · Lo curado del 166 y 167 — 2h10 — Navidad",
+  "duration_h": 2.2,
   "bpm_range": [
     100,
     140
   ],
   "max_per_artist": 4,
   "keep_order": true,
-  "_nota": "'ya depure 166 y 167, quiero que con esa musica armemos el 168 y traigamos d nox your love de el 165' (2026-12-03). Los 16 que quedaron del 166, los 11 del 167 y Your Love cerrando como en el 165. 2:32:24 con su tecnica, 27/27 transiciones ok, juez OK. Criterio en data/set_configs/168_navidad_depurado.json",
+  "_nota": "v2 (2026-12-09): 'del 165 me gustan los 3 primeros temas, el 168 quiero cambiar algunos temas, neurotrasmis y el de blancah tambien'. Abre con Astronauts Nightmares, Simulator Reset y Molicocha (los 3 primeros del 165, en su orden); salen Neurotransmitter y Travessia; antes el DJ habia curado en Spotify 5 (Spectron, Perfect Dream, Fever, Bluish, Skywalkers). 24 temas, 2:12:24 con su tecnica, 23/23 ok, juez OK. Antes se llamaba '168. After Bibi · Lo depurado del 166 y 167 + Your Love — 2h30 — Navidad'. Criterio en data/set_configs/168_navidad_depurado.json",
   "tracks": [
     {
-      "artist": "Guy Mantzur, Khen",
-      "title": "Shine Tomorrow (Original Mix)",
-      "content_id": "48194102"
+      "artist": "Kamilo Sanclemente",
+      "title": "Astronauts Nightmares (DJ Ruby Extended Remix)",
+      "content_id": "117129270"
     },
     {
-      "artist": "Emi Galvan",
-      "title": "Reborn (Original Mix)",
-      "content_id": "211760669"
+      "artist": "Julian Nates",
+      "title": "Simulator Reset (Original Mix)",
+      "content_id": "206315618"
     },
     {
-      "artist": "Kamilo Sanclemente, Mauro Aguirre",
-      "title": "Looking For You (Extended Mix)",
-      "content_id": "89039390"
+      "artist": "Melodiam (AR)",
+      "title": "Molicocha (Extended Mix)",
+      "content_id": "263165508"
     },
     {
       "artist": "Maezbi, Nicolas Viana",
@@ -30,34 +30,19 @@
       "content_id": "58422404"
     },
     {
-      "artist": "Kamilo Sanclemente",
-      "title": "Tangiers (Original Mix)",
-      "content_id": "145310718"
+      "artist": "Kamilo Sanclemente, Mauro Aguirre",
+      "title": "Looking For You (Extended Mix)",
+      "content_id": "89039390"
     },
     {
-      "artist": "Ruben Karapetyan",
-      "title": "Neurotransmitter (Extended Mix)",
-      "content_id": "126363"
+      "artist": "Moshic",
+      "title": "Love Made Me Do It (Guy J Remix)",
+      "content_id": "138530727"
     },
     {
-      "artist": "Christopher Erre, Greta Meier",
-      "title": "Giza (Agustin Pietrocola Remix)",
-      "content_id": "116310879"
-    },
-    {
-      "artist": "Sudhaus & The Wash",
-      "title": "Spectron (DJ Ruby Remix)",
-      "content_id": "105189053"
-    },
-    {
-      "artist": "Kamilo Sanclemente",
-      "title": "Get Down (Original Mix) ",
-      "content_id": "174069173"
-    },
-    {
-      "artist": "Blancah, NeoClassic",
-      "title": "Travessia (Hicky & Kalo Remix)",
-      "content_id": "22351229"
+      "artist": "Emi Galvan",
+      "title": "Empathy (Extended Mix)",
+      "content_id": "142248341"
     },
     {
       "artist": "Agustin Pietrocola",
@@ -65,14 +50,29 @@
       "content_id": "188192990"
     },
     {
-      "artist": "Ezequiel Arias",
-      "title": "Perfect Dream (Extended Mix)",
-      "content_id": "254804732"
+      "artist": "Christopher Erre, Greta Meier",
+      "title": "Giza (Agustin Pietrocola Remix)",
+      "content_id": "116310879"
+    },
+    {
+      "artist": "Guy Mantzur, Khen",
+      "title": "Shine Tomorrow (Original Mix)",
+      "content_id": "48194102"
+    },
+    {
+      "artist": "Kamilo Sanclemente",
+      "title": "Get Down (Original Mix) ",
+      "content_id": "174069173"
     },
     {
       "artist": "Emi Galvan",
-      "title": "Empathy (Extended Mix)",
-      "content_id": "142248341"
+      "title": "Reborn (Original Mix)",
+      "content_id": "211760669"
+    },
+    {
+      "artist": "Ed Steele, Anna Speedy",
+      "title": "Don't Leave Me (D-Nox & André Moret Extended Remix)",
+      "content_id": "213298326"
     },
     {
       "artist": "Andre Moret",
@@ -85,34 +85,14 @@
       "content_id": "221831821"
     },
     {
-      "artist": "Ed Steele, Anna Speedy",
-      "title": "Don't Leave Me (D-Nox & André Moret Extended Remix)",
-      "content_id": "213298326"
-    },
-    {
-      "artist": "Julian Nates, Julieta Kühnle",
-      "title": "Fever (Extended Mix)",
-      "content_id": "253434682"
-    },
-    {
       "artist": "Rauschhaus, Peer Kusiv",
       "title": "Mesopotamia (Extended Mix)",
       "content_id": "183884287"
     },
     {
-      "artist": "Moshic",
-      "title": "Love Made Me Do It (Guy J Remix)",
-      "content_id": "138530727"
-    },
-    {
-      "artist": "Durante, Mayro",
-      "title": "Mantra (Extended Mix)",
-      "content_id": "147555802"
-    },
-    {
-      "artist": "Sashy, Solvān",
-      "title": "Kohannya (Taylan Remix)",
-      "content_id": "236258526"
+      "artist": "Kamilo Sanclemente",
+      "title": "Tangiers (Original Mix)",
+      "content_id": "145310718"
     },
     {
       "artist": "This Guy Ben",
@@ -120,14 +100,14 @@
       "content_id": "126903064"
     },
     {
-      "artist": "Andre Moret",
-      "title": "Bluish (Extended Mix)",
-      "content_id": "206829202"
+      "artist": "Sashy, Solvān",
+      "title": "Kohannya (Taylan Remix)",
+      "content_id": "236258526"
     },
     {
-      "artist": "Ezequiel Arias",
-      "title": "Estimulo (Extended Mix)",
-      "content_id": "104948479"
+      "artist": "Durante, Mayro",
+      "title": "Mantra (Extended Mix)",
+      "content_id": "147555802"
     },
     {
       "artist": "Albuquerque",
@@ -135,14 +115,14 @@
       "content_id": "228175080"
     },
     {
+      "artist": "Ezequiel Arias",
+      "title": "Estimulo (Extended Mix)",
+      "content_id": "104948479"
+    },
+    {
       "artist": "Kostya Outta",
       "title": "Through The Clouds (Original Mix)",
       "content_id": "251497279"
-    },
-    {
-      "artist": "M.O.S.",
-      "title": "Skywalkers (Extended Mix)",
-      "content_id": "32170484"
     },
     {
       "artist": "D-Nox",

@@ -9,6 +9,28 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-12-09 — 168 v2: abre como el 165, sin Neurotransmitter ni Travessia
+
+**El DJ:** "del 165 me gustan los 3 primeros temas, el 168 quiero cambiar algunos temas, neurotrasmis y el de blancah
+tambien, como podemos meter del 165 eso que me gusto ? hace plan en pantalla". Al plan: "si esta bien lo que saque ,
+es un curado".
+
+**Antes del plan.** El 168 ya habia sido curado en Spotify, de 28 a 23. Salieron Spectron, Perfect Dream, Fever,
+Bluish y Skywalkers. La receta copio esa lista y lo que saco quedo como cambio (nota_168).
+
+**v2.**
+- Abren Astronauts Nightmares, Simulator Reset y Molicocha, los tres primeros del 165 y en su orden (6A-7A-8A).
+- Salen Neurotransmitter y Travessia.
+- Get Down queda, porque no dijo sacarlo. Kamilo queda en 4 temas, el tope de la regla.
+- El optimizador sumo un castigo por repetir artista a 2 o 3 temas de distancia. Sin eso Kamilo caia en 1, 4, 6 y 8;
+  ahora queda en 1, 5, 11 y 17.
+
+**Medido.** 24 temas, 2:12:24, 23/23 transiciones ok, juez OK. Spotify actualizado, solo el 168, renombrado a
+"168. After Bibi · Lo curado del 166 y 167 — 2h10 — Navidad". Falta su escucha; despues van el revisor, Rekordbox y el
+pen, que sigue esperando el sync de cero.
+
+---
+
 ## 2026-12-03 — Pen listo para pisar todo: biblioteca vieja aparte, historiales de la fecha rescatados
 
 **El DJ:** "quiero pisar todo en el sync, dejalo como para hacer sync de todo".
