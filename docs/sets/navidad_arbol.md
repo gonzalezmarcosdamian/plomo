@@ -3,7 +3,7 @@
 En Rekordbox: `0 Fechas / Navidad · Árbol`. La receta está en `data/arboles/navidad.json`
 y se rearma con `python scripts/build_arbol.py navidad --escribir`.
 
-Es el 165 y el 168 v2 cruzados. Arrancan igual, terminan igual y en el medio
+Es el 165 y el 168 v3 cruzados. Arrancan igual, terminan igual y en el medio
 se puede pasar de uno al otro en los nudos.
 
 ```
@@ -36,13 +36,17 @@ se puede pasar de uno al otro en los nudos.
                      desde 4A: Mui → Your Love
 ```
 
-Las ramas A son tu 165 tal como lo depuraste. Las B son el 168 v2: los temas los
-curaste vos, pero el orden lo armé yo y todavía no lo escuchaste. Cada lista lleva
-el tema por el que se entra y sus minutos.
+Las ramas A son tu 165 tal como lo depuraste. Las B son el 168 v3: salen de lo que
+depuraste del 166 y el 167, más tres que elegí yo. El orden también lo armé yo.
+Cada lista lleva el tema por el que se entra y sus minutos.
 
-El 2026-12-11, escuchando el 168 hasta Shine Tomorrow, cambiaste Smooth, Amethyst y
-Giza: entraron Crossing the Styx, Kromaky y Sonora Stone. En Rekordbox y el pen todavía
-está la 2B anterior.
+Lo que escuchaste y lo que no:
+
+- Escuchaste el 168 v2 hasta Shine Tomorrow (#10) y cambiaste Smooth, Amethyst
+  y Giza.
+- En su lugar puse Crossing the Styx, Kromaky y Sonora Stone, de la biblioteca.
+  Esos tres no los escuchó nadie todavía.
+- De Get Down (#11) en adelante tampoco escuchaste nada.
 
 ## Qué cambia en cada nudo
 
@@ -64,10 +68,11 @@ está la 2B anterior.
 | A · A · B | 24 | 2h07 |
 | A · B · A | 21 | 1h56 |
 | A · B · B | 24 | 2h09 |
-| B · A · A | 20 | 1h50 |
+| B · A · A | 20 | 1h51 |
 | B · A · B | 24 | 2h09 |
 | B · B · A | 21 | 1h58 |
-| atajo Aria → Permission | 18 | 1h35 |
+| A · A, atajo Aria → Permission | 18 | 1h35 |
+| B · A, atajo Aria → Permission | 18 | 1h37 |
 | A Better Place → Reborn | 21 | 1h51 |
 
 ## Los puentes

@@ -137,7 +137,11 @@ def carpeta(con, nombre: str, padre_id: str, db, seq: int = 0) -> str:
 
 
 def lista(con, db, carpeta_id: str, base: str, nombre: str, ids: list[str], seq: int) -> None:
-    """Crea o rearma una lista. Se busca por `base` para que un cambio de minutos no cree otra."""
+    """Crea o rearma una lista. Se busca por `base` para que un cambio de minutos no cree otra.
+
+    Una rama se busca por su clave ("2B · "): si cambia el tema de entrada cambia el nombre,
+    y buscarla por el nombre entero dejaba la vieja en la carpeta y creaba otra al lado.
+    """
     hijas = con.execute("SELECT ID, Name FROM djmdPlaylist WHERE ParentID=? AND Attribute=0 AND rb_local_deleted=0",
                         (carpeta_id,)).fetchall()
     pl = next((i for i, n in hijas if n == base or n.startswith(base + " · ")), None)
@@ -168,7 +172,7 @@ def escribir(arbol: dict, con) -> None:
         ramas = arbol["ramas"]
         for seq, r in enumerate(ramas, 1):
             ids = [t["content_id"] for t in r["tracks"]]
-            lista(con, db, fid, r["lista"], f"{r['lista']} · {minutos(con, ids)}'", ids, seq)
+            lista(con, db, fid, r["clave"], f"{r['lista']} · {minutos(con, ids)}'", ids, seq)
         pid = carpeta(con, arbol["carpeta_puentes"], fid, db, seq=len(ramas) + 1)
         for seq, p in enumerate(arbol["puentes"], 1):
             nombre = f"{p['sale_titulo']} > {p['entra_titulo']}"

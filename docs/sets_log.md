@@ -3837,12 +3837,12 @@ Linea Zero y Kashmir. OK de la referencia (pros y sus tandas) y sin rachas de ba
 | 1 | Kamilo Sanclemente | Astronauts Nightmares (DJ Ruby Extended Remix) | 123 | 7.4 |
 | 2 | Julian Nates | Simulator Reset (Original Mix) | 123 | 5.3 |
 | 3 | Melodiam (AR) | Molicocha (Extended Mix) | 123 | 6.1 |
-| 4 | Maezbi, Nicolas Viana | Smooth (Original Mix) | 123 | 6.8 |
+| 4 | Jeff Ozmits, Miguel Ante | Crossing the Styx (Extended Mix) | 123 | 6.9 |
 | 5 | Kamilo Sanclemente, Mauro Aguirre | Looking For You (Extended Mix) | 123 | 6.9 |
 | 6 | Moshic | Love Made Me Do It (Guy J Remix) | 124 | 5.7 |
 | 7 | Emi Galvan | Empathy (Extended Mix) | 123 | 6.0 |
-| 8 | Agustin Pietrocola | Amethyst (Original Mix) | 123 | 5.2 |
-| 9 | Christopher Erre, Greta Meier | Giza (Agustin Pietrocola Remix) | 123 | 5.4 |
+| 8 | Gai Barone | Kromaky (Original Mix) | 123 | 6.3 |
+| 9 | Artic White | Sonora Stone (Extended Mix) | 123 | 6.8 |
 | 10 | Guy Mantzur, Khen | Shine Tomorrow (Original Mix) | 123 | 4.5 |
 | 11 | Kamilo Sanclemente | Get Down (Original Mix)  | 123 | 4.9 |
 | 12 | Emi Galvan | Reborn (Original Mix) | 124 | 5.2 |

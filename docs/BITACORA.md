@@ -9,6 +9,40 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-12-11 (tarde, 2) — 168 v3 auditado, en Rekordbox y en el pen
+
+**El DJ:** "auditalo" / "continua".
+
+**Auditoría del 168 v3 entero** (scratchpad audit168v3/auditar.py):
+- Pases: los 23 renderizados dieron ok. Los 16 que no cambiaron vienen del render de la v2. Del #3 al #10 se volvió
+  a renderizar con log, porque la primera vez el resultado quedó solo en consola: peor golpe 4 ms, peor volumen 0.8 dB.
+- Topes: Kamilo Sanclemente 4 (justo en el tope de 4), Sprout 3. Ningún tema vetado ni gastado.
+- Duración: 169 min crudos, × 0.78 = 2h11.
+- Quedan 8 saltos de key de 3 pasos o más, y el juez da OK contra los pros. No se tocaron: la hipótesis de que los
+  3 pasos son lo que oye no está probada.
+- Dos pases para escuchar, sin cambiar: Levitate 12A → Mesopotamia 7A (5 pasos, render ok) y Mesopotamia → Tangiers
+  (groove 1.35 sobre 1.25, render ok).
+
+**Revisor:** BLOQUEADO por la hoja de ruta, que le atribuía al DJ la curaduría de los 3 temas nuevos y decía que no
+había escuchado nada. También seguía diciendo "v2" y tenía un minuto viejo (B·A·A 1h51). Se corrigió la hoja y se
+agregó a la tabla el camino "B · A, atajo". Con eso, APROBADO.
+
+**build_arbol.py:** las ramas ahora se buscan por su clave ("2B · "). Buscarlas por el nombre entero habría dejado la
+2B vieja y creado otra al lado, porque el nombre cambia con el tema de entrada.
+
+**Rekordbox** (backup antes_168v3): build_set 168 --renombrar (24) y build_arbol navidad --escribir. La 2B quedó
+renombrada en su lugar ("2B · 168 · Crossing the Styx · 40'"). Integridad ok, y al releer coincide con las recetas.
+
+**Pen:**
+- Rekordbox sincronizó solo al arrancar, pero no actualizó el 168 ni la 2B, que ya estaban.
+- Los borré en la Device Library y en la OneLibrary.
+- Después SYNC y cerrar. El pen quedó escrito a las 15:25.
+- El 168 (24) y las 8 ramas quedaron iguales. Love Made Me Do It y Mantra salen en blanco en el lector, pero están en
+  el pen: el lector se saltea esas filas.
+- El audio de los 3 temas nuevos está en Contents.
+
+---
+
 ## 2026-12-11 (tarde) — 168 v3: salen Smooth, Amethyst y Giza
 
 **El DJ**, escuchando el 168 en Spotify: "siento que hay que cambiar segun mi oido smooth amethyst y giza , voy
