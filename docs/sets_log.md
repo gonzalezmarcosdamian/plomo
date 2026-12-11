@@ -3826,40 +3826,36 @@ Linea Zero y Kashmir. OK de la referencia (pros y sus tandas) y sin rachas de ba
 | 11 | M.O.S. | Skywalkers (Extended Mix) | 126 | 5.6 |
 
 
-## Set 168. 168. After Bibi · Lo depurado del 166 y 167 + Your Love — 2h30 — Navidad
-**Armado:** 2026-12-03  
-**Duracion:** 2.5h  
-**Tracks:** 28  
+## Set 168. 168. After Bibi · Lo curado del 166 y 167 — 2h10 — Navidad
+**Armado:** 2026-12-11  
+**Duracion:** 2.2h  
+**Tracks:** 24  
 **BPM range:** 100-140  
 
 | # | Artist | Title | BPM | E |
 |---|--------|-------|-----|---|
-| 1 | Guy Mantzur, Khen | Shine Tomorrow (Original Mix) | 123 | 4.5 |
-| 2 | Emi Galvan | Reborn (Original Mix) | 124 | 5.2 |
-| 3 | Kamilo Sanclemente, Mauro Aguirre | Looking For You (Extended Mix) | 123 | 6.9 |
+| 1 | Kamilo Sanclemente | Astronauts Nightmares (DJ Ruby Extended Remix) | 123 | 7.4 |
+| 2 | Julian Nates | Simulator Reset (Original Mix) | 123 | 5.3 |
+| 3 | Melodiam (AR) | Molicocha (Extended Mix) | 123 | 6.1 |
 | 4 | Maezbi, Nicolas Viana | Smooth (Original Mix) | 123 | 6.8 |
-| 5 | Kamilo Sanclemente | Tangiers (Original Mix) | 123 | 6.9 |
-| 6 | Ruben Karapetyan | Neurotransmitter (Extended Mix) | 123 | 5.2 |
-| 7 | Christopher Erre, Greta Meier | Giza (Agustin Pietrocola Remix) | 123 | 5.4 |
-| 8 | Sudhaus & The Wash | Spectron (DJ Ruby Remix) | 123 | 5.9 |
-| 9 | Kamilo Sanclemente | Get Down (Original Mix)  | 123 | 4.9 |
-| 10 | Blancah, NeoClassic | Travessia (Hicky & Kalo Remix) | 123 | 7.9 |
-| 11 | Agustin Pietrocola | Amethyst (Original Mix) | 123 | 5.2 |
-| 12 | Ezequiel Arias | Perfect Dream (Extended Mix) | 124 | 6.8 |
-| 13 | Emi Galvan | Empathy (Extended Mix) | 123 | 6.0 |
+| 5 | Kamilo Sanclemente, Mauro Aguirre | Looking For You (Extended Mix) | 123 | 6.9 |
+| 6 | Moshic | Love Made Me Do It (Guy J Remix) | 124 | 5.7 |
+| 7 | Emi Galvan | Empathy (Extended Mix) | 123 | 6.0 |
+| 8 | Agustin Pietrocola | Amethyst (Original Mix) | 123 | 5.2 |
+| 9 | Christopher Erre, Greta Meier | Giza (Agustin Pietrocola Remix) | 123 | 5.4 |
+| 10 | Guy Mantzur, Khen | Shine Tomorrow (Original Mix) | 123 | 4.5 |
+| 11 | Kamilo Sanclemente | Get Down (Original Mix)  | 123 | 4.9 |
+| 12 | Emi Galvan | Reborn (Original Mix) | 124 | 5.2 |
+| 13 | Ed Steele, Anna Speedy | Don't Leave Me (D-Nox & André Moret Extended Remix) | 123 | 4.9 |
 | 14 | Andre Moret | Now Is Just A Dream (Extended Mix) | 123 | 6.2 |
 | 15 | Fran Baigo | Levitate (Original Mix) | 123 | 6.1 |
-| 16 | Ed Steele, Anna Speedy | Don't Leave Me (D-Nox & André Moret Extended Remix) | 123 | 4.9 |
-| 17 | Julian Nates, Julieta Kühnle | Fever (Extended Mix) | 123 | 5.7 |
-| 18 | Rauschhaus, Peer Kusiv | Mesopotamia (Extended Mix) | 123 | 5.3 |
-| 19 | Moshic | Love Made Me Do It (Guy J Remix) | 124 | 5.7 |
+| 16 | Rauschhaus, Peer Kusiv | Mesopotamia (Extended Mix) | 123 | 5.3 |
+| 17 | Kamilo Sanclemente | Tangiers (Original Mix) | 123 | 6.9 |
+| 18 | This Guy Ben | Pulente (Extended Mix) | 124 | 6.4 |
+| 19 | Sashy, Solvān | Kohannya (Taylan Remix) | 124 | 6.7 |
 | 20 | Durante, Mayro | Mantra (Extended Mix) | 124 | 6.0 |
-| 21 | Sashy, Solvān | Kohannya (Taylan Remix) | 124 | 6.7 |
-| 22 | This Guy Ben | Pulente (Extended Mix) | 124 | 6.4 |
-| 23 | Andre Moret | Bluish (Extended Mix) | 125 | 6.8 |
-| 24 | Ezequiel Arias | Estimulo (Extended Mix) | 125 | 2.2 |
-| 25 | Albuquerque | Permission (Original Mix) | 126 | 1.4 |
-| 26 | Kostya Outta | Through The Clouds (Original Mix) | 124 | 5.0 |
-| 27 | M.O.S. | Skywalkers (Extended Mix) | 126 | 5.6 |
-| 28 | D-Nox | Your Love (Extended Mix) | 124 | 5.6 |
+| 21 | Albuquerque | Permission (Original Mix) | 126 | 1.4 |
+| 22 | Ezequiel Arias | Estimulo (Extended Mix) | 125 | 2.2 |
+| 23 | Kostya Outta | Through The Clouds (Original Mix) | 124 | 5.0 |
+| 24 | D-Nox | Your Love (Extended Mix) | 124 | 5.6 |
 

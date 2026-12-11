@@ -9,6 +9,51 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-12-11 — El árbol de Navidad: 165 y 168 cruzados, en Rekordbox y en el pen
+
+**El DJ:** "necesito darle un poco de cambios a como armamos los sets, necesito armarlo como un arbol y tener un poco de
+flexibilidad para tocar depende que vaya pasando , como lo imaginas al 168 asi ?". Al plan: "armala asi para sync".
+Después: "dejame tambien la version sin la estructura esa y hago sync", y con el pen enchufado: "hace sync vos".
+
+**La evidencia de que ya toca así.** En los historiales del CDJ rescatados el 3/12 siguió el 164 en orden 13 temas y
+después salteó y se fue a temas de afuera. Del 165 tocó #2, #3, #6 y #8 y se fue a I Wish I Could Fly y Where Is Home.
+
+**El árbol.** No hizo falta música nueva: el 165 y el 168 v2 comparten los 3 primeros y Your Love, y se cruzan en el
+borde de los tramos.
+- Ramas: 1 Tronco, 2A/2B, 3A/3B, 4A/4B y 5 Cierre. Las A son el 165 y las B el 168. Cada lista se llama por su origen,
+  su tema de entrada y sus minutos ("4A · 165 · Jumbo · 16'").
+- Seis puentes, cada uno en su propia lista dentro de "6 · Puentes": A Better Place > Reborn, Control > Get Down,
+  Shine Tomorrow > Olimpo, Aria > Permission, Tangiers > Jumbo y Jumbo > Pulente.
+- La receta está en data/arboles/navidad.json. scripts/build_arbol.py despliega los 11 caminos y corta si algún pase
+  no es de una rama, de un set de origen o un puente declarado. Hoja de ruta: docs/sets/navidad_arbol.md.
+
+**Medido.**
+- 11 caminos, de 1h35 a 2h11. Ningún tema repetido, Kamilo llega a 4 como máximo.
+- Los 6 puentes y Molicocha → Magma (que nació de su depuración y nunca se había renderizado) dieron ok en el render.
+- Juez de pros: BAA, BAB y BBB OK. Los que pasan por 2A heredan del 165 una escalera de key de 4 pasos.
+- No es cierto que "la zona 4A se mezcla toda", como dije en el plan: Nothing Like It Was y Mui están a 1.9-2.7 de
+  groove de Tangiers y Pulente. A 4A se entra por Jumbo.
+
+**El revisor bloqueó dos veces, por texto y no por temas.**
+- "4A · Flota": 4A abre con Jumbo, que él llama heroico, peak total.
+- "3A · Pico": se apoyaba solo en la fórmula de energía.
+- "En tu orden": el orden del 168 v2 lo armó el optimizador y él todavía no lo escuchó.
+- Dos números mal: la densidad de 2A es 13.1 y no 12.8, y el más liviano es Your Love, no Mui.
+Los nombres quedaron por origen y tema de entrada.
+
+**Rekordbox.** El 168 pasó de v1 (28) a v2 (24) con --renombrar, que es la "versión sin la estructura". El árbol quedó
+en "0 Fechas / Navidad · Árbol". Backup antes; integridad ok, y cada lista leída de vuelta es igual a la receta.
+
+**Pen.**
+- Antes del sync se rescataron 3 historiales nuevos del CDJ (19 temas, uno de 14) en data/tandas_pen/pen_2026-12-11.json.
+- Rekordbox sincronizó solo al arrancar con el pen enchufado. El 168 rearmado entró como lista nueva y el viejo
+  quedó: se borró a mano en Device Library y en OneLibrary, y después SYNC y cierre.
+- Leído el export.pdb: las 14 listas del árbol, el 165 (20), el 168 (24), el 166 y el 167 son iguales a sus recetas.
+- read_pen_playlists.py lee las entradas solo hasta el contador de filas de cada página, y daba el 165 con 1 tema.
+  Leyendo todos los grupos de índices (scratch pdb_todo.py) da 20/20. Arreglar el lector queda pendiente.
+
+---
+
 ## 2026-12-09 — 168 v2: abre como el 165, sin Neurotransmitter ni Travessia
 
 **El DJ:** "del 165 me gustan los 3 primeros temas, el 168 quiero cambiar algunos temas, neurotrasmis y el de blancah

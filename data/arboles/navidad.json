@@ -1,0 +1,553 @@
+{
+ "nombre": "Navidad · Árbol",
+ "carpeta_padre": "0 Fechas",
+ "fecha": "2026-12-11",
+ "textual": [
+  "necesito darle un poco de cambios a como armamos los sets, necesito armarlo como un arbol y tener un poco de flexibilidad para tocar depende que vaya pasando , como lo imaginas al 168 asi ?",
+  "armala asi para sync"
+ ],
+ "origen": "las dos mitades son el 165 y el 168 v2 tal como estan en Spotify; comparten tronco y Your Love",
+ "fuentes": [
+  165,
+  168
+ ],
+ "ramas": [
+  {
+   "clave": "1",
+   "lista": "1 · Tronco",
+   "rol": "apertura fija: los 3 primeros del 165",
+   "tracks": [
+    {
+     "content_id": "117129270",
+     "artist": "Kamilo Sanclemente",
+     "title": "Astronauts Nightmares (DJ Ruby Extended Remix)"
+    },
+    {
+     "content_id": "206315618",
+     "artist": "Julian Nates",
+     "title": "Simulator Reset (Original Mix)"
+    },
+    {
+     "content_id": "263165508",
+     "artist": "Melodiam (AR)",
+     "title": "Molicocha (Extended Mix)"
+    }
+   ]
+  },
+  {
+   "clave": "2A",
+   "lista": "2A · 165 · Magma",
+   "rol": "165 #4-#10",
+   "tracks": [
+    {
+     "content_id": "200451700",
+     "artist": "Golan Zocher, Ojeni, NETAAA",
+     "title": "Magma (COQUEIT Extended Mix)"
+    },
+    {
+     "content_id": "89377445",
+     "artist": "Andy Woldman",
+     "title": "Roots (Extended Mix)"
+    },
+    {
+     "content_id": "74740589",
+     "artist": "Agustin Pietrocola",
+     "title": "Sizer (Original Mix)"
+    },
+    {
+     "content_id": "140508748",
+     "artist": "Ruben Karapetyan",
+     "title": "State of Progression (Dilby Extended Remix)"
+    },
+    {
+     "content_id": "210398572",
+     "artist": "Julian Nates",
+     "title": "A Better Place (Original Mix)"
+    },
+    {
+     "content_id": "89092658",
+     "artist": "Second Sine",
+     "title": "Motor City (Sebastian Haas Remix) "
+    },
+    {
+     "content_id": "8218025",
+     "artist": "TPS",
+     "title": "Control (Kostya Outta Remix)"
+    }
+   ]
+  },
+  {
+   "clave": "2B",
+   "lista": "2B · 168 · Smooth",
+   "rol": "168 #4-#10; mas denso que 2A (densidad media 14.6 en 6 de 7, Empathy sin medir, contra 13.1 de 2A)",
+   "tracks": [
+    {
+     "content_id": "58422404",
+     "artist": "Maezbi, Nicolas Viana",
+     "title": "Smooth (Original Mix)"
+    },
+    {
+     "content_id": "89039390",
+     "artist": "Kamilo Sanclemente, Mauro Aguirre",
+     "title": "Looking For You (Extended Mix)"
+    },
+    {
+     "content_id": "138530727",
+     "artist": "Moshic",
+     "title": "Love Made Me Do It (Guy J Remix)"
+    },
+    {
+     "content_id": "142248341",
+     "artist": "Emi Galvan",
+     "title": "Empathy (Extended Mix)"
+    },
+    {
+     "content_id": "188192990",
+     "artist": "Agustin Pietrocola",
+     "title": "Amethyst (Original Mix)"
+    },
+    {
+     "content_id": "116310879",
+     "artist": "Christopher Erre, Greta Meier",
+     "title": "Giza (Agustin Pietrocola Remix)"
+    },
+    {
+     "content_id": "48194102",
+     "artist": "Guy Mantzur, Khen",
+     "title": "Shine Tomorrow (Original Mix)"
+    }
+   ]
+  },
+  {
+   "clave": "3A",
+   "lista": "3A · 165 · Olimpo",
+   "rol": "165 #11-#16",
+   "tracks": [
+    {
+     "content_id": "34012266",
+     "artist": "Tom Pavicich",
+     "title": "Olimpo (Ignacio Berardi Remix)"
+    },
+    {
+     "content_id": "216766461",
+     "artist": "Rockka",
+     "title": "Amnesia (Fuenka Remix)"
+    },
+    {
+     "content_id": "5802991",
+     "artist": "Gonzalo Cotroneo",
+     "title": "Thrill (Extended Mix)"
+    },
+    {
+     "content_id": "225441549",
+     "artist": "Andre Moret",
+     "title": "Aria (Gorkiz Remix)"
+    },
+    {
+     "content_id": "266443766",
+     "artist": "Ezequiel Arias",
+     "title": "Eterno (Extended Mix)"
+    },
+    {
+     "content_id": "21782262",
+     "artist": "Molac",
+     "title": "Crisopea (Ilias Katelanos & Plecta Remix)"
+    }
+   ]
+  },
+  {
+   "clave": "3B",
+   "lista": "3B · 168 · Get Down",
+   "rol": "168 #11-#16",
+   "tracks": [
+    {
+     "content_id": "174069173",
+     "artist": "Kamilo Sanclemente",
+     "title": "Get Down (Original Mix) "
+    },
+    {
+     "content_id": "211760669",
+     "artist": "Emi Galvan",
+     "title": "Reborn (Original Mix)"
+    },
+    {
+     "content_id": "213298326",
+     "artist": "Ed Steele, Anna Speedy",
+     "title": "Don't Leave Me (D-Nox & André Moret Extended Remix)"
+    },
+    {
+     "content_id": "261537111",
+     "artist": "Andre Moret",
+     "title": "Now Is Just A Dream (Extended Mix)"
+    },
+    {
+     "content_id": "221831821",
+     "artist": "Fran Baigo",
+     "title": "Levitate (Original Mix)"
+    },
+    {
+     "content_id": "183884287",
+     "artist": "Rauschhaus, Peer Kusiv",
+     "title": "Mesopotamia (Extended Mix)"
+    }
+   ]
+  },
+  {
+   "clave": "4A",
+   "lista": "4A · 165 · Jumbo",
+   "rol": "165 #17-#19: Jumbo (heroico, pico total, en MI_SONIDO) y despues Nothing Like It Was y Mui (densidad 10.5 y 9.8, lo mas liviano despues de Your Love); cierra entre 13 y 19 min antes que 4B",
+   "tracks": [
+    {
+     "content_id": "83535228",
+     "artist": "Paul Thomas",
+     "title": "Jumbo (Jamie Stevens Remix)"
+    },
+    {
+     "content_id": "18318351",
+     "artist": "Lloyd Barwood",
+     "title": "Nothing Like It Was (Original Mix)"
+    },
+    {
+     "content_id": "183545081",
+     "artist": "Jody Wisternoff, PROFF, James Grant, Siobhan Wilson, Takeshi Furukawa",
+     "title": "Mui (Ezequiel Arias Extended Mix)"
+    }
+   ]
+  },
+  {
+   "clave": "4B",
+   "lista": "4B · 168 · Tangiers",
+   "rol": "168 #17-#22: llega a 126 con Permission y cierra con Estimulo",
+   "tracks": [
+    {
+     "content_id": "145310718",
+     "artist": "Kamilo Sanclemente",
+     "title": "Tangiers (Original Mix)"
+    },
+    {
+     "content_id": "126903064",
+     "artist": "This Guy Ben",
+     "title": "Pulente (Extended Mix)"
+    },
+    {
+     "content_id": "236258526",
+     "artist": "Sashy, Solvān",
+     "title": "Kohannya (Taylan Remix)"
+    },
+    {
+     "content_id": "147555802",
+     "artist": "Durante, Mayro",
+     "title": "Mantra (Extended Mix)"
+    },
+    {
+     "content_id": "228175080",
+     "artist": "Albuquerque",
+     "title": "Permission (Original Mix)"
+    },
+    {
+     "content_id": "104948479",
+     "artist": "Ezequiel Arias",
+     "title": "Estimulo (Extended Mix)"
+    }
+   ]
+  },
+  {
+   "clave": "5",
+   "lista": "5 · Cierre",
+   "rol": "desde 4B entra Through The Clouds; desde 4A, Mui va directo a Your Love",
+   "tracks": [
+    {
+     "content_id": "251497279",
+     "artist": "Kostya Outta",
+     "title": "Through The Clouds (Original Mix)"
+    },
+    {
+     "content_id": "208007595",
+     "artist": "D-Nox",
+     "title": "Your Love (Extended Mix)"
+    }
+   ]
+  }
+ ],
+ "puentes": [
+  {
+   "desde": "2A",
+   "sale": "210398572",
+   "sale_titulo": "A Better Place",
+   "hacia": "3B",
+   "entra": "211760669",
+   "entra_titulo": "Reborn",
+   "para": "del 165 al 168 (salida temprana)"
+  },
+  {
+   "desde": "2A",
+   "sale": "8218025",
+   "sale_titulo": "Control",
+   "hacia": "3B",
+   "entra": "174069173",
+   "entra_titulo": "Get Down",
+   "para": "del 165 al 168"
+  },
+  {
+   "desde": "2B",
+   "sale": "48194102",
+   "sale_titulo": "Shine Tomorrow",
+   "hacia": "3A",
+   "entra": "34012266",
+   "entra_titulo": "Olimpo",
+   "para": "del 168 al 165"
+  },
+  {
+   "desde": "3A",
+   "sale": "225441549",
+   "sale_titulo": "Aria",
+   "hacia": "4B",
+   "entra": "228175080",
+   "entra_titulo": "Permission",
+   "para": "atajo: del 165 al final del 168 (~1h35 en total)"
+  },
+  {
+   "desde": "4B",
+   "sale": "145310718",
+   "sale_titulo": "Tangiers",
+   "hacia": "4A",
+   "entra": "83535228",
+   "entra_titulo": "Jumbo",
+   "para": "del 168 al 165"
+  },
+  {
+   "desde": "4A",
+   "sale": "83535228",
+   "sale_titulo": "Jumbo",
+   "hacia": "4B",
+   "entra": "126903064",
+   "entra_titulo": "Pulente",
+   "para": "del 165 al 168"
+  }
+ ],
+ "carpeta_puentes": "6 · Puentes",
+ "caminos": {
+  "AAA (= 165)": [
+   [
+    "1"
+   ],
+   [
+    "2A"
+   ],
+   [
+    "3A"
+   ],
+   [
+    "4A"
+   ],
+   [
+    "5",
+    1
+   ]
+  ],
+  "BBB (= 168)": [
+   [
+    "1"
+   ],
+   [
+    "2B"
+   ],
+   [
+    "3B"
+   ],
+   [
+    "4B"
+   ],
+   [
+    "5"
+   ]
+  ],
+  "AAB": [
+   [
+    "1"
+   ],
+   [
+    "2A"
+   ],
+   [
+    "3A"
+   ],
+   [
+    "4A",
+    0,
+    1
+   ],
+   [
+    "4B",
+    1
+   ],
+   [
+    "5"
+   ]
+  ],
+  "ABA": [
+   [
+    "1"
+   ],
+   [
+    "2A"
+   ],
+   [
+    "3B"
+   ],
+   [
+    "4B",
+    0,
+    1
+   ],
+   [
+    "4A"
+   ],
+   [
+    "5",
+    1
+   ]
+  ],
+  "ABB": [
+   [
+    "1"
+   ],
+   [
+    "2A"
+   ],
+   [
+    "3B"
+   ],
+   [
+    "4B"
+   ],
+   [
+    "5"
+   ]
+  ],
+  "BAA": [
+   [
+    "1"
+   ],
+   [
+    "2B"
+   ],
+   [
+    "3A"
+   ],
+   [
+    "4A"
+   ],
+   [
+    "5",
+    1
+   ]
+  ],
+  "BAB": [
+   [
+    "1"
+   ],
+   [
+    "2B"
+   ],
+   [
+    "3A"
+   ],
+   [
+    "4A",
+    0,
+    1
+   ],
+   [
+    "4B",
+    1
+   ],
+   [
+    "5"
+   ]
+  ],
+  "BBA": [
+   [
+    "1"
+   ],
+   [
+    "2B"
+   ],
+   [
+    "3B"
+   ],
+   [
+    "4B",
+    0,
+    1
+   ],
+   [
+    "4A"
+   ],
+   [
+    "5",
+    1
+   ]
+  ],
+  "atajo A": [
+   [
+    "1"
+   ],
+   [
+    "2A"
+   ],
+   [
+    "3A",
+    0,
+    4
+   ],
+   [
+    "4B",
+    4
+   ],
+   [
+    "5"
+   ]
+  ],
+  "atajo B": [
+   [
+    "1"
+   ],
+   [
+    "2B"
+   ],
+   [
+    "3A",
+    0,
+    4
+   ],
+   [
+    "4B",
+    4
+   ],
+   [
+    "5"
+   ]
+  ],
+  "A temprano a B": [
+   [
+    "1"
+   ],
+   [
+    "2A",
+    0,
+    5
+   ],
+   [
+    "3B",
+    1
+   ],
+   [
+    "4B"
+   ],
+   [
+    "5"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,157 @@
+{
+ "fuente": "pen D:/PIONEER/rekordbox/export.pdb (tablas 11-12, historial del CDJ), leido el 2026-12-11 antes de sincronizar",
+ "contexto": "tandas posteriores al sync de cero del 2026-12-03 (16:36); la fecha exacta no se sabe, el CDJ graba con su reloj (1/1/2021). Los nombres HISTORY 00N los pone el CDJ y se reinician con cada biblioteca nueva: no son los mismos que en pen_2026-12-03.json.",
+ "historias": [
+  {
+   "nombre_en_pen": "HISTORY 001",
+   "temas": [
+    {
+     "pos": 1,
+     "title": "Shine Tomorrow (Original Mix)",
+     "content_id": "48194102",
+     "artist": "Guy Mantzur, Khen",
+     "ambiguo": null
+    }
+   ]
+  },
+  {
+   "nombre_en_pen": "HISTORY 002",
+   "temas": [
+    {
+     "pos": 1,
+     "title": "Shine Tomorrow (Original Mix)",
+     "content_id": "48194102",
+     "artist": "Guy Mantzur, Khen",
+     "ambiguo": null
+    },
+    {
+     "pos": 2,
+     "title": "Reborn (Original Mix)",
+     "content_id": "211760669",
+     "artist": "Emi Galvan",
+     "ambiguo": null
+    },
+    {
+     "pos": 3,
+     "title": "Looking For You (Extended Mix)",
+     "content_id": "89039390",
+     "artist": "Kamilo Sanclemente, Mauro Aguirre",
+     "ambiguo": null
+    },
+    {
+     "pos": 4,
+     "title": "Smooth (Original Mix)",
+     "content_id": "58422404",
+     "artist": "Maezbi, Nicolas Viana",
+     "ambiguo": null
+    }
+   ]
+  },
+  {
+   "nombre_en_pen": "HISTORY 003",
+   "temas": [
+    {
+     "pos": 1,
+     "title": "Aura (Original Mix)",
+     "content_id": null,
+     "artist": null,
+     "ambiguo": [
+      "167801376",
+      "184188342"
+     ]
+    },
+    {
+     "pos": 2,
+     "title": "Winged (Original Mix)",
+     "content_id": "237240379",
+     "artist": "Nicolas Viana",
+     "ambiguo": null
+    },
+    {
+     "pos": 3,
+     "title": "State of Progression (Original Mix)",
+     "content_id": "130625045",
+     "artist": "Ruben Karapetyan",
+     "ambiguo": null
+    },
+    {
+     "pos": 4,
+     "title": "Conviction (Aman Anand Remix)",
+     "content_id": "5338976",
+     "artist": "Michael A",
+     "ambiguo": null
+    },
+    {
+     "pos": 5,
+     "title": "Dodonpachi (Original Mix)",
+     "content_id": "124748921",
+     "artist": "Sébastien Léger, Lost Miracle",
+     "ambiguo": null
+    },
+    {
+     "pos": 6,
+     "title": "Mutant",
+     "content_id": "165429937",
+     "artist": "Kabi (AR), Ric Niels",
+     "ambiguo": null
+    },
+    {
+     "pos": 7,
+     "title": "Omira (Original Mix)",
+     "content_id": "31596198",
+     "artist": "Sebastien Leger",
+     "ambiguo": null
+    },
+    {
+     "pos": 8,
+     "title": "Rain",
+     "content_id": "104426390",
+     "artist": "Cioz",
+     "ambiguo": null
+    },
+    {
+     "pos": 9,
+     "title": "Moments (Ben Bohmer & Nils Hoffmann Extended Remix)",
+     "content_id": "231218739",
+     "artist": "Kidnap ft Leo Stannard",
+     "ambiguo": null
+    },
+    {
+     "pos": 10,
+     "title": "Weird Behaviours (Original Mix)",
+     "content_id": "128039185",
+     "artist": "Gai Barone",
+     "ambiguo": null
+    },
+    {
+     "pos": 11,
+     "title": "Horizon",
+     "content_id": "131057964",
+     "artist": "Massane",
+     "ambiguo": null
+    },
+    {
+     "pos": 12,
+     "title": "The Curse",
+     "content_id": "80884960",
+     "artist": "Budakid",
+     "ambiguo": null
+    },
+    {
+     "pos": 13,
+     "title": "Blinking Stars (Luka Sambe Remix)",
+     "content_id": "98257969",
+     "artist": "Greg Ochman",
+     "ambiguo": null
+    },
+    {
+     "pos": 14,
+     "title": "Goodbye (Lee Burridge & Lost Desert Remix)",
+     "content_id": "148355374",
+     "artist": "Monkey Safari",
+     "ambiguo": null
+    }
+   ]
+  }
+ ]
+}

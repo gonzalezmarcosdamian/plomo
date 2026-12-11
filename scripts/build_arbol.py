@@ -1,0 +1,199 @@
+"""
+Arma un set ARBOL en Rekordbox: una carpeta con una lista por rama y una de puentes.
+
+Un arbol (data/arboles/<nombre>.json) es un tronco, ramas por tramo y puentes entre
+ramas. En la cabina se elige rama segun lo que pase en la pista; cada salida ya
+esta probada. Pedido del DJ el 2026-12-11: "armarlo como un arbol y tener un poco
+de flexibilidad para tocar depende que vaya pasando".
+
+Antes de escribir, despliega cada camino declarado y verifica que todos sus pases
+sean conocidos: consecutivos en una rama, consecutivos en un set de origen
+(`fuentes`, ya renderizados) o un puente declarado. Un camino con un pase que no
+es ninguna de las tres cosas corta la escritura.
+
+Uso:
+  python scripts/build_arbol.py navidad             # muestra caminos y chequeos, no escribe
+  python scripts/build_arbol.py navidad --escribir  # crea o rearma la carpeta y sus listas
+"""
+import argparse
+import json
+import re
+import sys
+import unicodedata
+from collections import Counter
+from pathlib import Path
+
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+RAIZ = Path(__file__).parent.parent
+sys.path.insert(0, str(RAIZ / "src"))
+sys.path.insert(0, str(Path(__file__).parent))
+
+from build_set import db_connect, next_usn, create_playlist, rebuild_playlist, now_str, safe_id  # noqa: E402
+from plomo.rekordbox_db import RekordboxDB  # noqa: E402
+import uuid as uuid_lib  # noqa: E402
+
+ARBOLES = RAIZ / "data" / "arboles"
+FACTOR_DURACION = 0.78  # lo que dura un tema mezclado contra su largo entero (medido en los sets)
+TOPE_ARTISTA = 4        # rules/curaduria.json -> repeticion.max_por_artista_en_set
+
+
+def cargar(nombre: str) -> dict:
+    f = ARBOLES / f"{nombre}.json"
+    if not f.exists():
+        raise SystemExit(f"No existe {f}")
+    return json.loads(f.read_text(encoding="utf-8"))
+
+
+def desplegar(arbol: dict, tramos: list) -> list[str]:
+    """Un camino es una lista de [rama] o [rama, desde] o [rama, desde, hasta]."""
+    ramas = {r["clave"]: [t["content_id"] for t in r["tracks"]] for r in arbol["ramas"]}
+    out = []
+    for tr in tramos:
+        ids = ramas[tr[0]]
+        out += ids[tr[1] if len(tr) > 1 else 0: tr[2] if len(tr) > 2 else None]
+    return out
+
+
+def pases_conocidos(arbol: dict) -> dict:
+    """(a, b) -> de donde sale la garantia de ese pase."""
+    ok = {}
+    for r in arbol["ramas"]:
+        ids = [t["content_id"] for t in r["tracks"]]
+        ok.update({p: f"rama {r['clave']}" for p in zip(ids, ids[1:])})
+    for n in arbol.get("fuentes", []):
+        ids = [t["content_id"] for t in json.loads(
+            (RAIZ / "data" / "set_targets" / f"set_{n}.json").read_text(encoding="utf-8"))["tracks"]]
+        ok.update({p: f"set {n}" for p in zip(ids, ids[1:]) if p not in ok})
+    ok.update({(p["sale"], p["entra"]): "puente" for p in arbol["puentes"]})
+    return ok
+
+
+def artistas(t: dict) -> set[str]:
+    """Artistas y remixer, como cuenta la regla del tope."""
+    nombres = re.split(r",|&| feat\.? | x ", t["artist"])
+    rmx = re.search(r"\(([^()]+?)\s+(?:Extended\s+)?(?:Remix|Rework|Edit)\)", t["title"])
+    if rmx:
+        nombres += re.split(r",|&", rmx.group(1))
+    def norma(n: str) -> str:
+        return unicodedata.normalize("NFKD", n).encode("ascii", "ignore").decode().strip().lower()
+    return {norma(n) for n in nombres if n.strip()}
+
+
+def chequear(arbol: dict, con) -> bool:
+    ok = pases_conocidos(arbol)
+    info = {t["content_id"]: t for r in arbol["ramas"] for t in r["tracks"]}
+    largo = dict(con.execute(
+        f"SELECT ID, Length FROM djmdContent WHERE ID IN ({','.join('?' * len(info))}) AND rb_local_deleted=0",
+        list(info)).fetchall())
+    faltan = [info[c]["title"] for c in info if c not in largo]
+    if faltan:
+        print("  NO ESTAN EN LA BIBLIOTECA:", faltan)
+        return False
+    todo_bien = True
+    for nombre, tramos in arbol["caminos"].items():
+        ids = desplegar(arbol, tramos)
+        malos = [f"{info[a]['title'][:20]} -> {info[b]['title'][:20]}" for a, b in zip(ids, ids[1:]) if (a, b) not in ok]
+        repes = [c for c, n in Counter(ids).items() if n > 1]
+        cuenta = Counter(n for c in ids for n in artistas(info[c]))
+        tope = [f"{n} x{k}" for n, k in cuenta.items() if k > TOPE_ARTISTA]
+        mins = sum(largo[c] for c in ids) * FACTOR_DURACION / 60
+        estado = "ok" if not (malos or repes or tope) else "FALLA"
+        todo_bien &= estado == "ok"
+        mas = cuenta.most_common(1)[0]
+        print(f"  {nombre:16} {len(ids):2} temas  {int(mins // 60)}h{int(mins % 60):02d}  "
+              f"max artista {mas[0]} x{mas[1]}  {estado}")
+        for m in malos:
+            print(f"      pase sin garantia: {m}")
+        for c in repes:
+            print(f"      tema repetido: {info[c]['title']}")
+        for t in tope:
+            print(f"      pasa el tope: {t}")
+    return todo_bien
+
+
+def minutos(con, ids: list[str]) -> int:
+    largo = dict(con.execute(f"SELECT ID, Length FROM djmdContent WHERE ID IN ({','.join('?' * len(ids))})", ids).fetchall())
+    return round(sum(largo[c] for c in ids) * FACTOR_DURACION / 60)
+
+
+def carpeta(con, nombre: str, padre_id: str, db, seq: int = 0) -> str:
+    """La carpeta `nombre` adentro de `padre_id`; la crea (fila y nodo del XML) si no esta."""
+    ya = con.execute("SELECT ID FROM djmdPlaylist WHERE Name=? AND Attribute=1 AND ParentID=? AND rb_local_deleted=0",
+                     (nombre, padre_id)).fetchone()
+    if ya:
+        con.execute("UPDATE djmdPlaylist SET Seq=? WHERE ID=?", (seq, ya[0]))
+        return ya[0]
+    fid, ts = safe_id(), now_str()
+    con.execute("""INSERT INTO djmdPlaylist
+        (ID, Seq, Name, ImagePath, Attribute, ParentID, SmartList, UUID,
+         rb_data_status, rb_local_data_status, rb_local_deleted, rb_local_synced,
+         usn, rb_local_usn, created_at, updated_at)
+        VALUES (?,?,?,NULL,1,?,NULL,?,0,0,0,0,NULL,?,?,?)""",
+                (fid, seq, nombre, padre_id, str(uuid_lib.uuid4()), next_usn(con), ts, ts))
+    con.commit()
+    db.add_node_to_xml(int(fid), int(padre_id), attribute=1)
+    print(f"  carpeta creada: {nombre}")
+    return fid
+
+
+def lista(con, db, carpeta_id: str, base: str, nombre: str, ids: list[str], seq: int) -> None:
+    """Crea o rearma una lista. Se busca por `base` para que un cambio de minutos no cree otra."""
+    hijas = con.execute("SELECT ID, Name FROM djmdPlaylist WHERE ParentID=? AND Attribute=0 AND rb_local_deleted=0",
+                        (carpeta_id,)).fetchall()
+    pl = next((i for i, n in hijas if n == base or n.startswith(base + " · ")), None)
+    if pl is None:
+        pl = create_playlist(con, nombre, carpeta_id)
+        con.commit()
+        db.add_node_to_xml(int(pl), int(carpeta_id))
+    else:
+        con.execute("UPDATE djmdPlaylist SET Name=? WHERE ID=?", (nombre, pl))
+    con.execute("UPDATE djmdPlaylist SET Seq=? WHERE ID=?", (seq, pl))
+    n = rebuild_playlist(con, pl, [{"id": c} for c in ids], now_str())
+    con.commit()
+    print(f"  {nombre:34} {n} temas")
+
+
+def escribir(arbol: dict, con) -> None:
+    """Una lista por rama (con sus minutos) y una subcarpeta con una lista por puente.
+
+    Los puentes van cada uno en su lista ("Control > Get Down") y no todos en una: en el
+    CDJ una lista de pares seguidos se lee como pases, y Reborn -> Control no es un pase.
+    """
+    padre = con.execute("SELECT ID FROM djmdPlaylist WHERE Name=? AND Attribute=1 AND rb_local_deleted=0",
+                        (arbol["carpeta_padre"],)).fetchone()
+    if not padre:
+        raise SystemExit(f"No existe la carpeta '{arbol['carpeta_padre']}'")
+    with RekordboxDB() as db:
+        fid = carpeta(con, arbol["nombre"], padre[0], db)
+        ramas = arbol["ramas"]
+        for seq, r in enumerate(ramas, 1):
+            ids = [t["content_id"] for t in r["tracks"]]
+            lista(con, db, fid, r["lista"], f"{r['lista']} · {minutos(con, ids)}'", ids, seq)
+        pid = carpeta(con, arbol["carpeta_puentes"], fid, db, seq=len(ramas) + 1)
+        for seq, p in enumerate(arbol["puentes"], 1):
+            nombre = f"{p['sale_titulo']} > {p['entra_titulo']}"
+            lista(con, db, pid, nombre, nombre, [p["sale"], p["entra"]], seq)
+        con.commit()
+    print("  integridad:", con.execute("PRAGMA integrity_check").fetchone()[0])
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("nombre", help="archivo en data/arboles sin .json")
+    ap.add_argument("--escribir", action="store_true")
+    a = ap.parse_args()
+    arbol = cargar(a.nombre)
+    con = db_connect()
+    print(f"{arbol['nombre']} — caminos:")
+    bien = chequear(arbol, con)
+    if not a.escribir:
+        print("\n(dry: no se escribio nada)")
+        return
+    if not bien:
+        raise SystemExit("Hay caminos que fallan: no se escribe.")
+    escribir(arbol, con)
+    con.close()
+
+
+if __name__ == "__main__":
+    main()
