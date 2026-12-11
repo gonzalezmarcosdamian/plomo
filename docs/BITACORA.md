@@ -9,6 +9,26 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-12-11 (tarde) — 168 v3: salen Smooth, Amethyst y Giza
+
+**El DJ**, escuchando el 168 en Spotify: "siento que hay que cambiar segun mi oido smooth amethyst y giza , voy
+escuchando hasta shine tomorrow". Es cambio y no veto (nota_168_2). Lo que no nombró entre el 1 y el 10 no está
+aprobado ni rechazado.
+
+**Lo medible en común.** Los tres estaban en saltos de key de 3 pasos: Molicocha 8A → Smooth 5A, y Amethyst 8A →
+Giza 5A → Shine Tomorrow 8A. No se sabe si es lo que oye.
+
+**Reemplazos**, de la biblioteca y cerca de los otros 7 del tramo (densidad 14.7, sub 48, color 0.65):
+- #4: Crossing the Styx (Jeff Ozmits). Molicocha 8A → 6A → Looking For You 5A.
+- #8-#9: Kromaky (Gai Barone) → Sonora Stone (Artic White). 9A, 9A, 8A, 8A, todo a 123.
+- De cuatro variantes, el juez dio OK a tres. Los 5 pases nuevos dieron ok en el render.
+- Spotify actualizado, solo el 168 (24/24, ~2h11).
+
+**Pendiente.** El resto del 168 a su oído. Después van el revisor, Rekordbox (el 168 y la rama 2B del árbol, ya
+cambiada en data/arboles/navidad.json) y el pen, borrando antes en el pen el 168 y la lista 2B viejos.
+
+---
+
 ## 2026-12-11 — El árbol de Navidad: 165 y 168 cruzados, en Rekordbox y en el pen
 
 **El DJ:** "necesito darle un poco de cambios a como armamos los sets, necesito armarlo como un arbol y tener un poco de

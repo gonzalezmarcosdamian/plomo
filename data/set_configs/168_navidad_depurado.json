@@ -109,5 +109,18 @@
    "el 165 y el 168 comparten apertura (3) y cierre (Your Love)",
    "saltos de groove mas altos: Amethyst -> Giza 1.48 y Giza -> Shine Tomorrow 1.56; render ok"
   ]
+ },
+ "v3": {
+  "fecha": "2026-12-11",
+  "textual": "siento que hay que cambiar segun mi oido smooth amethyst y giza , voy escuchando hasta shine tomorrow",
+  "cambios": [
+   "sale Smooth (#4), entra Crossing the Styx (Extended Mix): Molicocha 8A -> 6A -> Looking For You 5A",
+   "salen Amethyst y Giza (#8-#9), entran Kromaky y Sonora Stone: Empathy 9A -> 9A -> 8A -> Shine Tomorrow 8A, todo a 123",
+   "cambio, no veto (nota_168_2 en energia_percibida)"
+  ],
+  "criterio": "familia = los otros 7 del 1 al 10 (densidad 14.7, sub 48, color 0.65); biblioteca, Progressive House 123-124, sin los de 161/164-168, sin notas negativas, sin Kamilo (tope), sin los artistas de los que salen, sello <=2; lo comun medible de los tres: los saltos de key de 3 pasos. Variantes A/B/D juez OK, C fuera (un_paso).",
+  "medido": "juez OK; 5 pases nuevos renderizados ok (golpe <=4 ms, volumen <=0.8 dB)",
+  "escucha": "el DJ escucho hasta Shine Tomorrow (#10); lo que no nombro no esta aprobado ni rechazado",
+  "pendiente": "el resto del 168 a su oido; despues revisor, Rekordbox (168 y rama 2B del arbol) y pen"
  }
 }

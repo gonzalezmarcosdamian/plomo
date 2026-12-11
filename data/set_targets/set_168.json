@@ -1,133 +1,133 @@
 {
-  "name": "168. After Bibi · Lo curado del 166 y 167 — 2h10 — Navidad",
-  "duration_h": 2.2,
-  "bpm_range": [
-    100,
-    140
-  ],
-  "max_per_artist": 4,
-  "keep_order": true,
-  "_nota": "v2 (2026-12-09): 'del 165 me gustan los 3 primeros temas, el 168 quiero cambiar algunos temas, neurotrasmis y el de blancah tambien'. Abre con Astronauts Nightmares, Simulator Reset y Molicocha (los 3 primeros del 165, en su orden); salen Neurotransmitter y Travessia; antes el DJ habia curado en Spotify 5 (Spectron, Perfect Dream, Fever, Bluish, Skywalkers). 24 temas, 2:12:24 con su tecnica, 23/23 ok, juez OK. Antes se llamaba '168. After Bibi · Lo depurado del 166 y 167 + Your Love — 2h30 — Navidad'. Criterio en data/set_configs/168_navidad_depurado.json",
-  "tracks": [
-    {
-      "artist": "Kamilo Sanclemente",
-      "title": "Astronauts Nightmares (DJ Ruby Extended Remix)",
-      "content_id": "117129270"
-    },
-    {
-      "artist": "Julian Nates",
-      "title": "Simulator Reset (Original Mix)",
-      "content_id": "206315618"
-    },
-    {
-      "artist": "Melodiam (AR)",
-      "title": "Molicocha (Extended Mix)",
-      "content_id": "263165508"
-    },
-    {
-      "artist": "Maezbi, Nicolas Viana",
-      "title": "Smooth (Original Mix)",
-      "content_id": "58422404"
-    },
-    {
-      "artist": "Kamilo Sanclemente, Mauro Aguirre",
-      "title": "Looking For You (Extended Mix)",
-      "content_id": "89039390"
-    },
-    {
-      "artist": "Moshic",
-      "title": "Love Made Me Do It (Guy J Remix)",
-      "content_id": "138530727"
-    },
-    {
-      "artist": "Emi Galvan",
-      "title": "Empathy (Extended Mix)",
-      "content_id": "142248341"
-    },
-    {
-      "artist": "Agustin Pietrocola",
-      "title": "Amethyst (Original Mix)",
-      "content_id": "188192990"
-    },
-    {
-      "artist": "Christopher Erre, Greta Meier",
-      "title": "Giza (Agustin Pietrocola Remix)",
-      "content_id": "116310879"
-    },
-    {
-      "artist": "Guy Mantzur, Khen",
-      "title": "Shine Tomorrow (Original Mix)",
-      "content_id": "48194102"
-    },
-    {
-      "artist": "Kamilo Sanclemente",
-      "title": "Get Down (Original Mix) ",
-      "content_id": "174069173"
-    },
-    {
-      "artist": "Emi Galvan",
-      "title": "Reborn (Original Mix)",
-      "content_id": "211760669"
-    },
-    {
-      "artist": "Ed Steele, Anna Speedy",
-      "title": "Don't Leave Me (D-Nox & André Moret Extended Remix)",
-      "content_id": "213298326"
-    },
-    {
-      "artist": "Andre Moret",
-      "title": "Now Is Just A Dream (Extended Mix)",
-      "content_id": "261537111"
-    },
-    {
-      "artist": "Fran Baigo",
-      "title": "Levitate (Original Mix)",
-      "content_id": "221831821"
-    },
-    {
-      "artist": "Rauschhaus, Peer Kusiv",
-      "title": "Mesopotamia (Extended Mix)",
-      "content_id": "183884287"
-    },
-    {
-      "artist": "Kamilo Sanclemente",
-      "title": "Tangiers (Original Mix)",
-      "content_id": "145310718"
-    },
-    {
-      "artist": "This Guy Ben",
-      "title": "Pulente (Extended Mix)",
-      "content_id": "126903064"
-    },
-    {
-      "artist": "Sashy, Solvān",
-      "title": "Kohannya (Taylan Remix)",
-      "content_id": "236258526"
-    },
-    {
-      "artist": "Durante, Mayro",
-      "title": "Mantra (Extended Mix)",
-      "content_id": "147555802"
-    },
-    {
-      "artist": "Albuquerque",
-      "title": "Permission (Original Mix)",
-      "content_id": "228175080"
-    },
-    {
-      "artist": "Ezequiel Arias",
-      "title": "Estimulo (Extended Mix)",
-      "content_id": "104948479"
-    },
-    {
-      "artist": "Kostya Outta",
-      "title": "Through The Clouds (Original Mix)",
-      "content_id": "251497279"
-    },
-    {
-      "artist": "D-Nox",
-      "title": "Your Love (Extended Mix)",
-      "content_id": "208007595"
-    }
-  ]
+ "name": "168. After Bibi · Lo curado del 166 y 167 — 2h10 — Navidad",
+ "duration_h": 2.2,
+ "bpm_range": [
+  100,
+  140
+ ],
+ "max_per_artist": 4,
+ "keep_order": true,
+ "_nota": "v3 (2026-12-11): 'siento que hay que cambiar segun mi oido smooth amethyst y giza , voy escuchando hasta shine tomorrow'. Salen Smooth (#4), Amethyst (#8) y Giza (#9), cambio y no veto; entran Crossing the Styx (Jeff Ozmits), Kromaky (Gai Barone) y Sonora Stone (Artic White). Los tres que salen estaban en saltos de key de 3 pasos (8A->5A, 8A->5A->8A); ahora 8A-6A-5A y 9A-9A-8A-8A. Juez OK, 5 pases nuevos ok. Antes: v2 (2026-12-09): 'del 165 me gustan los 3 primeros temas, el 168 quiero cambiar algunos temas, neurotrasmis y el de blancah tambien'. Abre con Astronauts Nightmares, Simulator Reset y Molicocha (los 3 primeros del 165, en su orden); salen Neurotransmitter y Travessia; antes el DJ habia curado en Spotify 5 (Spectron, Perfect Dream, Fever, Bluish, Skywalkers). 24 temas, 2:12:24 con su tecnica, 23/23 ok, juez OK. Antes se llamaba '168. After Bibi · Lo depurado del 166 y 167 + Your Love — 2h30 — Navidad'. Criterio en data/set_configs/168_navidad_depurado.json",
+ "tracks": [
+  {
+   "artist": "Kamilo Sanclemente",
+   "title": "Astronauts Nightmares (DJ Ruby Extended Remix)",
+   "content_id": "117129270"
+  },
+  {
+   "artist": "Julian Nates",
+   "title": "Simulator Reset (Original Mix)",
+   "content_id": "206315618"
+  },
+  {
+   "artist": "Melodiam (AR)",
+   "title": "Molicocha (Extended Mix)",
+   "content_id": "263165508"
+  },
+  {
+   "artist": "Jeff Ozmits, Miguel Ante",
+   "title": "Crossing the Styx (Extended Mix)",
+   "content_id": "142960147"
+  },
+  {
+   "artist": "Kamilo Sanclemente, Mauro Aguirre",
+   "title": "Looking For You (Extended Mix)",
+   "content_id": "89039390"
+  },
+  {
+   "artist": "Moshic",
+   "title": "Love Made Me Do It (Guy J Remix)",
+   "content_id": "138530727"
+  },
+  {
+   "artist": "Emi Galvan",
+   "title": "Empathy (Extended Mix)",
+   "content_id": "142248341"
+  },
+  {
+   "artist": "Gai Barone",
+   "title": "Kromaky (Original Mix)",
+   "content_id": "75860698"
+  },
+  {
+   "artist": "Artic White",
+   "title": "Sonora Stone (Extended Mix)",
+   "content_id": "174550525"
+  },
+  {
+   "artist": "Guy Mantzur, Khen",
+   "title": "Shine Tomorrow (Original Mix)",
+   "content_id": "48194102"
+  },
+  {
+   "artist": "Kamilo Sanclemente",
+   "title": "Get Down (Original Mix) ",
+   "content_id": "174069173"
+  },
+  {
+   "artist": "Emi Galvan",
+   "title": "Reborn (Original Mix)",
+   "content_id": "211760669"
+  },
+  {
+   "artist": "Ed Steele, Anna Speedy",
+   "title": "Don't Leave Me (D-Nox & André Moret Extended Remix)",
+   "content_id": "213298326"
+  },
+  {
+   "artist": "Andre Moret",
+   "title": "Now Is Just A Dream (Extended Mix)",
+   "content_id": "261537111"
+  },
+  {
+   "artist": "Fran Baigo",
+   "title": "Levitate (Original Mix)",
+   "content_id": "221831821"
+  },
+  {
+   "artist": "Rauschhaus, Peer Kusiv",
+   "title": "Mesopotamia (Extended Mix)",
+   "content_id": "183884287"
+  },
+  {
+   "artist": "Kamilo Sanclemente",
+   "title": "Tangiers (Original Mix)",
+   "content_id": "145310718"
+  },
+  {
+   "artist": "This Guy Ben",
+   "title": "Pulente (Extended Mix)",
+   "content_id": "126903064"
+  },
+  {
+   "artist": "Sashy, Solvān",
+   "title": "Kohannya (Taylan Remix)",
+   "content_id": "236258526"
+  },
+  {
+   "artist": "Durante, Mayro",
+   "title": "Mantra (Extended Mix)",
+   "content_id": "147555802"
+  },
+  {
+   "artist": "Albuquerque",
+   "title": "Permission (Original Mix)",
+   "content_id": "228175080"
+  },
+  {
+   "artist": "Ezequiel Arias",
+   "title": "Estimulo (Extended Mix)",
+   "content_id": "104948479"
+  },
+  {
+   "artist": "Kostya Outta",
+   "title": "Through The Clouds (Original Mix)",
+   "content_id": "251497279"
+  },
+  {
+   "artist": "D-Nox",
+   "title": "Your Love (Extended Mix)",
+   "content_id": "208007595"
+  }
+ ]
 }

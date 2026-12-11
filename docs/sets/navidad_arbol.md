@@ -10,10 +10,10 @@ se puede pasar de uno al otro en los nudos.
   0'  1 · TRONCO     Astronauts Nightmares → Simulator Reset → Molicocha
                                     │
  17'          ┌─────────────────────┴─────────────────────┐
-       2A · 165 · MAGMA 38'                         2B · 168 · SMOOTH 40'
-       Magma · Roots · Sizer · State of             Smooth · Looking For You ·
+       2A · 165 · MAGMA 38'                         2B · 168 · CROSSING THE STYX 40'
+       Magma · Roots · Sizer · State of             Crossing the Styx · Looking For You ·
        Progression · A Better Place ·               Love Made Me Do It · Empathy ·
-       Motor City · Control                         Amethyst · Giza · Shine Tomorrow
+       Motor City · Control                         Kromaky · Sonora Stone · Shine Tomorrow
               │                                            │
  ~55'  NUDO 1   Control ────────────────────→ Get Down
                 Olimpo  ←──────────────────── Shine Tomorrow
@@ -40,10 +40,14 @@ Las ramas A son tu 165 tal como lo depuraste. Las B son el 168 v2: los temas los
 curaste vos, pero el orden lo armé yo y todavía no lo escuchaste. Cada lista lleva
 el tema por el que se entra y sus minutos.
 
+El 2026-12-11, escuchando el 168 hasta Shine Tomorrow, cambiaste Smooth, Amethyst y
+Giza: entraron Crossing the Styx, Kromaky y Sonora Stone. En Rekordbox y el pen todavía
+está la 2B anterior.
+
 ## Qué cambia en cada nudo
 
 - **Minuto 17:** 2A sigue el 165, con Magma ("viene volando") y Sizer ("muy
-  bien"). 2B sigue el 168, que es más denso: densidad media 14.6 contra 13.1
+  bien"). 2B sigue el 168, que es más denso: densidad media 14.8 contra 13.1
   (en 2B falta medir Empathy).
 - **Minuto 55:** cada rama sigue su set: 3A va de 122 a 125 BPM, 3B se queda en 123-124.
 - **Minuto 90:** 4A es el final de tu 165: Jumbo, tu heroico de peak total, y
