@@ -9,6 +9,32 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-12-12 — 168 v7: tres temas nuevos de Muzpa entre Empathy y Don't Leave Me
+
+**El DJ:** "debri sacalo reborn y el otro que esta al medio tambien cambialos, ya hay muzpa".
+
+**Cambio.** Salen Debri, Shine Tomorrow y Reborn. Entran Kaleidoscope (HAFT, #8), Nanda (M.O.S., remix de Roger Martinez,
+#9) y Eureka (Maze 28, #10). 20 temas, 1h51, juez OK, 4/4 pases ok con 0 ms de golpe. Solo en Spotify.
+
+**De dónde salieron.** Se buscó en los setlists reales (`data/setlists/`) qué tocaron los DJs de su mundo en esa zona de
+key y BPM y no estaba en la biblioteca, y se sumó el catálogo de Muzpa de sus artistas: 1434 candidatos, 75 bajados y
+medidos, 401 tríos dentro de la banda de los pros. Eureka lo tocaron Emi Galvan y Kamilo juntos; Nanda, Emi Galvan,
+Guy J y Nicolas Rada; Kaleidoscope, Kamilo y Nicolas Rada.
+
+**Lo que esa señal no hace:** no predice qué deja y qué saca. En el 168 un pro había tocado 8 de los 16 que dejó y 10 de
+los 22 que sacó. Sirve para encontrar material.
+
+**Render sin Rekordbox.** Se puede mezclar un archivo no importado estimando la grilla por audio. Contra la de
+Rekordbox, en 16 temas: el tempo da igual en 16, el ataque queda a 1 ms de un corrimiento fijo de 24 ms en 14, y el 1 del
+compás coincide en 13. Vive en el scratchpad (`grilla.py`, `mezclar_arch.py`), no en `src/`.
+
+**`168 · Opciones` cambió de numeración:** 1 a 8 para el tramo 8-9-10, 9 a 15 para Habana. La de 22 temas ya no vale.
+
+**Queda:** el 169 sigue con Debri y Shine Tomorrow. El target del 168 lleva `muzpa:ID` en esos tres hasta importarlos.
+Los cruces del árbol pasaban por Reborn y Shine Tomorrow y hay que rehacerlos.
+
+---
+
 ## 2026-12-12 — Muzpa habilitó: 80 temas bajados y auditados, 8 opciones más para el 168
 
 **Muzpa** pasó de 402 a 200 a las 15:35, con la cuenta que ya estaba en `.env`. La otra cuenta no hacía falta. Los 80

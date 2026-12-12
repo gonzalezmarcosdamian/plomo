@@ -229,5 +229,58 @@
   "renders": "4/4 ok; peor golpe 4 ms (Debri -> Shine Tomorrow)",
   "duracion": "1h51",
   "pendiente": "escucha del DJ en Spotify"
+ },
+ "v7": {
+  "fecha": "2026-12-12",
+  "textual": [
+   "debri sacalo reborn y el otro que esta al medio tambien cambialos, ya hay muzpa"
+  ],
+  "salen": [
+   "#8 Debri",
+   "#9 Shine Tomorrow (el del medio)",
+   "#10 Reborn"
+  ],
+  "entran": [
+   "#8 HAFT - Kaleidoscope (Original Mix): key 9B, 124 BPM; lo tocaron kamilo-sanclemente, nicolas-rada; muzpa 8967306; spotify:track:3i5p13NpYt2wHtlsNfrGPu",
+   "#9 M.O.S. - Nanda (Roger Martinez Remix): key 9B, 123 BPM; lo tocaron emi-galvan, guy-j, nicolas-rada; muzpa 8135026; spotify:track:27m5JYG5U5QR3mPQK4rR1J",
+   "#10 Maze 28 - Eureka (Original Mix): key 7A, 122 BPM; lo tocaron emi-galvan-b2b-kamilo-sanclemente, maze-28; muzpa 6928466; spotify:track:2tWLz0gWPK8DzyQCcgOdr7"
+  ],
+  "criterio": "material nuevo de Muzpa que tocaron en vivo DJs de su mundo (data/setlists) y no estaba en la biblioteca; despues groove <= 1.25 en cada paso, key confirmada por audio y juez. 1434 candidatos del catalogo, 75 bajados y medidos, 401 trios en la banda",
+  "que_no_predice": "que lo haya tocado un pro tampoco separa lo que dejo de lo que saco en el 168: 8 de 16 contra 10 de 22. Se uso para encontrar material, no para predecir su gusto",
+  "groove": [
+   0.27,
+   1.01,
+   1.19,
+   0.28
+  ],
+  "juez": "OK (20 temas)",
+  "renders": "4/4 ok, golpe 0 ms; grilla estimada por audio, los tres no estan en Rekordbox",
+  "duracion": "1h51",
+  "orden_alternativo": "Nanda, Kaleidoscope, Eureka: tambien OK y 4/4",
+  "opciones_spotify": {
+   "lista": "168 · Opciones",
+   "reemplaza_a": "la de 22 temas de la v6",
+   "tramo_8_9_10_(1_a_8)": [
+    "BAKKA (BR) - Power Over",
+    "Kamilo Sanclemente - Destination (Kebin Van Reeken Extended Remix)",
+    "Patch Park - Don't Stop (Guy J Remix)",
+    "Ali Bakgor - In A Dream (Extended)",
+    "Volen Sentir, Makebo - Alchemist (Original Mix)",
+    "Aman Anand - Space Face (Maze 28 Reform)",
+    "Tali Muss, Halishan - Deep Down The Sun (Original Mix)",
+    "M.O.S. - Beyond Your Mind (Durante Extended Remix)"
+   ],
+   "habana_(9_a_15)": [
+    "Eli Nissan, Emi Galvan - Northern Star (Original Mix)",
+    "Double Touch - Come With Me (Original Mix)",
+    "Sunchain - Tabula Rasa (Cosmonaut Remix)",
+    "Gorkiz - Ember (Original Mix)",
+    "Gai Barone - Banhof (Original Mix)",
+    "Ricky Ryan, Maze 28 - Lost Souls (Original Mix)",
+    "Infusion - Legacy (Nick Warren & Jamie Stevens Remix)"
+   ]
+  },
+  "archivos": "postproduction/catalogo_168_2026-12-12 (fuera de git y de la biblioteca)",
+  "pendiente": "escucha del DJ; importar los tres a Rekordbox y cambiar los content_id 'muzpa:ID'; rehacer los cruces del arbol, que pasaban por Reborn y Shine Tomorrow"
  }
 }

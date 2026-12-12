@@ -1,5 +1,8 @@
 # Navidad · Árbol
 
+> **Ojo (12/12):** el 168 ya va por la v7. Salieron Debri, Shine Tomorrow y Reborn y entraron Kaleidoscope, Nanda y
+> Eureka. Esta hoja sigue con la v6: los cruces que pasan por Reborn y Shine Tomorrow se rehacen cuando apruebes los nuevos.
+
 En Rekordbox: `0 Fechas / Navidad · Árbol`. La receta está en `data/arboles/navidad.json`
 y se rearma con `python scripts/build_arbol.py navidad --escribir`.
 
