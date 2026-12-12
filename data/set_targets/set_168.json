@@ -7,7 +7,7 @@
  ],
  "max_per_artist": 4,
  "keep_order": true,
- "_nota": "v5 (2026-12-11): 'Quiero que empathy sea la onda de estos cambios que te pedi re hacelos' / 'Krpmaky esta muyyyyu lejos de lo que quiero no se que te paso' / 'Saque los 3 imagínate / De Spotify' / 'Get Down lo saque tambien'. Saco de Spotify Crossing the Styx, Kromaky, Sonora Stone y Get Down. Entran, por parecido medido a Empathy (balance, ancho, densidad y rango de la receta): #4 I Wish (Emi Galvan; mas pegada que Molicocha, como pidio antes), #8 Distant Memories (Hernan Cattaneo & Chicola, Guy Mantzur & Chicola Remix; el mas parecido a Empathy de la biblioteca) y #9 Neuroleptic (Redspace, Juan Pablo Torrez Remix). Get Down no se reemplaza: Shine Tomorrow y Reborn empalman en 8A. 'Levitate afuera' (el DJ, mismo dia): sale Levitate, y Pulente pasa antes de Tangiers para que Mesopotamia no entre a Tangiers (groove 1.35); el resto del #11 en adelante, el orden de Spotify. 'Saque un par mas' (el DJ): en Spotify faltaban Levitate y Kohannya, sale tambien Kohannya. 21 temas, 1h56, juez OK; se llamaba '... — 2h10 — Navidad'. La v4 (Evolver, Crossing al #14, sin Levitate) no llego a publicarse. Antes: v3 (2026-12-11): 'siento que hay que cambiar segun mi oido smooth amethyst y giza , voy escuchando hasta shine tomorrow'. Salen Smooth (#4), Amethyst (#8) y Giza (#9), cambio y no veto; entran Crossing the Styx (Jeff Ozmits), Kromaky (Gai Barone) y Sonora Stone (Artic White). Los tres que salen estaban en saltos de key de 3 pasos (8A->5A, 8A->5A->8A); ahora 8A-6A-5A y 9A-9A-8A-8A. Juez OK, 5 pases nuevos ok. Antes: v2 (2026-12-09): 'del 165 me gustan los 3 primeros temas, el 168 quiero cambiar algunos temas, neurotrasmis y el de blancah tambien'. Abre con Astronauts Nightmares, Simulator Reset y Molicocha (los 3 primeros del 165, en su orden); salen Neurotransmitter y Travessia; antes el DJ habia curado en Spotify 5 (Spectron, Perfect Dream, Fever, Bluish, Skywalkers). 24 temas, 2:12:24 con su tecnica, 23/23 ok, juez OK. Antes se llamaba '168. After Bibi · Lo depurado del 166 y 167 + Your Love — 2h30 — Navidad'. Criterio en data/set_configs/168_navidad_depurado.json",
+ "_nota": "v6 (2026-12-12): 'no me gusto ninguno de los 3 que entraron al 168 , itera, revisa si estos nuevos que no tengo en carpetas mias, sirve alguno audita las descargas' (2026-12-12). Salen I Wish, Distant Memories y Neuroleptic (cambio, no veto). Entran dos temas que ya estaban descargados y en ninguna lista: #4 Habana (John Cosani) y #8 Debri (Sam Scheme). 20 temas, juez OK, 4 pases nuevos ok. Elegidos por empalme y cuerpo, NO por parecido a Empathy: esa medida fallo 6 de 6. Antes: v5 (2026-12-11): 'Quiero que empathy sea la onda de estos cambios que te pedi re hacelos' / 'Krpmaky esta muyyyyu lejos de lo que quiero no se que te paso' / 'Saque los 3 imagínate / De Spotify' / 'Get Down lo saque tambien'. Saco de Spotify Crossing the Styx, Kromaky, Sonora Stone y Get Down. Entran, por parecido medido a Empathy (balance, ancho, densidad y rango de la receta): #4 I Wish (Emi Galvan; mas pegada que Molicocha, como pidio antes), #8 Distant Memories (Hernan Cattaneo & Chicola, Guy Mantzur & Chicola Remix; el mas parecido a Empathy de la biblioteca) y #9 Neuroleptic (Redspace, Juan Pablo Torrez Remix). Get Down no se reemplaza: Shine Tomorrow y Reborn empalman en 8A. 'Levitate afuera' (el DJ, mismo dia): sale Levitate, y Pulente pasa antes de Tangiers para que Mesopotamia no entre a Tangiers (groove 1.35); el resto del #11 en adelante, el orden de Spotify. 'Saque un par mas' (el DJ): en Spotify faltaban Levitate y Kohannya, sale tambien Kohannya. 21 temas, 1h56, juez OK; se llamaba '... — 2h10 — Navidad'. La v4 (Evolver, Crossing al #14, sin Levitate) no llego a publicarse. Antes: v3 (2026-12-11): 'siento que hay que cambiar segun mi oido smooth amethyst y giza , voy escuchando hasta shine tomorrow'. Salen Smooth (#4), Amethyst (#8) y Giza (#9), cambio y no veto; entran Crossing the Styx (Jeff Ozmits), Kromaky (Gai Barone) y Sonora Stone (Artic White). Los tres que salen estaban en saltos de key de 3 pasos (8A->5A, 8A->5A->8A); ahora 8A-6A-5A y 9A-9A-8A-8A. Juez OK, 5 pases nuevos ok. Antes: v2 (2026-12-09): 'del 165 me gustan los 3 primeros temas, el 168 quiero cambiar algunos temas, neurotrasmis y el de blancah tambien'. Abre con Astronauts Nightmares, Simulator Reset y Molicocha (los 3 primeros del 165, en su orden); salen Neurotransmitter y Travessia; antes el DJ habia curado en Spotify 5 (Spectron, Perfect Dream, Fever, Bluish, Skywalkers). 24 temas, 2:12:24 con su tecnica, 23/23 ok, juez OK. Antes se llamaba '168. After Bibi · Lo depurado del 166 y 167 + Your Love — 2h30 — Navidad'. Criterio en data/set_configs/168_navidad_depurado.json",
  "tracks": [
   {
    "artist": "Kamilo Sanclemente",
@@ -25,9 +25,9 @@
    "content_id": "263165508"
   },
   {
-   "artist": "Emi Galvan",
-   "title": "I Wish (Original Mix)",
-   "content_id": "51206498"
+   "artist": "John Cosani",
+   "title": "Habana (Original Mix)",
+   "content_id": "174650169"
   },
   {
    "artist": "Kamilo Sanclemente, Mauro Aguirre",
@@ -45,14 +45,9 @@
    "content_id": "142248341"
   },
   {
-   "artist": "Hernan Cattaneo, Chicola, Guy Mantzur, Hicky & Kalo",
-   "title": "Distant Memories (Guy Mantzur & Chicola Remix)",
-   "content_id": "122576994"
-  },
-  {
-   "artist": "Redspace",
-   "title": "Neuroleptic (Juan Pablo Torrez Remix)",
-   "content_id": "126449550"
+   "artist": "Sam Scheme",
+   "title": "Debri (Original Mix)",
+   "content_id": "206979126"
   },
   {
    "artist": "Guy Mantzur, Khen",

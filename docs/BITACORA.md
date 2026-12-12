@@ -9,6 +9,32 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-12-12 — 168 v6: no le gustó ninguno de los tres, y una lista de opciones
+
+**El DJ:** "no me gusto ninguno de los 3 que entraron al 168 , itera, revisa si estos nuevos que no tengo en carpetas
+mias, sirve alguno audita las descargas".
+
+**Cambio.** Salen I Wish, Distant Memories y Neuroleptic. Entran Habana (John Cosani, #4) y Debri (Sam Scheme, #8), dos
+temas que ya estaban descargados y en ninguna lista. 20 temas, 1h51, juez OK, 4/4 pases nuevos ok. El 169 arranca con
+el mismo inicio y lo cambié igual, sin que lo pidiera (20 temas, 1h50); ahí el juez marca los pasos de una key en 0.42
+contra 0.38 de los pros. Los dos están en Spotify; Rekordbox y el pen siguen en el 168 v3.
+
+**Lista `168 · Opciones` en Spotify**, 14 temas: 1 a 6 para el lugar de Habana, 7 a 14 para el de Debri. Ocho son
+lanzamientos del radar y seis ya estaban descargados sin lista. De los ocho del radar solo se conocen key y BPM de
+Muzpa. Cuatro de esos ocho están en Spotify solo en versión corta: Febo, Found Light, looking for you y Bernoulli.
+
+**Por qué una lista y no otro tema elegido por mí.** Van 0 de 6 reemplazos elegidos por parecido medido. Se probó si
+algo separa lo que dejó de lo que sacó (168: 18 y 19 temas; réplica en 165-167: 16 y 44), con la vara puesta antes, y
+nada pasó: receta, embeddings de audio, tema ya tocado, artista que toca mucho.
+
+**Auditoría de las descargas de diciembre:** 52 archivos, todos a 320 kbps, completos y en Rekordbox. 47 no están en
+ninguna lista. Para los dos lugares del 168 los que mejor empalman son Alignment y Violet, y están en las opciones.
+
+**Muzpa** seguía en 402 a las 12:30. Quedó un proceso que prueba cada 5 minutos y, cuando habilite, baja 80 temas a
+`postproduction/radar_2026-12-12/`, fuera de la biblioteca, para auditarlos antes de importar nada.
+
+---
+
 ## 2026-12-12 — Radar de sus artistas en Muzpa: 308 temas nuevos, y la cuenta no baja
 
 **El DJ:** "renove la suscripcion a muzpa asique tenes que hacer research de mis artistas a ver si hay nueva musica".

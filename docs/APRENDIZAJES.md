@@ -8,6 +8,23 @@ peor que ninguno, porque se aplica con confianza.
 
 ---
 
+## Si la medida ya fallo con su oido, no se elige mejor con ella: se le dan opciones
+
+**Que paso.** Seis reemplazos del 168 elegidos por parecido medido (tres al promedio del tramo, tres a Empathy), seis
+rechazados. La segunda medida se habia validado contra lo que el DJ ya habia sacado (0.76 de los pares) y fallo igual:
+esa validacion era con 14 temas y sin replica en otro set.
+
+**Por que.** Con pocos temas cualquier rasgo separa algo por azar. Probado despues con vara fijada de antemano (AUC
+0.65 en el 168 y 0.60 en los 165-167), no paso ninguno: receta, embeddings de audio, tema ya tocado, artista que toca
+mucho. Lo que se mide sirve para saber si dos temas empalman, no si le van a gustar.
+
+**Como se aplica.**
+- La medicion descarta lo que no empalma (key, BPM, groove, graves). Lo que queda lo elige el DJ.
+- Tras un rechazo, entra un tema en el set y va al lado una lista corta de opciones por lugar, numerada.
+- Una medida de gusto se valida en un set y se replica en otro antes de usarla para elegir.
+
+---
+
 ## Si el DJ nombra una referencia, se mide contra ella sola, y antes se verifica que este medida
 
 **Que paso.** En el 168 (2026-12-11) los reemplazos se eligieron por parecido al promedio de los otros temas del

@@ -162,5 +162,48 @@
   "alternativas": "#4: Neuroleptic (mas empuje que Molicocha, menos parecido a Empathy). #9: Alignment (pumbum, Paul Ikky)",
   "pendiente": "escucha del DJ en Spotify",
   "renders": "20/20 ok; peor golpe 5 ms (Neuroleptic -> Shine Tomorrow)"
+ },
+ "v6": {
+  "fecha": "2026-12-12",
+  "textual": [
+   "no me gusto ninguno de los 3 que entraron al 168 , itera, revisa si estos nuevos que no tengo en carpetas mias, sirve alguno audita las descargas"
+  ],
+  "salen": [
+   "I Wish",
+   "Distant Memories",
+   "Neuroleptic"
+  ],
+  "entran": [
+   "#4 Habana (John Cosani, Sudbeat, 6A 122): groove 0.84 y 0.84, key 2 y 1; es de los candidatos con mas cuerpo (rms -9.1, graves 39.3 contra 37.6 de Molicocha)",
+   "#8 Debri (Sam Scheme, Mango Alley, 8A 122): groove 0.57 y 1.14, key 1 y 0; brillo como Empathy (agudos 7.6 contra 7.7) con mas graves (38.5 contra 37.0)"
+  ],
+  "criterio": "temas ya descargados que no estaban en ninguna lista. Se eligen por empalme y cuerpo. El parecido a Empathy NO se uso: fallo 6 de 6",
+  "que_se_probo_para_predecir_su_gusto": "dejo contra saco en el 168 (18 y 19) y replica en 165-167 (16 y 44), vara fijada antes: AUC 0.65 y 0.60. Receta: mejor 0.67, no replica. CLAP: 0.65 y 0.57. Tema ya tocado (hasta el 20/11): 0.60 y 0.59. Artista que toca mucho: 0.71 y 0.55. Ninguna pasa",
+  "opciones_spotify": {
+   "lista": "168 · Opciones",
+   "pid": "1ZwWi9yd3OwYv4aKHLbKOi",
+   "para_cambiar_habana": [
+    "Eli Nissan, Emi Galvan - Northern Star (Original Mix)",
+    "Jody Wisternoff, James Grant, Kiskadee, Ren Ocean - Friendly Fire (Ezequiel Arias Extended Mix)",
+    "Emi Galvan - Soul Seek (Extended Mix)",
+    "Nicolas Rada - Febo (Extended Mix)",
+    "Double Touch - Come With Me (Original Mix)",
+    "Sunchain - Tabula Rasa (Cosmonaut Remix)"
+   ],
+   "para_cambiar_debri": [
+    "Cendryma - Altered Sky (Original Mix)",
+    "Roy Rosenfeld, Lost Miracle - Found Light (Extended Mix)",
+    "Naarly, Alléa - looking for you (Hernan Cattaneo & Kevin Di Serna Remix)",
+    "Nicolas Rada - Bernoulli (Extended Mix)",
+    "VICTHOR - The Dawn (Original Mix)",
+    "Budakid - Lovin' Sun (Hernan Cattaneo & Kevin Di Serna Remix)",
+    "pumbum, Paul Ikky - Alignment (Extended Mix)",
+    "PROFF, Volen Sentir - Violet (DOT [BR] & Evokings Remix)"
+   ]
+  },
+  "juez": "OK (20 temas; con The Dawn ademas de Debri quedaba fuera por una transicion de key)",
+  "renders": "4/4 ok; peor golpe 4 ms (Debri -> Shine Tomorrow)",
+  "duracion": "1h51",
+  "pendiente": "escucha del DJ en Spotify"
  }
 }
