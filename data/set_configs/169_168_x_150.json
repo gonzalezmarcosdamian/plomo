@@ -1,0 +1,69 @@
+{
+  "num": 169,
+  "name": "169. 168 x 150 · con el tramo oscuro — 2h — 2026-12-12",
+  "textual": [
+    "hace un set que mezcle el 150 con el 168 inicio del 168 luego la parte mas oscura de 150 y cierrre 168, pero mezcla bien"
+  ],
+  "material": "solo temas del 168 v5 (14) y del 150 (7); ninguno de afuera",
+  "que_es_oscuro": {
+    "como": "z dentro de los 18 del 150: altura de la melodia y presencia 1-4 kHz (stem other de Demucs, 30 s al 45%) con peso 1; sub, aire y color con peso 0.7. Positivo = mas oscuro",
+    "aviso": "es una pista, no una regla: el DJ no califico de oscuro a ningun tema del 150",
+    "puntaje": {
+      "In Another Time": 1.49,
+      "Abundance": 0.66,
+      "Thrill": 0.49,
+      "Droplets": 0.42,
+      "Midnight Current": 0.34,
+      "From Here": 0.27,
+      "Sizer": 0.26,
+      "Fading Silhouettes": 0.18,
+      "Fogbows": 0.12,
+      "Pure Junction": 0.11,
+      "Aria": -0.13,
+      "Coaster": -0.29,
+      "The Silver Lily": -0.3,
+      "Touch The Sky": -0.51,
+      "Wakefeld": -0.56,
+      "Amnesia": -0.64,
+      "Seguro": -0.67,
+      "Olimpo": -1.25
+    },
+    "tramo": "el tramo corrido mas oscuro de 5 es #1-#5 (0.59); el que sigue, #2-#6, da 0.32. Lo mas luminoso es el medio (#8 Coaster a #12 Amnesia), y no entra"
+  },
+  "orden": [
+    "1. 168 · Kamilo Sanclemente - Astronauts Nightmares (DJ Ruby Extended Remix) (6A, 123)",
+    "2. 168 · Julian Nates - Simulator Reset (Original Mix) (7A, 123)",
+    "3. 168 · Melodiam (AR) - Molicocha (Extended Mix) (8A, 123)",
+    "4. 168 · Emi Galvan - I Wish (Original Mix) (5A, 123)",
+    "5. 168 · Kamilo Sanclemente, Mauro Aguirre - Looking For You (Extended Mix) (5A, 123)",
+    "6. 168 · Moshic - Love Made Me Do It (Guy J Remix) (6A, 124)",
+    "7. 168 · Emi Galvan - Empathy (Extended Mix) (9A, 123)",
+    "8. 168 · Hernan Cattaneo, Chicola, Guy Mantzur, Hicky & Kalo - Distant Memories (Guy Mantzur & Chicola Remix) (7A, 123)",
+    "9. 168 · Redspace - Neuroleptic (Juan Pablo Torrez Remix) (7A, 123)",
+    "10. 168 · Guy Mantzur, Khen - Shine Tomorrow (Original Mix) (8A, 123)",
+    "11. 150 · Paul Thomas, Maze 28 - Abundance (Original Mix) (11A, 123)",
+    "12. 150 · Agustin Pietrocola - Sizer (Original Mix) (11A, 123)",
+    "13. 150 · Rabiee Ahmad, Hassan Tariq Khan - In Another Time (Original Mix) (10A, 122)",
+    "14. 150 · Hobin Rude - Fading Silhouettes (Pierre Sebastiano Remix) (10A, 122)",
+    "15. 150 · Ruben Karapetyan - Midnight Current (Original Mix) (9A, 121)",
+    "16. 150 · Gonzalo Cotroneo - Thrill (Extended Mix) (6A, 122)",
+    "17. 150 · Andre Moret - Aria (Gorkiz Remix) (6A, 125)",
+    "18. 168 · Albuquerque - Permission (Original Mix) (6A, 126)",
+    "19. 168 · Ezequiel Arias - Estimulo (Extended Mix) (7A, 125)",
+    "20. 168 · Kostya Outta - Through The Clouds (Original Mix) (3A, 124)",
+    "21. 168 · D-Nox - Your Love (Extended Mix) (3A, 124)"
+  ],
+  "cruces": {
+    "168 -> 150": "Shine Tomorrow (8A, 123) -> Abundance (11A, 123): 3 pasos de rueda, groove 1.20, golpe 0.0 ms. Shine es el mas oscuro del 168 con la misma medida (+0.83), por eso es la puerta",
+    "adentro del 150": "Midnight Current (9A, 121) -> Thrill (6A, 122): 3 pasos, groove 0.78, golpe 1.0 ms. Se saltea el medio luminoso",
+    "150 -> 168": "Aria (6A, 125) -> Permission (6A, 126): misma key, groove 0.06; ya estaba probado como puente en el arbol de Navidad"
+  },
+  "medido": {
+    "juez": "OK: quieta .35, un_paso .35, dos .05, tres_o_mas .25, escalera 2",
+    "pases": "20/20 ok, peor golpe 5 ms (Neuroleptic -> Shine Tomorrow, ya estaba en el 168)",
+    "duracion": "1h56"
+  },
+  "groove_fuera_de_1.25": "Abundance -> Sizer 1.45 y In Another Time -> Fading Silhouettes 1.70: se dejan porque son pases del 150, que el DJ aprobo entero y toco",
+  "alternativas": "23 temas / 2h08 con Seguro y Fogbows entre Midnight Current y Thrill: menos salto, pero Seguro es de lo mas luminoso del 150",
+  "pendiente": "el DJ no lo escucho. Rekordbox y pen, despues de su escucha y del revisor"
+}

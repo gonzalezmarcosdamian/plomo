@@ -1228,6 +1228,222 @@
     "47750513": {
       "centroide": 433.6,
       "medio_1_4k": 0.079
+    },
+    "142322723": {
+      "artist": "Paul Thomas, Maze 28",
+      "title": "Abundance (Original Mix)",
+      "centroide": 667.0,
+      "medio_1_4k": 0.174
+    },
+    "74740589": {
+      "artist": "Agustin Pietrocola",
+      "title": "Sizer (Original Mix)",
+      "centroide": 660.4,
+      "medio_1_4k": 0.195
+    },
+    "221636509": {
+      "artist": "Rabiee Ahmad, Hassan Tariq Khan",
+      "title": "In Another Time (Original Mix)",
+      "centroide": 501.7,
+      "medio_1_4k": 0.053
+    },
+    "250703508": {
+      "artist": "Hobin Rude",
+      "title": "Fading Silhouettes (Pierre Sebastiano Remix)",
+      "centroide": 589.9,
+      "medio_1_4k": 0.113
+    },
+    "255135448": {
+      "artist": "Ruben Karapetyan",
+      "title": "Midnight Current (Original Mix)",
+      "centroide": 777.7,
+      "medio_1_4k": 0.217
+    },
+    "243274326": {
+      "artist": "Kostya Outta",
+      "title": "Seguro (Paul James Nolan Remix)",
+      "centroide": 957.7,
+      "medio_1_4k": 0.221
+    },
+    "116807064": {
+      "artist": "Maze 28",
+      "title": "Fogbows",
+      "centroide": 705.2,
+      "medio_1_4k": 0.157
+    },
+    "33761156": {
+      "artist": "Ilias Katelanos, Plecta, Anonimat",
+      "title": "Coaster (Durante Remix)",
+      "centroide": 638.7,
+      "medio_1_4k": 0.119
+    },
+    "37141460": {
+      "artist": "Cendryma",
+      "title": "Pure Junction (Berdu Remix)",
+      "centroide": 661.4,
+      "medio_1_4k": 0.173
+    },
+    "75106655": {
+      "artist": "Cendryma",
+      "title": "Wakefeld (Original Mix)",
+      "centroide": 843.3,
+      "medio_1_4k": 0.228
+    },
+    "34012266": {
+      "artist": "Tom Pavicich",
+      "title": "Olimpo (Ignacio Berardi Remix)",
+      "centroide": 1127.8,
+      "medio_1_4k": 0.311
+    },
+    "5802991": {
+      "artist": "Gonzalo Cotroneo",
+      "title": "Thrill (Extended Mix)",
+      "centroide": 697.9,
+      "medio_1_4k": 0.14
+    },
+    "225441549": {
+      "artist": "Andre Moret",
+      "title": "Aria (Gorkiz Remix)",
+      "centroide": 708.7,
+      "medio_1_4k": 0.18
+    },
+    "6719392": {
+      "artist": "Wailey",
+      "title": "Droplets (Taylan Remix)",
+      "centroide": 533.5,
+      "medio_1_4k": 0.1
+    },
+    "54818175": {
+      "artist": "Wassu",
+      "title": "From Here (feat. MØØNE) (Extended Mix)",
+      "centroide": 600.7,
+      "medio_1_4k": 0.117
+    },
+    "175806155": {
+      "artist": "Marsh, Simon Doty",
+      "title": "Touch The Sky (Extended Mix)",
+      "centroide": 857.7,
+      "medio_1_4k": 0.201
+    },
+    "117129270": {
+      "artist": "Kamilo Sanclemente",
+      "title": "Astronauts Nightmares (DJ Ruby Extended Remix)",
+      "centroide": 967.1,
+      "medio_1_4k": 0.298
+    },
+    "206315618": {
+      "artist": "Julian Nates",
+      "title": "Simulator Reset (Original Mix)",
+      "centroide": 1795.4,
+      "medio_1_4k": 0.395
+    },
+    "263165508": {
+      "artist": "Melodiam (AR)",
+      "title": "Molicocha (Extended Mix)",
+      "centroide": 1058.2,
+      "medio_1_4k": 0.215
+    },
+    "51206498": {
+      "artist": "Emi Galvan",
+      "title": "I Wish (Original Mix)",
+      "centroide": 828.3,
+      "medio_1_4k": 0.187
+    },
+    "89039390": {
+      "artist": "Kamilo Sanclemente, Mauro Aguirre",
+      "title": "Looking For You (Extended Mix)",
+      "centroide": 1137.1,
+      "medio_1_4k": 0.341
+    },
+    "138530727": {
+      "artist": "Moshic",
+      "title": "Love Made Me Do It (Guy J Remix)",
+      "centroide": 635.5,
+      "medio_1_4k": 0.155
+    },
+    "142248341": {
+      "artist": "Emi Galvan",
+      "title": "Empathy (Extended Mix)",
+      "centroide": 848.7,
+      "medio_1_4k": 0.28
+    },
+    "122576994": {
+      "artist": "Hernan Cattaneo, Chicola, Guy Mantzur, Hicky & Kalo",
+      "title": "Distant Memories (Guy Mantzur & Chicola Remix)",
+      "centroide": 929.9,
+      "medio_1_4k": 0.338
+    },
+    "126449550": {
+      "artist": "Redspace",
+      "title": "Neuroleptic (Juan Pablo Torrez Remix)",
+      "centroide": 700.9,
+      "medio_1_4k": 0.188
+    },
+    "48194102": {
+      "artist": "Guy Mantzur, Khen",
+      "title": "Shine Tomorrow (Original Mix)",
+      "centroide": 400.1,
+      "medio_1_4k": 0.078
+    },
+    "211760669": {
+      "artist": "Emi Galvan",
+      "title": "Reborn (Original Mix)",
+      "centroide": 780.9,
+      "medio_1_4k": 0.204
+    },
+    "213298326": {
+      "artist": "Ed Steele, Anna Speedy",
+      "title": "Don't Leave Me (D-Nox & André Moret Extended Remix)",
+      "centroide": 654.3,
+      "medio_1_4k": 0.132
+    },
+    "261537111": {
+      "artist": "Andre Moret",
+      "title": "Now Is Just A Dream (Extended Mix)",
+      "centroide": 802.9,
+      "medio_1_4k": 0.226
+    },
+    "183884287": {
+      "artist": "Rauschhaus, Peer Kusiv",
+      "title": "Mesopotamia (Extended Mix)",
+      "centroide": 737.1,
+      "medio_1_4k": 0.192
+    },
+    "126903064": {
+      "artist": "This Guy Ben",
+      "title": "Pulente (Extended Mix)",
+      "centroide": 833.3,
+      "medio_1_4k": 0.289
+    },
+    "145310718": {
+      "artist": "Kamilo Sanclemente",
+      "title": "Tangiers (Original Mix)",
+      "centroide": 564.9,
+      "medio_1_4k": 0.081
+    },
+    "147555802": {
+      "artist": "Durante, Mayro",
+      "title": "Mantra (Extended Mix)",
+      "centroide": 533.9,
+      "medio_1_4k": 0.124
+    },
+    "228175080": {
+      "artist": "Albuquerque",
+      "title": "Permission (Original Mix)",
+      "centroide": 721.2,
+      "medio_1_4k": 0.114
+    },
+    "104948479": {
+      "artist": "Ezequiel Arias",
+      "title": "Estimulo (Extended Mix)",
+      "centroide": 886.5,
+      "medio_1_4k": 0.196
+    },
+    "251497279": {
+      "artist": "Kostya Outta",
+      "title": "Through The Clouds (Original Mix)",
+      "centroide": 695.8,
+      "medio_1_4k": 0.164
     }
   }
 }

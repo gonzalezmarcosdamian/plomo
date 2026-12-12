@@ -2005,6 +2005,278 @@
       "presencia": 0.018,
       "peso": 0.003,
       "etiqueta": "instrumental"
+    },
+    "142322723": {
+      "artist": "Paul Thomas, Maze 28",
+      "title": "Abundance (Original Mix)",
+      "presencia": 0.217,
+      "peso": 0.061,
+      "etiqueta": "instrumental",
+      "medido": "familia_159.py, voces.separar + voces._voz"
+    },
+    "74740589": {
+      "artist": "Agustin Pietrocola",
+      "title": "Sizer (Original Mix)",
+      "presencia": 0.0,
+      "peso": 0.001,
+      "etiqueta": "instrumental",
+      "medido": "familia_159.py, voces.separar + voces._voz"
+    },
+    "221636509": {
+      "artist": "Rabiee Ahmad, Hassan Tariq Khan",
+      "title": "In Another Time (Original Mix)",
+      "presencia": 0.587,
+      "peso": 0.142,
+      "etiqueta": "algo de voz",
+      "medido": "familia_159.py, voces.separar + voces._voz"
+    },
+    "250703508": {
+      "artist": "Hobin Rude",
+      "title": "Fading Silhouettes (Pierre Sebastiano Remix)",
+      "presencia": 0.0,
+      "peso": 0.001,
+      "etiqueta": "instrumental",
+      "medido": "familia_159.py, voces.separar + voces._voz"
+    },
+    "255135448": {
+      "artist": "Ruben Karapetyan",
+      "title": "Midnight Current (Original Mix)",
+      "presencia": 0.112,
+      "peso": 0.018,
+      "etiqueta": "instrumental",
+      "medido": "familia_159.py, voces.separar + voces._voz"
+    },
+    "243274326": {
+      "artist": "Kostya Outta",
+      "title": "Seguro (Paul James Nolan Remix)",
+      "presencia": 0.078,
+      "peso": 0.021,
+      "etiqueta": "instrumental",
+      "medido": "familia_159.py, voces.separar + voces._voz"
+    },
+    "116807064": {
+      "artist": "Maze 28",
+      "title": "Fogbows",
+      "presencia": 0.0,
+      "peso": 0.001,
+      "etiqueta": "instrumental",
+      "medido": "familia_159.py, voces.separar + voces._voz"
+    },
+    "33761156": {
+      "artist": "Ilias Katelanos, Plecta, Anonimat",
+      "title": "Coaster (Durante Remix)",
+      "presencia": 0.0,
+      "peso": 0.002,
+      "etiqueta": "instrumental",
+      "medido": "familia_159.py, voces.separar + voces._voz"
+    },
+    "37141460": {
+      "artist": "Cendryma",
+      "title": "Pure Junction (Berdu Remix)",
+      "presencia": 0.0,
+      "peso": 0.001,
+      "etiqueta": "instrumental",
+      "medido": "familia_159.py, voces.separar + voces._voz"
+    },
+    "75106655": {
+      "artist": "Cendryma",
+      "title": "Wakefeld (Original Mix)",
+      "presencia": 0.0,
+      "peso": 0.001,
+      "etiqueta": "instrumental",
+      "medido": "familia_159.py, voces.separar + voces._voz"
+    },
+    "34012266": {
+      "artist": "Tom Pavicich",
+      "title": "Olimpo (Ignacio Berardi Remix)",
+      "presencia": 1.0,
+      "peso": 0.463,
+      "etiqueta": "cantado",
+      "medido": "familia_159.py, voces.separar + voces._voz"
+    },
+    "5802991": {
+      "artist": "Gonzalo Cotroneo",
+      "title": "Thrill (Extended Mix)",
+      "presencia": 0.0,
+      "peso": 0.001,
+      "etiqueta": "instrumental",
+      "medido": "familia_159.py, voces.separar + voces._voz"
+    },
+    "6719392": {
+      "artist": "Wailey",
+      "title": "Droplets (Taylan Remix)",
+      "presencia": 0.464,
+      "peso": 0.088,
+      "etiqueta": "algo de voz",
+      "medido": "familia_159.py, voces.separar + voces._voz"
+    },
+    "175806155": {
+      "artist": "Marsh, Simon Doty",
+      "title": "Touch The Sky (Extended Mix)",
+      "presencia": 0.449,
+      "peso": 0.058,
+      "etiqueta": "algo de voz",
+      "medido": "familia_159.py, voces.separar + voces._voz"
+    },
+    "117129270": {
+      "artist": "Kamilo Sanclemente",
+      "title": "Astronauts Nightmares (DJ Ruby Extended Remix)",
+      "presencia": 0.0,
+      "peso": 0.001,
+      "etiqueta": "instrumental",
+      "medido": "familia_159.py, voces.separar + voces._voz"
+    },
+    "206315618": {
+      "artist": "Julian Nates",
+      "title": "Simulator Reset (Original Mix)",
+      "presencia": 0.156,
+      "peso": 0.017,
+      "etiqueta": "instrumental",
+      "medido": "familia_159.py, voces.separar + voces._voz"
+    },
+    "263165508": {
+      "artist": "Melodiam (AR)",
+      "title": "Molicocha (Extended Mix)",
+      "presencia": 0.139,
+      "peso": 0.024,
+      "etiqueta": "instrumental",
+      "medido": "familia_159.py, voces.separar + voces._voz"
+    },
+    "51206498": {
+      "artist": "Emi Galvan",
+      "title": "I Wish (Original Mix)",
+      "presencia": 0.365,
+      "peso": 0.057,
+      "etiqueta": "algo de voz",
+      "medido": "familia_159.py, voces.separar + voces._voz"
+    },
+    "89039390": {
+      "artist": "Kamilo Sanclemente, Mauro Aguirre",
+      "title": "Looking For You (Extended Mix)",
+      "presencia": 0.213,
+      "peso": 0.025,
+      "etiqueta": "instrumental",
+      "medido": "familia_159.py, voces.separar + voces._voz"
+    },
+    "138530727": {
+      "artist": "Moshic",
+      "title": "Love Made Me Do It (Guy J Remix)",
+      "presencia": 0.299,
+      "peso": 0.05,
+      "etiqueta": "instrumental",
+      "medido": "familia_159.py, voces.separar + voces._voz"
+    },
+    "142248341": {
+      "artist": "Emi Galvan",
+      "title": "Empathy (Extended Mix)",
+      "presencia": 0.906,
+      "peso": 0.206,
+      "etiqueta": "cantado",
+      "medido": "familia_159.py, voces.separar + voces._voz"
+    },
+    "122576994": {
+      "artist": "Hernan Cattaneo, Chicola, Guy Mantzur, Hicky & Kalo",
+      "title": "Distant Memories (Guy Mantzur & Chicola Remix)",
+      "presencia": 0.351,
+      "peso": 0.107,
+      "etiqueta": "algo de voz",
+      "medido": "familia_159.py, voces.separar + voces._voz"
+    },
+    "126449550": {
+      "artist": "Redspace",
+      "title": "Neuroleptic (Juan Pablo Torrez Remix)",
+      "presencia": 0.205,
+      "peso": 0.021,
+      "etiqueta": "instrumental",
+      "medido": "familia_159.py, voces.separar + voces._voz"
+    },
+    "48194102": {
+      "artist": "Guy Mantzur, Khen",
+      "title": "Shine Tomorrow (Original Mix)",
+      "presencia": 0.342,
+      "peso": 0.073,
+      "etiqueta": "algo de voz",
+      "medido": "familia_159.py, voces.separar + voces._voz"
+    },
+    "211760669": {
+      "artist": "Emi Galvan",
+      "title": "Reborn (Original Mix)",
+      "presencia": 0.0,
+      "peso": 0.001,
+      "etiqueta": "instrumental",
+      "medido": "familia_159.py, voces.separar + voces._voz"
+    },
+    "213298326": {
+      "artist": "Ed Steele, Anna Speedy",
+      "title": "Don't Leave Me (D-Nox & André Moret Extended Remix)",
+      "presencia": 0.041,
+      "peso": 0.023,
+      "etiqueta": "instrumental",
+      "medido": "familia_159.py, voces.separar + voces._voz"
+    },
+    "261537111": {
+      "artist": "Andre Moret",
+      "title": "Now Is Just A Dream (Extended Mix)",
+      "presencia": 0.413,
+      "peso": 0.132,
+      "etiqueta": "algo de voz",
+      "medido": "familia_159.py, voces.separar + voces._voz"
+    },
+    "183884287": {
+      "artist": "Rauschhaus, Peer Kusiv",
+      "title": "Mesopotamia (Extended Mix)",
+      "presencia": 0.067,
+      "peso": 0.012,
+      "etiqueta": "instrumental",
+      "medido": "familia_159.py, voces.separar + voces._voz"
+    },
+    "126903064": {
+      "artist": "This Guy Ben",
+      "title": "Pulente (Extended Mix)",
+      "presencia": 0.753,
+      "peso": 0.154,
+      "etiqueta": "cantado",
+      "medido": "familia_159.py, voces.separar + voces._voz"
+    },
+    "145310718": {
+      "artist": "Kamilo Sanclemente",
+      "title": "Tangiers (Original Mix)",
+      "presencia": 0.597,
+      "peso": 0.173,
+      "etiqueta": "algo de voz",
+      "medido": "familia_159.py, voces.separar + voces._voz"
+    },
+    "147555802": {
+      "artist": "Durante, Mayro",
+      "title": "Mantra (Extended Mix)",
+      "presencia": 0.198,
+      "peso": 0.038,
+      "etiqueta": "instrumental",
+      "medido": "familia_159.py, voces.separar + voces._voz"
+    },
+    "228175080": {
+      "artist": "Albuquerque",
+      "title": "Permission (Original Mix)",
+      "presencia": 0.953,
+      "peso": 0.342,
+      "etiqueta": "cantado",
+      "medido": "familia_159.py, voces.separar + voces._voz"
+    },
+    "104948479": {
+      "artist": "Ezequiel Arias",
+      "title": "Estimulo (Extended Mix)",
+      "presencia": 0.989,
+      "peso": 0.266,
+      "etiqueta": "cantado",
+      "medido": "familia_159.py, voces.separar + voces._voz"
+    },
+    "251497279": {
+      "artist": "Kostya Outta",
+      "title": "Through The Clouds (Original Mix)",
+      "presencia": 0.2,
+      "peso": 0.04,
+      "etiqueta": "instrumental",
+      "medido": "familia_159.py, voces.separar + voces._voz"
     }
   },
   "_aviso_pesos_viejos": "Los valores medidos el 2026-09-30 comparaban el stem de voz --del 45% del tema-- contra el archivo original cargado desde los primeros 5 segundos, o sea el estribillo contra la intro. Satori llego a dar 343.9% de peso, que es imposible. Desde el 2026-10-01 se compara contra la SUMA DE LOS CUATRO STEMS, que son del mismo fragmento. Los pesos viejos estan inflados; las etiquetas 'cantado' e 'instrumental' se sostuvieron en los cinco que se remidieron, pero los numeros no son comparables."

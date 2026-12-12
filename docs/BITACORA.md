@@ -9,6 +9,26 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-12-12 — Set 169: 168 con el tramo oscuro del 150, en Spotify
+
+**El DJ:** "hace un set que mezcle el 150 con el 168 inicio del 168 luego la parte mas oscura de 150 y cierrre 168,
+pero mezcla bien".
+
+**Cuál es la parte oscura del 150.** Ningún tema del 150 tenía una nota suya que dijera "oscuro", así que se midió: se
+separó la capa melódica (Demucs) de los temas de los dos sets que faltaban y se combinó altura de la melodía,
+presencia, sub, aire y color. El tramo corrido más oscuro de cinco temas es el #1 a #5 (Abundance a Midnight Current).
+Lo más luminoso es el medio, del #8 al #12. Es una medición, no un juicio suyo.
+
+**Cómo quedó.** 21 temas, 1h56: #1-#10 del 168 sin tocar el orden, los #1-#5 del 150 más Thrill y Aria, y los últimos
+4 del 168. Entra por Shine Tomorrow, el más oscuro del 168 con la misma medida, y sale por Aria a Permission, que están
+en la misma key. Solo hay dos pases que no venían de un set anterior ni del árbol: Shine Tomorrow a Abundance y
+Midnight Current a Thrill, los dos de 3 pasos de rueda.
+
+**Controles:** juez OK y 20 pases renderizados ok. Lista creada en Spotify y leída de vuelta, 21/21 en orden. El 150 y
+el 168 no se tocaron. No se escribió en Rekordbox ni en el pen: esperan su escucha.
+
+---
+
 ## 2026-12-12 (empezado el 11 a la noche) — 168 v5 en Spotify: la onda de Empathy
 
 **El DJ:** primero "si harias mas cambios hacelos, hay mucho que me gusta pero hace ajustes si la auditoria dio
