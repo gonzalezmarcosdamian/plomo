@@ -52,7 +52,7 @@ Lo que escuchaste y lo que no:
   (el groove saltaba 1.35).
 - En su lugar van I Wish, Distant Memories y Neuroleptic, elegidos por parecido
   a Empathy. Esos tres no los escuchaste todavía.
-- De Reborn (#11) en adelante no escuchaste nada.
+- De Reborn (#11) en adelante no sé cuánto escuchaste: sacaste dos de ahí.
 
 Esta hoja ya es la v5, pero en Rekordbox y en el pen sigue el 168 v3. Se pasan
 cuando termines de escuchar en Spotify.
