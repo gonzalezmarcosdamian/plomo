@@ -9,6 +9,30 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-12-12 — Muzpa habilitó: 80 temas bajados y auditados, 8 opciones más para el 168
+
+**Muzpa** pasó de 402 a 200 a las 15:35, con la cuenta que ya estaba en `.env`. La otra cuenta no hacía falta. Los 80
+quedaron en `postproduction/radar_2026-12-12/`, fuera de la biblioteca: 43 de los 45 elegidos y 37 que podían entrar en
+los dos lugares del 168.
+
+**Auditoría** (`data/radar_2026-12-12_auditoria.json`): todos a 320 kbps, sin errores al decodificar y con la duración
+que dice Muzpa. La key por croma acierta 47 de 60 contra Rekordbox; coincide con la de Muzpa en casi todos. Ocho vienen
+con key mayor ("D", "G", "F", "C") y el filtro del radar solo miraba menores: cinco sí son mayores y tres suenan en
+menor (Prowess, Morning Ritual, Sensation).
+
+**De las ocho opciones del radar que ya estaban en la lista, con el archivo en mano solo Northern Star empalma bien**
+(groove 0.96 y 0.93). Friendly Fire, Soul Seek, Febo, Altered Sky, Found Light, looking for you y Bernoulli pasan de
+1.5 con algún vecino. Quedan en la lista porque el que elige es él, pero cuestan en la mezcla.
+
+**Entran del 15 al 22**, sin mover la numeración: Ember, Banhof, Lost Souls y Legacy para el lugar de Habana;
+Concentrate, Malacarne, Billie y Thoughts para el de Debri. Groove de hasta 1.15 con los dos vecinos, grave parejo, key
+confirmada por audio (Billie da 8B, el relativo mayor de 8A) y juez OK. Billie y Thoughts están en Spotify en versión más corta. No hay render de los pases:
+hace falta la grilla de Rekordbox y los temas no están importados.
+
+**Un repetido:** Tell You Later (GMJ & Matter Remix) ya estaba en la biblioteca y en el 151. No hay que importarlo.
+
+---
+
 ## 2026-12-12 — 168 v6: no le gustó ninguno de los tres, y una lista de opciones
 
 **El DJ:** "no me gusto ninguno de los 3 que entraron al 168 , itera, revisa si estos nuevos que no tengo en carpetas

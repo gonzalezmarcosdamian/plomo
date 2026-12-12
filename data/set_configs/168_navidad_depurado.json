@@ -199,6 +199,30 @@
     "Budakid - Lovin' Sun (Hernan Cattaneo & Kevin Di Serna Remix)",
     "pumbum, Paul Ikky - Alignment (Extended Mix)",
     "PROFF, Volen Sentir - Violet (DOT [BR] & Evokings Remix)"
+   ],
+   "agregados_tras_auditar_15_a_22": {
+    "para_cambiar_habana_15_a_18": [
+     "Gorkiz - Ember (Original Mix)",
+     "Gai Barone - Banhof (Original Mix)",
+     "Ricky Ryan, Maze 28 - Lost Souls (Original Mix)",
+     "Infusion - Legacy (Nick Warren & Jamie Stevens Remix)"
+    ],
+    "para_cambiar_debri_19_a_22": [
+     "Rauschhaus, Cary Crank - Concentrate (Kostya Outta & Alisha Remix)",
+     "Gai Barone - Malacarne (Original Mix)",
+     "Roy Rosenfeld, Lost Miracle - Billie (Extended Mix)",
+     "Gorje Hewek - Thoughts (Extended)"
+    ],
+    "criterio": "groove <= 1.25 con los dos vecinos, key confirmada por audio, grave parejo y juez OK con el tema puesto"
+   },
+   "cuestan_en_la_mezcla": [
+    "2 Friendly Fire",
+    "3 Soul Seek",
+    "4 Febo",
+    "7 Altered Sky",
+    "8 Found Light",
+    "9 looking for you",
+    "10 Bernoulli"
    ]
   },
   "juez": "OK (20 temas; con The Dawn ademas de Debri quedaba fuera por una transicion de key)",

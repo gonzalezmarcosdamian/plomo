@@ -52,7 +52,7 @@ Lo que escuchaste y lo que no:
   gustaron y salieron.
 - En su lugar van Habana (#4) y Debri (#8). Ya los tenías descargados, pero en
   ninguna lista, y no me consta que los hayas escuchado. Si alguno no va, en
-  Spotify está `168 · Opciones`: del 1 al 6 para cambiar Habana, del 7 al 14
+  Spotify está `168 · Opciones`: 1 a 6 y 15 a 18 para cambiar Habana, 7 a 14 y 19 a 22
   para cambiar Debri.
 - De Reborn (#10) en adelante no sé cuánto escuchaste: sacaste dos de ahí.
 
