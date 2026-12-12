@@ -36,6 +36,10 @@ MUZPA_API = "https://srv.muzpa.com"
 DOWNLOADS = config.DOWNLOADS_FOLDER
 
 
+class CuentaSinPlan(Exception):
+    """Muzpa devolvio 402: la sesion anda (busca) pero la cuenta no tiene plan pago."""
+
+
 def _session_from_env() -> requests.Session | None:
     """Build a session using the MUZPA_SESSION cookie from .env."""
     sess_cookie = os.getenv("MUZPA_SESSION")
@@ -66,19 +70,26 @@ def _session_from_login() -> requests.Session | None:
     })
 
     try:
-        r = s.post("https://muzpa.com/api/account/login",
+        # /api/account/login ya no existe (404, medido 2026-12-12). La ruta
+        # actual sale del app.js de muzpa.com: POST /api/session.
+        r = s.post("https://muzpa.com/api/session",
                    json={"login": user, "password": pwd}, timeout=10)
     except requests.RequestException as e:
         print(f"  Login request error: {e}")
         return None
 
     if r.status_code != 200:
+        try:
+            motivo = (r.json() or {}).get("code", "")
+        except ValueError:
+            motivo = ""
+        print(f"  Login rechazado con MUZPA_USER/MUZPA_PASS (HTTP {r.status_code} {motivo})")
         return None
 
-    sess = s.cookies.get("SESS") or r.json().get("sess")
+    sess = s.cookies.get("SESS")
     if sess:
         s.headers["Cookie"] = f"SESS={sess}"
-        print(f"  Login OK, SESS={sess[:20]}...")
+        print("  Login OK")
     return s
 
 
@@ -194,6 +205,12 @@ def download_track(s: requests.Session, track_id: int, filename: str) -> tuple[P
     if r.status_code == 401 or r.status_code == 403:
         print(f"  Sesión expirada al descargar (HTTP {r.status_code}). Renovar MUZPA_SESSION.")
         return None
+
+    if r.status_code == 402:
+        raise CuentaSinPlan(
+            "La cuenta de esta sesión no tiene plan pago (HTTP 402). Busca, pero no baja. "
+            "Revisar que MUZPA_SESSION sea de la cuenta con la suscripción."
+        )
 
     if r.status_code != 200:
         print(f"  Error {r.status_code}: {r.text[:100]}")
@@ -321,6 +338,9 @@ def cmd_batch(path: str) -> None:
                 ok += 1
             else:
                 fallados.append(line)
+        except CuentaSinPlan as e:
+            print(f"\n{e}\nCorto acá: los demás iban a fallar igual.")
+            break
         except Exception as e:
             print(f"  ERROR en '{line}': {type(e).__name__}: {e}")
             fallados.append(line)
@@ -353,7 +373,10 @@ def main() -> None:
     else:
         artist = sys.argv[1]
         title = sys.argv[2] if len(sys.argv) > 2 else ""
-        process(artist, title)
+        try:
+            process(artist, title)
+        except CuentaSinPlan as e:
+            sys.exit(f"\n{e}")
 
 
 if __name__ == "__main__":

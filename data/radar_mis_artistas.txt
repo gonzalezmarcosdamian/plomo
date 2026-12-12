@@ -1,0 +1,381 @@
+# Los artistas del DJ, por peso: favoritos, sets 139-169, historial tocado y biblioteca (colaboraciones y remixers cuentan). 2026-12-12
+# Uso: python scripts/muzpa_new_releases.py --since AAAA-MM-DD --top-artists 0 --top-labels 0 --terms data/radar_mis_artistas.txt --include-charts
+Maze 28
+Cendryma
+Andre Moret
+Kamilo Sanclemente
+Ruben Karapetyan
+Jamie Stevens
+Gorkiz
+Sebastien Leger
+D-Nox
+Emi Galvan
+Guy J
+Hobin Rude
+Rockka
+Rauschhaus
+Simon Vuarambon
+Durante
+Tom Pavicich
+Hernan Cattaneo
+Ezequiel Arias
+Guy Mantzur
+Khen
+Nicolas Viana
+Kostya Outta
+Kasper Koman
+Roy Rosenfeld
+Dowden
+Ric Niels
+Gorje Hewek
+Artic White
+Julian Nates
+Agustin Pietrocola
+Melodiam (AR)
+Marsh
+Dilby
+Dmitry Molosh
+Lee Burridge
+Lost Desert
+Nicolas Rada
+Greta Meier
+Paul Thomas
+Cid Inc.
+GMJ
+Matter
+Gonzalo Cotroneo
+Nick Warren
+Mayro
+Tali Muss
+Marcelo Vasami
+Mike Rish
+Gai Barone
+Jody Wisternoff
+Taylan
+DJ Ruby
+Lost Miracle
+Redspace
+Mind Echoes
+Zankee Gulati
+Anonimat
+James Grant
+Mauro Aguirre
+Eli Nissan
+Michael A
+Golan Zocher
+Cary Crank
+Hraach
+Simos Tagias
+Tim Green
+This Guy Ben
+Ilias Katelanos
+Plecta
+Albuquerque
+Juan Pablo Torrez
+Rabiee Ahmad
+Bedouin
+Fur Coat
+Greg Ochman
+Hassan Tariq Khan
+M.O.S.
+Hermanez
+Analog Sense
+Molac
+Ignacio Berardi
+Cosmonaut
+Benja Molina
+Aman Anand
+Lane 8
+Liam Garcia
+Tinlicker
+Analog Jungs
+Ben Bohmer
+DAVI
+PROFF
+Fuenka
+Tobi Amuchastegui
+Wassu
+Massano
+John Cosani
+Shayan Pasha
+HAFT
+Simon Doty
+Soundexile
+Pierre Sebastiano
+Monolink
+Danny Howells
+FAERO
+Tonaco
+Adam Ten
+Mita Gami
+Sebastian Sellares
+COQUEIT
+Dabeat
+Digital Mess
+Shai T
+Lloyd Barwood
+Ale Russo
+Callecat
+Antrim
+Ewan Rill
+Jiminy Hop
+Henry Saiz
+Kyotto
+Dulus
+Max Cooper
+Peer Kusiv
+Rezident
+David Penn
+Adriatique
+Amber Long
+Armen Miran
+Jonas Saalbach
+Berdu
+Cristoph
+Weird Sounding Dude
+Kasey Taylor
+Boxer
+Chicola
+Hicky
+Kalo
+Parra for Cuva
+Quivver
+Jeremy Olander
+Chelakhov
+Simply City
+Choopie
+Mariano Mellino
+Hot Tuneik
+Ferry Corsten
+Rodriguez Jr.
+Beckers
+Colyn
+Tantum
+Kebin Van Reeken
+Alex O'Rion
+Chaim
+Supacooks
+RÜFÜS DU SOL
+Luis Damora
+Cioz
+Unusual Soul
+Mercurio
+Maezbi
+Matthew Sona
+K Loveski
+Solis [US]
+Hana
+Izhevski
+Christopher Erre
+Grance
+Soulmac
+Second Sine
+Wailey
+Jan Blomqvist
+Stereo Underground
+Sebastian Valencia (COL)
+Moshic
+djimboh
+Mazayr
+WhoMadeWho
+Ed Steele
+Makebo
+Juan Ibanez
+GRAZZE
+Sebastian Haas
+Astral Base
+Just Her
+Luciano Lozz
+Solomun
+CASSIMM
+Joris Voorn
+Budakid
+Kabi (AR)
+Dave Seaman
+Spencer Brown
+Bondarev
+Juan Deminicis
+Sasha
+Zalvador
+Jossem
+Martin Fredes
+Nils Hoffmann
+Anna Speedy
+Andy Moor
+Adam White
+Anthony Pappa
+Lonya
+Steve Parry
+Kiko Navarro
+Raw Main
+Zakem
+Ziger
+Rafael Cerato
+Julieta Kühnle
+Zuccasam
+Yotto
+Braxton
+Volen Sentir
+Nora En Pure
+ECHO DAFT
+Paul Ikky
+Sebastian Ledher
+Gruuve
+Kate Morgan
+Dj Meoz
+DIM KELLY
+Agents Of Time
+Mind Conspiracy
+Christian Smith
+Disfreq
+Nick Muir
+John Digweed
+Tiefstone
+Dosem
+Tamir Regev
+Cafe De Anatolia
+Navar
+Analog Trip
+Sultan + Shepard
+SHERRNX
+Gorge
+Marc Lenz
+Keinemusik
+Korolova
+Leandro Murua
+Abity
+Kevin Di Serna
+NOIYSE PROJECT
+Gaston Sosa
+Dave Walker
+Mind Against
+Mango
+Paul James Nolan
+Le Youth
+Ignacio Salgado
+Mindlancholic
+Alex Connors
+Joplyn
+James Cole
+Imran Khan
+Different Ray
+Noraj Cue
+John Woods
+Hafex
+MAXTAGE
+Adam Port
+David Guetta
+Ruback
+Worakls
+Tale Of Us
+Fabri Lopez
+Meriva
+MATTIC (BR)
+Das Pharaoh
+The Wash
+Luke Santos
+Max Wexem
+Cornucopia
+Ismail M
+Siobhan Wilson
+Takeshi Furukawa
+Malou
+CamelPhat
+DJ Zombi
+ALLKNIGHT
+Fernando Olaya
+MXV
+Oliver Schories
+Tirso Enriquez (AR)
+Fauxplay
+Fran Baigo
+ANUQRAM
+Rocio Portillo
+D-SHIFT
+Nick Stoynoff
+Hardy Heller
+Butch
+Dor Danino
+Ezequiel Perini
+Jordi Ruz
+Modd
+Double Touch
+Nordfold
+Wilma (AU)
+rekordbox
+Ojeni
+NETAAA
+Kolsch
+Vintage Culture
+Innellea
+BOg
+Brian Cid
+Luca Abayan
+Einmusik
+Forty Cats
+Maga
+Anyma
+Felix Raphael
+Sahar Z
+Hot Since 82
+Patrice Bäumel
+Casnik
+Juan Buitrago
+Serious Dancers
+Paul Deep AR
+Jou Nielsen
+Andrés Moris
+Dion Paola (AUS)
+Facundo Sval
+Franky Wah
+Futura City
+STEREO MUNK
+STAY GOLDEN
+Ramiro Drisdale
+TEELCO
+Ra Duh
+Audiense
+Rampa
+Armin van Buuren
+Carlo Whale
+Th;en
+Fideles
+Olivier Giacomotto
+Silver Panda
+Audio Junkies
+Helsloot
+Hyunji-A
+Alex Kennon
+Band
+Sudhaus
+Freedo Mosho
+Morttagua
+Togni
+8Kays
+Monkey Safari
+Amand
+Amonita
+Julia Church
+Da Luka
+Guy Gerber
+Ignacio Hernandez
+Iovino
+Melodiam
+Massane
+84 Avenue
+Ciro Riveiro
+Drunken Kong
+Blancah
+Jonathan Kaspar
+Fran Garay
+HAUMS
+Luciano Scheffer
+Praise (BR)
+Pornbugs
+Nick Varon
+Andy Woldman
+Yuvèe
+Gru V
+Sunchain
+Andrew Sant
+UnbrokenOne

@@ -9,6 +9,27 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-12-12 — Radar de sus artistas en Muzpa: 308 temas nuevos, y la cuenta no baja
+
+**El DJ:** "renove la suscripcion a muzpa asique tenes que hacer research de mis artistas a ver si hay nueva musica".
+
+**Radar.** 379 artistas, ordenados por favoritos, sets 139-169, historial tocado y biblioteca, contando
+colaboraciones y remixers (`data/radar_mis_artistas.txt`). Desde el 1/10: 565 lanzamientos, 152 ya estaban en la
+biblioteca, 308 quedan en estilo (Progressive, Melodic, Organic; 118-127 BPM; 5 minutos o más), 212 de ellos
+posteriores al último radar amplio (31/10). Los 45 elegidos están en `data/batch_radar_2026-12-12.txt`. La elección es
+por artista y sello: nadie los escuchó ni se midieron.
+
+**Lo que el radar viejo se perdía.** Los temas que Muzpa solo lista dentro de charts se tiraban siempre, y ahí estaba
+Prowess, de Gorkiz con Andre Moret. Además, un primer filtro mío por nombre de archivo descartaba remixes nuevos de
+temas que ya estaban (Distant Memories original y el de Roy Rosenfeld). Se sacó.
+
+**La descarga no anda: 402.** La cookie `MUZPA_SESSION` es de una cuenta sin plan pago, y `MUZPA_USER` es otra cuenta
+cuya contraseña guardada Muzpa rechaza (`wrong_password`). La ruta de login vieja daba 404; la actual es
+`POST muzpa.com/api/session` y quedó corregida en `muzpa_download.py`, que ahora además corta el batch ante un 402 en
+vez de fallar tema por tema. Falta que el DJ actualice la credencial de la cuenta que renovó.
+
+---
+
 ## 2026-12-12 — Set 169: 168 con el tramo oscuro del 150, en Spotify
 
 **El DJ:** "hace un set que mezcle el 150 con el 168 inicio del 168 luego la parte mas oscura de 150 y cierrre 168,
