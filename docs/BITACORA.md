@@ -9,6 +9,58 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-12-12 (empezado el 11 a la noche) — 168 v5 en Spotify: la onda de Empathy
+
+**El DJ:** primero "si harias mas cambios hacelos, hay mucho que me gusta pero hace ajustes si la auditoria dio
+asi" y "dejame una opcion mas energetica que crossing despues de melicocha pero me gusta el tema". Después, antes de
+que yo publicara nada: "Quiero que empathy sea la onda de estos cambios que te pedí re hacelos", "Krpmaky está
+muyyyyu lejos de lo que quiero no se que te pasó", "Saque los 3 imagínate / De Spotify", "Get Down lo saqué
+también".
+
+**Spotify manda:** la lista quedó en 20 temas. Sacó Crossing the Styx, Kromaky, Sonora Stone y Get Down, y dejó
+Levitate.
+
+**Por qué falló la v3.** La familia para elegir era el promedio de los otros 7 del #1 al #10 (densidad, sub y
+color). Empathy no estaba en `groove_index.json`: su receta existía, pero el índice no se había regenerado. La
+referencia que él quería no entraba en la cuenta. Medido contra Empathy, Kromaky queda en el puesto 1018 de 2860.
+
+**La medida nueva** (scratchpad s168v4/onda_empathy.py) es el parecido a Empathy con la receta de cada tema: balance
+sub/bajo/medio/aire, ancho, densidad media y rango dinámico, normalizados por la biblioteca. Control: los 7 que sacó
+o cambió quedan más lejos de Empathy que los 7 que dejó en 37 de 49 pares (0.76). Lo que distingue a Empathy son los
+medios altos (19.2) con aire (8.5), el bajo medio flaco y el groove ralo.
+
+**Entran:**
+- **#4 I Wish** (Emi Galvan): puesto 38. Brilla como Empathy y pega más que Molicocha (flujo 1.97 contra 1.38,
+  percusión 0.32 contra 0.14), que era lo que pedía para después de Molicocha.
+- **#8 Distant Memories** (Hernan Cattaneo & Chicola, remix de Guy Mantzur & Chicola): puesto 26. Es el más
+  parecido a Empathy de la biblioteca, con los mismos medios.
+- **#9 Neuroleptic** (Redspace, remix de Juan Pablo Torrez): puesto 265. Hace de puente a Shine Tomorrow, porque
+  Distant Memories → Shine daría un groove de 1.78.
+
+Get Down no se reemplaza: Shine Tomorrow → Reborn en 8A, groove 0.56.
+
+**"Levítate afuera"** y **"Saque un par más"** (el DJ, después): salen Levitate y Kohannya. Con Levitate no había
+reorden que sacara el salto de 5 (búsqueda exacta: 0 órdenes). Sin los dos queda su orden, salvo Pulente antes de
+Tangiers: Mesopotamia entra a Pulente (3 pasos, groove 0.71) y no a Tangiers (groove 1.35). Queda Now Is Just A
+Dream → Mesopotamia con groove 1.30, render ok.
+
+**Medido:** 21 temas, 1h56. Juez OK (quieta 0.30, un_paso 0.30, dos 0.20, tres_o_mas 0.20, escalera 2). Emi Galvan
+queda en 3 y Guy Mantzur en 2, dentro del tope de 4. Los 20 pases renderizados dieron ok (peor golpe, 5 ms en
+Neuroleptic → Shine Tomorrow), y también el puente nuevo Control → Reborn. Publicado en Spotify con el nombre
+"— 2h —".
+
+**La v4 no se publicó.** Llevaba Evolver en el #4, Crossing al #14 y sacaba Levitate. Quedó un dato de ella:
+suavizar la rueda de más también saca al set de la banda de los pros. Un orden con tres_o_mas 0.08 y otro con
+escalera 5 quedaron FUERA.
+
+**Árbol:** la receta ya está en v5: "2B · 168 · I Wish", "3B · 168 · Reborn" y "4B · 168 · Pulente". A·B·A y B·B·A
+salen de 4B después de Tangiers, y A·A·B y B·A·B entran a 4B por Pulente. El puente
+Control → Get Down pasa a Control → Reborn, y "A temprano a B" entra a 3B desde el principio. El dry run da los 11
+caminos ok. **Rekordbox y el pen siguen con la v3** hasta que termine de escuchar. Al escribir hay que borrar la
+lista de puente vieja `Control > Get Down`.
+
+---
+
 ## 2026-12-11 (tarde, 2) — 168 v3 auditado, en Rekordbox y en el pen
 
 **El DJ:** "auditalo" / "continua".

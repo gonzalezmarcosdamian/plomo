@@ -122,5 +122,45 @@
   "medido": "juez OK; 5 pases nuevos renderizados ok (golpe <=4 ms, volumen <=0.8 dB)",
   "escucha": "el DJ escucho hasta Shine Tomorrow (#10); lo que no nombro no esta aprobado ni rechazado",
   "pendiente": "el resto del 168 a su oido (los 3 nuevos y del #11 al #24 no los escucho nadie). Hecho el 2026-12-11: auditoria, revisor APROBADO, Rekordbox (168 y rama 2B) y pen. Para escuchar: Levitate -> Mesopotamia (5 pasos de key) y Mesopotamia -> Tangiers (groove 1.35); render ok en los dos"
+ },
+ "v4_no_publicada": {
+  "fecha": "2026-12-11",
+  "textual": [
+   "si harias mas cambios hacelos, hay mucho que me gusta pero hace ajustes si la auditoria dio asi",
+   "dejame una opcion mas energetica que crossing despues de melicocha pero me gusta el tema"
+  ],
+  "resumen": "Evolver en el #4, Crossing al #14 y sin Levitate, con el tramo #11-#20 reordenado. No llego a Spotify: antes de subirla el DJ saco de Spotify Crossing, Kromaky, Sonora Stone y Get Down, y pidio la onda de Empathy",
+  "aprendido": "suavizar la rueda de mas tambien saca al set de la banda de los pros: un orden con tres_o_mas 0.08 y otro con escalera 5 quedaron FUERA"
+ },
+ "v5": {
+  "fecha": "2026-12-11",
+  "textual": [
+   "Quiero que empathy sea la onda de estos cambios que te pedí re hacelos",
+   "Krpmaky está muyyyyu lejos de lo que quiero no se que te pasó",
+   "Saque los 3 imagínate / De Spotify",
+   "Get Down lo saqué también",
+   "Levítate afuera",
+   "Saque un par más"
+  ],
+  "spotify_del_dj": "18 temas: saco Crossing the Styx, Kromaky, Sonora Stone, Get Down, Levitate y Kohannya",
+  "por_que_fallo_la_v3": "la familia de la v3 era el promedio de los otros 7 del #1 al #10 (densidad, sub, color). Empathy no estaba en groove_index (su receta existia pero el indice no se habia regenerado), asi que la referencia que el queria no entraba en la cuenta. Contra Empathy, Kromaky queda en el puesto 1018 de 2860",
+  "medida": "parecido a Empathy con la receta (data/recetas/lib): balance sub/bajo/medio/aire, ancho bajo/medio/aire, densidad media y rango dinamico, normalizados por la biblioteca. Control: los 7 que saco o cambio quedan mas lejos de Empathy que los 7 que dejo en 37 de 49 pares (0.76). Lo que distingue a Empathy: medios altos (19.2) con aire (8.5), bajo medio flaco (25.5) y groove ralo (densidad 12.1)",
+  "cambios": [
+   "#4 I Wish (Emi Galvan, Sudbeat, 5A 123): puesto 38 de 2860 en parecido a Empathy; brilla como Empathy (agudos 8.2 contra 7.7) y pega mas que Molicocha (flujo 1.97 contra 1.38, percusion 0.32 contra 0.14), que es lo que pidio para despues de Molicocha. Molicocha 8A -> 5A (3 pasos, groove 0.74) -> Looking For You 5A (groove 0.66)",
+   "#8 Distant Memories (Hernan Cattaneo & Chicola, Guy Mantzur & Chicola Remix, Watergate, 7A 123): puesto 26, el mas parecido a Empathy de toda la biblioteca, mismos medios (19.9). Empathy 9A -> 7A, groove 0.85",
+   "#9 Neuroleptic (Redspace, Juan Pablo Torrez Remix, Constellation, 7A 123): puesto 265, puente a Shine Tomorrow (groove 0.67 y 1.10; Distant Memories -> Shine daria 1.78)",
+   "Get Down no se reemplaza: Shine Tomorrow -> Reborn en 8A, groove 0.56",
+   "'Levitate afuera' y 'Saque un par mas' (el DJ): salen Levitate y Kohannya. Del #11 en adelante queda su orden salvo Pulente antes de Tangiers: Mesopotamia -> Pulente (3 pasos, groove 0.71) en vez de Mesopotamia -> Tangiers (groove 1.35). Sin Kohannya desaparece el salto de 4 pasos a Mantra. Queda Now Is Just A Dream -> Mesopotamia (groove 1.30, render ok)"
+  ],
+  "avisos": [
+   "Emi Galvan 3 (I Wish #4, Empathy #7, Reborn #11) y Guy Mantzur 2 (remix de Distant Memories #8, Shine Tomorrow #10): dentro del tope de 4",
+   "Kamilo Sanclemente baja a 3"
+  ],
+  "temas": 21,
+  "duracion_estimada": "1h56 (x0.78)",
+  "juez": "OK (quieta 0.30, un_paso 0.30, dos 0.20, tres_o_mas 0.20, escalera 2)",
+  "alternativas": "#4: Neuroleptic (mas empuje que Molicocha, menos parecido a Empathy). #9: Alignment (pumbum, Paul Ikky)",
+  "pendiente": "escucha del DJ en Spotify",
+  "renders": "20/20 ok; peor golpe 5 ms (Neuroleptic -> Shine Tomorrow)"
  }
 }

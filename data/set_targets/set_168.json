@@ -1,13 +1,13 @@
 {
- "name": "168. After Bibi · Lo curado del 166 y 167 — 2h10 — Navidad",
- "duration_h": 2.2,
+ "name": "168. After Bibi · Lo curado del 166 y 167 — 2h — Navidad",
+ "duration_h": 2.0,
  "bpm_range": [
   100,
   140
  ],
  "max_per_artist": 4,
  "keep_order": true,
- "_nota": "v3 (2026-12-11): 'siento que hay que cambiar segun mi oido smooth amethyst y giza , voy escuchando hasta shine tomorrow'. Salen Smooth (#4), Amethyst (#8) y Giza (#9), cambio y no veto; entran Crossing the Styx (Jeff Ozmits), Kromaky (Gai Barone) y Sonora Stone (Artic White). Los tres que salen estaban en saltos de key de 3 pasos (8A->5A, 8A->5A->8A); ahora 8A-6A-5A y 9A-9A-8A-8A. Juez OK, 5 pases nuevos ok. Antes: v2 (2026-12-09): 'del 165 me gustan los 3 primeros temas, el 168 quiero cambiar algunos temas, neurotrasmis y el de blancah tambien'. Abre con Astronauts Nightmares, Simulator Reset y Molicocha (los 3 primeros del 165, en su orden); salen Neurotransmitter y Travessia; antes el DJ habia curado en Spotify 5 (Spectron, Perfect Dream, Fever, Bluish, Skywalkers). 24 temas, 2:12:24 con su tecnica, 23/23 ok, juez OK. Antes se llamaba '168. After Bibi · Lo depurado del 166 y 167 + Your Love — 2h30 — Navidad'. Criterio en data/set_configs/168_navidad_depurado.json",
+ "_nota": "v5 (2026-12-11): 'Quiero que empathy sea la onda de estos cambios que te pedi re hacelos' / 'Krpmaky esta muyyyyu lejos de lo que quiero no se que te paso' / 'Saque los 3 imagínate / De Spotify' / 'Get Down lo saque tambien'. Saco de Spotify Crossing the Styx, Kromaky, Sonora Stone y Get Down. Entran, por parecido medido a Empathy (balance, ancho, densidad y rango de la receta): #4 I Wish (Emi Galvan; mas pegada que Molicocha, como pidio antes), #8 Distant Memories (Hernan Cattaneo & Chicola, Guy Mantzur & Chicola Remix; el mas parecido a Empathy de la biblioteca) y #9 Neuroleptic (Redspace, Juan Pablo Torrez Remix). Get Down no se reemplaza: Shine Tomorrow y Reborn empalman en 8A. 'Levitate afuera' (el DJ, mismo dia): sale Levitate, y Pulente pasa antes de Tangiers para que Mesopotamia no entre a Tangiers (groove 1.35); el resto del #11 en adelante, el orden de Spotify. 'Saque un par mas' (el DJ): en Spotify faltaban Levitate y Kohannya, sale tambien Kohannya. 21 temas, 1h56, juez OK; se llamaba '... — 2h10 — Navidad'. La v4 (Evolver, Crossing al #14, sin Levitate) no llego a publicarse. Antes: v3 (2026-12-11): 'siento que hay que cambiar segun mi oido smooth amethyst y giza , voy escuchando hasta shine tomorrow'. Salen Smooth (#4), Amethyst (#8) y Giza (#9), cambio y no veto; entran Crossing the Styx (Jeff Ozmits), Kromaky (Gai Barone) y Sonora Stone (Artic White). Los tres que salen estaban en saltos de key de 3 pasos (8A->5A, 8A->5A->8A); ahora 8A-6A-5A y 9A-9A-8A-8A. Juez OK, 5 pases nuevos ok. Antes: v2 (2026-12-09): 'del 165 me gustan los 3 primeros temas, el 168 quiero cambiar algunos temas, neurotrasmis y el de blancah tambien'. Abre con Astronauts Nightmares, Simulator Reset y Molicocha (los 3 primeros del 165, en su orden); salen Neurotransmitter y Travessia; antes el DJ habia curado en Spotify 5 (Spectron, Perfect Dream, Fever, Bluish, Skywalkers). 24 temas, 2:12:24 con su tecnica, 23/23 ok, juez OK. Antes se llamaba '168. After Bibi · Lo depurado del 166 y 167 + Your Love — 2h30 — Navidad'. Criterio en data/set_configs/168_navidad_depurado.json",
  "tracks": [
   {
    "artist": "Kamilo Sanclemente",
@@ -25,9 +25,9 @@
    "content_id": "263165508"
   },
   {
-   "artist": "Jeff Ozmits, Miguel Ante",
-   "title": "Crossing the Styx (Extended Mix)",
-   "content_id": "142960147"
+   "artist": "Emi Galvan",
+   "title": "I Wish (Original Mix)",
+   "content_id": "51206498"
   },
   {
    "artist": "Kamilo Sanclemente, Mauro Aguirre",
@@ -45,24 +45,19 @@
    "content_id": "142248341"
   },
   {
-   "artist": "Gai Barone",
-   "title": "Kromaky (Original Mix)",
-   "content_id": "75860698"
+   "artist": "Hernan Cattaneo, Chicola, Guy Mantzur, Hicky & Kalo",
+   "title": "Distant Memories (Guy Mantzur & Chicola Remix)",
+   "content_id": "122576994"
   },
   {
-   "artist": "Artic White",
-   "title": "Sonora Stone (Extended Mix)",
-   "content_id": "174550525"
+   "artist": "Redspace",
+   "title": "Neuroleptic (Juan Pablo Torrez Remix)",
+   "content_id": "126449550"
   },
   {
    "artist": "Guy Mantzur, Khen",
    "title": "Shine Tomorrow (Original Mix)",
    "content_id": "48194102"
-  },
-  {
-   "artist": "Kamilo Sanclemente",
-   "title": "Get Down (Original Mix) ",
-   "content_id": "174069173"
   },
   {
    "artist": "Emi Galvan",
@@ -80,19 +75,9 @@
    "content_id": "261537111"
   },
   {
-   "artist": "Fran Baigo",
-   "title": "Levitate (Original Mix)",
-   "content_id": "221831821"
-  },
-  {
    "artist": "Rauschhaus, Peer Kusiv",
    "title": "Mesopotamia (Extended Mix)",
    "content_id": "183884287"
-  },
-  {
-   "artist": "Kamilo Sanclemente",
-   "title": "Tangiers (Original Mix)",
-   "content_id": "145310718"
   },
   {
    "artist": "This Guy Ben",
@@ -100,9 +85,9 @@
    "content_id": "126903064"
   },
   {
-   "artist": "Sashy, Solvān",
-   "title": "Kohannya (Taylan Remix)",
-   "content_id": "236258526"
+   "artist": "Kamilo Sanclemente",
+   "title": "Tangiers (Original Mix)",
+   "content_id": "145310718"
   },
   {
    "artist": "Durante, Mayro",

@@ -6,7 +6,7 @@
   "necesito darle un poco de cambios a como armamos los sets, necesito armarlo como un arbol y tener un poco de flexibilidad para tocar depende que vaya pasando , como lo imaginas al 168 asi ?",
   "armala asi para sync"
  ],
- "origen": "las dos mitades son el 165 y el 168 v3 tal como estan en Spotify; comparten tronco y Your Love",
+ "origen": "las dos mitades son el 165 y el 168 v5 tal como estan en Spotify; comparten tronco y Your Love",
  "fuentes": [
   165,
   168
@@ -78,13 +78,13 @@
   },
   {
    "clave": "2B",
-   "lista": "2B · 168 · Crossing the Styx",
-   "rol": "168 #4-#10 (v3, 2026-12-11: entran Crossing the Styx, Kromaky y Sonora Stone)",
+   "lista": "2B · 168 · I Wish",
+   "rol": "168 #4-#10 (v5, 2026-12-11: con la onda de Empathy entran I Wish, Distant Memories y Neuroleptic)",
    "tracks": [
     {
-     "content_id": "142960147",
-     "artist": "Jeff Ozmits, Miguel Ante",
-     "title": "Crossing the Styx (Extended Mix)"
+     "content_id": "51206498",
+     "artist": "Emi Galvan",
+     "title": "I Wish (Original Mix)"
     },
     {
      "content_id": "89039390",
@@ -102,14 +102,14 @@
      "title": "Empathy (Extended Mix)"
     },
     {
-     "content_id": "75860698",
-     "artist": "Gai Barone",
-     "title": "Kromaky (Original Mix)"
+     "content_id": "122576994",
+     "artist": "Hernan Cattaneo, Chicola, Guy Mantzur, Hicky & Kalo",
+     "title": "Distant Memories (Guy Mantzur & Chicola Remix)"
     },
     {
-     "content_id": "174550525",
-     "artist": "Artic White",
-     "title": "Sonora Stone (Extended Mix)"
+     "content_id": "126449550",
+     "artist": "Redspace",
+     "title": "Neuroleptic (Juan Pablo Torrez Remix)"
     },
     {
      "content_id": "48194102",
@@ -157,14 +157,9 @@
   },
   {
    "clave": "3B",
-   "lista": "3B · 168 · Get Down",
-   "rol": "168 #11-#16",
+   "lista": "3B · 168 · Reborn",
+   "rol": "168 #11-#14 (v5: salieron Get Down y Levitate, los saco el DJ)",
    "tracks": [
-    {
-     "content_id": "174069173",
-     "artist": "Kamilo Sanclemente",
-     "title": "Get Down (Original Mix) "
-    },
     {
      "content_id": "211760669",
      "artist": "Emi Galvan",
@@ -179,11 +174,6 @@
      "content_id": "261537111",
      "artist": "Andre Moret",
      "title": "Now Is Just A Dream (Extended Mix)"
-    },
-    {
-     "content_id": "221831821",
-     "artist": "Fran Baigo",
-     "title": "Levitate (Original Mix)"
     },
     {
      "content_id": "183884287",
@@ -216,23 +206,18 @@
   },
   {
    "clave": "4B",
-   "lista": "4B · 168 · Tangiers",
-   "rol": "168 #17-#22: llega a 126 con Permission y cierra con Estimulo",
+   "lista": "4B · 168 · Pulente",
+   "rol": "168 #15-#19: Pulente, Tangiers y Mantra; llega a 126 con Permission y cierra con Estimulo (v5: salio Kohannya, lo saco el DJ)",
    "tracks": [
-    {
-     "content_id": "145310718",
-     "artist": "Kamilo Sanclemente",
-     "title": "Tangiers (Original Mix)"
-    },
     {
      "content_id": "126903064",
      "artist": "This Guy Ben",
      "title": "Pulente (Extended Mix)"
     },
     {
-     "content_id": "236258526",
-     "artist": "Sashy, Solvān",
-     "title": "Kohannya (Taylan Remix)"
+     "content_id": "145310718",
+     "artist": "Kamilo Sanclemente",
+     "title": "Tangiers (Original Mix)"
     },
     {
      "content_id": "147555802",
@@ -284,9 +269,9 @@
    "sale": "8218025",
    "sale_titulo": "Control",
    "hacia": "3B",
-   "entra": "174069173",
-   "entra_titulo": "Get Down",
-   "para": "del 165 al 168"
+   "entra": "211760669",
+   "entra_titulo": "Reborn",
+   "para": "del 165 al 168 (Get Down salio del 168)"
   },
   {
    "desde": "2B",
@@ -379,7 +364,7 @@
    ],
    [
     "4B",
-    1
+    0
    ],
    [
     "5"
@@ -398,7 +383,7 @@
    [
     "4B",
     0,
-    1
+    2
    ],
    [
     "4A"
@@ -460,7 +445,7 @@
    ],
    [
     "4B",
-    1
+    0
    ],
    [
     "5"
@@ -479,7 +464,7 @@
    [
     "4B",
     0,
-    1
+    2
    ],
    [
     "4A"
@@ -503,7 +488,7 @@
    ],
    [
     "4B",
-    4
+    3
    ],
    [
     "5"
@@ -523,7 +508,7 @@
    ],
    [
     "4B",
-    4
+    3
    ],
    [
     "5"
@@ -540,7 +525,7 @@
    ],
    [
     "3B",
-    1
+    0
    ],
    [
     "4B"

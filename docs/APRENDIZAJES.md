@@ -8,6 +8,26 @@ peor que ninguno, porque se aplica con confianza.
 
 ---
 
+## Si el DJ nombra una referencia, se mide contra ella sola, y antes se verifica que este medida
+
+**Que paso.** En el 168 (2026-12-11) los reemplazos se eligieron por parecido al promedio de los otros temas del
+tramo. El tema que el DJ tenia en la cabeza, Empathy, no entraba en ese promedio porque no estaba en el indice:
+su receta existia, pero `groove_index.json` no se habia regenerado. Salio Kromaky, que contra Empathy queda en el
+puesto 1018 de 2860. Su respuesta fue "muy lejos de lo que quiero, no se que te paso", y saco los tres reemplazos
+de Spotify.
+
+**Por que.** El promedio de siete temas distintos cae en un sonido generico que no se parece a ninguno. Y un tema
+sin medir no falla: el filtro lo saltea sin avisar, asi que el resultado parece completo.
+
+**Como se aplica.**
+- Cuando el DJ dice "la onda de X", X es la referencia unica. El parecido se mide contra X, no contra la familia.
+- Antes de buscar, confirmar que la referencia y los vecinos tienen medida. Si a alguno le falta, medirlo de la
+  receta o regenerar el indice. Que un tema tenga receta no quiere decir que este en el indice.
+- Validar la medida con lo que el ya decidio: lo que saco tiene que quedar mas lejos de la referencia que lo que
+  dejo. En el 168, 37 de 49 pares (0.76).
+
+---
+
 ## Liberar espacio: se borra lo que se rehace solo; lo unico se copia y se verifica antes
 
 **Que paso.** El 2026-12-01 C: tenia 2 GB libres y el DJ pidio "libera espacio coherentemente". 31 GB eran caches y
