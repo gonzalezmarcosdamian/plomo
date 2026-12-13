@@ -103,7 +103,7 @@
      "title": "Empathy (Extended Mix)"
     },
     {
-     "content_id": "muzpa:8967306",
+     "content_id": "100561540",
      "artist": "HAFT",
      "title": "Kaleidoscope (Original Mix)"
     }
@@ -152,12 +152,12 @@
    "rol": "168 #9-#13 (v7): Nanda es el nudo, se entra desde Control, A Better Place o Kaleidoscope y se sale a Olimpo; despues el momento Eureka + Don't Leave Me",
    "tracks": [
     {
-     "content_id": "muzpa:8135026",
+     "content_id": "85629404",
      "artist": "M.O.S.",
      "title": "Nanda (Roger Martinez Remix)"
     },
     {
-     "content_id": "muzpa:6928466",
+     "content_id": "182522472",
      "artist": "Maze 28",
      "title": "Eureka (Original Mix)"
     },
@@ -256,7 +256,7 @@
    "sale": "210398572",
    "sale_titulo": "A Better Place",
    "hacia": "3B",
-   "entra": "muzpa:8135026",
+   "entra": "85629404",
    "entra_titulo": "Nanda",
    "para": "del 165 al 168 (salida temprana)"
   },
@@ -265,13 +265,13 @@
    "sale": "8218025",
    "sale_titulo": "Control",
    "hacia": "3B",
-   "entra": "muzpa:8135026",
+   "entra": "85629404",
    "entra_titulo": "Nanda",
    "para": "del 165 al 168"
   },
   {
    "desde": "3B",
-   "sale": "muzpa:8135026",
+   "sale": "85629404",
    "sale_titulo": "Nanda",
    "hacia": "3A",
    "entra": "34012266",
@@ -546,5 +546,5 @@
    ]
   ]
  },
- "pendiente": "Kaleidoscope, Nanda y Eureka no estan en Rekordbox (content_id 'muzpa:ID'): build_arbol.py corta hasta que se importen. En Rekordbox y en el pen sigue el arbol del 168 v3"
+ "pendiente": "En Rekordbox desde el 2026-12-13 con el 168 v7. El pen tiene el arbol del 168 v3 hasta el proximo sync; ahi hay que borrar las listas viejas, el sync no las saca"
 }

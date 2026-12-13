@@ -136,6 +136,39 @@ def carpeta(con, nombre: str, padre_id: str, db, seq: int = 0) -> str:
     return fid
 
 
+def asignar_puentes(existentes: dict[str, str], nombres: list[str]) -> tuple[dict, list[str]]:
+    """Que lista de la carpeta usa cada puente de la receta: (nombre -> ID o None, nombres que sobran).
+
+    Un puente que cambia reusa la lista del que salio, primero la que arranca con el mismo tema.
+    Sin esto quedaban al lado los pases viejos, con temas que el DJ ya habia sacado (2026-12-13).
+    """
+    destino = {n: next((i for i, v in existentes.items() if v == n), None) for n in nombres}
+    libres = {i: v for i, v in existentes.items() if i not in destino.values()}
+    for mismo_tema in (True, False):
+        for n in nombres:
+            if destino[n] is None:
+                i = next((i for i, v in libres.items()
+                          if not mismo_tema or v.split(" > ")[0] == n.split(" > ")[0]), None)
+                if i is not None:
+                    destino = {**destino, n: i}
+                    libres = {k: v for k, v in libres.items() if k != i}
+    return destino, list(libres.values())
+
+
+def preparar_puentes(con, carpeta_id: str, nombres: list[str]) -> None:
+    """Les pone a las listas viejas el nombre del puente nuevo, para que `lista` las encuentre."""
+    existentes = dict(con.execute(
+        "SELECT ID, Name FROM djmdPlaylist WHERE ParentID=? AND Attribute=0 AND rb_local_deleted=0 ORDER BY Seq",
+        (carpeta_id,)).fetchall())
+    destino, sobran = asignar_puentes(existentes, nombres)
+    for nombre, pl in destino.items():
+        if pl is not None and existentes[pl] != nombre:
+            con.execute("UPDATE djmdPlaylist SET Name=? WHERE ID=?", (nombre, pl))
+            print(f"  puente: {existentes[pl]!r} pasa a ser {nombre!r}")
+    for v in sobran:
+        print(f"  OJO, sobra un puente que no esta en la receta: {v!r}")
+
+
 def lista(con, db, carpeta_id: str, base: str, nombre: str, ids: list[str], seq: int) -> None:
     """Crea o rearma una lista. Se busca por `base` para que un cambio de minutos no cree otra.
 
@@ -174,6 +207,7 @@ def escribir(arbol: dict, con) -> None:
             ids = [t["content_id"] for t in r["tracks"]]
             lista(con, db, fid, r["clave"], f"{r['lista']} · {minutos(con, ids)}'", ids, seq)
         pid = carpeta(con, arbol["carpeta_puentes"], fid, db, seq=len(ramas) + 1)
+        preparar_puentes(con, pid, [f"{p['sale_titulo']} > {p['entra_titulo']}" for p in arbol["puentes"]])
         for seq, p in enumerate(arbol["puentes"], 1):
             nombre = f"{p['sale_titulo']} > {p['entra_titulo']}"
             lista(con, db, pid, nombre, nombre, [p["sale"], p["entra"]], seq)

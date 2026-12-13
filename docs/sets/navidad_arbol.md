@@ -1,7 +1,7 @@
 # Navidad · Árbol
 
-> **Al 13/12:** esta hoja es la del 168 v7. En Rekordbox y en el pen sigue el árbol viejo, con el 168 v3: Kaleidoscope,
-> Nanda y Eureka todavía no están importados y el script no escribe hasta que estén.
+> **Al 13/12:** esta hoja es la del 168 v7, la que está en Rekordbox. El pen tiene el árbol viejo, con el 168 v3, hasta
+> el próximo sync.
 
 En Rekordbox: `0 Fechas / Navidad · Árbol`. La receta está en `data/arboles/navidad.json`
 y se rearma con `python scripts/build_arbol.py navidad --escribir`.
@@ -90,8 +90,8 @@ Lo que escuchaste y lo que no:
 `6 · Puentes` es una carpeta con una lista por puente, que se llama como el
 pase: `Control > Nanda`, `A Better Place > Nanda`, `Nanda > Olimpo`, `Aria > Permission`,
 `Tangiers > Jumbo`, `Jumbo > Pulente`. Los tres de Nanda se renderizaron el 2026-12-13 y
-los otros tres el 2026-12-11; dieron ok los seis. El que más salta de key es Control > Nanda
-(6A a 9B, cuatro pasos); el más cómodo, A Better Place > Nanda.
+los otros tres el 2026-12-11; dieron ok los seis. Con la key de Rekordbox el más cómodo es
+Control > Nanda (los dos 6A) y el que más salta, A Better Place > Nanda (tres pasos).
 
 ## Qué no se cruza
 

@@ -9,6 +9,30 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-12-13 (noche) — 168 v7, 169 v3 y árbol en Rekordbox, listos para el sync
+
+**El DJ:** "esta para hacer sync el pen ?" y, a la propuesta de importar y pasar las tres piezas, "hace todo si".
+
+**Import.** Kaleidoscope, Nanda y Eureka con `importar.py`: 3299 temas, cues y energía puestos, archivos en
+`Nuevos/2026-12`. Rekordbox analizó Kaleidoscope y Nanda en **6A**, no en 9B como Muzpa; Eureka, 7A. En el audio los dos
+están sobre Sol y la tercera casi no suena (mayor .25-.28, menor .22-.23), de ahí la diferencia. Con la key de Rekordbox el
+juez da OK en los dos sets. Lo que empeora es un pase del 169: Nanda (6A) > Abundance (11A) queda a cinco pasos.
+
+**Rekordbox.** 168 (20 temas) y árbol en `0 Fechas`, 169 (20) en `Sets Armados`, iguales a Spotify. El revisor frenó los
+nombres: decían 2h y duran 1h50. Corregidos en la receta, Spotify y Rekordbox.
+
+**`build_arbol.py` dejaba puentes viejos.** Creaba los nuevos y no tocaba los que ya no están en la receta: iban a quedar
+`> Reborn`, `> Get Down` y `Shine Tomorrow >`, con temas que el DJ sacó. Ahora un puente que cambia reusa la lista del que
+salió, y avisa si sobra alguna. Con tests.
+
+**El pen tenía una tanda nueva:** 5 temas tocados después del sync del 11/12, el arranque del 168 v3 sin Crossing The Styx
+y con Love Made Me Do It antes que Looking For You. En `data/tandas_pen/pen_2026-12-13.json`. La base del pen, copiada antes
+de abrir Rekordbox en `outputs/pen_2026-12-13_antes_sync`.
+
+**Queda:** el sync lo hace el DJ. Las listas nuevas entran solas y las viejas no se van: en el pen hay que borrar el 168 de
+2h10, tres ramas (2B Crossing the Styx, 3B Get Down, 4B Tangiers) y tres puentes (los de Reborn, Get Down y Shine Tomorrow).
+Nadie confirmó la escucha.
+
 ## 2026-12-13 — Lo curado pasa a las combinaciones, y los cambios van de a pares
 
 **El DJ:** "no editalo que si lo curo en uno tiene que ser curado en sus convinaciones"; "y pensa en generar momentos de un par de temas, no en temas solamente".

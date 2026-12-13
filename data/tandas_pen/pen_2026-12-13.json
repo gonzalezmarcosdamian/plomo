@@ -1,0 +1,46 @@
+{
+ "fuente": "pen D:/PIONEER/rekordbox/export.pdb (tablas 11-12, historial del CDJ), leido el 2026-12-13 antes de sincronizar",
+ "contexto": "tanda posterior al sync del 2026-12-11 15:25 (168 v3); la fecha exacta no se sabe, el CDJ graba con su reloj (31/12/2020, 21:00 a 21:24). Es el arranque del 168 v3 sin Crossing The Styx (#4) y con Love Made Me Do It (#6) antes que Looking For You (#5). Es lo que sono, no una opinion suya.",
+ "historias": [
+  {
+   "nombre_en_pen": "HISTORY 001",
+   "temas": [
+    {
+     "pos": 1,
+     "title": "Astronauts Nightmares (DJ Ruby Extended Remix)",
+     "content_id": "117129270",
+     "artist": "Kamilo Sanclemente",
+     "ambiguo": null
+    },
+    {
+     "pos": 2,
+     "title": "Simulator Reset (Original Mix)",
+     "content_id": "206315618",
+     "artist": "Julian Nates",
+     "ambiguo": null
+    },
+    {
+     "pos": 3,
+     "title": "Molicocha (Extended Mix)",
+     "content_id": "263165508",
+     "artist": "Melodiam (AR)",
+     "ambiguo": null
+    },
+    {
+     "pos": 4,
+     "title": "Love Made Me Do It (Guy J Remix)",
+     "content_id": "138530727",
+     "artist": "Moshic",
+     "ambiguo": null
+    },
+    {
+     "pos": 5,
+     "title": "Looking For You (Extended Mix)",
+     "content_id": "89039390",
+     "artist": "Kamilo Sanclemente, Mauro Aguirre",
+     "ambiguo": null
+    }
+   ]
+  }
+ ]
+}

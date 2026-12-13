@@ -3826,10 +3826,10 @@ Linea Zero y Kashmir. OK de la referencia (pros y sus tandas) y sin rachas de ba
 | 11 | M.O.S. | Skywalkers (Extended Mix) | 126 | 5.6 |
 
 
-## Set 168. 168. After Bibi · Lo curado del 166 y 167 — 2h10 — Navidad
-**Armado:** 2026-12-11  
-**Duracion:** 2.2h  
-**Tracks:** 24  
+## Set 168. 168. After Bibi · Lo curado del 166 y 167 — 1h50 — Navidad
+**Armado:** 2026-12-13  
+**Duracion:** 1.8h  
+**Tracks:** 20  
 **BPM range:** 100-140  
 
 | # | Artist | Title | BPM | E |
@@ -3837,25 +3837,51 @@ Linea Zero y Kashmir. OK de la referencia (pros y sus tandas) y sin rachas de ba
 | 1 | Kamilo Sanclemente | Astronauts Nightmares (DJ Ruby Extended Remix) | 123 | 7.4 |
 | 2 | Julian Nates | Simulator Reset (Original Mix) | 123 | 5.3 |
 | 3 | Melodiam (AR) | Molicocha (Extended Mix) | 123 | 6.1 |
-| 4 | Jeff Ozmits, Miguel Ante | Crossing the Styx (Extended Mix) | 123 | 6.9 |
+| 4 | John Cosani | Habana (Original Mix) | 122 | 6.3 |
 | 5 | Kamilo Sanclemente, Mauro Aguirre | Looking For You (Extended Mix) | 123 | 6.9 |
 | 6 | Moshic | Love Made Me Do It (Guy J Remix) | 124 | 5.7 |
 | 7 | Emi Galvan | Empathy (Extended Mix) | 123 | 6.0 |
-| 8 | Gai Barone | Kromaky (Original Mix) | 123 | 6.3 |
-| 9 | Artic White | Sonora Stone (Extended Mix) | 123 | 6.8 |
-| 10 | Guy Mantzur, Khen | Shine Tomorrow (Original Mix) | 123 | 4.5 |
-| 11 | Kamilo Sanclemente | Get Down (Original Mix)  | 123 | 4.9 |
-| 12 | Emi Galvan | Reborn (Original Mix) | 124 | 5.2 |
-| 13 | Ed Steele, Anna Speedy | Don't Leave Me (D-Nox & André Moret Extended Remix) | 123 | 4.9 |
-| 14 | Andre Moret | Now Is Just A Dream (Extended Mix) | 123 | 6.2 |
-| 15 | Fran Baigo | Levitate (Original Mix) | 123 | 6.1 |
-| 16 | Rauschhaus, Peer Kusiv | Mesopotamia (Extended Mix) | 123 | 5.3 |
-| 17 | Kamilo Sanclemente | Tangiers (Original Mix) | 123 | 6.9 |
-| 18 | This Guy Ben | Pulente (Extended Mix) | 124 | 6.4 |
-| 19 | Sashy, Solvān | Kohannya (Taylan Remix) | 124 | 6.7 |
-| 20 | Durante, Mayro | Mantra (Extended Mix) | 124 | 6.0 |
-| 21 | Albuquerque | Permission (Original Mix) | 126 | 1.4 |
-| 22 | Ezequiel Arias | Estimulo (Extended Mix) | 125 | 2.2 |
-| 23 | Kostya Outta | Through The Clouds (Original Mix) | 124 | 5.0 |
-| 24 | D-Nox | Your Love (Extended Mix) | 124 | 5.6 |
+| 8 | HAFT | Kaleidoscope (Original Mix) | 124 | 4.7 |
+| 9 | M.O.S. | Nanda (Roger Martinez Remix) | 123 | 6.3 |
+| 10 | Maze 28 | Eureka (Original Mix) | 122 | 6.9 |
+| 11 | Ed Steele, Anna Speedy | Don't Leave Me (D-Nox & André Moret Extended Remix) | 123 | 4.9 |
+| 12 | Andre Moret | Now Is Just A Dream (Extended Mix) | 123 | 6.2 |
+| 13 | Rauschhaus, Peer Kusiv | Mesopotamia (Extended Mix) | 123 | 5.3 |
+| 14 | This Guy Ben | Pulente (Extended Mix) | 124 | 6.4 |
+| 15 | Kamilo Sanclemente | Tangiers (Original Mix) | 123 | 6.9 |
+| 16 | Durante, Mayro | Mantra (Extended Mix) | 124 | 6.0 |
+| 17 | Albuquerque | Permission (Original Mix) | 126 | 1.4 |
+| 18 | Ezequiel Arias | Estimulo (Extended Mix) | 125 | 2.2 |
+| 19 | Kostya Outta | Through The Clouds (Original Mix) | 124 | 5.0 |
+| 20 | D-Nox | Your Love (Extended Mix) | 124 | 5.6 |
+
+
+## Set 169. 169. 168 x 150 · con el tramo oscuro — 1h50 — 2026-12-12
+**Armado:** 2026-12-13  
+**Duracion:** 1.8h  
+**Tracks:** 20  
+**BPM range:** 120-126  
+
+| # | Artist | Title | BPM | E |
+|---|--------|-------|-----|---|
+| 1 | Kamilo Sanclemente | Astronauts Nightmares (DJ Ruby Extended Remix) | 123 | 7.4 |
+| 2 | Julian Nates | Simulator Reset (Original Mix) | 123 | 5.3 |
+| 3 | Melodiam (AR) | Molicocha (Extended Mix) | 123 | 6.1 |
+| 4 | John Cosani | Habana (Original Mix) | 122 | 6.3 |
+| 5 | Kamilo Sanclemente, Mauro Aguirre | Looking For You (Extended Mix) | 123 | 6.9 |
+| 6 | Moshic | Love Made Me Do It (Guy J Remix) | 124 | 5.7 |
+| 7 | Emi Galvan | Empathy (Extended Mix) | 123 | 6.0 |
+| 8 | HAFT | Kaleidoscope (Original Mix) | 124 | 4.7 |
+| 9 | M.O.S. | Nanda (Roger Martinez Remix) | 123 | 6.3 |
+| 10 | Paul Thomas, Maze 28 | Abundance (Original Mix) | 123 | 7.1 |
+| 11 | Agustin Pietrocola | Sizer (Original Mix) | 123 | 5.2 |
+| 12 | Rabiee Ahmad, Hassan Tariq Khan | In Another Time (Original Mix) | 122 | 7.5 |
+| 13 | Hobin Rude | Fading Silhouettes (Pierre Sebastiano Remix) | 122 | 8.0 |
+| 14 | Ruben Karapetyan | Midnight Current (Original Mix) | 121 | 6.2 |
+| 15 | Gonzalo Cotroneo | Thrill (Extended Mix) | 122 | 7.2 |
+| 16 | Andre Moret | Aria (Gorkiz Remix) | 125 | 5.8 |
+| 17 | Albuquerque | Permission (Original Mix) | 126 | 1.4 |
+| 18 | Ezequiel Arias | Estimulo (Extended Mix) | 125 | 2.2 |
+| 19 | Kostya Outta | Through The Clouds (Original Mix) | 124 | 5.0 |
+| 20 | D-Nox | Your Love (Extended Mix) | 124 | 5.6 |
 
