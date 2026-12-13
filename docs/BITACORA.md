@@ -9,6 +9,28 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-12-13 — Lo curado pasa a las combinaciones, y los cambios van de a pares
+
+**El DJ:** "no editalo que si lo curo en uno tiene que ser curado en sus convinaciones"; "y pensa en generar momentos de un par de temas, no en temas solamente".
+
+**169 v3.** Salen Debri y Shine Tomorrow y entra el mismo par del 168 v7: Kaleidoscope + Nanda, los dos en 9B. 20 temas,
+1h50, 3/3 pases ok, en Spotify. Por key queda igual que la v2: ocho pases de rueda vecina en 19 (.42) contra .38 del p90
+de los pros. Eso ya pasaba en la v2 y no se había anotado. El 150 da .47.
+
+**Árbol de Navidad.** Receta y hoja al 168 v7. El nudo del minuto 50 es Nanda: se entra desde Control y A Better Place, y
+de ahí se sale a Olimpo. Eureka, que ocupaba el lugar de Reborn, no servía de puerta: desde Control el groove salta 1,52.
+3/3 cruces ok y 11/11 caminos ok. No se escribió en Rekordbox: faltan importar los tres temas.
+
+**Momentos.** El 150 ya está hecho de pares en la misma key. El 168 v7 queda en ocho momentos, anotados en su config.
+Criterio en `docs/REGLAS.md`.
+
+**`168 · Opciones` va de a pares:** 1-2, 3-4, 5-6 y 7-8 cambian Kaleidoscope y Nanda juntos, en el 168 y en el 169. 9 a 15
+siguen siendo para Habana. Entraron Clover, Allegro y Miracle; salieron Power Over, In A Dream y Deep Down The Sun.
+
+**Queda:** nadie escuchó estos temas. Los sets de origen (166 con Reborn, 167 con Shine Tomorrow) no se tocaron.
+
+---
+
 ## 2026-12-12 — 168 v7: tres temas nuevos de Muzpa entre Empathy y Don't Leave Me
 
 **El DJ:** "debri sacalo reborn y el otro que esta al medio tambien cambialos, ya hay muzpa".

@@ -1,29 +1,29 @@
 # Navidad · Árbol
 
-> **Ojo (12/12):** el 168 ya va por la v7. Salieron Debri, Shine Tomorrow y Reborn y entraron Kaleidoscope, Nanda y
-> Eureka. Esta hoja sigue con la v6: los cruces que pasan por Reborn y Shine Tomorrow se rehacen cuando apruebes los nuevos.
+> **Al 13/12:** esta hoja es la del 168 v7. En Rekordbox y en el pen sigue el árbol viejo, con el 168 v3: Kaleidoscope,
+> Nanda y Eureka todavía no están importados y el script no escribe hasta que estén.
 
 En Rekordbox: `0 Fechas / Navidad · Árbol`. La receta está en `data/arboles/navidad.json`
 y se rearma con `python scripts/build_arbol.py navidad --escribir`.
 
-Es el 165 y el 168 v6 cruzados. Arrancan igual, terminan igual y en el medio
+Es el 165 y el 168 v7 cruzados. Arrancan igual, terminan igual y en el medio
 se puede pasar de uno al otro en los nudos.
 
 ```
   0'  1 · TRONCO     Astronauts Nightmares → Simulator Reset → Molicocha
                                     │
  17'          ┌─────────────────────┴─────────────────────┐
-       2A · 165 · MAGMA 38'                         2B · 168 · HABANA 35'
+       2A · 165 · MAGMA 38'                         2B · 168 · HABANA 29'
        Magma · Roots · Sizer · State of             Habana · Looking For You ·
        Progression · A Better Place ·               Love Made Me Do It · Empathy ·
-       Motor City · Control                         Debri · Shine Tomorrow
+       Motor City · Control                         Kaleidoscope
               │                                            │
- ~55'  NUDO 1   Control ────────────────────→ Reborn
-                Olimpo  ←──────────────────── Shine Tomorrow
-                A Better Place ─────────────→ Reborn   (salida temprana)
+ ~50'  NUDO 1   Control ────────────────────→ Nanda
+                A Better Place ─────────────→ Nanda   (salida temprana)
+                Olimpo  ←──────────────────── Nanda
               │                                            │
-       3A · 165 · OLIMPO 33'                        3B · 168 · REBORN 23'
-       Olimpo · Amnesia · Thrill · Aria ·           Reborn · Don't Leave Me ·
+       3A · 165 · OLIMPO 33'                        3B · 168 · NANDA 30'
+       Olimpo · Amnesia · Thrill · Aria ·           Nanda · Eureka · Don't Leave Me ·
        Eterno · Crisopea                            Now Is Just A Dream · Mesopotamia
               │                                            │
  ~90'  NUDO 2   Jumbo ──────────→ Pulente    (del 165 al 168)
@@ -38,8 +38,8 @@ se puede pasar de uno al otro en los nudos.
                      desde 4A: Mui → Your Love
 ```
 
-Las ramas A son tu 165 tal como lo depuraste. Las B son el 168 v6: salen de lo que
-depuraste del 166 y el 167, más dos que elegí yo (Habana y Debri). El orden
+Las ramas A son tu 165 tal como lo depuraste. Las B son el 168 v7: salen de lo que
+depuraste del 166 y el 167, más cuatro que elegí yo (Habana, Kaleidoscope, Nanda y Eureka). El orden
 también lo armé yo. Cada lista lleva el tema por el que se entra y sus minutos.
 
 Lo que escuchaste y lo que no:
@@ -53,20 +53,17 @@ Lo que escuchaste y lo que no:
   (el groove saltaba 1.35).
 - Los segundos reemplazos (I Wish, Distant Memories y Neuroleptic) tampoco te
   gustaron y salieron.
-- En su lugar van Habana (#4) y Debri (#8). Ya los tenías descargados, pero en
-  ninguna lista, y no me consta que los hayas escuchado. Si alguno no va, en
-  Spotify está `168 · Opciones`: 1 a 6 y 15 a 18 para cambiar Habana, 7 a 14 y 19 a 22
-  para cambiar Debri.
-- De Reborn (#10) en adelante no sé cuánto escuchaste: sacaste dos de ahí.
-
-Esta hoja ya es la v6, pero en Rekordbox y en el pen sigue el 168 v3. Se pasan
-cuando termines de escuchar en Spotify.
+- En su lugar entraron Habana (#4) y Debri (#8). Debri también lo sacaste, junto con Shine Tomorrow y Reborn.
+- Ahora van Kaleidoscope (#8), Nanda (#9) y Eureka (#10), nuevos de Muzpa. No me consta que los hayas escuchado, y
+  Habana tampoco. Si alguno no va, en Spotify está `168 · Opciones`: 1 a 8 son cuatro pares para cambiar Kaleidoscope y
+  Nanda juntos, y 9 a 15 son para cambiar Habana.
 
 ## Qué cambia en cada nudo
 
 - **Minuto 17:** 2A sigue el 165, con Magma ("viene volando") y Sizer ("muy
   bien"). 2B sigue el 168, que es más denso: densidad media 14.4 contra 13.1.
-- **Minuto 55:** cada rama sigue su set: 3A va de 122 a 125 BPM, 3B se queda en 123-124.
+- **Minuto 50:** el nudo es Nanda. Se llega desde Kaleidoscope, desde Control o desde A Better Place, y de ahí seguís
+  con Eureka (168) o te vas a Olimpo (165). Después, cada rama sigue su set: 3A va de 122 a 125 BPM, 3B se queda en 123-124.
 - **Minuto 90:** 4A es el final de tu 165: Jumbo, tu heroico de peak total, y
   después Nothing Like It Was y Mui, que después de Your Love son los más
   livianos (densidad 10.5 y 9.8). 4B es el final del 168: llega a 126 con Permission y
@@ -79,22 +76,22 @@ cuando termines de escuchar en Spotify.
 | A · A · A (= el 165) | 20 | 1h48 |
 | B · B · B (= el 168) | 20 | 1h51 |
 | A · A · B | 24 | 2h09 |
-| A · B · A | 20 | 1h51 |
-| A · B · B | 21 | 1h53 |
-| B · A · A | 19 | 1h45 |
+| A · B · A | 21 | 1h58 |
+| A · B · B | 22 | 2h00 |
+| B · A · A (con Nanda antes de Olimpo) | 19 | 1h46 |
 | B · A · B | 23 | 2h06 |
-| B · B · A | 19 | 1h48 |
+| B · B · A | 19 | 1h49 |
 | A · A, atajo Aria → Permission | 18 | 1h35 |
 | B · A, atajo Aria → Permission | 17 | 1h32 |
-| A Better Place → Reborn | 19 | 1h41 |
+| A Better Place → Nanda | 20 | 1h48 |
 
 ## Los puentes
 
 `6 · Puentes` es una carpeta con una lista por puente, que se llama como el
-pase: `Control > Reborn`, `Shine Tomorrow > Olimpo`, `A Better Place > Reborn`,
-`Aria > Permission`, `Tangiers > Jumbo`, `Jumbo > Pulente`. Se renderizaron el
-2026-12-11 y dieron ok. `Control > Reborn` reemplaza a `Control > Get Down`,
-porque Get Down salió del 168.
+pase: `Control > Nanda`, `A Better Place > Nanda`, `Nanda > Olimpo`, `Aria > Permission`,
+`Tangiers > Jumbo`, `Jumbo > Pulente`. Los tres de Nanda se renderizaron el 2026-12-13 y
+los otros tres el 2026-12-11; dieron ok los seis. El que más salta de key es Control > Nanda
+(6A a 9B, cuatro pasos); el más cómodo, A Better Place > Nanda.
 
 ## Qué no se cruza
 

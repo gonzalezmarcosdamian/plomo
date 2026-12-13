@@ -105,6 +105,22 @@ consecutivos.
 El peak de un set progressive no lo hace el track de peak: lo hacen las dos
 horas de contención anteriores.
 
+### Momentos: de a dos o tres, no tema por tema (2026-12-13)
+
+**El DJ:** "y pensa en generar momentos de un par de temas, no en temas solamente". (No son los momentos de la noche
+de `data/set_configs/momentos.json`: acá un momento son dos o tres temas pegados.)
+
+- El set se piensa como una cadena de momentos: adentro los temas se parecen y se quedan en la key; el cambio va
+  entre un momento y el otro. El 150 ya está hecho así: 11A-11A, 10A-10A, 9A, 8A-8A, 7A ×5, 6A-6A, 5A, 4A-4A, 3A.
+- Un reemplazo se elige de a pares: primero que los dos vayan juntos, después cómo entra y cómo sale el par.
+- Las listas de opciones también van de a pares.
+- Lo que cambia en un set cambia en sus combinaciones (árbol, cruces): "si lo curo en uno tiene que ser curado en sus
+  convinaciones". Los sets cerrados y los de origen no se tocan.
+
+El parecido entre dos temas se midió con la receta (balance, ancho, densidad y rango): dos al azar de la biblioteca dan
+1,35, los pases del DJ 1,19 y los de los pros 1,11. Es una guía, no un umbral probado. Y por key, los pros no muestran
+pares: el 69% de sus tandas en la misma zona son de un solo tema.
+
 ### Caja, no playlist
 
 Un set de 1h30 lleva **18-20 tracks**, no 12. Con 12 tracks a 7:30 cada uno no

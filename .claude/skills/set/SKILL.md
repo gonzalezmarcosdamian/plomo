@@ -19,6 +19,9 @@ Sin esto no se arranca:
 - **La identidad en dos frases** — que pregunta contesta este set. Va al campo
   `_identidad` del config. Si no se puede escribir, el set todavia no existe.
 
+- **Los momentos** — la cadena de dos o tres temas que van juntos, antes que los temas sueltos (`docs/REGLAS.md`,
+  "Momentos: de a dos o tres"). Lo mismo al reemplazar: se cambia el par, y tambien en los sets armados con este.
+
 ## 1. Preparar el pool
 
 ```bash

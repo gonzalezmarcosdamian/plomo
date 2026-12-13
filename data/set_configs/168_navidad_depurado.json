@@ -258,17 +258,12 @@
   "duracion": "1h51",
   "orden_alternativo": "Nanda, Kaleidoscope, Eureka: tambien OK y 4/4",
   "opciones_spotify": {
-   "lista": "168 · Opciones",
-   "reemplaza_a": "la de 22 temas de la v6",
-   "tramo_8_9_10_(1_a_8)": [
-    "BAKKA (BR) - Power Over",
-    "Kamilo Sanclemente - Destination (Kebin Van Reeken Extended Remix)",
-    "Patch Park - Don't Stop (Guy J Remix)",
-    "Ali Bakgor - In A Dream (Extended)",
-    "Volen Sentir, Makebo - Alchemist (Original Mix)",
-    "Aman Anand - Space Face (Maze 28 Reform)",
-    "Tali Muss, Halishan - Deep Down The Sun (Original Mix)",
-    "M.O.S. - Beyond Your Mind (Durante Extended Remix)"
+   "lista": "168 · Opciones (2026-12-13, de a pares)",
+   "para_kaleidoscope_y_nanda_(sirven_en_168_y_169)": [
+    "1-2: M.O.S. - Beyond Your Mind (Durante Extended Remix) (7A) + Kamilo Sanclemente - Destination (Kebin Van Reeken Extended Remix) (7A)",
+    "3-4: Aman Anand - Space Face (Maze 28 Reform) (8B) + Volen Sentir, Makebo - Alchemist (Original Mix) (8B)",
+    "5-6: Patch Park - Don't Stop (Guy J Remix) (9A) + Juan Deminicis, NUFECTS - Clover (Patch Park Remix) (9B)",
+    "7-8: Paul Thomas - Allegro (Kamilo Sanclemente & Juan Pablo Torrez Remix) (8B) + WhoMadeWho & Adriatique - Miracle (RÜFÜS DU SOL Remix) (8B)"
    ],
    "habana_(9_a_15)": [
     "Eli Nissan, Emi Galvan - Northern Star (Original Mix)",
@@ -278,9 +273,21 @@
     "Gai Barone - Banhof (Original Mix)",
     "Ricky Ryan, Maze 28 - Lost Souls (Original Mix)",
     "Infusion - Legacy (Nick Warren & Jamie Stevens Remix)"
-   ]
+   ],
+   "juez_de_los_pares": "pases ok en los dos sets; por key, en el 168 solo 5-6 queda adentro de la banda (los otros pasan .21 de saltos de dos: .26 y .32) y en el 169 solo 5-6 queda afuera (un_paso .42)"
   },
   "archivos": "postproduction/catalogo_168_2026-12-12 (fuera de git y de la biblioteca)",
-  "pendiente": "escucha del DJ; importar los tres a Rekordbox y cambiar los content_id 'muzpa:ID'; rehacer los cruces del arbol, que pasaban por Reborn y Shine Tomorrow"
+  "pendiente": "escucha del DJ; importar los tres a Rekordbox y cambiar los content_id 'muzpa:ID'. Los cruces del arbol ya estan rehechos en data/arboles/navidad.json",
+  "momentos": [
+   "Astronauts Nightmares + Simulator Reset + Molicocha",
+   "Habana + Looking For You + Love Made Me Do It (6A-5A-6A)",
+   "Empathy + Kaleidoscope + Nanda (9A-9B-9B)",
+   "Eureka + Don't Leave Me (7A-7A)",
+   "Now Is Just A Dream + Mesopotamia",
+   "Pulente + Tangiers (4A-4A)",
+   "Mantra + Permission + Estimulo (6A-6A-7A)",
+   "Through The Clouds + Your Love (3A-3A)"
+  ],
+  "momentos_nota": "leidos el 2026-12-13, despues de elegir los temas, por 'y pensa en generar momentos de un par de temas, no en temas solamente'. No todos suenan parecido: Pulente-Tangiers da 1.59 y Empathy-Kaleidoscope 1.58, mas que dos temas al azar (1.35)"
  }
 }

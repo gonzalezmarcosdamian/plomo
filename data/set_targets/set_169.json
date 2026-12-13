@@ -7,7 +7,7 @@
   ],
   "max_per_artist": 4,
   "keep_order": true,
-  "_nota": "v2 (2026-12-12): el inicio del 168 cambia tambien aca. 'no me gusto ninguno de los 3 que entraron al 168 , itera, revisa si estos nuevos que no tengo en carpetas mias, sirve alguno audita las descargas' (2026-12-12). Mismos dos reemplazos que el 168 v6: Habana (#4) y Debri (#8). Antes: v1 (2026-12-12): 'hace un set que mezcle el 150 con el 168 inicio del 168 luego la parte mas oscura de 150 y cierrre 168, pero mezcla bien'. Inicio: #1-#10 del 168 v5, sin tocar el orden, hasta Shine Tomorrow. Medio: #1-#5 del 150 (Abundance, Sizer, In Another Time, Fading Silhouettes, Midnight Current) en su orden, mas Thrill y Aria, que en el 150 tambien van pegados. Cierre: los ultimos 4 del 168 (Permission, Estimulo, Through The Clouds, Your Love). 'Mas oscuro' es una medicion mia (melodia grave, poca presencia, mas sub, menos aire, color), no algo que haya dicho el DJ. 21 temas, 1h56 con su tecnica, juez OK, 20/20 pases ok. El 150 y el 168 no se tocan. Criterio en data/set_configs/169_168_x_150.json",
+  "_nota": "v3 (2026-12-13): 'no editalo que si lo curo en uno tiene que ser curado en sus convinaciones' / 'y pensa en generar momentos de un par de temas, no en temas solamente'. Debri y Shine Tomorrow salen tambien de aca; entra el momento Kaleidoscope + Nanda (los dos 9B), el mismo par y en el mismo lugar que en el 168 v7. Sin importar a Rekordbox: content_id 'muzpa:ID'. Antes: v2 (2026-12-12): el inicio del 168 cambia tambien aca. 'no me gusto ninguno de los 3 que entraron al 168 , itera, revisa si estos nuevos que no tengo en carpetas mias, sirve alguno audita las descargas' (2026-12-12). Mismos dos reemplazos que el 168 v6: Habana (#4) y Debri (#8). Antes: v1 (2026-12-12): 'hace un set que mezcle el 150 con el 168 inicio del 168 luego la parte mas oscura de 150 y cierrre 168, pero mezcla bien'. Inicio: #1-#10 del 168 v5, sin tocar el orden, hasta Shine Tomorrow. Medio: #1-#5 del 150 (Abundance, Sizer, In Another Time, Fading Silhouettes, Midnight Current) en su orden, mas Thrill y Aria, que en el 150 tambien van pegados. Cierre: los ultimos 4 del 168 (Permission, Estimulo, Through The Clouds, Your Love). 'Mas oscuro' es una medicion mia (melodia grave, poca presencia, mas sub, menos aire, color), no algo que haya dicho el DJ. 21 temas, 1h56 con su tecnica, juez OK, 20/20 pases ok. El 150 y el 168 no se tocan. Criterio en data/set_configs/169_168_x_150.json",
   "tracks": [
     {
       "artist": "Kamilo Sanclemente",
@@ -45,14 +45,14 @@
       "content_id": "142248341"
     },
     {
-      "artist": "Sam Scheme",
-      "title": "Debri (Original Mix)",
-      "content_id": "206979126"
+      "artist": "HAFT",
+      "title": "Kaleidoscope (Original Mix)",
+      "content_id": "muzpa:8967306"
     },
     {
-      "artist": "Guy Mantzur, Khen",
-      "title": "Shine Tomorrow (Original Mix)",
-      "content_id": "48194102"
+      "artist": "M.O.S.",
+      "title": "Nanda (Roger Martinez Remix)",
+      "content_id": "muzpa:8135026"
     },
     {
       "artist": "Paul Thomas, Maze 28",

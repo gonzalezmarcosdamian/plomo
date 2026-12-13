@@ -65,5 +65,27 @@
   },
   "groove_fuera_de_1.25": "Abundance -> Sizer 1.45 y In Another Time -> Fading Silhouettes 1.70: se dejan porque son pases del 150, que el DJ aprobo entero y toco",
   "alternativas": "23 temas / 2h08 con Seguro y Fogbows entre Midnight Current y Thrill: menos salto, pero Seguro es de lo mas luminoso del 150",
-  "pendiente": "el DJ no lo escucho. Rekordbox y pen, despues de su escucha y del revisor"
+  "pendiente": "el DJ no lo escucho. Rekordbox y pen, despues de su escucha y del revisor",
+  "v3": {
+    "fecha": "2026-12-13",
+    "textual": [
+      "no editalo que si lo curo en uno tiene que ser curado en sus convinaciones",
+      "y pensa en generar momentos de un par de temas, no en temas solamente"
+    ],
+    "salen": [
+      "#8 Debri",
+      "#9 Shine Tomorrow"
+    ],
+    "entra": "el momento Kaleidoscope (HAFT) + Nanda (M.O.S., Roger Martinez Remix), los dos 9B; el mismo par y lugar que en el 168 v7",
+    "parecido": "Kaleidoscope-Nanda 0.79 y Nanda-Abundance 0.74 (RMS de 8 medidas de la receta; dos temas al azar 1.35). Shine Tomorrow-Abundance daba 0.91",
+    "groove": [
+      0.27,
+      1.01,
+      0.7
+    ],
+    "renders": "3/3 ok, golpe 0 ms",
+    "juez": "un_paso .42 contra p90 .38: 8 pases de rueda vecina en 19. La v2 ya daba lo mismo y no se habia anotado; el 150 da .47 y el 165 .42",
+    "duracion": "1h50",
+    "pendiente": "escucha del DJ; importar los dos a Rekordbox"
+  }
 }

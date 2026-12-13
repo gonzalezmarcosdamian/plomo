@@ -1,12 +1,13 @@
 {
  "nombre": "Navidad · Árbol",
  "carpeta_padre": "0 Fechas",
- "fecha": "2026-12-11",
+ "fecha": "2026-12-13",
  "textual": [
   "necesito darle un poco de cambios a como armamos los sets, necesito armarlo como un arbol y tener un poco de flexibilidad para tocar depende que vaya pasando , como lo imaginas al 168 asi ?",
-  "armala asi para sync"
+  "armala asi para sync",
+  "no editalo que si lo curo en uno tiene que ser curado en sus convinaciones"
  ],
- "origen": "las dos mitades son el 165 y el 168 v6 tal como estan en Spotify; comparten tronco y Your Love",
+ "origen": "las dos mitades son el 165 y el 168 v7 tal como estan en Spotify; comparten tronco y Your Love",
  "fuentes": [
   165,
   168
@@ -79,7 +80,7 @@
   {
    "clave": "2B",
    "lista": "2B · 168 · Habana",
-   "rol": "168 #4-#9 (v6, 2026-12-12: salieron I Wish, Distant Memories y Neuroleptic, que al DJ no le gustaron; entran Habana y Debri)",
+   "rol": "168 #4-#8 (v7): Habana, Looking For You, Love Made Me Do It, Empathy y Kaleidoscope, que abre el momento con Nanda",
    "tracks": [
     {
      "content_id": "174650169",
@@ -102,14 +103,9 @@
      "title": "Empathy (Extended Mix)"
     },
     {
-     "content_id": "206979126",
-     "artist": "Sam Scheme",
-     "title": "Debri (Original Mix)"
-    },
-    {
-     "content_id": "48194102",
-     "artist": "Guy Mantzur, Khen",
-     "title": "Shine Tomorrow (Original Mix)"
+     "content_id": "muzpa:8967306",
+     "artist": "HAFT",
+     "title": "Kaleidoscope (Original Mix)"
     }
    ]
   },
@@ -152,13 +148,18 @@
   },
   {
    "clave": "3B",
-   "lista": "3B · 168 · Reborn",
-   "rol": "168 #10-#13 (v5: salieron Get Down y Levitate, los saco el DJ)",
+   "lista": "3B · 168 · Nanda",
+   "rol": "168 #9-#13 (v7): Nanda es el nudo, se entra desde Control, A Better Place o Kaleidoscope y se sale a Olimpo; despues el momento Eureka + Don't Leave Me",
    "tracks": [
     {
-     "content_id": "211760669",
-     "artist": "Emi Galvan",
-     "title": "Reborn (Original Mix)"
+     "content_id": "muzpa:8135026",
+     "artist": "M.O.S.",
+     "title": "Nanda (Roger Martinez Remix)"
+    },
+    {
+     "content_id": "muzpa:6928466",
+     "artist": "Maze 28",
+     "title": "Eureka (Original Mix)"
     },
     {
      "content_id": "213298326",
@@ -255,8 +256,8 @@
    "sale": "210398572",
    "sale_titulo": "A Better Place",
    "hacia": "3B",
-   "entra": "211760669",
-   "entra_titulo": "Reborn",
+   "entra": "muzpa:8135026",
+   "entra_titulo": "Nanda",
    "para": "del 165 al 168 (salida temprana)"
   },
   {
@@ -264,14 +265,14 @@
    "sale": "8218025",
    "sale_titulo": "Control",
    "hacia": "3B",
-   "entra": "211760669",
-   "entra_titulo": "Reborn",
-   "para": "del 165 al 168 (Get Down salio del 168)"
+   "entra": "muzpa:8135026",
+   "entra_titulo": "Nanda",
+   "para": "del 165 al 168"
   },
   {
-   "desde": "2B",
-   "sale": "48194102",
-   "sale_titulo": "Shine Tomorrow",
+   "desde": "3B",
+   "sale": "muzpa:8135026",
+   "sale_titulo": "Nanda",
    "hacia": "3A",
    "entra": "34012266",
    "entra_titulo": "Olimpo",
@@ -413,6 +414,11 @@
     "2B"
    ],
    [
+    "3B",
+    0,
+    1
+   ],
+   [
     "3A"
    ],
    [
@@ -429,6 +435,11 @@
    ],
    [
     "2B"
+   ],
+   [
+    "3B",
+    0,
+    1
    ],
    [
     "3A"
@@ -497,6 +508,11 @@
     "2B"
    ],
    [
+    "3B",
+    0,
+    1
+   ],
+   [
     "3A",
     0,
     4
@@ -529,5 +545,6 @@
     "5"
    ]
   ]
- }
+ },
+ "pendiente": "Kaleidoscope, Nanda y Eureka no estan en Rekordbox (content_id 'muzpa:ID'): build_arbol.py corta hasta que se importen. En Rekordbox y en el pen sigue el arbol del 168 v3"
 }
