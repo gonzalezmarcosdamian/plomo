@@ -9,6 +9,26 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-12-14 (cierre) — 168 v12: un puente de Empathy a Nobody Knows
+
+**El DJ:** "solo entro nobody knows asique cambia los otros dos para hacer puente a ese desde empathy , que no estuvieron mal
+pero nobody es mas tecnoso y hay que hacer una buena transicion ahi itera".
+
+**Qué pasaba.** Nobody Knows es igual de brillante que Empathy, pero la melodía está 7 dB más atrás y los acordes casi no se
+mueven. Feel That Way y Extassy la dejaban adelante, así que todo el cambio caía en el último pase.
+
+**Qué entró.** #8 In The Ocean (Estiva Remix) y #9 Movin' On (Budakid). La melodía baja por escalones: -7.2, -10.6, -13.4 y
+-14.5 dB. La rueda va 9A, 9A, 8A, 7A. Se bajaron 53 temas más de Muzpa, pero Movin' On ya estaba en la biblioteca, sin usar.
+El mismo par va en el 169 y en el árbol, donde Movin' On es el nudo.
+
+**Una corrección.** En la v11 anoté que Extassy > Nobody Knows quedaba 2.6 dB arriba. Era el final del render recortado:
+en el tramo entero da -0.6. Para medir volumen hay que renderizar el tramo, no el pase suelto.
+
+**Dónde está.** 168 v12, 169 v8 y tres opciones en Spotify, sin su escucha. Faltan importar In The Ocean y Nobody Knows;
+Rekordbox y el pen siguen en v8 / v4.
+
+---
+
 ## 2026-12-14 (noche) — 168 v11: tres que nunca estuvieron en un set
 
 **El DJ:** "energia mejoro pero cambia los 3 amplia la busqueda estas incluyendo temas que ya hemos tenido en sets, no

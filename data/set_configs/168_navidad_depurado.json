@@ -366,5 +366,31 @@
   "juez": "OK",
   "opciones": "168 · Opciones: dos pares para el 8 y el 9. A: We Are Human (Max Freegrant & Slow Fish) + Morning Vibes (Kamilo Sanclemente & Dabeat). B: Impossible (Tali Muss) + Middle of Nowhere (Enamour & Y Bryan). Con cualquiera de los dos el juez da OK; los pases no se renderizaron",
   "pendiente": "escucha del DJ de #8-#10; importar los tres a Rekordbox; Rekordbox y el pen siguen en v8"
+ },
+ "v12": {
+  "fecha": "2026-12-14",
+  "textual": [
+   "solo entro nobody knows asique cambia los otros dos para hacer puente a ese desde empathy , que no estuvieron mal pero nobody es mas tecnoso y hay que hacer una buena transicion ahi itera"
+  ],
+  "aprobado": "Nobody Knows (#10)",
+  "que_tiene_de_tecnoso": "por stems contra Empathy: la melodia baja de -7.2 a -14.5 dB, los acordes casi no cambian (0.11 a 0.02) y la sincopa cae de 6.9 a 1.0. El brillo es el mismo (1260 y 1210 Hz)",
+  "por_que_no_hacia_puente": "Feel That Way (-7.6) y Extassy (-7.2) dejaban la melodia tan adelante como Empathy: el salto de timbre a Nobody Knows era 1.92, contra 0.67 y 1.22 en los pases anteriores",
+  "busqueda": "365 de Muzpa sin usar, 53 bajados (postproduction/catalogo_168_2026-12-14); mas la biblioteca y las descargas anteriores. 77 medidos por stems y puntuados de a pares, buscando que ningun pase se lleve todo el cambio",
+  "entran": {
+   "8": "In The Ocean (Olivier Weiter, Forniva & Veljko Jovic, Estiva Remix): melodia a -10.6 dB, todavia con acordes y bajo que se mueve",
+   "9": "Movin' On (Budakid): melodia a -13.4 dB y acordes quietos; es el de timbre mas cercano a Nobody Knows (0.45). Ya estaba en la biblioteca"
+  },
+  "key": "9A-9A-8A-7A-7A (In The Ocean y Nobody Knows segun Muzpa y audio; falta la de Rekordbox)",
+  "groove": [
+   0.71,
+   1.04,
+   1.23,
+   0.15
+  ],
+  "pases": "bombos a 1 ms o menos y todos ok, renderizando el tramo entero (Empathy a Don't Leave Me). Puentes del arbol con Movin' On: los tres ok",
+  "correccion_v11": "el 'cruce 2.6 dB arriba' de Extassy > Nobody Knows era del render recortado: en el tramo entero da -0.6. Lo que el DJ escucho era timbre, no volumen",
+  "juez": "OK",
+  "opciones": "168 · Opciones: Little Pains (Facundo Mohrr) o Love Again (Simon Doty Remix) en lugar de Movin' On; We Are Human (Max Freegrant & Slow Fish) en lugar de In The Ocean, con Little Pains. Los tres caminos: juez OK y pases ok",
+  "pendiente": "escucha del DJ de #8 y #9; importar In The Ocean y Nobody Knows; Rekordbox y el pen siguen en v8"
  }
 }

@@ -158,6 +158,14 @@ vez". `PYTHONPATH=src python -m plomo.usados "Artista" "Titulo"` dice en que set
 fue otra version. Informa, no filtra: si igual lo propones, se lo decis. Cuando pide ampliar la busqueda, van los que dan
 "nunca" en las dos. `plomo.tocados` es otra cosa: mira lo que paso por el CDJ.
 
+## Un puente reparte el cambio (2026-12-14)
+
+Entre Empathy y Nobody Knows el DJ pidio "hay que hacer una buena transicion": los dos temas del medio combinaban con el de
+antes y todo el salto caia en el ultimo pase. Antes de elegir, mira los dos extremos: que cambia entre ellos (nivel de la
+melodia, acordes, sincopa, bajo) y que no. Elegi los del medio de a pares, para que cada pase se lleve una parte. Si un solo
+pase se lleva casi todo, no es puente. El volumen se mide renderizando el tramo entero: en el pase suelto el final recortado
+da saltos que no existen.
+
 ## Lo que tenes prohibido
 
 Armar un set sin haber preguntado el contexto: donde, a que hora, cuanto dura,

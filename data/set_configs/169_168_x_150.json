@@ -114,5 +114,20 @@
     "pases": "Feel That Way > Abundance: ok. Empathy > Extassy entra 2.1 dB distinto y Extassy > Feel That Way 2.2 dB (el limite es 2): se corrige con la ganancia",
     "juez": "OK",
     "pendiente": "escucha del DJ; importar; Rekordbox y el pen siguen en v4"
+  },
+  "v8": {
+    "fecha": "2026-12-14",
+    "textual": [
+      "solo entro nobody knows asique cambia los otros dos para hacer puente a ese desde empathy , que no estuvieron mal pero nobody es mas tecnoso y hay que hacer una buena transicion ahi itera"
+    ],
+    "cambio": "#8 In The Ocean y #9 Movin' On, el mismo par y en el mismo orden que el 168 v12. Nobody Knows no entra: de 7A a Abundance (11A) son 4 pasos",
+    "groove": [
+      0.71,
+      1.04,
+      0.87
+    ],
+    "pases": "Empathy > In The Ocean > Movin' On > Abundance: bombos a 1 ms y los tres ok",
+    "juez": "OK",
+    "pendiente": "escucha del DJ; importar In The Ocean; Rekordbox y el pen siguen en v4"
   }
 }
