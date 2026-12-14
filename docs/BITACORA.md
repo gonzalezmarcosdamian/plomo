@@ -9,6 +9,25 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-12-14 (después) — 168 v10: Fogbows aprobado, y el final disco de Empathy
+
+**El DJ:** "fogbows, OK aprobado" y "cambia de nuevo nocte elevaion subversion, mas color emocion brillo empathy termina
+muy disco segui por ahi". Elegir pares que él ya pasó seguidos tampoco alcanzó: entró uno de cuatro.
+
+**Qué tiene ese final.** Separado por instrumentos, en el último drop la melodía sube de 790 a 1270 Hz y gana 3 dB: acordes
+cortados a contratiempo sobre el hat abierto.
+
+**Qué entró.** #8 If I Win (Cosmonaut), el más parecido a ese final entre 92, "temazo total, mi musica" y en Mi como
+Empathy (del 150 lo había sacado: "nada que ver"). #9 Around the World y #10 Blackbirds, los dos tocados. En el 169 van los
+dos primeros y ahora el juez da OK. En el árbol el nudo es Around the World; once caminos y tres puentes ok.
+
+**Lo que no se sostuvo.** La medida de "disco" separaba lo que dejó de lo que sacó en los primeros 18 temas; en 16 nuevos dio
+0,58. Describe el sonido pedido, no predice su gusto.
+
+**Dónde está.** 168 y 169 en Spotify, con `168 · Opciones` en cuatro temas. Rekordbox y el pen siguen en v8 / v4.
+
+---
+
 ## 2026-12-14 — 168 v9: cuatro cambios, esta vez desde lo que ya tocó
 
 **El DJ:** "cambia habana , kaleidoscope nanda eureka" y "del 168". Cambio, no veto.

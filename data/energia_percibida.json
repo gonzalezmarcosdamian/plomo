@@ -495,7 +495,9 @@
   "fuente": "escucha del 148 v2, 2026-09-28",
   "groove_ok": true,
   "referencia_de": "groove",
-  "favorito": true
+  "favorito": true,
+  "nota_168": "fogbows, OK aprobado",
+  "aprobado_en": "168 #4, 2026-12-14"
  },
  "42634301": {
   "artist": "Paul Deep AR",
@@ -1760,7 +1762,8 @@
  "142248341": {
   "artist": "Emi Galvan",
   "title": "Empathy (Extended Mix)",
-  "nota_168_3": "referencia de onda del 168 — textual: 'Quiero que empathy sea la onda de estos cambios que te pedí re hacelos' (2026-12-11)"
+  "nota_168_3": "referencia de onda del 168 — textual: 'Quiero que empathy sea la onda de estos cambios que te pedí re hacelos' (2026-12-11)",
+  "nota_168_final": "empathy termina muy disco segui por ahi (2026-12-14)"
  },
  "221831821": {
   "artist": "Fran Baigo",
@@ -1845,5 +1848,32 @@
   "fuente": "pedido del DJ, 2026-12-14",
   "cambiado_en": "set 168, 169 y el arbol de Navidad",
   "_no_es_veto": "pidio CAMBIARLO, no dijo nada de lo que el tema es. Lo habia elegido yo, no salio de su historial."
+ },
+ "37299186": {
+  "artist": "Maze 28",
+  "title": "Nocte",
+  "E_calc": 6.6,
+  "nota_168": "cambia de nuevo nocte elevaion subversion, mas color emocion brillo empathy termina muy disco segui por ahi",
+  "fuente": "escucha del 168 v9, 2026-12-14",
+  "cambiado_en": "set 168, 169 y el arbol de Navidad",
+  "_no_es_veto": "pidio CAMBIARLO: para ese lugar queria mas color, emocion y brillo."
+ },
+ "114312499": {
+  "artist": "Rockka",
+  "title": "Elevation",
+  "E_calc": 6.2,
+  "nota_168": "cambia de nuevo nocte elevaion subversion, mas color emocion brillo empathy termina muy disco segui por ahi",
+  "fuente": "escucha del 168 v9, 2026-12-14",
+  "cambiado_en": "set 168, 169 y el arbol de Navidad",
+  "_no_es_veto": "pidio CAMBIARLO: para ese lugar queria mas color, emocion y brillo."
+ },
+ "78510636": {
+  "artist": "Rockka",
+  "title": "Subversion",
+  "E_calc": 6.5,
+  "nota_168": "cambia de nuevo nocte elevaion subversion, mas color emocion brillo empathy termina muy disco segui por ahi",
+  "fuente": "escucha del 168 v9, 2026-12-14",
+  "cambiado_en": "set 168, 169 y el arbol de Navidad",
+  "_no_es_veto": "pidio CAMBIARLO: para ese lugar queria mas color, emocion y brillo."
  }
 }

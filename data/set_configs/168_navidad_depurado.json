@@ -316,5 +316,30 @@
   "juez": "OK",
   "opciones": "168 · Opciones rehecha con 7 temas suyos: Lose Your Mind, Auriga Moon | Conviction, Dodonpachi, Mutant | Tell You Later, Prismatik",
   "pendiente": "escucha del DJ; Rekordbox y el pen siguen en v8"
+ },
+ "v10": {
+  "fecha": "2026-12-14",
+  "textual": [
+   "fogbows, OK aprobado",
+   "cambia de nuevo nocte elevaion subversion, mas color emocion brillo empathy termina muy disco segui por ahi"
+  ],
+  "que_tiene_el_final_de_empathy": "drop final (268 s) contra el primero (145 s), por stems: melodia de 790 a 1270 Hz de centroide, 27% a 38% de su energia entre 1 y 4 kHz, +3 dB de nivel, acordes a contratiempo y hat abierto en el contra",
+  "entran": {
+   "8": "If I Win (Cosmonaut Extended Remix): el mas parecido a ese final de 92 medidos; suyo: 'temazo total, mi musica' (2026-09-23). OJO: del 150 lo saco con 'if i win, nada que ver' (2026-10-01)",
+   "9": "Around the World (Emi Galvan): lo toco el 2026-06-13 y el 2026-09-04",
+   "10": "Blackbirds (Tinlicker): lo toco el 2026-09-24; 7A y 0.03 de groove con Don't Leave Me"
+  },
+  "key": "en Rekordbox 9A-12B-8A-7A-7A; por croma Mi-Mi-La-Re-Re: If I Win comparte tonica con Empathy (9A 0.53, 12B 0.49), el salto de 4 pasos es solo de nombre",
+  "groove": [
+   0.44,
+   0.74,
+   1.11,
+   0.03
+  ],
+  "pases": "Empathy > If I Win: golpe 0 ms, pozo -5.8 dB, volumen sin medir (ventana corta). If I Win > Around the World: entra 2.1 dB mas fuerte. Around > Blackbirds y Blackbirds > Don't Leave Me: ok. Puentes del arbol: ok los tres",
+  "juez": "OK",
+  "la_medida_disco_no_predice_gusto": "en los 18 primeros (11 que dejo, 7 que saco) separaba; en 16 nuevos (5 y 11) AUC 0.58: no replica. Sirvio para reconocer el sonido pedido, no para predecir si le gusta",
+  "opciones": "168 · Opciones: 1 Soul Seek y 2 Love It (para el 8), 3 Night Falls (para el 9), 4 Fantom (para el 10). Los tres primeros estan bajados y sin importar",
+  "pendiente": "escucha del DJ de #8-#10; Rekordbox y el pen siguen en v8"
  }
 }

@@ -6,9 +6,10 @@
   "necesito darle un poco de cambios a como armamos los sets, necesito armarlo como un arbol y tener un poco de flexibilidad para tocar depende que vaya pasando , como lo imaginas al 168 asi ?",
   "armala asi para sync",
   "no editalo que si lo curo en uno tiene que ser curado en sus convinaciones",
-  "cambia habana , kaleidoscope nanda eureka"
+  "cambia habana , kaleidoscope nanda eureka",
+  "cambia de nuevo nocte elevaion subversion, mas color emocion brillo empathy termina muy disco segui por ahi"
  ],
- "origen": "las dos mitades son el 165 y el 168 v9 tal como estan en Spotify; comparten tronco y Your Love",
+ "origen": "las dos mitades son el 165 y el 168 v10 tal como estan en Spotify; comparten tronco y Your Love",
  "fuentes": [
   165,
   168
@@ -81,7 +82,7 @@
   {
    "clave": "2B",
    "lista": "2B · 168 · Fogbows",
-   "rol": "168 #4-#8 (v9): Fogbows, Love Made Me Do It, Looking For You, Empathy y Nocte, que abre el momento con Elevation y Subversion",
+   "rol": "168 #4-#8 (v10): Fogbows (aprobado por el DJ), Love Made Me Do It, Looking For You, Empathy e If I Win, que sigue el final de Empathy en el mismo tono",
    "tracks": [
     {
      "content_id": "116807064",
@@ -104,9 +105,9 @@
      "title": "Empathy (Extended Mix)"
     },
     {
-     "content_id": "37299186",
-     "artist": "Maze 28",
-     "title": "Nocte"
+     "content_id": "151391665",
+     "artist": "Kostya Outta, Liam Garcia",
+     "title": "If I Win (Cosmonaut Extended Remix)"
     }
    ]
   },
@@ -149,18 +150,18 @@
   },
   {
    "clave": "3B",
-   "lista": "3B · 168 · Elevation",
-   "rol": "168 #9-#13 (v9): Elevation es el nudo, se entra desde Control, A Better Place o Nocte y se sale a Olimpo; despues Subversion, que el DJ ya paso detras de Elevation, y Don't Leave Me",
+   "lista": "3B · 168 · Around the World",
+   "rol": "168 #9-#13 (v10): Around the World es el nudo, se entra desde Control, A Better Place o If I Win y se sale a Olimpo; despues Blackbirds y Don't Leave Me, los dos en 7A",
    "tracks": [
     {
-     "content_id": "114312499",
-     "artist": "Rockka",
-     "title": "Elevation"
+     "content_id": "43914218",
+     "artist": "Emi Galvan",
+     "title": "Around the World"
     },
     {
-     "content_id": "78510636",
-     "artist": "Rockka",
-     "title": "Subversion"
+     "content_id": "15302506",
+     "artist": "Tinlicker",
+     "title": "Blackbirds (Extended Mix)"
     },
     {
      "content_id": "213298326",
@@ -257,8 +258,8 @@
    "sale": "210398572",
    "sale_titulo": "A Better Place",
    "hacia": "3B",
-   "entra": "114312499",
-   "entra_titulo": "Elevation",
+   "entra": "43914218",
+   "entra_titulo": "Around the World",
    "para": "del 165 al 168 (salida temprana)"
   },
   {
@@ -266,14 +267,14 @@
    "sale": "8218025",
    "sale_titulo": "Control",
    "hacia": "3B",
-   "entra": "114312499",
-   "entra_titulo": "Elevation",
+   "entra": "43914218",
+   "entra_titulo": "Around the World",
    "para": "del 165 al 168"
   },
   {
    "desde": "3B",
-   "sale": "114312499",
-   "sale_titulo": "Elevation",
+   "sale": "43914218",
+   "sale_titulo": "Around the World",
    "hacia": "3A",
    "entra": "34012266",
    "entra_titulo": "Olimpo",
@@ -547,5 +548,5 @@
    ]
   ]
  },
- "pendiente": "Receta con el 168 v9, en Spotify desde el 2026-12-14 y sin su escucha. En Rekordbox y en el pen sigue el 168 v8 (2026-12-13): pasa cuando el DJ apruebe. Falta borrar en el pen las listas viejas del 168 v3, el sync no las saca"
+ "pendiente": "Receta con el 168 v10, en Spotify desde el 2026-12-14 y sin su escucha. En Rekordbox y en el pen sigue el 168 v8 (2026-12-13): pasa cuando el DJ apruebe. Falta borrar en el pen las listas viejas del 168 v3, el sync no las saca"
 }
