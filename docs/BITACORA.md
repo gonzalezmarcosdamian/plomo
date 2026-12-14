@@ -9,6 +9,27 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-12-14 (noche) — 168 v11: tres que nunca estuvieron en un set
+
+**El DJ:** "energia mejoro pero cambia los 3 amplia la busqueda estas incluyendo temas que ya hemos tenido en sets, no
+quiere decir que no los podaos tener pero ya los he sacado alguna vez". Tenía razón: If I Win había estado en cinco sets,
+Blackbirds en tres y Around the World en uno.
+
+**La búsqueda.** 241 temas de la biblioteca que nunca entraron a un set, 136 descargas del 12/12 y 183 bajados hoy de Muzpa.
+Se ordenaron por cercanía al final de Empathy, con la energía de la versión que le gustó.
+
+**Qué entró.** #8 Feel That Way (Dulus), #9 Extassy (Sébastien Léger) y #10 Nobody Knows (mezcla de L.GU.). Léger pasó el
+primero en su radio en junio, y el DJ había pedido algo "mas colorido y fiestero, tipo Sebastien Leger". En el 169 van
+Extassy y Feel That Way, en ese orden. El nudo del árbol pasa a ser Extassy.
+
+**Para que no se repita.** `src/plomo/usados.py` dice en qué sets estuvo un tema, aunque después haya salido, y avisa si fue
+otra versión. Así se cayó Tuesday Maybe: tuvo la de Guy J en el 51.
+
+**Dónde está.** 168 y 169 en Spotify, y `168 · Opciones` con dos pares nuevos. Los tres temas faltan importar; Rekordbox y el
+pen siguen en v8 / v4.
+
+---
+
 ## 2026-12-14 (después) — 168 v10: Fogbows aprobado, y el final disco de Empathy
 
 **El DJ:** "fogbows, OK aprobado" y "cambia de nuevo nocte elevaion subversion, mas color emocion brillo empathy termina

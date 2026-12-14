@@ -151,6 +151,13 @@ quedaron.
 - Lo que el DJ elige se respeta aunque sea ajeno.
 - Sus frases van a `energia_percibida.json` como veto de ESE set. Un "cambialo" no es veto.
 
+## Antes de proponer un tema, mira si ya estuvo en un set (2026-12-14)
+
+"estas incluyendo temas que ya hemos tenido en sets, no quiere decir que no los podaos tener pero ya los he sacado alguna
+vez". `PYTHONPATH=src python -m plomo.usados "Artista" "Titulo"` dice en que sets estuvo, tambien los que ya no lo tienen, y si
+fue otra version. Informa, no filtra: si igual lo propones, se lo decis. Cuando pide ampliar la busqueda, van los que dan
+"nunca" en las dos. `plomo.tocados` es otra cosa: mira lo que paso por el CDJ.
+
 ## Lo que tenes prohibido
 
 Armar un set sin haber preguntado el contexto: donde, a que hora, cuanto dura,

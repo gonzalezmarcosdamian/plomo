@@ -7,9 +7,10 @@
   "armala asi para sync",
   "no editalo que si lo curo en uno tiene que ser curado en sus convinaciones",
   "cambia habana , kaleidoscope nanda eureka",
-  "cambia de nuevo nocte elevaion subversion, mas color emocion brillo empathy termina muy disco segui por ahi"
+  "cambia de nuevo nocte elevaion subversion, mas color emocion brillo empathy termina muy disco segui por ahi",
+  "energia mejoro pero cambia los 3 amplia la busqueda estas incluyendo temas que ya hemos tenido en sets"
  ],
- "origen": "las dos mitades son el 165 y el 168 v10 tal como estan en Spotify; comparten tronco y Your Love",
+ "origen": "las dos mitades son el 165 y el 168 v11 tal como estan en Spotify; comparten tronco y Your Love",
  "fuentes": [
   165,
   168
@@ -82,7 +83,7 @@
   {
    "clave": "2B",
    "lista": "2B · 168 · Fogbows",
-   "rol": "168 #4-#8 (v10): Fogbows (aprobado por el DJ), Love Made Me Do It, Looking For You, Empathy e If I Win, que sigue el final de Empathy en el mismo tono",
+   "rol": "168 #4-#8 (v11): Fogbows (aprobado por el DJ), Love Made Me Do It, Looking For You, Empathy y Feel That Way, que sigue el brillo del final de Empathy",
    "tracks": [
     {
      "content_id": "116807064",
@@ -105,9 +106,9 @@
      "title": "Empathy (Extended Mix)"
     },
     {
-     "content_id": "151391665",
-     "artist": "Kostya Outta, Liam Garcia",
-     "title": "If I Win (Cosmonaut Extended Remix)"
+     "content_id": "muzpa:9402287",
+     "artist": "Dulus",
+     "title": "Feel That Way (Extended Mix)"
     }
    ]
   },
@@ -150,18 +151,18 @@
   },
   {
    "clave": "3B",
-   "lista": "3B · 168 · Around the World",
-   "rol": "168 #9-#13 (v10): Around the World es el nudo, se entra desde Control, A Better Place o If I Win y se sale a Olimpo; despues Blackbirds y Don't Leave Me, los dos en 7A",
+   "lista": "3B · 168 · Extassy",
+   "rol": "168 #9-#13 (v11): Extassy es el nudo, se entra desde Control, A Better Place o Feel That Way y se sale a Olimpo, que esta en el mismo tono; despues Nobody Knows y Don't Leave Me, tambien en 7A",
    "tracks": [
     {
-     "content_id": "43914218",
-     "artist": "Emi Galvan",
-     "title": "Around the World"
+     "content_id": "muzpa:6222222",
+     "artist": "Sebastien Leger",
+     "title": "Extassy (Original Mix)"
     },
     {
-     "content_id": "15302506",
-     "artist": "Tinlicker",
-     "title": "Blackbirds (Extended Mix)"
+     "content_id": "muzpa:6495612",
+     "artist": "Sound Quelle & Dolly Rae",
+     "title": "Nobody Knows (L.GU. Extended Remix)"
     },
     {
      "content_id": "213298326",
@@ -258,8 +259,8 @@
    "sale": "210398572",
    "sale_titulo": "A Better Place",
    "hacia": "3B",
-   "entra": "43914218",
-   "entra_titulo": "Around the World",
+   "entra": "muzpa:6222222",
+   "entra_titulo": "Extassy",
    "para": "del 165 al 168 (salida temprana)"
   },
   {
@@ -267,14 +268,14 @@
    "sale": "8218025",
    "sale_titulo": "Control",
    "hacia": "3B",
-   "entra": "43914218",
-   "entra_titulo": "Around the World",
+   "entra": "muzpa:6222222",
+   "entra_titulo": "Extassy",
    "para": "del 165 al 168"
   },
   {
    "desde": "3B",
-   "sale": "43914218",
-   "sale_titulo": "Around the World",
+   "sale": "muzpa:6222222",
+   "sale_titulo": "Extassy",
    "hacia": "3A",
    "entra": "34012266",
    "entra_titulo": "Olimpo",
@@ -548,5 +549,5 @@
    ]
   ]
  },
- "pendiente": "Receta con el 168 v10, en Spotify desde el 2026-12-14 y sin su escucha. En Rekordbox y en el pen sigue el 168 v8 (2026-12-13): pasa cuando el DJ apruebe. Falta borrar en el pen las listas viejas del 168 v3, el sync no las saca"
+ "pendiente": "Receta con el 168 v11, en Spotify desde el 2026-12-14 y sin su escucha. En Rekordbox y en el pen sigue el 168 v8 (2026-12-13): pasa cuando el DJ apruebe. Falta borrar en el pen las listas viejas del 168 v3, el sync no las saca. Feel That Way, Extassy y Nobody Knows estan bajados de Muzpa y sin importar a Rekordbox"
 }

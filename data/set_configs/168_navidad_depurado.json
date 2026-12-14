@@ -341,5 +341,30 @@
   "la_medida_disco_no_predice_gusto": "en los 18 primeros (11 que dejo, 7 que saco) separaba; en 16 nuevos (5 y 11) AUC 0.58: no replica. Sirvio para reconocer el sonido pedido, no para predecir si le gusta",
   "opciones": "168 · Opciones: 1 Soul Seek y 2 Love It (para el 8), 3 Night Falls (para el 9), 4 Fantom (para el 10). Los tres primeros estan bajados y sin importar",
   "pendiente": "escucha del DJ de #8-#10; Rekordbox y el pen siguen en v8"
+ },
+ "v11": {
+  "fecha": "2026-12-14",
+  "textual": [
+   "energia mejoro pero cambia los 3 amplia la busqueda estas incluyendo temas que ya hemos tenido en sets, no quiere decir que no los podaos tener pero ya los he sacado alguna vez"
+  ],
+  "filtro_nuevo": "ninguno de los tres, ni las opciones, estuvo en un set suyo (src/plomo/usados.py: listas numeradas de Rekordbox y toda version de set_targets en git). Tuesday Maybe (Way Out West) quedo afuera por eso: tuvo la mezcla de Guy J en el 51",
+  "busqueda": "241 temas de su biblioteca que nunca entraron a un set, 136 descargas del 12/12 y 183 bajados hoy de Muzpa (postproduction/catalogo_168_2026-12-14). De ahi, por cercania al final de Empathy y groove, 24 medidos por stems",
+  "entran": {
+   "8": "Feel That Way (Dulus, Extended): el mas brillante de los nuevos despues de Empathy (centroide 1393 Hz, 39% entre 1 y 4 kHz, hat a contratiempo). Lo paso Sebastien Leger en Lost Miracle Radio 094 (2026-06-03)",
+   "9": "Extassy (Sebastien Leger): el DJ habia pedido 'mas colorido y fiestero, tipo Sebastien Leger'. Groove 0.21 con Feel That Way. Lo pasaron Guy J b2b Guy Mantzur en Loveland 2022",
+   "10": "Nobody Knows (Sound Quelle & Dolly Rae, L.GU. Extended Remix): vocal, mismo sello que Empathy y 0.15 de groove con Don't Leave Me. De Muse, tambien mezcla de L.GU., dijo 'TREMENDO TEMA'"
+  },
+  "key": "9A-8A-7A-7A-7A segun Muzpa; por audio Feel That Way da 7A u 8A. Falta la de Rekordbox, que manda",
+  "groove": [
+   0.77,
+   0.21,
+   1.05,
+   0.15
+  ],
+  "energia": "se buscaron a la altura de los tres de v10: densidad 13.5, 13.5 y 12.3 (v10: 12.9, 12.6, 12.6); volumen medio -11.5, -10.8 y -10.3 dB (v10: -9.2, -11.6, -11.5)",
+  "pases": "golpes de los cuatro a 1 ms o menos. Empathy > Feel That Way y Nobody Knows > Don't Leave Me: ok. Feel That Way > Extassy: el grave cae 12.6 dB en el cambio (el limite es 12). Extassy > Nobody Knows: el cruce queda 2.6 dB arriba (el limite es 2). Puentes del arbol: A Better Place > Extassy y Extassy > Olimpo ok; Control > Extassy con los golpes justos y el volumen sin medir (ventana corta)",
+  "juez": "OK",
+  "opciones": "168 · Opciones: dos pares para el 8 y el 9. A: We Are Human (Max Freegrant & Slow Fish) + Morning Vibes (Kamilo Sanclemente & Dabeat). B: Impossible (Tali Muss) + Middle of Nowhere (Enamour & Y Bryan). Con cualquiera de los dos el juez da OK; los pases no se renderizaron",
+  "pendiente": "escucha del DJ de #8-#10; importar los tres a Rekordbox; Rekordbox y el pen siguen en v8"
  }
 }

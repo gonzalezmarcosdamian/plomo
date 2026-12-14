@@ -263,7 +263,10 @@
    "alcance": "el set 150",
    "fecha": "2026-10-01",
    "textual": "if i win, nada que ver"
-  }
+  },
+  "nota_168_v10": "energia mejoro pero cambia los 3 amplia la busqueda estas incluyendo temas que ya hemos tenido en sets, no quiere decir que no los podaos tener pero ya los he sacado alguna vez",
+  "cambiado_en_168": "set 168, 169 y el arbol de Navidad, 2026-12-14",
+  "_no_es_veto_168": "pidio CAMBIARLO porque ya lo habia tenido en un set y lo habia sacado. De la energia de los tres dijo que mejoro."
  },
  "43250172": {
   "artist": "Guy J",
@@ -1875,5 +1878,23 @@
   "fuente": "escucha del 168 v9, 2026-12-14",
   "cambiado_en": "set 168, 169 y el arbol de Navidad",
   "_no_es_veto": "pidio CAMBIARLO: para ese lugar queria mas color, emocion y brillo."
+ },
+ "43914218": {
+  "artist": "Emi Galvan",
+  "title": "Around the World",
+  "E_calc": 6.2,
+  "fuente": "escucha del 168 v10, 2026-12-14",
+  "nota_168_v10": "energia mejoro pero cambia los 3 amplia la busqueda estas incluyendo temas que ya hemos tenido en sets, no quiere decir que no los podaos tener pero ya los he sacado alguna vez",
+  "cambiado_en_168": "set 168, 169 y el arbol de Navidad, 2026-12-14",
+  "_no_es_veto_168": "pidio CAMBIARLO porque ya lo habia tenido en un set y lo habia sacado. De la energia de los tres dijo que mejoro."
+ },
+ "15302506": {
+  "artist": "Tinlicker",
+  "title": "Blackbirds (Extended Mix)",
+  "E_calc": 6.1,
+  "fuente": "escucha del 168 v10, 2026-12-14",
+  "nota_168_v10": "energia mejoro pero cambia los 3 amplia la busqueda estas incluyendo temas que ya hemos tenido en sets, no quiere decir que no los podaos tener pero ya los he sacado alguna vez",
+  "cambiado_en_168": "set 168, 169 y el arbol de Navidad, 2026-12-14",
+  "_no_es_veto_168": "pidio CAMBIARLO porque ya lo habia tenido en un set y lo habia sacado. De la energia de los tres dijo que mejoro."
  }
 }
