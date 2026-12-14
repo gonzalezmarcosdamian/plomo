@@ -9,6 +9,26 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-12-14 — 168 v9: cuatro cambios, esta vez desde lo que ya tocó
+
+**El DJ:** "cambia habana , kaleidoscope nanda eureka" y "del 168". Cambio, no veto.
+
+**Por qué cambió el método.** Los cuatro los había elegido yo midiendo audio, y con estos son diez de diez los que salieron.
+La lista de opciones, armada igual, quedó sin tocar. Ahora se parte de sus 100 tandas y de lo que elogió, y la medida queda
+sólo para descartar lo que no mezcla.
+
+**Qué entró.** #4 Fogbows ("tiene el groove", cinco tandas). #8-#10 Nocte > Elevation > Subversion, que pasó seguidos y en ese
+orden el 16 y el 30 de junio. En el 169 van Fogbows, Nocte y Elevation; en el árbol el nudo pasa de Nanda a Elevation.
+
+**Medido.** Juez OK en el 168. En el 169, pases de un paso .42 contra .38 de los pros: se deja, porque invertirlos rompe el
+orden que él tocó y está dentro de sus tandas. Once pases mezclados: nueve ok; Fogbows > Love sin volumen medido por ventana
+corta; Empathy > Nocte entra 4,2 dB más fuerte. Los once caminos del árbol, ok.
+
+**Dónde está.** 168 y 169 en Spotify. `168 · Opciones` rehecha con siete temas suyos. Rekordbox y el pen siguen en v8 / v4
+hasta que escuche.
+
+---
+
 ## 2026-12-13 (noche, después) — 168 v8 y 169 v4 en el pen, y por qué el sync no actualizaba listas
 
 **El DJ:** "si y hace sync y luego apaga la pc", a la pregunta de dar vuelta dos temas.

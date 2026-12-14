@@ -92,5 +92,13 @@
     "fecha": "2026-12-13",
     "cambio": "Love Made Me Do It antes que Looking For You, igual que en el 168 v8",
     "juez": "OK"
+  },
+  "v5": {
+    "fecha": "2026-12-14",
+    "cambio": "#4 Fogbows, #8 Nocte y #9 Elevation, igual que en el 168 v9",
+    "pases": "Elevation > Abundance: ok, 1.0 dB",
+    "juez": "un_paso .42 contra p90 .38 de los pros (igual que la v2); dentro del rango de sus tandas (p90 .57). Se deja el orden que el ya toco",
+    "key": "Elevation (7A) > Abundance (11A) queda a 4 pasos; antes eran 5",
+    "pendiente": "escucha del DJ; Rekordbox y el pen siguen en v4"
   }
 }

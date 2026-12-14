@@ -298,5 +298,23 @@
   "pases": "Habana > Love: golpe 0 ms, pozo -3.2 dB, volumen sin medir (ventana corta); Love > Looking: ok, 1 ms; Looking > Empathy: ok, 0 ms",
   "juez": "OK en el 168 y en el 169",
   "key": "6A-6A-5A-9A; el salto a Empathy pasa de 3 a 4 pasos"
+ },
+ "v9": {
+  "fecha": "2026-12-14",
+  "textual": [
+   "cambia habana , kaleidoscope nanda eureka",
+   "del 168"
+  ],
+  "metodo": "Los 10 reemplazos que elegi midiendo audio (2026-12-11 a 13) los saco todos. Esta vez se parte de su historial (100 tandas desde 2026-06-05) y de lo que elogio; key, BPM, groove y grave solo descartan",
+  "entran": {
+   "4": "Fogbows (Maze 28): 'tiene el groove' (2026-09-28), 5 tandas entre 2026-10-19 y 2026-11-19; a Love Made Me Do It 0.05 de groove",
+   "8-10": "Nocte (Maze 28) > Elevation > Subversion (Rockka): seguidos y en ese orden en sus tandas del 2026-06-16 y 2026-06-30"
+  },
+  "key": "8A-8A-6A-5A-9A-8A-7A-7A-7A",
+  "pases": "Molicocha > Fogbows, Nocte > Elevation, Elevation > Subversion y Subversion > Don't Leave Me: ok. Fogbows > Love: golpe 0 ms, pozo -4.0 dB, volumen sin medir (ventana corta). Empathy > Nocte: golpe 0 ms, pozo -6.5 dB, pero Nocte entra 4.2 dB mas fuerte (REVISAR: bajar la ganancia)",
+  "groove": "Elevation > Subversion da 1.34, apenas arriba del 1.25 de los pros; el DJ ya lo paso dos veces",
+  "juez": "OK",
+  "opciones": "168 · Opciones rehecha con 7 temas suyos: Lose Your Mind, Auriga Moon | Conviction, Dodonpachi, Mutant | Tell You Later, Prismatik",
+  "pendiente": "escucha del DJ; Rekordbox y el pen siguen en v8"
  }
 }

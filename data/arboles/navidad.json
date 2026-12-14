@@ -1,13 +1,14 @@
 {
  "nombre": "Navidad · Árbol",
  "carpeta_padre": "0 Fechas",
- "fecha": "2026-12-13",
+ "fecha": "2026-12-14",
  "textual": [
   "necesito darle un poco de cambios a como armamos los sets, necesito armarlo como un arbol y tener un poco de flexibilidad para tocar depende que vaya pasando , como lo imaginas al 168 asi ?",
   "armala asi para sync",
-  "no editalo que si lo curo en uno tiene que ser curado en sus convinaciones"
+  "no editalo que si lo curo en uno tiene que ser curado en sus convinaciones",
+  "cambia habana , kaleidoscope nanda eureka"
  ],
- "origen": "las dos mitades son el 165 y el 168 v8 tal como estan en Spotify; comparten tronco y Your Love",
+ "origen": "las dos mitades son el 165 y el 168 v9 tal como estan en Spotify; comparten tronco y Your Love",
  "fuentes": [
   165,
   168
@@ -79,13 +80,13 @@
   },
   {
    "clave": "2B",
-   "lista": "2B · 168 · Habana",
-   "rol": "168 #4-#8 (v8): Habana, Love Made Me Do It, Looking For You, Empathy y Kaleidoscope, que abre el momento con Nanda",
+   "lista": "2B · 168 · Fogbows",
+   "rol": "168 #4-#8 (v9): Fogbows, Love Made Me Do It, Looking For You, Empathy y Nocte, que abre el momento con Elevation y Subversion",
    "tracks": [
     {
-     "content_id": "174650169",
-     "artist": "John Cosani",
-     "title": "Habana (Original Mix)"
+     "content_id": "116807064",
+     "artist": "Maze 28",
+     "title": "Fogbows"
     },
     {
      "content_id": "138530727",
@@ -103,9 +104,9 @@
      "title": "Empathy (Extended Mix)"
     },
     {
-     "content_id": "100561540",
-     "artist": "HAFT",
-     "title": "Kaleidoscope (Original Mix)"
+     "content_id": "37299186",
+     "artist": "Maze 28",
+     "title": "Nocte"
     }
    ]
   },
@@ -148,18 +149,18 @@
   },
   {
    "clave": "3B",
-   "lista": "3B · 168 · Nanda",
-   "rol": "168 #9-#13 (v8): Nanda es el nudo, se entra desde Control, A Better Place o Kaleidoscope y se sale a Olimpo; despues el momento Eureka + Don't Leave Me",
+   "lista": "3B · 168 · Elevation",
+   "rol": "168 #9-#13 (v9): Elevation es el nudo, se entra desde Control, A Better Place o Nocte y se sale a Olimpo; despues Subversion, que el DJ ya paso detras de Elevation, y Don't Leave Me",
    "tracks": [
     {
-     "content_id": "85629404",
-     "artist": "M.O.S.",
-     "title": "Nanda (Roger Martinez Remix)"
+     "content_id": "114312499",
+     "artist": "Rockka",
+     "title": "Elevation"
     },
     {
-     "content_id": "182522472",
-     "artist": "Maze 28",
-     "title": "Eureka (Original Mix)"
+     "content_id": "78510636",
+     "artist": "Rockka",
+     "title": "Subversion"
     },
     {
      "content_id": "213298326",
@@ -256,8 +257,8 @@
    "sale": "210398572",
    "sale_titulo": "A Better Place",
    "hacia": "3B",
-   "entra": "85629404",
-   "entra_titulo": "Nanda",
+   "entra": "114312499",
+   "entra_titulo": "Elevation",
    "para": "del 165 al 168 (salida temprana)"
   },
   {
@@ -265,14 +266,14 @@
    "sale": "8218025",
    "sale_titulo": "Control",
    "hacia": "3B",
-   "entra": "85629404",
-   "entra_titulo": "Nanda",
+   "entra": "114312499",
+   "entra_titulo": "Elevation",
    "para": "del 165 al 168"
   },
   {
    "desde": "3B",
-   "sale": "85629404",
-   "sale_titulo": "Nanda",
+   "sale": "114312499",
+   "sale_titulo": "Elevation",
    "hacia": "3A",
    "entra": "34012266",
    "entra_titulo": "Olimpo",
@@ -546,5 +547,5 @@
    ]
   ]
  },
- "pendiente": "En Rekordbox desde el 2026-12-13 con el 168 v8. En el pen desde el 2026-12-13; falta borrar ahi las listas viejas del 168 v3, el sync no las saca"
+ "pendiente": "Receta con el 168 v9, en Spotify desde el 2026-12-14 y sin su escucha. En Rekordbox y en el pen sigue el 168 v8 (2026-12-13): pasa cuando el DJ apruebe. Falta borrar en el pen las listas viejas del 168 v3, el sync no las saca"
 }
