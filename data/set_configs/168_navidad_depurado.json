@@ -406,7 +406,7 @@
   "busqueda": "524 de Muzpa que pasan el filtro, 260 nunca usados, 72 bajados (postproduction/catalogo_168_2026-12-14); 224 temas medidos por stems",
   "entran": {
    "9": "Impossible (Tali Muss, Extended) 9A 123",
-   "10": "Love It (D-Nox & Elan Myles) 9B 124",
+   "10": "Love It (D-Nox & Elan Myles) 6A en Rekordbox, 124. Muzpa decia 9B y el audio acompaña mas a 9B (.77 contra .67)",
    "11": "Lasa (JFR) 9A 123, ya en la biblioteca",
    "12": "TCL (Estiva, Extended) 7A 124: del que remezclo In The Ocean"
   },
@@ -417,11 +417,12 @@
    "si_no_los_toca": "Pulente > Tangiers es el pase de la v12",
    "ya_estuvieron": "Metro en 154, 156 y 163; Grey Area en 154, 158 y 163"
   },
-  "key": "9A-9A-9B-9A-7A-7A (In The Ocean, Impossible, Love It y TCL segun Muzpa y audio; falta la de Rekordbox)",
+  "key": "9A-9A-6A-9A-7A-7A, las de Rekordbox. En la rueda Love It queda a 3 pasos de Impossible y de Lasa; si es 9B, a 1",
   "rueda_desde_empathy": [
    0,
-   1,
-   1,
+   0,
+   3,
+   3,
    2,
    0,
    3,
@@ -446,8 +447,10 @@
   ],
   "pases": "el set entero de 22 temas renderizado de punta a punta: bombos a 1 ms o menos y los 21 pases ok. Puentes del arbol: los cuatro nuevos ok",
   "duracion": "1h57",
-  "juez": "OK",
+  "juez": "OK, tambien con las keys de Rekordbox",
   "opciones": "168 · Opciones: Revizor (en lugar de Love It) y Feel The Moment (entre TCL y Mesopotamia). Juez OK y pases ok",
-  "pendiente": "escucha del DJ de #9 a #12 y de los dos agregados; importar In The Ocean, Impossible, Love It y TCL; Rekordbox y el pen siguen en v8"
+  "pendiente": "escucha del DJ de #9 a #12 y de los dos agregados; borrar 14 listas viejas en el pen",
+  "rekordbox": "2026-12-14: 168, 169, arbol y pool escritos. Impossible figura con E:3.6: es el error conocido de la formula cuando el bajo arranca en 0 s, no su energia",
+  "pen": "listo en Rekordbox y en el pen (2026-12-14)"
  }
 }

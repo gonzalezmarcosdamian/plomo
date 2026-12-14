@@ -9,6 +9,30 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-12-14 (Rekordbox y pen) — 168 v13, 169 v9, árbol y pool
+
+**El DJ:** "actualiza rekor y yo hago sync", y enseguida "hace el sync vos y expulsa el pen".
+
+**Import.** In The Ocean, Impossible, Love It, TCL y Nobody Knows con `importar.py`: 3304 temas. Nobody Knows va al pool.
+
+**Rekordbox.** 168 (22 temas, 1h57), árbol y `168 · Pool · After Bibi · Navidad` en `0 Fechas`; 169 (20) en `Sets Armados`. Las
+18 listas iguales a la receta, y las tres que están en Spotify iguales a Spotify. El revisor aprobó.
+
+**Love It.** Rekordbox lo puso en 6A y Muzpa decía 9B. El audio da 9B .77 contra 6A .67. Con 6A el juez también da OK, pero
+queda a tres pasos de Impossible y de Lasa. Es el mismo caso que Kaleidoscope y Nanda el 13/12.
+
+**Impossible figura con E:3.6.** El bajo arranca en 0 s y la fórmula lo lee como "desconocido"; además tomó como breakdown el
+corte corto de 4:56 y no el largo de 3:22. No se corrigió a mano: falta arreglar la fórmula (`energy.py`).
+
+**El pen.** Sync hecho: las 18 listas iguales a la receta en `export.pdb` y los cinco temas nuevos copiados. Las listas que
+cambiaron de nombre dejaron la vieja al lado: son 14 para borrar a mano, anotadas en `docs/sets/navidad_arbol.md`.
+
+**La expulsión no salió.** Docker Desktop monta todos los discos y no suelta el pen (`dllhost` con `vp9fs.dll`, veto 6). Se
+desmontaron dos de sus accesos sin forzar; el último no cedió. Cerrar Docker lo suelta, pero tenía corriendo la base de otro
+proyecto. El pen está en "extracción rápida", con Rekordbox cerrado y todo bajado a disco.
+
+---
+
 ## 2026-12-14 (v13) — 168: el registro de In The Ocean, y dos de Simon agregados
 
 **El DJ:** "sin perderlos y dejarlo en un pool , cambia de movin hasta now is just a dream, con el registro de in the ocean que estuvo muy bien". Después: "mete metro y grey area de simon en la lista sin tocar nada, solo ordenalo segun la mejor forma de mezclarlo que sean agregados yo veo luego si los tocos, pero ubicamelos" y "no la decision de ubicarlos que sea conforme a como esta hecho el 168 , segun tu criterio de dj".

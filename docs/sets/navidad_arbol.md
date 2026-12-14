@@ -1,9 +1,11 @@
 # Navidad · Árbol
 
-> **Al 14/12:** esta hoja es la del 168 v13, que está en Spotify para escuchar. **En Rekordbox y en el pen sigue la v8**, con
-> Habana (#4), Kaleidoscope (#8), Nanda (#9, el nudo) y Eureka (#10). En el pen quedan al lado seis listas
-> viejas del árbol: `2B · Crossing the Styx`, `3B · Get Down`, `4B · Tangiers` y los puentes `A Better Place > Reborn`,
-> `Control > Get Down` y `Shine Tomorrow > Olimpo`. Van a borrarse a mano.
+> **Al 14/12:** esta hoja es la del 168 v13. Está en Spotify, en Rekordbox y en el pen.
+> El sync trae las listas nuevas pero no saca las viejas. Para borrar a mano en el pen, en las dos bibliotecas:
+> - en esta carpeta: `2B · Crossing the Styx`, `2B · Habana`, `3B · Get Down`, `3B · Nanda`, `4B · Tangiers`, `4B · Pulente · 26'`
+> - en los puentes: `A Better Place > Reborn`, `A Better Place > Nanda`, `Control > Get Down`, `Control > Nanda`,
+>   `Shine Tomorrow > Olimpo` y `Nanda > Olimpo`
+> - afuera, en `0 Fechas`: el 168 de 2h10 y el de 1h50. El bueno es el de 1h57.
 
 En Rekordbox va en: `0 Fechas / Navidad · Árbol`. La receta está en `data/arboles/navidad.json`
 y se rearma con `python scripts/build_arbol.py navidad --escribir`.
@@ -25,7 +27,7 @@ se puede pasar de uno al otro en los nudos.
                 Olimpo  ←──────────────────── Impossible  (salida temprana)
                 Olimpo  ←──────────────────── TCL
               │                                            │
-       3A · 165 · OLIMPO 33'                        3B · 168 · IMPOSSIBLE 24'
+       3A · 165 · OLIMPO 33'                        3B · 168 · IMPOSSIBLE 26'
        Olimpo · Amnesia · Thrill · Aria ·           Impossible · Love It ·
                                                     Lasa · TCL ·
        Eterno · Crisopea                            Mesopotamia
@@ -34,7 +36,7 @@ se puede pasar de uno al otro en los nudos.
                 Tangiers ───────→ Jumbo      (del 168 al 165)
                 Aria ───────────→ Permission (atajo desde el 165)
               │                                            │
-       4A · 165 · JUMBO 16'                         4B · 168 · PULENTE 37'
+       4A · 165 · JUMBO 16'                         4B · 168 · PULENTE 38'
        Jumbo · Nothing Like It Was · Mui            Pulente · Metro · Grey Area ·
                                                     Tangiers · Mantra ·
                                                     Permission · Estimulo
@@ -73,7 +75,9 @@ Lo que escuchaste y lo que no:
 - Metro (#15) y Grey Area (#16) son agregados: pediste verlos ubicados y decidir después si los tocás. Si no los tocás,
   Pulente sigue directo a Tangiers, como antes.
 - En `168 · Opciones` hay dos más: 1 en lugar de Love It, y 2 entre TCL y Mesopotamia. Tampoco estuvieron en un set tuyo.
-- Faltan importar In The Ocean, Impossible, Love It y TCL. Lasa, Metro y Grey Area ya están en Rekordbox.
+- Love It quedó en 6A en Rekordbox, y Muzpa decía 9B. El audio acompaña más a 9B. Si al mezclarlo con Impossible o Lasa algo
+  choca, el reemplazo es Revizor, el 1 de `168 · Opciones`.
+- Impossible figura con energía 3.6 en Rekordbox. Es un error del cálculo, no su energía.
 
 ## Qué cambia en cada nudo
 
@@ -89,22 +93,22 @@ Lo que escuchaste y lo que no:
 
 ## Cuánto dura cada camino
 
-Los caminos que pasan por 2B o 3B son aproximados hasta que los cuatro que faltan importar estén en Rekordbox. Metro y Grey Area suman 11 minutos a los que pasan por 4B.
+Metro y Grey Area suman 11 minutos a los que pasan por 4B.
 
 | Camino | Temas | Duración |
 |---|---|---|
 | A · A · A (= el 165) | 20 | 1h48 |
 | B · B · B (= el 168) | 22 | 1h57 |
 | A · A · B | 26 | 2h20 |
-| A · B · A (entra por TCL) | 20 | 1h50 |
+| A · B · A (entra por TCL) | 20 | 1h49 |
 | A · B · B (entra por TCL) | 21 | 1h51 |
-| B · A · A (con Impossible antes de Olimpo) | 19 | 1h45 |
-| B · A · A tarde (de Impossible a TCL y Olimpo) | 22 | 1h58 |
+| B · A · A (con Impossible antes de Olimpo) | 19 | 1h44 |
+| B · A · A tarde (de Impossible a TCL y Olimpo) | 22 | 1h59 |
 | B · A · B | 25 | 2h16 |
-| B · B · A | 21 | 1h55 |
+| B · B · A | 21 | 1h56 |
 | A · A, atajo Aria → Permission | 18 | 1h35 |
-| B · A, atajo Aria → Permission | 17 | 1h30 |
-| A Better Place → Impossible | 22 | 1h54 |
+| B · A, atajo Aria → Permission | 17 | 1h31 |
+| A Better Place → Impossible | 22 | 1h55 |
 
 ## Los puentes
 

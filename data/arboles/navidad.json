@@ -110,7 +110,7 @@
      "title": "Empathy (Extended Mix)"
     },
     {
-     "content_id": "muzpa:8217275",
+     "content_id": "231253158",
      "artist": "Olivier Weiter, Forniva, Veljko Jovic",
      "title": "In The Ocean (Estiva Remix Extended)"
     }
@@ -161,12 +161,12 @@
     {
      "artist": "Tali Muss",
      "title": "Impossible (Extended Mix)",
-     "content_id": "muzpa:7738224"
+     "content_id": "34423963"
     },
     {
      "artist": "D-Nox, Elan Myles",
      "title": "Love It (Original Mix)",
-     "content_id": "muzpa:8213393"
+     "content_id": "157197421"
     },
     {
      "artist": "JFR",
@@ -176,7 +176,7 @@
     {
      "artist": "Estiva",
      "title": "TCL (Extended Mix)",
-     "content_id": "muzpa:9147258"
+     "content_id": "256833295"
     },
     {
      "content_id": "183884287",
@@ -188,7 +188,7 @@
   {
    "clave": "4A",
    "lista": "4A · 165 · Jumbo",
-   "rol": "165 #17-#19: Jumbo (heroico, pico total, en MI_SONIDO) y despues Nothing Like It Was y Mui (densidad 10.5 y 9.8, lo mas liviano despues de Your Love); cierra entre 13 y 19 min antes que 4B",
+   "rol": "165 #17-#19: Jumbo (heroico, pico total, en MI_SONIDO) y despues Nothing Like It Was y Mui (densidad 10.5 y 9.8, lo mas liviano despues de Your Love); cierra media hora antes que 4B viniendo de 3A, y casi a la vez viniendo de 3B",
    "tracks": [
     {
      "content_id": "83535228",
@@ -273,7 +273,7 @@
    "sale": "210398572",
    "sale_titulo": "A Better Place",
    "hacia": "3B",
-   "entra": "muzpa:7738224",
+   "entra": "34423963",
    "entra_titulo": "Impossible",
    "para": "del 165 al 168 (salida temprana)"
   },
@@ -282,13 +282,13 @@
    "sale": "8218025",
    "sale_titulo": "Control",
    "hacia": "3B",
-   "entra": "muzpa:9147258",
+   "entra": "256833295",
    "entra_titulo": "TCL",
    "para": "del 165 al 168"
   },
   {
    "desde": "3B",
-   "sale": "muzpa:7738224",
+   "sale": "34423963",
    "sale_titulo": "Impossible",
    "hacia": "3A",
    "entra": "34012266",
@@ -297,7 +297,7 @@
   },
   {
    "desde": "3B",
-   "sale": "muzpa:9147258",
+   "sale": "256833295",
    "sale_titulo": "TCL",
    "hacia": "3A",
    "entra": "34012266",
@@ -597,5 +597,5 @@
    ]
   ]
  },
- "pendiente": "Receta con el 168 v13, en Spotify desde el 2026-12-14 y sin su escucha. En Rekordbox y en el pen sigue el 168 v8 (2026-12-13): pasa cuando el DJ apruebe. Falta borrar en el pen las listas viejas del 168 v3, el sync no las saca. In The Ocean, Impossible, Love It y TCL estan bajados de Muzpa y sin importar a Rekordbox"
+ "pendiente": "El 168 v13 esta en Spotify, en Rekordbox y en el pen desde el 2026-12-14. Falta borrar a mano en el pen 14 listas viejas (docs/sets/navidad_arbol.md), el sync no las saca, y la escucha de #9 a #12 y de los dos de Simon"
 }

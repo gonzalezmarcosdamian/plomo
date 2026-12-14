@@ -3826,10 +3826,10 @@ Linea Zero y Kashmir. OK de la referencia (pros y sus tandas) y sin rachas de ba
 | 11 | M.O.S. | Skywalkers (Extended Mix) | 126 | 5.6 |
 
 
-## Set 168. 168. After Bibi · Lo curado del 166 y 167 — 1h50 — Navidad
-**Armado:** 2026-12-13  
-**Duracion:** 1.8h  
-**Tracks:** 20  
+## Set 168. 168. After Bibi · Lo curado del 166 y 167 — 1h57 — Navidad
+**Armado:** 2026-12-14  
+**Duracion:** 2.0h  
+**Tracks:** 22  
 **BPM range:** 100-140  
 
 | # | Artist | Title | BPM | E |
@@ -3837,27 +3837,29 @@ Linea Zero y Kashmir. OK de la referencia (pros y sus tandas) y sin rachas de ba
 | 1 | Kamilo Sanclemente | Astronauts Nightmares (DJ Ruby Extended Remix) | 123 | 7.4 |
 | 2 | Julian Nates | Simulator Reset (Original Mix) | 123 | 5.3 |
 | 3 | Melodiam (AR) | Molicocha (Extended Mix) | 123 | 6.1 |
-| 4 | John Cosani | Habana (Original Mix) | 122 | 6.3 |
+| 4 | Maze 28 | Fogbows | 122 | 6.3 |
 | 5 | Moshic | Love Made Me Do It (Guy J Remix) | 124 | 5.7 |
 | 6 | Kamilo Sanclemente, Mauro Aguirre | Looking For You (Extended Mix) | 123 | 6.9 |
 | 7 | Emi Galvan | Empathy (Extended Mix) | 123 | 6.0 |
-| 8 | HAFT | Kaleidoscope (Original Mix) | 124 | 4.7 |
-| 9 | M.O.S. | Nanda (Roger Martinez Remix) | 123 | 6.3 |
-| 10 | Maze 28 | Eureka (Original Mix) | 122 | 6.9 |
-| 11 | Ed Steele, Anna Speedy | Don't Leave Me (D-Nox & André Moret Extended Remix) | 123 | 4.9 |
-| 12 | Andre Moret | Now Is Just A Dream (Extended Mix) | 123 | 6.2 |
+| 8 | Olivier Weiter, Forniva, Veljko Jovic | In The Ocean (Estiva Remix) (Extended) | 123 | 6.4 |
+| 9 | Tali Muss | Impossible (Extended Mix) | 123 | 3.6 |
+| 10 | D-Nox, Elan Myles | Love It (Original Mix) | 124 | 6.8 |
+| 11 | JFR | Lasa (Original Mix)  | 123 | 6.9 |
+| 12 | Estiva | TCL (Extended Mix) | 124 | 5.6 |
 | 13 | Rauschhaus, Peer Kusiv | Mesopotamia (Extended Mix) | 123 | 5.3 |
 | 14 | This Guy Ben | Pulente (Extended Mix) | 124 | 6.4 |
-| 15 | Kamilo Sanclemente | Tangiers (Original Mix) | 123 | 6.9 |
-| 16 | Durante, Mayro | Mantra (Extended Mix) | 124 | 6.0 |
-| 17 | Albuquerque | Permission (Original Mix) | 126 | 1.4 |
-| 18 | Ezequiel Arias | Estimulo (Extended Mix) | 125 | 2.2 |
-| 19 | Kostya Outta | Through The Clouds (Original Mix) | 124 | 5.0 |
-| 20 | D-Nox | Your Love (Extended Mix) | 124 | 5.6 |
+| 15 | Josh Wink, Simon Vuarambon | Metro (Simon Vuarambon Rework) | 124 | 5.4 |
+| 16 | Simon Vuarambon | Grey Area (Original Mix) | 123 | 5.7 |
+| 17 | Kamilo Sanclemente | Tangiers (Original Mix) | 123 | 6.9 |
+| 18 | Durante, Mayro | Mantra (Extended Mix) | 124 | 6.0 |
+| 19 | Albuquerque | Permission (Original Mix) | 126 | 1.4 |
+| 20 | Ezequiel Arias | Estimulo (Extended Mix) | 125 | 2.2 |
+| 21 | Kostya Outta | Through The Clouds (Original Mix) | 124 | 5.0 |
+| 22 | D-Nox | Your Love (Extended Mix) | 124 | 5.6 |
 
 
 ## Set 169. 169. 168 x 150 · con el tramo oscuro — 1h50 — 2026-12-12
-**Armado:** 2026-12-13  
+**Armado:** 2026-12-14  
 **Duracion:** 1.8h  
 **Tracks:** 20  
 **BPM range:** 120-126  
@@ -3867,12 +3869,12 @@ Linea Zero y Kashmir. OK de la referencia (pros y sus tandas) y sin rachas de ba
 | 1 | Kamilo Sanclemente | Astronauts Nightmares (DJ Ruby Extended Remix) | 123 | 7.4 |
 | 2 | Julian Nates | Simulator Reset (Original Mix) | 123 | 5.3 |
 | 3 | Melodiam (AR) | Molicocha (Extended Mix) | 123 | 6.1 |
-| 4 | John Cosani | Habana (Original Mix) | 122 | 6.3 |
+| 4 | Maze 28 | Fogbows | 122 | 6.3 |
 | 5 | Moshic | Love Made Me Do It (Guy J Remix) | 124 | 5.7 |
 | 6 | Kamilo Sanclemente, Mauro Aguirre | Looking For You (Extended Mix) | 123 | 6.9 |
 | 7 | Emi Galvan | Empathy (Extended Mix) | 123 | 6.0 |
-| 8 | HAFT | Kaleidoscope (Original Mix) | 124 | 4.7 |
-| 9 | M.O.S. | Nanda (Roger Martinez Remix) | 123 | 6.3 |
+| 8 | Olivier Weiter, Forniva, Veljko Jovic | In The Ocean (Estiva Remix) (Extended) | 123 | 6.4 |
+| 9 | JFR | Lasa (Original Mix)  | 123 | 6.9 |
 | 10 | Paul Thomas, Maze 28 | Abundance (Original Mix) | 123 | 7.1 |
 | 11 | Agustin Pietrocola | Sizer (Original Mix) | 123 | 5.2 |
 | 12 | Rabiee Ahmad, Hassan Tariq Khan | In Another Time (Original Mix) | 122 | 7.5 |
