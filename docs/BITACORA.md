@@ -9,6 +9,26 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-12-13 (noche, después) — 168 v8 y 169 v4 en el pen, y por qué el sync no actualizaba listas
+
+**El DJ:** "si y hace sync y luego apaga la pc", a la pregunta de dar vuelta dos temas.
+
+**El cambio.** Love Made Me Do It (#5) antes que Looking For You (#6) en el 168, el 169 y la rama 2B, como los pasó en su
+última tanda. Juez OK en los dos sets. Love > Looking y Looking > Empathy dan ok; Habana > Love da golpe 0 ms y pozo -3,2 dB,
+con el volumen sin medir por ventana corta. Looking For You (5A) > Empathy (9A) queda a cuatro pasos; antes eran tres.
+
+**El sync.** El primero trajo el 168, el 169 y la 2B, y dejó viejas la 3B, la 4B y tres puentes. Causa: el Sync Manager
+compara el `Timestamp` de cada lista en `masterPlaylists6.xml` con el del pen, y `build_set.py` / `build_arbol.py` cambiaban
+la base sin tocarlo. Con la fecha puesta en esas cinco, el segundo SYNC las llevó. Es lo que pasaba con el 157 en octubre.
+Los dos scripts ya la ponen cuando cambian los temas o el nombre (`marcar_cambio`, con tests).
+
+**Verificado en el pen:** 168, 169, las ocho ramas y los seis puentes iguales a la receta, en `export.pdb`; la OneLibrary va
+cifrada y de ella solo se ve el mapeo, que tiene las cinco. Audio de los tres temas nuevos, copiado.
+
+**Queda:** borrar a mano siete listas viejas del pen, en las dos bibliotecas: 168 de 2h10, 2B Crossing the Styx, 3B Get Down,
+4B Tangiers, A Better Place > Reborn, Control > Get Down y Shine Tomorrow > Olimpo. El permiso para borrarlas lo rechazó el
+modo automático. Falta la escucha del DJ.
+
 ## 2026-12-13 (noche) — 168 v7, 169 v3 y árbol en Rekordbox, listos para el sync
 
 **El DJ:** "esta para hacer sync el pen ?" y, a la propuesta de importar y pasar las tres piezas, "hace todo si".

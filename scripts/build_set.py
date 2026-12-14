@@ -27,7 +27,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 
 from plomo import config
 from plomo.set_builder import SetConfig, Movement, build_set
-from plomo.rekordbox_db import RekordboxDB
+from plomo.rekordbox_db import RekordboxDB, marcar_cambio
 import sqlcipher3
 
 SETS_ARMADOS_PARENT = "1975667623"
@@ -235,6 +235,12 @@ def resolve_tracks(con, target: dict) -> list[dict]:
     return resolved
 
 
+def ids_de(con, playlist_id: str) -> list[str]:
+    return [str(c) for (c,) in con.execute(
+        "SELECT ContentID FROM djmdSongPlaylist WHERE PlaylistID=? AND rb_local_deleted=0 ORDER BY TrackNo",
+        (playlist_id,))]
+
+
 def rebuild_playlist(con, playlist_id: str, tracks: list[dict], ts: str) -> int:
     viejas = con.execute(
         "SELECT ID FROM djmdSongPlaylist WHERE PlaylistID=? AND rb_local_deleted=0",
@@ -420,8 +426,12 @@ def build_one(set_num: int, dry: bool = False, rename: bool = False) -> None:
         rename_playlist(con, pl_id, nuevo_nombre, ts)
         print(f"  renombrada: {pl_name!r} -> {nuevo_nombre!r}")
         pl_name = nuevo_nombre
+    antes = ids_de(con, pl_id)
     n = rebuild_playlist(con, pl_id, tracks, ts)
     con.commit()
+    # Sin fecha nueva en el XML el Sync Manager da la lista por sincronizada y el pen queda viejo
+    if renombrar or antes != ids_de(con, pl_id):
+        marcar_cambio([pl_id])
     con.close()
 
     print(f"\nPlaylist reconstruida: {n} tracks")

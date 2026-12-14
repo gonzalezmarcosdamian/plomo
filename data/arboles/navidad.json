@@ -7,7 +7,7 @@
   "armala asi para sync",
   "no editalo que si lo curo en uno tiene que ser curado en sus convinaciones"
  ],
- "origen": "las dos mitades son el 165 y el 168 v7 tal como estan en Spotify; comparten tronco y Your Love",
+ "origen": "las dos mitades son el 165 y el 168 v8 tal como estan en Spotify; comparten tronco y Your Love",
  "fuentes": [
   165,
   168
@@ -80,7 +80,7 @@
   {
    "clave": "2B",
    "lista": "2B · 168 · Habana",
-   "rol": "168 #4-#8 (v7): Habana, Looking For You, Love Made Me Do It, Empathy y Kaleidoscope, que abre el momento con Nanda",
+   "rol": "168 #4-#8 (v8): Habana, Love Made Me Do It, Looking For You, Empathy y Kaleidoscope, que abre el momento con Nanda",
    "tracks": [
     {
      "content_id": "174650169",
@@ -88,14 +88,14 @@
      "title": "Habana (Original Mix)"
     },
     {
-     "content_id": "89039390",
-     "artist": "Kamilo Sanclemente, Mauro Aguirre",
-     "title": "Looking For You (Extended Mix)"
-    },
-    {
      "content_id": "138530727",
      "artist": "Moshic",
      "title": "Love Made Me Do It (Guy J Remix)"
+    },
+    {
+     "content_id": "89039390",
+     "artist": "Kamilo Sanclemente, Mauro Aguirre",
+     "title": "Looking For You (Extended Mix)"
     },
     {
      "content_id": "142248341",
@@ -149,7 +149,7 @@
   {
    "clave": "3B",
    "lista": "3B · 168 · Nanda",
-   "rol": "168 #9-#13 (v7): Nanda es el nudo, se entra desde Control, A Better Place o Kaleidoscope y se sale a Olimpo; despues el momento Eureka + Don't Leave Me",
+   "rol": "168 #9-#13 (v8): Nanda es el nudo, se entra desde Control, A Better Place o Kaleidoscope y se sale a Olimpo; despues el momento Eureka + Don't Leave Me",
    "tracks": [
     {
      "content_id": "85629404",
@@ -546,5 +546,5 @@
    ]
   ]
  },
- "pendiente": "En Rekordbox desde el 2026-12-13 con el 168 v7. El pen tiene el arbol del 168 v3 hasta el proximo sync; ahi hay que borrar las listas viejas, el sync no las saca"
+ "pendiente": "En Rekordbox desde el 2026-12-13 con el 168 v8. En el pen desde el 2026-12-13; falta borrar ahi las listas viejas del 168 v3, el sync no las saca"
 }

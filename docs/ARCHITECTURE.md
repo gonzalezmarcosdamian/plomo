@@ -105,8 +105,11 @@ compañia). Rekordbox escribe las dos recien al cerrarse.
 
 - **Pro DJ Library y MI SONIDO** los lleva el Sync Manager, que Rekordbox 7 abre solo
   al enchufar el pen; el DJ aprieta SYNC. Crea en su carpeta las listas que faltan,
-  pero NO actualiza una que ya esta en el pen: para cambiar un set ya sincronizado,
-  borrar esa lista del pen y sincronizar de nuevo.
+  y decide si una cambio por el `Timestamp` de su nodo en `masterPlaylists6.xml`, contra
+  el de `playlists3.sync` del pen. Si son iguales no la toca, aunque en la base haya
+  otros temas. Desde el 2026-12-13 `build_set.py` y `build_arbol.py` ponen esa fecha
+  (`rekordbox_db.marcar_cambio`). Una lista que cambio entra como NUEVA y la anterior
+  queda al lado: la vieja se borra a mano.
 - **Sessions** no esta en el Sync Manager: va con click derecho en Sessions ->
   Export Folder -> D:USB, que la crea en la raiz del pen. Para sumar una Session,
   borrar Sessions del pen y exportarla de nuevo.

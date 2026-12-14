@@ -1,0 +1,26 @@
+"""La fecha de la lista en masterPlaylists6.xml: sin ella el sync del pen no se entera del cambio."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from plomo.rekordbox_db import con_fecha_nueva  # noqa: E402
+
+XML = ('<PLAYLISTS>\n'
+       '    <NODE Id="A8CD7861" ParentId="6A0DB4D6" Attribute="0" Timestamp="100" Lib_Type="0" CheckType="0"/>\n'
+       '    <NODE Id="0DB4D612" ParentId="A8CD7861" Attribute="0" Timestamp="200" Lib_Type="0" CheckType="0"/>\n'
+       '</PLAYLISTS>\n')
+
+
+def test_cambia_solo_la_lista_pedida_y_no_sus_hijas():
+    texto, n = con_fecha_nueva(XML, {str(0xA8CD7861)}, 999)
+    assert n == 1
+    assert 'Id="A8CD7861" ParentId="6A0DB4D6" Attribute="0" Timestamp="999"' in texto
+    assert 'Timestamp="200"' in texto
+
+
+def test_encuentra_ids_guardados_con_cero_adelante():
+    assert con_fecha_nueva(XML, {str(0x0DB4D612)}, 999)[1] == 1
+
+
+def test_un_id_que_no_esta_no_toca_nada():
+    assert con_fecha_nueva(XML, {"1"}, 999) == (XML, 0)

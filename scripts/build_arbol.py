@@ -28,8 +28,8 @@ RAIZ = Path(__file__).parent.parent
 sys.path.insert(0, str(RAIZ / "src"))
 sys.path.insert(0, str(Path(__file__).parent))
 
-from build_set import db_connect, next_usn, create_playlist, rebuild_playlist, now_str, safe_id  # noqa: E402
-from plomo.rekordbox_db import RekordboxDB  # noqa: E402
+from build_set import db_connect, next_usn, create_playlist, ids_de, rebuild_playlist, now_str, safe_id  # noqa: E402
+from plomo.rekordbox_db import RekordboxDB, marcar_cambio  # noqa: E402
 import uuid as uuid_lib  # noqa: E402
 
 ARBOLES = RAIZ / "data" / "arboles"
@@ -164,6 +164,7 @@ def preparar_puentes(con, carpeta_id: str, nombres: list[str]) -> None:
     for nombre, pl in destino.items():
         if pl is not None and existentes[pl] != nombre:
             con.execute("UPDATE djmdPlaylist SET Name=? WHERE ID=?", (nombre, pl))
+            marcar_cambio([pl])
             print(f"  puente: {existentes[pl]!r} pasa a ser {nombre!r}")
     for v in sobran:
         print(f"  OJO, sobra un puente que no esta en la receta: {v!r}")
@@ -178,6 +179,8 @@ def lista(con, db, carpeta_id: str, base: str, nombre: str, ids: list[str], seq:
     hijas = con.execute("SELECT ID, Name FROM djmdPlaylist WHERE ParentID=? AND Attribute=0 AND rb_local_deleted=0",
                         (carpeta_id,)).fetchall()
     pl = next((i for i, n in hijas if n == base or n.startswith(base + " · ")), None)
+    if pl is not None and (dict(hijas)[pl] != nombre or ids_de(con, pl) != ids):
+        marcar_cambio([pl])  # sin fecha nueva en el XML, el sync del pen no se entera
     if pl is None:
         pl = create_playlist(con, nombre, carpeta_id)
         con.commit()

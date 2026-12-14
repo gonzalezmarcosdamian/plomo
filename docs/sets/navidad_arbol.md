@@ -1,12 +1,13 @@
 # Navidad · Árbol
 
-> **Al 13/12:** esta hoja es la del 168 v7, la que está en Rekordbox. El pen tiene el árbol viejo, con el 168 v3, hasta
-> el próximo sync.
+> **Al 13/12:** esta hoja es la del 168 v8, la que está en Rekordbox y en el pen. En el pen quedan al lado seis listas
+> viejas del árbol: `2B · Crossing the Styx`, `3B · Get Down`, `4B · Tangiers` y los puentes `A Better Place > Reborn`,
+> `Control > Get Down` y `Shine Tomorrow > Olimpo`. Van a borrarse a mano.
 
 En Rekordbox: `0 Fechas / Navidad · Árbol`. La receta está en `data/arboles/navidad.json`
 y se rearma con `python scripts/build_arbol.py navidad --escribir`.
 
-Es el 165 y el 168 v7 cruzados. Arrancan igual, terminan igual y en el medio
+Es el 165 y el 168 v8 cruzados. Arrancan igual, terminan igual y en el medio
 se puede pasar de uno al otro en los nudos.
 
 ```
@@ -14,8 +15,8 @@ se puede pasar de uno al otro en los nudos.
                                     │
  17'          ┌─────────────────────┴─────────────────────┐
        2A · 165 · MAGMA 38'                         2B · 168 · HABANA 29'
-       Magma · Roots · Sizer · State of             Habana · Looking For You ·
-       Progression · A Better Place ·               Love Made Me Do It · Empathy ·
+       Magma · Roots · Sizer · State of             Habana · Love Made Me Do It ·
+       Progression · A Better Place ·               Looking For You · Empathy ·
        Motor City · Control                         Kaleidoscope
               │                                            │
  ~50'  NUDO 1   Control ────────────────────→ Nanda
@@ -38,7 +39,7 @@ se puede pasar de uno al otro en los nudos.
                      desde 4A: Mui → Your Love
 ```
 
-Las ramas A son tu 165 tal como lo depuraste. Las B son el 168 v7: salen de lo que
+Las ramas A son tu 165 tal como lo depuraste. Las B son el 168 v8: salen de lo que
 depuraste del 166 y el 167, más cuatro que elegí yo (Habana, Kaleidoscope, Nanda y Eureka). El orden
 también lo armé yo. Cada lista lleva el tema por el que se entra y sus minutos.
 
@@ -54,6 +55,7 @@ Lo que escuchaste y lo que no:
 - Los segundos reemplazos (I Wish, Distant Memories y Neuroleptic) tampoco te
   gustaron y salieron.
 - En su lugar entraron Habana (#4) y Debri (#8). Debri también lo sacaste, junto con Shine Tomorrow y Reborn.
+- Love Made Me Do It pasó antes que Looking For You, como los pusiste en tu última tanda.
 - Ahora van Kaleidoscope (#8), Nanda (#9) y Eureka (#10), nuevos de Muzpa. No me consta que los hayas escuchado, y
   Habana tampoco. Si alguno no va, en Spotify está `168 · Opciones`: 1 a 8 son cuatro pares para cambiar Kaleidoscope y
   Nanda juntos, y 9 a 15 son para cambiar Habana.

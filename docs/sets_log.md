@@ -3838,8 +3838,8 @@ Linea Zero y Kashmir. OK de la referencia (pros y sus tandas) y sin rachas de ba
 | 2 | Julian Nates | Simulator Reset (Original Mix) | 123 | 5.3 |
 | 3 | Melodiam (AR) | Molicocha (Extended Mix) | 123 | 6.1 |
 | 4 | John Cosani | Habana (Original Mix) | 122 | 6.3 |
-| 5 | Kamilo Sanclemente, Mauro Aguirre | Looking For You (Extended Mix) | 123 | 6.9 |
-| 6 | Moshic | Love Made Me Do It (Guy J Remix) | 124 | 5.7 |
+| 5 | Moshic | Love Made Me Do It (Guy J Remix) | 124 | 5.7 |
+| 6 | Kamilo Sanclemente, Mauro Aguirre | Looking For You (Extended Mix) | 123 | 6.9 |
 | 7 | Emi Galvan | Empathy (Extended Mix) | 123 | 6.0 |
 | 8 | HAFT | Kaleidoscope (Original Mix) | 124 | 4.7 |
 | 9 | M.O.S. | Nanda (Roger Martinez Remix) | 123 | 6.3 |
@@ -3868,8 +3868,8 @@ Linea Zero y Kashmir. OK de la referencia (pros y sus tandas) y sin rachas de ba
 | 2 | Julian Nates | Simulator Reset (Original Mix) | 123 | 5.3 |
 | 3 | Melodiam (AR) | Molicocha (Extended Mix) | 123 | 6.1 |
 | 4 | John Cosani | Habana (Original Mix) | 122 | 6.3 |
-| 5 | Kamilo Sanclemente, Mauro Aguirre | Looking For You (Extended Mix) | 123 | 6.9 |
-| 6 | Moshic | Love Made Me Do It (Guy J Remix) | 124 | 5.7 |
+| 5 | Moshic | Love Made Me Do It (Guy J Remix) | 124 | 5.7 |
+| 6 | Kamilo Sanclemente, Mauro Aguirre | Looking For You (Extended Mix) | 123 | 6.9 |
 | 7 | Emi Galvan | Empathy (Extended Mix) | 123 | 6.0 |
 | 8 | HAFT | Kaleidoscope (Original Mix) | 124 | 4.7 |
 | 9 | M.O.S. | Nanda (Roger Martinez Remix) | 123 | 6.3 |

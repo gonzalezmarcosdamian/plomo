@@ -8,10 +8,12 @@ Encapsula:
 - masterPlaylists6.xml NODE auto-update
 - DB integrity check
 """
+import random
+import re
 import shutil
 import time
-import random
 import uuid as uuid_lib
+from collections.abc import Iterable
 from datetime import datetime
 from pathlib import Path
 from typing import Optional, List
@@ -130,3 +132,34 @@ class RekordboxDB:
         xml = self.xml_path.read_text()
         xml = xml.replace("  </PLAYLISTS>", new_node + "  </PLAYLISTS>")
         self.xml_path.write_text(xml)
+
+
+NODO_XML = re.compile(r'<NODE Id="([0-9A-F]+)" [^>]*/>')
+
+
+def con_fecha_nueva(xml: str, ids: set[str], ts_ms: int) -> tuple[str, int]:
+    """El masterPlaylists6.xml con el Timestamp de esas listas (ID decimal) en `ts_ms`.
+
+    El Sync Manager compara ese Timestamp con el de `playlists3.sync` del pen: si son iguales
+    da la lista por sincronizada, aunque en la base hayan cambiado el nombre y los temas. El
+    2026-12-13 dos ramas y tres puentes del arbol de Navidad quedaron viejos en el pen por eso.
+    Devuelve el texto y cuantos nodos toco.
+    """
+    hexa = {format(int(i), "X") for i in ids}
+    tocados = 0
+
+    def cambiar(m: re.Match) -> str:
+        nonlocal tocados
+        if m.group(1).lstrip("0") not in hexa:
+            return m.group(0)
+        tocados += 1
+        return re.sub(r'Timestamp="\d+"', f'Timestamp="{ts_ms}"', m.group(0))
+
+    return NODO_XML.sub(cambiar, xml), tocados
+
+
+def marcar_cambio(ids: Iterable[str], xml_path: Path = config.REKORDBOX_XML_PATH) -> int:
+    """Le pone la fecha de ahora a esas listas en el XML. Con Rekordbox CERRADO."""
+    texto, tocados = con_fecha_nueva(xml_path.read_bytes().decode("utf-8"), set(ids), int(time.time() * 1000))
+    xml_path.write_bytes(texto.encode("utf-8"))
+    return tocados

@@ -280,7 +280,7 @@
   "pendiente": "escucha del DJ. Los tres se importaron el 2026-12-13 (100561540, 85629404, 182522472) y con la key de Rekordbox el juez sigue OK. Los cruces del arbol ya estan rehechos en data/arboles/navidad.json",
   "momentos": [
    "Astronauts Nightmares + Simulator Reset + Molicocha",
-   "Habana + Looking For You + Love Made Me Do It (6A-5A-6A)",
+   "Habana + Love Made Me Do It + Looking For You (6A-6A-5A)",
    "Empathy + Kaleidoscope + Nanda (9A-6A-6A)",
    "Eureka + Don't Leave Me (7A-7A)",
    "Now Is Just A Dream + Mesopotamia",
@@ -289,5 +289,14 @@
    "Through The Clouds + Your Love (3A-3A)"
   ],
   "momentos_nota": "leidos el 2026-12-13, despues de elegir los temas, por 'y pensa en generar momentos de un par de temas, no en temas solamente'. No todos suenan parecido: Pulente-Tangiers da 1.59 y Empathy-Kaleidoscope 1.58, mas que dos temas al azar (1.35)"
+ },
+ "v8": {
+  "fecha": "2026-12-13",
+  "textual": "si y hace sync y luego apaga la pc",
+  "pregunta": "¿Querés que dé vuelta esos dos temas en el 168, el 169 y el árbol antes de que sincronices?",
+  "cambio": "#5 Love Made Me Do It y #6 Looking For You, dados vuelta: el orden de su tanda del CDJ (data/tandas_pen/pen_2026-12-13.json)",
+  "pases": "Habana > Love: golpe 0 ms, pozo -3.2 dB, volumen sin medir (ventana corta); Love > Looking: ok, 1 ms; Looking > Empathy: ok, 0 ms",
+  "juez": "OK en el 168 y en el 169",
+  "key": "6A-6A-5A-9A; el salto a Empathy pasa de 3 a 4 pasos"
  }
 }
