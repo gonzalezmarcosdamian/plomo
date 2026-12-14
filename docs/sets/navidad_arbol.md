@@ -1,11 +1,6 @@
 # Navidad · Árbol
 
-> **Al 14/12:** esta hoja es la del 168 v13. Está en Spotify, en Rekordbox y en el pen.
-> El sync trae las listas nuevas pero no saca las viejas. Para borrar a mano en el pen, en las dos bibliotecas:
-> - en esta carpeta: `2B · Crossing the Styx`, `2B · Habana`, `3B · Get Down`, `3B · Nanda`, `4B · Tangiers`, `4B · Pulente · 26'`
-> - en los puentes: `A Better Place > Reborn`, `A Better Place > Nanda`, `Control > Get Down`, `Control > Nanda`,
->   `Shine Tomorrow > Olimpo` y `Nanda > Olimpo`
-> - afuera, en `0 Fechas`: el 168 de 2h10 y el de 1h50. El bueno es el de 1h57.
+> **Al 14/12:** esta hoja es la del 168 v13. Está en Spotify, en Rekordbox y en el pen. Las listas viejas del pen ya se borraron.
 
 En Rekordbox va en: `0 Fechas / Navidad · Árbol`. La receta está en `data/arboles/navidad.json`
 y se rearma con `python scripts/build_arbol.py navidad --escribir`.

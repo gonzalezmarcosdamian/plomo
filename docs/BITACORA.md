@@ -9,6 +9,19 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-12-14 (limpieza del pen) — 14 listas viejas afuera, y expulsado
+
+**El DJ:** "cerre docker limpia las listas y expulsa el pen".
+
+**Listas.** Se borraron desde Rekordbox, en las dos bibliotecas del pen: los 168 de 2h10 y 1h50, seis ramas y seis puentes
+viejos del árbol. Cada borrado leyó el nombre en la fila y en el cartel antes de aceptar. Quedan las 18 buenas en el pen y la
+biblioteca de la compu igual (303 listas, 3304 temas). Copia de la base del pen de antes en `outputs/pen_2026-12-14_antes_limpiar`.
+
+**Expulsión.** Docker seguía corriendo en la bandeja. Se paró la base de odonto en orden (salida 0), se cerró Docker Desktop y el
+pen salió al primer intento.
+
+---
+
 ## 2026-12-14 (Rekordbox y pen) — 168 v13, 169 v9, árbol y pool
 
 **El DJ:** "actualiza rekor y yo hago sync", y enseguida "hace el sync vos y expulsa el pen".
