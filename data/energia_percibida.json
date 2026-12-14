@@ -1902,9 +1902,13 @@
   "title": "Nobody Knows (L.GU. Extended Remix)",
   "nota_168": "solo entro nobody knows asique cambia los otros dos para hacer puente a ese desde empathy , que no estuvieron mal pero nobody es mas tecnoso y hay que hacer una buena transicion ahi itera",
   "nota": "'solo entro nobody knows'; 'nobody es mas tecnoso' (que Empathy)",
-  "aprobado_en": "168 #10, 2026-12-14",
+  "aprobado_en": "168 v12 #10, 2026-12-14. Sale en la v13, al pool",
   "fuente": "escucha del 168 v11, 2026-12-14",
-  "_content_id": "pasar al ID de Rekordbox cuando se importe"
+  "_content_id": "pasar al ID de Rekordbox cuando se importe",
+  "nota_168_v12": "sin perderlos y dejarlo en un pool , cambia de movin hasta now is just a dream, con el registro de in the ocean que estuvo muy bien",
+  "cambiado_en_168": "set 168 y el arbol de Navidad, 2026-12-14",
+  "_no_es_veto_168": "'sin perderlos y dejarlo en un pool': sale para seguir el registro de In The Ocean y queda en la lista 168 · Pool.",
+  "fuente_168": "escucha del 168 v12, 2026-12-14"
  },
  "muzpa:9402287": {
   "artist": "Dulus",
@@ -1921,5 +1925,38 @@
   "cambiado_en_168": "set 168, 169 y el arbol de Navidad, 2026-12-14",
   "_no_es_veto_168": "'no estuvieron mal': lo cambio para hacer un puente de Empathy a Nobody Knows, no por el tema.",
   "fuente": "escucha del 168 v11, 2026-12-14"
+ },
+ "71213207": {
+  "artist": "Budakid",
+  "title": "Movin' On (Extended Mix)",
+  "nota_168_v12": "sin perderlos y dejarlo en un pool , cambia de movin hasta now is just a dream, con el registro de in the ocean que estuvo muy bien",
+  "cambiado_en_168": "set 168 y el arbol de Navidad, 2026-12-14",
+  "_no_es_veto_168": "'sin perderlos y dejarlo en un pool': sale para seguir el registro de In The Ocean y queda en la lista 168 · Pool.",
+  "fuente_168": "escucha del 168 v12, 2026-12-14"
+ },
+ "213298326": {
+  "artist": "Ed Steele, Anna Speedy",
+  "title": "Don't Leave Me (D-Nox & André Moret Extended Remix)",
+  "nota_168_v12": "sin perderlos y dejarlo en un pool , cambia de movin hasta now is just a dream, con el registro de in the ocean que estuvo muy bien",
+  "cambiado_en_168": "set 168 y el arbol de Navidad, 2026-12-14",
+  "_no_es_veto_168": "'sin perderlos y dejarlo en un pool': sale para seguir el registro de In The Ocean y queda en la lista 168 · Pool.",
+  "fuente_168": "escucha del 168 v12, 2026-12-14"
+ },
+ "261537111": {
+  "artist": "Andre Moret",
+  "title": "Now Is Just A Dream (Extended Mix)",
+  "nota_168_v12": "sin perderlos y dejarlo en un pool , cambia de movin hasta now is just a dream, con el registro de in the ocean que estuvo muy bien",
+  "cambiado_en_168": "set 168 y el arbol de Navidad, 2026-12-14",
+  "_no_es_veto_168": "'sin perderlos y dejarlo en un pool': sale para seguir el registro de In The Ocean y queda en la lista 168 · Pool.",
+  "fuente_168": "escucha del 168 v12, 2026-12-14"
+ },
+ "muzpa:8217275": {
+  "artist": "Olivier Weiter, Forniva, Veljko Jovic",
+  "title": "In The Ocean (Estiva Remix Extended)",
+  "nota_168": "sin perderlos y dejarlo en un pool , cambia de movin hasta now is just a dream, con el registro de in the ocean que estuvo muy bien",
+  "nota": "'in the ocean que estuvo muy bien'",
+  "aprobado_en": "168 #8, 2026-12-14",
+  "fuente": "escucha del 168 v12, 2026-12-14",
+  "_content_id": "pasar al ID de Rekordbox cuando se importe"
  }
 }

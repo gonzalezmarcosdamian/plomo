@@ -129,5 +129,20 @@
     "pases": "Empathy > In The Ocean > Movin' On > Abundance: bombos a 1 ms y los tres ok",
     "juez": "OK",
     "pendiente": "escucha del DJ; importar In The Ocean; Rekordbox y el pen siguen en v4"
+  },
+  "v9": {
+    "fecha": "2026-12-14",
+    "textual": [
+      "sin perderlos y dejarlo en un pool , cambia de movin hasta now is just a dream, con el registro de in the ocean que estuvo muy bien"
+    ],
+    "cambio": "#9 Lasa (JFR) en lugar de Movin' On. De los cuatro nuevos del 168 es el que mejor llega a Abundance (2 pasos, groove 0.92). Metro y Grey Area no entran: aca no esta el tramo Pulente-Tangiers",
+    "groove": [
+      0.71,
+      1.18,
+      0.92
+    ],
+    "pases": "In The Ocean > Lasa > Abundance: bombos a 1 ms o menos y los dos ok",
+    "juez": "OK",
+    "pendiente": "escucha del DJ; importar In The Ocean; Rekordbox y el pen siguen en v4"
   }
 }

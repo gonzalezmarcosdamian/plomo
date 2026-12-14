@@ -9,9 +9,12 @@
   "cambia habana , kaleidoscope nanda eureka",
   "cambia de nuevo nocte elevaion subversion, mas color emocion brillo empathy termina muy disco segui por ahi",
   "energia mejoro pero cambia los 3 amplia la busqueda estas incluyendo temas que ya hemos tenido en sets",
-  "solo entro nobody knows asique cambia los otros dos para hacer puente a ese desde empathy , que no estuvieron mal pero nobody es mas tecnoso y hay que hacer una buena transicion ahi itera"
+  "solo entro nobody knows asique cambia los otros dos para hacer puente a ese desde empathy , que no estuvieron mal pero nobody es mas tecnoso y hay que hacer una buena transicion ahi itera",
+  "sin perderlos y dejarlo en un pool , cambia de movin hasta now is just a dream, con el registro de in the ocean que estuvo muy bien",
+  "mete metro y grey area de simon en la lista sin tocar nada, solo ordenalo segun la mejor forma de mezclarlo que sean agregados yo veo luego si los tocos, pero ubicamelos",
+  "no la decision de ubicarlos que sea conforme a como esta hecho el 168 , segun tu criterio de dj"
  ],
- "origen": "las dos mitades son el 165 y el 168 v12 tal como estan en Spotify; comparten tronco y Your Love",
+ "origen": "las dos mitades son el 165 y el 168 v13 tal como estan en Spotify; comparten tronco y Your Love",
  "fuentes": [
   165,
   168
@@ -84,7 +87,7 @@
   {
    "clave": "2B",
    "lista": "2B · 168 · Fogbows",
-   "rol": "168 #4-#8 (v12): Fogbows (aprobado por el DJ), Love Made Me Do It, Looking For You, Empathy e In The Ocean, que empieza a bajar la melodia",
+   "rol": "168 #4-#8 (v13): Fogbows (aprobado por el DJ), Love Made Me Do It, Looking For You, Empathy e In The Ocean (aprobado por el DJ)",
    "tracks": [
     {
      "content_id": "116807064",
@@ -152,28 +155,28 @@
   },
   {
    "clave": "3B",
-   "lista": "3B · 168 · Movin' On",
-   "rol": "168 #9-#13 (v12): Movin' On es el nudo, se entra desde Control, A Better Place o In The Ocean y se sale a Olimpo; despues Nobody Knows (aprobado por el DJ) y Don't Leave Me, en 7A",
+   "lista": "3B · 168 · Impossible",
+   "rol": "168 #9-#13 (v13), en el registro de In The Ocean: Impossible y Love It, Lasa y TCL, y Mesopotamia. Se entra por Impossible desde In The Ocean o A Better Place, o por TCL desde Control; a Olimpo se sale desde Impossible (temprano) o desde TCL",
    "tracks": [
     {
-     "content_id": "71213207",
-     "artist": "Budakid",
-     "title": "Movin' On (Extended Mix)"
+     "artist": "Tali Muss",
+     "title": "Impossible (Extended Mix)",
+     "content_id": "muzpa:7738224"
     },
     {
-     "content_id": "muzpa:6495612",
-     "artist": "Sound Quelle & Dolly Rae",
-     "title": "Nobody Knows (L.GU. Extended Remix)"
+     "artist": "D-Nox, Elan Myles",
+     "title": "Love It (Original Mix)",
+     "content_id": "muzpa:8213393"
     },
     {
-     "content_id": "213298326",
-     "artist": "Ed Steele, Anna Speedy",
-     "title": "Don't Leave Me (D-Nox & André Moret Extended Remix)"
+     "artist": "JFR",
+     "title": "Lasa (Original Mix)",
+     "content_id": "232811015"
     },
     {
-     "content_id": "261537111",
-     "artist": "Andre Moret",
-     "title": "Now Is Just A Dream (Extended Mix)"
+     "artist": "Estiva",
+     "title": "TCL (Extended Mix)",
+     "content_id": "muzpa:9147258"
     },
     {
      "content_id": "183884287",
@@ -207,12 +210,22 @@
   {
    "clave": "4B",
    "lista": "4B · 168 · Pulente",
-   "rol": "168 #14-#18: Pulente, Tangiers y Mantra; llega a 126 con Permission y cierra con Estimulo (v5: salio Kohannya, lo saco el DJ)",
+   "rol": "168 #14-#20 (v13): Pulente, Metro y Grey Area (agregados del DJ, a prueba), Tangiers y Mantra; llega a 126 con Permission y cierra con Estimulo",
    "tracks": [
     {
      "content_id": "126903064",
      "artist": "This Guy Ben",
      "title": "Pulente (Extended Mix)"
+    },
+    {
+     "artist": "Josh Wink, Simon Vuarambon",
+     "title": "Metro (Simon Vuarambon Rework)",
+     "content_id": "108314087"
+    },
+    {
+     "artist": "Simon Vuarambon",
+     "title": "Grey Area (Original Mix)",
+     "content_id": "237573926"
     },
     {
      "content_id": "145310718",
@@ -260,8 +273,8 @@
    "sale": "210398572",
    "sale_titulo": "A Better Place",
    "hacia": "3B",
-   "entra": "71213207",
-   "entra_titulo": "Movin' On",
+   "entra": "muzpa:7738224",
+   "entra_titulo": "Impossible",
    "para": "del 165 al 168 (salida temprana)"
   },
   {
@@ -269,14 +282,23 @@
    "sale": "8218025",
    "sale_titulo": "Control",
    "hacia": "3B",
-   "entra": "71213207",
-   "entra_titulo": "Movin' On",
+   "entra": "muzpa:9147258",
+   "entra_titulo": "TCL",
    "para": "del 165 al 168"
   },
   {
    "desde": "3B",
-   "sale": "71213207",
-   "sale_titulo": "Movin' On",
+   "sale": "muzpa:7738224",
+   "sale_titulo": "Impossible",
+   "hacia": "3A",
+   "entra": "34012266",
+   "entra_titulo": "Olimpo",
+   "para": "del 168 al 165 (salida temprana)"
+  },
+  {
+   "desde": "3B",
+   "sale": "muzpa:9147258",
+   "sale_titulo": "TCL",
    "hacia": "3A",
    "entra": "34012266",
    "entra_titulo": "Olimpo",
@@ -378,12 +400,13 @@
     "2A"
    ],
    [
-    "3B"
+    "3B",
+    3
    ],
    [
     "4B",
     0,
-    2
+    4
    ],
    [
     "4A"
@@ -401,7 +424,8 @@
     "2A"
    ],
    [
-    "3B"
+    "3B",
+    3
    ],
    [
     "4B"
@@ -474,7 +498,7 @@
    [
     "4B",
     0,
-    2
+    4
    ],
    [
     "4A"
@@ -498,7 +522,7 @@
    ],
    [
     "4B",
-    3
+    5
    ],
    [
     "5"
@@ -523,7 +547,7 @@
    ],
    [
     "4B",
-    3
+    5
    ],
    [
     "5"
@@ -548,7 +572,30 @@
    [
     "5"
    ]
+  ],
+  "B tarde a A": [
+   [
+    "1"
+   ],
+   [
+    "2B"
+   ],
+   [
+    "3B",
+    0,
+    4
+   ],
+   [
+    "3A"
+   ],
+   [
+    "4A"
+   ],
+   [
+    "5",
+    1
+   ]
   ]
  },
- "pendiente": "Receta con el 168 v12, en Spotify desde el 2026-12-14 y sin su escucha. En Rekordbox y en el pen sigue el 168 v8 (2026-12-13): pasa cuando el DJ apruebe. Falta borrar en el pen las listas viejas del 168 v3, el sync no las saca. In The Ocean y Nobody Knows estan bajados de Muzpa y sin importar a Rekordbox"
+ "pendiente": "Receta con el 168 v13, en Spotify desde el 2026-12-14 y sin su escucha. En Rekordbox y en el pen sigue el 168 v8 (2026-12-13): pasa cuando el DJ apruebe. Falta borrar en el pen las listas viejas del 168 v3, el sync no las saca. In The Ocean, Impossible, Love It y TCL estan bajados de Muzpa y sin importar a Rekordbox"
 }

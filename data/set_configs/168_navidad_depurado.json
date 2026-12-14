@@ -1,6 +1,6 @@
 {
  "num": 168,
- "name": "168. After Bibi · Lo depurado del 166 y 167 + Your Love — 2h30 — Navidad",
+ "name": "168. After Bibi · Lo curado del 166 y 167 — 1h57 — Navidad",
  "textual": "ya depure 166 y 167 , quiero que con esa musica armemos el 168 y traigamos d nox your love de el 165 , decime si nos da como quedaria todo ? dejame el set en spoty los demas no los toques, y dejame listo rekor para sync, con todos estos sets en la fecha navidad (2026-12-03)",
  "material": "16 del 166 depurado + 11 del 167 depurado + Your Love (D-Nox, del 165)",
  "orden": "opt168.py con las ventanas del 166 y 167; Your Love fijo al cierre; Now Is Just A Dream (cerraba el 166) al tramo 0.45-0.8; Through The Clouds (3A, como Your Love) al final; Skywalkers solo empalma de groove con Your Love (0.89), por eso va anteultimo",
@@ -392,5 +392,62 @@
   "juez": "OK",
   "opciones": "168 · Opciones: Little Pains (Facundo Mohrr) o Love Again (Simon Doty Remix) en lugar de Movin' On; We Are Human (Max Freegrant & Slow Fish) en lugar de In The Ocean, con Little Pains. Los tres caminos: juez OK y pases ok",
   "pendiente": "escucha del DJ de #8 y #9; importar In The Ocean y Nobody Knows; Rekordbox y el pen siguen en v8"
+ },
+ "v13": {
+  "fecha": "2026-12-14",
+  "textual": [
+   "sin perderlos y dejarlo en un pool , cambia de movin hasta now is just a dream, con el registro de in the ocean que estuvo muy bien",
+   "mete metro y grey area de simon en la lista sin tocar nada, solo ordenalo segun la mejor forma de mezclarlo que sean agregados yo veo luego si los tocos, pero ubicamelos",
+   "no la decision de ubicarlos que sea conforme a como esta hecho el 168 , segun tu criterio de dj"
+  ],
+  "aprobado": "In The Ocean (#8)",
+  "pool": "168 · Pool · After Bibi · Navidad (Spotify): Movin' On, Nobody Knows, Don't Leave Me, Now Is Just A Dream. Tambien en set_168.json -> _pool",
+  "registro_de_in_the_ocean": "medida contra ella sola, por stems: melodia a -10.6 dB, acordes que se mueven, sincopa y bajo con movimiento. La medida puso arriba a otros temas de Estiva sin saber el artista, que es la señal de que mide lo que tiene que medir",
+  "busqueda": "524 de Muzpa que pasan el filtro, 260 nunca usados, 72 bajados (postproduction/catalogo_168_2026-12-14); 224 temas medidos por stems",
+  "entran": {
+   "9": "Impossible (Tali Muss, Extended) 9A 123",
+   "10": "Love It (D-Nox & Elan Myles) 9B 124",
+   "11": "Lasa (JFR) 9A 123, ya en la biblioteca",
+   "12": "TCL (Estiva, Extended) 7A 124: del que remezclo In The Ocean"
+  },
+  "agregados": {
+   "15": "Metro (Josh Wink, Simon Vuarambon Rework) 12A 124",
+   "16": "Grey Area (Simon Vuarambon) 3B 123",
+   "por_que_ahi": "el 168 crece de a poco desde Pulente hasta Permission (126). Metro tiene casi el groove de Pulente (0.28) y entra sin que se note; Grey Area es mas densa (15.6) y se une a Tangiers (15.8) y Mantra (15.9). Entre Metro y Grey Area la rueda marca 4 pasos pero comparten la tonica",
+   "si_no_los_toca": "Pulente > Tangiers es el pase de la v12",
+   "ya_estuvieron": "Metro en 154, 156 y 163; Grey Area en 154, 158 y 163"
+  },
+  "key": "9A-9A-9B-9A-7A-7A (In The Ocean, Impossible, Love It y TCL segun Muzpa y audio; falta la de Rekordbox)",
+  "rueda_desde_empathy": [
+   0,
+   1,
+   1,
+   2,
+   0,
+   3,
+   4,
+   4,
+   2,
+   2,
+   0
+  ],
+  "groove_desde_in_the_ocean": [
+   0.75,
+   0.6,
+   0.64,
+   0.1,
+   1.21,
+   0.71,
+   0.28,
+   0.83,
+   0.73,
+   0.17,
+   0.73
+  ],
+  "pases": "el set entero de 22 temas renderizado de punta a punta: bombos a 1 ms o menos y los 21 pases ok. Puentes del arbol: los cuatro nuevos ok",
+  "duracion": "1h57",
+  "juez": "OK",
+  "opciones": "168 · Opciones: Revizor (en lugar de Love It) y Feel The Moment (entre TCL y Mesopotamia). Juez OK y pases ok",
+  "pendiente": "escucha del DJ de #9 a #12 y de los dos agregados; importar In The Ocean, Impossible, Love It y TCL; Rekordbox y el pen siguen en v8"
  }
 }

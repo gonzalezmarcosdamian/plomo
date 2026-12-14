@@ -9,6 +9,28 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-12-14 (v13) — 168: el registro de In The Ocean, y dos de Simon agregados
+
+**El DJ:** "sin perderlos y dejarlo en un pool , cambia de movin hasta now is just a dream, con el registro de in the ocean que estuvo muy bien". Después: "mete metro y grey area de simon en la lista sin tocar nada, solo ordenalo segun la mejor forma de mezclarlo que sean agregados yo veo luego si los tocos, pero ubicamelos" y "no la decision de ubicarlos que sea conforme a como esta hecho el 168 , segun tu criterio de dj".
+
+**Qué salió, sin perderse.** Movin' On, Nobody Knows, Don't Leave Me y Now Is Just A Dream están en una lista nueva de
+Spotify, `168 · Pool · After Bibi · Navidad`. No es veto.
+
+**Qué entró.** In The Ocean queda aprobado. Se bajaron 72 temas más de Muzpa y se midió todo contra In The Ocean sola. La
+medida puso arriba a otros temas de Estiva sin saber de quién eran. Van #9 Impossible (Tali Muss), #10 Love It (D-Nox &
+Elan Myles), #11 Lasa (JFR) y #12 TCL (Estiva). Ninguno estuvo en un set. En el 169 entra Lasa en lugar de Movin' On.
+
+**Los de Simon.** Metro (#15) y Grey Area (#16) van entre Pulente y Tangiers. Arranqué mirando el historial y a los pros, y
+el DJ lo corrigió: se ubican por cómo está hecho el 168. El set crece desde Pulente hasta Permission; Metro tiene casi el
+groove de Pulente y Grey Area la densidad de Tangiers. Si no los toca, Pulente sigue directo a Tangiers.
+
+**El árbol.** El nudo ahora tiene dos puertas: Impossible y TCL. Desde cualquiera de las dos se pasa a Olimpo.
+
+**Dónde está.** 168 v13 (1h57), 169 v9 y dos opciones en Spotify, sin su escucha. Faltan importar In The Ocean,
+Impossible, Love It y TCL; Rekordbox y el pen siguen en v8 / v4.
+
+---
+
 ## 2026-12-14 (cierre) — 168 v12: un puente de Empathy a Nobody Knows
 
 **El DJ:** "solo entro nobody knows asique cambia los otros dos para hacer puente a ese desde empathy , que no estuvieron mal
