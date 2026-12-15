@@ -9,6 +9,29 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-12-15 (noche, cues) — Hot cues nuevos para el 168 y su pool
+
+**El DJ:** "mejoreme todos los hot cue de el pool y del set de los temas, recorrelos y mejoralos".
+
+**Que se hizo.** `scripts/recuear.py 168 --receta --con-pool` reescribio los cues de 76 temas (los del 168 v15 que estan en
+Rekordbox y los 58 del pool) con la estructura de la mezcla (`plomo.cues_mezcla`, la que el DJ aprobo el 2026-10-27), en el
+layout de siempre y sin loops. Backup antes, verificado. Leido de vuelta: los 76 iguales a lo calculado, 0 loops. Ninguno
+tenia cues puestos a mano. Los cuatro nuevos del 168 que no estan en la biblioteca (Tomorrow, looking for you, Grey Skies,
+The Covern) quedan sin cues: al importarlos, correr `recuear.py 168 --receta` otra vez.
+
+**Lo que cambia mas.** El Mix-OUT pasa a 16 compases antes del ultimo bombo (Looking For You 176 > 237, Mantra 160 > 184,
+Escape 231 > 200). Los Breakdown y Drop pasan al tramo sin bombo mas largo (Avalanche 107 > 64, The Sound 65 > 128,
+Dancing On My Own 62 > 120); antes muchos marcaban un corte corto. Los Bass IN se van a frase (0 > 16 o 32).
+
+**El detector de breakdowns se arreglo antes de escribir** (`plomo.mezcla._breakdown`, 7 tests). Partia un breakdown con
+golpes sueltos de percusion en pedazos y elegia otro tramo: Daedalu marcaba 192 y su breakdown es 88-120. Ahora hasta tres
+compases seguidos con medio bombo no cortan si de los dos lados sigue sin bombo (Permission: drop en el 88 y no en el 80), y
+con dos del mismo largo gana el ultimo (Jodi Rush: 136 y no el corte de 8 del compas 56).
+
+**Al pen** llegan con el proximo sync.
+
+---
+
 ## 2026-12-15 (noche) — 168 v15 y 169 v11 en Spotify: Sirio afuera, y los breakdowns medidos por bombo
 
 **El DJ:** "muy malo sirio nada que ver con extasis que es el que se va, revisa todo lo que pusiste e itera". No hay

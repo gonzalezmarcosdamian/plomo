@@ -8,6 +8,10 @@ mismo layout de siempre. Un tema con cues puestos a mano no se toca: se informa.
 Uso:
     python scripts/recuear.py 159 --dry     # compara, en compases, los cues de hoy con los nuevos
     python scripts/recuear.py 159           # backup y escribe (Rekordbox cerrado)
+    python scripts/recuear.py 168 --receta --con-pool --dry   # los temas de la receta y de su pool
+
+`--receta` lee los temas de data/set_targets/set_NNN.json y no de la playlist de Rekordbox: sirve
+cuando el set cambio en Spotify y Rekordbox todavia no (el 168 v14 el 2026-12-15).
 """
 from __future__ import annotations
 
@@ -25,10 +29,26 @@ CAMPOS = [("mix_in", "first_beat"), ("bass_in", "bass_in"), ("breakdown", "break
           ("mix_out", "outro")]
 
 
+def ids_de_receta(num: str, con_pool: bool = False, carpeta: Path = RAIZ / "data" / "set_targets",
+                  sin_importar: bool = False) -> list[str]:
+    """Los content_id de la receta del set, y de su pool si se pide, sin repetir y en orden.
+
+    Solo los que estan en Rekordbox (id numerico). Con `sin_importar`, los otros: los `muzpa:ID`
+    bajados que todavia no se importaron, que no tienen cues hasta que entren a la biblioteca.
+    """
+    import json
+    d = json.loads((carpeta / f"set_{num}.json").read_text(encoding="utf-8"))
+    pistas = d["tracks"] + (d.get("_pool", {}).get("tracks", []) if con_pool else [])
+    ids = dict.fromkeys(str(t["content_id"]) for t in pistas)
+    return [i for i in ids if i.isdigit() != sin_importar]
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("set", help="el numero de la playlist, ej. 159")
     ap.add_argument("--dry", action="store_true")
+    ap.add_argument("--receta", action="store_true", help="los temas de data/set_targets, no de Rekordbox")
+    ap.add_argument("--con-pool", action="store_true", help="con --receta: suma los temas de su _pool")
     a = ap.parse_args()
 
     from plomo.cue_engine import apply_cues_v8_direct
@@ -38,8 +58,16 @@ def main() -> None:
 
     if not a.dry and esta_abierto():
         raise SystemExit("Rekordbox esta abierto: cerralo y volve a correr.")
-    temas = leer_set(a.set)
-    ro = _abrir_db()
+    if a.receta:
+        from plomo.mezcla import _tema
+        ro = _abrir_db()
+        temas = [_tema(ro, cid) for cid in ids_de_receta(a.set, a.con_pool)]
+        faltan = ids_de_receta(a.set, a.con_pool, sin_importar=True)
+        if faltan:
+            print(f"{len(faltan)} temas de la receta no estan en Rekordbox y quedan sin cues: {', '.join(faltan)}")
+    else:
+        temas = leer_set(a.set)
+        ro = _abrir_db()
     nuevos, saltear = {}, {}
     print(f"{'tema':38s} " + " ".join(f"{c:>13s}" for c, _ in CAMPOS) + "   (compases: hoy -> nuevo)")
     for t in temas:
@@ -67,7 +95,8 @@ def main() -> None:
         print(f"--dry: {len(nuevos) - len([c for c in saltear if c in nuevos])} temas se escribirian")
         return
 
-    subprocess.run([sys.executable, str(RAIZ / "scripts" / "backup.py"), f"antes_recuear_{a.set}"], check=True)
+    subprocess.run([sys.executable, str(RAIZ / "scripts" / "backup.py"),
+                    f"antes_recuear_{a.set}{'_receta' if a.receta else ''}"], check=True)
     from build_set import db_connect
     con = db_connect()
     escritos = 0

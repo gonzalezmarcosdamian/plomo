@@ -31,6 +31,8 @@ SR_ANALISIS = 22050
 COMPASES_FRASE = 8            # los cambios caen en multiplos de 8 compases
 UMBRAL_BOMBO = 0.55           # fraccion del p90 del golpe de grave en el tiempo
 UMBRAL_BAJO = 0.35            # fraccion del p90 del grave entre tiempos
+BREAKDOWN_MIN = 8             # compases sin bombo para que sea breakdown
+PARCIALES_MAX = 3             # compases seguidos con algo de bombo que no cortan un breakdown
 KIND_CUE = {1: "mix_in", 2: "bass_in", 3: "breakdown", 4: "drop", 5: "mix_out", 6: "mix_out"}
 
 
@@ -134,6 +136,35 @@ def _a_frase(compas: int, hacia_abajo: bool = True) -> int:
     return compas - resto if hacia_abajo else compas + COMPASES_FRASE - resto
 
 
+def _breakdown(bombo: np.ndarray, desde: int, hasta: int) -> tuple[int, int] | None:
+    """El tramo mas largo sin bombo entre `desde` y `hasta` (compases, sin llevar a frase).
+
+    Sin bombo es menos de la mitad de los tiempos con golpe. Hasta PARCIALES_MAX compases seguidos
+    con golpe en la mitad o mas, pero no en todos, quedan adentro si de los dos lados sigue sin
+    bombo: son percusion grave suelta, no la vuelta del bombo. Partido en pedazos, el breakdown de
+    Daedalu (88-120) perdia contra un hueco de 11 compases cerca del final; con 2 de tolerancia, el
+    de Permission terminaba en el 80 y el bombo vuelve en el 88. Un compas lleno corta. Con dos del
+    mismo largo gana el ultimo: un corte de 8 temprano no es el breakdown principal (Jodi Rush).
+    """
+    mejor, inicio, fin, parciales = None, None, None, 0
+
+    def cerrar() -> None:
+        nonlocal mejor
+        if inicio is not None and fin - inicio >= BREAKDOWN_MIN and (mejor is None or fin - inicio >= mejor[1] - mejor[0]):
+            mejor = (inicio, fin)
+
+    for c in range(desde, hasta):
+        if bombo[c] < 0.5:
+            inicio, fin, parciales = (c if inicio is None else inicio), c + 1, 0
+        elif bombo[c] < 0.75 and inicio is not None and parciales < PARCIALES_MAX:
+            parciales += 1
+        else:
+            cerrar()
+            inicio, fin, parciales = None, None, 0
+    cerrar()
+    return mejor
+
+
 def medir(tema: Tema, audio: np.ndarray | None = None) -> Estructura:
     """Bombo y bajo por compas sobre la grilla de Rekordbox."""
     y = audio if audio is not None else librosa.load(str(tema.archivo), sr=SR_ANALISIS, mono=True)[0]
@@ -162,17 +193,7 @@ def medir(tema: Tema, audio: np.ndarray | None = None) -> Estructura:
         raise ValueError(f"{tema.titulo}: no se encontro ningun compas con bombo y bajo")
     bass_in = _a_frase(int(llenos[0]), hacia_abajo=False)
     ultimo = int(np.where(bombo >= 0.75)[0][-1])
-    # breakdown: el tramo mas largo sin bombo entre la entrada del bajo y el final
-    sin = (bombo < 0.5).astype(int)
-    mejor, inicio, corrida = None, None, 0
-    for c in range(bass_in, ultimo):
-        if sin[c]:
-            inicio = c if corrida == 0 else inicio
-            corrida += 1
-            if corrida >= 8 and (mejor is None or corrida > mejor[1] - mejor[0]):
-                mejor = (inicio, c + 1)
-        else:
-            corrida = 0
+    mejor = _breakdown(bombo, bass_in, ultimo)
     crudo = {"bass_in": int(llenos[0]), "ultimo_bombo": ultimo}
     if mejor:
         crudo.update(breakdown=mejor[0], drop=mejor[1])
