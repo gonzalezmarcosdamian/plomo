@@ -8,6 +8,29 @@ peor que ninguno, porque se aplica con confianza.
 
 ---
 
+## Un bajo sostenido no es un bombo: medir el breakdown con el detector de golpes (2026-12-15)
+
+**Qué pasó.** Para sacar los breakdowns largos de un tramo se midio con `estructura.py`, que clasifica cada compas por
+energia en bandas. Un compas sin bombo pero con el bajo sonando lo contaba como groove. Paradox daba 8 compases de
+breakdown y tiene 40 sin bombo; Avalanche daba 4 y tiene 48. El tramo "corregido" tenia casi los mismos breakdowns que el
+que el DJ habia pedido cambiar.
+**Por qué.** La energia en graves no distingue un golpe de un sostenido. El que escucha un breakdown escucha que se fue
+el bombo, aunque el bajo siga.
+**Cómo se aplica.** El largo de un breakdown se mide con `plomo.mezcla.medir` (golpe de grave en cada tiempo, el mismo
+de los cues): la corrida mas larga de compases con bombo en menos de la mitad de los tiempos. Y antes de usar una medida
+nueva para filtrar, pasarla por los temas que el DJ ya juzgo: si los que el llamo largos no salen largos, la medida esta mal.
+
+## Que un tema siga a otro se mide contra como TERMINA el otro, y por timbre (2026-12-15)
+
+**Qué pasó.** El #8 se eligio por groove (densidad y sub) contra el promedio de Empathy. El DJ dijo que no tenia nada
+que ver con el que se iba. Medido por stems contra los ultimos 24 compases de Empathy antes del mix-out, el que habia
+gustado en ese lugar quedaba a 0.51 y el rechazado a 1.18.
+**Por qué.** En el pase se oyen el final de uno y el cuerpo del otro. El groove dice cuanto empuja un tema, no a que
+suena; y el promedio de un tema no es su final (Empathy termina mas oscuro y con menos sincopa que su medio).
+**Cómo se aplica.** Para el tema que entra despues de X: medir el tramo de X que suena antes del mix-out con los stems,
+comparar contra el cuerpo de cada candidato, y validar la medida con los que el DJ ya aprobo o rechazo en ese lugar antes
+de elegir. Despues, el croma del pase para ver que no choquen.
+
 ## Chequear la unicidad con la misma regla con que se busca (2026-12-15)
 
 **Qué pasó.** El plan de borrado del pen comprobaba que el nombre de la lista vieja fuera único comparando el texto

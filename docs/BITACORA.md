@@ -9,6 +9,40 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-12-15 (noche) — 168 v15 y 169 v11 en Spotify: Sirio afuera, y los breakdowns medidos por bombo
+
+**El DJ:** "muy malo sirio nada que ver con extasis que es el que se va, revisa todo lo que pusiste e itera". No hay
+ningun "Extasis" en el 168: lo lei como Empathy (#7), que es el que se va cuando entra Sirio.
+
+**Dos errores mios en la v14.**
+- Elegi el #8 por groove (densidad y sub), que no dice como suena. Con los stems (nivel y brillo de la melodia, cambio
+  de acordes, sincopa, contratiempo, bajo) medidos contra los ultimos 24 compases de Empathy antes del mix-out, In The
+  Ocean ("estuvo muy bien") queda a 0.51 y Sirio ("muy malo") a 1.18. La medida coincide con lo que escucho.
+- Medi los breakdowns con `estructura.py`, que toma un bajo sostenido por bombo. Con el detector de bombo de los cues
+  (`plomo.mezcla`) la v14 tenia 24 a 40 compases sin bombo (Paradox 40, Dancing On My Own 33, Pulse 32, Sirio y Drift
+  24), casi lo mismo que la v13 (In The Ocean 40, Love It 34, TCL 32). O sea que el pedido de la tarde no estaba cumplido.
+
+**168 v15 (solo Spotify).** Se midieron por bombo 150 candidatos nunca usados en un set: 30 tienen el breakdown mas largo
+de 16 compases o menos y en total no mas de 32. Entre esos, cadena Empathy > 5 > Mesopotamia por stems:
+#8 Tomorrow (Matt Fax, Colorize; 0.53 del final de Empathy, croma +0.86), #9 looking for you (Naarly & Allea, Hernan
+Cattaneo & Kevin Di Serna Remix), #10 Grey Skies (Antrim), #11 The Covern (Nick Warren), #12 Jodi Rush (Cioz & Super Flu).
+Breakdowns: 16, 16, 16, 15 y 8 compases. Los cuatro primeros son archivos del catalogo y del radar, sin importar
+(`muzpa:`). Juez de los pros OK (la primera cadena quedaba en un_paso 0.381 contra 0.38). Render del tramo: 4 pases ok y 2
+que marcan grave de mas, porque el que sale trae 1.5-1.8 dB mas de sub que el que entra; se baja el grave del que sale.
+Los cinco de la v14 van al pool (54-58); Sirio con su frase textual, los otros cuatro por breakdown.
+
+**169 v11 (solo Spotify).** Sale Sirio, entra Tomorrow. Sale Spun Day, que por stems quedaba lejos de los dos lados
+(2.07 de Tomorrow, 1.47 de Abundance), y entra Eternal Summer (Dosem, Anjunadeep), a 0.60 de Abundance. Juez OK, 3 pases ok.
+
+**`168 · Opciones`** rehecha con tres: Wasting Time (Lost Boy) y Night Falls (Booka Shade, Jody Wisternoff Remix) en
+lugar de Tomorrow, y Noo Tacchi (Estiva) en lugar de looking for you. Las tres entran en el juez. Lo que habia (Revizor y
+Feel The Moment) era contra Love It y TCL, que ya no estan.
+
+**Dónde está.** Spotify en 168 v15 / 169 v11, leido de vuelta igual a las recetas. Rekordbox, el pen y el arbol siguen en
+v13; el arbol tiene en su `pendiente` lo que hay que importar.
+
+---
+
 ## 2026-12-15 (tarde) — 168 v14 en Spotify, y el sync al pen en un comando
 
 **El DJ:** "necesito que cambies de desde in the ocean hasta mesopotamia, de nuevo , sin tocar mesopotamia, quiero que
