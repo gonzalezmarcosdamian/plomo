@@ -9,6 +9,41 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-12-15 (tarde) — 168 v14 en Spotify, y el sync al pen en un comando
+
+**El DJ:** "necesito que cambies de desde in the ocean hasta mesopotamia, de nuevo , sin tocar mesopotamia, quiero que
+no haya breackdown tan largos, energeticamente estan bien, pero cambialos" / "espero spoty , los temas mandalos al pool".
+
+**168 v14 (solo Spotify).** Se midio el breakdown mas largo de cada tema con `estructura.py` (compases sin bombo en el
+medio). El tramo tenia In The Ocean con 40 compases (1:18) y Love It y TCL con 32. De 193 temas de la biblioteca con
+energia, BPM y key cerca, nunca usados en un set, 31 tienen breakdowns de 16 compases o menos. Entraron #8 Sirio (John
+Cosani), #9 Dancing On My Own (Colyn), #10 Paradox (Zeleon), #11 Drift A Little Longer (Lost Desert & Aiola) y #12 Pulse
+(Erich LH): todos de su mundo, en pares por key. La primera cadena, de a un paso de rueda, la frenó el juez de los pros
+(un_paso 0.38); la que quedó pasa. Seis pases renderizados ok. In The Ocean, Impossible, Love It, Lasa y TCL van al pool
+(49-53), con `_no_es_veto_168`. El set dura ~2h00; el nombre sigue diciendo 1h57.
+
+**169 v10 (solo Spotify).** Salen In The Ocean y Lasa. Entra Sirio, y Spun Day (Jamie Stevens Y2K Remix) como puente a
+Abundance: ninguno de los cinco nuevos del 168 llegaba (groove 1.9 contra 0.9 de Lasa). Rekordbox, el pen y el arbol
+siguen con la v13; lo que tiene que cambiar en el arbol quedo en su `pendiente`.
+
+**El sync al pen en un comando (backlog 7.1 a 7.4).** `scripts/sync_pen.py`, con `src/plomo/pen.py` (lector del
+`export.pdb` y comparacion con la compu), `src/plomo/pen_ui.py` (Sync Manager y Devices por OCR) y
+`scripts/historial_cdj.py`. `marcar_cambio` marca tambien lo que cuelga de una carpeta. Contra la copia del pen de esta
+mañana, la comparacion reproduce lo que paso (23 faltan, 7 sobran) y el historial reconoce la tanda ya guardada.
+
+Un revisor independiente encontro seis problemas antes de usarlo, y se arreglaron:
+- Podia borrar una lista viva parecida, porque la unicidad se chequeaba exacta y la pantalla busca por parecido. Hay 24
+  pares asi en el pen, por ejemplo `Techno [PEAK]` y `Techno (Peak)`.
+- Una carpeta raiz renombrada se borraba entera y la verificacion daba ok.
+- Borraba lo viejo aunque el SYNC no hubiera terminado.
+- Un error que no fuera de pantalla dejaba Rekordbox abierto.
+- "La otra biblioteca cerrada" se daba por buena solo porque no se veia ninguna hija.
+- El cruce del historial aceptaba un tema de otro artista con el mismo titulo.
+
+407 tests pasan. El borrado por pantalla no se probo con el pen enchufado: la primera vez va con `--ensayo`.
+
+---
+
 ## 2026-12-15 (pen) — NAVIDAD 2026 en el pen, una tanda nueva del CDJ y backlog
 
 **El DJ:** "hace sync al pen y versiona y fijate mejoras que podamos hacer para hacer backlog".
