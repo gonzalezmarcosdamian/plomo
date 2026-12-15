@@ -70,16 +70,50 @@ mano. El protocolo de recuperacion es fresh library mas restore por FolderPath.
 - **`build_set.py NNN --renombrar`** le pone a la playlist el nombre de la receta. Sin el flag no
   la renombra: en 14 de 120 recetas el nombre bueno es el de Rekordbox.
 
+## El pen despues de un sync (2026-12-14)
+
+- **El sync no borra.** Una lista renombrada en la PC entra al pen como lista nueva y la vieja se queda. Despues de cada
+  sync con nombres cambiados: `scripts/read_pen_playlists.py` (Rekordbox cerrado) contra las recetas, y las viejas se
+  borran en el pen, en Device Library y en OneLibrary.
+- **Borrar en el pen por la interfaz de Rekordbox:** ensanchar la barra lateral hasta leer el nombre entero, clic derecho
+  > Delete Playlist, confirmar el nombre en la fila Y en el dialogo con OCR (`Windows.Media.Ocr`), buscar OK por OCR (el
+  dialogo cambia de ancho con el nombre: una coordenada fija cae en Cancel), y contarla borrada recien cuando la fila
+  desaparece. La biblioteca de la PC no se toca aunque el dialogo diga "all synced devices".
+- **Expulsar:** `powershell -ExecutionPolicy Bypass -File scripts/expulsar_pen.ps1`. El SanDisk figura como disco fijo y el
+  Explorador no lo expulsa. Si Windows veta, el script muestra quien lo tiene (evento 225 de Kernel-PnP). dllhost con
+  vp9fs.dll = Docker Desktop / WSL: `docker stop` del contenedor, `docker desktop stop`, expulsar. Lo que pares se avisa:
+  odonto-mariadb no se reinicia solo. Pedir el OK antes de parar algo que no arrancaste vos.
+- **wsl.exe desde Git Bash pierde las variables** y convierte rutas: `MSYS_NO_PATHCONV=1 wsl.exe -d X sh -s <<'EOF'`.
+
+## Toda accion termina verificando el estado (2026-12-14)
+
+Un ayudante que imprime "hecho" sin mirar el resultado miente: el de borrar listas dijo BORRADA veinte veces mientras
+clickeaba Cancel. Despues de cada escritura se lee lo que tenia que cambiar: la fila ya no esta, la lista de Spotify leida es
+igual a la receta, el pen leido es igual a Rekordbox, la unidad ya no esta montada. Si no se puede leer, se informa "hecho
+sin verificar".
+
+Antes de pisar una lista de Spotify, leerla y compararla con lo ultimo publicado: el DJ la edita desde el telefono.
+
+## Despues de importar, ningun id provisorio (2026-12-14)
+
+Lo bajado de Muzpa vive como `muzpa:NNN` hasta importarse. Despues de `importar.py`, cambiar TODOS por el ContentID real:
+set, configs, arboles y el `_pool` de cada receta. `grep -rn "muzpa:" data/set_targets data/set_configs data/arboles` tiene
+que dar cero antes de escribir Rekordbox. El 2026-12-14 quedo Nobody Knows en el pool y lo encontro el revisor.
+
 ## El pipeline de importacion
 
+Desde 2026-10-19 es un comando (ver CLAUDE.md):
+
 ```
-1. ./.venv/Scripts/python.exe scripts/import_all.py    # Downloads -> Music/AAAA-MM, fix metadata
-2. Abrir Rekordbox                                      # analiza BPM, key, waveform
-3. Cerrar Rekordbox (System Tray, Quit)
-4. ./.venv/Scripts/python.exe scripts/post_import.py    # cues v8 + energy + playlists
-5. ./.venv/Scripts/python.exe scripts/db_audit.py --dry # duplicados post-import
-6. Abrir Rekordbox, sync al pen
+./.venv/Scripts/python.exe scripts/importar.py --batch data/batch_x.txt   # baja de Muzpa e importa
+./.venv/Scripts/python.exe scripts/importar.py                            # lo que haya en Descargas
+./.venv/Scripts/python.exe scripts/importar.py --dry
 ```
+
+Cierra Rekordbox, hace backup, pasa Descargas al Inbox, abre Rekordbox e importa con Ctrl+O, espera
+el analisis, lo cierra, corre `post_import.py` (cues v8 + energia) y archiva el Inbox. Despues:
+`db_audit.py --dry`, cambiar los `muzpa:` por los ids reales, y el juez con la key de Rekordbox. Lo
+manual que queda es el sync al pen (o lo hago yo con su OK).
 
 ## La trampa de la energia faltante
 
@@ -93,7 +127,7 @@ anterior recupero 471 tracks que estaban invisibles — el 29% de la biblioteca.
 
 ## Cues
 
-9 markers, ninguno es loop. El proyecto **no genera loops**: ningun cue lleva
+9 o 10 markers (layout v9, `apply_cues_v8()`; el Medio en hot E solo si el tramo final pasa 32 compases, y el Mix-OUT va en hot F), ninguno es loop. El proyecto **no genera loops**: ningun cue lleva
 `OutMsec` ni `BeatLoopSize`. Se eliminaron los 2204 que existian. Si vuelven a
 aparecer desde Rekordbox, `scripts/remove_loops.py`.
 

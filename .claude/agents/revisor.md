@@ -60,6 +60,15 @@ falta era mirar antes.
 **Set o lista**
 - Lo que sumo el sistema tiene que parecerse a lo que eligio el DJ y ser de su mundo.
 - Nada vetado para esa fecha.
+- Nada que el DJ haya sacado de los sets de esa noche, en ninguna version (`git log -p` de las recetas), ni lo que ya se le
+  ofrecio como opcion y no eligio. Lo que ya estuvo en otros sets suyos va avisado (`python -m plomo.usados`), no escondido.
+- Antes de Rekordbox o el pen: `grep -rn "muzpa:"` en `data/set_targets`, `data/set_configs` y `data/arboles` da cero,
+  incluido el `_pool` de cada receta.
+- La lista de Spotify leida coincide con la receta, en orden, y no se piso nada que el DJ haya cambiado desde el telefono.
+- El juez con la key de Rekordbox, no la de la tienda, si los temas ya estan importados.
+- Un pool paralelo: cada variante tiene su cruce renderizado con el tema anterior y el siguiente del set, y la descripcion
+  de la lista explica como se lee.
+- Los textos de la bitacora y del doc del set no se contradicen con la receta (minutos, cantidad de temas, version).
 
 ## Como respondes
 

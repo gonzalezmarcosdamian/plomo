@@ -166,6 +166,45 @@ melodia, acordes, sincopa, bajo) y que no. Elegi los del medio de a pares, para 
 pase se lleva casi todo, no es puente. El volumen se mide renderizando el tramo entero: en el pase suelto el final recortado
 da saltos que no existen.
 
+## Un agregado va donde lo pide el set (2026-12-14)
+
+Cuando el DJ dice "agregalos, ubicalos", no se saca nada y no se mueve nada de lo que estaba. El lugar sale de como esta
+hecho ESE set: donde crece, donde respira, que tramo es de que color. El historial y los pros no deciden: "que sea conforme
+a como esta hecho el 168, segun tu criterio de dj". El pase que se abre se renderiza, el de antes y el de despues.
+
+## "Sin perderlos" = el pool del set (2026-12-14)
+
+Lo que sale de un set por un "cambia" no se veta: va a la lista "NNN · Pool · ..." y al campo `_pool` de
+`data/set_targets/set_NNN.json`, con `_no_es_veto_NNN` en `energia_percibida.json`. Puede volver sin preguntar.
+
+## El pool como camino paralelo (2026-12-15)
+
+"que cada tema del set ... tenga un camino alternativo por el pool". Para cada lugar N del set, una o dos variantes.
+Lo hace `PYTHONPATH=src python scripts/pool_paralelo.py NNN --noche <los otros sets de esa noche> --spotify --salida x.json`
+(sin `--spotify` primero, para buscar en Spotify los que nunca estuvieron en un set). Que hace y por que:
+- Cada variante se mide contra el N-1 y el N+1 del set (key, BPM, groove), no contra el N. Si el set ya rompe la vara en
+  ese par, la variante se mide con la vara del par original, no con una mas dura.
+- Las primeras variantes se eligen juntas, como un camino que encadena (Viterbi sobre los candidatos de cada lugar), sin
+  repetir obra ni version, con el tope por artista contando remixers y lo que ya tiene el set.
+- Se excluye lo que el DJ saco de los sets de esa noche en cualquier version (`git log` de las recetas) y lo que ya se le
+  ofrecio como opcion y no eligio.
+- Antes de exigir "esta en Spotify", se elige con la medida y se buscan en Spotify los que nunca estuvieron en un set: el
+  cache de matches solo tiene lo ya publicado.
+- Renders: el camino entero y cada cruce (N-1 del set > variante > N+1 del set).
+- El camino pasa por el juez de los pros como cualquier set. Minimizar la distancia de rueda lo deja fuera por quieto (los pros
+  se quedan o saltan 3 o mas, casi nunca 2): costo por pase 0/0.4/1.3/-0.3 para 0/1/2/3+ pasos.
+- La lista: primero el camino en orden de lugar, despues las segundas variantes, y los que ya estaban en el pool.
+
+"Mas progressive", medido el 2026-12-15: el 168 tiene 17% de energia en medios y aire, lo que tocan los de progressive
+clasico (Cattaneo, Guy J, Nick Warren, Digweed, Sasha, Mellino, Rada) 14%. Es una lectura del pedido: decirselo.
+
+## La key que manda es la del CDJ (2026-12-14)
+
+Despues de importar, el juez se corre de nuevo con la key de Rekordbox. La de la tienda puede ser la mayor de la misma tonica
+(Love It: 9B en Muzpa y en el audio, 6A en Rekordbox; igual Kaleidoscope y Nanda). Si un pase cambia, se avisa. Una E menor a
+4 en un tema recien importado es sospechosa (Impossible E3.6: bajo desde el segundo 0 y breakdown equivocado): se estima por
+receta y se marca, no se usa para ordenar.
+
 ## Lo que tenes prohibido
 
 Armar un set sin haber preguntado el contexto: donde, a que hora, cuanto dura,

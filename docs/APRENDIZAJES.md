@@ -8,6 +8,201 @@ peor que ninguno, porque se aplica con confianza.
 
 ---
 
+## Un camino paralelo: cada alternativa entra y sale por los vecinos del set
+
+**Que paso.** El 2026-12-15 pidio que el pool del 168 fuera "un set paralelo": cada tema del set con una o dos variantes,
+para poder irse por otro lado en el momento.
+
+**Por que.** Una variante que solo se parece al tema que reemplaza no se puede usar en la cabina: tiene que entrar desde el
+tema anterior del set y salir al siguiente. Y para que sea un camino, y no una pila de sueltos, la variante de un lugar
+tiene que mezclar con la del lugar siguiente.
+
+**Como se aplica.**
+- La alternativa del lugar N se mide en key, BPM y groove contra el N-1 y el N+1 del set, no contra el N.
+- La vara es la del par original cuando el set ya la rompe. Pulente 4A va a Metro 12A: exigirle a la alternativa 2 pasos
+  de rueda dejaba ese lugar sin ninguna.
+- Las primeras variantes se eligen juntas, como un camino de costo minimo (Viterbi), sin repetir obra ni version y con el
+  tope por artista contando remixers y lo que ya hay en el set. Elegidas de a una, cada lugar se lleva al mejor tema y el
+  camino no encadena.
+- Se renderiza el camino entero y cada cruce: el tema anterior del set, la alternativa, el tema siguiente del set.
+- En la lista van primero las del camino, en orden de lugar (se escucha como un set), y despues las segundas variantes.
+- El camino tambien pasa por el juez de los pros. Elegido premiando la rueda quieta salio "demasiado prolijo": 5% de pases
+  de 3 o mas, cuando los pros van de 15% a 67%. Sin premio, se lleno de pases de 2 (29%, el techo es 21%). Los pros se
+  quedan o saltan lejos, casi nunca 2. El costo que paso: 0 pasos 0, 1 paso 0.4, 2 pasos 1.3, 3 o mas -0.3 (siempre dentro
+  de la vara del par original).
+
+---
+
+## "Mas progressive" se midio: menos medios, y lo que tocan los de progressive clasico
+
+**Que paso.** El genero no distingue nada: 21 de los 22 temas del 168 dicen Progressive House. Medido por receta, el 168
+tiene 17% de su energia en medios y aire. Los 386 temas de la biblioteca que aparecen en setlists de Cattaneo, Guy J, Nick
+Warren, Digweed, Sasha, Mellino o Rada tienen 14%, igual que la mediana de la biblioteca.
+
+**Por que.** El 168 se armo hacia "color, emocion, brillo", con Empathy como referencia, y eso es justamente mas medios.
+
+**Como se aplica.** Para "mas progressive", medios y aire por debajo del tema que se reemplaza, y prioridad a lo que tocan
+esos DJs. Es una lectura del pedido, no algo que el DJ dijo: se le avisa con el numero y su escucha la corrige.
+
+---
+
+## Filtrar por "ya esta en Spotify" trae solo lo que ya estuvo en sets
+
+**Que paso.** `data/spotify_matches.json` se llena cuando se publica un set. Entre los candidatos con match, casi todos
+habian estado en sets suyos, y el primer camino paralelo salio con 20 usados de 22.
+
+**Por que.** El cache es un efecto de lo que ya se publico, no un indice del catalogo.
+
+**Como se aplica.** Primero se elige con la medida. Despues se buscan en Spotify (`spotify_sync.Spotify.buscar`, con la
+duracion del archivo) los que no tienen match y nunca estuvieron en un set. El 2026-12-15 fueron 95 busquedas y aparecieron
+los 95, con el nombre verificado uno por uno.
+
+---
+
+## Un agregado se ubica por como esta hecho el set
+
+**Que paso.** Metro y Grey Area entraron al 168 sin sacar nada. Los ubique por historial y por los pros, y corrigio: "que
+sea conforme a como esta hecho el 168, segun tu criterio de dj".
+
+**Por que.** El set ya tiene su forma: donde crece, donde respira, que tramo es de que color. Un agregado puesto donde
+dice la estadistica de otros puede caer en el medio de un momento que ya estaba armado.
+
+**Como se aplica.**
+- Mirar como crece el set y en que tramo va el color del agregado.
+- Lo que estaba no se mueve.
+- El pase que se abre tiene que seguir funcionando: se renderizan el par de antes y el de despues.
+
+---
+
+## Un puente reparte el cambio, y el volumen se mide en el tramo entero
+
+**Que paso.** Entre Empathy y Nobody Knows ("mas tecnoso") el DJ pidio "una buena transicion". Los dos temas del medio
+combinaban con el de antes, y todo el salto caia en el ultimo pase.
+
+**Por que.** Un puente sirve si cada pase se lleva una parte del cambio. Si uno solo se lleva casi todo, no es puente.
+
+**Como se aplica.**
+- Antes de elegir, mirar los dos extremos: que cambia entre ellos (nivel de la melodia, acordes, sincopa, bajo) y que no.
+- Los del medio se eligen de a pares, repartiendo el salto.
+- El volumen se mide renderizando el tramo entero. En un pase suelto, el final recortado da saltos que no existen.
+
+---
+
+## "Sin perderlos" es una lista al lado, no un veto
+
+**Que paso.** Al pedir cambiar cuatro temas del 168 dijo "sin perderlos y dejarlo en un pool".
+
+**Como se aplica.**
+- El set tiene su lista "NNN · Pool · ..." en Spotify, y en Rekordbox y en el pen si la va a tocar.
+- Queda en el campo `_pool` de `data/set_targets/set_NNN.json`, con ids reales.
+- En `energia_percibida.json` cada tema lleva `_no_es_veto_NNN`.
+- Un tema del pool puede volver al set sin volver a preguntar si gusta.
+
+---
+
+## La key de la tienda puede ser la mayor de la misma tonica
+
+**Que paso.** Love It: Muzpa y el analisis de audio dicen 9B, Rekordbox dice 6A. Es sol mayor contra sol menor. Paso lo
+mismo con Kaleidoscope y con Nanda.
+
+**Por que.** Con acordes ambiguos el detector duda entre el mayor y el menor de la misma tonica.
+
+**Como se aplica.** Despues de importar, el juez se corre otra vez con la key de Rekordbox, que es la que el DJ ve en el
+CDJ. Si cambia algun pase, se le avisa. Antes de importar se usa la de la tienda, sabiendo que puede moverse.
+
+---
+
+## La energia de un tema recien importado se mira antes de usarla
+
+**Que paso.** Impossible entro con E3.6. El bajo arranca en el segundo 0 y la formula lo toma como desconocido. Ademas tomo
+como breakdown el respiro corto de 4:56, y no el grande de 3:22 a 4:09.
+
+**Como se aplica.** Una E menor a 4 en un tema de progressive es sospechosa, como el 1.4. No se corrige a mano: se estima
+por receta y se marca. Arreglar la formula sigue pendiente.
+
+---
+
+## El sync al pen no borra: una lista renombrada entra como nueva
+
+**Que paso.** Despues de pasar de v8 a v13 con nombres nuevos, el pen tenia las listas nuevas y tambien las 14 viejas.
+
+**Por que.** El Sync Manager compara el Timestamp de cada nodo y agrega lo que falta. Lo que ya no existe en la PC no lo
+saca del pen.
+
+**Como se aplica.** Si se renombraron listas, despues del sync se leen las del pen con Rekordbox cerrado
+(`scripts/read_pen_playlists.py`) contra las recetas, y las viejas se borran en el pen, en las dos bibliotecas.
+
+---
+
+## Borrar listas en el pen: leer el nombre dos veces y buscar el boton por OCR
+
+**Que paso.** Las 14 viejas se borraron desde la interfaz de Rekordbox: clic derecho, Delete Playlist. El primer intento
+clickeaba OK en una posicion fija. El dialogo cambia de ancho segun el nombre, y en los nombres cortos caia en Cancel.
+
+**Como se aplica.**
+- Ensanchar la barra lateral hasta leer el nombre entero.
+- Confirmar el nombre en la fila y en el texto del dialogo, con el OCR de Windows (`Windows.Media.Ocr`).
+- Buscar el boton OK por OCR, nunca por coordenada.
+- Contarla como borrada recien cuando la fila desaparece.
+- La biblioteca de la PC no se toca aunque el dialogo diga "all synced devices". Verificado: 303 listas y 3304 temas,
+  antes y despues.
+
+---
+
+## Un script que dice "listo" sin mirar el resultado miente
+
+**Que paso.** El ayudante de borrado imprimio BORRADA veinte veces mientras clickeaba Cancel.
+
+**Por que.** Informaba la accion que hizo, no el estado en que quedo.
+
+**Como se aplica.** Toda accion termina leyendo el estado que tendria que haber cambiado: la fila ya no esta, la lista de
+Spotify leida coincide con la receta, el pen leido coincide con Rekordbox, la unidad ya no esta montada. Si no se puede
+verificar, se informa como "hecho sin verificar".
+
+---
+
+## Si el pen no se expulsa, Windows dice quien lo tiene
+
+**Que paso.** El verbo Expulsar del Explorador no hacia nada, porque el SanDisk figura como disco fijo. La expulsion pedida
+al dispositivo USB devolvia veto 6. El evento 225 de Kernel-PnP nombraba a dllhost con vp9fs.dll: Docker Desktop y WSL
+montan las unidades por Plan9 y las retienen.
+
+**Como se aplica.** `scripts/expulsar_pen.ps1` pide la expulsion al padre USB, verifica que la unidad ya no este y, si
+sigue, muestra el evento 225. Con Docker: `docker stop` del contenedor, `docker desktop stop` y expulsar de nuevo. Lo que se
+para se avisa para que lo levanten, porque odonto-mariadb no se reinicia solo.
+
+---
+
+## Por wsl.exe desde Git Bash se pierden las variables
+
+**Que paso.** Un chequeo adentro de docker-desktop dio "no montado" porque la variable llego vacia. Git Bash convierte las
+rutas y wsl.exe vuelve a interpretar la linea.
+
+**Como se aplica.** El script se pasa por la entrada estandar: `MSYS_NO_PATHCONV=1 wsl.exe -d X sh -s <<'EOF' ... EOF`. Y si
+la salida de un chequeo se ve rara (vacia, con una ruta cortada), primero se chequea el chequeo.
+
+---
+
+## Antes de pisar una lista de Spotify, ver que siga como la dejaste
+
+**Por que.** El DJ escucha en Spotify y saca o mueve temas desde el telefono. En el 168 v5 saco tres y saco Get Down. Pisar
+la lista sin mirar le borra lo que curo.
+
+**Como se aplica.** Se leen los items y se comparan con lo ultimo que se publico. Si no coinciden, lo que hizo el entra
+primero al registro. Despues de escribir, se lee otra vez.
+
+---
+
+## Al pasar a Rekordbox, cada id provisorio se cambia por el real, tambien en el pool
+
+**Que paso.** Lo bajado de Muzpa vive como `muzpa:NNN` en la receta hasta que se importa. Cambie los del set y quedo sin
+cambiar Nobody Knows en el pool. Lo encontro el revisor.
+
+**Como se aplica.** Despues de importar se busca "muzpa:" en `set_targets`, en los configs y en `arboles`, incluido
+`_pool`. Tiene que dar cero antes de escribir Rekordbox.
+
+---
+
 ## Si la medida ya fallo con su oido, no se elige mejor con ella: se le dan opciones
 
 **Que paso.** Seis reemplazos del 168 elegidos por parecido medido (tres al promedio del tramo, tres a Empathy), seis
