@@ -198,6 +198,20 @@ Lo hace `PYTHONPATH=src python scripts/pool_paralelo.py NNN --noche <los otros s
 "Mas progressive", medido el 2026-12-15: el 168 tiene 17% de energia en medios y aire, lo que tocan los de progressive
 clasico (Cattaneo, Guy J, Nick Warren, Digweed, Sasha, Mellino, Rada) 14%. Es una lectura del pedido: decirselo.
 
+## Pool de peak time (2026-12-15)
+
+"somos peak time de 3 a 5 , asique que sea mas progresive house arriba melodic house el pool". Se rehace con
+`pool_paralelo.py NNN --perfil peak --conservar <los que pidio guardar> --fichas <los del set sin importar>`:
+- Entran progressive, Melodic House & Techno y Melodic House. El premio es lo bailable: mas sub y menos medios y aire que
+  el tema del lugar (de sus veredictos de groove: los que si, sub ~56% y medios+aire ~13.5%; los que no, ~44% y ~19%). La
+  densidad no los separa. Es pista: Milo y Power Pink tienen mucho sub y no le movieron.
+- Energia del lugar como piso: bajar cuesta mas que subir.
+- Breakdown por bombo (`plomo.mezcla`, no `estructura.py`) de 24 compases como mucho: en la primera vuelta 26 de 44 elegidos
+  lo pasaban. Se mide al elegido, se excluye y se vuelve a armar hasta que no quede ninguno.
+- La rueda de peak premia mas el salto de 3+ y castiga mas el de a uno (`RUEDA_PEAK`): con la de progressive el camino
+  salia con 8 de 21 pases de a un paso y 2 saltos, FUERA del juez.
+- `--conservar` rehace desde cero: del pool viejo quedan solo los que el DJ pidio guardar. Lo que puse yo se va.
+
 ## La key que manda es la del CDJ (2026-12-14)
 
 Despues de importar, el juez se corre de nuevo con la key de Rekordbox. La de la tienda puede ser la mayor de la misma tonica

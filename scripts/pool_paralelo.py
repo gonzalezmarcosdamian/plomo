@@ -20,11 +20,26 @@ QUE HACE
 4. Segundas variantes: la mejor que queda en cada lugar.
 5. Los temas que ya estaban en el pool del set van al lugar donde mejor entran.
 
+PERFILES (--perfil)
+- progressive (el de arriba): solo progressive, premio a "menos medios y aire que el N".
+- peak: "somos peak time de 3 a 5, asique que sea mas progresive house arriba melodic house el pool"
+  (el DJ, 2026-12-15). Entran tambien Melodic House & Techno y Melodic House, y el premio pasa a lo
+  bailable: mas sub y menos medios y aire, con la energia del lugar como piso. Lo bailable sale de
+  sus veredictos de groove (energia_percibida groove_ok): los que si, sub ~56% y medios+aire ~13.5%;
+  los que no, ~44% y ~19%. La densidad no los separa. Es una pista, no una regla: Milo y Power Pink
+  tienen mucho sub y no le movieron.
+
+--conservar: rehace el pool desde cero; del viejo quedan solo esos ids (los que el DJ pidio guardar).
+
+Los temas del set que todavia no estan en Rekordbox (content_id "muzpa:...") no tienen receta: se
+pasan con --fichas, un JSON {id: {artist, title, key, bpm, energy, dens, sub, med}}.
+
 NO publica nada. Escribe el resultado y despues se renderiza (cadena por cruce) y se publica.
 
 Uso:
     PYTHONPATH=src python scripts/pool_paralelo.py 168 --noche 165 166 167 169 --salida out.json
     PYTHONPATH=src python scripts/pool_paralelo.py 168 --noche 165 166 167 169 --spotify   # exige match
+    PYTHONPATH=src python scripts/pool_paralelo.py 168 --perfil peak --fichas muzpa.json --salida out.json
 """
 from __future__ import annotations
 
@@ -45,7 +60,8 @@ sys.path.insert(0, str(RAIZ / "src"))
 
 from plomo.camelot import distance  # noqa: E402
 
-GENEROS = ("Progressive House", "Prog-House")
+GENEROS = {"progressive": ("Progressive House", "Prog-House"),
+           "peak": ("Progressive House", "Prog-House", "Melodic House & Techno", "Melodic House")}
 # DJs de progressive clasico en data/setlists (prefijo del archivo). Medido el 2026-12-15: lo que
 # tocan tiene 14% de energia en medios y aire; el 168, armado hacia "color, brillo", 17%.
 CORE = ("hernan-cattaneo", "guy-j", "nick-warren", "john-digweed", "sasha", "guy-mantzur", "marsh",
@@ -54,10 +70,16 @@ MAX_KEY, MAX_GROOVE, MAX_BPM = 2, 1.25, 2.01
 TOPE_ARTISTA_SET = 4          # rules/curaduria.json repeticion.max_por_artista_en_set
 TOPE_ARTISTA_POOL = 2
 MEDIO_PROGRESSIVE = 14.0
+# Lo bailable (perfil peak): a mitad de camino entre sus groove_ok si y no (ver PERFILES arriba).
+SUB_BAILABLE = 50.0
+MEDIO_BAILABLE = 15.0
 # costo por paso de rueda entre variantes consecutivas: 0, 1, 2, 3+. Con premio a la rueda quieta
 # el camino salia "demasiado prolijo" para los pros; sin premio, lleno de pasos de 2.
 COSTO_RUEDA = {0: 0.0, 1: 0.4, 2: 1.3}
 COSTO_RUEDA_LEJOS = -0.3
+# En peak, con los costos de arriba el camino salia con 8 de 21 pases de a un paso y 2 saltos de 3+:
+# FUERA del juez (un_paso <= 0.38, tres_o_mas >= 0.15). Con estos, 7 y 4 (2026-12-15, 168).
+RUEDA_PEAK = ({0: 0.0, 1: 0.6, 2: 1.3}, -1.3)
 _REMIX = re.compile(r"\(([^()]*?)\s+(?:extended\s+)?(?:remix|rework|edit|reshape|dub)[^()]*\)", re.I)
 
 
@@ -65,12 +87,34 @@ def J(p):
     return json.loads(Path(p).read_text(encoding="utf-8"))
 
 
-def costo_rueda(kd: int) -> float:
+def costo_rueda(kd: int, perfil: str = "progressive") -> float:
+    if perfil == "peak":
+        return RUEDA_PEAK[0].get(kd, RUEDA_PEAK[1])
     return COSTO_RUEDA.get(kd, COSTO_RUEDA_LEJOS)
 
 
 def tope_artista(en_set: int) -> int:
     return max(0, min(TOPE_ARTISTA_POOL, TOPE_ARTISTA_SET - en_set))
+
+
+def costo_bailable(lugar: dict, cand: dict, sd_sub: float) -> float:
+    """Cuanto le falta a cand para ser mas bailable que el tema del lugar (perfil peak).
+
+    lugar y cand: {"sub", "med"} en % de energia. Castiga el sub por debajo del piso bailable y del
+    lugar, y los medios y aire por encima del techo bailable y del lugar."""
+    x = 0.4 * max(0.0, SUB_BAILABLE - cand["sub"]) / sd_sub
+    x += 0.4 * max(0.0, lugar["sub"] - cand["sub"]) / sd_sub
+    x += 0.12 * max(0.0, cand["med"] - MEDIO_BAILABLE)
+    return x + (0.5 if cand["med"] > lugar["med"] else 0.0)
+
+
+def costo_energia(e_lugar: float | None, e_cand: float | None, perfil: str) -> float:
+    """Distancia de energia al lugar. En peak, bajar cuesta mas que subir."""
+    if not e_lugar or not e_cand:
+        return 0.6
+    if perfil == "peak":
+        return 0.4 * max(0.0, e_lugar - e_cand) + 0.15 * max(0.0, e_cand - e_lugar)
+    return 0.3 * abs(e_lugar - e_cand)
 
 
 def vara(ref_key: int, ref_groove: float) -> tuple[int, float]:
@@ -127,16 +171,22 @@ def primer_conflicto(camino, obra, nombres, ya_obras, ya_artistas, tope):
 
 
 class Datos:
-    def __init__(self, num: int, noche: list[int]):
+    def __init__(self, num: int, noche: list[int], perfil: str = "progressive", fichas: dict | None = None,
+                 conservar: list[str] | None = None):
         from plomo.usados import _indice, artistas, buscar, titulo_base
         self.titulo_base, self.artistas, self._buscar = titulo_base, artistas, buscar
+        self.perfil = perfil
         self.P = {str(t["id"]): t for t in J(RAIZ / "data/pool.json")}
+        self.fichas = {str(k): v for k, v in (fichas or {}).items()}
+        self.P.update(self.fichas)
         self.E = J(RAIZ / "data/energia_percibida.json")
         self.SD = J(RAIZ / "data/groove_index.json")["desvios"]
         self.M = J(RAIZ / "data/spotify_matches.json") if (RAIZ / "data/spotify_matches.json").exists() else {}
         receta = J(RAIZ / f"data/set_targets/set_{num}.json")
         self.S = [str(t["content_id"]) for t in receta["tracks"]]
         self.pool_viejo = [str(t["content_id"]) for t in receta.get("_pool", {}).get("tracks", [])]
+        if conservar is not None:      # rehacer: del pool viejo queda solo lo que el DJ pidio guardar
+            self.pool_viejo = [c for c in map(str, conservar) if c in self.P]
         self.ahora = set(self.S)
         for n in noche:
             self.ahora |= {str(t["content_id"]) for t in J(RAIZ / f"data/set_targets/set_{n}.json")["tracks"]}
@@ -180,6 +230,8 @@ class Datos:
 
     @lru_cache(None)
     def feats(self, i):
+        if i in self.fichas:
+            return {k: self.fichas[i][k] for k in ("dens", "sub", "med")}
         p = RAIZ / f"data/recetas/lib/{i}.json"
         if not p.exists():
             return None
@@ -238,10 +290,12 @@ def costo(d: Datos, i, c):
         if not ok:
             return None
         tot += 0.5 * kd + gg
-    e0, e1 = d.energia(S[i]), d.energia(c)
-    tot += 0.3 * abs(e0 - e1) if e0 and e1 else 0.6
-    m = d.feats(c)["med"]
-    tot += 0.15 * max(0, m - MEDIO_PROGRESSIVE) + (0.5 if m > d.feats(S[i])["med"] else 0)
+    tot += costo_energia(d.energia(S[i]), d.energia(c), d.perfil)
+    if d.perfil == "peak":
+        tot += costo_bailable(d.feats(S[i]), d.feats(c), d.SD[1])
+    else:
+        m = d.feats(c)["med"]
+        tot += 0.15 * max(0, m - MEDIO_PROGRESSIVE) + (0.5 if m > d.feats(S[i])["med"] else 0)
     tot -= 1.0 * d.es_core(c) + 0.3 * bool(d.pro.get(c)) + 0.3 * bool(d.ficha(c).get("favorito"))
     mis, otra = d.usado(c)
     return tot + 1.2 * bool(mis) + 0.4 * bool(otra)
@@ -251,7 +305,7 @@ def candidatos(d: Datos, con_spotify: bool, excluir: set):
     excl = d.ahora | d.hist_ids | excluir
     out = []
     for i, t in d.P.items():
-        if t.get("genre") not in GENEROS or i in excl or not d.feats(i):
+        if t.get("genre") not in GENEROS[d.perfil] or i in excl or not d.feats(i):
             continue
         if d.obra(i) in d.hist_obras or d.ficha(i).get("veto") or not 120.5 <= t["bpm"] <= 127.5:
             continue
@@ -271,7 +325,7 @@ def armar(d: Datos, cands, por_lugar=30, max_b=4.5):
 
     def paso(i, a, b):
         ok, kd, gg = par(d, a, b, (d.S[i - 1], d.S[i]))
-        return costo_rueda(kd) + gg if ok else None
+        return costo_rueda(kd, d.perfil) + gg if ok else None
 
     prohibidos: set = set()
     for _ in range(500):
@@ -311,9 +365,12 @@ def main():
     ap.add_argument("--noche", type=int, nargs="*", default=[], help="los otros sets de esa noche")
     ap.add_argument("--spotify", action="store_true", help="solo candidatos con match en Spotify")
     ap.add_argument("--excluir", nargs="*", default=[], help="ids ya ofrecidos como opcion")
+    ap.add_argument("--perfil", choices=sorted(GENEROS), default="progressive")
+    ap.add_argument("--fichas", help="JSON con los temas del set que no estan en Rekordbox")
+    ap.add_argument("--conservar", nargs="*", help="rehacer el pool: del viejo quedan solo estos ids")
     ap.add_argument("--salida")
     a = ap.parse_args()
-    d = Datos(a.set, a.noche)
+    d = Datos(a.set, a.noche, a.perfil, J(a.fichas) if a.fichas else None, a.conservar)
     cands = candidatos(d, a.spotify, set(a.excluir))
     r = armar(d, cands)
     print(f"{len(cands)} candidatos")

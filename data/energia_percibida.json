@@ -1983,26 +1983,66 @@
   "title": "Sirio (Original Mix)",
   "nota_168": "'muy malo sirio nada que ver con extasis que es el que se va, revisa todo lo que pusiste e itera'",
   "fuente": "escucha del 168 v14, 2026-12-15",
-  "_no_es_veto_168": "la frase es sobre el pase desde Empathy (#7 del 168): no dijo veto. Salio del #8 y va al pool del 168."
+  "_no_es_veto_168": "la frase es sobre el pase desde Empathy (#7 del 168): no dijo veto. Salio del #8 y va al pool del 168. El 2026-12-15 el pool del 168 se rehizo para peak time ('rehace todo el pool') y no quedo: lo habia puesto yo, no el DJ."
  },
  "38273713": {
   "artist": "Colyn",
   "title": "Dancing On My Own (Extended Mix)",
-  "_no_es_veto_168": "salio del 168 v14 el 2026-12-15 a la noche porque su breakdown medido por bombo es largo; el DJ no hablo de este tema. Va al pool del 168. Puede volver sin preguntar."
+  "_no_es_veto_168": "salio del 168 v14 el 2026-12-15 a la noche porque su breakdown medido por bombo es largo; el DJ no hablo de este tema. Va al pool del 168. Puede volver sin preguntar. El 2026-12-15 el pool del 168 se rehizo para peak time ('rehace todo el pool') y no quedo: lo habia puesto yo, no el DJ."
  },
  "112788090": {
   "artist": "Zeleon",
   "title": "Paradox (Extended Mix)",
-  "_no_es_veto_168": "salio del 168 v14 el 2026-12-15 a la noche porque su breakdown medido por bombo es largo; el DJ no hablo de este tema. Va al pool del 168. Puede volver sin preguntar."
+  "_no_es_veto_168": "salio del 168 v14 el 2026-12-15 a la noche porque su breakdown medido por bombo es largo; el DJ no hablo de este tema. Va al pool del 168. Puede volver sin preguntar. El 2026-12-15 el pool del 168 se rehizo para peak time ('rehace todo el pool') y no quedo: lo habia puesto yo, no el DJ."
  },
  "253870468": {
   "artist": "Lost Desert, Aiola",
   "title": "Drift A Little Longer (Extended Mix)",
-  "_no_es_veto_168": "salio del 168 v14 el 2026-12-15 a la noche porque su breakdown medido por bombo es largo; el DJ no hablo de este tema. Va al pool del 168. Puede volver sin preguntar."
+  "_no_es_veto_168": "salio del 168 v14 el 2026-12-15 a la noche porque su breakdown medido por bombo es largo; el DJ no hablo de este tema. Va al pool del 168. Puede volver sin preguntar. El 2026-12-15 el pool del 168 se rehizo para peak time ('rehace todo el pool') y no quedo: lo habia puesto yo, no el DJ."
  },
  "65508970": {
   "artist": "Erich LH",
   "title": "Pulse (Original Mix)",
-  "_no_es_veto_168": "salio del 168 v14 el 2026-12-15 a la noche porque su breakdown medido por bombo es largo; el DJ no hablo de este tema. Va al pool del 168. Puede volver sin preguntar."
+  "_no_es_veto_168": "salio del 168 v14 el 2026-12-15 a la noche porque su breakdown medido por bombo es largo; el DJ no hablo de este tema. Va al pool del 168. Puede volver sin preguntar. El 2026-12-15 el pool del 168 se rehizo para peak time ('rehace todo el pool') y no quedo: lo habia puesto yo, no el DJ."
+ },
+ "muzpa:9412950": {
+  "artist": "Matt Fax",
+  "title": "Tomorrow (Extended Mix)",
+  "nota_168": "'mejoro guardalos en pool pero un poco mas bailable / cambia el mismo tramo'",
+  "fuente_168": "escucha del 168 v15 (tramo #8-#12), 2026-12-15",
+  "_no_es_veto_168": "'mejoro' es sobre el tramo entero, no sobre cada tema (no es favorito). Pidio guardarlos en el pool: estan en el pool del 168. Pueden volver sin preguntar."
+ },
+ "muzpa:9298019": {
+  "artist": "Naarly, Alléa",
+  "title": "looking for you (Hernan Cattaneo & Kevin Di Serna Remix)",
+  "nota_168": "'mejoro guardalos en pool pero un poco mas bailable / cambia el mismo tramo'",
+  "fuente_168": "escucha del 168 v15 (tramo #8-#12), 2026-12-15",
+  "_no_es_veto_168": "'mejoro' es sobre el tramo entero, no sobre cada tema (no es favorito). Pidio guardarlos en el pool: estan en el pool del 168. Pueden volver sin preguntar."
+ },
+ "muzpa:7384121": {
+  "artist": "Antrim",
+  "title": "Grey Skies",
+  "nota_168": "'mejoro guardalos en pool pero un poco mas bailable / cambia el mismo tramo'",
+  "fuente_168": "escucha del 168 v15 (tramo #8-#12), 2026-12-15",
+  "_no_es_veto_168": "'mejoro' es sobre el tramo entero, no sobre cada tema (no es favorito). Pidio guardarlos en el pool: estan en el pool del 168. Pueden volver sin preguntar."
+ },
+ "muzpa:8294038": {
+  "artist": "Nick Warren",
+  "title": "The Covern (Original Mix)",
+  "nota_168": "'mejoro guardalos en pool pero un poco mas bailable / cambia el mismo tramo'",
+  "fuente_168": "escucha del 168 v15 (tramo #8-#12), 2026-12-15",
+  "_no_es_veto_168": "'mejoro' es sobre el tramo entero, no sobre cada tema (no es favorito). Pidio guardarlos en el pool: estan en el pool del 168. Pueden volver sin preguntar."
+ },
+ "153512018": {
+  "artist": "Cioz & Super Flu",
+  "title": "Jodi Rush",
+  "nota_168": "'mejoro guardalos en pool pero un poco mas bailable / cambia el mismo tramo'",
+  "fuente_168": "escucha del 168 v15 (tramo #8-#12), 2026-12-15",
+  "_no_es_veto_168": "'mejoro' es sobre el tramo entero, no sobre cada tema (no es favorito). Pidio guardarlos en el pool: estan en el pool del 168. Pueden volver sin preguntar."
+ },
+ "muzpa:4790649": {
+  "artist": "Dosem",
+  "title": "Eternal Summer (Extended Mix)",
+  "_no_es_veto_169": "salio del 169 v12 el 2026-12-15 porque con Noo Tacchi de #8 el juez daba un_paso FUERA; el DJ no hablo de este tema. Puede volver sin preguntar."
  }
 }

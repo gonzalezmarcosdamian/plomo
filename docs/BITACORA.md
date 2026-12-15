@@ -9,6 +9,39 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-12-15 (noche, 2) — 168 v16 y 169 v12 mas bailables, y el pool del 168 rehecho para peak time
+
+**El DJ:** "mejoro guardalos en pool pero un poco mas bailable / cambia el mismo tramo / rehace todo el pool el contexto es
+que somos peak time de 3 a 5 , asique que sea mas progresive house arriba melodic house el pool". Solo Spotify, como las
+vueltas anteriores.
+
+**Bailable, medido.** En sus veredictos de groove (`groove_ok`) los que si tienen sub ~56% y medios+aire ~13.5%; los que no,
+~44% y ~19%; la densidad no los separa. Ver APRENDIZAJES.
+
+**168 v16, #8-#12** (entre Empathy y Mesopotamia): Noo Tacchi (Estiva) > Shimo Kitazawa (Mariano Mellino) > Zero Dark (Jamie
+Stevens) > Zanzibar (Jeremy Olander, Sthlm Edit) > Slowly (Dulus). Sub 54 / medios+aire 9.7 / densidad 13.8, contra 48 / 13 /
+11.3 de la v15. Lo de la v15 se mantiene: el #8 sigue a como termina Empathy por stems (0.84), breakdown por bombo de 16
+compases como mucho, croma de los pases en el rango de la v13. Juez OK. Render del tramo: 6 pases ok. Noo Tacchi y Slowly no
+estan en Rekordbox (`muzpa:`). Funky y nu-disco (C-Dock, Moullinex, Shapeshifters) quedaron afuera por ajenos aunque median
+cerca. Los cinco de la v15 van al pool.
+
+**169 v12:** entra Noo Tacchi de #8. Con Eternal Summer de puente el juez daba un_paso 0.42 FUERA; entra Future Heights
+(Drunken Kong & D-SHIFT, Mariano Mellino Remix): 8A como Noo Tacchi y salto de 3 a Abundance, croma +0.87 y +0.79. Juez OK,
+render 3 pases ok.
+
+**Pool del 168, 52 temas.** `pool_paralelo.py` gano `--perfil peak` (progressive + Melodic House & Techno + Melodic House,
+premio a lo bailable, energia del lugar como piso, rueda que premia el salto de 3+), `--conservar` (rehacer: del viejo
+quedan solo los que el pidio guardar) y `--fichas` (los temas del set sin importar). Cada elegido se mide por bombo y se
+excluye si pasa de 24 compases: en la primera vuelta 26 de 44 pasaban, hicieron falta 11 vueltas. 1-22 camino paralelo
+(juez OK), 23-38 segundas opciones, 39-47 los que pidio guardar antes, 48-52 los cinco de la v15. 12 de los 38 nuevos son
+melodic house; 17 ya estuvieron en algun set suyo (se informa, no se filtra). Render del camino: 20 de 21 pases ok; Ratibor
+Numida > Walk In Clouds daba un golpe de 50 ms, asi que Thanks, Guy paso al camino (pase ok) y Ratibor quedo de segunda. Se
+fueron los 44 del camino progressive de la manana y los cinco de la v14: los habia puesto yo.
+
+**Spotify** leido antes (igual a git) y despues: 168 22/22, 169 20/20, pool 52/52 iguales a las recetas. Rekordbox, el pen
+y el arbol siguen en la v13 (`pendiente` del arbol actualizado). "168 · Opciones" no se toco: Noo Tacchi, que estaba ahi,
+ahora esta en el set.
+
 ## 2026-12-15 (noche, cues) — Hot cues nuevos para el 168 y su pool
 
 **El DJ:** "mejoreme todos los hot cue de el pool y del set de los temas, recorrelos y mejoralos".

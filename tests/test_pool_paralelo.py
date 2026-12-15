@@ -74,3 +74,34 @@ def test_conflicto_por_tope_de_artista_contando_el_pool_viejo():
     # Budakid ya esta en el pool viejo (Movin' On) y el tope es 2: el segundo del camino sobra
     assert PP.primer_conflicto(["a", "b"], obra, nombres, set(), ["budakid"], lambda a: 2) == (1, "b")
     assert PP.primer_conflicto(["a", "b"], obra, nombres, set(), [], lambda a: 2) is None
+
+
+def test_bailable_premia_mas_sub_y_menos_medios_que_el_lugar():
+    lugar = {"sub": 45.0, "med": 17.0}
+    bailable = {"sub": 56.0, "med": 13.0}      # como Sizer, Dock: los groove_ok del DJ
+    flojo = {"sub": 40.0, "med": 20.0}         # como Show Me the Stars, Pomelo
+    assert PP.costo_bailable(lugar, bailable, 10.9) == 0.0
+    assert PP.costo_bailable(lugar, flojo, 10.9) > 1.0
+
+
+def test_bailable_castiga_bajar_el_sub_del_lugar_aunque_pase_el_piso():
+    lugar = {"sub": 60.0, "med": 12.0}
+    assert PP.costo_bailable(lugar, {"sub": 52.0, "med": 12.0}, 10.9) > 0
+    assert PP.costo_bailable(lugar, {"sub": 61.0, "med": 12.0}, 10.9) == 0
+
+
+def test_en_peak_bajar_la_energia_cuesta_mas_que_subirla():
+    assert PP.costo_energia(6.0, 5.0, "peak") > PP.costo_energia(6.0, 7.0, "peak")
+    assert PP.costo_energia(6.0, 5.0, "progressive") == PP.costo_energia(6.0, 7.0, "progressive")
+    assert PP.costo_energia(None, 6.0, "peak") == 0.6
+
+
+def test_peak_suma_melodic_house_al_progressive():
+    assert set(PP.GENEROS["progressive"]) < set(PP.GENEROS["peak"])
+    assert "Melodic House & Techno" in PP.GENEROS["peak"]
+
+
+def test_en_peak_la_rueda_premia_mas_el_salto_lejos_y_castiga_mas_el_paso_de_a_uno():
+    assert PP.costo_rueda(3, "peak") < PP.costo_rueda(3)
+    assert PP.costo_rueda(1, "peak") > PP.costo_rueda(1)
+    assert PP.costo_rueda(0, "peak") < PP.costo_rueda(1, "peak") < PP.costo_rueda(2, "peak")

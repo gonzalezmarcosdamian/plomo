@@ -8,6 +8,17 @@ peor que ninguno, porque se aplica con confianza.
 
 ---
 
+## "Mas bailable" se busca en el sub y en los medios, no en la densidad (2026-12-15)
+
+**Qué pasó.** Pidio un tramo "un poco mas bailable" y un pool de peak time. Para tener con que medirlo se miraron los
+temas en los que el dijo si o no al groove (`energia_percibida`, `groove_ok`). Los que si: sub ~56% de la energia y
+medios+aire ~13.5%. Los que no: ~44% y ~19%. La densidad de eventos era parecida en los dos grupos.
+**Por qué.** Lo que empuja en la pista es el grave que se siente en el cuerpo. Un tema lleno de cosas en los medios
+(melodias, pads, voces) puede ser denso y no mover; uno con poco arriba y mucho sub, mover. No alcanza para predecir su
+oido (Milo y Power Pink tienen mucho sub y no le movieron), pero si para ordenar candidatos.
+**Cómo se aplica.** Para "bailable" comparar el balance de la receta (sub contra medios+aire) con el tema del lugar y con
+los de sus veredictos de groove, no con la densidad. Y decirle que es una pista medida en 12 temas, no una regla.
+
 ## Un bajo sostenido no es un bombo: medir el breakdown con el detector de golpes (2026-12-15)
 
 **Qué pasó.** Para sacar los breakdowns largos de un tramo se midio con `estructura.py`, que clasifica cada compas por
