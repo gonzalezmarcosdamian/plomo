@@ -452,5 +452,28 @@
   "pendiente": "escucha del DJ de #9 a #12 y de los dos agregados",
   "rekordbox": "2026-12-14: 168, 169, arbol y pool escritos. Impossible figura con E:3.6: es el error conocido de la formula cuando el bajo arranca en 0 s, no su energia",
   "pen": "listo en Rekordbox y en el pen (2026-12-14)"
+ },
+ "pool_paralelo_2026-12-15": {
+  "textual": [
+   "documenta todos los aprendizajes que tuvimos y mejora los agentes en base a esto",
+   "luego el pool de el set hace que sea un set paralelo que cada tema del set que voy a tocar en navidad tenga un camino alternativo por el pool, mas progresive que lo que estamos haciendo para tener una variante o dos en el pool",
+   "actualiza spoty solamente"
+  ],
+  "lectura_de_mas_progressive": "menos medios y aire que el tema que reemplaza (el 168 tiene 17%, lo que tocan Cattaneo, Guy J, Nick Warren, Digweed, Sasha, Mellino y Rada 14%) y prioridad a lo que tocaron ellos. Lectura mia, no dicho por el DJ.",
+  "metodo": "scripts/pool_paralelo.py 168 --noche 165 166 167 169: cada variante entra desde el N-1 y sale al N+1 del 168; las A forman un camino (Viterbi) que pasa el juez de los pros; las B son la mejor que queda por lugar",
+  "excluidos": "todo lo que estuvo alguna vez en el 165-169 (git) y Alignment (ya ofrecida en v6)",
+  "juez_camino": "OK de la referencia pro (quieta 0.33, un paso 0.24, dos 0.10, tres o mas 0.33, escalera 3)",
+  "renders": "camino entero 128.2 min y 110 pares (camino y cruces con el 168): 0 mal, peor golpe 5.0 ms, mayor salto 1.2 dB",
+  "nunca_en_un_set": 38,
+  "ya_en_sets": [
+   "Death on the Balcony - Quiet Storm (Martin Fredes & Matthew Sona Remix): 106. Groove de Entrada — Dilby — 2h — 2026-09-18, 162. Progr",
+   "Redspace, Diego Riga - Phantom Sun (Sebastian Valencia Extended Mix): otra version en 64. Presion Constante — Peak — 1h30 — 2026-0",
+   "Elliot Moriarty - Only Time (Original Mix): 144. Cumple Zorro · Colorido · 3 a 5 AM — 2h — 2026-09-22, s",
+   "Kamilo Sanclemente - Our Last Day (Original Mix): 156. Melodic Progressive House Vibes — 3h30 — 2026-10-19, se",
+   "Mike Rish - GT (Kasper Koman Remix): 161. Peak Time Sostenido · modelo 150 — 2h — 2026-11-08, set",
+   "Simon Vuarambon - Quiral: 161. Peak Time Sostenido · modelo 150 — 2h — 2026-11-08, set"
+  ],
+  "spotify": "2QhCJVsg8IKHiLiNHwJC9H, leida igual a la receta",
+  "pendiente": "escucha del DJ; Rekordbox y pen sin tocar (pidio solo Spotify)"
  }
 }

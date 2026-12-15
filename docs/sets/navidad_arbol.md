@@ -1,6 +1,6 @@
 # Navidad · Árbol
 
-> **Al 14/12:** esta hoja es la del 168 v13. Está en Spotify, en Rekordbox y en el pen. Las listas viejas del pen ya se borraron.
+> **Al 15/12:** esta hoja es la del 168 v13. Está en Spotify, en Rekordbox y en el pen. El pool paralelo (abajo) está solo en Spotify.
 
 En Rekordbox va en: `0 Fechas / Navidad · Árbol`. La receta está en `data/arboles/navidad.json`
 y se rearma con `python scripts/build_arbol.py navidad --escribir`.
@@ -73,6 +73,51 @@ Lo que escuchaste y lo que no:
 - Love It quedó en 6A en Rekordbox, y Muzpa decía 9B. El audio acompaña más a 9B. Si al mezclarlo con Impossible o Lasa algo
   choca, el reemplazo es Revizor, el 1 de `168 · Opciones`.
 - Impossible figura con energía 3.6 en Rekordbox. Es un error del cálculo, no su energía.
+
+## El pool: un 168 paralelo (15/12)
+
+Lo pediste así: "que cada tema del set que voy a tocar en navidad tenga un camino alternativo por el pool, mas progresive".
+Está solo en Spotify, en `168 · Pool · After Bibi · Navidad`. Rekordbox y el pen siguen con los 4 de antes.
+
+- **Del 1 al 22 es un set entero** (2h08). El tema N reemplaza al #N del 168: entra desde el tema anterior del 168 y sale al
+  siguiente. Podés irte al pool en cualquier lugar y volver al 168 en el próximo, o seguir por el pool.
+- **Del 23 al 44**, una segunda opción para cada lugar, del #1 al #22, que también entra y sale por los vecinos del 168.
+- **Del 45 al 48**, los que ya estaban: Movin' On (va en el #1), Now Is Just A Dream (#8), Don't Leave Me (#11) y Nobody Knows.
+  Nobody Knows no entra limpio desde ningún tema del 168 de ahora.
+
+| # | En el 168 | Camino paralelo (1-22) | Segunda opción (23-44) |
+|---|---|---|---|
+| 1 | Astronauts Nightmares | Four Candles - Eudaimonia 303 | Berni Turletti - Onix |
+| 2 | Simulator Reset | Ruben Karapetyan - Monteverde | Zehv - Are We Dreaming |
+| 3 | Molicocha | Gai Barone - Daedalu | Golan Zocher - Sayonara (Paul Deep Remix) |
+| 4 | Fogbows | Simos Tagias - Illusions of Me | Christian Smith - Passion (Lean Robotti Extended Remix) |
+| 5 | Love Made Me Do It | Andrés Moris - Evolver | Monuloku - Floor Control (Yohai Mor Remix) |
+| 6 | Looking For You | FAERO - Symmetry | Simon Vuarambon - Quiral |
+| 7 | Empathy | Lean Robotti - Mercurio | Ignacio Salgado - Zuma |
+| 8 | In The Ocean | Death on the Balcony - Quiet Storm (Martin Fredes & Matthew Sona Remix) | Aubrey Fry - Begone (Nick Stoynoff Remix) |
+| 9 | Impossible | John Cosani - Vulgare | Jamie Stevens - Zero Dark |
+| 10 | Love It | Budakid - Lovin' Sun (Guy J Remix) | UCCELLI - The Soul Flows (Michael A Remix) |
+| 11 | Lasa | Max Wexem - Jumper | HAFT - Ascendance |
+| 12 | TCL | Jerome Isma-Ae - Baharat (GMJ & Matter Remix) | Callecat - The Balance Of Being (Simos Tagias Remix) |
+| 13 | Mesopotamia | Eelke Kleijn - 8 Bit Era (Nick Warren & Nicolas Rada Extended Remix) | John Cosani - Donga |
+| 14 | Pulente | Nico Sparvieri - Bionik | Cristoph - The Sound |
+| 15 | Metro | Redspace - Phantom Sun (Sebastian Valencia Extended Mix) | HAUMS - The Hermit |
+| 16 | Grey Area | Elliot Moriarty - Only Time | Ruben Karapetyan - Cycling Through Amsterdam (HAFT Remix) |
+| 17 | Tangiers | Amtrac - Just (Patrice Baumel Remix) | Maze 28 - Iguana |
+| 18 | Mantra | Kamilo Sanclemente - Our Last Day | Paul Ikky - Becoming |
+| 19 | Permission | Mike Rish - GT (Kasper Koman Remix) | Luke Hunter - Dive On (Jerome Isma-Ae Extended Remix) |
+| 20 | Estimulo | Stas Underhill - Avalanche | Dilby - Can You Flow |
+| 21 | Through The Clouds | Dosem - Levitize | Nico Sparvieri - Inertia |
+| 22 | Your Love | Omid 16B - Escape (Driving To Heaven) (Guy J Remix) | Kasper Koman - Biome (Mike Rish Remix) |
+
+- "Más progressive" lo medí así: el 168 tiene 17% de su energía en medios y brillo, y lo que tocan Cattaneo, Guy J, Nick Warren,
+  Digweed y Sasha tiene 14%. Elegí temas con menos medios que el que reemplazan y, primero, lo que tocaron ellos. Es mi lectura:
+  si al escucharlos no es lo que pediste, decime para qué lado.
+- Ninguno estuvo en el 165 al 169, ni en versiones viejas. 38 de los 44 nunca estuvieron en un set tuyo. Los otros: Quiet Storm
+  (106 y 162), Only Time (144), Our Last Day (156), GT y Quiral (161), y Phantom Sun en otra versión (64).
+- Se renderizaron el camino entero y cada cruce con el 168: 110 pases, todos bien. Dos segundas opciones fallaron y se cambiaron
+  (Cromo por Donga en el #13, Turn Up The Juice por Inertia en el #21).
+- Energía sin dato confiable en Eudaimonia (#1), Evolver (#5), Floor Control (#5 B) y Escape (#22): el cálculo da menos de 4.
 
 ## Qué cambia en cada nudo
 

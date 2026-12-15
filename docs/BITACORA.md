@@ -9,6 +9,29 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-12-15 — Aprendizajes y agentes al día; el pool del 168 como set paralelo (solo Spotify)
+
+**El DJ:** "documenta todos los aprendizajes que tuvimos y mejora los agentes en base a esto", "luego el pool de el set hace que sea
+un set paralelo que cada tema del set que voy a tocar en navidad tenga un camino alternativo por el pool, mas progresive que lo que
+estamos haciendo para tener una variante o dos en el pool", "actualiza spoty solamente".
+
+**Aprendizajes y agentes.** 15 entradas en APRENDIZAJES. Curador, técnico y revisor al día; el técnico tenía todavía el flujo de
+importación manual de antes de `importar.py`. Scripts nuevos: `pool_paralelo.py` (con 10 tests) y `expulsar_pen.ps1`. Commit 49520da.
+
+**El pool.** 48 temas en `168 · Pool · After Bibi · Navidad`: 1-22 un camino que se toca como set (2h08), 23-44 una segunda opción
+por lugar, 45-48 los cuatro que ya estaban. Cada variante entra desde el tema anterior del 168 y sale al siguiente.
+- "Más progressive": el género no distingue (21 de 22 del 168 dicen Progressive House). Medido por receta, el 168 tiene 17% en
+  medios y aire y lo que tocan los de progressive clásico, 14%. Lectura mía, avisada.
+- El primer camino salió con 20 de 22 temas ya usados en sets: `spotify_matches.json` solo tiene lo publicado. Se buscaron en
+  Spotify 95 que nunca estuvieron en un set y aparecieron los 95.
+- El juez de los pros lo dio fuera dos veces: primero por rueda demasiado quieta (5% de pases de 3+), después por demasiados pases
+  de 2 (29%). Con costo 0/0.4/1.3/-0.3 por paso dio OK (quieta 0.33, uno 0.24, dos 0.10, tres o más 0.33).
+- Renders: camino entero 128 min y 110 pases con el 168. Fallaron dos segundas opciones (Cromo → Pulente, doble bajo 3.1 dB;
+  Estimulo → Turn Up The Juice, bombos a 10 ms); entraron Donga e Inertia, ok.
+- Spotify: la lista estaba igual a la última publicación, se escribió y se leyó igual. Rekordbox y pen sin tocar.
+
+---
+
 ## 2026-12-14 (limpieza del pen) — 14 listas viejas afuera, y expulsado
 
 **El DJ:** "cerre docker limpia las listas y expulsa el pen".
