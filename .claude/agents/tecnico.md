@@ -72,6 +72,10 @@ mano. El protocolo de recuperacion es fresh library mas restore por FolderPath.
 
 ## El pen despues de un sync (2026-12-14)
 
+- **Desde el 2026-12-15 el sync es `python scripts/sync_pen.py`** (`--dry` primero, `--verificar` para comparar nada mas).
+  Lo de abajo es lo que hace por dentro, y sirve si algo de la pantalla cambia. Borra lo que sobra solo si el nombre no se
+  confunde por pantalla con ningun otro (el OCR junta "Techno [PEAK]" y "Techno (Peak)"), nunca una carpeta de arriba de
+  todo, y recien cuando lo nuevo ya llego. El borrado por pantalla no se probo con el pen: la primera vez, `--ensayo`.
 - **El sync no borra.** Una lista renombrada en la PC entra al pen como lista nueva y la vieja se queda. Despues de cada
   sync con nombres cambiados: `scripts/read_pen_playlists.py` (Rekordbox cerrado) contra las recetas, y las viejas se
   borran en el pen, en Device Library y en OneLibrary.

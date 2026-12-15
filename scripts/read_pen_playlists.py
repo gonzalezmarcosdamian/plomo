@@ -13,79 +13,23 @@ Uso:
 from __future__ import annotations
 
 import argparse
-import struct
 import sys
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-PDB = Path("D:/PIONEER/rekordbox/export.pdb")
-T_TRACKS, T_PLAYLIST_TREE, T_PLAYLIST_ENTRIES = 0, 7, 8
-HEAP = 0x28
-RAIZ = 0
+from plomo.pen import PDB_PEN as PDB, RAIZ, cadena, filas, leer_pen  # noqa: E402,F401
+
 MAX_NIVEL = 20
-
-
-def cadena(b: bytes, o: int) -> str:
-    """DeviceSQL string: corta ASCII (bit 0 en 1), larga ASCII (0x40) o UTF-16 (0x90)."""
-    k = b[o]
-    if k & 1:
-        n = k >> 1
-        return b[o + 1:o + n].decode("ascii", "replace")
-    n = struct.unpack_from("<H", b, o + 1)[0]
-    txt = b[o + 4:o + n]
-    return txt.decode("utf-16-le" if k == 0x90 else "ascii", "replace")
-
-
-def filas(b: bytes, lp: int, primera: int, ultima: int):
-    """Offsets de las filas presentes de una tabla, recorriendo sus paginas."""
-    p, vistas = primera, set()
-    while p not in vistas:
-        vistas.add(p)
-        base = p * lp
-        sig = struct.unpack_from("<I", b, base + 12)[0]
-        chicas, flags = b[base + 0x18], b[base + 0x1B]
-        grandes = struct.unpack_from("<H", b, base + 0x22)[0]
-        n = grandes if (grandes > chicas and grandes != 0x1FFF) else chicas
-        if flags & 0x40 == 0 and n:
-            for g in range((n - 1) // 16 + 1):
-                fin = base + lp - g * 0x24
-                presentes = struct.unpack_from("<H", b, fin - 4)[0]
-                for k in range(16):
-                    if g * 16 + k >= n:
-                        break
-                    if presentes & (1 << k):
-                        ofs = struct.unpack_from("<H", b, fin - 6 - 2 * k)[0]
-                        yield base + HEAP + ofs
-        if p == ultima:
-            break
-        p = sig
 
 
 def leer(ruta: Path) -> tuple[dict, dict, dict]:
     """(titulos {tid: titulo}, listas {pid: (nombre, padre, es_carpeta, orden)}, entradas {pid: [(i, tid)]})."""
-    b = ruta.read_bytes()
-    lp, ntab = struct.unpack_from("<II", b, 4)
-    tablas = {}
-    for i in range(ntab):
-        tipo, _, prim, ult = struct.unpack_from("<IIII", b, 0x1C + 16 * i)
-        tablas[tipo] = (prim, ult)
-
-    titulos = {}
-    for r in filas(b, lp, *tablas[T_TRACKS]):
-        tid = struct.unpack_from("<I", b, r + 72)[0]
-        ofs = struct.unpack_from("<21H", b, r + 0x5E)
-        titulos[tid] = cadena(b, r + ofs[17])
-
-    listas = {}
-    for r in filas(b, lp, *tablas[T_PLAYLIST_TREE]):
-        padre, _, orden, pid, carpeta = struct.unpack_from("<IIIII", b, r)
-        listas[pid] = (cadena(b, r + 20), padre, bool(carpeta), orden)
-
-    entradas = {}
-    for r in filas(b, lp, *tablas[T_PLAYLIST_ENTRIES]):
-        i, tid, pid = struct.unpack_from("<III", b, r)
-        entradas.setdefault(pid, []).append((i, tid))
+    pen = leer_pen(ruta)
+    titulos = {t.id: t.titulo for t in pen.temas.values()}
+    listas = {x.id: (x.nombre, x.padre, x.es_carpeta, x.orden) for x in pen.listas.values()}
+    entradas = {pid: [(i, tid) for i, tid in enumerate(ts, 1)] for pid, ts in pen.entradas.items()}
     return titulos, listas, entradas
 
 

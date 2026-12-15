@@ -103,6 +103,15 @@ MI SONIDO**. Guarda dos bibliotecas con el mismo arbol: la Device Library
 (`export.pdb`, CDJ viejos) y la OneLibrary (`exportLibrary.db`, cifrada, CDJ-3000X y
 compañia). Rekordbox escribe las dos recien al cerrarse.
 
+**Todo en un comando (desde el 2026-12-15):** `python scripts/sync_pen.py --dry` muestra el
+historial del CDJ y que falta, que cambio y que sobra en el pen; sin `--dry` lo hace: guarda el
+historial, copia el pen a `outputs/`, SYNC, verifica contra la compu, reintenta una vez lo que no
+llego, borra lo que sobra en una segunda sesion (solo si lo nuevo ya esta) y vacia la cache. El
+borrado por pantalla todavia no se probo con el pen enchufado: la primera vez,
+`--ensayo "<lista>"`, que hace todo y aprieta Cancel. Las piezas: `src/plomo/pen.py` (leer el
+`export.pdb` y compararlo con la compu), `src/plomo/pen_ui.py` (Sync Manager y Devices por OCR) y
+`scripts/historial_cdj.py`.
+
 - **Pro DJ Library y MI SONIDO** los lleva el Sync Manager, que Rekordbox 7 abre solo
   al enchufar el pen; el DJ aprieta SYNC. Crea en su carpeta las listas que faltan,
   y decide si una cambio por el `Timestamp` de su nodo en `masterPlaylists6.xml`, contra
@@ -119,8 +128,9 @@ compañia). Rekordbox escribe las dos recien al cerrarse.
 - **Borrar en el pen**: Devices -> D:USB -> cada biblioteca -> click derecho -> Delete.
   Hay que hacerlo en la Device Library Y en la OneLibrary: borrar en una no borra en la
   otra.
-- **Verificar** con Rekordbox cerrado: `python scripts/read_pen_playlists.py` muestra el
-  arbol del pen con los temas de cada lista (`... Session Sunset` lista los temas).
+- **Verificar** con Rekordbox cerrado: `python scripts/sync_pen.py --verificar` compara el pen
+  con la compu, tema por tema; `python scripts/read_pen_playlists.py` muestra el arbol del pen
+  con los temas de cada lista (`... Session Sunset` lista los temas).
 
 ---
 

@@ -158,8 +158,34 @@ def con_fecha_nueva(xml: str, ids: set[str], ts_ms: int) -> tuple[str, int]:
     return NODO_XML.sub(cambiar, xml), tocados
 
 
-def marcar_cambio(ids: Iterable[str], xml_path: Path = config.REKORDBOX_XML_PATH) -> int:
-    """Le pone la fecha de ahora a esas listas en el XML. Con Rekordbox CERRADO."""
-    texto, tocados = con_fecha_nueva(xml_path.read_bytes().decode("utf-8"), set(ids), int(time.time() * 1000))
+NODO_PADRE = re.compile(r'<NODE Id="([0-9A-F]+)" ParentId="([0-9A-F]+)"')
+
+
+def con_hijas(xml: str, ids: set[str]) -> set[str]:
+    """Esas listas (ID decimal) y todo lo que cuelga de ellas en el XML, a cualquier profundidad.
+
+    El 2026-12-15 la carpeta del arbol renombrada llego al pen con 2 de sus 15 ramas: las
+    otras seguian colgadas en el mapeo de la carpeta vieja y el SYNC no las creo hasta que
+    se marcaron una por una. Una carpeta cambiada se marca con todo su contenido.
+    """
+    hijas: dict[int, list[int]] = {}
+    for m in NODO_PADRE.finditer(xml):
+        hijas.setdefault(int(m.group(2), 16), []).append(int(m.group(1), 16))
+    todas: set[int] = set()
+    pendientes = [int(i) for i in ids if int(i) != 0]      # 0 es la raiz: no se marca todo
+    while pendientes:
+        i = pendientes.pop()
+        if i not in todas:
+            todas.add(i)
+            pendientes.extend(hijas.get(i, []))
+    return {str(i) for i in todas}
+
+
+def marcar_cambio(ids: Iterable[str], xml_path: Path = config.REKORDBOX_XML_PATH,
+                  hijas: bool = True) -> int:
+    """Le pone la fecha de ahora a esas listas en el XML, y a lo que tengan adentro. Con Rekordbox CERRADO."""
+    xml = xml_path.read_bytes().decode("utf-8")
+    pedidas = con_hijas(xml, set(ids)) if hijas else set(ids)
+    texto, tocados = con_fecha_nueva(xml, pedidas, int(time.time() * 1000))
     xml_path.write_bytes(texto.encode("utf-8"))
     return tocados

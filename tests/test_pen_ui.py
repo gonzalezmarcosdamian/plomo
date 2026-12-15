@@ -1,0 +1,119 @@
+# -*- coding: utf-8 -*-
+"""Lo que se decide leyendo la pantalla de Rekordbox: con renglones reales del OCR del 15/12."""
+import sys
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
+from plomo.pen_ui import (NoSeVe, Texto, abierta, agrupar_filas, buscar, cerrada,  # noqa: E402
+                          es_el_nombre, flecha_x, nombra, revisar_devices, se_confunden)
+
+# El panel de Devices del 15/12, tal como lo leyo el OCR (x, y, texto)
+PANEL = [Texto(x, y, t) for x, y, t in [
+    (64, 133, "v Devices"), (79, 162, "v h D:USB"), (157, 191, "Device Library"),
+    (104, 220, "v OneLibrary"), (181, 248, "All Tracks"), (129, 277, "v Playlists"),
+    (207, 307, "Sessions"), (207, 335, "Pro DJ Library"), (179, 363, "v Sets Armados"),
+    (257, 392, "0 Fechas"), (283, 421, "139. Cumple Zorro • 1 a 3 AM — 2h o— 2026-09-21"),
+    (257, 564, "E 144. Cumple Zorro • Colorido 3 a 5 AM — 2h — 2026-09-22"),
+    (283, 708, "166. NAVIDAD 2026 • Progressive más arriba Ih30"),
+    (283, 766, "168. NAVIDAD 2026 — Ih57"), (282, 794, "NAVIDAD 2026 • Árbol"),
+    (283, 852, "165 • Pool • NAVIDAD 2026"),
+]]
+
+
+@pytest.mark.unit
+class TestLeerNombres:
+    def test_ih_es_1h_y_el_punto_gordo_es_el_medio(self):
+        assert es_el_nombre("168. NAVIDAD 2026 — Ih57", "168. NAVIDAD 2026 — 1h57")
+        assert es_el_nombre("165 • Pool • NAVIDAD 2026", "165 · Pool · NAVIDAD 2026")
+
+    def test_el_icono_leido_como_letra_no_molesta(self):
+        assert es_el_nombre("E 144. Cumple Zorro • Colorido 3 a 5 AM — 2h — 2026-09-22",
+                            "144. Cumple Zorro · Colorido 3 a 5 AM — 2h — 2026-09-22")
+        assert es_el_nombre("v Sets Armados", "Sets Armados")
+
+    def test_otro_numero_no_es_la_misma_lista(self):
+        assert not es_el_nombre("166. NAVIDAD 2026 — Ih57", "168. NAVIDAD 2026 — 1h57")
+        assert not es_el_nombre("165 • Pool • NAVIDAD 2026", "168 · Pool · NAVIDAD 2026")
+
+    def test_un_nombre_parecido_no_alcanza(self):
+        assert not es_el_nombre("NAVIDAD 2026 • Árbol", "Navidad · Árbol viejo")
+
+    def test_el_cartel_puede_partir_el_nombre_en_dos_renglones(self):
+        lineas = ["Delete", "Are you sure you want to delete", "'166. NAVIDAD 2026 • Progressive",
+                  "más arriba — Ih30'", "OK", "Cancel"]
+        assert nombra(lineas, "166. NAVIDAD 2026 · Progressive más arriba — 1h30")
+        assert not nombra(lineas, "167. NAVIDAD 2026 · Progressive arriba y colorido — 1h")
+
+
+@pytest.mark.unit
+class TestArbol:
+    def test_agrupa_las_palabras_de_una_fila(self):
+        filas = agrupar_filas([Texto(300, 400, "Love"), Texto(260, 405, "E"), Texto(100, 500, "Otra")])
+        assert [(f.x, f.texto) for f in filas] == [(260, "E Love"), (100, "Otra")]
+
+    def test_la_flecha(self):
+        assert flecha_x(Texto(157, 191, "Device Library")) == 109     # medido el 15/12: 109
+        assert flecha_x(Texto(104, 220, "v OneLibrary")) == 108
+
+    def test_abierta_mira_solo_la_fila_de_abajo(self):
+        i = buscar(PANEL, "Device Library")
+        # cerrada: abajo esta OneLibrary, y dos mas abajo el All Tracks de la OTRA biblioteca
+        assert not abierta(PANEL, i, {"All Tracks", "Playlists"})
+        assert abierta(PANEL, buscar(PANEL, "OneLibrary"), {"All Tracks", "Playlists"})
+        assert abierta(PANEL, buscar(PANEL, "Sets Armados"), {"0 Fechas", "4 Peak"})
+
+    def test_la_ultima_fila_no_se_da_por_abierta(self):
+        assert not abierta(PANEL, len(PANEL) - 1, {"algo"})
+
+    def test_cerrada_se_ve_en_positivo(self):
+        hijas = {"All Tracks", "Playlists", "Hot Cue Bank Lists"}
+        i = buscar(PANEL, "Device Library")
+        assert cerrada(PANEL, i, hijas, hermana="OneLibrary")
+        assert not cerrada(PANEL, buscar(PANEL, "OneLibrary"), hijas)
+
+    def test_una_hija_mal_leida_no_hace_pasar_por_cerrada_a_la_biblioteca(self):
+        # "AIl Tracks" no llega al 0.95 de una hija, pero tampoco es "nada parecido": no esta cerrada
+        filas = [Texto(157, 191, "Device Library"), Texto(181, 220, "AIl Tracks")]
+        hijas = {"All Tracks", "Playlists"}
+        assert not abierta(filas, 0, hijas) and not cerrada(filas, 0, hijas, hermana="OneLibrary")
+
+    def test_la_ultima_fila_esta_cerrada(self):
+        assert cerrada(PANEL, len(PANEL) - 1, {"algo"})
+
+    def test_buscar_desde_una_altura(self):
+        assert buscar(PANEL, "Playlists") == 5
+        assert buscar(PANEL, "Playlists", desde_y=300) is None
+
+
+@pytest.mark.unit
+class TestDevices:
+    def test_un_pen_y_el_de_esa_letra(self):
+        revisar_devices(PANEL, "D")
+
+    def test_otra_letra_para(self):
+        with pytest.raises(NoSeVe):
+            revisar_devices(PANEL, "E")
+
+    def test_dos_dispositivos_para(self):
+        otro = [Texto(79, 900, "v h E:USB"), Texto(157, 929, "Device Library"), Texto(104, 958, "v OneLibrary")]
+        with pytest.raises(NoSeVe):
+            revisar_devices(PANEL + otro, "D")
+
+
+@pytest.mark.unit
+def test_se_confunden_los_que_el_ocr_no_separa():
+    assert se_confunden("Techno [PEAK]", "Techno (Peak)")
+    assert se_confunden("Techno [PEAK+]", "Techno (Peak)")
+    assert not se_confunden("168. NAVIDAD 2026 — 1h57", "169. NAVIDAD 2026 — 1h57")
+
+
+@pytest.mark.unit
+def test_el_sync_del_pen_es_el_de_la_derecha():
+    from plomo.pen_ui import boton_sync_del_pen
+    # OCR del Sync Manager del 15/12 (en 243..1675): SYNC de iTunes y SYNC del pen
+    textos = [Texto(694, 455, "SYNC >"), Texto(1184, 455, "SYNC >"), Texto(1487, 873, "Close")]
+    assert boton_sync_del_pen(textos, 959).x == 1184
+    assert boton_sync_del_pen(textos[:1], 959) is None      # solo el de iTunes: no se aprieta

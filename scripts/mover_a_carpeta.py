@@ -7,8 +7,9 @@ con el mismo numero rompe build_set, que encuentra cada set por `LIKE 'NN.%'`. A
 que se MUEVE: cambia la fila (ParentID) y el <NODE> de masterPlaylists6.xml, como
 hace ordenar_playlists.py con las carpetas. Cada fila movida lleva rb_local_usn nuevo.
 
-Ojo con el pen: el Sync Manager no actualiza listas que ya existen en el pen, asi
-que para verlas en la carpeta nueva hay que borrarlas del pen y sincronizar.
+Ojo con el pen: el Sync Manager decide que llevar por el Timestamp de cada <NODE>, asi
+que las listas movidas salen con fecha nueva (marcar_cambio, desde el 2026-12-15). Si
+igual quedan en la carpeta vieja del pen, `sync_pen.py` las muestra como viejas y las borra.
 
 Uso:
     python scripts/mover_a_carpeta.py "Trabajados y escuchados" 148 150 153 --dry
@@ -21,6 +22,7 @@ import argparse
 import re
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -60,6 +62,7 @@ def main() -> None:
     from build_set import db_connect, next_usn, now_str
     from plomo import config
     from plomo.rekordbox_app import esta_abierto
+    from plomo.rekordbox_db import con_fecha_nueva, con_hijas
 
     if not a.dry and esta_abierto():
         raise SystemExit("Rekordbox esta abierto: cerralo y volve a correr.")
@@ -117,6 +120,7 @@ def main() -> None:
         con.close()
         return
     con.commit()
+    xml, _ = con_fecha_nueva(xml, con_hijas(xml, {i for i, _, _ in mover}), int(time.time() * 1000))
     xml_path.write_text(xml, encoding="utf-8")
     print(f"  {len(mover)} listas movidas | integridad: {con.execute('PRAGMA quick_check').fetchone()[0]}")
     con.close()

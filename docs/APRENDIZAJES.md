@@ -8,6 +8,42 @@ peor que ninguno, porque se aplica con confianza.
 
 ---
 
+## Chequear la unicidad con la misma regla con que se busca (2026-12-15)
+
+**Qué pasó.** El plan de borrado del pen comprobaba que el nombre de la lista vieja fuera único comparando el texto
+exacto. La pantalla, en cambio, la buscaba por parecido (OCR, 95% de letras iguales y sin signos). `Techno [PEAK]` y
+`Techno (Peak)` son dos listas para la compu y una sola para la búsqueda. El cartel de confirmación usa el mismo
+parecido, así que tampoco frenaba. Lo encontró un revisor antes del primer uso.
+**Por qué.** "Es único" depende de con qué regla se busca. Si quien actúa compara más flojo que quien chequea, el
+chequeo aprueba casos que la acción va a confundir.
+**Cómo se aplica.** Antes de una acción destructiva que busca por nombre, contar las colisiones con la regla de la
+acción, en las dos direcciones e incluyendo los elementos fijos de la pantalla. Si hay más de una, va a mano.
+
+## Borrar lo viejo recién cuando lo nuevo ya está (2026-12-15)
+
+**Qué pasó.** El primer `sync_pen.py` borraba las listas viejas del pen apenas el SYNC volvía. Pero "volvió" incluía
+"no se vio progreso". Si el SYNC no había corrido, el pen quedaba sin la versión vieja y sin la nueva.
+**Por qué.** Borrar es irreversible y copiar puede fallar callado. Si el reemplazo falla, dos versiones son un estorbo;
+cero versiones es una noche sin set.
+**Cómo se aplica.** Primero copiar, después leer el destino y verificar que lo nuevo está, y recién ahí borrar, en otro
+paso. Esto vale para el pen, para las listas de Spotify y para cualquier reemplazo.
+
+## Un contador que entra en un byte puede ser la parte baja de otro (2026-12-15)
+
+**Qué pasó.** El lector del `export.pdb` tomaba la cantidad de filas de una página de un solo byte. En realidad son
+13 bits repartidos en tres bytes. Una página con 284 filas se leía como 28, y faltaban temas en 21 a 23 listas por
+copia del pen.
+**Por qué.** Los ejemplos chicos entran en un byte, así que el error solo aparece cuando una página pasa las 255
+filas, y entonces parece un pen mal exportado.
+**Cómo se aplica.** Un número de un formato binario se lee según la especificación (para el pen,
+`rekordbox_pdb.ksy`), no según los ejemplos. El test tiene que pasar el límite del byte.
+
+## Un botón buscado por su texto puede estar dos veces (2026-12-15)
+
+El Sync Manager tiene dos "SYNC >": iTunes → rekordbox a la izquierda y rekordbox → pen a la derecha. Buscar por texto
+exacto no encontraba ninguno, y el primero que coincidiera habría sido el equivocado. Al automatizar una pantalla, primero
+listar todo lo que se lee y decidir por posición cuál es el botón, con un test hecho con esa lectura real.
+
 ## Borrar una carpeta del pen no libera a sus hijas (2026-12-15)
 
 **Qué pasó:** se renombró la carpeta del árbol. El SYNC creó la carpeta nueva en el pen con solo dos de sus ramas
