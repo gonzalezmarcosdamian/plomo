@@ -1,8 +1,9 @@
-# Navidad · Árbol
+# NAVIDAD 2026 · Árbol
 
 > **Al 15/12:** esta hoja es la del 168 v13. Está en Spotify, en Rekordbox y en el pen. El pool paralelo (abajo) está solo en Spotify.
+> Ese mismo día los sets dejaron de llamarse "After Bibi": ahora todo dice **NAVIDAD 2026**, en Spotify y en Rekordbox. El pen sigue con los nombres viejos hasta el próximo sync, y después hay que borrar ahí las listas con el nombre viejo.
 
-En Rekordbox va en: `0 Fechas / Navidad · Árbol`. La receta está en `data/arboles/navidad.json`
+En Rekordbox va en: `0 Fechas / NAVIDAD 2026 · Árbol`. La receta está en `data/arboles/navidad.json`
 y se rearma con `python scripts/build_arbol.py navidad --escribir`.
 
 Es el 165 y el 168 v13 cruzados. Arrancan igual, terminan igual y en el medio
@@ -64,7 +65,7 @@ Lo que escuchaste y lo que no:
 - Nobody Knows (#10) quedó aprobado. Feel That Way y Extassy "no estuvieron mal", pero los cambiaste para hacer un puente:
   Nobody Knows es más tecnoso que Empathy.
 - In The Ocean (#8) "estuvo muy bien" y quedó aprobado. Movin' On, Nobody Knows, Don't Leave Me y Now Is Just A Dream
-  salieron sin veto: están en la lista `168 · Pool · After Bibi · Navidad` de Spotify.
+  salieron sin veto: están en la lista `168 · Pool · NAVIDAD 2026` de Spotify.
 - En su lugar van Impossible (#9), Love It (#10), Lasa (#11) y TCL (#12), buscados en el registro de In The Ocean. TCL es del
   mismo Estiva que la remezcló. Falta que los escuches.
 - Metro (#15) y Grey Area (#16) son agregados: pediste verlos ubicados y decidir después si los tocás. Si no los tocás,
@@ -77,7 +78,7 @@ Lo que escuchaste y lo que no:
 ## El pool: un 168 paralelo (15/12)
 
 Lo pediste así: "que cada tema del set que voy a tocar en navidad tenga un camino alternativo por el pool, mas progresive".
-Está solo en Spotify, en `168 · Pool · After Bibi · Navidad`. Rekordbox y el pen siguen con los 4 de antes.
+Está solo en Spotify, en `168 · Pool · NAVIDAD 2026`. Rekordbox y el pen siguen con los 4 de antes.
 
 - **Del 1 al 22 es un set entero** (2h08). El tema N reemplaza al #N del 168: entra desde el tema anterior del 168 y sale al
   siguiente. Podés irte al pool en cualquier lugar y volver al 168 en el próximo, o seguir por el pool.

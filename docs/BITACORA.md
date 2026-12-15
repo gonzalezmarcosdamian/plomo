@@ -9,6 +9,39 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-12-15 — Los sets de Navidad pasan a llamarse NAVIDAD 2026
+
+El DJ: "no es after bibi mas, deja todo como NAVIDAD 2026". Se renombraron siete
+listas en Rekordbox y seis en Spotify. No se tocó ningún tema.
+
+| Antes | Ahora |
+|---|---|
+| 165. After Bibi · Progressive bien arriba — 1h50 — Navidad | 165. NAVIDAD 2026 · Progressive bien arriba — 1h50 |
+| 165 · Pool · After Bibi · Navidad (en Spotify, `[POOL] 165 · After Bibi · Navidad`) | 165 · Pool · NAVIDAD 2026 |
+| 166. After Bibi · Progressive más arriba — 1h30 — Navidad | 166. NAVIDAD 2026 · Progressive más arriba — 1h30 |
+| 167. After Bibi · Progressive arriba y colorido — 1h — Navidad | 167. NAVIDAD 2026 · Progressive arriba y colorido — 1h |
+| 168. After Bibi · Lo curado del 166 y 167 — 1h57 — Navidad (en Spotify ya decía `168. — Navidad`) | 168. NAVIDAD 2026 — 1h57 |
+| 168 · Pool · After Bibi · Navidad | 168 · Pool · NAVIDAD 2026 |
+| Navidad · Árbol (carpeta, solo Rekordbox) | NAVIDAD 2026 · Árbol |
+
+- En Spotify los nombres decían "2h" en el 165, 166 y 167. Ahora llevan la
+  duración real, la misma que en Rekordbox.
+- Las recetas siguen a los nombres: `name` en `set_targets/set_165..168.json`
+  y en sus `set_configs`, `_pool.nombre` del 168 y `nombre` en
+  `data/arboles/navidad.json`. Esto último importa: `build_arbol.py` busca la
+  carpeta por nombre, y con el nombre viejo habría creado otra.
+- Antes de escribir: backup `antes_renombrar_navidad_2026`, verificado. Después:
+  quick_check ok, 303 listas, los siete nombres leídos iguales. Las seis de
+  Spotify, también leídas.
+- No pasó por el revisor porque solo cambian los nombres; los temas y el orden
+  son los que ya estaban aprobados.
+- **El pen sigue con los nombres viejos.** El Sync Manager no borra: con el
+  próximo sync entran las listas con el nombre nuevo y las viejas quedan, así
+  que hay que borrarlas en el pen, en la Device Library y en OneLibrary.
+- `docs/sets_log.md` conserva los nombres viejos porque es registro.
+
+---
+
 ## 2026-12-15 — Aprendizajes y agentes al día; el pool del 168 como set paralelo (solo Spotify)
 
 **El DJ:** "documenta todos los aprendizajes que tuvimos y mejora los agentes en base a esto", "luego el pool de el set hace que sea

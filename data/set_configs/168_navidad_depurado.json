@@ -1,6 +1,6 @@
 {
  "num": 168,
- "name": "168. After Bibi · Lo curado del 166 y 167 — 1h57 — Navidad",
+ "name": "168. NAVIDAD 2026 — 1h57",
  "textual": "ya depure 166 y 167 , quiero que con esa musica armemos el 168 y traigamos d nox your love de el 165 , decime si nos da como quedaria todo ? dejame el set en spoty los demas no los toques, y dejame listo rekor para sync, con todos estos sets en la fecha navidad (2026-12-03)",
  "material": "16 del 166 depurado + 11 del 167 depurado + Your Love (D-Nox, del 165)",
  "orden": "opt168.py con las ventanas del 166 y 167; Your Love fijo al cierre; Now Is Just A Dream (cerraba el 166) al tramo 0.45-0.8; Through The Clouds (3A, como Your Love) al final; Skywalkers solo empalma de groove con Your Love (0.89), por eso va anteultimo",
@@ -401,7 +401,7 @@
    "no la decision de ubicarlos que sea conforme a como esta hecho el 168 , segun tu criterio de dj"
   ],
   "aprobado": "In The Ocean (#8)",
-  "pool": "168 · Pool · After Bibi · Navidad (Spotify): Movin' On, Nobody Knows, Don't Leave Me, Now Is Just A Dream. Tambien en set_168.json -> _pool",
+  "pool": "168 · Pool · NAVIDAD 2026 (Spotify): Movin' On, Nobody Knows, Don't Leave Me, Now Is Just A Dream. Tambien en set_168.json -> _pool",
   "registro_de_in_the_ocean": "medida contra ella sola, por stems: melodia a -10.6 dB, acordes que se mueven, sincopa y bajo con movimiento. La medida puso arriba a otros temas de Estiva sin saber el artista, que es la señal de que mide lo que tiene que medir",
   "busqueda": "524 de Muzpa que pasan el filtro, 260 nunca usados, 72 bajados (postproduction/catalogo_168_2026-12-14); 224 temas medidos por stems",
   "entran": {
