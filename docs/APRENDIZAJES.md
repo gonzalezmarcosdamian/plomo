@@ -8,7 +8,22 @@ peor que ninguno, porque se aplica con confianza.
 
 ---
 
-## Un camino paralelo: cada alternativa entra y sale por los vecinos del set
+## Borrar una carpeta del pen no libera a sus hijas (2026-12-15)
+
+**Qué pasó:** se renombró la carpeta del árbol. El SYNC creó la carpeta nueva en el pen con solo dos de sus ramas
+(las que habían entrado hacía un día) y con la subcarpeta de puentes vacía. Al borrar la carpeta vieja del pen, el
+siguiente SYNC no creó las ramas que faltaban.
+
+**Por qué:** el Sync Manager decide qué copiar mirando el mapeo del pen (`playlists3.sync`) y la fecha de cada nodo
+en `masterPlaylists6.xml`. La carpeta tenía fecha nueva por el renombre, pero sus hijas no, y en el mapeo las hijas
+seguían apuntando a la carpeta vieja. Borrar esa carpeta desde Rekordbox no limpió el mapeo de lo que tenía adentro.
+
+**Cómo se aplica:** al renombrar o mover una carpeta, `marcar_cambio` va sobre la carpeta **y todo lo que contiene**,
+con Rekordbox cerrado, antes del SYNC. Si ya pasó, se marca lo que falta y se sincroniza de nuevo. El orden en el pen
+sale bien porque el Sync Manager reordena los hermanos según la compu. Después de un sync, abrir la carpeta en el
+pen y contar: que la carpeta esté no quiere decir que esté completa.
+
+Un camino paralelo: cada alternativa entra y sale por los vecinos del set
 
 **Que paso.** El 2026-12-15 pidio que el pool del 168 fuera "un set paralelo": cada tema del set con una o dos variantes,
 para poder irse por otro lado en el momento.

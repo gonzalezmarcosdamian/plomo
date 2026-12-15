@@ -1,7 +1,7 @@
 # NAVIDAD 2026 · Árbol
 
 > **Al 15/12:** esta hoja es la del 168 v13. Está en Spotify, en Rekordbox y en el pen. El pool paralelo (abajo) está solo en Spotify.
-> Ese mismo día los sets dejaron de llamarse "After Bibi": ahora todo dice **NAVIDAD 2026**, en Spotify y en Rekordbox. El pen sigue con los nombres viejos hasta el próximo sync, y después hay que borrar ahí las listas con el nombre viejo.
+> Ese mismo día los sets dejaron de llamarse "After Bibi": ahora todo dice **NAVIDAD 2026**, en Spotify y en Rekordbox. El pen quedó al día esa misma tarde: las 22 listas de Navidad iguales a la compu, tema por tema, y ninguna con el nombre viejo.
 
 En Rekordbox va en: `0 Fechas / NAVIDAD 2026 · Árbol`. La receta está en `data/arboles/navidad.json`
 y se rearma con `python scripts/build_arbol.py navidad --escribir`.

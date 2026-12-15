@@ -1,0 +1,60 @@
+{
+ "fuente": "pen D:/PIONEER/rekordbox/export.pdb (tablas 11-12, historial del CDJ), leido el 2026-12-15 antes de sincronizar (copia en outputs/pen_2026-12-15_antes_sync)",
+ "contexto": "tanda posterior al sync y la limpieza del 2026-12-14 17:50 (168 v13); la fecha exacta no se sabe, el CDJ graba con su reloj (31/12/2020). Son los temas #4 a #10 del 168 v13 en su orden, sin Impossible (#9): de In The Ocean pasa directo a Love It. Es lo que sono, no una opinion suya.",
+ "historias": [
+  {
+   "nombre_en_pen": "HISTORY 001",
+   "temas": [
+    {
+     "pos": 1,
+     "title": "Fogbows",
+     "content_id": "116807064",
+     "artist": "Maze 28",
+     "ambiguo": null,
+     "pos_en_168_v13": 4
+    },
+    {
+     "pos": 2,
+     "title": "Love Made Me Do It (Guy J Remix)",
+     "content_id": "138530727",
+     "artist": "Moshic",
+     "ambiguo": null,
+     "pos_en_168_v13": 5
+    },
+    {
+     "pos": 3,
+     "title": "Looking For You (Extended Mix)",
+     "content_id": "89039390",
+     "artist": "Kamilo Sanclemente, Mauro Aguirre",
+     "ambiguo": null,
+     "pos_en_168_v13": 6
+    },
+    {
+     "pos": 4,
+     "title": "Empathy (Extended Mix)",
+     "content_id": "142248341",
+     "artist": "Emi Galvan",
+     "ambiguo": null,
+     "pos_en_168_v13": 7
+    },
+    {
+     "pos": 5,
+     "title": "In The Ocean (Estiva Remix) (Extended)",
+     "content_id": "231253158",
+     "artist": "Olivier Weiter, Forniva, Veljko Jovic",
+     "ambiguo": null,
+     "pos_en_168_v13": 8,
+     "nota": "en el pen el titulo dice '(Estiva Remix) (Extended)'; en la receta '(Estiva Remix Extended)'"
+    },
+    {
+     "pos": 6,
+     "title": "Love It (Original Mix)",
+     "content_id": "157197421",
+     "artist": "D-Nox, Elan Myles",
+     "ambiguo": null,
+     "pos_en_168_v13": 10
+    }
+   ]
+  }
+ ]
+}

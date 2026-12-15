@@ -28,7 +28,7 @@ con la Session 05 se baja el costo de trabajar con video. Lo medido ese día:
 | # | Prio | Qué | Por qué | Quién |
 |---|---|---|---|---|
 | 0.1 | A | **Avisar el costo antes de lanzar un agente de video** y esperar el OK. | El DJ no lo veía venir. Ya está en la memoria (`feedback_tokens_video`). | yo |
-| 0.2 | A | **Que las revisiones a 1:1 las haga un script, no el agente mirando.** Estelas y aviones (líneas rectas finas en el cielo), sol tocando el horizonte (el punto más brillante contra la línea), gente y construcciones. El agente mira solo lo que el script marca. | Casi todo el gasto es mirar cuadros. El revisor encontró a 1:1 una estela que el editor no vio. | tecnico + editor |
+| ~~0.2~~ | A | ~~**Que las revisiones a 1:1 las haga un script, no el agente mirando.**~~ Hecho: `scripts/revisar_clips.py` (dfb61b1). Estelas y aviones (líneas rectas finas en el cielo), sol tocando el horizonte (el punto más brillante contra la línea), gente y construcciones. El agente mira solo lo que el script marca. | Casi todo el gasto es mirar cuadros. El revisor encontró a 1:1 una estela que el editor no vio. | tecnico + editor |
 | 0.3 | A | **Encargos chicos y con tope**: elegir con hojas de miniaturas, bajar y mirar a 1:1 solo los 4 que van a la hoja, una vuelta por encargo. | 46 de los 66 clips bajados se descartaron. | yo |
 | 0.4 | B | **Modelo por tarea**: buscar y bajar clips no necesita el modelo más caro (el editor corre en opus). El criterio sí. | Separar la tarea mecánica del juicio. | yo |
 | 0.5 | B | **Imágenes más chicas para mirar**: las hojas de 3000 px se leen enteras; recortar por etapa o achicar. | Cada lectura de imagen grande pesa. | editor |
@@ -132,7 +132,7 @@ key o la energía. Ver 4.2.
 | # | Prio | Qué falló | Arreglo | Quién |
 |---|---|---|---|---|
 | 5.1 | A | **El sync no actualiza en el pen una lista que ya existe.** El 157 quedó con Fading Out después de tres syncs; Export Playlist agrega otra lista en la raíz en vez de reemplazar. Hoy el pen tiene el 157 dos veces y el 158 viejo | Procedimiento: borrar la lista del pen y sincronizar. El borrado lo hace el DJ, porque el clasificador de permisos me lo bloquea. La pista del `Timestamp` en `masterPlaylists6.xml` era la causa (2026-12-13): `build_set.py` y `build_arbol.py` ya la ponen. Lo que cambia entra como lista nueva; borrar la vieja sigue siendo a mano. Llevar el lector de `export.pdb` a `scripts/verificar_pen.py` | tecnico |
-| 5.2 | A | **Los tocados no ven otras versiones del mismo tema.** Un Mundo En Paz se había tocado hace dos días en otra versión y no se avisó: lo frenó el revisor | `plomo.tocados` tiene que cruzar por artista y título base, sin el nombre de la mezcla | tecnico |
+| ~~5.2~~ | A | ~~**Los tocados no ven otras versiones del mismo tema.**~~ Hecho: `plomo.usados` avisa `otra_version` (4542b66). Un Mundo En Paz se había tocado hace dos días en otra versión y no se avisó: lo frenó el revisor | `plomo.tocados` tiene que cruzar por artista y título base, sin el nombre de la mezcla | tecnico |
 | 5.3 | A | **El tema del pedido no era el que buscamos.** El DJ dijo "gray matter" y era Grey Area de Simon, que estaba en la biblioteca desde el 19. Se perdieron dos versiones del set | Antes de buscar afuera, mostrar los títulos parecidos de la biblioteca, sobre todo lo importado en la última semana, y preguntar el artista. Ver [APRENDIZAJES.md](APRENDIZAJES.md) | curador / master |
 | 5.4 | B | **`spotify_sync` no encuentra temas con "feat." en el artista.** Pasó con Erdem Yetim feat. Erman Danisment, y se agregó a mano en `spotify_matches.json`. Además corta ante un 503 | Separar el artista por "feat." como ya se hace con la coma, y reintentar ante un 5xx | tecnico |
 | 5.5 | B | **`spotify_validar` no mira Rekordbox.** El 150, el 151 y el 152 tenían en Rekordbox otro nombre que en Spotify | Comparar los tres lados: Rekordbox, receta y Spotify | tecnico |
@@ -148,3 +148,30 @@ key o la energía. Ver 4.2.
 | 6.3 | `backtest_rules.py` cuenta "ID" como artista. El "max artista = 24" que da son los huecos del Cattaneo b2b Warren |
 | 6.4 | En DLN 465, Muzpa le dio 134 Fm a Mariano Favre – The Mad King; probablemente bajó otro tema |
 | 6.5 | Documentar cómo se busca en trackid: el detalle trae los temas (`detectionProcesses[].detectionProcessMusicTracks`), la búsqueda inversa es `musictracks?keywords=` y después `audiostreams?musicTrackId=`, y set79 sirve como segunda fuente |
+
+---
+
+## 7. Lo que dejaron los sets de Navidad y el pen (2026-12-15)
+
+Fuentes: el renombre a NAVIDAD 2026 y el sync del 15/12 (ver [BITACORA.md](BITACORA.md)),
+las entradas de diciembre de [APRENDIZAJES.md](APRENDIZAJES.md) y una pasada por el código.
+Lo de arriba de la tabla va antes de Navidad (24/12), porque el pen se va a tocar varias veces
+hasta esa fecha.
+
+| # | Prio | Qué | Evidencia | Quién |
+|---|---|---|---|---|
+| 7.1 | A | **`scripts/sync_pen.py` de punta a punta.** Hace en un comando: leer el historial del CDJ, copiar la base del pen, abrir Rekordbox, SYNC, borrar en las dos bibliotecas del pen las listas cuyo nombre ya no existe en la compu, cerrar, verificar contra la compu y vaciar la caché del pen. Para borrar, lee el nombre en la fila y en el cartel; si no coinciden, cancela. | Hoy se hizo con seis scripts del scratchpad: `ui.py`, `borrar.py`, `limpiar.py`, `ocr.ps1`, `hist.py` y `verificar.py`. Se reescriben en cada sync (11, 13, 14 y 15/12). Cada vez se pierde tiempo buscando coordenadas. | tecnico |
+| 7.2 | A | **Al renombrar o mover una carpeta, marcar también todo lo que tiene adentro** (`marcar_cambio` sobre los descendientes). | Hoy la carpeta renombrada llegó al pen con solo 2B y 3B, y `6 · Puentes` vacía. Las otras 13 ramas seguían colgadas en el mapeo de la carpeta vieja y el SYNC no las creó. Entraron recién después de marcarlas. | tecnico |
+| 7.3 | A | **Arreglar el lector del pen** (`read_pen_playlists.py:55` corta por el contador de filas de la página), con un test que reproduzca la última página. La versión que recorre todos los grupos de índices (`pdb_todo.py`) existe desde el 11/12. | Da listas con 0 o 1 tema que en el pen están bien. Sin esto no hay `verificar_pen.py` (5.1) confiable. | tecnico |
+| 7.4 | A | **`scripts/historial_cdj.py`**: leer las tablas 11 y 12 del `export.pdb` a `data/tandas_pen/`, con `content_id` y posición en el set. | Los 4 archivos que hay se armaron a mano. El del 15/12 muestra que tocó del #4 al #10 del 168 sin Impossible, un dato que solo sale de ahí. | tecnico |
+| 7.5 | B | **`scripts/renombrar_set.py`**: un nombre nuevo, aplicado a la receta (`set_targets`, `set_configs`, `_pool.nombre`, `arboles/*.json`), a Rekordbox (con 7.2 si es carpeta) y a Spotify (solo el nombre). Antes de escribir, lee cada lado para no pisar un cambio del DJ. | Hoy fue un script suelto. `spotify_sync` puede renombrar, pero reescribe los temas. | tecnico |
+| 7.6 | B | **Guardar JSON respetando su formato** (sangría y salto final), en un solo ayudante. | El renombre de hoy reformateó entero el 165, el 166 y el 167 (224 líneas de diff para cambiar un nombre). Se deshizo antes de commitear. | tecnico |
+| 7.7 | B | **`spotify_sync` tiene que comparar con lo publicado antes de reemplazar los temas** (`spotify_sync.py:424`). | La regla "leer Spotify antes de pisar" está en APRENDIZAJES y no en el código. | tecnico |
+| 7.8 | B | **Que `build_set`, `build_arbol` e `importar` frenen ante un id `muzpa:`.** | La regla dice que tiene que dar cero antes de escribir en Rekordbox, pero hoy la verificación es a mano (un grep). | tecnico |
+| 7.9 | B | **Después de importar, avisar si un tema entra con E<4** y volver a correr el juez con la key de Rekordbox. | Impossible entró con E3.6, que es el bug del bajo desde el compás 1 (4.4). Love It: Muzpa dio 9B y Rekordbox 6A. | tecnico |
+| 7.10 | C | **Llevar al repo lo que vive en el scratchpad**: `grilla.py` y `mezclar_arch.py` (render sin Rekordbox) y `audit168v3/auditar.py` (auditar un set entero). | Se citan en la bitácora y no existen en `scripts/`. | tecnico |
+| 7.11 | C | **Tope a la caché de Demucs**, y borrar el recorte que deja `separar.py:82-92`. | Crece sin límite. El disco ya fue un problema (0b.4). | tecnico |
+| 7.12 | C | **TODOs viejos**: `scripts/watcher.py:34-35` y `src/plomo/cli.py:198` y `:231`. Implementarlos o sacarlos. | `importar.py` ya reemplazó al watcher. | tecnico |
+| 7.13 | C | **Partir los archivos de más de 800 líneas**: `idea.py` (2390), `select_set.py` (1041) y `render_sketch.py` (817). | Regla de estilo del proyecto. | tecnico |
+| 7.14 | C | **`D:\_biblioteca_vieja_2026-12-03` en el pen.** Se guardó para validar el "pisar todo" del 3/12; el pen anduvo en el CDJ el 13 y el 15/12. | Ocupa 35 GB del pen. Borrarla lo decide el DJ. | DJ |
+

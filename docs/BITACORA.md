@@ -9,6 +9,36 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-12-15 (pen) — NAVIDAD 2026 en el pen, una tanda nueva del CDJ y backlog
+
+**El DJ:** "hace sync al pen y versiona y fijate mejoras que podamos hacer para hacer backlog".
+
+**Historial del CDJ.** Antes de tocar el pen se copió su base a `outputs/pen_2026-12-15_antes_sync` y se leyó el
+historial: hay una tanda nueva, posterior a la limpieza del 14/12. Fogbows → Love Made Me Do It → Looking For You →
+Empathy → In The Ocean → Love It, o sea el 168 v13 del #4 al #10 **sin Impossible (#9)**. Está en
+`data/tandas_pen/pen_2026-12-15.json`. Es lo que sonó, no una opinión suya.
+
+**Sync.** Al abrir Rekordbox con el pen enchufado no entraron los nombres nuevos: hubo que apretar SYNC (y él
+sincronizó también). Las listas renombradas entraron como nuevas y las viejas quedaron, como se esperaba. Se borraron
+las 6 listas viejas y la carpeta `Navidad · Árbol` en la Device Library y en la OneLibrary. Antes de aceptar cada
+borrado se leyó por OCR el nombre en la fila y en el cartel.
+
+**El árbol quedó a medias.** La carpeta nueva `NAVIDAD 2026 · Árbol` llegó con solo 2B y 3B y con `6 · Puentes`
+vacía. Las otras ramas estaban en la carpeta vieja, y al borrarla el SYNC no las volvió a crear, porque el mapeo del
+pen las seguía dando por sincronizadas. Se arregló con Rekordbox cerrado: `marcar_cambio` sobre las 13 que faltaban
+(6 ramas y 7 puentes) y otro SYNC. Entraron en orden: 1, 2A, 2B, 3A, 3B, 4A, 4B, 5 y 6 · Puentes con sus 7 puentes.
+
+**Verificado.** Se cerró Rekordbox para que escribiera el pen y se comparó cada lista con la de la compu, tema por
+tema y en orden: 22 de 22 iguales, una sola copia de cada una y ninguna con el nombre viejo. La OneLibrary se miró en
+pantalla. La compu siguió igual: quick_check ok, 303 listas, 3304 temas. La caché del pen está vaciada, así que se
+puede sacar.
+
+**Backlog.** Sección 7 nueva en [BACKLOG.md](BACKLOG.md), con 14 ítems. Los A son llevar el sync del pen a un
+script, marcar el contenido de las carpetas al renombrarlas, arreglar el lector del pen y leer el historial del CDJ
+con un script. 0.2 y 5.2 quedaron tachados porque ya estaban hechos.
+
+---
+
 ## 2026-12-15 — Los sets de Navidad pasan a llamarse NAVIDAD 2026
 
 El DJ: "no es after bibi mas, deja todo como NAVIDAD 2026". Se renombraron siete
