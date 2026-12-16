@@ -9,6 +9,83 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-12-16 (noche, 2) — 168 v19 y 169 v15: Quimera por Sun Will Rise, solo Spotify
+
+**El DJ:** "Cambia sun will rise / Está bien pero es afro el Groove". No es veto del tema en otros sets y no va al pool
+(`energia_percibida.json`, `nota_168`).
+
+**El error.** Sun Will Rise esta etiquetado Afro House en la biblioteca, y la busqueda de la v18 no filtraba genero, aunque
+"no quiero nada afro" ya era una categoria. Esta vez: solo Progressive House y Melodic House, corte por bombo de 20 o
+menos, E 5 o mas, a dos pasos de rueda o menos de Empathy (9A) y de Shimo Kitazawa (8A). Se midieron 127 cortes por bombo
+y 32 por stems; pasan 45.
+
+**#8 Quimera** (Simon Vuarambon, 9A, E5.9, bd 16): entra a 0.54 de como TERMINA Empathy (In The Ocean 0.51). Termina en un
+outro de bateria sin melodia (-26 dB de melodia contra -11 del cuerpo): por eso su final mide 2.66 contra Shimo Kitazawa,
+que pone la melodia sobre ese outro. Render Empathy > Quimera > Shimo Kitazawa y > Future Heights ok (golpe 0-2 ms, volumen
+0.3-0.7 dB); los cruces del pool Macula > Quimera > Unblur y Quimera > Dimension Of Space, ok. Estuvo en el 01 y en el 35
+(Lee Burridge Deep, organic); 2 veces en el CDJ, la ultima hace 194 dias. Juez de los pros OK en los dos. Quimera aporta
+6:45 (Sun Will Rise 3:23): la mezcla entera mide 2:01:48 el 168 y 1:49:50 el 169, y los nombres pasan a 2h02 y 1h50.
+
+**Spotify:** 168 22/22 y 169 20/20 leidos de vuelta iguales a las recetas. `168 · Opciones` con 9: Dive, Lovin' Sun
+(Budakid, Guy J Remix), Stage Flight (GMJ, Jiminy Hop Remix; estuvo en el 140 y el 148) y Jupiter Code (Kamilo
+Sanclemente; estuvo en el 83) por el #8; las del #12 y el #15 igual. Ahista sale: es Organic House.
+
+**Arbol:** 2B termina en Quimera; los 12 caminos validan. **Rekordbox** queda en la v18 y **el pen** en la v17.
+
+En el pool del 168 queda un tema etiquetado Organic House: Lasa (JFR), de los que salieron del set sin veto.
+
+## 2026-12-16 (noche) — 168 v18 y 169 v14 en Rekordbox (al pen no llego); el #8 es Sun Will Rise, no Undertow
+
+**El DJ:** "si hace todo" (pasar la v18 a Rekordbox, el arbol y el pen). Antes de escribir nada paso el revisor, y
+BLOQUEO dos veces. Esta entrada corrige la de la tarde en lo que el revisor encontro.
+
+**Primer bloqueo.**
+- **Undertow** entraba a 1.15 de como TERMINA Empathy: la zona de Sirio (1.18, "nada que ver"), no la de In The Ocean
+  (0.51, "muy bien"). Sale. Entra **Sun Will Rise** (Sasson & Marten Lou, 9A, E5.8): 0.87 desde el final de Empathy,
+  0.83 hacia Shimo Kitazawa, 1.00 de los aprobados. Nunca en un set suyo ni en el CDJ. Su breakdown por bombo es de 20
+  compases (32 en total), mas que los 16 que se venian usando. Undertow estuvo una hora en Spotify y nunca en Rekordbox.
+- La descripcion de `168 · Opciones` hablaba de la v15, y tres opciones ya habian estado en sets suyos sin aviso.
+- Los cruces del pool no estaban rendereados con la v18, y `como_se_lee` y la hoja del arbol seguian en la v17.
+- Faltaba el 124 entre los sets donde estuvo Inferno.
+
+**Segundo bloqueo.**
+- Wasting Time ya se le habia ofrecido el 15/12 para ese mismo lugar y no lo eligio: sale de Opciones.
+- Everglades no esta en el 161 vigente: estuvo en la v1 y salio en la v2 del 28/11.
+- Los datos de CDJ de The Landing eran los de la Club Mix: ahora dice Club Mix 2 veces (ultima el 3/9) y Original 3 veces
+  (ultima el 30/6); la de Spotify dura 6:48, cerca de la Club Mix.
+
+**Duracion.** Sun Will Rise dura 4:33, y con eso los nombres quedaban 3-4 minutos largos. Se midio la mezcla del set
+entero: 168 1:58:25 y 169 1:46:27. Los nombres pasan a **1h58** y **1h46**.
+
+**Renders** (`postproduction/mixes/v18*`, `X1c`, `X4c`), todos ok:
+- Empathy > Sun Will Rise > Shimo Kitazawa: golpe 0/0 ms, volumen 0.5/0.4 dB, dos bajos 1.5/-2.3 dB. Hacia Future Heights
+  (el 169), ok.
+- Puentes del arbol: Control > Inferno > Olimpo (0 ms, 0.4/0.0 dB). Las alternativas Control > Mesopotamia y Zanzibar >
+  Olimpo tambien dan ok.
+- Los ocho cruces del pool con la v18, ok.
+
+**Juez de los pros:** OK en los dos (saltos de 3 o mas: 168 0.19, 169 0.21).
+
+**Spotify:** 168 22/22 "1h58", 169 20/20 "1h46", leidos de vuelta. `168 · Opciones` con 7: Dive y Ahista por el #8;
+Red Lights From Afar, Round Trip y Gathering por el #12; The Landing y Everglades por el #15.
+
+**Rekordbox:** backup `antes_168v18_navidad` verificado. `build_set` 168 y 169 con `--renombrar`, `build_arbol navidad
+--escribir` (los puentes pasan a "Control > Inferno" e "Inferno > Olimpo"), `recuear` del 168 con su pool (76 temas) y del
+169 (20). Leido de vuelta: las 11 listas (168, 169, pool y las 8 ramas) iguales a las recetas, 0 loops, integridad ok.
+
+**Pen: no llego nada.** `sync_pen.py` corrio tres veces (dos SYNC cada vez, con las listas que faltaban marcadas). Rekordbox reescribio los archivos del pen sin las listas nuevas ni los cambios: `export.pdb` sigue con 2h01, 1h50 e
+Infusion. No borro nada (lo nuevo no llego), asi que el pen tiene la v17 entera. Copias del pen antes de cada vuelta en
+`outputs/pen_2026-12-16_antes_sync_2` a `_4`. Descartado, con que se probo:
+- Las fechas: la compu tiene fecha nueva en las 7 listas y despues en toda la carpeta NAVIDAD 2026 (25 marcadas); el pen,
+  la de las 12:08. Tampoco llevo.
+- La opcion `AutomaticSync` del pen (`playlists3.sync`): estuvo en 1 hasta el sync de las 12:40 y quedo en 0. Se volvio a
+  poner en 1 con Rekordbox cerrado (copia en el scratch) y tampoco llevo. Quedo en 1, como estaba.
+- El boton: una foto del Sync Manager muestra Pro DJ Library tildado y `D: USB` elegido; el script aprieta el SYNC de la
+  derecha (el de iTunes queda a la izquierda).
+- La base: despues de abrir y cerrar Rekordbox las 11 listas siguen iguales a las recetas, y el ID de la base coincide
+  con el del pen (`DBID` 1444396884).
+Falta probar: que el DJ apriete SYNC a mano una vez, para separar Rekordbox de la automatizacion.
+
 ## 2026-12-16 (tarde) — 168 v18 y 169 v14: los tres de la v17 afuera, solo Spotify
 
 **El DJ:** "cambialos de nuevo los dos ingresados no me cierrran al oido"; preguntado cuales (entraron tres), "Los tres".

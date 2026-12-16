@@ -90,7 +90,7 @@
   {
    "clave": "2B",
    "lista": "2B · 168 · Fogbows",
-   "rol": "168 #4-#8 (v17): Fogbows (aprobado por el DJ), Love Made Me Do It, Looking For You, Empathy y Worlds Apart",
+   "rol": "168 #4-#8 (v19): Fogbows (aprobado por el DJ), Love Made Me Do It, Looking For You, Empathy y Quimera",
    "tracks": [
     {
      "content_id": "116807064",
@@ -113,9 +113,9 @@
      "title": "Empathy (Extended Mix)"
     },
     {
-     "content_id": "194919017",
-     "artist": "Guy J",
-     "title": "Worlds Apart (Original Mix)"
+     "content_id": "27992395",
+     "artist": "Simon Vuarambon",
+     "title": "Quimera (Original Mix)"
     }
    ]
   },
@@ -159,7 +159,7 @@
   {
    "clave": "3B",
    "lista": "3B · 168 · Shimo Kitazawa",
-   "rol": "168 #9-#13 (v17): Shimo Kitazawa, Zero Dark, Zanzibar, Infusion y Mesopotamia. Se entra por Shimo Kitazawa desde Worlds Apart o A Better Place, o por Infusion desde Control; a Olimpo se sale desde Shimo Kitazawa (temprano) o desde Infusion",
+   "rol": "168 #9-#13 (v18): Shimo Kitazawa, Zero Dark, Zanzibar, Inferno y Mesopotamia. Se entra por Shimo Kitazawa desde Sun Will Rise o A Better Place, o por Inferno desde Control; a Olimpo se sale desde Shimo Kitazawa (temprano) o desde Inferno",
    "tracks": [
     {
      "content_id": "156657583",
@@ -177,9 +177,9 @@
      "title": "Zanzibar (Sthlm Edit)"
     },
     {
-     "content_id": "338431",
-     "artist": "Michael A",
-     "title": "Infusion (Original Mix)"
+     "content_id": "12342979",
+     "artist": "NUFECTS",
+     "title": "Inferno (Extended Mix)"
     },
     {
      "content_id": "183884287",
@@ -213,7 +213,7 @@
   {
    "clave": "4B",
    "lista": "4B · 168 · Pulente",
-   "rol": "168 #14-#20 (v17): Pulente, Wanderlust, Grey Area (la deja el DJ), Tangiers y Mantra; llega a 126 con Permission y cierra con Estimulo",
+   "rol": "168 #14-#20 (v18): Pulente, Evo, Grey Area (la deja el DJ), Tangiers y Mantra; llega a 126 con Permission y cierra con Estimulo",
    "tracks": [
     {
      "content_id": "126903064",
@@ -221,9 +221,9 @@
      "title": "Pulente (Extended Mix)"
     },
     {
-     "content_id": "38809884",
-     "artist": "Nick Warren, Martin Fredes",
-     "title": "Wanderlust (Original Mix)"
+     "content_id": "56389471",
+     "artist": "Guy J",
+     "title": "Evo (Original Mix)"
     },
     {
      "content_id": "237573926",
@@ -285,8 +285,8 @@
    "sale": "8218025",
    "sale_titulo": "Control",
    "hacia": "3B",
-   "entra": "338431",
-   "entra_titulo": "Infusion",
+   "entra": "12342979",
+   "entra_titulo": "Inferno",
    "para": "del 165 al 168"
   },
   {
@@ -300,8 +300,8 @@
   },
   {
    "desde": "3B",
-   "sale": "338431",
-   "sale_titulo": "Infusion",
+   "sale": "12342979",
+   "sale_titulo": "Inferno",
    "hacia": "3A",
    "entra": "34012266",
    "entra_titulo": "Olimpo",
@@ -600,5 +600,5 @@
    ]
   ]
  },
- "pendiente": "2026-12-16 (tarde): Spotify va en 168 v18 / 169 v14 ('cambialos de nuevo ... no me cierrran al oido', los tres): Worlds Apart > Undertow (djimboh), Infusion > Inferno (NUFECTS), Wanderlust > Evo (Guy J). Rekordbox, el pen y este arbol siguen en v17. Cuando se actualice Rekordbox: 2B termina en Undertow; 3B es Shimo Kitazawa > Zero Dark > Zanzibar > Inferno > Mesopotamia; 4B lleva Evo; y hay que re-medir los puentes que entran o salen por Worlds Apart, Infusion o Wanderlust (Control > 3B y 3B > Olimpo salen hoy de Infusion; Macula > Worlds Apart; Wanderlust > Crosses). Los tres nuevos ya estan en la biblioteca. || 2026-12-16: el arbol sigue al 168 v17 en Spotify, Rekordbox y el pen. 2B termina en Worlds Apart; 3B es Shimo Kitazawa > Zero Dark > Zanzibar > Infusion > Mesopotamia; 4B lleva Wanderlust donde estaba Metro. Los cuatro puentes que entraban o salian por Impossible y TCL ahora van por Shimo Kitazawa e Infusion, renderizados: tres ok e Infusion > Olimpo con el bombo 9 ms abierto (la grilla de Infusion va ~10 ms antes; con sync, un toque de jog). La carpeta del arbol vive en 0 Fechas > NAVIDAD 2026. Falta la escucha de Worlds Apart, Infusion y Wanderlust. || Antes: Spotify va en 168 v16 / 169 v12 (2026-12-15, noche: 'un poco mas bailable'); Rekordbox, pen y este arbol siguen en v13. Cuando se actualice Rekordbox: importar Noo Tacchi y Slowly (168) y Eternal Summer ya no hace falta (salio del 169; entra Future Heights, que esta en la biblioteca), correr recuear.py 168 --receta para los que entren, y re-medir las ramas que pasan por el #8-#12 del 168: ahora Noo Tacchi > Shimo Kitazawa > Zero Dark > Zanzibar > Slowly. El pool del 168 se rehizo para peak time (52 temas, solo Spotify). Antes decia: Spotify va en 168 v15 / 169 v11 (2026-12-15 noche); Rekordbox, pen y este arbol siguen en v13. Cuando se actualice Rekordbox: importar Tomorrow, looking for you, Grey Skies, The Covern y Eternal Summer (no estan en la biblioteca), y re-medir las ramas que pasan por el #8-#12 del 168. Antes decia: 2026-12-15: el 168 paso a v14 SOLO en Spotify ('espero spoty'): #8-#12 son Sirio, Dancing On My Own, Paradox, Drift A Little Longer y Pulse (breakdowns de 16 compases como mucho). Al actualizar Rekordbox, este arbol tiene que seguirlo: 2B termina en Sirio en vez de In The Ocean; 3B pasa a Dancing On My Own > Paradox > Drift > Pulse > Mesopotamia; y los 4 puentes que entran o salen por Impossible y TCL hay que volver a medirlos (A Better Place y Control hacia 3B, 3B hacia Olimpo). Antes: El 168 v13 esta en Spotify, en Rekordbox y en el pen desde el 2026-12-14, y el pen sin listas viejas. Falta la escucha de #9 a #12 y de los dos de Simon"
+ "pendiente": "2026-12-16 (noche, 2): el arbol sigue al 168 v19 ('Cambia sun will rise / Está bien pero es afro el Groove'). 2B termina en Quimera (Simon Vuarambon); ningun puente pasa por el #8. Lo demas, como la v18. Rekordbox y el pen quedaron con Sun Will Rise hasta que se apruebe pasar la v19. || 2026-12-16 (noche): el arbol sigue al 168 v18 ('cambialos de nuevo ... no me cierrran al oido', los tres; 'si hace todo'). 2B termina en Sun Will Rise (Sasson & Marten Lou); 3B es Shimo Kitazawa > Zero Dark > Zanzibar > Inferno > Mesopotamia; 4B lleva Evo donde estaba Wanderlust. Los dos puentes que pasaban por Infusion ahora pasan por Inferno: Control > Inferno y Inferno > Olimpo, renderizados ok (postproduction/mixes/v18_PB2). La rueda salta 4 pasos en Control > Inferno (6A > 9B, la misma tonica en mayor) y 3 en Inferno > Olimpo; si no cierra al oido, Control > Mesopotamia (v18_PC) y Zanzibar > Olimpo (v18_PD) tambien dieron ok y son de un paso. Undertow estuvo una hora en Spotify como #8 y no llego a Rekordbox (el revisor: entra lejos del final de Empathy, como Sirio). || 2026-12-16: el arbol sigue al 168 v17 en Spotify, Rekordbox y el pen. 2B termina en Worlds Apart; 3B es Shimo Kitazawa > Zero Dark > Zanzibar > Infusion > Mesopotamia; 4B lleva Wanderlust donde estaba Metro. Los cuatro puentes que entraban o salian por Impossible y TCL ahora van por Shimo Kitazawa e Infusion, renderizados: tres ok e Infusion > Olimpo con el bombo 9 ms abierto (la grilla de Infusion va ~10 ms antes; con sync, un toque de jog). La carpeta del arbol vive en 0 Fechas > NAVIDAD 2026. Falta la escucha de Worlds Apart, Infusion y Wanderlust. || Antes: Spotify va en 168 v16 / 169 v12 (2026-12-15, noche: 'un poco mas bailable'); Rekordbox, pen y este arbol siguen en v13. Cuando se actualice Rekordbox: importar Noo Tacchi y Slowly (168) y Eternal Summer ya no hace falta (salio del 169; entra Future Heights, que esta en la biblioteca), correr recuear.py 168 --receta para los que entren, y re-medir las ramas que pasan por el #8-#12 del 168: ahora Noo Tacchi > Shimo Kitazawa > Zero Dark > Zanzibar > Slowly. El pool del 168 se rehizo para peak time (52 temas, solo Spotify). Antes decia: Spotify va en 168 v15 / 169 v11 (2026-12-15 noche); Rekordbox, pen y este arbol siguen en v13. Cuando se actualice Rekordbox: importar Tomorrow, looking for you, Grey Skies, The Covern y Eternal Summer (no estan en la biblioteca), y re-medir las ramas que pasan por el #8-#12 del 168. Antes decia: 2026-12-15: el 168 paso a v14 SOLO en Spotify ('espero spoty'): #8-#12 son Sirio, Dancing On My Own, Paradox, Drift A Little Longer y Pulse (breakdowns de 16 compases como mucho). Al actualizar Rekordbox, este arbol tiene que seguirlo: 2B termina en Sirio en vez de In The Ocean; 3B pasa a Dancing On My Own > Paradox > Drift > Pulse > Mesopotamia; y los 4 puentes que entran o salen por Impossible y TCL hay que volver a medirlos (A Better Place y Control hacia 3B, 3B hacia Olimpo). Antes: El 168 v13 esta en Spotify, en Rekordbox y en el pen desde el 2026-12-14, y el pen sin listas viejas. Falta la escucha de #9 a #12 y de los dos de Simon"
 }
