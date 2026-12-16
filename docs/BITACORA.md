@@ -9,6 +9,30 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-12-15 (noche, 3) — Cues del 168 v16 y del pool nuevo, y dos arreglos al detector
+
+**El DJ:** "hace mejoras en los cue y luego apaga la pc. previo versionado".
+
+**Que se hizo.** `recuear.py 168 --receta --con-pool` sobre los 68 temas del 168 v16 y del pool de peak time que estan en
+Rekordbox (los 38 nuevos del pool no tenian cues de la mezcla). Backup antes (`master_20261215_225716_antes_recuear_168_receta`),
+integridad ok, leidos de vuelta los 68 iguales a lo calculado, 0 loops en toda la biblioteca. Noo Tacchi, Slowly y los
+cuatro muzpa de la v15 siguen sin cues hasta que se importen.
+
+**Dos arreglos antes de escribir** (`plomo.mezcla`, 4 tests nuevos, 436 pasan):
+- *Empate de frase.* Cinco temas tienen el bombo y el bajo volviendo justo a mitad de frase (156, 132, 148, 164). `round`
+  de Python redondea al par: Fogbows y Opus quedaban con el DROP en el 160, cuatro compases despues del drop, y Astronauts
+  en el 128, antes. Ahora el empate va siempre a la frase de antes (Fogbows y Opus 152). Mueve tambien cuatro Breakdown
+  que estaban a mitad de frase (Piece of Cake, Spacetime, Another Storm, Nobody Knows: 4 antes).
+- *Golpe de bombo sin bajo.* En el build de Nobody Knows el bombo pega solo en el 124 y el 128, y bombo y bajo vuelven en
+  el 136. El golpe suelto cortaba el breakdown y el DROP caia en el 128; ahora un compas con bombo y sin bajo cuenta como
+  los parciales (hasta tres seguidos no cortan). Solo cambio ese tema de los 68.
+
+Lo que se vio y quedo como esta: Another Storm tiene 16 compases que alternan bombo y nada antes del drop real (160) y el
+DROP queda en el 136; Walk In Clouds, Birdhouse, Goldrake y Reverse The Process marcan el corte mas largo, que es el
+primero y no el que tenian. Macula no tiene breakdown.
+
+**Al pen** llegan con el proximo sync. Despues de versionar se apago la PC, como pidio.
+
 ## 2026-12-15 (noche, 2) — 168 v16 y 169 v12 mas bailables, y el pool del 168 rehecho para peak time
 
 **El DJ:** "mejoro guardalos en pool pero un poco mas bailable / cambia el mismo tramo / rehace todo el pool el contexto es

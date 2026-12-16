@@ -126,7 +126,14 @@ class Estructura:
 
 
 def _frase_cercana(compas: int) -> int:
-    return int(round(compas / COMPASES_FRASE)) * COMPASES_FRASE
+    """La frase mas cercana; a mitad de frase, la de antes.
+
+    `round` de Python redondea al par: un drop en el 156 iba al 160 (cuatro compases despues del
+    drop, Fogbows y Opus) y uno en el 132 al 128. El cue que llega antes deja escuchar venir el drop;
+    el que llega tarde se lo pierde.
+    """
+    resto = compas % COMPASES_FRASE
+    return compas - resto if resto <= COMPASES_FRASE // 2 else compas + COMPASES_FRASE - resto
 
 
 def _a_frase(compas: int, hacia_abajo: bool = True) -> int:
@@ -136,7 +143,8 @@ def _a_frase(compas: int, hacia_abajo: bool = True) -> int:
     return compas - resto if hacia_abajo else compas + COMPASES_FRASE - resto
 
 
-def _breakdown(bombo: np.ndarray, desde: int, hasta: int) -> tuple[int, int] | None:
+def _breakdown(bombo: np.ndarray, desde: int, hasta: int,
+               bajo: np.ndarray | None = None) -> tuple[int, int] | None:
     """El tramo mas largo sin bombo entre `desde` y `hasta` (compases, sin llevar a frase).
 
     Sin bombo es menos de la mitad de los tiempos con golpe. Hasta PARCIALES_MAX compases seguidos
@@ -145,6 +153,10 @@ def _breakdown(bombo: np.ndarray, desde: int, hasta: int) -> tuple[int, int] | N
     Daedalu (88-120) perdia contra un hueco de 11 compases cerca del final; con 2 de tolerancia, el
     de Permission terminaba en el 80 y el bombo vuelve en el 88. Un compas lleno corta. Con dos del
     mismo largo gana el ultimo: un corte de 8 temprano no es el breakdown principal (Jodi Rush).
+
+    Con `bajo`, un compas con bombo lleno pero sin bajo tambien cuenta como parcial: es un golpe del
+    build, no la vuelta. En Nobody Knows el bombo pega solo en el 124 y el 128 y vuelve con el bajo
+    en el 136; sin mirar el bajo el DROP caia en el 128.
     """
     mejor, inicio, fin, parciales = None, None, None, 0
 
@@ -156,7 +168,8 @@ def _breakdown(bombo: np.ndarray, desde: int, hasta: int) -> tuple[int, int] | N
     for c in range(desde, hasta):
         if bombo[c] < 0.5:
             inicio, fin, parciales = (c if inicio is None else inicio), c + 1, 0
-        elif bombo[c] < 0.75 and inicio is not None and parciales < PARCIALES_MAX:
+        elif (bombo[c] < 0.75 or (bajo is not None and bajo[c] < UMBRAL_BAJO)) \
+                and inicio is not None and parciales < PARCIALES_MAX:
             parciales += 1
         else:
             cerrar()
@@ -193,7 +206,7 @@ def medir(tema: Tema, audio: np.ndarray | None = None) -> Estructura:
         raise ValueError(f"{tema.titulo}: no se encontro ningun compas con bombo y bajo")
     bass_in = _a_frase(int(llenos[0]), hacia_abajo=False)
     ultimo = int(np.where(bombo >= 0.75)[0][-1])
-    mejor = _breakdown(bombo, bass_in, ultimo)
+    mejor = _breakdown(bombo, bass_in, ultimo, bajo)
     crudo = {"bass_in": int(llenos[0]), "ultimo_bombo": ultimo}
     if mejor:
         crudo.update(breakdown=mejor[0], drop=mejor[1])

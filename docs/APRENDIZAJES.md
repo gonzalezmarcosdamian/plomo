@@ -8,6 +8,17 @@ peor que ninguno, porque se aplica con confianza.
 
 ---
 
+## Un empate de redondeo es una decision: decidirla a proposito (2026-12-15)
+
+**Qué pasó.** Los cues se llevan a la frase de 8 compases con `round(compas / 8) * 8`. Un drop a mitad de frase (156) iba
+al 160 y otro (132) al 128: `round` de Python redondea al par, asi que la mitad de los empates caia para cada lado. Dos
+temas del set tenian el DROP cuatro compases despues del drop, y nadie lo habia elegido.
+**Por qué.** El empate no es un caso raro: cuando la musica viene en bloques de 4, cae justo en la mitad de una frase de 8
+bastante seguido (5 de 68 drops). Y los dos lados no valen lo mismo: un cue antes del momento deja escucharlo venir, uno
+despues se lo pierde.
+**Cómo se aplica.** Cuando un numero se lleva a una grilla y adelantarse no cuesta lo mismo que atrasarse, no usar `round`:
+escribir hacia donde va el empate y por que, con un test en el valor justo de la mitad.
+
 ## "Mas bailable" se busca en el sub y en los medios, no en la densidad (2026-12-15)
 
 **Qué pasó.** Pidio un tramo "un poco mas bailable" y un pool de peak time. Para tener con que medirlo se miraron los

@@ -71,3 +71,39 @@ def test_con_empate_gana_el_ultimo():
 def test_solo_mira_entre_desde_y_hasta():
     b = _bombo((NADA, 32), (LLENO, 32), (NADA, 12), (LLENO, 32), (NADA, 40))
     assert _breakdown(b, 32, 108) == (64, 76)
+
+
+@pytest.mark.unit
+def test_un_golpe_de_bombo_sin_bajo_no_corta():
+    # Nobody Knows: el build tiene golpes de bombo sueltos sin bajo en el 124 y el 128; el bombo y
+    # el bajo vuelven juntos en el 136. Contar el golpe como vuelta ponia el DROP en el 128.
+    b = _bombo((LLENO, 92), (NADA, 32), (LLENO, 1), (NADA, 3), (LLENO, 1), (NADA, 7), (LLENO, 40))
+    bajo = _bombo((LLENO, 92), (NADA, 32), (NADA, 1), (NADA, 3), (NADA, 1), (NADA, 7), (LLENO, 40))
+    assert _breakdown(b, 0, len(b), bajo) == (92, 136)
+    assert _breakdown(b, 0, len(b)) == (92, 124)      # sin el bajo, como antes
+
+
+@pytest.mark.unit
+def test_bombo_con_bajo_es_la_vuelta():
+    b = _bombo((LLENO, 32), (NADA, 12), (LLENO, 1), (NADA, 8), (LLENO, 32))
+    bajo = _bombo((LLENO, 32), (NADA, 12), (LLENO, 1), (NADA, 8), (LLENO, 32))
+    assert _breakdown(b, 0, len(b), bajo) == (32, 44)
+
+
+@pytest.mark.unit
+def test_cuatro_golpes_sin_bajo_seguidos_cortan():
+    # un bombo que vuelve solo y el bajo entra despues: el drop es donde vuelve el bombo
+    b = _bombo((LLENO, 32), (NADA, 16), (LLENO, 40))
+    bajo = _bombo((LLENO, 32), (NADA, 16), (NADA, 8), (LLENO, 32))
+    assert _breakdown(b, 0, len(b), bajo) == (32, 48)
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize("compas, frase", [(156, 152), (124, 120), (92, 88), (132, 128), (148, 144),
+                                           (157, 160), (155, 152), (160, 160), (127, 128), (126, 128)])
+def test_a_mitad_de_frase_el_cue_va_antes(compas, frase):
+    # Fogbows y Opus: el bombo y el bajo vuelven en el 156; el redondeo de Python (al par) mandaba el
+    # DROP al 160, cuatro compases despues del drop, y el de Astronauts (132) al 128. El empate va
+    # siempre a la frase de antes: el cue que llega antes deja escuchar venir el drop.
+    from plomo.mezcla import _frase_cercana
+    assert _frase_cercana(compas) == frase
