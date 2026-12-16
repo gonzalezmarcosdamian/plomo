@@ -2005,34 +2005,6 @@
   "title": "Pulse (Original Mix)",
   "_no_es_veto_168": "salio del 168 v14 el 2026-12-15 a la noche porque su breakdown medido por bombo es largo; el DJ no hablo de este tema. Va al pool del 168. Puede volver sin preguntar. El 2026-12-15 el pool del 168 se rehizo para peak time ('rehace todo el pool') y no quedo: lo habia puesto yo, no el DJ."
  },
- "muzpa:9412950": {
-  "artist": "Matt Fax",
-  "title": "Tomorrow (Extended Mix)",
-  "nota_168": "'mejoro guardalos en pool pero un poco mas bailable / cambia el mismo tramo'",
-  "fuente_168": "escucha del 168 v15 (tramo #8-#12), 2026-12-15",
-  "_no_es_veto_168": "'mejoro' es sobre el tramo entero, no sobre cada tema (no es favorito). Pidio guardarlos en el pool: estan en el pool del 168. Pueden volver sin preguntar."
- },
- "muzpa:9298019": {
-  "artist": "Naarly, Alléa",
-  "title": "looking for you (Hernan Cattaneo & Kevin Di Serna Remix)",
-  "nota_168": "'mejoro guardalos en pool pero un poco mas bailable / cambia el mismo tramo'",
-  "fuente_168": "escucha del 168 v15 (tramo #8-#12), 2026-12-15",
-  "_no_es_veto_168": "'mejoro' es sobre el tramo entero, no sobre cada tema (no es favorito). Pidio guardarlos en el pool: estan en el pool del 168. Pueden volver sin preguntar."
- },
- "muzpa:7384121": {
-  "artist": "Antrim",
-  "title": "Grey Skies",
-  "nota_168": "'mejoro guardalos en pool pero un poco mas bailable / cambia el mismo tramo'",
-  "fuente_168": "escucha del 168 v15 (tramo #8-#12), 2026-12-15",
-  "_no_es_veto_168": "'mejoro' es sobre el tramo entero, no sobre cada tema (no es favorito). Pidio guardarlos en el pool: estan en el pool del 168. Pueden volver sin preguntar."
- },
- "muzpa:8294038": {
-  "artist": "Nick Warren",
-  "title": "The Covern (Original Mix)",
-  "nota_168": "'mejoro guardalos en pool pero un poco mas bailable / cambia el mismo tramo'",
-  "fuente_168": "escucha del 168 v15 (tramo #8-#12), 2026-12-15",
-  "_no_es_veto_168": "'mejoro' es sobre el tramo entero, no sobre cada tema (no es favorito). Pidio guardarlos en el pool: estan en el pool del 168. Pueden volver sin preguntar."
- },
  "153512018": {
   "artist": "Cioz & Super Flu",
   "title": "Jodi Rush",
@@ -2044,5 +2016,66 @@
   "artist": "Dosem",
   "title": "Eternal Summer (Extended Mix)",
   "_no_es_veto_169": "salio del 169 v12 el 2026-12-15 porque con Noo Tacchi de #8 el juez daba un_paso FUERA; el DJ no hablo de este tema. Puede volver sin preguntar."
+ },
+ "muzpa:7920784": {
+  "artist": "Dulus",
+  "title": "Slowly (Original Mix)",
+  "nota_168": "'cambia tambien slowly es muy afro'",
+  "fuente_168": "escucha del 168 v16, 2026-12-16",
+  "_no_es_veto_168": "'muy afro' es sobre como suena en este set (peak time progressive): no entra al pool del 168, que es progressive y melodic house. No dijo nada de otros sets."
+ },
+ "108314087": {
+  "artist": "Josh Wink, Simon Vuarambon",
+  "title": "Metro (Simon Vuarambon Rework)",
+  "nota_168": "'deja solo gray area y cambia metro'",
+  "fuente_168": "escucha del 168 v16, 2026-12-16",
+  "_no_es_veto_168": "De los dos de Simon que habia pedido meter, se queda Grey Area. Metro va al pool del 168. Puede volver sin preguntar."
+ },
+ "237573926": {
+  "artist": "Simon Vuarambon",
+  "title": "Grey Area (Original Mix)",
+  "nota_168": "'deja solo gray area y cambia metro'",
+  "fuente_168": "escucha del 168 v16, 2026-12-16",
+  "_ojo_168": "Se queda en el #16. 'deja' no es 'si': no es favorito."
+ },
+ "260438163": {
+  "artist": "Matt Fax",
+  "title": "Tomorrow (Extended Mix)",
+  "nota_168": "'mejoro guardalos en pool pero un poco mas bailable / cambia el mismo tramo'",
+  "fuente_168": "escucha del 168 v15 (tramo #8-#12), 2026-12-15",
+  "_no_es_veto_168": "'mejoro' es sobre el tramo entero, no sobre cada tema (no es favorito). Pidio guardarlos en el pool: estan en el pool del 168. Pueden volver sin preguntar.",
+  "_antes": "muzpa:9412950"
+ },
+ "186998533": {
+  "artist": "Naarly, Alléa",
+  "title": "looking for you (Hernan Cattaneo & Kevin Di Serna Remix)",
+  "nota_168": "'mejoro guardalos en pool pero un poco mas bailable / cambia el mismo tramo'",
+  "fuente_168": "escucha del 168 v15 (tramo #8-#12), 2026-12-15",
+  "_no_es_veto_168": "'mejoro' es sobre el tramo entero, no sobre cada tema (no es favorito). Pidio guardarlos en el pool: estan en el pool del 168. Pueden volver sin preguntar.",
+  "_antes": "muzpa:9298019"
+ },
+ "26218407": {
+  "artist": "Antrim",
+  "title": "Grey Skies",
+  "nota_168": "'mejoro guardalos en pool pero un poco mas bailable / cambia el mismo tramo'",
+  "fuente_168": "escucha del 168 v15 (tramo #8-#12), 2026-12-15",
+  "_no_es_veto_168": "'mejoro' es sobre el tramo entero, no sobre cada tema (no es favorito). Pidio guardarlos en el pool: estan en el pool del 168. Pueden volver sin preguntar.",
+  "_antes": "muzpa:7384121"
+ },
+ "155826652": {
+  "artist": "Nick Warren",
+  "title": "The Covern (Original Mix)",
+  "nota_168": "'mejoro guardalos en pool pero un poco mas bailable / cambia el mismo tramo'",
+  "fuente_168": "escucha del 168 v15 (tramo #8-#12), 2026-12-15",
+  "_no_es_veto_168": "'mejoro' es sobre el tramo entero, no sobre cada tema (no es favorito). Pidio guardarlos en el pool: estan en el pool del 168. Pueden volver sin preguntar.",
+  "_antes": "muzpa:8294038"
+ },
+ "3964792": {
+  "artist": "Estiva",
+  "title": "Noo Tacchi (Extended Mix)",
+  "nota_168": "'cambia solo neo tacci por uno mas arriba lo demas esta bien'",
+  "fuente_168": "escucha del 168 v16, 2026-12-16",
+  "_no_es_veto_168": "Pidio uno MAS ARRIBA en su lugar, no dijo que el tema este mal. Va al pool del 168. Puede volver sin preguntar en un lugar que pida menos energia.",
+  "_antes": "muzpa:9147256"
  }
 }

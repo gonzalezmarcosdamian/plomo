@@ -1,0 +1,81 @@
+{
+ "fuente": "D:/PIONEER/rekordbox/export.pdb (tablas 11-12, historial del CDJ), leido el 2026-12-16 con scripts/historial_cdj.py",
+ "contexto": "HISTORY 001: 7 temas de 168. NAVIDAD 2026 — 1h57 (#8 a #16), sin #12 TCL (Extended Mix), #14 Pulente (Extended Mix). Es lo que sono, no una opinion suya: lo salteado se pregunta, no es un veto.",
+ "historias": [
+  {
+   "nombre_en_pen": "HISTORY 001",
+   "temas": [
+    {
+     "pos": 1,
+     "title": "In The Ocean (Estiva Remix) (Extended)",
+     "content_id": "231253158",
+     "artist": "Olivier Weiter, Forniva, Veljko Jovic",
+     "ambiguo": null,
+     "pos_en_set": 8
+    },
+    {
+     "pos": 2,
+     "title": "Impossible (Extended Mix)",
+     "content_id": "34423963",
+     "artist": "Tali Muss",
+     "ambiguo": null,
+     "pos_en_set": 9
+    },
+    {
+     "pos": 3,
+     "title": "Love It (Original Mix)",
+     "content_id": "157197421",
+     "artist": "D-Nox, Elan Myles",
+     "ambiguo": null,
+     "pos_en_set": 10
+    },
+    {
+     "pos": 4,
+     "title": "Lasa (Original Mix) ",
+     "content_id": "232811015",
+     "artist": "JFR",
+     "ambiguo": null,
+     "pos_en_set": 11
+    },
+    {
+     "pos": 5,
+     "title": "Mesopotamia (Extended Mix)",
+     "content_id": "183884287",
+     "artist": "Rauschhaus, Peer Kusiv",
+     "ambiguo": null,
+     "pos_en_set": 13
+    },
+    {
+     "pos": 6,
+     "title": "Metro (Simon Vuarambon Rework)",
+     "content_id": "108314087",
+     "artist": "Josh Wink, Simon Vuarambon",
+     "ambiguo": null,
+     "pos_en_set": 15
+    },
+    {
+     "pos": 7,
+     "title": "Grey Area (Original Mix)",
+     "content_id": "237573926",
+     "artist": "Simon Vuarambon",
+     "ambiguo": null,
+     "pos_en_set": 16
+    }
+   ],
+   "set": {
+    "id": "2863712894",
+    "nombre": "168. NAVIDAD 2026 — 1h57",
+    "salteados": [
+     {
+      "pos": 12,
+      "title": "TCL (Extended Mix)"
+     },
+     {
+      "pos": 14,
+      "title": "Pulente (Extended Mix)"
+     }
+    ]
+   }
+  }
+ ]
+}

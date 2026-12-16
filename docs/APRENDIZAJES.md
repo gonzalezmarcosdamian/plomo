@@ -8,6 +8,36 @@ peor que ninguno, porque se aplica con confianza.
 
 ---
 
+## Un camino que nunca corrio no esta probado: ensayarlo entero antes de dejarlo borrar (2026-12-16)
+
+**Qué pasó.** El borrado de listas viejas del pen por pantalla tenia tests y nunca habia corrido contra Rekordbox. El primer
+ensayo (todo el camino y Cancel al final) paro tres veces seguidas, por tres cosas que ningun test veia: el pen aparecio
+plegado; al desplegar una carpeta el OCR lee la flecha ("Playlists" pasa a "v Playlists") y la fila sube 3 px, y se la buscaba
+desde la altura exacta de antes; y la carpeta a borrar tenia una gemela con el mismo nombre en la carpeta de al lado. La
+segunda falla la habia atribuido a "Rekordbox tarda en desplegar" y agregue una espera que no arreglaba nada: lo vio una
+captura con el OCR en el tiempo (2, 6 y 15 s despues del click).
+**Por qué.** Los tests de una interfaz se escriben con lo que uno cree que la pantalla muestra. Lo que cambia al hacer click
+(una flecha que aparece, una fila que se corre, un nodo que viene plegado) solo se ve corriendo. Y una explicacion
+razonable de una falla ("tarda") se acepta facil si no se mira la pantalla en el momento.
+**Cómo se aplica.** Una automatizacion que borra o escribe tiene un modo ensayo que recorre todo y no confirma, y se corre
+hasta que pase limpio antes de la primera vez de verdad. Cuando falla, capturar lo que se lee antes y despues del paso que
+fallo antes de suponer la causa. Una fila de pantalla no se busca por su posicion exacta de antes de un click: con la misma
+tolerancia con que se agrupan las palabras en filas.
+
+## Antes de medir contra la grilla de Rekordbox, alinear el audio con lo que decodifico Rekordbox (2026-12-16)
+
+**Qué pasó.** Un pase marco el bombo 9 ms abierto al salir de Infusion. Midiendo el bombo contra la grilla, Infusion daba
++34 ms y los demas -4 ms: parecia una grilla corrida 38 ms, que en el CDJ con sync seria un bombo doble. No era eso.
+Correlacionando el audio con la forma de onda que guardo Rekordbox en el ANLZ (PWV3, 150 por segundo), Python decodifica
+los MP3 con encabezado LAME 25 ms antes que Rekordbox, y a Infusion (sin encabezado, el unico) igual. Descontado eso, la
+diferencia real era ~10 ms, lo mismo que marco el render.
+**Por qué.** librosa (mpg123/ffmpeg) recorta el retardo del encoder que el encabezado LAME declara; Rekordbox y el CDJ no.
+Un MP3 viejo sin ese encabezado no se recorta en ningun lado. Entonces la misma grilla parece corrida o no segun el
+archivo, y el error tiene el tamaño justo de un problema real.
+**Cómo se aplica.** Antes de concluir que una grilla, un cue o un tiempo de Rekordbox esta corrido, medir el desfase del
+decodificador contra el PWV3 de ese mismo tema y restarlo. Para la mezcla manda el render (`mezclar.py`), que corrige la
+grilla tema por tema: si el render no marca golpe, la grilla sirve.
+
 ## Un empate de redondeo es una decision: decidirla a proposito (2026-12-15)
 
 **Qué pasó.** Los cues se llevan a la frase de 8 compases con `round(compas / 8) * 8`. Un drop a mitad de frase (156) iba

@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from plomo.pen import Nodo, comparar  # noqa: E402
-from sync_pen import a_marcar, planear_borrado  # noqa: E402
+from sync_pen import a_marcar, con_la_ruta, planear_borrado  # noqa: E402
 
 
 def nodo(ruta: str, carpeta: bool = False, *temas: str) -> Nodo:
@@ -58,6 +58,41 @@ class TestPlanearBorrado:
     def test_un_nombre_que_se_confunde_con_una_fila_fija_queda_a_mano(self):
         pen = PEN + [nodo("Pro DJ Library/All Tracks")]
         assert not planear_borrado([pen[-1]], pen)[0]
+
+    # El arbol de Navidad se movio a una carpeta nueva al lado (2026-12-16): el viejo quedo en
+    # "0 Fechas" y el nuevo, que se llama igual, adentro de "0 Fechas/NAVIDAD 2026".
+    MOVIDO = PEN + [nodo("Pro DJ Library/0 Fechas/NAVIDAD 2026", True),
+                    nodo("Pro DJ Library/0 Fechas/NAVIDAD 2026/168. NAVIDAD 2026"),
+                    nodo("Pro DJ Library/0 Fechas/NAVIDAD 2026/Navidad · Árbol", True),
+                    nodo("Pro DJ Library/0 Fechas/NAVIDAD 2026/Navidad · Árbol/1 · Tronco")]
+
+    def test_un_gemelo_adentro_de_una_carpeta_hermana_se_borra_cerrandola(self):
+        borrables, a_mano = planear_borrado([PEN[3]], self.MOVIDO)
+        assert not a_mano
+        assert borrables[0].cerrar == (("NAVIDAD 2026", frozenset({"168. NAVIDAD 2026", "Navidad · Árbol"})),)
+
+    def test_sin_gemelo_no_cierra_nada(self):
+        assert planear_borrado([PEN[2]], PEN)[0][0].cerrar == ()
+
+    def test_gemelos_en_dos_carpetas_distintas_quedan_a_mano(self):
+        pen = self.MOVIDO + [nodo("Pro DJ Library/0 Fechas/Otra", True),
+                             nodo("Pro DJ Library/0 Fechas/Otra/Navidad · Árbol", True)]
+        borrables, a_mano = planear_borrado([PEN[3]], pen)
+        assert not borrables and "se confunde" in a_mano[0]
+
+    def test_si_la_carpeta_que_tapa_se_confunde_queda_a_mano(self):
+        pen = self.MOVIDO + [nodo("Sessions/NAVIDAD 2026")]
+        borrables, a_mano = planear_borrado([PEN[3]], pen)
+        assert not borrables and "se confunde" in a_mano[0]
+
+    def test_repetida_en_el_mismo_lugar_queda_a_mano(self):
+        pen = self.MOVIDO + [nodo("Pro DJ Library/0 Fechas/Navidad · Árbol", True)]
+        borrables, a_mano = planear_borrado([PEN[3]], pen)
+        assert not borrables and "se confunde" in a_mano[0]
+
+    def test_el_ensayo_elige_por_la_ruta(self):
+        assert con_la_ruta(self.MOVIDO, "0 Fechas/Navidad · Árbol") == [PEN[3]]
+        assert len(con_la_ruta(self.MOVIDO, "navidad · árbol")) == 2
 
     def test_una_carpeta_de_arriba_de_todo_nunca_se_borra_sola(self):
         # renombrar "Pro DJ Library" en la compu la deja vieja entera: unas 280 listas

@@ -62,6 +62,7 @@ ESPERA_QUIETO_S = 300
 class Borrado:
     nodo: Nodo
     camino: tuple[tuple[str, frozenset[str]], ...]     # carpetas a abrir: (nombre, nombres de sus hijas)
+    cerrar: tuple[tuple[str, frozenset[str]], ...] = ()  # carpetas a cerrar antes de buscar la fila
 
 
 # ------------------------------------------------------------- funciones puras
@@ -72,6 +73,32 @@ def _adentro(v: Nodo, pen: list[Nodo]) -> int:
     return sum(1 for n in pen if len(n.clave) > len(v.clave) and n.clave[:len(v.clave)] == v.clave)
 
 
+def _carpeta_que_tapa(v: Nodo, todos: list[Nodo], nombres: list[str]) -> tuple[str, ...] | None:
+    """La ruta de la carpeta que, cerrada, deja a v como la unica fila con su nombre a la vista.
+
+    Pasa cuando se mueve el arbol de una fecha a una carpeta nueva al lado (2026-12-16): el viejo
+    queda en "0 Fechas" y el nuevo, con el mismo nombre, en "0 Fechas/NAVIDAD 2026". Cerrando
+    "NAVIDAD 2026" el nuevo no se ve. Todos los gemelos tienen que vivir adentro de esa misma
+    carpeta hermana, y la carpeta no se puede confundir con nada. Si no, None: va a mano.
+    """
+    from plomo.pen_ui import se_confunden
+    x, padre = v.ruta[-1], v.clave[:-1]
+    if sum(n.clave == v.clave for n in todos) > 1:      # repetida en el mismo lugar: no hay como elegir
+        return None
+    gemelos = [n for n in todos if n.clave != v.clave and se_confunden(x, n.ruta[-1])]
+    if not gemelos or any(se_confunden(x, f) for f in FILAS_FIJAS):
+        return None
+    if not all(len(n.ruta) > len(padre) + 1 and n.clave[:len(padre)] == padre for n in gemelos):
+        return None
+    tapas = {n.ruta[:len(padre) + 1] for n in gemelos}
+    if len(tapas) != 1:
+        return None
+    tapa = tapas.pop()
+    if sum(se_confunden(tapa[-1], y) for y in nombres) != 1:
+        return None
+    return tapa
+
+
 def planear_borrado(viejas: list[Nodo], pen: list[Nodo], vendran: list[Nodo] = (),
                     maximo: int = MAX_BORRAR) -> tuple[list[Borrado], list[str]]:
     """Que se puede borrar por pantalla y que no.
@@ -80,6 +107,8 @@ def planear_borrado(viejas: list[Nodo], pen: list[Nodo], vendran: list[Nodo] = (
     "Techno (Peak)" dan lo mismo). Asi que el nombre de la lista y el de cada carpeta del camino
     no se pueden confundir con ningun otro del pen, ni con lo que el SYNC va a crear (`vendran`:
     una lista movida queda dos veces), ni con las filas fijas del arbol.
+    Una excepcion: si el nombre de la lista solo se repite adentro de una carpeta hermana, se cierra
+    esa carpeta antes de buscar la fila (`_carpeta_que_tapa`, y pen_ui.cerrar lo verifica).
     Una carpeta de arriba de todo no se borra sola: si se renombro en la compu, se lleva todo.
     """
     from plomo.pen_ui import se_confunden
@@ -87,9 +116,10 @@ def planear_borrado(viejas: list[Nodo], pen: list[Nodo], vendran: list[Nodo] = (
     if total > maximo:
         return [], [f"se borrarian {total} listas y carpetas del pen (contando lo de adentro de cada "
                     f"carpeta), mas de {maximo}: revisar antes de borrar"]
-    nombres = [n.ruta[-1] for n in [*pen, *vendran]] + list(FILAS_FIJAS)
+    todos = [*pen, *vendran]
+    nombres = [n.ruta[-1] for n in todos] + list(FILAS_FIJAS)
     hijas: dict[tuple[str, ...], set[str]] = {}
-    for n in [*pen, *vendran]:
+    for n in todos:
         hijas.setdefault(n.ruta[:-1], set()).add(n.ruta[-1])
     borrables, a_mano = [], []
     for v in viejas:
@@ -98,13 +128,16 @@ def planear_borrado(viejas: list[Nodo], pen: list[Nodo], vendran: list[Nodo] = (
                           f"si se renombro en la compu, se borra a mano")
             continue
         confusa = next((x for x in v.ruta if sum(se_confunden(x, y) for y in nombres) > 1), None)
+        cerrar = ()
+        if confusa == v.ruta[-1] and (tapa := _carpeta_que_tapa(v, todos, nombres)) and hijas.get(tapa):
+            cerrar, confusa = ((tapa[-1], frozenset(hijas[tapa])),), None
         if confusa is not None:
             otros = [y for y in nombres if se_confunden(confusa, y)]
             a_mano.append(f"{v.nombre}: '{confusa}' se confunde por pantalla con {otros}")
             continue
         camino = [("Playlists", frozenset(hijas.get((), set())))]
         camino += [(v.ruta[k - 1], frozenset(hijas.get(v.ruta[:k], set()))) for k in range(1, len(v.ruta))]
-        borrables.append(Borrado(v, tuple(camino)))
+        borrables.append(Borrado(v, tuple(camino), cerrar))
     return borrables, a_mano
 
 
@@ -220,6 +253,7 @@ def borrar_en_pen(borrables: list[Borrado], letra: str, ensayo: bool = False) ->
         for b in borrables:
             try:
                 ui.mostrar([(n, set(h)) for n, h in b.camino])
+                ui.cerrar([(n, set(h)) for n, h in b.cerrar])
                 r = ui.borrar_fila(b.nodo.ruta[-1], b.nodo.es_carpeta, ensayo=ensayo)
             except Exception as e:  # noqa: BLE001 — se informa por fila; lo que quedo abierto se cierra
                 ui.limpiar_carteles()
@@ -256,12 +290,20 @@ def sesion(carpeta: Path, accion: Callable[[], object]) -> object:
                 cerrar_rekordbox()
 
 
+def con_la_ruta(pen: list[Nodo], nombre: str) -> list[Nodo]:
+    """Los nodos cuya ruta termina en `nombre`, que puede traer carpetas: "0 Fechas/X" elige la X
+    de "0 Fechas" y no la de "0 Fechas/NAVIDAD 2026/X"."""
+    cola = tuple(igual_nombre(p) for p in nombre.split("/"))
+    return [n for n in pen if n.clave[-len(cola):] == cola]
+
+
 def ensayar(carpeta: Path, nombre: str) -> None:
     from plomo import pen_ui as ui
     pen, _ = informe(carpeta)
-    nodo = [n for n in pen if igual_nombre(n.ruta[-1]) == igual_nombre(nombre)]
+    nodo = con_la_ruta(pen, nombre)
     if len(nodo) != 1:
-        raise SystemExit(f"'{nombre}' tiene que estar una vez en el pen, esta {len(nodo)}")
+        raise SystemExit(f"'{nombre}' tiene que estar una vez en el pen, esta {len(nodo)}: "
+                         f"agregale las carpetas de arriba con '/'")
     borrables, a_mano = planear_borrado(nodo, pen, maximo=1 + _adentro(nodo[0], pen))
     if a_mano:
         raise SystemExit(a_mano[0])
@@ -319,7 +361,7 @@ def main() -> None:
     ap.add_argument("--dry", action="store_true", help="historial y plan, sin tocar nada")
     ap.add_argument("--verificar", action="store_true", help="solo el pen contra la compu")
     ap.add_argument("--sin-borrar", action="store_true", help="no borrar lo que sobra en el pen")
-    ap.add_argument("--ensayo", metavar="NOMBRE", help="recorrer el borrado de esa lista y apretar Cancel")
+    ap.add_argument("--ensayo", metavar="NOMBRE", help="recorrer el borrado de esa lista y apretar Cancel; con nombre repetido, \"0 Fechas/X\"")
     a = ap.parse_args()
     from plomo import rekordbox_app as rb
     if not (a.carpeta / "export.pdb").exists():

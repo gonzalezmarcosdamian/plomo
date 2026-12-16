@@ -8,7 +8,8 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from plomo.pen_ui import (NoSeVe, Texto, abierta, agrupar_filas, buscar, cerrada,  # noqa: E402
-                          es_el_nombre, flecha_x, nombra, revisar_devices, se_confunden)
+                          es_el_nombre, fila_del_pen, flecha_x, nombra, revisar_devices,
+                          se_confunden)
 
 # El panel de Devices del 15/12, tal como lo leyo el OCR (x, y, texto)
 PANEL = [Texto(x, y, t) for x, y, t in [
@@ -101,6 +102,30 @@ class TestDevices:
         otro = [Texto(79, 900, "v h E:USB"), Texto(157, 929, "Device Library"), Texto(104, 958, "v OneLibrary")]
         with pytest.raises(NoSeVe):
             revisar_devices(PANEL + otro, "D")
+
+    def test_el_pen_desplegado_y_plegado(self):
+        # 16/12: Rekordbox mostro el pen plegado, solo "v Devices" y "D:USB"
+        plegado = [Texto(64, 133, "v Devices"), Texto(127, 162, "D:USB")]
+        assert fila_del_pen(plegado, "D") == 1
+        assert not abierta(plegado, 1, {"Device Library", "OneLibrary"})
+        assert fila_del_pen(PANEL, "D") == 1
+        assert abierta(PANEL, 1, {"Device Library", "OneLibrary"})
+        assert fila_del_pen(PANEL, "E") is None
+
+
+@pytest.mark.unit
+def test_poner_encuentra_la_fila_aunque_suba_al_desplegarse(monkeypatch):
+    # 16/12, OCR real: al desplegar "Playlists" el OCR lee la flecha y la fila pasa de y=251 a 248.
+    # Se buscaba desde 250 y el borrado paraba con "'Playlists' no quedo abierta".
+    import plomo.pen_ui as ui
+    antes = [Texto(157, 191, "Device Library"), Texto(181, 219, "All Tracks"), Texto(182, 251, "Playlists"),
+             Texto(182, 277, "Hot Cue Bank Lists"), Texto(157, 308, "OneLibrary")]
+    despues = [Texto(104, 191, "v Device Library"), Texto(181, 219, "All Tracks"), Texto(129, 248, "v Playlists"),
+               Texto(207, 277, "Sessions"), Texto(207, 307, "Pro DJ Library"), Texto(182, 392, "Hot Cue Bank Lists")]
+    monkeypatch.setattr(ui, "_alternar", lambda fila: despues)
+    monkeypatch.setattr(ui, "filas_panel", lambda: despues)
+    monkeypatch.setattr(ui.time, "sleep", lambda s: None)
+    assert ui._poner("Playlists", {"Sessions", "Pro DJ Library"}, True, antes, 250) == despues
 
 
 @pytest.mark.unit

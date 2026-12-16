@@ -47,6 +47,7 @@ TAMANO_SYNC_MANAGER = (1432, 832)
 ESPERA_SYNC_S = 1200
 ESPERA_VENTANA_S = 12
 MAX_BAJADAS = 25                # vueltas de rueda buscando una fila
+ESPERAS_DESPLIEGUE = 6          # lecturas de 1.5 s esperando que una carpeta muestre sus hijas
 LIBRERIAS = ("Device Library", "OneLibrary")
 
 
@@ -386,6 +387,11 @@ def arriba_de_todo() -> list[Texto]:
     return filas_panel()
 
 
+def fila_del_pen(filas: list[Texto], letra: str) -> int | None:
+    """La fila del pen de esa letra en Devices: "v h D:USB" desplegado, "D:USB" plegado."""
+    return next((i for i, f in enumerate(filas) if f"{letra.upper()}:" in f.texto.upper().replace(" ", "")), None)
+
+
 def revisar_devices(filas: list[Texto], letra: str | None = None) -> None:
     """Un solo pen a la vista, y el de esa letra: con dos, la primera Device Library puede ser la otra."""
     for n in LIBRERIAS:
@@ -403,7 +409,28 @@ def abrir_devices(letra: str | None = None) -> list[Texto]:
     click(r.left + ICONO_DEVICES[0], r.top + ICONO_DEVICES[1])
     time.sleep(2)
     filas = arriba_de_todo()
+    if letra:
+        filas = _desplegar_pen(filas, letra)
     revisar_devices(filas, letra)
+    return filas
+
+
+def _desplegar_pen(filas: list[Texto], letra: str) -> list[Texto]:
+    """El 2026-12-16 el pen aparecio plegado ("D:USB" sin nada abajo) y el borrado paraba aca.
+
+    Abierto se ve en positivo: la fila de abajo es la Device Library. No se usa `_poner` porque al
+    desplegarse la fila cambia de texto ("D:USB" pasa a "v h D:USB") y buscarla por nombre falla.
+    """
+    hijas = set(LIBRERIAS)
+    i = fila_del_pen(filas, letra)
+    if i is None:
+        raise NoSeVe(f"no veo el pen {letra}: en Devices: {[f.texto for f in filas[:8]]}")
+    if abierta(filas, i, hijas):
+        return filas
+    filas = _alternar(filas[i])
+    i = fila_del_pen(filas, letra)
+    if i is None or not abierta(filas, i, hijas):
+        raise NoSeVe(f"el pen {letra} no quedo desplegado: {[f.texto for f in filas[:8]]}")
     return filas
 
 
@@ -440,10 +467,18 @@ def _poner(nombre: str, hijas: set[str], abrir: bool, filas: list[Texto], desde_
     if abrir and not cerrada(filas, i, hijas, hermana):
         raise NoSeVe(f"no se si '{nombre}' esta abierta: abajo dice '{filas[i + 1].texto}'")
     filas = _alternar(filas[i])
-    i = buscar(filas, nombre, desde_y)
-    if i is None or not listo(filas, i):
-        raise NoSeVe(f"'{nombre}' no quedo {'abierta' if abrir else 'cerrada'}")
-    return filas
+    # Al desplegarse aparece la flecha, el OCR la lee ("Playlists" -> "v Playlists") y la fila sube
+    # unos pixeles (251 -> 248, 2026-12-16): buscando desde la altura exacta de antes no se la
+    # encontraba nunca, y el borrado por pantalla paraba en la primera carpeta. Se busca con la
+    # tolerancia de fila. Y si las hijas tardan en aparecer, se espera.
+    for _ in range(ESPERAS_DESPLIEGUE):
+        i = buscar(filas, nombre, desde_y - TOLERANCIA_FILA)
+        if i is not None and listo(filas, i):
+            return filas
+        time.sleep(1.5)
+        filas = filas_panel()
+    raise NoSeVe(f"'{nombre}' no quedo {'abierta' if abrir else 'cerrada'}: "
+                 f"{[f.texto for f in filas[max(0, (i or 0) - 1):(i or 0) + 3]]}")
 
 
 def preparar_libreria(libreria: str, hijas_libreria: set[str]) -> list[Texto]:
@@ -477,6 +512,15 @@ def mostrar(camino: list[tuple[str, set[str]]]) -> None:
     for nombre, hijas in camino:
         filas, i = _hasta_ver(nombre)
         _poner(nombre, hijas, True, filas, filas[i].y - 1)
+
+
+def cerrar(carpetas: list[tuple[str, set[str]]]) -> None:
+    """Cierra esas carpetas, ya a la vista despues de `mostrar`, y verifica en pantalla que quedaron
+    cerradas (`cerrada`, con todas sus hijas). Asi una lista con el mismo nombre adentro no se ve y
+    borrar_fila no la puede tomar por la de afuera. Si no se puede verificar, NoSeVe: no se borra."""
+    for nombre, hijas in carpetas:
+        filas, i = _hasta_ver(nombre)
+        _poner(nombre, hijas, False, filas, filas[i].y - 1)
 
 
 def _leer_cartel(titulo: str = "Delete") -> tuple[object, list[Texto]]:

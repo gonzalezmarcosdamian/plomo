@@ -60,3 +60,23 @@ class TestListaFija:
         # son dos carpetas distintas: la regla nombra la que se queda.
         h = _ids(["Por Posición de Set", "Por Posicion de Set"])
         assert _nombres(h, ordenar(h, ["Por Posicion de Set"]))[0] == "Por Posicion de Set"
+
+
+@pytest.mark.unit
+class TestFechas:
+    def test_la_fecha_que_viene_arriba_y_lo_viejo_del_mas_nuevo_al_mas_viejo(self):
+        # En el CDJ, 0 Fechas mostraba diez sets de septiembre antes que Navidad (2026-12-16)
+        from ordenar_playlists import ORDEN
+        h = _ids(["139. Cumple · 1 a 3", "158. B2B", "NAVIDAD 2026", "141. Cumple · 3 a 5", "154. Apertura"])
+        assert _nombres(h, ordenar(h, ORDEN["0 Fechas"])) == \
+            ["NAVIDAD 2026", "158. B2B", "154. Apertura", "141. Cumple · 3 a 5", "139. Cumple · 1 a 3"]
+
+    def test_navidad_en_el_orden_en_que_se_usa(self):
+        from ordenar_playlists import ORDEN
+        h = _ids(["167. NAVIDAD 2026 · C — 1h", "165 · Pool · NAVIDAD 2026", "NAVIDAD 2026 · Árbol",
+                  "169. NAVIDAD 2026 · oscuro — 1h50", "168 · Pool · NAVIDAD 2026", "165. NAVIDAD 2026 · A — 1h50",
+                  "168. NAVIDAD 2026 — 2h", "166. NAVIDAD 2026 · B — 1h30"])
+        assert _nombres(h, ordenar(h, ORDEN["NAVIDAD 2026"])) == [
+            "168. NAVIDAD 2026 — 2h", "NAVIDAD 2026 · Árbol", "168 · Pool · NAVIDAD 2026",
+            "169. NAVIDAD 2026 · oscuro — 1h50", "165. NAVIDAD 2026 · A — 1h50", "165 · Pool · NAVIDAD 2026",
+            "166. NAVIDAD 2026 · B — 1h30", "167. NAVIDAD 2026 · C — 1h"]

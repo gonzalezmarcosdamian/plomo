@@ -40,6 +40,13 @@ ORDEN: dict[str, object] = {
     "Sets Armados": "sets",
     "Trabajados y escuchados": "sets",   # 2026-11-28: los sets que el DJ escucho y se iteraron
     "Por Key Camelot": "camelot",
+    # 2026-12-16, "mejora el ordenamiento ... para mejorar la tocabilidad en la consola": en el CDJ,
+    # 0 Fechas mostraba diez sets de septiembre y octubre antes que el primero de Navidad. La fecha que
+    # viene va en su carpeta, arriba; lo demas, del mas nuevo al mas viejo.
+    "0 Fechas": ["NAVIDAD 2026"],
+    # en el orden en que se usa esa noche: el set, el arbol para cambiar de rama, la reserva del set,
+    # la variante oscura, y despues el 165 con su reserva y los cortos
+    "NAVIDAD 2026": ["168.", "NAVIDAD 2026 · Árbol", "168 · Pool", "169.", "165.", "165 · Pool", "166.", "167."],
 }
 MOVER = {"Sessions": ("Sets Armados", "root")}       # carpeta: (de donde, a donde)
 BORRAR_SI_VACIA = ["Por Posición de Set"]             # duplicado vacio, con tilde, de "Por Posicion de Set"
@@ -77,11 +84,14 @@ def ordenar(hijos: list[tuple[str, str]], regla: object) -> list[str]:
             return (3, 0) if n.startswith("[POOL]") else (2, 0)
         return [i for i, _ in sorted(hijos, key=clave)]
     if isinstance(regla, list):
+        # lo que la regla no nombra va atras: los sets numerados del mas nuevo al mas viejo, el resto
+        # en el orden en que estaba
         def pos(h):
             for k, prefijo in enumerate(regla):
                 if h[1] == prefijo or h[1].startswith(prefijo + " ") or h[1].startswith(prefijo + "·"):
-                    return k
-            return len(regla)
+                    return (k, 0)
+            num = numero_set(h[1])
+            return (len(regla), -num if num is not None else 0)
         return [i for i, _ in sorted(hijos, key=pos)]
     return [i for i, _ in hijos]
 

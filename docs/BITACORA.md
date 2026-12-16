@@ -9,6 +9,53 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-12-16 — 168 v17 y 169 v13, carpeta NAVIDAD 2026 para la consola, y el borrado por pantalla anda
+
+**El DJ:** "cambia solo neo tacci por uno mas arriba lo demas esta bien, deja solo gray area y cambia metro / ademas mejora el
+ordenamiento en las colecciones para mejorar la tocabilidad en la consola, te dejo el pen conectado, deja todo sync" y
+despues "cambia tambien slowly es muy afro".
+
+**168 v17** (22 temas, 2h01 con su tecnica; el nombre decia 1h57 desde la v13):
+- #8 Worlds Apart (Guy J), por Noo Tacchi: E5.9 contra 4.9, misma key (8A), entra a 0.86 de como termina Empathy y sigue a
+  0.87 hacia Shimo Kitazawa; breakdown por bombo 16. Ninguno de los 28 bailables con E 6.3 o mas tenia breakdowns de 16 o
+  menos. Estuvo en 10 listas suyas (Session 04 incluida), nunca en el CDJ.
+- #12 Infusion (Michael A), por Slowly: 0.94 desde Zanzibar, 1.32 hacia Mesopotamia (Slowly 1.50 y 1.05), breakdown 16.
+  Esta en la lista del 162 y es favorito suyo en Spotify. Su grilla va ~10 ms antes que la de los demas: los pases que salen
+  de Infusion marcan el bombo 9 ms abierto en el render (tope 5). Un toque de jog. Ver APRENDIZAJES (decodificador).
+- #15 Wanderlust (Nick Warren & Martin Fredes), por Metro: el mas parecido a Metro por stems (0.77 y 1.04 contra 0.75 y
+  1.02), breakdown 9. Estuvo en el 84 y el 158. El juez de los pros da FUERA por un pase (saltos de 3+ 0.14, piso 0.15):
+  Metro en 12A daba ese salto. Plasma (12A) deja el juez OK pero suena lejos (1.05/1.21): quedo en `168 · Opciones`.
+- Grey Area queda. Noo Tacchi y Metro al pool (53-54). Slowly no: "muy afro" no entra a un pool peak time progressive.
+- Renders: los 6 pases nuevos del 168, 2 del 169 y 4 de los puentes del arbol, todos ok salvo los que salen de Infusion (9
+  ms, a Mesopotamia y a Olimpo). Cruces del pool (X1-X6): 8 de 10 ok; Wanderlust > Crosses cae 12 dB (usar Daydreamer) e Infusion > Forbidden City 9 ms.
+
+**169 v13:** Worlds Apart de #8 (Empathy > WA > Future Heights, render ok), renombrado "169. NAVIDAD 2026 · tramo oscuro —
+1h50". Juez OK.
+
+**Spotify:** 168 y 169 leidos antes de escribir (iguales a las recetas), sincronizados 22/22 y 20/20, pool con 54, Opciones
+con Plasma. **Importados** los cinco muzpa del pool y del set con `importar.py` (cues y energia); los IDs pasaron a los de
+Rekordbox en las recetas y en `energia_percibida.json`.
+
+**Rekordbox** (backup `antes_168v17_navidad`, integridad ok, 0 loops): 168 y 169 reescritos y renombrados; pool de 4 a 54;
+arbol con las ramas 2B/3B/4B y 4 puentes nuevos; cues de los 76 temas del 168 y su pool y de los 20 del 169.
+**Orden para la consola:** carpeta nueva `0 Fechas / NAVIDAD 2026` arriba de todo, con lo de esa noche en el orden en que se
+busca: 168, arbol, pool del 168, 169, 165, pool del 165, 166, 167. El resto de las fechas, lo mas nuevo arriba.
+`mover_a_carpeta.py` gano `--dentro` y `--tambien`; `ordenar_playlists.py` sabe de NAVIDAD 2026.
+
+**Pen.** Antes de abrir Rekordbox se guardo el historial del CDJ (`data/tandas_pen/pen_2026-12-16.json`: del 168 v16 salteo
+Pulente y paso de Mesopotamia a Metro; preguntar, no es veto). Al abrir Rekordbox con el pen puesto sincronizo solo: llevo
+las listas movidas a NAVIDAD 2026 bien, borro el historial del pen (ya guardado) y dejo la carpeta vieja del arbol (v13,
+16 adentro) en `0 Fechas`, con el mismo nombre que la nueva. Para borrarla, `sync_pen.py` tuvo tres arreglos (ver
+APRENDIZAJES, "Un camino que nunca corrio"): desplegar el pen si aparece plegado, buscar la fila con tolerancia despues de
+desplegarla (el OCR lee la flecha y la fila sube 3 px) y, si el nombre solo se repite adentro de una carpeta hermana, cerrar
+esa carpeta y verificarlo en pantalla antes de buscar la fila (`--ensayo` acepta la ruta: "0 Fechas/X"). Ensayo limpio en
+las dos bibliotecas; despues `sync_pen.py` entero (copia del pen, SYNC, borrado): la carpeta vieja borrada en
+Device Library y OneLibrary, el pen igual a la compu tema por tema (304 listas, nada de sobra), arbol nuevo con sus 8 ramas
+y 7 puentes, cache vaciada.
+
+**Revisor:** BLOQUEADO con cinco puntos (IDs muzpa, avisos de uso incompletos, flams de Infusion sin decir, cruces del pool
+sin render, docs viejos); los cinco se corrigieron. Tests: 449 pasan, ruff limpio.
+
 ## 2026-12-15 (noche, 3) — Cues del 168 v16 y del pool nuevo, y dos arreglos al detector
 
 **El DJ:** "hace mejoras en los cue y luego apaga la pc. previo versionado".

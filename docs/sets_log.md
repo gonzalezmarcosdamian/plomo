@@ -3826,8 +3826,8 @@ Linea Zero y Kashmir. OK de la referencia (pros y sus tandas) y sin rachas de ba
 | 11 | M.O.S. | Skywalkers (Extended Mix) | 126 | 5.6 |
 
 
-## Set 168. 168. After Bibi · Lo curado del 166 y 167 — 1h57 — Navidad
-**Armado:** 2026-12-14  
+## Set 168. 168. NAVIDAD 2026 — 2h01
+**Armado:** 2026-12-16  
 **Duracion:** 2.0h  
 **Tracks:** 22  
 **BPM range:** 100-140  
@@ -3841,14 +3841,14 @@ Linea Zero y Kashmir. OK de la referencia (pros y sus tandas) y sin rachas de ba
 | 5 | Moshic | Love Made Me Do It (Guy J Remix) | 124 | 5.7 |
 | 6 | Kamilo Sanclemente, Mauro Aguirre | Looking For You (Extended Mix) | 123 | 6.9 |
 | 7 | Emi Galvan | Empathy (Extended Mix) | 123 | 6.0 |
-| 8 | Olivier Weiter, Forniva, Veljko Jovic | In The Ocean (Estiva Remix) (Extended) | 123 | 6.4 |
-| 9 | Tali Muss | Impossible (Extended Mix) | 123 | 3.6 |
-| 10 | D-Nox, Elan Myles | Love It (Original Mix) | 124 | 6.8 |
-| 11 | JFR | Lasa (Original Mix)  | 123 | 6.9 |
-| 12 | Estiva | TCL (Extended Mix) | 124 | 5.6 |
+| 8 | Guy J | Worlds Apart (Original Mix) | 122 | 5.9 |
+| 9 | Mariano Mellino | Shimo Kitazawa (Original Mix) | 123 | 5.8 |
+| 10 | Jamie Stevens | Zero Dark (Original Mix) | 122 | 5.3 |
+| 11 | Jeremy Olander, Kamaliza | Zanzibar (Sthlm Edit) | 122 | 4.4 |
+| 12 | Michael A | Infusion (Original Mix) | 122 | 4.8 |
 | 13 | Rauschhaus, Peer Kusiv | Mesopotamia (Extended Mix) | 123 | 5.3 |
 | 14 | This Guy Ben | Pulente (Extended Mix) | 124 | 6.4 |
-| 15 | Josh Wink, Simon Vuarambon | Metro (Simon Vuarambon Rework) | 124 | 5.4 |
+| 15 | Nick Warren, Martin Fredes | Wanderlust (Original Mix) | 123 | 6.5 |
 | 16 | Simon Vuarambon | Grey Area (Original Mix) | 123 | 5.7 |
 | 17 | Kamilo Sanclemente | Tangiers (Original Mix) | 123 | 6.9 |
 | 18 | Durante, Mayro | Mantra (Extended Mix) | 124 | 6.0 |
@@ -3858,8 +3858,8 @@ Linea Zero y Kashmir. OK de la referencia (pros y sus tandas) y sin rachas de ba
 | 22 | D-Nox | Your Love (Extended Mix) | 124 | 5.6 |
 
 
-## Set 169. 169. 168 x 150 · con el tramo oscuro — 1h50 — 2026-12-12
-**Armado:** 2026-12-14  
+## Set 169. 169. NAVIDAD 2026 · tramo oscuro — 1h50
+**Armado:** 2026-12-16  
 **Duracion:** 1.8h  
 **Tracks:** 20  
 **BPM range:** 120-126  
@@ -3873,8 +3873,8 @@ Linea Zero y Kashmir. OK de la referencia (pros y sus tandas) y sin rachas de ba
 | 5 | Moshic | Love Made Me Do It (Guy J Remix) | 124 | 5.7 |
 | 6 | Kamilo Sanclemente, Mauro Aguirre | Looking For You (Extended Mix) | 123 | 6.9 |
 | 7 | Emi Galvan | Empathy (Extended Mix) | 123 | 6.0 |
-| 8 | Olivier Weiter, Forniva, Veljko Jovic | In The Ocean (Estiva Remix) (Extended) | 123 | 6.4 |
-| 9 | JFR | Lasa (Original Mix)  | 123 | 6.9 |
+| 8 | Guy J | Worlds Apart (Original Mix) | 122 | 5.9 |
+| 9 | Drunken Kong, D-SHIFT | Future Heights (Mariano Mellino Remix) | 123 | 5.2 |
 | 10 | Paul Thomas, Maze 28 | Abundance (Original Mix) | 123 | 7.1 |
 | 11 | Agustin Pietrocola | Sizer (Original Mix) | 123 | 5.2 |
 | 12 | Rabiee Ahmad, Hassan Tariq Khan | In Another Time (Original Mix) | 122 | 7.5 |
