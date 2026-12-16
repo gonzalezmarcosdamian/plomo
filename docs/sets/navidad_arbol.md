@@ -1,13 +1,13 @@
 # NAVIDAD 2026 · Árbol
 
-> **Al 16/12 (noche):** esta hoja es la del 168 v20 (2h01) y el 169 v16 (1h49), con Deep Jungle en el #8. Eso está en Spotify.
+> **Al 16/12 (noche):** esta hoja es la del 168 v21 (2h01) y el 169 v17 (1h49), con Earthrise en el #8. Eso está en Spotify.
 > Rekordbox tiene la v18 (con Sun Will Rise) y el pen todavía la v17: el sync de esta noche no llevó nada al pen.
 > En Rekordbox y en el pen todo lo de Navidad vive junto, arriba de todo en `0 Fechas`:
 > `0 Fechas / NAVIDAD 2026`, con el 168, este árbol, el pool del 168, el 169, el 165 con su pool, el 166 y el 167, en ese orden.
 
 La receta está en `data/arboles/navidad.json` y se rearma con `python scripts/build_arbol.py navidad --escribir`.
 
-Es el 165 y el 168 v20 cruzados. Arrancan igual, terminan igual y en el medio
+Es el 165 y el 168 v21 cruzados. Arrancan igual, terminan igual y en el medio
 se puede pasar de uno al otro en los nudos.
 
 ```
@@ -17,7 +17,7 @@ se puede pasar de uno al otro en los nudos.
        2A · 165 · MAGMA 38'                         2B · 168 · FOGBOWS
        Magma · Roots · Sizer · State of             Fogbows · Love Made Me Do It ·
        Progression · A Better Place ·               Looking For You · Empathy ·
-       Motor City · Control                         Deep Jungle
+       Motor City · Control                         Earthrise
               │                                            │
  ~50'  NUDO 1   Control ────────────────────→ Inferno
                 A Better Place ─────────────→ Shimo Kitazawa  (salida temprana)
@@ -42,9 +42,21 @@ se puede pasar de uno al otro en los nudos.
                      desde 4A: Mui → Your Love
 ```
 
-Las ramas A son tu 165 tal como lo depuraste. Las B son el 168 v20. Cada lista lleva el tema por el que se entra y sus minutos.
+Las ramas A son tu 165 tal como lo depuraste. Las B son el 168 v21. Cada lista lleva el tema por el que se entra y sus minutos.
 
 ## Lo último (16/12, noche)
+
+Pediste: "Cámbiala de nuevo" (Deep Jungle).
+
+- **#8 Earthrise** (Niceshot) en lugar de Deep Jungle. Sigue medido contra In The Ocean, con energía alta (7.4). Está en
+  la misma tonalidad que Empathy (9A), entra cerca de cómo termina (0.96) y termina cerca de Shimo Kitazawa (0.94).
+  Estuvo en tu 152 (Housero Nuevo · arriba) y nunca lo tocaste. Ojo: tiene un corte sin bombo de 24 compases; todos los
+  que tienen esta energía tienen cortes de 21 a 24.
+- El juez de los pros da bien en el 168 y el 169. Duran lo mismo que con Deep Jungle: 2h01 y 1h49.
+- `168 · Opciones` para el #8: Dive, Opulence (Cendryma; estuvo en el 30 y el 82) y The Soul Flows (UCCELLI, Michael A
+  Remix).
+
+## La v20 (16/12, noche)
 
 Pediste: "Muy abajo quimera".
 
@@ -127,7 +139,7 @@ progressive y melodic house, más bailable (más sub y menos medios que el tema 
 | 5 | Love Made Me Do It | Guy J - Karma | Zankee Gulati - Goofball |
 | 6 | Looking For You | Dave Seaman & AIKON - Promise You | Paul Ikky - Zero Point |
 | 7 | Empathy | Gai Barone - Macula (Hernan Cattaneo & Simply City Remix) | |
-| 8 | Deep Jungle | Nico Sparvieri - Get Lost | Eloy - Like Waves To The Sea (Henry Saiz Remix) |
+| 8 | Earthrise | Nico Sparvieri - Get Lost | Eloy - Like Waves To The Sea (Henry Saiz Remix) |
 | 9 | Shimo Kitazawa | Tantum - Unblur | Tali Muss & Mayro - Dimension Of Space |
 | 10 | Zero Dark | Jonathan Kaspar - Take Control | DJ Ruby - Goldrake |
 | 11 | Zanzibar | BOg - Underwater (Hernan Cattaneo & Marcelo Vasami Remix) | Quivver - Another Storm (Mike Rish Remix) |
@@ -146,7 +158,7 @@ progressive y melodic house, más bailable (más sub y menos medios que el tema 
 - El pool se armó contra el 168 v16. Con los cambios de la v18 se renderizaron los cruces con Sun Will Rise, Inferno y Evo
   (Macula y Dimension Of Space; Underwater, New Life, Another Storm y Forbidden City; Relocate, Crosses y Daydreamer): todos
   bien. Alrededor de Inferno la rueda salta 3 o 4 lugares hacia New Life y Forbidden City; el render no escucha armonía.
-- Con Deep Jungle (v20) se volvieron a renderizar Macula > Deep Jungle > Unblur y Deep Jungle > Dimension Of Space: bien.
+- Con Earthrise (v21) se volvieron a renderizar Macula > Earthrise > Unblur y Earthrise > Dimension Of Space: bien.
 - Ratibor Numida marcó un golpe de 50 ms entrando a Walk In Clouds: revisá su grilla antes de tocarlo.
 
 ## Qué cambia en cada nudo

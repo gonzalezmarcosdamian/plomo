@@ -9,6 +9,19 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-12-16 (noche, 4) — 168 v21 y 169 v17: Earthrise por Deep Jungle, solo Spotify
+
+**El DJ:** "Cámbiala de nuevo" (Deep Jungle, sin motivo: cambio, no veto; no va al pool).
+
+**#8 Earthrise** (Niceshot; Beat Boutique; 9A, E7.4): el siguiente de la misma busqueda (contra In The Ocean solo, E 6.2
+o mas). Entra a 0.96 de como termina Empathy, su final queda a 0.94 de Shimo Kitazawa y a 1.01 de Future Heights. Un corte
+por bombo de 24 compases: todos los candidatos con esta energia tienen de 21 a 24. Estuvo en el 152; nunca en el CDJ.
+Misma key que Empathy: juez OK en los dos. Renders (`postproduction/mixes/v21*`) ok, golpe 0 ms, volumen hasta 0.5 dB.
+Aporta 5:43 como Deep Jungle: 2h01 y 1h49, sin renombrar.
+
+**Spotify:** 168 22/22 y 169 20/20 leidos de vuelta. `168 · Opciones` con 8: Dive, Opulence y The Soul Flows por el #8.
+Rekordbox sigue en la v18 y el pen en la v17.
+
 ## 2026-12-16 (noche, 3) — 168 v20 y 169 v16: Deep Jungle por Quimera, solo Spotify
 
 **El DJ:** "Muy abajo quimera". No es veto del tema en otros sets y no va al pool (`energia_percibida.json`).
