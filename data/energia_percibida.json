@@ -1328,7 +1328,10 @@
   "E_calc": 4.8,
   "nota": "me gusta en Spotify, en el autoplay despues de terminar el 162",
   "fuente": "textual: 'saque algunos y marque como mg algunos que se pusieron lueego de terminar el set' (2026-11-12); entro a la biblioteca el 2026-11-19",
-  "favorito": true
+  "favorito": true,
+  "nota_168": "'cambialos de nuevo los dos ingresados no me cierrran al oido' y, preguntado cuales, 'Los tres'",
+  "fuente_168": "escucha del 168 v17, 2026-12-16",
+  "_no_es_veto_168": "No le cerro al oido en este lugar del 168 (Navidad). No dijo que el tema este mal: no se veta en otros sets, pero no vuelve al 168 sin preguntar."
  },
  "110671815": {
   "artist": "Modd",
@@ -2077,5 +2080,19 @@
   "fuente_168": "escucha del 168 v16, 2026-12-16",
   "_no_es_veto_168": "Pidio uno MAS ARRIBA en su lugar, no dijo que el tema este mal. Va al pool del 168. Puede volver sin preguntar en un lugar que pida menos energia.",
   "_antes": "muzpa:9147256"
+ },
+ "194919017": {
+  "artist": "Guy J",
+  "title": "Worlds Apart (Original Mix)",
+  "nota_168": "'cambialos de nuevo los dos ingresados no me cierrran al oido' y, preguntado cuales, 'Los tres'",
+  "fuente_168": "escucha del 168 v17, 2026-12-16",
+  "_no_es_veto_168": "No le cerro al oido en este lugar del 168 (Navidad). No dijo que el tema este mal: no se veta en otros sets, pero no vuelve al 168 sin preguntar."
+ },
+ "38809884": {
+  "artist": "Nick Warren, Martin Fredes",
+  "title": "Wanderlust (Original Mix)",
+  "nota_168": "'cambialos de nuevo los dos ingresados no me cierrran al oido' y, preguntado cuales, 'Los tres'",
+  "fuente_168": "escucha del 168 v17, 2026-12-16",
+  "_no_es_veto_168": "No le cerro al oido en este lugar del 168 (Navidad). No dijo que el tema este mal: no se veta en otros sets, pero no vuelve al 168 sin preguntar."
  }
 }

@@ -9,6 +9,33 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-12-16 (tarde) — 168 v18 y 169 v14: los tres de la v17 afuera, solo Spotify
+
+**El DJ:** "cambialos de nuevo los dos ingresados no me cierrran al oido"; preguntado cuales (entraron tres), "Los tres".
+Salen Worlds Apart (#8), Infusion (#12) y Wanderlust (#15). No es veto en otros sets; no van al pool del 168
+(`energia_percibida.json`, `nota_168`).
+
+**Como se eligio esta vez.** Primero sus palabras (`energia_percibida.json`), despues la medida contra los APROBADOS del
+tramo (Shimo Kitazawa, Zero Dark, Zanzibar) y no solo contra el vecino. De lo que elogio y entra por key, casi todo tiene
+breakdowns por bombo de 28 a 56 compases (Fragma 50, Citadel 56, Wakefeld 48, Muse 50, Dock 40): solo Evo entra con 16.
+
+- #8 **Undertow** (djimboh, 9A, E6.3; Worlds Apart 5.9, Noo Tacchi 4.9; bd 16): entra a 1.15 del final de Empathy, sigue a
+  0.64 hacia Shimo Kitazawa, 0.91 de los aprobados. Estuvo en el 07 y el 122; lo toco una vez hace 125 dias.
+- #12 **Inferno** (NUFECTS, 9B, E5.9, bd 16): 0.79 desde Zanzibar y 1.06 hacia Mesopotamia (Infusion 0.94 y 1.32), 0.85 de
+  los aprobados. Estuvo en el 61, 104 y 109; nunca en el CDJ.
+- #15 **Evo** (Guy J, 3A, E5.5, bd 16): "evo temazo" (escucha del 160). 4A > 3A > 3B. Estuvo en el 160; nunca en el CDJ.
+
+**Juez de los pros:** OK en el 168 y el 169 (saltos de 3 o mas 0.19; la v17 daba FUERA con 0.14). **Render** de los 6 pases
+del 168 y el del 169 (`postproduction/mixes/v18a-d_mix.json`): todos ok, golpe 0-2 ms, volumen 0.8 dB como mucho.
+**Duracion:** 168 ~2h00 y 169 ~1h49 (46 y 78 s menos); los nombres siguen en 2h01 y 1h50 para no crear listas nuevas en el
+pen por un minuto.
+
+**169 v14:** Empathy > Undertow > Future Heights.
+
+**Spotify:** 168 22/22 y 169 20/20, leidos de vuelta iguales a las recetas. `168 · Opciones` con 8: 1-3 por el #8 (Heart
+Lifter, Ahista, Dive), 4-6 por el #12 (Red Lights From Afar de Maze 28, Round Trip, Gathering), 7-8 por el #15 (The Landing,
+Everglades). Rekordbox, el pen y el arbol siguen en la v17; lo que hay que rehacer del arbol esta en su `pendiente`.
+
 ## 2026-12-16 — 168 v17 y 169 v13, carpeta NAVIDAD 2026 para la consola, y el borrado por pantalla anda
 
 **El DJ:** "cambia solo neo tacci por uno mas arriba lo demas esta bien, deja solo gray area y cambia metro / ademas mejora el
