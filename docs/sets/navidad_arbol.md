@@ -1,13 +1,13 @@
 # NAVIDAD 2026 · Árbol
 
-> **Al 16/12 (noche):** esta hoja es la del 168 v19 (2h02) y el 169 v15 (1h50), con Quimera en el #8. Eso está en Spotify.
+> **Al 16/12 (noche):** esta hoja es la del 168 v20 (2h01) y el 169 v16 (1h49), con Deep Jungle en el #8. Eso está en Spotify.
 > Rekordbox tiene la v18 (con Sun Will Rise) y el pen todavía la v17: el sync de esta noche no llevó nada al pen.
 > En Rekordbox y en el pen todo lo de Navidad vive junto, arriba de todo en `0 Fechas`:
 > `0 Fechas / NAVIDAD 2026`, con el 168, este árbol, el pool del 168, el 169, el 165 con su pool, el 166 y el 167, en ese orden.
 
 La receta está en `data/arboles/navidad.json` y se rearma con `python scripts/build_arbol.py navidad --escribir`.
 
-Es el 165 y el 168 v19 cruzados. Arrancan igual, terminan igual y en el medio
+Es el 165 y el 168 v20 cruzados. Arrancan igual, terminan igual y en el medio
 se puede pasar de uno al otro en los nudos.
 
 ```
@@ -17,7 +17,7 @@ se puede pasar de uno al otro en los nudos.
        2A · 165 · MAGMA 38'                         2B · 168 · FOGBOWS
        Magma · Roots · Sizer · State of             Fogbows · Love Made Me Do It ·
        Progression · A Better Place ·               Looking For You · Empathy ·
-       Motor City · Control                         Quimera
+       Motor City · Control                         Deep Jungle
               │                                            │
  ~50'  NUDO 1   Control ────────────────────→ Inferno
                 A Better Place ─────────────→ Shimo Kitazawa  (salida temprana)
@@ -42,9 +42,24 @@ se puede pasar de uno al otro en los nudos.
                      desde 4A: Mui → Your Love
 ```
 
-Las ramas A son tu 165 tal como lo depuraste. Las B son el 168 v19. Cada lista lleva el tema por el que se entra y sus minutos.
+Las ramas A son tu 165 tal como lo depuraste. Las B son el 168 v20. Cada lista lleva el tema por el que se entra y sus minutos.
 
 ## Lo último (16/12, noche)
+
+Pediste: "Muy abajo quimera".
+
+- **#8 Deep Jungle** (Iovino, remix de Tom Pavicich) en lugar de Quimera. Lo busqué contra In The Ocean, el #8 que tocaste
+  el 15/12 y "estuvo muy bien". Quimera se le parecía en la melodía pero con menos empuje y más oscuro; Deep Jungle es el
+  más parecido a In The Ocean, con el mismo empuje de hats y más energía (7.0). Entra cerca de cómo termina Empathy (0.72)
+  y termina muy cerca de Shimo Kitazawa (0.62). Estuvo en tu 131 (Prime Time) y nunca lo tocaste. Ojo: su corte sin
+  bombo más largo es de 21 compases.
+- El juez de los pros marca el 168 por un solo pase: Empathy (9A) a Deep Jungle (8B) cuenta dos pasos de rueda. En notas
+  es un solo cambio, como 9A a 8A. El 169 da bien.
+- El 168 dura 2h01 y el 169 1h49.
+- `168 · Opciones` para el #8, todas más arriba que Quimera: Dive, Earthrise (Niceshot; estuvo en tu 152), Opulence
+  (Cendryma; estuvo en el 30 y el 82) y The Soul Flows (UCCELLI, Michael A Remix). Las del #12 y el #15 siguen igual.
+
+## La v19 (16/12, noche)
 
 Pediste: "Cambia sun will rise. Está bien pero es afro el Groove".
 
@@ -112,7 +127,7 @@ progressive y melodic house, más bailable (más sub y menos medios que el tema 
 | 5 | Love Made Me Do It | Guy J - Karma | Zankee Gulati - Goofball |
 | 6 | Looking For You | Dave Seaman & AIKON - Promise You | Paul Ikky - Zero Point |
 | 7 | Empathy | Gai Barone - Macula (Hernan Cattaneo & Simply City Remix) | |
-| 8 | Quimera | Nico Sparvieri - Get Lost | Eloy - Like Waves To The Sea (Henry Saiz Remix) |
+| 8 | Deep Jungle | Nico Sparvieri - Get Lost | Eloy - Like Waves To The Sea (Henry Saiz Remix) |
 | 9 | Shimo Kitazawa | Tantum - Unblur | Tali Muss & Mayro - Dimension Of Space |
 | 10 | Zero Dark | Jonathan Kaspar - Take Control | DJ Ruby - Goldrake |
 | 11 | Zanzibar | BOg - Underwater (Hernan Cattaneo & Marcelo Vasami Remix) | Quivver - Another Storm (Mike Rish Remix) |
@@ -131,7 +146,7 @@ progressive y melodic house, más bailable (más sub y menos medios que el tema 
 - El pool se armó contra el 168 v16. Con los cambios de la v18 se renderizaron los cruces con Sun Will Rise, Inferno y Evo
   (Macula y Dimension Of Space; Underwater, New Life, Another Storm y Forbidden City; Relocate, Crosses y Daydreamer): todos
   bien. Alrededor de Inferno la rueda salta 3 o 4 lugares hacia New Life y Forbidden City; el render no escucha armonía.
-- Con Quimera (v19) se volvieron a renderizar Macula > Quimera > Unblur y Quimera > Dimension Of Space: bien.
+- Con Deep Jungle (v20) se volvieron a renderizar Macula > Deep Jungle > Unblur y Deep Jungle > Dimension Of Space: bien.
 - Ratibor Numida marcó un golpe de 50 ms entrando a Walk In Clouds: revisá su grilla antes de tocarlo.
 
 ## Qué cambia en cada nudo
@@ -149,16 +164,16 @@ progressive y melodic house, más bailable (más sub y menos medios que el tema 
 | Camino | Temas | Duración |
 |---|---|---|
 | A · A · A (= el 165) | 20 | 1h48 |
-| B · B · B (= el 168) | 22 | 2h01 (la mezcla entera medida: 2h02) |
+| B · B · B (= el 168) | 22 | 2h00 (la mezcla entera medida: 2h01) |
 | A · A · B | 26 | 2h20 |
 | A · B · A (entra por Inferno) | 20 | 1h50 |
 | A · B · B (entra por Inferno) | 21 | 1h52 |
-| B · A · A (con Shimo Kitazawa antes de Olimpo) | 19 | 1h46 |
-| B · A · A tarde (de Shimo Kitazawa a Inferno y Olimpo) | 22 | 2h03 |
-| B · A · B | 25 | 2h17 |
-| B · B · A | 21 | 1h59 |
+| B · A · A (con Shimo Kitazawa antes de Olimpo) | 19 | 1h45 |
+| B · A · A tarde (de Shimo Kitazawa a Inferno y Olimpo) | 22 | 2h02 |
+| B · A · B | 25 | 2h16 |
+| B · B · A | 21 | 1h58 |
 | A · A, atajo Aria → Permission | 18 | 1h35 |
-| B · A, atajo Aria → Permission | 17 | 1h32 |
+| B · A, atajo Aria → Permission | 17 | 1h31 |
 | A Better Place → Shimo Kitazawa | 22 | 1h57 |
 
 ## Los puentes

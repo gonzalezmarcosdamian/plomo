@@ -9,6 +9,32 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-12-16 (noche, 3) — 168 v20 y 169 v16: Deep Jungle por Quimera, solo Spotify
+
+**El DJ:** "Muy abajo quimera". No es veto del tema en otros sets y no va al pool (`energia_percibida.json`).
+
+**La referencia.** El #8 que toco en el CDJ el 15/12 fue In The Ocean, que "estuvo muy bien" (salio solo por los
+breakdowns largos). Medido por stems, Quimera se le parece en la melodia (por eso entraba a 0.54), pero tiene menos empuje
+de hats a contratiempo (1.77 contra 2.09), menos ataque, es mas menor, E5.9 contra 6.4 y termina en un outro largo de
+bateria sola. Se busco en Progressive y Melodic House, E 6.2 o mas, corte por bombo de 24 o menos, medido contra In The
+Ocean solo (35 cortes por bombo y 13 stems nuevos).
+
+**#8 Deep Jungle** (Iovino, Tom Pavicich Remix; BC2; 8B, E7.0): el mas parecido a In The Ocean (0.51), hats 2.08, entra
+a 0.72 de como termina Empathy y su final queda a 0.62 de Shimo Kitazawa (Quimera 2.66) y a 0.98 de Future Heights. Corte
+por bombo mas largo: 21 compases. Estuvo en el 131; nunca en el CDJ. Renders (`postproduction/mixes/v20*`): Empathy > Deep
+Jungle > Shimo Kitazawa y > Future Heights, Macula > Deep Jungle > Unblur y Deep Jungle > Dimension Of Space, todos ok.
+
+**Juez de los pros:** el 169 OK; el 168 FUERA por un pase: saltos de dos pasos 0.24 (tope 0.21), porque 9A > 8B cuenta
+dos pasos de rueda aunque en notas es un solo cambio, como 9A > 8A. Se deja y se le avisa.
+
+**Duracion:** la mezcla entera mide 2:00:45 y 1:48:47; los nombres pasan a 2h01 y 1h49.
+
+**Spotify:** 168 22/22 y 169 20/20 leidos de vuelta iguales a las recetas. `168 · Opciones`: por el #8, Dive, Earthrise
+(Niceshot; estuvo en el 152), Opulence (Cendryma; 30 y 82) y The Soul Flows (UCCELLI, Michael A Remix). Salen Lovin' Sun,
+Stage Flight y Jupiter Code: tenian menos energia que Quimera.
+
+**Arbol:** 2B termina en Deep Jungle; los 12 caminos validan. Rekordbox sigue en la v18 y el pen en la v17.
+
 ## 2026-12-16 (noche, 2) — 168 v19 y 169 v15: Quimera por Sun Will Rise, solo Spotify
 
 **El DJ:** "Cambia sun will rise / Está bien pero es afro el Groove". No es veto del tema en otros sets y no va al pool
