@@ -196,3 +196,7 @@ data/en_curso.json
 data/en_curso.*.tmp
 # Pool de candidatos de Spotify del dia (spotify_borrador.py): cache, se rehace
 data/set_borradores/*_pool_*.json
+
+# Cache de la estructura por compas de cada tema para los renders (2026-12-17): su huella usa
+# la fecha de los archivos de esta PC, en otra no sirve. Se rehace sola.
+data/medidas/estructura_mezcla.json

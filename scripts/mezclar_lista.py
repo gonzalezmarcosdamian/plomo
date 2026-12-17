@@ -38,6 +38,9 @@ def main() -> None:
     if len(sys.argv) < 3:
         sys.exit(__doc__)
     lista, nombre = sys.argv[1], sys.argv[2]
+    if "--receta" in sys.argv[3:]:
+        # mezclar.py --receta lee la receta del set y se saltearia la lista de este JSON
+        sys.exit("--receta es de mezclar.py N; aca los temas son los de la lista")
     orden = json.loads(Path(lista).read_text(encoding="utf-8"))["orden"]
     M.leer_set = lambda _: (lambda con: [_tema(con, x) for x in orden])(M._abrir_db())
     sys.argv = ["mezclar.py", nombre] + sys.argv[3:]

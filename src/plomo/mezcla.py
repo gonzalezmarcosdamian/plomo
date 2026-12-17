@@ -14,9 +14,13 @@ Solo lectura: la DB se abre con `mode=ro` y los ANLZ se parsean, no se escriben.
 """
 from __future__ import annotations
 
+import hashlib
+import inspect
 import json
 import os
+import warnings
 from dataclasses import dataclass, field
+from functools import lru_cache
 from pathlib import Path
 from urllib.parse import quote
 
@@ -81,14 +85,31 @@ def leer_set(prefijo: str) -> list[Tema]:
     con = _abrir_db()
     fila = con.execute("select ID from djmdPlaylist where Name like ? and rb_local_deleted = 0",
                        (f"{prefijo}.%",)).fetchone()
-    if fila:
-        ids = [cid for (cid,) in con.execute("select ContentID from djmdSongPlaylist where PlaylistID = ? "
-                                              "and rb_local_deleted = 0 order by TrackNo", (fila[0],))]
-    else:
-        objetivo = TARGETS / f"set_{prefijo}.json"
-        if not objetivo.exists():
-            raise SystemExit(f"no hay playlist {prefijo}. ni {objetivo.name}")
-        ids = [t["content_id"] for t in json.loads(objetivo.read_text(encoding="utf-8"))["tracks"]]
+    if not fila:
+        if not (TARGETS / f"set_{prefijo}.json").exists():
+            raise SystemExit(f"no hay playlist {prefijo}. ni set_{prefijo}.json")
+        return leer_receta(prefijo)
+    ids = [cid for (cid,) in con.execute("select ContentID from djmdSongPlaylist where PlaylistID = ? "
+                                          "and rb_local_deleted = 0 order by TrackNo", (fila[0],))]
+    return [_tema(con, cid) for cid in ids]
+
+
+def leer_receta(prefijo: str) -> list[Tema]:
+    """Los temas de la receta (data/set_targets/set_NNN.json), en su orden, aunque la lista exista
+    en Rekordbox.
+
+    La receta es la que manda y Rekordbox se actualiza despues: mientras no se pasa, la lista de
+    Rekordbox es la version vieja. Con `leer_set`, `mezclar.py 168 --plan` daba la duracion de la
+    v23 con la receta ya en la v24."""
+    objetivo = TARGETS / f"set_{prefijo}.json"
+    if not objetivo.exists():
+        raise SystemExit(f"no hay receta {objetivo.name} en {objetivo.parent}")
+    ids = [str(t["content_id"]) for t in json.loads(objetivo.read_text(encoding="utf-8"))["tracks"]]
+    # lo bajado de Muzpa vive como muzpa:NNN hasta importarse: sin audio en la biblioteca ni grilla
+    provisorios = [cid for cid in ids if not cid.isdigit()]
+    if provisorios:
+        raise SystemExit(f"{objetivo.name} tiene ids provisorios {provisorios}: importarlos antes de mezclar")
+    con = _abrir_db()
     return [_tema(con, cid) for cid in ids]
 
 
@@ -178,9 +199,17 @@ def _breakdown(bombo: np.ndarray, desde: int, hasta: int,
     return mejor
 
 
-def medir(tema: Tema, audio: np.ndarray | None = None) -> Estructura:
-    """Bombo y bajo por compas sobre la grilla de Rekordbox."""
-    y = audio if audio is not None else librosa.load(str(tema.archivo), sr=SR_ANALISIS, mono=True)[0]
+def _cargar_analisis(archivo: Path) -> np.ndarray:
+    """El tema entero, mono a 22050: lo que mira la medida de estructura."""
+    return librosa.load(str(archivo), sr=SR_ANALISIS, mono=True)[0]
+
+
+def _por_compas(tema: Tema, y: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Bombo y bajo por compas sobre la grilla de Rekordbox: la parte cara de medir.
+
+    Es lo unico que se guarda en el cache (`medir_cacheado`): todo lo que sale de aca (entrada
+    del bajo, breakdown, drop) se vuelve a calcular cada vez, asi que cambiar un umbral o el
+    detector de breakdown no deja nada viejo guardado."""
     grave = sosfilt(butter(4, [35, 130], "bandpass", fs=SR_ANALISIS, output="sos"), y)
     env = np.abs(grave)
     beats = tema.beats[tema.beats < len(y) / SR_ANALISIS - 0.6]
@@ -200,6 +229,11 @@ def medir(tema: Tema, audio: np.ndarray | None = None) -> Estructura:
     inicios = np.where(numero == 1)[0]
     bombo = np.array([hay_golpe[i:i + 4].mean() for i in inicios])
     bajo = np.array([nivel_bajo[i:i + 4].mean() for i in inicios])
+    return bombo, bajo
+
+
+def _estructura(tema: Tema, bombo: np.ndarray, bajo: np.ndarray) -> Estructura:
+    """Entrada del bajo, breakdown, drop y fin del bombo, desde lo medido por compas."""
     lleno = (bombo >= 0.75) & (bajo >= UMBRAL_BAJO)
     llenos = np.where(lleno)[0]
     if len(llenos) == 0:
@@ -213,6 +247,87 @@ def medir(tema: Tema, audio: np.ndarray | None = None) -> Estructura:
         mejor = (_frase_cercana(mejor[0]), _frase_cercana(mejor[1]))
     fin = min(_a_frase(ultimo + 1, hacia_abajo=False), len(bombo))
     return Estructura(bombo, bajo, bass_in, fin, mejor, mejor[1] if mejor else None, crudo)
+
+
+def medir(tema: Tema, audio: np.ndarray | None = None) -> Estructura:
+    """Bombo y bajo por compas sobre la grilla de Rekordbox, y la estructura que sale de eso."""
+    y = audio if audio is not None else _cargar_analisis(tema.archivo)
+    return _estructura(tema, *_por_compas(tema, y))
+
+
+# --- cache de la medida por compas ------------------------------------------------------------
+# Medir es decodificar el tema entero y filtrar el grave: ~5 s por tema, y el render lo hacia en
+# cada corrida (24 temas del 168 = 2 minutos antes de empezar a mezclar). Se guarda lo medido por
+# compas, no la estructura, y vale mientras no cambie nada de lo que lo produce: el archivo (largo
+# y fecha), la grilla (el DJ la corrige en Rekordbox) y el codigo que mide (su texto entra en la
+# huella: tocar el filtro o las ventanas invalida todo sin acordarse de nada). La ruta no entra:
+# un archivo que se mueve de carpeta (Inbox -> Nuevos, la mudanza de OneDrive) mide lo mismo.
+CACHE_ESTRUCTURA = Path(__file__).resolve().parents[2] / "data" / "medidas" / "estructura_mezcla.json"
+
+
+@lru_cache(maxsize=1)
+def _version_medida() -> str:
+    fuente = inspect.getsource(_por_compas) + inspect.getsource(_cargar_analisis)
+    return hashlib.sha1((fuente + repr((SR_ANALISIS, UMBRAL_BOMBO))).encode("utf-8")).hexdigest()[:12]
+
+
+def _huella(tema: Tema) -> str:
+    st = tema.archivo.stat()
+    h = hashlib.sha1(f"{st.st_size}|{st.st_mtime_ns}|{_version_medida()}".encode("utf-8"))
+    h.update(np.ascontiguousarray(tema.beats, dtype=np.float64).tobytes())
+    h.update(np.ascontiguousarray(tema.numero, dtype=np.int64).tobytes())
+    return h.hexdigest()
+
+
+def _leer_cache(cache: Path) -> dict:
+    if not cache.exists():
+        return {}
+    try:
+        tabla = json.loads(cache.read_text(encoding="utf-8"))
+        return tabla if isinstance(tabla, dict) else {}
+    except (OSError, ValueError) as e:
+        # un cache roto no frena un render: se mide de nuevo y se reescribe sano
+        warnings.warn(f"{cache.name} no se pudo leer ({e}); se vuelve a medir")
+        return {}
+
+
+def _estructura_guardada(tema: Tema, tabla: dict) -> Estructura | None:
+    fila = tabla.get(tema.content_id)
+    if not isinstance(fila, dict) or fila.get("huella") != _huella(tema):
+        return None
+    return _estructura(tema, np.array(fila["bombo"], dtype=np.float64), np.array(fila["bajo"], dtype=np.float64))
+
+
+def _guardar(cache: Path, tema: Tema, bombo: np.ndarray, bajo: np.ndarray) -> None:
+    """Agrega el tema al cache. Se relee antes de escribir (otra corrida pudo agregar temas) y se
+    escribe aparte y se reemplaza: un corte a mitad no deja el archivo por la mitad. Un tema por
+    linea, para que el diff diga que temas cambiaron. Los valores van con todos sus decimales: el
+    bajo se compara contra 0.35 y redondearlo podria mover un compas."""
+    tabla = _leer_cache(cache)
+    tabla[tema.content_id] = {"huella": _huella(tema), "tema": f"{tema.artista} - {tema.titulo}",
+                              "bombo": bombo.tolist(), "bajo": bajo.tolist()}
+    lineas = [f"{json.dumps(cid)}: {json.dumps(fila, ensure_ascii=False)}" for cid, fila in sorted(tabla.items())]
+    texto = "{\n" + ",\n".join(lineas) + "\n}\n"
+    temporal = cache.with_name(f"{cache.name}.{os.getpid()}.tmp")
+    try:
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        temporal.write_bytes(texto.encode("utf-8"))
+        os.replace(temporal, cache)
+    except OSError as e:
+        # Windows no deja reemplazar un archivo que otro proceso tiene abierto: se pierde el
+        # cache de este tema, no el render
+        warnings.warn(f"no se pudo guardar {cache.name} ({e}); la proxima vez se vuelve a medir")
+        temporal.unlink(missing_ok=True)
+
+
+def medir_cacheado(tema: Tema, cache: Path = CACHE_ESTRUCTURA) -> Estructura:
+    """Lo mismo que `medir(tema)`, sin volver a medir si el tema ya se midio tal como esta."""
+    guardada = _estructura_guardada(tema, _leer_cache(cache))
+    if guardada is not None:
+        return guardada
+    bombo, bajo = _por_compas(tema, _cargar_analisis(tema.archivo))
+    _guardar(cache, tema, bombo, bajo)
+    return _estructura(tema, bombo, bajo)
 
 
 def en_compases(tema: Tema, segundos: float) -> float:

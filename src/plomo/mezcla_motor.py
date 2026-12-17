@@ -209,22 +209,64 @@ def _desfase_grilla(crudo: np.ndarray, ini: float, tema: Tema) -> float:
     return float(np.median(lags[fuerza >= np.percentile(fuerza, 60)]))
 
 
+def _pasatodo(fc: float) -> np.ndarray:
+    """Pasa-bajos^2 + pasa-altos^2 de un Linkwitz-Riley de 4to orden, en UNA seccion de filtro.
+
+    Con H(s) = s^2 + sqrt(2) s + 1: (1 + s^4) / H^2 = (s^2 - sqrt(2) s + 1) / H, un pasatodo de 2do
+    orden (la bilineal conserva la identidad), y en digital su numerador es el denominador al reves.
+    Antes eran cuatro secciones sobre el grave y dos mas para el agudo."""
+    _, a = butter(2, fc, "lowpass", fs=SR)
+    return np.concatenate([a[::-1], a])[None, :]
+
+
 def _bandas(x: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    """Linkwitz-Riley de 4to orden: las tres bandas suman plano (con la fase de un pasatodo)."""
+    """Linkwitz-Riley de 4to orden: las tres bandas suman plano (con la fase de un pasatodo).
+
+    Ocho secciones de filtro en vez de doce (6.7 s por tema medidos con Zanzibar el 2026-12-17), con
+    el mismo resultado a -200 dB (tests/test_mezcla_motor_render.py lo compara con la version anterior)."""
     lr = lambda tipo, fc: butter(2, fc, tipo, fs=SR, output="sos")
-    dos = lambda sos, s: sosfilt(sos, sosfilt(sos, s, axis=0), axis=0)
-    grave = dos(lr("lowpass", CORTE_GRAVE_HZ), x)
-    resto = dos(lr("highpass", CORTE_GRAVE_HZ), x)
-    medio = dos(lr("lowpass", CORTE_AGUDO_HZ), resto)
-    agudo = dos(lr("highpass", CORTE_AGUDO_HZ), resto)
+    dos = lambda sos: np.vstack([sos, sos])            # Linkwitz-Riley = Butterworth dos veces
     # el grave pasa por el mismo pasatodo de 2200 Hz que el resto, para que sumen en fase
-    grave = dos(lr("lowpass", CORTE_AGUDO_HZ), grave) + dos(lr("highpass", CORTE_AGUDO_HZ), grave)
+    grave = sosfilt(np.vstack([dos(lr("lowpass", CORTE_GRAVE_HZ)), _pasatodo(CORTE_AGUDO_HZ)]), x, axis=0)
+    resto = sosfilt(dos(lr("highpass", CORTE_GRAVE_HZ)), x, axis=0)
+    medio = sosfilt(dos(lr("lowpass", CORTE_AGUDO_HZ)), resto, axis=0)
+    # pasatodo = pasa-bajos^2 + pasa-altos^2, asi que el agudo es el resto en fase menos el medio
+    agudo = sosfilt(_pasatodo(CORTE_AGUDO_HZ), resto, axis=0) - medio
     return grave, medio, agudo
 
 
 def _curva(puntos: list[tuple[float, float]], t: np.ndarray) -> np.ndarray:
     xs, ys = zip(*sorted(puntos))
     return (10 ** (np.interp(t, xs, ys) / 20)).astype(np.float32)[:, None]
+
+
+def tempo_mediano(temas: list[Tema]) -> float:
+    """El tempo del mix si no se pide otro: la mediana del set (mezclar.py y duracion_set.py)."""
+    return float(np.median([t.bpm for t in temas]))
+
+
+# Cuanto se puede apartar el factor de 1 sin pasar por Rubber Band. A 1e-6 la grilla se corre 0.6 ms
+# en 10 minutos: menos que el +-1 ms con que se comparan dos renders y lejos de los 5 ms en que dos
+# bombos se oyen dobles. Y no deja sin estirar ningun tema que lo necesite: Rekordbox guarda el BPM
+# en centesimos, asi que el factor real mas chico distinto de 1 es 0.01/140 = 7e-5. Lo que atrapa es
+# el 1 exacto (en el 168, 12 de 24 temas estan a 123, el tempo del mix) y su ruido de coma flotante.
+FACTOR_SIN_ESTIRAR = 1e-6
+
+
+def _estirar(crudo: np.ndarray, factor: float) -> np.ndarray:
+    """El audio al tempo del mix, con la tonalidad intacta. A factor 1, tal cual.
+
+    Rubber Band era 28 de los 47 s de cada tema (Zanzibar, 2026-12-17, con la maquina cargada; 15 s
+    con la maquina libre) y a factor 1 no tiene nada que hacer: devuelve el mismo audio pasado por
+    su vocoder, a -87 dB del original (Empathy > Shimo Kitazawa renderizado con y sin)."""
+    if abs(factor - 1.0) < FACTOR_SIN_ESTIRAR:
+        return crudo
+    # pedalboard espera (canales, muestras)
+    # high_quality=False A PROPOSITO: con True, Rubber Band deja el largo total exacto pero corre
+    # la grilla adentro — medido por `research`: de 0 a +109 ms en 4 minutos de un tema real
+    # subido 1.2%. Con False el error queda en 1.5 ms. Un factor fijo por tema, nunca variable.
+    return time_stretch(np.ascontiguousarray(crudo.T), SR, stretch_factor=factor, high_quality=False,
+                        transient_mode="crisp").T.astype(np.float32)
 
 
 def renderizar_tema(c: Colocado, tempo: float, p: Plantilla,
@@ -237,12 +279,7 @@ def renderizar_tema(c: Colocado, tempo: float, p: Plantilla,
     ini, fin = max(0.0, a_tema(c.desde) - margen), min(c.tema.duracion, a_tema(c.hasta) + margen)
     crudo = _decodificar(c.tema.archivo, ini, fin)
     lag = _desfase_grilla(crudo, ini, c.tema)
-    # pedalboard espera (canales, muestras)
-    # high_quality=False A PROPOSITO: con True, Rubber Band deja el largo total exacto pero corre
-    # la grilla adentro — medido por `research`: de 0 a +109 ms en 4 minutos de un tema real
-    # subido 1.2%. Con False el error queda en 1.5 ms. Un factor fijo por tema, nunca variable.
-    estirado = time_stretch(np.ascontiguousarray(crudo.T), SR, stretch_factor=c.factor, high_quality=False,
-                            transient_mode="crisp").T.astype(np.float32)
+    estirado = _estirar(crudo, c.factor)
     # el audio del segundo `ini` del tema cae en el mix donde cae la grilla, corrida por lo medido
     t0_mix = c.offset + (ini - lag) / c.factor
     t = t0_mix + np.arange(len(estirado)) / SR
@@ -251,7 +288,10 @@ def renderizar_tema(c: Colocado, tempo: float, p: Plantilla,
     trim = 10 ** ((LUFS_TRIM - lufs) / 20)
     env = _envolventes(c, tempo, p)
     grave, medio, agudo = _bandas(estirado * trim)
-    sale = grave * _curva(env["grave"], t) + medio * _curva(env["medio"], t) + agudo * _curva(env["agudo"], t)
+    # medios y agudos se mueven juntos en la plantilla: una curva sola, no dos iguales
+    curva_medio = _curva(env["medio"], t)
+    curva_agudo = curva_medio if env["agudo"] == env["medio"] else _curva(env["agudo"], t)
+    sale = grave * _curva(env["grave"], t) + medio * curva_medio + agudo * curva_agudo
     fuera = (t < c.desde) | (t > c.hasta)
     sale[fuera] = 0.0
     return int(round(t0_mix * SR)), sale.astype(np.float32), lag, (estirado * trim).astype(np.float32)

@@ -22,6 +22,10 @@ USO
     python scripts/mezclar.py 148                       # el set entero
     python scripts/mezclar.py 148 --transicion 3        # solo el cambio del 3 al 4, para escuchar
     python scripts/mezclar.py 148 --tempo 123
+    python scripts/mezclar.py 168 --receta --plan       # la receta, aunque Rekordbox tenga otra version
+
+La estructura de cada tema se mide una vez y queda en data/medidas/estructura_mezcla.json
+(ver `plomo.mezcla.medir_cacheado`); un tema que ya esta al tempo del mix no pasa por Rubber Band.
 """
 from __future__ import annotations
 
@@ -38,8 +42,8 @@ from scipy.signal import butter, sosfilt
 
 RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ / "src"))
-from plomo.mezcla import en_compases, leer_set, medir  # noqa: E402
-from plomo.mezcla_motor import SR, Plantilla, masterizar, planificar, renderizar_tema  # noqa: E402
+from plomo.mezcla import en_compases, leer_receta, leer_set, medir_cacheado  # noqa: E402
+from plomo.mezcla_motor import SR, Plantilla, masterizar, planificar, renderizar_tema, tempo_mediano  # noqa: E402
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 DEST = RAIZ / "postproduction" / "mixes"
@@ -143,16 +147,19 @@ def main() -> None:
     ap.add_argument("--transicion", type=int, help="renderiza solo el cambio del tema N al N+1 (1 = primero)")
     ap.add_argument("--plan", action="store_true",
                     help="solo el plan y la duracion del mix, sin renderizar (segundos en vez de minutos)")
+    ap.add_argument("--receta", action="store_true",
+                    help="los temas de data/set_targets/set_N.json y no los de la lista de Rekordbox "
+                         "(la receta manda; Rekordbox puede estar en la version anterior)")
     a = ap.parse_args()
 
     t_arranque = time.time()
     # que Windows no suspenda mientras mezcla: el reposo moderno corto un render el 2026-10-02
     import ctypes
     ctypes.windll.kernel32.SetThreadExecutionState(0x80000000 | 0x00000001)
-    temas = leer_set(a.set)
-    print(f"{len(temas)} temas del {a.set}; midiendo la estructura...", flush=True)
-    estructuras = [medir(t) for t in temas]
-    tempo = a.tempo or float(np.median([t.bpm for t in temas]))
+    temas = leer_receta(a.set) if a.receta else leer_set(a.set)
+    print(f"{len(temas)} temas del {a.set}{' (receta)' if a.receta else ''}; midiendo la estructura...", flush=True)
+    estructuras = [medir_cacheado(t) for t in temas]
+    tempo = a.tempo or tempo_mediano(temas)
     p = Plantilla()
     plan = planificar(temas, estructuras, tempo, p)
 
