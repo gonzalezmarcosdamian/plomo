@@ -3826,7 +3826,7 @@ Linea Zero y Kashmir. OK de la referencia (pros y sus tandas) y sin rachas de ba
 | 11 | M.O.S. | Skywalkers (Extended Mix) | 126 | 5.6 |
 
 
-## Set 168. 168. NAVIDAD 2026 — 1h58
+## Set 168. 168. NAVIDAD 2026 — 2h01
 **Armado:** 2026-12-16  
 **Duracion:** 2.0h  
 **Tracks:** 22  
@@ -3841,7 +3841,7 @@ Linea Zero y Kashmir. OK de la referencia (pros y sus tandas) y sin rachas de ba
 | 5 | Moshic | Love Made Me Do It (Guy J Remix) | 124 | 5.7 |
 | 6 | Kamilo Sanclemente, Mauro Aguirre | Looking For You (Extended Mix) | 123 | 6.9 |
 | 7 | Emi Galvan | Empathy (Extended Mix) | 123 | 6.0 |
-| 8 | Sasson (FR), Marten Lou | Sun Will Rise (Original Mix) | 123 | 5.8 |
+| 8 | Niceshot | Earthrise (Original Mix)  | 121 | 7.4 |
 | 9 | Mariano Mellino | Shimo Kitazawa (Original Mix) | 123 | 5.8 |
 | 10 | Jamie Stevens | Zero Dark (Original Mix) | 122 | 5.3 |
 | 11 | Jeremy Olander, Kamaliza | Zanzibar (Sthlm Edit) | 122 | 4.4 |
@@ -3858,7 +3858,7 @@ Linea Zero y Kashmir. OK de la referencia (pros y sus tandas) y sin rachas de ba
 | 22 | D-Nox | Your Love (Extended Mix) | 124 | 5.6 |
 
 
-## Set 169. 169. NAVIDAD 2026 · tramo oscuro — 1h46
+## Set 169. 169. NAVIDAD 2026 · tramo oscuro — 1h49
 **Armado:** 2026-12-16  
 **Duracion:** 1.8h  
 **Tracks:** 20  
@@ -3873,7 +3873,7 @@ Linea Zero y Kashmir. OK de la referencia (pros y sus tandas) y sin rachas de ba
 | 5 | Moshic | Love Made Me Do It (Guy J Remix) | 124 | 5.7 |
 | 6 | Kamilo Sanclemente, Mauro Aguirre | Looking For You (Extended Mix) | 123 | 6.9 |
 | 7 | Emi Galvan | Empathy (Extended Mix) | 123 | 6.0 |
-| 8 | Sasson (FR), Marten Lou | Sun Will Rise (Original Mix) | 123 | 5.8 |
+| 8 | Niceshot | Earthrise (Original Mix)  | 121 | 7.4 |
 | 9 | Drunken Kong, D-SHIFT | Future Heights (Mariano Mellino Remix) | 123 | 5.2 |
 | 10 | Paul Thomas, Maze 28 | Abundance (Original Mix) | 123 | 7.1 |
 | 11 | Agustin Pietrocola | Sizer (Original Mix) | 123 | 5.2 |

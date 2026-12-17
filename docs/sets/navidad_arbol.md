@@ -1,7 +1,7 @@
 # NAVIDAD 2026 · Árbol
 
-> **Al 16/12 (noche):** esta hoja es la del 168 v21 (2h01) y el 169 v17 (1h49), con Earthrise en el #8. Eso está en Spotify.
-> Rekordbox tiene la v18 (con Sun Will Rise) y el pen todavía la v17: el sync de esta noche no llevó nada al pen.
+> **Al 16/12 (noche):** esta hoja es la del 168 v21 (2h01) y el 169 v17 (1h49), con Earthrise en el #8. Eso está en Spotify
+> y en Rekordbox (verificado lista por lista). El pen todavía tiene la v17: falta que aprietes SYNC.
 > En Rekordbox y en el pen todo lo de Navidad vive junto, arriba de todo en `0 Fechas`:
 > `0 Fechas / NAVIDAD 2026`, con el 168, este árbol, el pool del 168, el 169, el 165 con su pool, el 166 y el 167, en ese orden.
 
@@ -50,8 +50,9 @@ Pediste: "Cámbiala de nuevo" (Deep Jungle).
 
 - **#8 Earthrise** (Niceshot) en lugar de Deep Jungle. Sigue medido contra In The Ocean, con energía alta (7.4). Está en
   la misma tonalidad que Empathy (9A), entra cerca de cómo termina (0.96) y termina cerca de Shimo Kitazawa (0.94).
-  Estuvo en tu 152 (Housero Nuevo · arriba) y nunca lo tocaste. Ojo: tiene un corte sin bombo de 24 compases; todos los
-  que tienen esta energía tienen cortes de 21 a 24.
+  Estuvo en tu 131 (Prime Time · Nuevo) y en el 152 (Housero Nuevo · arriba), y nunca lo tocaste. Tiene un corte sin
+  bombo de 24 compases. Los de esta energía con cortes de 20 o menos entran lejos de Empathy (1.16 o más, la zona de
+  Sirio). Ya había estado en Opciones de la v20; el revisor lo frenó por eso y por el corte, y elegiste: "Earthrise va".
 - El juez de los pros da bien en el 168 y el 169. Duran lo mismo que con Deep Jungle: 2h01 y 1h49.
 - `168 · Opciones` para el #8: Dive, Opulence (Cendryma; estuvo en el 30 y el 82) y The Soul Flows (UCCELLI, Michael A
   Remix).

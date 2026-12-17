@@ -141,6 +141,8 @@ def main() -> None:
     ap.add_argument("set", help="el numero de la playlist, ej. 148")
     ap.add_argument("--tempo", type=float, help="por defecto, la mediana del set")
     ap.add_argument("--transicion", type=int, help="renderiza solo el cambio del tema N al N+1 (1 = primero)")
+    ap.add_argument("--plan", action="store_true",
+                    help="solo el plan y la duracion del mix, sin renderizar (segundos en vez de minutos)")
     a = ap.parse_args()
 
     t_arranque = time.time()
@@ -160,6 +162,8 @@ def main() -> None:
         print(f"{i:2d} {mmss(c.desde):>7} {mmss(c.cambio_in):>7} {mmss(c.hasta):>7}  {(c.factor - 1) * 100:+5.2f}%  "
               f"{c.tema.artista} - {c.tema.titulo}")
     print(f"duracion del mix: {mmss(plan[-1].hasta)}")
+    if a.plan:
+        return
 
     if a.transicion:
         k = a.transicion - 1

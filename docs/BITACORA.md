@@ -9,6 +9,31 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-12-16 (noche, 5) — 168 v21 y 169 v17 en Rekordbox, con Earthrise elegido por el DJ ante un bloqueo
+
+**El DJ:** "dejame listo para hacer sync a rekor".
+
+**El revisor bloqueo la v21** antes de escribir, y tenia razon en tres cosas que esta entrada corrige de la anterior:
+- Earthrise ya se le habia ofrecido para el #8 en `168 · Opciones` de la v20 y no lo eligio; la v21 lo metio igual.
+- Su corte por bombo es de 24 compases, y el pedido fue "no haya breackdown tan largos". El tope habia subido de 16 (v15)
+  a 24 sin que el DJ lo dijera. Y la entrada (noche, 4) dice que "todos los candidatos con esta energia tienen cortes de 21
+  a 24": **es falso**. Hay con 1 (Fractured Lens, Lemon8 Remix), 15, 17 y 18. Lo cierto: con genero, BPM, key y E 6.0 o
+  mas hay 278 temas; los de corte de 20 o menos ya estaban todos medidos, y el que entra mas cerca de Empathy es The Soul
+  Flows a 1.16 (ya ofrecido), el resto a 1.27 o mas: la zona de Sirio (1.18, "nada que ver").
+- Earthrise estuvo en el 131 (Prime Time · Nuevo) ademas del 152.
+
+**El DJ eligio** con eso a la vista: "Earthrise va" (en `data/energia_percibida.json`, como aprobacion del lugar, no como
+elogio de como suena). Tambien: "No apagar" la PC.
+
+**Rekordbox** con `scripts/pasar_a_rekordbox.py 168 169 --arbol navidad --pool 168` (nuevo, ver la entrada siguiente):
+backup `antes_pasar_168_169`, 168 "— 2h01" y 169 "— 1h49" renombrados, arbol rearmado, cues de 76 + 20 temas. Leido de
+vuelta: las 11 listas iguales a las recetas, 97 temas con cues, 0 loops, integridad ok. 2 minutos en total.
+
+**Pen:** sigue en la v17. El SYNC de la v18 no llevo nada y la causa no se encontro; falta que el DJ apriete SYNC a mano.
+
+**Queda en Spotify contra la regla:** `168 · Opciones` vuelve a ofrecer para el #8 a Dive (desde la v18), Opulence y The
+Soul Flows (desde la v20). Opulence estuvo en el 30, el 43 y el 82, no solo en el 30 y el 82.
+
 ## 2026-12-16 (noche, 4) — 168 v21 y 169 v17: Earthrise por Deep Jungle, solo Spotify
 
 **El DJ:** "Cámbiala de nuevo" (Deep Jungle, sin motivo: cambio, no veto; no va al pool).
