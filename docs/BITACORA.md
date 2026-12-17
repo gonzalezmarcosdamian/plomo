@@ -9,6 +9,29 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-12-17 (4) — Auditoria del 168 v23: lo que mide no coincide con lo que le gusta
+
+**El DJ:** "audita a deep el 168 buscando oportunidades de mejora, al oido me gusta"; y "son diferentes publicos asique
+puedo tocar cualquier cosa" (repetir entre sets no se avisa mas: `usados.en_sets_tocados`, solo como dato).
+
+Sin cambios al set: se audito y se proponen cosas. Cues: los 25 con cues, 0 loops. Genero: todos Progressive House menos
+Zanzibar (Melodic House & Techno, permitido). Artistas: Kamilo 3, COQUEIT 2 (3 con el remix de Magma), tope 4. Juez de
+los pros: OK. Energia con el bug de la formula: Permission 1.4 y Estimulo 2.2. Mezclado a 123 fijo: Permission -2.4%,
+Estimulo -1.6%, Earthrise +1.65%. Duracion 2h17 para un horario de 3 a 5; en el arbol, ABA 2h02, ABB 2h04, B tarde 2h07.
+
+**La distancia por stems no predice su oido.** De los 24 pases, 10 miden arriba de 1.1 (la linea que salio de Sirio,
+1.18, "nada que ver"), con mediana 1.02. Los mas lejos: Love Made Me Do It > Looking For You 3.39 y Crisopea > Evo 3.08.
+Es un set que le gusta. La linea queda para ordenar candidatos para un lugar, no para vetar ni para proponer sacar temas:
+comentario en `parecido.ZONA_SIRIO` y memoria `feedback_entra_vs_termina`.
+
+**Renders de los pases nuevos** (`mezclar_lista.py`, WAV borrados): Zanzibar > Magma > Inferno y Pulente > Crisopea > Evo >
+Lost in My Head > Grey Area. Volumen y pozo bien en todos. Golpe: Zanzibar > Magma 10 ms y Evo > Lost in My Head 7 ms
+(REVISAR, arriba de 5). Para enganchar Crisopea con Pulente la mezcla la tuvo que correr -20 ms, y a Evo +19 de vuelta:
+la grilla de Crisopea en Rekordbox parece corrida unos 20 ms. Las dos Crisopea del arbol (Molac en 3A, COQUEIT en 4B) son
+temas distintos con el mismo nombre.
+
+---
+
 ## 2026-12-17 (3) — 168 v23: Crisopea y Lost in My Head, agregados
 
 **El DJ:** "sumalos ambos y actualiza spoty , luego vemos si vamos a rekor" (los dos que se habian probado en el lugar de

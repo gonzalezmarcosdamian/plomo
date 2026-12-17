@@ -22,7 +22,10 @@ import numpy as np
 RAIZ = Path(__file__).resolve().parents[2]
 MEDIDAS = RAIZ / "data" / "medidas"
 PESOS = np.array([1.5, .7, .4, 1.2, 1, .5, .4])
-ZONA_SIRIO = 1.1  # de aca para arriba, el DJ lo escucho como "nada que ver"
+# Sirio midio 1.18 y el DJ lo escucho como "nada que ver" (2026-12-15). Es UN caso: el 168 v23, que
+# "al oido me gusta", tiene 10 de sus 24 pases arriba de 1.1 (2026-12-17). Sirve para ordenar
+# candidatos para un lugar, no para vetar ni para sacar temas que ya le gustan.
+ZONA_SIRIO = 1.1
 
 
 def vector(d: dict) -> np.ndarray:
