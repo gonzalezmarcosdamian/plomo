@@ -129,3 +129,20 @@ class TestComparar:
         pen = [nodo("Pro", True), nodo("Pro/X", False, "b")]
         inf = comparar(pen, compu)
         assert [n.id for n in inf.faltan] == ["id1"] and not inf.distintas
+
+
+def test_soltar_del_mapeo_saca_solo_las_que_no_llegaron_y_guarda_copia(tmp_path):
+    # 2026-12-17: tres listas renombradas no llegaban al pen porque su entrada del mapeo apuntaba a
+    # listas que ya se habian borrado del pen; marcar_cambio no alcanzaba, soltarlas del mapeo si
+    from sync_pen import soltar_del_mapeo
+    xml = ('<PLAYLISTS>\r\n  <NODE Id="AAB0CA7E" Dev_ID="1"/>\r\n  <NODE Id="5B19A0D9" Dev_ID="2"/>\r\n'
+           '  <NODE Id="10" Dev_ID="3"/>\r\n</PLAYLISTS>\r\n')
+    pen = tmp_path / "pen"
+    pen.mkdir()
+    for f in ("playlists3.sync", "playlists3Plus.sync"):
+        (pen / f).write_bytes(xml.encode("utf-8"))
+    copia = tmp_path / "copia"
+    assert soltar_del_mapeo(pen, [str(0xAAB0CA7E), str(0x5B19A0D9)], copia) == 4   # dos por archivo
+    queda = (pen / "playlists3.sync").read_bytes().decode("utf-8")
+    assert 'Id="10"' in queda and "AAB0CA7E" not in queda and "\r\n" in queda
+    assert (copia / "playlists3Plus.sync").read_bytes().decode("utf-8") == xml

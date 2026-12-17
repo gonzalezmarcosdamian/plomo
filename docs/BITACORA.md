@@ -9,6 +9,22 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-12-17 (7) — 168 v24 y 169 v18 en Rekordbox y en el pen; dos trabas del sync, ahora solas
+
+`pasar_a_rekordbox.py 168 169 --arbol navidad --pool 168`: igual a la receta (98 temas, 0 sin cues, 0 loops).
+
+El pen costo: `sync_pen.py` dio "terminado" en las dos vueltas y no llevo las 3 listas renombradas (168 — 2h11, 169 — 1h43,
+2B · 23'). Dos causas. La casilla "Synchronize playlists with a device" del Sync Manager estaba destildada (a la manana
+estaba tildada): el SYNC del pen queda apagado. Y `reparar_mapeo_pen.py` encontro las 3 "mapeadas que no estan en el pen":
+su entrada del mapeo apuntaba a las listas de la manana, que se habian borrado del pen. Con la casilla tildada y el mapeo
+reparado (`--aplicar`, copia en outputs/pen_sync_20261217_142206) llegaron, y otra corrida borro las 3 viejas en las dos
+bibliotecas. Final: 305 iguales, cache vaciada.
+
+Para que no vuelva a costar: `pen_ui.asegurar_casilla_del_pen` tilda la casilla si esta gris, y `sync_pen.py` suelta del
+mapeo (con copia) las listas que no llegaron antes de repetir el SYNC. Tests con los colores y el OCR de hoy.
+
+---
+
 ## 2026-12-17 (6) — 168 v24 y 169 v18: sale Earthrise
 
 **El DJ**, viendo la tanda del CDJ (Empathy > Shimo Kitazawa > ... sin Earthrise): "no me gusta y saque esa, sonaba bien esa

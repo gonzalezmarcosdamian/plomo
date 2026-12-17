@@ -155,6 +155,31 @@ def a_marcar(inf: Informe) -> list[str]:
     return [n.id for n in inf.faltan] + [c.id for c, _ in inf.distintas]
 
 
+MAPEOS_DEL_PEN = ("playlists3.sync", "playlists3Plus.sync")
+
+
+def soltar_del_mapeo(carpeta: Path, ids: list[str], copia: Path) -> int:
+    """Saca esas listas del mapeo de sync del pen (copiandolo antes a `copia`), para que el
+    proximo SYNC las cree de nuevo. Con Rekordbox cerrado. Devuelve cuantas entradas saco.
+
+    2026-12-17: tres listas renombradas no llegaban al pen ni marcadas con marcar_cambio,
+    porque su entrada del mapeo apuntaba a listas que ya se habian borrado del pen."""
+    from reparar_mapeo_pen import sin_nodos
+    hex_ids = {f"{int(i):X}" for i in ids}
+    copia.mkdir(parents=True, exist_ok=True)
+    total = 0
+    for nombre in MAPEOS_DEL_PEN:
+        f = carpeta / nombre
+        if not f.exists():
+            continue
+        shutil.copy2(f, copia / nombre)
+        # en bytes: read_text pasaria los CRLF de Rekordbox a LF
+        txt, n = sin_nodos(f.read_bytes().decode("utf-8"), hex_ids)
+        f.write_bytes(txt.encode("utf-8"))
+        total += n
+    return total
+
+
 # ------------------------------------------------------------- compu y pen
 
 
@@ -331,7 +356,11 @@ def sincronizar(carpeta: Path, esperadas: set[str], borrar: bool, a_mano: list[s
             ids = a_marcar(inf)
             if not ids or intento == 2:
                 break
-            print(f"quedaron {len(ids)} listas sin llevar: las marco con todo su contenido y repito el SYNC")
+            print(f"quedaron {len(ids)} listas sin llevar: las suelto del mapeo del pen, las marco con todo su "
+                  "contenido y repito el SYNC")
+            from plomo import config
+            copia = config.BACKUP_FOLDER / f"pen_{dt.datetime.now():%Y%m%d_%H%M%S}_mapeo"
+            print(f"  sueltas del mapeo: {soltar_del_mapeo(carpeta, ids, copia)} entradas (copia en {copia})")
             print(f"  marcadas: {rekordbox_db.marcar_cambio(ids)}")
         if borrar and inf.viejas:
             if estado != "terminado" or inf.faltan or inf.distintas:

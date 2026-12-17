@@ -310,6 +310,37 @@ def apretar_sync(v) -> None:
     click(r.left + BOTON_SYNC_MEDIDO[0], r.top + BOTON_SYNC_MEDIDO[1])
 
 
+CASILLA_DESDE_TEXTO = (-14, -1)   # la casilla queda 14 px a la izquierda del texto (medido el 17/12)
+
+
+def casilla_del_pen(textos: list[Texto]) -> tuple[int, int] | None:
+    """Donde esta la casilla "Synchronize playlists with a device" del Sync Manager."""
+    t = next((t for t in textos if "playlists with a device" in t.texto.lower()), None)
+    return None if t is None else (t.x + CASILLA_DESDE_TEXTO[0], t.y + CASILLA_DESDE_TEXTO[1])
+
+
+def tildada(rgb: tuple[int, int, int]) -> bool:
+    """Tildada es azul; destildada, gris (17/12)."""
+    r, _, b = rgb[:3]
+    return b > 140 and b - r > 60
+
+
+def asegurar_casilla_del_pen(v) -> bool:
+    """Tilda "Synchronize playlists with a device" si esta destildada. El 2026-12-17 a la tarde
+    estaba destildada: el SYNC del pen queda apagado, no hace nada, y el script lo daba por
+    terminado. Devuelve True si la tuvo que tildar."""
+    from PIL import ImageGrab
+    punto = casilla_del_pen(ocr(_caja(v)))
+    if punto is None:
+        raise NoSeVe("no leo la casilla 'Synchronize playlists with a device' del Sync Manager")
+    x, y = punto
+    if any(tildada(c) for c in ImageGrab.grab(bbox=(x - 4, y - 4, x + 5, y + 5)).convert("RGB").getdata()):
+        return False
+    click(x, y)
+    time.sleep(2)
+    return True
+
+
 def yes_de_confirmar_sync(textos: list[Texto]) -> Texto | None:
     """El "Yes" del cartel "Changes are not synchronized. Are you sure you want to start sync?", o None
     si el cartel no esta. Visto el 2026-12-17, despues de marcar listas y repetir el SYNC: sin
@@ -378,8 +409,11 @@ def sincronizar(marca: Path) -> str:
     """
     v = abrir_sync_manager()
     antes = time.time()
-    apretar_sync(v)
-    confirmar_sync(v)
+    # al tildar la casilla, Rekordbox puede preguntar si arranca el sync: si se le dijo que si, ya arranco
+    arranco = asegurar_casilla_del_pen(v) and confirmar_sync(v)
+    if not arranco:
+        apretar_sync(v)
+        confirmar_sync(v)
     estado = esperar_sync(marca, antes)
     if estado == "sin progreso" and esperar(lambda: ventana(SYNC_MANAGER, alto_max=ALTO_PROGRESO), 15):
         estado = esperar_sync(marca, antes)     # el progreso aparecio tarde: se espera de nuevo

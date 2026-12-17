@@ -156,3 +156,15 @@ def test_el_cartel_de_confirmar_el_sync_se_contesta_con_yes():
     assert yes_de_confirmar_sync(sin_cartel) is None
     with pytest.raises(NoSeVe):
         yes_de_confirmar_sync(cartel[:4])       # el cartel esta y no se lee el Yes: no se clickea a ciegas
+
+
+@pytest.mark.unit
+def test_la_casilla_del_pen_tildada_es_azul():
+    from plomo.pen_ui import casilla_del_pen, tildada
+    # Colores de la casilla "Synchronize playlists with a device" el 17/12: gris = destildada (el
+    # SYNC del pen queda apagado y no hace nada), azul = tildada
+    assert not any(tildada(c) for c in [(49, 49, 49), (63, 63, 63), (62, 62, 62), (35, 35, 35)])
+    assert any(tildada(c) for c in [(34, 87, 155), (43, 129, 239), (233, 242, 253)])
+    textos = [Texto(318, 208, "Synchronize iTunes playlists"), Texto(1298, 208, "Synchronize playlists with a device")]
+    assert casilla_del_pen(textos) == (1284, 207)
+    assert casilla_del_pen(textos[:1]) is None
