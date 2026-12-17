@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from plomo.pen import Nodo, comparar  # noqa: E402
-from sync_pen import a_marcar, con_la_ruta, planear_borrado  # noqa: E402
+from sync_pen import Borrado, a_marcar, con_la_ruta, planear_borrado  # noqa: E402
 
 
 def nodo(ruta: str, carpeta: bool = False, *temas: str) -> Nodo:
@@ -146,3 +146,271 @@ def test_soltar_del_mapeo_saca_solo_las_que_no_llegaron_y_guarda_copia(tmp_path)
     queda = (pen / "playlists3.sync").read_bytes().decode("utf-8")
     assert 'Id="10"' in queda and "AAB0CA7E" not in queda and "\r\n" in queda
     assert (copia / "playlists3Plus.sync").read_bytes().decode("utf-8") == xml
+
+
+# ------------------------------------------------------------- 2026-12-17: seis corridas para un sync
+
+def _mapeo_en(tmp_path: Path, xml: str) -> Path:
+    pen = tmp_path / "pen"
+    pen.mkdir()
+    for f in ("playlists3.sync", "playlists3Plus.sync"):
+        (pen / f).write_bytes(xml.encode("utf-8"))
+    return pen
+
+
+def test_soltar_del_mapeo_puede_tocar_solo_la_device_library(tmp_path):
+    # la OneLibrary va cifrada: lo que no se puede verificar en ella no se suelta
+    from sync_pen import MAPEO_DEVICE_LIBRARY, soltar_del_mapeo
+    xml = '<P>\r\n  <NODE Id="C8" Dev_ID="9"/>\r\n</P>\r\n'
+    pen = _mapeo_en(tmp_path, xml)
+    assert soltar_del_mapeo(pen, ["200"], tmp_path / "copia", mapeos=(MAPEO_DEVICE_LIBRARY,)) == 1
+    assert "C8" not in (pen / "playlists3.sync").read_text(encoding="utf-8")
+    assert (pen / "playlists3Plus.sync").read_bytes().decode("utf-8") == xml
+
+
+@pytest.mark.unit
+def test_colgadas_son_las_que_faltan_por_nombre_y_apuntan_fuera_del_pen():
+    from sync_pen import colgadas
+    xml = ('<NODE Id="0" ParentId="0" Attribute="1" Lib_Type="0" Dev_ID="0" Timestamp="0"/>\r\n'
+           # 100: falta en el pen pero su Dev_ID esta (la lista con el nombre viejo): no esta colgada
+           '<NODE Id="64" ParentId="0" Attribute="0" Lib_Type="0" Dev_ID="287" Timestamp="1"/>\r\n'
+           # 200: falta y su Dev_ID ya no esta en el pen: colgada
+           '<NODE Id="C8" ParentId="0" Attribute="0" Lib_Type="0" Dev_ID="999" Timestamp="1"/>\r\n'
+           # 300: su Dev_ID no esta, pero la lista SI esta en el pen por nombre: soltarla la repetiria
+           '<NODE Id="12C" ParentId="0" Attribute="0" Lib_Type="0" Dev_ID="998" Timestamp="1"/>\r\n')
+    assert colgadas(xml, en_pen={"287", "41"}, faltan={"100", "200"}) == ["200"]
+    assert colgadas(xml, en_pen={"287", "41"}, faltan=set()) == []
+
+
+def _informe(faltan=(), distintas=(), viejas=()):
+    from plomo.pen import Informe
+    return Informe((), tuple(faltan), tuple(distintas), (), tuple(viejas))
+
+
+def _compu(id_: str, ruta: str, *temas: str) -> Nodo:
+    return Nodo(id_, tuple(ruta.split("/")), False, temas)
+
+
+@pytest.fixture
+def sin_rekordbox(monkeypatch, tmp_path):
+    """preparar_sync con Rekordbox cerrado, sin XML ni pen de verdad: registra lo que haria."""
+    from plomo import config, rekordbox_app, rekordbox_db
+    import sync_pen
+    hecho: dict[str, list] = {"soltar": [], "marcar": []}
+    monkeypatch.setattr(rekordbox_app, "esta_abierto", lambda: False)
+    monkeypatch.setattr(config, "BACKUP_FOLDER", tmp_path / "outputs")
+    monkeypatch.setattr(sync_pen, "soltar_del_mapeo",
+                        lambda carpeta, ids, copia, mapeos=sync_pen.MAPEOS_DEL_PEN: hecho["soltar"].append(list(ids)) or len(ids))
+    monkeypatch.setattr(rekordbox_db, "marcar_cambio", lambda ids: hecho["marcar"].append(list(ids)) or len(ids))
+    return hecho
+
+
+def test_preparar_sync_suelta_las_que_faltan_y_marca_tambien_las_distintas(sin_rekordbox, tmp_path):
+    # 2026-12-17: esto pasaba recien despues del SYNC (1); ahora va antes, con Rekordbox cerrado
+    from sync_pen import preparar_sync
+    falta, distinta = _compu("200", "Pro/168 — 2h11", "a"), _compu("300", "Pro/169", "b")
+    preparar_sync(tmp_path, _informe(faltan=[falta], distintas=[(distinta, _compu("9", "Pro/169", "c"))]))
+    # la distinta no se suelta: esta en el pen con otros temas, soltada volveria repetida
+    assert sin_rekordbox["soltar"] == [["200"]]
+    assert sin_rekordbox["marcar"] == [["200", "300"]]
+
+
+def test_preparar_sync_sin_nada_pendiente_no_toca_nada(sin_rekordbox, tmp_path):
+    from sync_pen import preparar_sync
+    preparar_sync(tmp_path, _informe(viejas=[_compu("5", "Pro/vieja")]))
+    assert sin_rekordbox == {"soltar": [], "marcar": []}
+
+
+def test_preparar_sync_con_rekordbox_abierto_no_toca_nada(sin_rekordbox, monkeypatch, tmp_path):
+    # con Rekordbox abierto el XML y el mapeo se pisan al cerrarlo
+    from plomo import rekordbox_app
+    from sync_pen import preparar_sync
+    monkeypatch.setattr(rekordbox_app, "esta_abierto", lambda: True)
+    with pytest.raises(SystemExit):
+        preparar_sync(tmp_path, _informe(faltan=[_compu("200", "Pro/x")]))
+    assert sin_rekordbox == {"soltar": [], "marcar": []}
+
+
+@pytest.mark.unit
+class TestDescribirSync:
+    """2026-12-17: el script dio "terminado" dos veces sin llevar nada (la casilla del pen estaba
+    destildada). Y export.pdb se reescribio igual al cerrar Rekordbox: entre la copia de las 14:13 y la
+    de las 14:22 cambio un solo byte, el contador del encabezado. La fecha sola no prueba nada."""
+
+    def test_no_dice_terminado_si_el_pen_quedo_igual(self):
+        from sync_pen import describir_sync
+        txt = describir_sync("terminado", (100.0, 100.0, 160.0), 3, 3, cambio=False)
+        assert "NO copio nada" in txt and "siguen 3" in txt and "terminado" not in txt
+        assert "al cerrar Rekordbox" in txt
+
+    def test_cuando_llega_lo_dice_con_cuantas(self):
+        from sync_pen import describir_sync
+        txt = describir_sync("terminado", (100.0, 130.0, 160.0), 3, 0, cambio=True)
+        assert "llegaron 3 de 3" in txt and "durante el SYNC" in txt and "al cerrar Rekordbox" in txt
+
+    def test_export_pdb_sin_tocar(self):
+        from sync_pen import describir_sync
+        txt = describir_sync("sin progreso", (100.0, 100.0, 100.0), 2, 2, cambio=False)
+        assert "no se reescribio" in txt and "NO copio nada" in txt
+
+    def test_sin_nada_por_llevar_no_es_una_falla(self):
+        from sync_pen import describir_sync
+        txt = describir_sync("terminado", (100.0, 100.0, 160.0), 0, 0, cambio=False)
+        assert "no habia nada por llevar" in txt and "NO copio" not in txt
+
+    def test_sin_fecha(self):
+        from sync_pen import describir_sync
+        assert "no pude leer" in describir_sync("terminado", (None, None, None), 1, 0, cambio=True)
+
+
+@pytest.mark.unit
+def test_cambio_el_pen_mira_nombres_y_temas_no_el_orden_de_las_listas():
+    from sync_pen import cambio_el_pen
+    a = [nodo("Pro", True), nodo("Pro/168", False, "x", "y")]
+    assert not cambio_el_pen(a, list(reversed(a)))
+    assert cambio_el_pen(a, [nodo("Pro", True), nodo("Pro/168", False, "y", "x")])
+    assert cambio_el_pen(a, [nodo("Pro", True), nodo("Pro/169", False, "x", "y")])
+
+
+def _borrado(ruta: str) -> Borrado:
+    return Borrado(nodo(ruta), (("Playlists", frozenset({"Pro"})),))
+
+
+@pytest.mark.unit
+class TestReintentarBorrado:
+    """2026-12-17: '6 · Puentes' no quedo abierta en la Device Library y los dos puentes recien se
+    borraron en otra corrida entera. Ahora se reintenta una vez, en otra sesion de Rekordbox."""
+
+    def test_la_device_library_se_mira_en_export_pdb_y_la_onelibrary_en_la_pantalla(self):
+        from sync_pen import a_reintentar
+        b1, b2 = _borrado("Pro/6 · Puentes/A > B"), _borrado("Pro/6 · Puentes/C > D")
+        plan = {"Device Library": [b1, b2], "OneLibrary": [b1, b2]}
+        # la pantalla dijo que b1 fallo en la Device Library, pero export.pdb ya no lo tiene: se borro
+        fallas = {"Device Library": [b1], "OneLibrary": [b2]}
+        out = a_reintentar(plan, fallas, viejas=[b2.nodo])
+        assert out == {"Device Library": [b2], "OneLibrary": [b2]}
+
+    def test_sin_fallas_no_hay_reintento(self):
+        from sync_pen import a_reintentar
+        b1 = _borrado("Pro/vieja")
+        assert a_reintentar({"Device Library": [b1], "OneLibrary": [b1]}, {}, viejas=[]) == {}
+
+
+def test_borrar_en_pen_devuelve_lo_que_no_se_borro_por_biblioteca(monkeypatch, capsys):
+    import plomo.pen_ui as ui
+    from sync_pen import borrar_en_pen
+    b1, b2 = _borrado("Pro/uno"), _borrado("Pro/dos")
+    monkeypatch.setattr(ui, "abrir_devices", lambda letra: [])
+    monkeypatch.setattr(ui, "mostrar", lambda camino: None)
+    monkeypatch.setattr(ui, "cerrar", lambda carpetas: None)
+    monkeypatch.setattr(ui, "limpiar_carteles", lambda: None)
+
+    def preparar(libreria, hijas):
+        if libreria == "OneLibrary":
+            raise ui.NoSeVe("no veo la OneLibrary")
+        return []
+
+    def borrar(nombre, es_carpeta, ensayo=False):
+        if nombre == "dos":
+            raise ui.NoSeVe("'6 · Puentes' no quedo abierta")
+        return "borrada"
+
+    monkeypatch.setattr(ui, "preparar_libreria", preparar)
+    monkeypatch.setattr(ui, "borrar_fila", borrar)
+    fallas = borrar_en_pen({"Device Library": [b1, b2], "OneLibrary": [b1, b2]}, "D")
+    assert fallas == {"Device Library": [b2], "OneLibrary": [b1, b2]}
+    assert "no pude abrirla" in capsys.readouterr().out     # antes se guardaba y no se mostraba
+
+
+# ------------------------------------------------------------- sincronizar entero, sin Rekordbox
+
+
+class Guion:
+    """Lo que devuelven el pen y la pantalla en cada paso, y lo que se hizo, en orden."""
+
+    def __init__(self, informes, fallas_borrado=()):
+        self.informes = list(informes)
+        self.fallas_borrado = list(fallas_borrado)
+        self.pasos: list[str] = []
+        self.borrados: list[dict] = []
+
+
+@pytest.fixture
+def guion(monkeypatch):
+    import plomo.pen_ui as ui
+    import sync_pen
+
+    def armar(informes, fallas_borrado=()):
+        g = Guion(informes, fallas_borrado)
+
+        def informe(carpeta, esperadas=frozenset()):
+            g.pasos.append("leer")
+            return g.informes.pop(0)
+
+        def borrar(plan, letra, ensayo=False):
+            g.pasos.append("borrar")
+            g.borrados.append({k: [b.nodo.nombre for b in v] for k, v in plan.items()})
+            return g.fallas_borrado.pop(0) if g.fallas_borrado else {}
+
+        monkeypatch.setattr(sync_pen, "sesion", lambda carpeta, accion: accion())
+        monkeypatch.setattr(sync_pen, "informe", informe)
+        monkeypatch.setattr(sync_pen, "preparar_sync", lambda carpeta, inf: g.pasos.append("preparar"))
+        monkeypatch.setattr(sync_pen, "soltar_colgadas", lambda carpeta, pen, inf: g.pasos.append("colgadas") or 0)
+        monkeypatch.setattr(sync_pen, "borrar_en_pen", borrar)
+        monkeypatch.setattr(sync_pen, "vaciar_cache", lambda carpeta: True)
+        monkeypatch.setattr(sync_pen, "fecha_pdb", lambda carpeta: 100.0)
+        monkeypatch.setattr(ui, "consciente_dpi", lambda: None)
+        monkeypatch.setattr(ui, "sincronizar", lambda marca: g.pasos.append("sync") or "terminado")
+        return g
+    return armar
+
+
+PRO = nodo("Pro", True)
+NUEVA, VIEJA = nodo("Pro/168 — 2h11", False, "a"), nodo("Pro/168 — 2h17", False, "a")
+PUENTE = nodo("Pro/6 · Puentes", True)
+VIEJO = nodo("Pro/6 · Puentes/Control > Infusion", False, "b")
+
+
+def test_sincronizar_prepara_antes_del_primer_sync_y_reintenta_el_borrado_una_vez(guion, tmp_path):
+    from sync_pen import sincronizar
+    pen0 = [PRO, VIEJA, PUENTE, VIEJO]
+    plan = comparar(pen0, [PRO, NUEVA, PUENTE])
+    pen1 = [PRO, VIEJA, NUEVA, PUENTE, VIEJO]
+    pen2 = [PRO, NUEVA, PUENTE, VIEJO]        # el puente no se borro: "'6 · Puentes' no quedo abierta"
+    pen3 = [PRO, NUEVA, PUENTE]
+    compu = [PRO, NUEVA, PUENTE]
+    fallo = [b for b in planear_borrado(list(comparar(pen1, compu).viejas), pen1)[0] if b.nodo == VIEJO]
+    g = guion([(pen1, comparar(pen1, compu)), (pen2, comparar(pen2, compu)), (pen3, comparar(pen3, compu))],
+              fallas_borrado=[{"Device Library": fallo}])
+    a_mano: list[str] = []
+    assert sincronizar(tmp_path, pen0, plan, True, a_mano) == 0
+    assert g.pasos == ["preparar", "sync", "leer", "borrar", "leer", "borrar", "leer"]
+    assert len(g.borrados[0]["Device Library"]) == 2 and len(g.borrados[0]["OneLibrary"]) == 2
+    # la segunda vuelta: solo el que quedo, y solo donde quedo
+    assert g.borrados[1] == {"Device Library": ["Pro / 6 · Puentes / Control > Infusion"]}
+
+
+def test_sincronizar_sin_lo_nuevo_no_borra_y_suelta_lo_colgado(guion, tmp_path):
+    from sync_pen import sincronizar
+    pen0 = [PRO, VIEJA]
+    compu = [PRO, NUEVA]
+    plan = comparar(pen0, compu)
+    g = guion([(pen0, plan), (pen0, plan)])
+    a_mano: list[str] = []
+    assert sincronizar(tmp_path, pen0, plan, True, a_mano) == 1
+    assert g.pasos == ["preparar", "sync", "leer", "preparar", "sync", "leer", "colgadas"]
+    assert any("no borre" in x for x in a_mano)
+
+
+def test_sincronizar_no_reintenta_si_el_borrado_se_llevo_algo_vivo(guion, tmp_path):
+    from sync_pen import sincronizar
+    pen0 = [PRO, NUEVA, VIEJA]
+    compu = [PRO, NUEVA]
+    plan = comparar(pen0, compu)
+    roto = [PRO]                               # se fue la vieja Y la nueva
+    g = guion([(pen0, plan), (roto, comparar(roto, compu))],
+              fallas_borrado=[{"OneLibrary": planear_borrado(list(plan.viejas), pen0)[0]}])
+    a_mano: list[str] = []
+    assert sincronizar(tmp_path, pen0, plan, True, a_mano) == 1
+    assert g.pasos.count("borrar") == 1
+    assert any("no reintento" in x for x in a_mano)

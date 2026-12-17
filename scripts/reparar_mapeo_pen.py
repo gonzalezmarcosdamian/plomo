@@ -25,7 +25,6 @@ from __future__ import annotations
 import argparse
 import re
 import shutil
-import subprocess
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -54,10 +53,19 @@ def sin_nodos(xml: str, ids: set[str]) -> tuple[str, int]:
     return NODO.sub(fuera, xml), sacados
 
 
-def nombres_en_pen() -> set[str]:
-    out = subprocess.run([sys.executable, str(RAIZ / "scripts" / "read_pen_playlists.py")],
-                         capture_output=True, text=True, encoding="utf-8").stdout
-    return {re.sub(r"\s+\(\d+\)$", "", l.strip()) for l in out.splitlines()[1:] if l.strip()}
+def a_soltar(mapeo: str, pen: list, compu: list) -> dict[str, str]:
+    """{Id hex: nombre} de las listas mapeadas que faltan en el pen, con plomo.pen.comparar: por ruta
+    entera y normalizada (espacios, mayusculas, NFC), el mismo criterio de sync_pen.py.
+
+    Hasta el 2026-12-17 era `nombre not in pen` contra la salida de read_pen_playlists.py: sin la
+    carpeta (una lista movida con el mismo nombre no faltaba) y sin normalizar. Las raices de la
+    compu que estan en el mapeo se esperan aunque falten enteras del pen.
+    """
+    from plomo.pen import comparar
+    mapeados = set(re.findall(r'<NODE Id="([0-9A-F]+)"', mapeo))
+    raices = {n.ruta[0] for n in compu if len(n.ruta) == 1 and f"{int(n.id):X}" in mapeados}
+    return {f"{int(n.id):X}": n.nombre for n in comparar(pen, compu, raices).faltan
+            if f"{int(n.id):X}" in mapeados}
 
 
 def main() -> None:
@@ -67,22 +75,20 @@ def main() -> None:
 
     import sqlcipher3
     from plomo import config
+    from plomo.pen import leer_pen, nodos_de_la_compu, nodos_del_pen
     from plomo.rekordbox_app import esta_abierto
 
     if esta_abierto():
         raise SystemExit("Rekordbox esta abierto: cerralo (escribe el pen al cerrarse) y volve a correr.")
-    pen = nombres_en_pen()
+    pen = nodos_del_pen(leer_pen(PEN / "export.pdb"))
     con = sqlcipher3.connect(f"file:{config.REKORDBOX_DB_PATH}?mode=ro", uri=True)
     con.execute(f"PRAGMA key='{config.SQLCIPHER_KEY}'")
     con.execute("PRAGMA cipher_compatibility=4")
-    mapa = MAPEOS[0].read_text(encoding="utf-8")
-    mapeados = set(re.findall(r'<NODE Id="([0-9A-F]+)"', mapa))
-    faltan = {}
-    for i, n in con.execute("SELECT ID, Name FROM djmdPlaylist WHERE COALESCE(rb_local_deleted,0)=0"):
-        h = f"{int(i):X}"
-        if h in mapeados and n not in pen:
-            faltan[h] = n
-    con.close()
+    try:
+        compu = nodos_de_la_compu(con)
+    finally:
+        con.close()
+    faltan = a_soltar(MAPEOS[0].read_bytes().decode("utf-8"), pen, compu)
     if not faltan:
         print("El mapeo coincide con el pen: no hay nada que sacar.")
         return

@@ -159,6 +159,33 @@ def test_el_cartel_de_confirmar_el_sync_se_contesta_con_yes():
 
 
 @pytest.mark.unit
+@pytest.mark.parametrize("arranco_al_tildar", [False, True])
+def test_tildar_la_casilla_no_cuenta_como_sync(monkeypatch, arranco_al_tildar):
+    # 2026-12-17: tildar la casilla reescribe playlists3.sync, y esperar_sync tomaba ese cambio de fecha
+    # por el SYNC terminado. Si el SYNC lo arranca el boton, la marca de tiempo va despues de tildar.
+    import plomo.pen_ui as ui
+    reloj, vistos = [1000.0], {}
+
+    def tildar(v):
+        reloj[0] += 10          # Rekordbox escribe playlists3.sync al tildar
+        return True
+
+    monkeypatch.setattr(ui.time, "time", lambda: reloj[0])
+    monkeypatch.setattr(ui, "abrir_sync_manager", lambda: object())
+    monkeypatch.setattr(ui, "asegurar_casilla_del_pen", tildar)
+    monkeypatch.setattr(ui, "confirmar_sync", lambda v: arranco_al_tildar)
+    monkeypatch.setattr(ui, "apretar_sync", lambda v: vistos.setdefault("apreto", True))
+    monkeypatch.setattr(ui, "esperar_sync", lambda marca, antes: vistos.setdefault("antes", antes) and "terminado")
+    monkeypatch.setattr(ui, "esperar_sin_progreso", lambda segundos=0: True)
+    monkeypatch.setattr(ui, "ventana", lambda *a, **k: None)
+    assert ui.sincronizar(Path("playlists3.sync")) == "terminado"
+    if arranco_al_tildar:       # el Yes del cartel ya lo arranco: se cuenta desde antes de tildar
+        assert vistos == {"antes": 1000.0}
+    else:
+        assert vistos == {"apreto": True, "antes": 1010.0}
+
+
+@pytest.mark.unit
 def test_la_casilla_del_pen_tildada_es_azul():
     from plomo.pen_ui import casilla_del_pen, tildada
     # Colores de la casilla "Synchronize playlists with a device" el 17/12: gris = destildada (el

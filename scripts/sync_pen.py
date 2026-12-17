@@ -10,13 +10,18 @@ PASOS
  1. El historial del CDJ a data/tandas_pen/ (antes de abrir Rekordbox, que lo borra).
  2. Copia de la base del pen y del XML de listas en outputs/pen_<fecha>_antes_sync/.
  3. El pen contra la compu: que falta, que cambio, que sobra.
- 4. Abrir Rekordbox, esperar su sync de arranque y apretar SYNC en el Sync Manager.
+ 4. Con Rekordbox cerrado: soltar del mapeo del pen las listas que faltan (con copia) y marcar en el
+    XML las que faltan o cambiaron, con todo su contenido. Abrir Rekordbox, esperar su sync de
+    arranque y apretar SYNC en el Sync Manager (tildando la casilla del pen si esta gris).
  5. Cerrar Rekordbox (escribe el pen al cerrarse) y comparar el pen con la compu, tema por tema.
- 6. Si falta algo o quedo distinto: marcarlo con todo su contenido y repetir 4 y 5 una vez.
+    Se informa lo que cambio en el pen, no lo que dijo la pantalla.
+ 6. Si falta algo o quedo distinto: repetir 4 y 5 una vez (la red).
  7. Recien con lo nuevo en el pen y el SYNC terminado: otra sesion para borrar lo que sobra en
     las dos bibliotecas. Solo nombres que no se confunden por pantalla con ningun otro, nunca una
-    carpeta de arriba de todo, y con el nombre leido en la fila y en el cartel. Se verifica de nuevo.
- 8. Vaciar la cache del pen para poder sacarlo.
+    carpeta de arriba de todo, y con el nombre leido en la fila y en el cartel. Se verifica de nuevo,
+    y lo que quedo se reintenta una vez en otra sesion.
+ 8. Si algo sigue faltando: soltar del mapeo de la Device Library las entradas que apuntan a listas
+    que ya no estan en el pen. Vaciar la cache del pen para poder sacarlo.
 Si algo falla en el medio, Rekordbox se cierra igual (esperando que no haya un SYNC escribiendo)
 y se informa el pen contra la compu como haya quedado.
 
@@ -34,11 +39,13 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import re
 import shutil
 import subprocess
 import sys
 import time
-from collections.abc import Callable
+from collections import Counter
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -155,20 +162,111 @@ def a_marcar(inf: Informe) -> list[str]:
     return [n.id for n in inf.faltan] + [c.id for c, _ in inf.distintas]
 
 
-MAPEOS_DEL_PEN = ("playlists3.sync", "playlists3Plus.sync")
+def describir_sync(pantalla: str, pdb: tuple[float | None, float | None, float | None],
+                   pendientes_antes: int, pendientes_despues: int, cambio: bool) -> str:
+    """Lo que se vio de un SYNC, sin decir "terminado" si el pen quedo igual.
+
+    `pdb`: la fecha de export.pdb antes de apretar SYNC, al terminar el SYNC y con Rekordbox cerrado.
+    `pendientes`: listas que faltan o cambiaron en el pen, antes y despues. `cambio`: cambio_el_pen.
+
+    2026-12-17: dio "terminado" en las dos vueltas y no llevo nada (la casilla del pen estaba
+    destildada), porque la pantalla y la fecha de playlists3.sync no dicen si se copio algo. La fecha
+    de export.pdb tampoco: esa vez se reescribio igual al cerrar Rekordbox, y entre la copia de las
+    14:13 y la de las 14:22 cambio un solo byte (0x14, el contador del encabezado). Lo que manda es
+    el contenido del pen; la fecha se informa como dato.
+    """
+    antes, durante, cerrado = pdb
+    if antes is None or cerrado is None:
+        escrito = "no pude leer la fecha de export.pdb"
+    else:
+        al_terminar = durante if durante is not None else antes
+        cuando = [q for q, si in (("durante el SYNC", al_terminar > antes),
+                                  ("al cerrar Rekordbox", cerrado > al_terminar)) if si]
+        escrito = (f"export.pdb reescrito {' y '.join(cuando)} ({_hora(cerrado)})" if cuando
+                   else f"export.pdb no se reescribio (sigue {_hora(antes)})")
+    corrio = "en pantalla el SYNC corrio" if pantalla == "terminado" else "en pantalla no se vio el progreso del SYNC"
+    if cambio and pendientes_antes:
+        llegaron = max(pendientes_antes - pendientes_despues, 0)
+        quedan = f", quedan {pendientes_despues}" if pendientes_despues else ""
+        return f"copio al pen: llegaron {llegaron} de {pendientes_antes} por llevar{quedan}; {escrito}"
+    if cambio:
+        return f"el pen cambio aunque no habia nada por llevar; {escrito}"
+    if pendientes_antes:
+        return f"NO copio nada: el pen quedo igual y siguen {pendientes_despues} por llevar ({escrito}; {corrio})"
+    return f"no habia nada por llevar y el pen quedo igual ({escrito}; {corrio})"
 
 
-def soltar_del_mapeo(carpeta: Path, ids: list[str], copia: Path) -> int:
+def _hora(t: float) -> str:
+    return dt.datetime.fromtimestamp(t).strftime("%H:%M:%S")
+
+
+def cambio_el_pen(antes: list[Nodo], despues: list[Nodo]) -> bool:
+    """Si cambio alguna lista o carpeta del pen (ruta, tipo o temas), sin importar el orden."""
+    def firma(ns: list[Nodo]) -> Counter:
+        return Counter((n.clave, n.es_carpeta, tuple(map(igual_nombre, n.temas))) for n in ns)
+    return firma(antes) != firma(despues)
+
+
+def a_reintentar(plan: dict[str, list[Borrado]], fallas: dict[str, list[Borrado]],
+                 viejas: Iterable[Nodo]) -> dict[str, list[Borrado]]:
+    """Que se vuelve a intentar borrar, y en que biblioteca.
+
+    La Device Library se lee en export.pdb: se repite lo que sigue ahi, diga lo que diga la pantalla.
+    La OneLibrary va cifrada y no se puede leer: se repite lo que la pantalla no dio por borrado.
+    2026-12-17: "'6 · Puentes' no quedo abierta" dejo dos puentes en la Device Library y hizo falta
+    otra corrida entera de sync_pen.py; en la segunda salieron sin tocar nada.
+    """
+    from plomo.pen_ui import LIBRERIAS
+    quedan = {n.clave for n in viejas}
+    out = {}
+    for libreria, borrables in plan.items():
+        if libreria == LIBRERIAS[0]:           # la Device Library
+            otra_vez = [b for b in borrables if b.nodo.clave in quedan]
+        else:
+            otra_vez = [b for b in borrables if b in fallas.get(libreria, ())]
+        if otra_vez:
+            out[libreria] = otra_vez
+    return out
+
+
+MAPEO_DEVICE_LIBRARY = "playlists3.sync"
+MAPEO_ONELIBRARY = "playlists3Plus.sync"
+MAPEOS_DEL_PEN = (MAPEO_DEVICE_LIBRARY, MAPEO_ONELIBRARY)
+NODO_MAPEO = re.compile(r'<NODE Id="([0-9A-F]+)"[^>]*\bDev_ID="(\d+)"')
+
+
+def colgadas(xml: str, en_pen: Iterable[str], faltan: Iterable[str]) -> list[str]:
+    """IDs de la compu (decimal) cuya entrada del mapeo apunta a una lista que ya no esta en el pen
+    (su Dev_ID no esta en export.pdb) Y que faltan en el pen por ruta (plomo.pen.comparar).
+
+    Las dos cosas: una lista que esta en el pen con otro Dev_ID, soltada, volveria repetida. Solo
+    sirve para el mapeo de la Device Library (playlists3.sync): los Dev_ID de playlists3Plus.sync
+    son de la OneLibrary, que va cifrada (el 17/12, 26 de ellos no estaban en export.pdb).
+    """
+    ids_pen, pedidas = {int(i) for i in en_pen}, {int(i) for i in faltan}
+    out = []
+    for m in NODO_MAPEO.finditer(xml):
+        compu, dev = int(m.group(1), 16), int(m.group(2))
+        if compu and dev and dev not in ids_pen and compu in pedidas:
+            out.append(str(compu))
+    return out
+
+
+def soltar_del_mapeo(carpeta: Path, ids: list[str], copia: Path,
+                     mapeos: tuple[str, ...] = MAPEOS_DEL_PEN) -> int:
     """Saca esas listas del mapeo de sync del pen (copiandolo antes a `copia`), para que el
     proximo SYNC las cree de nuevo. Con Rekordbox cerrado. Devuelve cuantas entradas saco.
 
-    2026-12-17: tres listas renombradas no llegaban al pen ni marcadas con marcar_cambio,
-    porque su entrada del mapeo apuntaba a listas que ya se habian borrado del pen."""
+    2026-12-17: tres listas renombradas no llegaban al pen ni marcadas con marcar_cambio. Su
+    entrada del mapeo apuntaba a las listas del pen con el nombre de la manana (Dev_ID 287, 44 y 41,
+    que seguian en el pen); soltarlas las hizo llegar. Esa vez la casilla del pen tambien estaba
+    destildada, asi que no esta probado que soltar fuera necesario: es inofensivo para las que
+    faltan por nombre, y Rekordbox hace lo mismo con una lista renombrada (crea otra)."""
     from reparar_mapeo_pen import sin_nodos
     hex_ids = {f"{int(i):X}" for i in ids}
     copia.mkdir(parents=True, exist_ok=True)
     total = 0
-    for nombre in MAPEOS_DEL_PEN:
+    for nombre in mapeos:
         f = carpeta / nombre
         if not f.exists():
             continue
@@ -178,6 +276,64 @@ def soltar_del_mapeo(carpeta: Path, ids: list[str], copia: Path) -> int:
         f.write_bytes(txt.encode("utf-8"))
         total += n
     return total
+
+
+def _copia_del_mapeo(motivo: str) -> Path:
+    """Una carpeta nueva en outputs para la copia del mapeo: dos en el mismo segundo no se pisan."""
+    from plomo import config
+    base = config.BACKUP_FOLDER / f"pen_{dt.datetime.now():%Y%m%d_%H%M%S}_mapeo_{motivo}"
+    destino, n = base, 2
+    while destino.exists():
+        destino, n = base.with_name(f"{base.name}_{n}"), n + 1
+    return destino
+
+
+def _rekordbox_cerrado(que: str) -> None:
+    from plomo import rekordbox_app as rb
+    if rb.esta_abierto():
+        raise SystemExit(f"Rekordbox esta abierto: no toco {que} (lo pisaria al cerrarse)")
+
+
+def preparar_sync(carpeta: Path, inf: Informe) -> None:
+    """Con Rekordbox cerrado y antes de abrirlo: suelta del mapeo del pen las listas que faltan (con
+    copia) y marca en el XML las que faltan o cambiaron, con todo su contenido.
+
+    Las que estan en el pen con otros temas (distintas) se marcan pero no se sueltan: soltadas,
+    volverian repetidas. 2026-12-17: esto pasaba recien despues del SYNC (1) y costaba un ciclo
+    entero (abrir, sync de arranque, SYNC, cerrar) cada vez que habia algo renombrado.
+    """
+    from plomo import rekordbox_db
+    ids = a_marcar(inf)
+    if not ids:
+        return
+    _rekordbox_cerrado("el mapeo del pen ni el XML de listas")
+    faltan = [n.id for n in inf.faltan]
+    if faltan:
+        copia = _copia_del_mapeo("antes_sync")
+        print(f"  sueltas del mapeo del pen: {soltar_del_mapeo(carpeta, faltan, copia)} entradas, "
+              f"de {len(faltan)} listas que faltan (copia en {copia})")
+    print(f"  marcadas en el XML: {rekordbox_db.marcar_cambio(ids)} (las {len(ids)} que faltan o cambiaron, "
+          "con todo su contenido)")
+
+
+def soltar_colgadas(carpeta: Path, pen: list[Nodo], inf: Informe) -> int:
+    """Al final, con Rekordbox cerrado: suelta del mapeo de la Device Library las entradas `colgadas`
+    (apuntan a una lista que ya no esta en el pen, y su lista de la compu falta por ruta), para que el
+    proximo SYNC, de este script o a mano, las cree. La OneLibrary no se toca: no se puede leer."""
+    f = carpeta / MAPEO_DEVICE_LIBRARY
+    if not inf.faltan or not f.exists():
+        return 0
+    ids = colgadas(f.read_bytes().decode("utf-8"), {n.id for n in pen}, {n.id for n in inf.faltan})
+    if not ids:
+        return 0
+    from plomo import rekordbox_app as rb
+    if rb.esta_abierto():
+        print(f"  mapeo de la Device Library: {len(ids)} entradas colgadas, pero Rekordbox esta abierto: no lo toco")
+        return 0
+    copia = _copia_del_mapeo("colgadas")
+    n = soltar_del_mapeo(carpeta, ids, copia, mapeos=(MAPEO_DEVICE_LIBRARY,))
+    print(f"  mapeo de la Device Library: {n} entradas colgadas sueltas (copia en {copia})")
+    return n
 
 
 # ------------------------------------------------------------- compu y pen
@@ -263,17 +419,27 @@ def cerrar_rekordbox() -> None:
         raise SystemExit("Rekordbox no se cerro: no se puede verificar el pen")
 
 
-def borrar_en_pen(borrables: list[Borrado], letra: str, ensayo: bool = False) -> list[str]:
-    """Borra en las dos bibliotecas. Si una fila falla, cierra lo que haya quedado abierto y sigue;
-    si no puede cerrarlo, para (limpiar_carteles levanta NoSeVe)."""
+def en_las_dos(borrables: list[Borrado]) -> dict[str, list[Borrado]]:
     from plomo import pen_ui as ui
-    resultados = []
+    return {libreria: list(borrables) for libreria in ui.LIBRERIAS} if borrables else {}
+
+
+def borrar_en_pen(plan: dict[str, list[Borrado]], letra: str, ensayo: bool = False) -> dict[str, list[Borrado]]:
+    """Borra lo de cada biblioteca. Si una fila falla, cierra lo que haya quedado abierto y sigue;
+    si no puede cerrarlo, para (limpiar_carteles levanta NoSeVe). Devuelve lo que no quedo borrado,
+    por biblioteca (con `ensayo`, todo: se aprieta Cancel)."""
+    from plomo import pen_ui as ui
+    fallas: dict[str, list[Borrado]] = {}
     ui.abrir_devices(letra)
-    for libreria in ui.LIBRERIAS:
+    for libreria, borrables in plan.items():
+        if not borrables:
+            continue
         try:
             ui.preparar_libreria(libreria, set(HIJAS_LIBRERIA))
         except ui.NoSeVe as e:
-            resultados.append(f"{libreria}: no pude abrirla ({e}); lo de ahi va a mano")
+            # hasta el 17/12 este aviso se guardaba en una lista que nadie mostraba
+            print(f"  {libreria}: no pude abrirla ({e})")
+            fallas[libreria] = list(borrables)
             continue
         for b in borrables:
             try:
@@ -283,9 +449,18 @@ def borrar_en_pen(borrables: list[Borrado], letra: str, ensayo: bool = False) ->
             except Exception as e:  # noqa: BLE001 — se informa por fila; lo que quedo abierto se cierra
                 ui.limpiar_carteles()
                 r = f"NO: {type(e).__name__}: {e}"
-            resultados.append(f"{libreria}: {b.nodo.nombre} -> {r}")
-            print("  " + resultados[-1])
-    return resultados
+            print(f"  {libreria}: {b.nodo.nombre} -> {r}")
+            if r != "borrada":
+                fallas.setdefault(libreria, []).append(b)
+    return fallas
+
+
+def fecha_pdb(carpeta: Path) -> float | None:
+    """La fecha de export.pdb del pen, o None si no se puede leer."""
+    try:
+        return (carpeta / "export.pdb").stat().st_mtime
+    except OSError:
+        return None
 
 
 def vaciar_cache(carpeta: Path) -> bool:
@@ -333,51 +508,97 @@ def ensayar(carpeta: Path, nombre: str) -> None:
     if a_mano:
         raise SystemExit(a_mano[0])
     ui.consciente_dpi()
-    sesion(carpeta, lambda: borrar_en_pen(borrables, carpeta.drive.rstrip(":"), ensayo=True))
+    sesion(carpeta, lambda: borrar_en_pen(en_las_dos(borrables), carpeta.drive.rstrip(":"), ensayo=True))
 
 
-def sincronizar(carpeta: Path, esperadas: set[str], borrar: bool, a_mano: list[str]) -> int:
-    """Los pasos 4 a 8.
+def _sync_observado(carpeta: Path) -> tuple[str, float | None, float | None]:
+    """Dentro de la sesion: lo que dijo la pantalla, y la fecha de export.pdb antes y despues del SYNC."""
+    from plomo import pen_ui as ui
+    antes = fecha_pdb(carpeta)
+    pantalla = ui.sincronizar(carpeta / MAPEO_DEVICE_LIBRARY)
+    return pantalla, antes, fecha_pdb(carpeta)
+
+
+def sync_con_red(carpeta: Path, esperadas: set[str], pen: list[Nodo],
+                 inf: Informe) -> tuple[str, list[Nodo], Informe]:
+    """Pasos 4 a 6: preparar, SYNC y leer el pen; si falta algo, una vez mas. Devuelve lo que dijo la
+    pantalla en el ultimo SYNC y el pen leido despues."""
+    pantalla = ""
+    for intento in (1, 2):
+        pendientes = a_marcar(inf)
+        if intento == 2:
+            if not pendientes:
+                break
+            print(f"quedaron {len(pendientes)} listas sin llevar: repito el SYNC una vez")
+        preparar_sync(carpeta, inf)
+        print(f"SYNC ({intento})...")
+        pantalla, antes, durante = sesion(carpeta, lambda: _sync_observado(carpeta))
+        pen_despues, inf = informe(carpeta, esperadas)
+        print("  " + describir_sync(pantalla, (antes, durante, fecha_pdb(carpeta)), len(pendientes),
+                                    len(a_marcar(inf)), cambio_el_pen(pen, pen_despues)))
+        pen = pen_despues
+    return pantalla, pen, inf
+
+
+def _sesion_de_borrado(carpeta: Path, plan: dict[str, list[Borrado]]) -> dict[str, list[Borrado]]:
+    try:
+        return sesion(carpeta, lambda: borrar_en_pen(plan, carpeta.drive.rstrip(":")))
+    except Exception as e:  # noqa: BLE001 — una falla de pantalla que no se ataja por fila: todo cuenta como no borrado
+        print(f"  el borrado paro: {type(e).__name__}: {e}")
+        return plan
+
+
+def borrar_lo_que_sobra(carpeta: Path, esperadas: set[str], pen: list[Nodo], inf: Informe,
+                        a_mano: list[str]) -> tuple[list[Nodo], Informe]:
+    """Paso 7: borra lo que sobra en las dos bibliotecas y relee el pen. Lo que quedo se reintenta UNA
+    vez, en otra sesion de Rekordbox (`a_reintentar`). Si despues de borrar falta o cambio algo que
+    estaba bien, no se insiste: se borro de mas y hay que mirarlo."""
+    borrables, no = planear_borrado(list(inf.viejas), pen)
+    a_mano += no
+    plan = en_las_dos(borrables)
+    for vuelta in (1, 2):
+        if not plan:
+            return pen, inf
+        print("borrando lo que sobra en el pen..." if vuelta == 1 else
+              "reintento en otra sesion de Rekordbox, una sola vez: "
+              + "; ".join(f"{lib}: {', '.join(b.nodo.nombre for b in bs)}" for lib, bs in plan.items()))
+        fallas = _sesion_de_borrado(carpeta, plan)
+        pen, inf = informe(carpeta, esperadas)
+        if inf.faltan or inf.distintas:
+            a_mano.append("despues de borrar falta o cambio algo en el pen: no reintento, revisar a mano")
+            return pen, inf
+        plan = a_reintentar(plan, fallas, inf.viejas)
+    a_mano += [f"{lib}: quedo sin borrar despues de dos sesiones: {', '.join(b.nodo.nombre for b in bs)}"
+               for lib, bs in plan.items()]
+    return pen, inf
+
+
+def sincronizar(carpeta: Path, pen0: list[Nodo], plan: Informe, borrar: bool, a_mano: list[str]) -> int:
+    """Los pasos 4 a 8, desde el pen leido al empezar (`pen0`, `plan`).
 
     El borrado va en una sesion aparte, despues de leer el pen: solo si el SYNC termino y lo nuevo
     ya llego. Si no, lo viejo queda (mejor dos versiones que ninguna). Cualquier error para, cierra
     Rekordbox (sesion) y se verifica igual.
     """
     from plomo import pen_ui as ui
-    from plomo import rekordbox_db
     ui.consciente_dpi()
-    estado, inf = "", None
+    esperadas = raices(pen0)
     try:
-        for intento in (1, 2):
-            print(f"SYNC ({intento})...")
-            estado = sesion(carpeta, lambda: ui.sincronizar(carpeta / "playlists3.sync"))
-            print(f"  {estado}")
-            pen, inf = informe(carpeta, esperadas)
-            ids = a_marcar(inf)
-            if not ids or intento == 2:
-                break
-            print(f"quedaron {len(ids)} listas sin llevar: las suelto del mapeo del pen, las marco con todo su "
-                  "contenido y repito el SYNC")
-            from plomo import config
-            copia = config.BACKUP_FOLDER / f"pen_{dt.datetime.now():%Y%m%d_%H%M%S}_mapeo"
-            # solo las que faltan: una lista que esta en el pen con otros temas, soltada, volveria repetida
-            faltan = [n.id for n in inf.faltan]
-            print(f"  sueltas del mapeo: {soltar_del_mapeo(carpeta, faltan, copia)} entradas (copia en {copia})")
-            print(f"  marcadas: {rekordbox_db.marcar_cambio(ids)}")
+        pantalla, pen, inf = sync_con_red(carpeta, esperadas, pen0, plan)
         if borrar and inf.viejas:
-            if estado != "terminado" or inf.faltan or inf.distintas:
+            if pantalla != "terminado" or inf.faltan or inf.distintas:
                 a_mano.append("no borre lo que sobra: el SYNC no termino o no llevo todo, y lo viejo queda "
                               "hasta que llegue lo nuevo")
             else:
-                borrables, no = planear_borrado(list(inf.viejas), pen)
-                a_mano += no
-                if borrables:
-                    print("borrando lo que sobra en el pen...")
-                    sesion(carpeta, lambda: borrar_en_pen(borrables, carpeta.drive.rstrip(":")))
-                    _, inf = informe(carpeta, esperadas)
+                pen, inf = borrar_lo_que_sobra(carpeta, esperadas, pen, inf, a_mano)
     except Exception as e:  # noqa: BLE001 — se informa, Rekordbox ya quedo cerrado, y se verifica igual
         print(f"\nPARO: {type(e).__name__}: {e}")
-        _, inf = informe(carpeta, esperadas)
+        pen, inf = informe(carpeta, esperadas)
+    if inf.faltan:
+        try:
+            soltar_colgadas(carpeta, pen, inf)
+        except Exception as e:  # noqa: BLE001 — el mapeo queda como estaba; se informa
+            print(f"  no pude revisar el mapeo de la Device Library: {type(e).__name__}: {e}")
     print("\nEL PEN CONTRA LA COMPU, DESPUES DEL SYNC")
     print("\n".join(lineas_informe(inf)))
     for linea in a_mano:
@@ -420,7 +641,7 @@ def main() -> None:
     print(f"copia del pen: {respaldar(a.carpeta, fecha)}")
     # lo de a mano se vuelve a planear despues del SYNC, contra el pen de ese momento
     a_mano = [x for x in a_mano if x.endswith("(--sin-borrar)")]
-    sys.exit(sincronizar(a.carpeta, raices(pen0), not a.sin_borrar, a_mano))
+    sys.exit(sincronizar(a.carpeta, pen0, plan, not a.sin_borrar, a_mano))
 
 
 if __name__ == "__main__":

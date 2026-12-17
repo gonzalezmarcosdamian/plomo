@@ -370,7 +370,10 @@ def confirmar_sync(v) -> bool:
 def esperar_sync(marca: Path, antes: float, segundos: float = ESPERA_SYNC_S) -> str:
     """'terminado' cuando la ventana de progreso aparecio y se fue, o el pen se escribio sin progreso
     a la vista; 'sin progreso' si en un minuto no paso ninguna de las dos; '' si no termino a tiempo.
-    Lo que haya quedado lo dice despues la verificacion contra la compu."""
+
+    'terminado' es lo que se vio en pantalla, no que se haya copiado algo: el 2026-12-17 lo dio dos
+    veces con la casilla del pen destildada. Lo que haya quedado lo dice despues la verificacion
+    contra la compu (sync_pen.describir_sync)."""
     vio_progreso = bool(esperar(lambda: ventana(SYNC_MANAGER, alto_max=ALTO_PROGRESO), 15))
     inicio = time.time()
     while time.time() - inicio < segundos:
@@ -405,13 +408,17 @@ def esperar_sin_progreso(segundos: float = ESPERA_SYNC_S) -> bool:
 def sincronizar(marca: Path) -> str:
     """Abre el Sync Manager, aprieta SYNC (compu -> pen), espera a que termine y lo cierra.
 
-    Devuelve 'terminado' o 'sin progreso'. Solo 'terminado' habilita a borrar lo que sobra.
+    Devuelve 'terminado' o 'sin progreso': lo que se vio en pantalla. Si se copio algo lo dice la
+    lectura del pen despues de cerrar Rekordbox. Solo 'terminado' habilita a borrar lo que sobra.
     """
     v = abrir_sync_manager()
     antes = time.time()
     # al tildar la casilla, Rekordbox puede preguntar si arranca el sync: si se le dijo que si, ya arranco
     arranco = asegurar_casilla_del_pen(v) and confirmar_sync(v)
     if not arranco:
+        # Tildar la casilla reescribe playlists3.sync, y esperar_sync tomaba ese cambio de fecha por el
+        # SYNC terminado (2026-12-17). Si el SYNC lo arranca el boton, se cuenta desde el boton.
+        antes = time.time()
         apretar_sync(v)
         confirmar_sync(v)
     estado = esperar_sync(marca, antes)
