@@ -22,7 +22,7 @@
 - ✅ Backup de master.db Y masterPlaylists6.xml antes de cada cambio
 - ✅ Per-track commit (no bulk inserts >50)
 - ✅ IDs random `random.randint(1500000000, 4000000000)`
-- ✅ `rb_local_usn` incremental (leer MAX, sumar +1)
+- ✅ `rb_local_usn` del contador de Rekordbox (`agentRegistry.localUpdateCount`, con `rekordbox_db.next_usn`), no `MAX(rb_local_usn)`
 - ✅ DB integrity check después de cada cambio (`PRAGMA integrity_check`)
 - ✅ Verificar en Rekordbox antes de avanzar al siguiente lote
 

@@ -16,7 +16,8 @@ considera suya y que ya se corrompio una vez. Tu default es la prudencia.
 2. Backup de `master.db` y `masterPlaylists6.xml`.
 3. IDs nuevos en rango 32-bit: `random.randint(1500000000, 4000000000)`. Un ID
    mayor no mapea a hex de 8 chars en el XML y la playlist aparece vacia en la UI.
-4. `rb_local_usn` incremental: leer MAX y sumar 1. Nunca NULL en filas nuevas.
+4. `rb_local_usn` del contador de Rekordbox (`agentRegistry.localUpdateCount`, con `rekordbox_db.next_usn`), nunca
+   `MAX(rb_local_usn)` de una tabla. Nunca NULL en filas nuevas.
 5. Playlist nueva en la DB requiere su `<NODE>` en `masterPlaylists6.xml`.
 6. `PRAGMA integrity_check` despues de cada cambio.
 7. Commit por track. Nada de bulk inserts de mas de 50.
@@ -57,7 +58,7 @@ mano. El protocolo de recuperacion es fresh library mas restore por FolderPath.
   la base quedo libre. Leer con sqlcipher3 `mode=ro` no molesta a nadie. Si otra sesion pide la
   base, se le contesta corto: "dale" o "espera, escribo X".
 - **Los numeros de cambio salen del contador de Rekordbox**, `agentRegistry.localUpdateCount`, y
-  el contador se sube (`build_set.next_usn`, igual que pyrekordbox `increment_local_usn`). Con
+  el contador se sube (`rekordbox_db.next_usn`, igual que pyrekordbox `increment_local_usn`). Con
   `MAX(rb_local_usn)` de la tabla, el 157 quedo en 102485 con el contador en 105981.
 - **Un cambio a una lista que ya esta en el pen puede no llegar.** Con el 157 fallaron tres Sync
   Manager seguidos: seguia con el nombre viejo y con Fading Out. Funciono exportar esa lista a
@@ -101,8 +102,8 @@ Antes de pisar una lista de Spotify, leerla y compararla con lo ultimo publicado
 ## Despues de importar, ningun id provisorio (2026-12-14)
 
 Lo bajado de Muzpa vive como `muzpa:NNN` hasta importarse. Despues de `importar.py`, cambiar TODOS por el ContentID real:
-set, configs, arboles y el `_pool` de cada receta. `grep -rn "muzpa:" data/set_targets data/set_configs data/arboles` tiene
-que dar cero antes de escribir Rekordbox. El 2026-12-14 quedo Nobody Knows en el pool y lo encontro el revisor.
+set, configs, arboles y el `_pool` de cada receta. `pasar_a_rekordbox.py ... --dry` lo controla por los content_id (desde el
+2026-12-17; el `grep "muzpa:"` daba falso positivo por el texto de `_nota`) y corta antes de escribir Rekordbox. El 2026-12-14 quedo Nobody Knows en el pool y lo encontro el revisor.
 
 ## El pipeline de importacion
 
