@@ -18,8 +18,10 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 puentes nuevos. El SYNC a mano llevo todo; los tres de `sync_pen.py` de la v18 no habian llevado nada. No se sabe si la
 diferencia es la mano u otra cosa (entre una y otra cambiaron nombres y marcas de fecha). Quedan 4 listas viejas que el SYNC no
 borra porque cambiaron de nombre: el 169 "— 1h50", la 2B "· 30'" y los puentes Control > Infusion e Infusion > Olimpo.
+El DJ dijo que se borren ("Sí, borralas"), pero cuando se fue a hacer el pen ya no estaba enchufado: quedan para la
+proxima vez que se enchufe, con `python scripts/sync_pen.py` (copia, SYNC, borrado por pantalla y verificacion).
 
-**Mejoras.** Lo que cada vuelta reescribia en la carpeta temporal paso al proyecto, con 22 tests (466 en total, todos pasan):
+**Mejoras.** Lo que cada vuelta reescribia en la carpeta temporal paso al proyecto, con 21 tests (470 en total, todos pasan):
 - `pasar_a_rekordbox.py`: seis comandos y un verificador suelto en uno; la v21 entro en 2 minutos.
 - `mezclar.py --plan`: la duracion del mix sin renderizar (antes: render entero en segundo plano y matar el proceso).
 - `juez_pros.py` (y `plomo.juez_pros`): el juez sobre la receta, con `--cambio A=B`; 2 s. Da lo mismo que el de la carpeta.
