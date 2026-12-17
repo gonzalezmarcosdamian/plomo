@@ -3826,10 +3826,10 @@ Linea Zero y Kashmir. OK de la referencia (pros y sus tandas) y sin rachas de ba
 | 11 | M.O.S. | Skywalkers (Extended Mix) | 126 | 5.6 |
 
 
-## Set 168. 168. NAVIDAD 2026 — 2h01
-**Armado:** 2026-12-16  
+## Set 168. 168. NAVIDAD 2026 — 2h17
+**Armado:** 2026-12-17  
 **Duracion:** 2.0h  
-**Tracks:** 22  
+**Tracks:** 25  
 **BPM range:** 100-140  
 
 | # | Artist | Title | BPM | E |
@@ -3845,17 +3845,20 @@ Linea Zero y Kashmir. OK de la referencia (pros y sus tandas) y sin rachas de ba
 | 9 | Mariano Mellino | Shimo Kitazawa (Original Mix) | 123 | 5.8 |
 | 10 | Jamie Stevens | Zero Dark (Original Mix) | 122 | 5.3 |
 | 11 | Jeremy Olander, Kamaliza | Zanzibar (Sthlm Edit) | 122 | 4.4 |
-| 12 | NUFECTS | Inferno (Extended Mix) | 123 | 5.9 |
-| 13 | Rauschhaus, Peer Kusiv | Mesopotamia (Extended Mix) | 123 | 5.3 |
-| 14 | This Guy Ben | Pulente (Extended Mix) | 124 | 6.4 |
-| 15 | Guy J | Evo (Original Mix) | 123 | 5.5 |
-| 16 | Simon Vuarambon | Grey Area (Original Mix) | 123 | 5.7 |
-| 17 | Kamilo Sanclemente | Tangiers (Original Mix) | 123 | 6.9 |
-| 18 | Durante, Mayro | Mantra (Extended Mix) | 124 | 6.0 |
-| 19 | Albuquerque | Permission (Original Mix) | 126 | 1.4 |
-| 20 | Ezequiel Arias | Estimulo (Extended Mix) | 125 | 2.2 |
-| 21 | Kostya Outta | Through The Clouds (Original Mix) | 124 | 5.0 |
-| 22 | D-Nox | Your Love (Extended Mix) | 124 | 5.6 |
+| 12 | Golan Zocher, Ojeni, NETAAA | Magma (COQUEIT Extended Mix) | 124 | 6.2 |
+| 13 | NUFECTS | Inferno (Extended Mix) | 123 | 5.9 |
+| 14 | Rauschhaus, Peer Kusiv | Mesopotamia (Extended Mix) | 123 | 5.3 |
+| 15 | This Guy Ben | Pulente (Extended Mix) | 124 | 6.4 |
+| 16 | COQUEIT | Crisopea (Original Mix) | 123 | 5.8 |
+| 17 | Guy J | Evo (Original Mix) | 123 | 5.5 |
+| 18 | COQUEIT | Lost in My Head (Original Mix) | 122 | 6.2 |
+| 19 | Simon Vuarambon | Grey Area (Original Mix) | 123 | 5.7 |
+| 20 | Kamilo Sanclemente | Tangiers (Original Mix) | 123 | 6.9 |
+| 21 | Durante, Mayro | Mantra (Extended Mix) | 124 | 6.0 |
+| 22 | Albuquerque | Permission (Original Mix) | 126 | 1.4 |
+| 23 | Ezequiel Arias | Estimulo (Extended Mix) | 125 | 2.2 |
+| 24 | Kostya Outta | Through The Clouds (Original Mix) | 124 | 5.0 |
+| 25 | D-Nox | Your Love (Extended Mix) | 124 | 5.6 |
 
 
 ## Set 169. 169. NAVIDAD 2026 · tramo oscuro — 1h49

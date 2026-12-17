@@ -1,7 +1,7 @@
 # NAVIDAD 2026 · Árbol
 
 > **Al 17/12:** esta hoja es la del 168 v23 (2h17), con Magma (#12), Crisopea (#16) y Lost in My Head (#18), y el 169 v17
-> (1h49), que no cambia. La v23 está en Spotify; Rekordbox y el pen siguen con la v21 (2h01).
+> (1h49), que no cambia. La v23 está en Spotify y en Rekordbox (17/12, igual a la receta, con el árbol); el pen sigue con la v21 (2h01) hasta el próximo sync.
 > En Rekordbox y en el pen todo lo de Navidad vive junto, arriba de todo en `0 Fechas`:
 > `0 Fechas / NAVIDAD 2026`, con el 168, este árbol, el pool del 168, el 169, el 165 con su pool, el 166 y el 167, en ese orden.
 
