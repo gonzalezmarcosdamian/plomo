@@ -3,18 +3,19 @@
  "ofrecidos": [
   {
    "set": "168",
-   "lugar": 8,
+   "lugar": null,
    "content_id": "133774068",
    "titulo": "Lost Boy - Wasting Time",
    "fecha": "2026-12-15",
    "version": "v15",
    "elegido": false,
    "en_lugar_de": null,
-   "_lugar_v24": "ofrecido para el #8 de su version; desde la v24 ese lugar ya no esta: Empathy > Shimo Kitazawa va directo ('sonaba bien esa transicion') y el #8 es Shimo"
+   "_lugar_v24": "ofrecido para el #8 de su version, el lugar entre Empathy y Shimo Kitazawa, que desde la v24 no existe: 'lugar' queda vacio para que no se confunda con el #8 de hoy (Shimo)",
+   "lugar_original": 8
   },
   {
    "set": "168",
-   "lugar": 8,
+   "lugar": null,
    "content_id": null,
    "titulo": "Booka Shade - Night Falls (Jody Wisternoff Remix)",
    "fecha": "2026-12-15",
@@ -22,44 +23,48 @@
    "elegido": false,
    "nota": "solo en Spotify, no esta en la biblioteca; lugar segun la bitacora del 15/12",
    "en_lugar_de": null,
-   "_lugar_v24": "ofrecido para el #8 de su version; desde la v24 ese lugar ya no esta: Empathy > Shimo Kitazawa va directo ('sonaba bien esa transicion') y el #8 es Shimo"
+   "_lugar_v24": "ofrecido para el #8 de su version, el lugar entre Empathy y Shimo Kitazawa, que desde la v24 no existe: 'lugar' queda vacio para que no se confunda con el #8 de hoy (Shimo)",
+   "lugar_original": 8
   },
   {
    "set": "168",
-   "lugar": 8,
+   "lugar": null,
    "content_id": "219485196",
    "titulo": "Serge Canteros - Heart Lifter",
    "fecha": "2026-12-16",
    "version": "v18",
    "elegido": false,
    "en_lugar_de": null,
-   "_lugar_v24": "ofrecido para el #8 de su version; desde la v24 ese lugar ya no esta: Empathy > Shimo Kitazawa va directo ('sonaba bien esa transicion') y el #8 es Shimo"
+   "_lugar_v24": "ofrecido para el #8 de su version, el lugar entre Empathy y Shimo Kitazawa, que desde la v24 no existe: 'lugar' queda vacio para que no se confunda con el #8 de hoy (Shimo)",
+   "lugar_original": 8
   },
   {
    "set": "168",
-   "lugar": 8,
+   "lugar": null,
    "content_id": "135706546",
    "titulo": "Lost Boy - Ahista",
    "fecha": "2026-12-16",
    "version": "v18",
    "elegido": false,
    "en_lugar_de": null,
-   "_lugar_v24": "ofrecido para el #8 de su version; desde la v24 ese lugar ya no esta: Empathy > Shimo Kitazawa va directo ('sonaba bien esa transicion') y el #8 es Shimo"
+   "_lugar_v24": "ofrecido para el #8 de su version, el lugar entre Empathy y Shimo Kitazawa, que desde la v24 no existe: 'lugar' queda vacio para que no se confunda con el #8 de hoy (Shimo)",
+   "lugar_original": 8
   },
   {
    "set": "168",
-   "lugar": 8,
+   "lugar": null,
    "content_id": "102288890",
    "titulo": "PRAANA - Dive",
    "fecha": "2026-12-16",
    "version": "v18",
    "elegido": false,
    "en_lugar_de": null,
-   "_lugar_v24": "ofrecido para el #8 de su version; desde la v24 ese lugar ya no esta: Empathy > Shimo Kitazawa va directo ('sonaba bien esa transicion') y el #8 es Shimo"
+   "_lugar_v24": "ofrecido para el #8 de su version, el lugar entre Empathy y Shimo Kitazawa, que desde la v24 no existe: 'lugar' queda vacio para que no se confunda con el #8 de hoy (Shimo)",
+   "lugar_original": 8
   },
   {
    "set": "168",
-   "lugar": 8,
+   "lugar": null,
    "content_id": "258437382",
    "titulo": "Niceshot - Earthrise",
    "fecha": "2026-12-16",
@@ -67,30 +72,33 @@
    "elegido": true,
    "nota": "no lo eligio de Opciones; entro en la v21 por medida y, frenado por el revisor, el DJ dijo 'Earthrise va'",
    "en_lugar_de": "206444696",
-   "_lugar_v24": "ofrecido para el #8 de su version; desde la v24 ese lugar ya no esta: Empathy > Shimo Kitazawa va directo ('sonaba bien esa transicion') y el #8 es Shimo",
-   "sacado": "'no me gusta y saque esa' (2026-12-17, lo salteo en el CDJ)"
+   "_lugar_v24": "ofrecido para el #8 de su version, el lugar entre Empathy y Shimo Kitazawa, que desde la v24 no existe: 'lugar' queda vacio para que no se confunda con el #8 de hoy (Shimo)",
+   "sacado": "'no me gusta y saque esa' (2026-12-17, lo salteo en el CDJ)",
+   "lugar_original": 8
   },
   {
    "set": "168",
-   "lugar": 8,
+   "lugar": null,
    "content_id": "145296301",
    "titulo": "Cendryma - Opulence",
    "fecha": "2026-12-16",
    "version": "v20",
    "elegido": false,
    "en_lugar_de": "206444696",
-   "_lugar_v24": "ofrecido para el #8 de su version; desde la v24 ese lugar ya no esta: Empathy > Shimo Kitazawa va directo ('sonaba bien esa transicion') y el #8 es Shimo"
+   "_lugar_v24": "ofrecido para el #8 de su version, el lugar entre Empathy y Shimo Kitazawa, que desde la v24 no existe: 'lugar' queda vacio para que no se confunda con el #8 de hoy (Shimo)",
+   "lugar_original": 8
   },
   {
    "set": "168",
-   "lugar": 8,
+   "lugar": null,
    "content_id": "98116821",
    "titulo": "UCCELLI - The Soul Flows (Michael A Remix)",
    "fecha": "2026-12-16",
    "version": "v20",
    "elegido": false,
    "en_lugar_de": "206444696",
-   "_lugar_v24": "ofrecido para el #8 de su version; desde la v24 ese lugar ya no esta: Empathy > Shimo Kitazawa va directo ('sonaba bien esa transicion') y el #8 es Shimo"
+   "_lugar_v24": "ofrecido para el #8 de su version, el lugar entre Empathy y Shimo Kitazawa, que desde la v24 no existe: 'lugar' queda vacio para que no se confunda con el #8 de hoy (Shimo)",
+   "lugar_original": 8
   },
   {
    "set": "168",

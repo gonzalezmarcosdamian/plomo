@@ -141,7 +141,7 @@ def main() -> None:
         ids = [str(t["content_id"]) for t in tracks]
         lugar = ids.index(a.entra) + 1
         print(f"\nset {n}, #{lugar}:")
-        avisos += [f"set {n}: {x}" for x in chequear(a.set, lugar, ids, a.entra, pool, set(a.generos or GENEROS_PEAK))]
+        avisos += [f"set {n}: {x}" for x in chequear(n, lugar, ids, a.entra, pool, set(a.generos or GENEROS_PEAK))]
         ok, tablas = juzgar([camelot(pool[i]["key"]) for i in ids], [float(pool[i]["bpm"]) for i in ids], con_dj=False)
         fuera = [f"{f.medida} {f.valor:.2f}" for f in tablas["pros"] if not f.ok]
         print(f"  juez de los pros: {'OK' if ok else 'FUERA (' + ', '.join(fuera) + ')'}")

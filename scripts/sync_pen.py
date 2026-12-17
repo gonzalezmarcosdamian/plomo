@@ -360,7 +360,9 @@ def sincronizar(carpeta: Path, esperadas: set[str], borrar: bool, a_mano: list[s
                   "contenido y repito el SYNC")
             from plomo import config
             copia = config.BACKUP_FOLDER / f"pen_{dt.datetime.now():%Y%m%d_%H%M%S}_mapeo"
-            print(f"  sueltas del mapeo: {soltar_del_mapeo(carpeta, ids, copia)} entradas (copia en {copia})")
+            # solo las que faltan: una lista que esta en el pen con otros temas, soltada, volveria repetida
+            faltan = [n.id for n in inf.faltan]
+            print(f"  sueltas del mapeo: {soltar_del_mapeo(carpeta, faltan, copia)} entradas (copia en {copia})")
             print(f"  marcadas: {rekordbox_db.marcar_cambio(ids)}")
         if borrar and inf.viejas:
             if estado != "terminado" or inf.faltan or inf.distintas:
