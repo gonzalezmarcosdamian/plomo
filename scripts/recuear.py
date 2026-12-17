@@ -12,11 +12,15 @@ Uso:
 
 `--receta` lee los temas de data/set_targets/set_NNN.json y no de la playlist de Rekordbox: sirve
 cuando el set cambio en Spotify y Rekordbox todavia no (el 168 v14 el 2026-12-15).
+
+Un tema que ya tiene exactamente estos cues no se reescribe (cada reescritura deja 10 lapidas en
+djmdCue: 108 mil el 2026-12-17). Si no hay nada que escribir no hace backup. Escribiendo corta con
+menos de 5 GB libres; `--sin-backup` es para cuando el backup lo hizo quien llama (pasar_a_rekordbox).
 """
 from __future__ import annotations
 
 import argparse
-import subprocess
+import json
 import sys
 from pathlib import Path
 
@@ -43,12 +47,43 @@ def ids_de_receta(num: str, con_pool: bool = False, carpeta: Path = RAIZ / "data
     return [i for i in ids if i.isdigit() != sin_importar]
 
 
+def cues_iguales(con, content_id: str, analisis) -> bool:
+    """Si el tema ya tiene exactamente los cues que escribiria apply_cues_v8_direct.
+
+    Compara los cues vivos de djmdCue y el ContentCue (la copia que Rekordbox lee) contra
+    layout_v9: mismos nombres, posiciones, tipo y color, y ningun loop. Ante cualquier duda
+    (falta el ContentCue, no se puede leer, sobra o falta un cue) dice que no, y se reescribe.
+    """
+    from collections import Counter
+
+    from plomo.cue_engine import layout_v9
+    # Counter y no sorted: un NULL al lado de un entero no se puede ordenar y cortaba el recueo
+    quiero = Counter((m.nombre, m.msec, m.kind, m.color) for m in layout_v9(analisis))
+    filas = con.execute("SELECT Comment, InMsec, Kind, Color, OutMsec FROM djmdCue"
+                        " WHERE ContentID=? AND rb_local_deleted=0", (str(content_id),)).fetchall()
+    if any(out != -1 for *_, out in filas) or Counter(f[:4] for f in filas) != quiero:
+        return False
+    cc = con.execute("SELECT Cues FROM ContentCue WHERE ContentID=? AND rb_local_deleted=0",
+                     (str(content_id),)).fetchall()
+    if len(cc) != 1:
+        return False
+    try:
+        cues = json.loads(cc[0][0])
+        hay = Counter((d["Comment"], d["InMsec"], d["Kind"], d["Color"]) for d in cues)
+        sin_loops = all(d.get("OutMsec") == -1 for d in cues)
+    except (TypeError, ValueError, KeyError):
+        return False
+    return sin_loops and hay == quiero
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("set", help="el numero de la playlist, ej. 159")
     ap.add_argument("--dry", action="store_true")
     ap.add_argument("--receta", action="store_true", help="los temas de data/set_targets, no de Rekordbox")
     ap.add_argument("--con-pool", action="store_true", help="con --receta: suma los temas de su _pool")
+    ap.add_argument("--sin-backup", action="store_true",
+                    help="no hace backup propio: lo hizo quien llama (pasar_a_rekordbox)")
     a = ap.parse_args()
 
     from plomo.cue_engine import apply_cues_v8_direct
@@ -68,7 +103,7 @@ def main() -> None:
     else:
         temas = leer_set(a.set)
         ro = _abrir_db()
-    nuevos, saltear = {}, {}
+    nuevos, saltear, iguales = {}, {}, set()
     print(f"{'tema':38s} " + " ".join(f"{c:>13s}" for c, _ in CAMPOS) + "   (compases: hoy -> nuevo)")
     for t in temas:
         a_mano = cues_a_mano(ro, t.content_id)
@@ -80,6 +115,8 @@ def main() -> None:
             continue
         if a_mano:
             saltear[t.content_id] = "cues a mano: " + ", ".join(a_mano)
+        elif cues_iguales(ro, t.content_id, c):
+            iguales.add(t.content_id)
         nuevos[t.content_id] = c
         celdas = []
         for viejo, nuevo in CAMPOS:
@@ -87,26 +124,36 @@ def main() -> None:
             fv = f"{en_compases(t, v):.0f}" if v is not None else "-"
             fn = f"{en_compases(t, n):.0f}" if n is not None else "-"
             celdas.append(f"{fv:>5s} -> {fn:<4s}")
-        print(f"{t.titulo[:38]:38s} " + " ".join(celdas) + ("   A MANO" if a_mano else ""))
+        marca = "   A MANO" if a_mano else ("   igual" if t.content_id in iguales else "")
+        print(f"{t.titulo[:38]:38s} " + " ".join(celdas) + marca)
     ro.close()
     for cid, motivo in saltear.items():
         print(f"  no se toca {cid}: {motivo}")
+    a_escribir = [cid for cid in nuevos if cid not in saltear and cid not in iguales]
+    if iguales:
+        print(f"{len(iguales)} temas ya tienen estos cues: no se reescriben")
     if a.dry:
-        print(f"--dry: {len(nuevos) - len([c for c in saltear if c in nuevos])} temas se escribirian")
+        print(f"--dry: {len(a_escribir)} temas se escribirian")
+        return
+    if not a_escribir:
+        print("Nada que escribir: no se toca la base ni se hace backup.")
         return
 
-    subprocess.run([sys.executable, str(RAIZ / "scripts" / "backup.py"),
-                    f"antes_recuear_{a.set}{'_receta' if a.receta else ''}"], check=True)
-    from build_set import db_connect
+    from build_set import db_connect, exigir_lugar, respaldar
+    exigir_lugar()
+    if a.sin_backup:
+        print("  [sin backup propio: lo hizo quien llama]")
+    else:
+        respaldar(f"antes_recuear_{a.set}{'_receta' if a.receta else ''}")
     con = db_connect()
     escritos = 0
-    for cid, c in nuevos.items():
-        if cid in saltear:
-            continue
-        escritos += 1 if apply_cues_v8_direct(con, int(cid), c) else 0
-    con.commit()
-    print(f"{escritos} temas con cues nuevos | integridad: {con.execute('PRAGMA quick_check').fetchone()[0]}")
-    con.close()
+    try:
+        for cid in a_escribir:
+            escritos += 1 if apply_cues_v8_direct(con, int(cid), nuevos[cid]) else 0
+            con.commit()            # commit por tema: si algo corta, lo anterior queda entero
+        print(f"{escritos} temas con cues nuevos | integridad: {con.execute('PRAGMA quick_check').fetchone()[0]}")
+    finally:
+        con.close()
 
 
 if __name__ == "__main__":

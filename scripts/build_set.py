@@ -11,8 +11,14 @@ Uso:
   python scripts/build_set.py 16 --dry    # muestra el orden sin escribir
   python scripts/build_set.py 16 --renombrar  # ademas le pone a la playlist el nombre de la receta
   python scripts/build_set.py --all       # construye todos los sets con target JSON
+  python scripts/build_set.py 16 --sin-backup  # sin backup propio: lo hizo quien llama (pasar_a_rekordbox)
+
+Escribiendo hace un backup verificado (backup.py) salvo con --sin-backup, y corta con menos de
+5 GB libres. Una lista ya igual a la receta (mismos temas, mismo orden) no se reescribe. Los
+errores salen con codigo != 0, para que pasar_a_rekordbox corte.
 """
 import re
+import subprocess
 import sys
 import json
 import random
@@ -27,7 +33,10 @@ sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 
 from plomo import config
 from plomo.set_builder import SetConfig, Movement, build_set
-from plomo.rekordbox_db import RekordboxDB, marcar_cambio
+# Sin RekordboxDB: abria pyrekordbox (y hacia otro backup) solo para agregar el nodo del XML,
+# con sqlcipher3 escribiendo la misma base al lado. El nodo se escribe sin abrir la base.
+from plomo.rekordbox_db import (PocoEspacioError, agregar_nodo_xml, exigir_espacio, marcar_cambio,
+                                next_usn as _next_usn)
 import sqlcipher3
 
 SETS_ARMADOS_PARENT = "1975667623"
@@ -52,6 +61,25 @@ def db_connect():
 
 class AmbiguousPlaylistError(Exception):
     """Mas de una playlist comparte el mismo numero de set."""
+
+
+class BuildError(Exception):
+    """El set no se puede armar: sin receta o sin ningun tema en la base. Sale con codigo != 0."""
+
+
+def respaldar(motivo: str) -> None:
+    """Backup verificado con backup.py; si falla no se escribe nada."""
+    r = subprocess.run([sys.executable, str(Path(__file__).parent / "backup.py"), motivo])
+    if r.returncode != 0:
+        sys.exit("ERROR: el backup fallo (ver arriba): no se escribe nada.")
+
+
+def exigir_lugar() -> None:
+    """Corta con menos de 5 GB libres en el disco de la base o del backup."""
+    try:
+        exigir_espacio([config.REKORDBOX_DB_PATH.parent, config.BACKUP_FOLDER])
+    except PocoEspacioError as err:
+        sys.exit(f"ERROR: {err}")
 
 
 def find_playlist(con, set_num: int) -> tuple[str, str] | None:
@@ -81,19 +109,10 @@ def find_playlist(con, set_num: int) -> tuple[str, str] | None:
 def next_usn(con, n: int = 1) -> int:
     """El primero de `n` numeros de cambio nuevos; deja el contador de Rekordbox al dia.
 
-    Rekordbox numera cada cambio con agentRegistry.localUpdateCount, y la fila cambiada guarda
-    ese numero en rb_local_usn (asi lo hace pyrekordbox: increment_local_usn). El sync al pen
-    lleva lo que esta por encima del ultimo sync. Antes se tomaba el MAX(rb_local_usn) de la
-    tabla: el 2026-10-20 el 157 quedo en 102485-102500 con el contador en 105981, y dos syncs
-    seguidos dejaron el pen con la version vieja (las listas NUEVAS si entraban). Se arranca
-    tambien arriba de lo que ya hay en las tablas, que algun script dejo por encima del
-    contador (djmdContent llegaba a 108134).
+    Vive en plomo.rekordbox_db (con el porque); se deja aca porque build_arbol, mover_a_carpeta,
+    ordenar_playlists y armar_sessions lo importan de este modulo.
     """
-    contador = con.execute("SELECT int_1 FROM agentRegistry WHERE registry_id='localUpdateCount'").fetchone()[0]
-    techo = max([contador or 0] + [con.execute(f"SELECT MAX(rb_local_usn) FROM {t}").fetchone()[0] or 0
-                                   for t in ("djmdPlaylist", "djmdSongPlaylist", "djmdContent")])
-    con.execute("UPDATE agentRegistry SET int_1=? WHERE registry_id='localUpdateCount'", (techo + n,))
-    return techo + 1
+    return _next_usn(con, n)
 
 
 def create_playlist(con, name: str, parent_id: str = SETS_ARMADOS_PARENT) -> str:
@@ -105,6 +124,14 @@ def create_playlist(con, name: str, parent_id: str = SETS_ARMADOS_PARENT) -> str
          usn, rb_local_usn, created_at, updated_at)
         VALUES (?,0,?,NULL,0,?,NULL,?,0,0,0,0,NULL,?,?,?)""",
         (pl_id, name, parent_id, str(uuid_lib.uuid4()), next_usn(con), ts, ts))
+    return pl_id
+
+
+def crear_lista(con, name: str, parent_id: str, xml_path: Path | None = None) -> str:
+    """Crea la lista con su nodo en masterPlaylists6.xml (sin el, Rekordbox la muestra vacia)."""
+    pl_id = create_playlist(con, name, parent_id)
+    con.commit()
+    agregar_nodo_xml(int(pl_id), int(parent_id), xml_path=xml_path)
     return pl_id
 
 
@@ -241,6 +268,18 @@ def ids_de(con, playlist_id: str) -> list[str]:
         (playlist_id,))]
 
 
+def actualizar_lista(con, playlist_id: str, tracks: list[dict], ts: str) -> bool:
+    """Rearma la lista solo si cambian los temas o el orden. Devuelve si la reescribio.
+
+    Rearmar una lista igual deja una lapida por fila (soft delete) y sube numeros de cambio sin
+    que cambie nada: el 2026-12-17 djmdSongPlaylist tenia 77 mil lapidas contra 9 mil vivas.
+    """
+    if ids_de(con, playlist_id) == [str(t["id"]) for t in tracks]:
+        return False
+    rebuild_playlist(con, playlist_id, tracks, ts)
+    return True
+
+
 def rebuild_playlist(con, playlist_id: str, tracks: list[dict], ts: str) -> int:
     viejas = con.execute(
         "SELECT ID FROM djmdSongPlaylist WHERE PlaylistID=? AND rb_local_deleted=0",
@@ -331,41 +370,34 @@ def update_sets_log(set_num: int, name: str, tracks: list[dict], target: dict) -
 def build_one(set_num: int, dry: bool = False, rename: bool = False) -> None:
     target = load_target(set_num)
     if not target:
-        print(f"ERROR: No existe data/set_targets/set_{set_num:02d}.json")
-        return
+        raise BuildError(f"No existe data/set_targets/set_{set_num:02d}.json")
 
     con = db_connect()
-    playlist = find_playlist(con, set_num)
-    new_playlist = False
+    try:
+        _build(con, set_num, target, dry, rename)
+    finally:
+        # sin commit, lo que quedo a medias por un error se descarta al cerrar
+        con.close()
 
-    if playlist:
-        pl_id, pl_name = playlist
-    elif dry:
-        # El --dry creaba la lista vacia (en la DB y en el XML) antes de mirar
-        # el flag: medido con el 154 el 2026-10-19. Un dry no escribe.
-        pl_id, pl_name = None, target.get("name", f"{set_num}. Set")
-        destino = target.get("carpeta") or "Sets Armados"
-        print(f"  [dry] Playlist no encontrada — se crearia: {pl_name}  [en {destino}]")
-    else:
-        pl_name = target.get("name", f"{set_num}. Set")
-        parent_id = resolve_parent(con, target.get("carpeta"))
-        destino = target.get("carpeta") or "Sets Armados"
-        print(f"  [info] Playlist no encontrada — creando: {pl_name}  [en {destino}]")
-        with RekordboxDB() as db:
-            pl_id = create_playlist(con, pl_name, parent_id)
-            con.commit()
-            db.add_node_to_xml(int(pl_id), int(parent_id))
-        new_playlist = True
+
+def _build(con, set_num: int, target: dict, dry: bool, rename: bool) -> None:
+    playlist = find_playlist(con, set_num)
+    pl_name = playlist[1] if playlist else target.get("name", f"{set_num}. Set")
+    destino = target.get("carpeta") or "Sets Armados"
+    # La carpeta se busca antes de escribir nada: si no existe, el dry ya lo dice
+    parent_id = None if playlist else resolve_parent(con, target.get("carpeta"))
 
     print(f"\n{'='*60}")
     print(f"BUILD SET {set_num}: {pl_name}")
 
-    # Resolver tracks desde DB
+    # Resolver tracks desde DB. Antes de crear la lista: si no se resolvia ninguno, quedaba
+    # creada vacia y el script decia ERROR saliendo con 0.
     tracks = resolve_tracks(con, target)
     if not tracks:
-        print("ERROR: No se pudo resolver ningun track")
-        con.close()
-        return
+        raise BuildError("No se pudo resolver ningun track")
+    faltan = len(target.get("tracks", [])) - len(tracks)
+    if faltan:
+        print(f"  [warn] {faltan} temas de la receta no estan en la DB: la lista queda distinta a la receta")
 
     # Diversidad de artistas: max 3 tracks del mismo artista
     max_per_artist = target.get("max_per_artist", 3)
@@ -415,28 +447,70 @@ def build_one(set_num: int, dry: bool = False, rename: bool = False) -> None:
     renombrar = bool(rename and playlist and nuevo_nombre and nuevo_nombre != pl_name)
 
     if dry:
+        if not playlist:
+            # El --dry creaba la lista vacia (en la DB y en el XML) antes de mirar
+            # el flag: medido con el 154 el 2026-10-19. Un dry no escribe.
+            print(f"  [dry] Playlist no encontrada — se crearia: {pl_name}  [en {destino}]")
+        elif ids_de(con, playlist[0]) == [t["id"] for t in tracks]:
+            print("\n  [dry] la lista ya es igual a la receta: no se reescribiria")
         if renombrar:
             print(f"\n  [dry] se renombraria: {pl_name!r} -> {nuevo_nombre!r}")
         print("\n[DRY RUN] No se escribio nada en la DB")
-        con.close()
         return
 
     ts = now_str()
+    if playlist:
+        pl_id = playlist[0]
+    else:
+        pl_id = crear_lista(con, pl_name, parent_id)
+        print(f"  [info] Playlist no encontrada — creada: {pl_name}  [en {destino}]")
     if renombrar:
         rename_playlist(con, pl_id, nuevo_nombre, ts)
         print(f"  renombrada: {pl_name!r} -> {nuevo_nombre!r}")
         pl_name = nuevo_nombre
-    antes = ids_de(con, pl_id)
-    n = rebuild_playlist(con, pl_id, tracks, ts)
+    cambio = actualizar_lista(con, pl_id, tracks, ts)
     con.commit()
     # Sin fecha nueva en el XML el Sync Manager da la lista por sincronizada y el pen queda viejo
-    if renombrar or antes != ids_de(con, pl_id):
+    if renombrar or cambio:
         marcar_cambio([pl_id])
-    con.close()
 
-    print(f"\nPlaylist reconstruida: {n} tracks")
+    print(f"\nPlaylist reconstruida: {len(tracks)} tracks" if cambio
+          else f"\nPlaylist igual a la receta ({len(tracks)} tracks): no se reescribio")
     update_sets_log(set_num, pl_name, tracks, target)
     print("Listo. Abri Rekordbox y hace sync al pen.")
+
+
+def preparar_escritura(motivo: str, sin_backup: bool) -> None:
+    """Rekordbox cerrado, lugar en disco y backup, antes de abrir la base para escribir."""
+    # Regla del proyecto: ningun script escribe master.db con Rekordbox abierto
+    # (la base queda bloqueada o se escribe contra un WAL que Rekordbox tiene
+    # en uso). Hasta ahora era una advertencia en la doc; aca se chequea. El
+    # dry-run solo lee, asi que ese si puede correr con Rekordbox abierto.
+    from plomo.rekordbox_app import esta_abierto
+    if esta_abierto():
+        sys.exit("ERROR: Rekordbox esta abierto. Cerralo y volve a correr "
+                 "(--dry si se puede con Rekordbox abierto).")
+    exigir_lugar()
+    if sin_backup:
+        print("  [sin backup propio: lo hizo quien llama]")
+    else:
+        respaldar(motivo)
+
+
+def _build_all(dry: bool) -> None:
+    targets = sorted(TARGETS_DIR.glob("set_*.json"))
+    if not targets:
+        sys.exit("ERROR: No hay targets en data/set_targets/")
+    fallaron = []
+    for f in targets:
+        num = int(f.stem.replace("set_", ""))
+        try:
+            build_one(num, dry=dry)
+        except (BuildError, AmbiguousPlaylistError) as err:
+            print(f"ERROR en el set {num}: {err}")
+            fallaron.append(num)
+    if fallaron:
+        sys.exit(f"ERROR: {len(fallaron)} sets no se armaron: {fallaron}")
 
 
 def main() -> None:
@@ -445,35 +519,27 @@ def main() -> None:
         return
 
     dry = "--dry" in sys.argv
-
-    # Regla del proyecto: ningun script escribe master.db con Rekordbox abierto
-    # (la base queda bloqueada o se escribe contra un WAL que Rekordbox tiene
-    # en uso). Hasta ahora era una advertencia en la doc; aca se chequea. El
-    # dry-run solo lee, asi que ese si puede correr con Rekordbox abierto.
-    if not dry:
-        from plomo.rekordbox_app import esta_abierto
-        if esta_abierto():
-            print("ERROR: Rekordbox esta abierto. Cerralo y volve a correr "
-                  "(--dry si se puede con Rekordbox abierto).")
-            sys.exit(1)
+    sin_backup = "--sin-backup" in sys.argv
 
     if sys.argv[1] == "--all":
-        targets = sorted(TARGETS_DIR.glob("set_*.json"))
-        if not targets:
-            print("No hay targets en data/set_targets/")
-            return
-        for f in targets:
-            num = int(f.stem.replace("set_", ""))
-            build_one(num, dry=dry)
+        if not dry:
+            preparar_escritura("antes_build_set_all", sin_backup)
+        _build_all(dry)
         return
 
     try:
         set_num = int(sys.argv[1])
     except ValueError:
-        print(f"ERROR: '{sys.argv[1]}' no es un numero de set valido")
-        return
+        sys.exit(f"ERROR: '{sys.argv[1]}' no es un numero de set valido")
+    if not (TARGETS_DIR / f"set_{set_num:02d}.json").exists():
+        sys.exit(f"ERROR: No existe data/set_targets/set_{set_num:02d}.json")
 
-    build_one(set_num, dry=dry, rename="--renombrar" in sys.argv)
+    if not dry:
+        preparar_escritura(f"antes_build_set_{set_num}", sin_backup)
+    try:
+        build_one(set_num, dry=dry, rename="--renombrar" in sys.argv)
+    except (BuildError, AmbiguousPlaylistError) as err:
+        sys.exit(f"ERROR: {err}")
 
 
 if __name__ == "__main__":

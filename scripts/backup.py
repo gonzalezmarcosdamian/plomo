@@ -22,6 +22,13 @@ TAMBIEN SE COPIAN -wal, -shm Y EL XML
 El -wal puede tener transacciones que todavia no estan en el .db. Copiar solo el
 .db cuando hay WAL pendiente guarda un estado anterior al que uno cree. En
 2026-06-04 la corrupcion de djmdCue vino justamente de no chequear el WAL.
+
+NO SE COPIA SIN LUGAR
+Con menos de 5 GB libres en el disco de la base o del backup corta antes de
+copiar (plomo.rekordbox_db.exigir_espacio). El 2026-12-17 el C: estaba al 96%.
+
+`respaldar()` se puede importar: es lo mismo que el comando, sin el chequeo de
+Rekordbox abierto ni la retencion.
 """
 from __future__ import annotations
 
@@ -39,6 +46,7 @@ sys.path.insert(0, str(RAIZ / "src"))
 import sqlcipher3  # noqa: E402
 
 from plomo import config  # noqa: E402
+from plomo.rekordbox_db import PocoEspacioError, exigir_espacio  # noqa: E402
 
 DIAS_RETENCION = 60
 MINIMO_A_CONSERVAR = 10
@@ -53,6 +61,10 @@ def rekordbox_abierto() -> bool:
     except Exception:
         return False
     return "rekordbox.exe" in out
+
+
+class BackupFallido(Exception):
+    """La copia no abre o no pasa el quick_check: se borro para no dejar un backup falso."""
 
 
 def verificar(copia: Path) -> tuple[bool, str]:
@@ -109,6 +121,49 @@ def retencion(carpeta: Path, aplicar: bool) -> None:
     print(f"  borrados. quedan {len(todos) - len(a_borrar)} archivos")
 
 
+def _borrar_copia(copia: Path) -> None:
+    for p in (copia, *(Path(str(copia) + s) for s in SUFIJOS)):
+        p.unlink(missing_ok=True)
+
+
+def respaldar(motivo: str, db: Path | None = None, destino: Path | None = None,
+              xml: Path | None = None) -> tuple[Path, str]:
+    """Copia la base (con -wal y -shm) y el XML a `destino`, y verifica la copia.
+
+    Devuelve (copia, detalle). Corta con PocoEspacioError antes de copiar si no hay lugar, y con
+    BackupFallido si la copia no sirve (la borra, con sus companeros). No mira si Rekordbox esta
+    abierto: eso lo hace quien llama.
+    """
+    db = Path(db or config.REKORDBOX_DB_PATH)
+    destino = Path(destino or config.BACKUP_FOLDER)
+    xml = Path(xml or config.REKORDBOX_XML_PATH)
+    exigir_espacio([db.parent, destino])
+    destino.mkdir(parents=True, exist_ok=True)
+    ts = dt.datetime.now().strftime("%Y%m%d_%H%M%S")
+    copia = destino / f"master_{ts}_{motivo}.db"
+
+    print(f"  {db}  ->  {copia.name}")
+    shutil.copy2(db, copia)
+    for suf in SUFIJOS:
+        src = Path(str(db) + suf)
+        if src.exists():
+            shutil.copy2(src, Path(str(copia) + suf))
+            print(f"  + {suf}  ({src.stat().st_size / 1024:.0f} KB)")
+    if xml.exists():
+        copia_xml = destino / f"masterPlaylists6_{ts}_{motivo}.xml"
+        shutil.copy2(xml, copia_xml)
+        print(f"  + {copia_xml.name}")
+
+    ok, detalle = verificar(copia)
+    print(f"\n  {'VERIFICADA' if ok else 'FALLO'}: {detalle}")
+    if not ok:
+        _borrar_copia(copia)
+        raise BackupFallido(f"{detalle}. La copia no sirve y se borro para no dejar un backup falso. "
+                            "Revisar espacio en disco y la clave de sqlcipher.")
+    print(f"  {copia.stat().st_size / 1024 ** 2:.1f} MB en {destino}")
+    return copia, detalle
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("motivo", help="a que estado se vuelve si se restaura, en una palabra "
@@ -124,32 +179,11 @@ def main() -> None:
         sys.exit("rekordbox.exe esta abierto. Cerralo: con la DB abierta la copia puede "
                  "salir con transacciones a medias y el backup no serviria.")
 
-    db = config.REKORDBOX_DB_PATH
-    destino = config.BACKUP_FOLDER
-    destino.mkdir(parents=True, exist_ok=True)
-    ts = dt.datetime.now().strftime("%Y%m%d_%H%M%S")
-    copia = destino / f"master_{ts}_{motivo}.db"
-
-    print(f"  {db}  ->  {copia.name}")
-    shutil.copy2(db, copia)
-    for suf in SUFIJOS:
-        src = Path(str(db) + suf)
-        if src.exists():
-            shutil.copy2(src, Path(str(copia) + suf))
-            print(f"  + {suf}  ({src.stat().st_size / 1024:.0f} KB)")
-    if config.REKORDBOX_XML_PATH.exists():
-        xml = destino / f"masterPlaylists6_{ts}_{motivo}.xml"
-        shutil.copy2(config.REKORDBOX_XML_PATH, xml)
-        print(f"  + {xml.name}")
-
-    ok, detalle = verificar(copia)
-    print(f"\n  {'VERIFICADA' if ok else 'FALLO'}: {detalle}")
-    if not ok:
-        copia.unlink(missing_ok=True)
-        sys.exit("la copia no sirve y se borro para no dejar un backup falso. "
-                 "Revisar espacio en disco y la clave de sqlcipher.")
-    print(f"  {copia.stat().st_size / 1024 ** 2:.1f} MB en {destino}")
-    retencion(destino, a.limpiar)
+    try:
+        respaldar(motivo)
+    except (PocoEspacioError, BackupFallido) as err:
+        sys.exit(f"NO HAY BACKUP: {err}")
+    retencion(config.BACKUP_FOLDER, a.limpiar)
 
 
 if __name__ == "__main__":

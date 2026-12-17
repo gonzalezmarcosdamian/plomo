@@ -13,9 +13,15 @@ Uso:
 
 Rekordbox tiene que estar cerrado para escribir (lo chequea). La verificacion abre la
 base en solo lectura, asi que se puede correr con Rekordbox abierto.
+
+Antes de escribir (y en --dry) corta si algun content_id de las recetas o del arbol no es
+numerico (un muzpa: sin importar) o no esta en Rekordbox, y si quedan menos de 5 GB libres.
+Hace UN backup verificado y les pasa --sin-backup a los pasos: antes cada uno hacia el suyo,
+~500 MB por corrida con el disco al 96% (2026-12-17).
 """
 import argparse
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -33,18 +39,95 @@ def _leer(p: Path) -> dict:
 
 
 def pasos(sets: list[str], arbol: str | None, pools: set[str], dry: bool) -> list[list[str]]:
-    """Los comandos en orden. En --dry, los mismos en su version que no escribe (sin backup)."""
+    """Los comandos en orden. En --dry, los mismos en su version que no escribe (sin backup).
+
+    Escribiendo, el backup va primero y es el unico: los demas pasos llevan --sin-backup.
+    """
     py = [sys.executable]
     s = str(RAIZ / "scripts")
+    modo = ["--dry"] if dry else ["--sin-backup"]
     out = [] if dry else [py + [f"{s}/backup.py", "antes_pasar_" + "_".join(sets)]]
     for n in sets:
-        out.append(py + [f"{s}/build_set.py", n, "--renombrar"] + (["--dry"] if dry else []))
+        out.append(py + [f"{s}/build_set.py", n, "--renombrar"] + modo)
     if arbol:
-        out.append(py + [f"{s}/build_arbol.py", arbol] + ([] if dry else ["--escribir"]))
+        out.append(py + [f"{s}/build_arbol.py", arbol] + ([] if dry else ["--escribir", "--sin-backup"]))
     for n in sets:
-        out.append(py + [f"{s}/recuear.py", n, "--receta"] + (["--con-pool"] if n in pools else [])
-                   + (["--dry"] if dry else []))
+        out.append(py + [f"{s}/recuear.py", n, "--receta"] + (["--con-pool"] if n in pools else []) + modo)
     return out
+
+
+# Lo que los scripts imprimen cuando algo no salio como la receta. Son las marcas de cada uno y no
+# un "warn" cualquiera: librosa avisa por cada tema que lee y eso tapaba todo (por eso antes se
+# escondia toda linea con "warn", y con ella el "[warn] content_id ... no encontrado" de build_set).
+AVISO = re.compile(r"\[warn\]|\[div\]|\bERROR\b|\bOJO\b|NO SE PUDO|no estan en Rekordbox|no se toca|\bFALLA\b")
+
+
+def _elegir(texto: str, ultimas: int) -> list[str]:
+    lineas = [l for l in texto.splitlines() if l.strip()]
+    cola = set(range(max(0, len(lineas) - ultimas), len(lineas)))
+    return [l for i, l in enumerate(lineas) if i in cola or AVISO.search(l)]
+
+
+def resumen(stdout: str, stderr: str = "", ultimas: int = 4, fallo: bool = False) -> list[str]:
+    """Las lineas de un paso que se muestran, en el orden en que salieron.
+
+    De stdout, los avisos y las ultimas. De stderr, los avisos, y las ultimas solo si el paso
+    fallo (el traceback o el sys.exit): en una corrida sana el final de stderr son los
+    DeprecationWarning de audioread, que tapaban el final de stdout.
+    """
+    return _elegir(stdout, ultimas) + _elegir(stderr, ultimas if fallo else 0)
+
+
+def _por_lista(esperadas: list[tuple[str, list[str]]], arbol: dict | None) -> list[tuple[str, str]]:
+    """(lista, content_id) de todo lo que se va a escribir, puentes del arbol incluidos."""
+    pares = [(nombre, str(i)) for nombre, ids in esperadas for i in ids]
+    for p in (arbol or {}).get("puentes", []):
+        nombre = f"puente {p.get('sale_titulo', '?')} > {p.get('entra_titulo', '?')}"
+        pares += [(nombre, str(p["sale"])), (nombre, str(p["entra"]))]
+    return list(dict.fromkeys(pares))
+
+
+def ids_sin_importar(esperadas: list[tuple[str, list[str]]], arbol: dict | None) -> list[tuple[str, str]]:
+    """Los content_id que no son numericos: un muzpa:NNN que todavia no se cambio por el id real.
+
+    Mira solo los content_id. El control de antes era un grep de "muzpa:" sobre el JSON entero y
+    daba positivo por el texto de `_nota` aunque todos los ids fueran reales.
+    """
+    return [(lista, i) for lista, i in _por_lista(esperadas, arbol) if not i.isdigit()]
+
+
+def faltan_en_rekordbox(con, esperadas: list[tuple[str, list[str]]], arbol: dict | None) -> list[tuple[str, str]]:
+    """Los content_id numericos que no estan vivos en djmdContent (borrados o reasignados)."""
+    pares = [(lista, i) for lista, i in _por_lista(esperadas, arbol) if i.isdigit()]
+    unicos = sorted({i for _, i in pares})
+    vivos = set()
+    for k in range(0, len(unicos), 500):           # el limite de variables de SQLite
+        tanda = unicos[k:k + 500]
+        vivos |= {str(r[0]) for r in con.execute(
+            f"SELECT ID FROM djmdContent WHERE rb_local_deleted=0 AND ID IN ({','.join('?' * len(tanda))})", tanda)}
+    return [(lista, i) for lista, i in pares if i not in vivos]
+
+
+def _abrir_ro():
+    import sqlcipher3
+    from plomo import config
+    ruta = str(config.REKORDBOX_DB_PATH).replace("\\", "/")
+    c = sqlcipher3.connect(f"file:{ruta}?mode=ro", uri=True)
+    c.execute(f"PRAGMA key='{config.SQLCIPHER_KEY}'")
+    return c
+
+
+def chequear_ids(esperadas: list[tuple[str, list[str]]], arbol: dict | None) -> list[str]:
+    """Los problemas de ids que impiden escribir, ya redactados. Lee la base en solo lectura."""
+    problemas = [f"{lista}: {i} no esta importado (cambiarlo por el ContentID real)"
+                 for lista, i in ids_sin_importar(esperadas, arbol)]
+    c = _abrir_ro()
+    try:
+        problemas += [f"{lista}: {i} no esta en Rekordbox (borrado o reasignado)"
+                      for lista, i in faltan_en_rekordbox(c, esperadas, arbol)]
+    finally:
+        c.close()
+    return problemas
 
 
 def listas_esperadas(recetas: dict[str, dict], arbol: dict | None, pools: set[str]) -> list[tuple[str, list[str]]]:
@@ -62,11 +145,7 @@ def listas_esperadas(recetas: dict[str, dict], arbol: dict | None, pools: set[st
 
 def verificar(esperadas: list[tuple[str, list[str]]]) -> int:
     """Lee Rekordbox (solo lectura) y compara. Devuelve cuantas listas no coinciden."""
-    import sqlcipher3
-    from plomo import config
-    ruta = str(config.REKORDBOX_DB_PATH).replace("\\", "/")
-    c = sqlcipher3.connect(f"file:{ruta}?mode=ro", uri=True)
-    c.execute(f"PRAGMA key='{config.SQLCIPHER_KEY}'")
+    c = _abrir_ro()
     mal, todos = 0, set()
     for nombre, want in esperadas:
         todos |= set(want)
@@ -88,6 +167,7 @@ def verificar(esperadas: list[tuple[str, list[str]]]) -> int:
     sin_cues = c.execute(f"SELECT COUNT(*) FROM djmdContent c WHERE c.ID IN ({q}) AND NOT EXISTS (SELECT 1 FROM djmdCue x "
                          "WHERE x.ContentID=c.ID AND x.rb_local_deleted=0)", list(todos)).fetchone()[0]
     integridad = c.execute("PRAGMA quick_check").fetchone()[0]
+    c.close()
     print(f"  temas: {len(todos)} | sin cues: {sin_cues} | loops: {loops} | integridad: {integridad}")
     return mal + (loops > 0) + (integridad != "ok")
 
@@ -104,25 +184,34 @@ def main() -> None:
     recetas = {n: _leer(TARGETS / f"set_{n}.json") for n in a.sets}
     arbol = _leer(ARBOLES / f"{a.arbol}.json") if a.arbol else None
 
+    esperadas = listas_esperadas(recetas, arbol, pools)
     if not a.verificar:
+        problemas = chequear_ids(esperadas, arbol)
+        if problemas:
+            sys.exit("CORTA antes de escribir, hay ids que no sirven:\n  " + "\n  ".join(problemas))
         if not a.dry:
-            from plomo import rekordbox_app
+            from plomo import config, rekordbox_app
+            from plomo.rekordbox_db import PocoEspacioError, exigir_espacio
             if rekordbox_app.esta_abierto():
                 sys.exit("Rekordbox esta abierto: cerralo antes de escribir (o usa --dry / --verificar).")
+            try:
+                exigir_espacio([config.REKORDBOX_DB_PATH.parent, config.BACKUP_FOLDER])
+            except PocoEspacioError as err:
+                sys.exit(f"CORTA: {err}")
         for cmd in pasos(a.sets, a.arbol, pools, a.dry):
             nombre = " ".join([Path(cmd[1]).name] + cmd[2:])
             print(f"\n== {nombre}", flush=True)
             r = subprocess.run(cmd, cwd=RAIZ, capture_output=True, text=True, encoding="utf-8", errors="replace")
-            ultimas = [l for l in (r.stdout + r.stderr).splitlines() if l.strip() and "warn" not in l.lower()][-4:]
-            print("\n".join("   " + l for l in ultimas))
+            print("\n".join("   " + l for l in resumen(r.stdout, r.stderr, fallo=r.returncode != 0)))
             if r.returncode != 0:
-                sys.exit(f"\nCORTA: '{nombre}' salio con {r.returncode}. Lo anterior ya se escribio; hay backup.")
+                hay_backup = "" if a.dry or nombre.startswith("backup.py") else " Lo anterior ya se escribio; hay backup."
+                sys.exit(f"\nCORTA: '{nombre}' salio con {r.returncode}.{hay_backup}")
         if a.dry:
             print("\n(dry: no se escribio nada)")
             return
 
     print("\n== Rekordbox contra las recetas")
-    mal = verificar(listas_esperadas(recetas, arbol, pools))
+    mal = verificar(esperadas)
     print("\nTODO IGUAL A LA RECETA" if not mal else f"\n{mal} PROBLEMAS")
     sys.exit(1 if mal else 0)
 

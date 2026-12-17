@@ -14,6 +14,10 @@ es ninguna de las tres cosas corta la escritura.
 Uso:
   python scripts/build_arbol.py navidad             # muestra caminos y chequeos, no escribe
   python scripts/build_arbol.py navidad --escribir  # crea o rearma la carpeta y sus listas
+  python scripts/build_arbol.py navidad --escribir --sin-backup  # el backup lo hizo quien llama
+
+Escribiendo: Rekordbox cerrado, 5 GB libres y un backup verificado (salvo --sin-backup). Una
+lista igual a la receta no se reescribe; un nombre u orden nuevo sube su numero de cambio.
 """
 import argparse
 import json
@@ -28,8 +32,12 @@ RAIZ = Path(__file__).parent.parent
 sys.path.insert(0, str(RAIZ / "src"))
 sys.path.insert(0, str(Path(__file__).parent))
 
-from build_set import db_connect, next_usn, create_playlist, ids_de, rebuild_playlist, now_str, safe_id  # noqa: E402
-from plomo.rekordbox_db import RekordboxDB, marcar_cambio  # noqa: E402
+from build_set import (actualizar_lista, crear_lista, db_connect, ids_de, next_usn, now_str,  # noqa: E402
+                       preparar_escritura, rebuild_playlist, rename_playlist, safe_id)
+from plomo import config  # noqa: E402
+# Sin RekordboxDB: abria pyrekordbox (y hacia un backup mas) solo para el nodo del XML, con
+# sqlcipher3 escribiendo la misma base al lado ("database locked", feedback_db_lock.md).
+from plomo.rekordbox_db import agregar_nodo_xml, marcar_cambio  # noqa: E402
 import uuid as uuid_lib  # noqa: E402
 
 ARBOLES = RAIZ / "data" / "arboles"
@@ -116,7 +124,7 @@ def minutos(con, ids: list[str]) -> int:
     return round(sum(largo[c] for c in ids) * FACTOR_DURACION / 60)
 
 
-def carpeta(con, nombre: str, padre_id: str, db, seq: int = 0) -> str:
+def carpeta(con, nombre: str, padre_id: str, xml: Path, seq: int = 0) -> str:
     """La carpeta `nombre` adentro de `padre_id`; la crea (fila y nodo del XML) si no esta."""
     ya = con.execute("SELECT ID FROM djmdPlaylist WHERE Name=? AND Attribute=1 AND ParentID=? AND rb_local_deleted=0",
                      (nombre, padre_id)).fetchone()
@@ -131,7 +139,7 @@ def carpeta(con, nombre: str, padre_id: str, db, seq: int = 0) -> str:
         VALUES (?,?,?,NULL,1,?,NULL,?,0,0,0,0,NULL,?,?,?)""",
                 (fid, seq, nombre, padre_id, str(uuid_lib.uuid4()), next_usn(con), ts, ts))
     con.commit()
-    db.add_node_to_xml(int(fid), int(padre_id), attribute=1)
+    agregar_nodo_xml(int(fid), int(padre_id), attribute=1, xml_path=xml)
     print(f"  carpeta creada: {nombre}")
     return fid
 
@@ -155,66 +163,85 @@ def asignar_puentes(existentes: dict[str, str], nombres: list[str]) -> tuple[dic
     return destino, list(libres.values())
 
 
-def preparar_puentes(con, carpeta_id: str, nombres: list[str]) -> None:
-    """Les pone a las listas viejas el nombre del puente nuevo, para que `lista` las encuentre."""
+def preparar_puentes(con, carpeta_id: str, nombres: list[str], xml: Path) -> None:
+    """Les pone a las listas viejas el nombre del puente nuevo, para que `lista` las encuentre.
+
+    Con numero de cambio nuevo (rename_playlist): antes era un UPDATE del nombre solo, y el sync
+    por USN del pen se enteraba recien si despues cambiaban los temas.
+    """
     existentes = dict(con.execute(
         "SELECT ID, Name FROM djmdPlaylist WHERE ParentID=? AND Attribute=0 AND rb_local_deleted=0 ORDER BY Seq",
         (carpeta_id,)).fetchall())
     destino, sobran = asignar_puentes(existentes, nombres)
     for nombre, pl in destino.items():
         if pl is not None and existentes[pl] != nombre:
-            con.execute("UPDATE djmdPlaylist SET Name=? WHERE ID=?", (nombre, pl))
-            marcar_cambio([pl])
+            rename_playlist(con, pl, nombre, now_str())
+            con.commit()
+            marcar_cambio([pl], xml_path=xml)
             print(f"  puente: {existentes[pl]!r} pasa a ser {nombre!r}")
     for v in sobran:
         print(f"  OJO, sobra un puente que no esta en la receta: {v!r}")
 
 
-def lista(con, db, carpeta_id: str, base: str, nombre: str, ids: list[str], seq: int) -> None:
+def lista(con, xml: Path, carpeta_id: str, base: str, nombre: str, ids: list[str], seq: int) -> None:
     """Crea o rearma una lista. Se busca por `base` para que un cambio de minutos no cree otra.
 
     Una rama se busca por su clave ("2B · "): si cambia el tema de entrada cambia el nombre,
     y buscarla por el nombre entero dejaba la vieja en la carpeta y creaba otra al lado.
+
+    Solo escribe lo que cambia. Antes rearmaba todas las listas en cada corrida: una lapida por
+    fila y numeros de cambio nuevos sin cambio real (77 mil lapidas en djmdSongPlaylist el
+    2026-12-17). El nombre y el orden cambiados llevan su numero de cambio, que antes les daba
+    el rearmado de paso.
     """
-    hijas = con.execute("SELECT ID, Name FROM djmdPlaylist WHERE ParentID=? AND Attribute=0 AND rb_local_deleted=0",
-                        (carpeta_id,)).fetchall()
-    pl = next((i for i, n in hijas if n == base or n.startswith(base + " · ")), None)
-    if pl is not None and (dict(hijas)[pl] != nombre or ids_de(con, pl) != ids):
-        marcar_cambio([pl])  # sin fecha nueva en el XML, el sync del pen no se entera
-    if pl is None:
-        pl = create_playlist(con, nombre, carpeta_id)
+    hijas = con.execute("SELECT ID, Name, Seq FROM djmdPlaylist WHERE ParentID=? AND Attribute=0"
+                        " AND rb_local_deleted=0", (carpeta_id,)).fetchall()
+    actual = next(((i, n, s) for i, n, s in hijas if n == base or n.startswith(base + " · ")), None)
+    pistas = [{"id": c} for c in ids]
+    ts = now_str()
+    if actual is None:
+        pl = crear_lista(con, nombre, carpeta_id, xml_path=xml)
+        con.execute("UPDATE djmdPlaylist SET Seq=? WHERE ID=?", (seq, pl))
+        rebuild_playlist(con, pl, pistas, ts)
         con.commit()
-        db.add_node_to_xml(int(pl), int(carpeta_id))
-    else:
-        con.execute("UPDATE djmdPlaylist SET Name=? WHERE ID=?", (nombre, pl))
-    con.execute("UPDATE djmdPlaylist SET Seq=? WHERE ID=?", (seq, pl))
-    n = rebuild_playlist(con, pl, [{"id": c} for c in ids], now_str())
+        print(f"  {nombre:34} {len(ids)} temas (nueva)")
+        return
+    pl, viejo_nombre, viejo_seq = actual
+    cambia_nombre = viejo_nombre != nombre
+    if cambia_nombre:
+        rename_playlist(con, pl, nombre, ts)
+    if viejo_seq != seq:
+        con.execute("UPDATE djmdPlaylist SET Seq=?, rb_local_synced=0, rb_local_usn=?, updated_at=? WHERE ID=?",
+                    (seq, next_usn(con), ts, pl))
+    cambian_temas = actualizar_lista(con, pl, pistas, ts)
     con.commit()
-    print(f"  {nombre:34} {n} temas")
+    if cambia_nombre or cambian_temas:
+        marcar_cambio([pl], xml_path=xml)  # sin fecha nueva en el XML, el sync del pen no se entera
+    print(f"  {nombre:34} {len(ids)} temas" + ("" if cambia_nombre or cambian_temas else "  (igual, no se reescribe)"))
 
 
-def escribir(arbol: dict, con) -> None:
+def escribir(arbol: dict, con, xml: Path | None = None) -> None:
     """Una lista por rama (con sus minutos) y una subcarpeta con una lista por puente.
 
     Los puentes van cada uno en su lista ("Control > Get Down") y no todos en una: en el
     CDJ una lista de pares seguidos se lee como pases, y Reborn -> Control no es un pase.
     """
+    xml = Path(xml or config.REKORDBOX_XML_PATH)
     padre = con.execute("SELECT ID FROM djmdPlaylist WHERE Name=? AND Attribute=1 AND rb_local_deleted=0",
                         (arbol["carpeta_padre"],)).fetchone()
     if not padre:
         raise SystemExit(f"No existe la carpeta '{arbol['carpeta_padre']}'")
-    with RekordboxDB() as db:
-        fid = carpeta(con, arbol["nombre"], padre[0], db)
-        ramas = arbol["ramas"]
-        for seq, r in enumerate(ramas, 1):
-            ids = [t["content_id"] for t in r["tracks"]]
-            lista(con, db, fid, r["clave"], f"{r['lista']} · {minutos(con, ids)}'", ids, seq)
-        pid = carpeta(con, arbol["carpeta_puentes"], fid, db, seq=len(ramas) + 1)
-        preparar_puentes(con, pid, [f"{p['sale_titulo']} > {p['entra_titulo']}" for p in arbol["puentes"]])
-        for seq, p in enumerate(arbol["puentes"], 1):
-            nombre = f"{p['sale_titulo']} > {p['entra_titulo']}"
-            lista(con, db, pid, nombre, nombre, [p["sale"], p["entra"]], seq)
-        con.commit()
+    fid = carpeta(con, arbol["nombre"], padre[0], xml)
+    ramas = arbol["ramas"]
+    for seq, r in enumerate(ramas, 1):
+        ids = [t["content_id"] for t in r["tracks"]]
+        lista(con, xml, fid, r["clave"], f"{r['lista']} · {minutos(con, ids)}'", ids, seq)
+    pid = carpeta(con, arbol["carpeta_puentes"], fid, xml, seq=len(ramas) + 1)
+    preparar_puentes(con, pid, [f"{p['sale_titulo']} > {p['entra_titulo']}" for p in arbol["puentes"]], xml)
+    for seq, p in enumerate(arbol["puentes"], 1):
+        nombre = f"{p['sale_titulo']} > {p['entra_titulo']}"
+        lista(con, xml, pid, nombre, nombre, [p["sale"], p["entra"]], seq)
+    con.commit()
     print("  integridad:", con.execute("PRAGMA integrity_check").fetchone()[0])
 
 
@@ -222,6 +249,8 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("nombre", help="archivo en data/arboles sin .json")
     ap.add_argument("--escribir", action="store_true")
+    ap.add_argument("--sin-backup", action="store_true",
+                    help="no hace backup propio: lo hizo quien llama (pasar_a_rekordbox)")
     a = ap.parse_args()
     arbol = cargar(a.nombre)
     con = db_connect()
@@ -232,8 +261,12 @@ def main() -> None:
         return
     if not bien:
         raise SystemExit("Hay caminos que fallan: no se escribe.")
-    escribir(arbol, con)
-    con.close()
+    # Antes el chequeo de Rekordbox abierto y el backup venian de RekordboxDB; ahora son explicitos
+    preparar_escritura(f"antes_arbol_{a.nombre}", a.sin_backup)
+    try:
+        escribir(arbol, con)
+    finally:
+        con.close()
 
 
 if __name__ == "__main__":
