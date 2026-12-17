@@ -23,6 +23,13 @@ que venia despues del #8 sube un lugar: Opciones (Inferno #12, Evo #16), opcione
 hoja y descripcion en Spotify). Earthrise queda en energia_percibida como "no le gusta" y en opciones_ofrecidas como sacado.
 Spotify: 168, 169, Opciones y pool.
 
+El revisor lo freno por tres cosas, arregladas: (1) el pase nuevo del 169 sin render: Looking For You > Empathy > Future Heights > Abundance, los tres pases ok (golpe 0 ms; Empathy > Future Heights 0.5 dB y pozo -6.8 dB); (2) Plasma
+figuraba ofrecido para el lugar de Inferno desde b30517e, pero fue por Metro (#15 de la v16), el lugar que hoy ocupa Evo (#16);
+(3) el texto del pool seguia diciendo en presente que el #8 era Earthrise. El 8 del pool (Get Lost) queda sin lugar, dicho igual
+en la receta, la hoja, Spotify y opciones_ofrecidas. Nuevo campo `no_le_gusta` en energia_percibida.
+
+---
+
 ## 2026-12-17 (5) — 168 v23 en Rekordbox y en el pen, y el pen limpio
 
 **El DJ:** "ok" (pasar la v23 a Rekordbox con el arbol); despues "puse el pen dejalo bien".
