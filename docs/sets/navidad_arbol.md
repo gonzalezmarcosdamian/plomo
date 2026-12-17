@@ -1,13 +1,13 @@
 # NAVIDAD 2026 · Árbol
 
-> **Al 17/12:** esta hoja es la del 168 v22 (2h05), con Magma de #12, y el 169 v17 (1h49), que no cambia. La v22 está en
-> Spotify; Rekordbox y el pen siguen con la v21 (2h01).
+> **Al 17/12:** esta hoja es la del 168 v23 (2h17), con Magma (#12), Crisopea (#16) y Lost in My Head (#18), y el 169 v17
+> (1h49), que no cambia. La v23 está en Spotify; Rekordbox y el pen siguen con la v21 (2h01).
 > En Rekordbox y en el pen todo lo de Navidad vive junto, arriba de todo en `0 Fechas`:
 > `0 Fechas / NAVIDAD 2026`, con el 168, este árbol, el pool del 168, el 169, el 165 con su pool, el 166 y el 167, en ese orden.
 
 La receta está en `data/arboles/navidad.json` y se rearma con `python scripts/build_arbol.py navidad --escribir`.
 
-Es el 165 y el 168 v22 cruzados. Arrancan igual, terminan igual y en el medio
+Es el 165 y el 168 v23 cruzados. Arrancan igual, terminan igual y en el medio
 se puede pasar de uno al otro en los nudos.
 
 ```
@@ -35,7 +35,8 @@ se puede pasar de uno al otro en los nudos.
                 Aria ───────────→ Permission (atajo desde el 165)
               │                                            │
        4A · 165 · JUMBO 16'                         4B · 168 · PULENTE
-       Jumbo · Nothing Like It Was · Mui            Pulente · Evo · Grey Area ·
+       Jumbo · Nothing Like It Was · Mui            Pulente · Crisopea · Evo ·
+                                                    Lost in My Head · Grey Area ·
                                                     Tangiers · Mantra ·
                                                     Permission · Estimulo
               └─────────────────────┬─────────────────────┘
@@ -43,9 +44,21 @@ se puede pasar de uno al otro en los nudos.
                      desde 4A: Mui → Your Love
 ```
 
-Las ramas A son tu 165 tal como lo depuraste. Las B son el 168 v22. Cada lista lleva el tema por el que se entra y sus minutos.
+Las ramas A son tu 165 tal como lo depuraste. Las B son el 168 v23. Cada lista lleva el tema por el que se entra y sus minutos.
 
-## Lo último (17/12)
+## Lo último (17/12, 2)
+
+Pediste: "sumalos ambos y actualiza spoty" (Crisopea y Lost in My Head, de COQUEIT).
+
+- Agregados, no sale nada. Cada uno quedó entre dos temas que ya mezclaban, así que si no lo tocás sigue el pase de siempre.
+- **#16 Crisopea** entre Pulente y Evo: entra a 0.85. Ojo: termina con la melodía casi muda y queda lejos de cualquier tema
+  del set (de 2.3 a 3.1); a Evo, 3.08.
+- **#18 Lost in My Head** entre Evo y Grey Area: entra a 0.69 y sale a 0.92, más cerca que el pase Evo > Grey Area (1.29).
+  Estuvo en tu 21, 143, 149 y 151.
+- De seis órdenes probados, este es el que pasa el juez de los pros. El 168 queda en 25 temas y 2h17; Evo es el #17.
+- El 169 no cambia. En el árbol los dos van en 4B; los 12 caminos dan bien.
+
+## La v22 (17/12)
 
 Preguntaste dónde entraba Magma en el 168 y elegiste: "12".
 

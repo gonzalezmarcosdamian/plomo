@@ -130,25 +130,25 @@
   },
   {
    "set": "168",
-   "lugar": 16,
+   "lugar": 17,
    "content_id": "35086372",
    "titulo": "FAERO, Tom Pavicich - The Landing (Club Mix)",
    "fecha": "2026-12-16",
    "version": "v18",
    "elegido": false,
    "en_lugar_de": "56389471",
-   "_renumerado": "2026-12-17: Magma entro de #12 en la v22 y este lugar paso a ser el que dice 'lugar'"
+   "_renumerado": "2026-12-17: Magma entro de #12 (v22) y Crisopea de #16 (v23); este lugar es el de Evo, que paso a ser el #17"
   },
   {
    "set": "168",
-   "lugar": 16,
+   "lugar": 17,
    "content_id": "235920832",
    "titulo": "D-Nox, Elan Myles - Everglades",
    "fecha": "2026-12-16",
    "version": "v18",
    "elegido": false,
    "en_lugar_de": "56389471",
-   "_renumerado": "2026-12-17: Magma entro de #12 en la v22 y este lugar paso a ser el que dice 'lugar'"
+   "_renumerado": "2026-12-17: Magma entro de #12 (v22) y Crisopea de #16 (v23); este lugar es el de Evo, que paso a ser el #17"
   }
  ]
 }

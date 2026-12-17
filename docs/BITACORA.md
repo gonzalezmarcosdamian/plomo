@@ -9,6 +9,22 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-12-17 (3) — 168 v23: Crisopea y Lost in My Head, agregados
+
+**El DJ:** "sumalos ambos y actualiza spoty , luego vemos si vamos a rekor" (los dos que se habian probado en el lugar de
+Pulente).
+
+Agregados, sin sacar nada. Se probaron seis ordenes entre Mesopotamia y Grey Area con el juez y la distancia por stems
+(se midieron los finales de Mesopotamia, Crisopea, Lost in My Head y Evo). La escalera 7A-5A-4A-3A-3A, la mas suave en
+la rueda, la saca el juez (escalera 4, un_paso 0.42). Quedo Pulente > **Crisopea** (#16) > Evo > **Lost in My Head**
+(#18) > Grey Area: juez OK, y cada uno queda entre dos temas que ya mezclaban. Crisopea entra a 0.85 pero termina con la
+melodia casi muda (-26 dB) y queda a 2.3-3.1 de cualquier tema del set (a Evo, 3.08). Lost in My Head entra a 0.69 y sale a
+0.92, mas cerca que Evo > Grey Area (1.29). 25 temas, 2h17. En el arbol los dos van en 4B; los caminos con indices de 4B se
+corrieron por id (`build_arbol.py navidad`: 12 ok). Evo paso a #17 en Opciones y en el registro. Spotify; Rekordbox y el pen
+siguen en la v21. El 169 no cambia.
+
+---
+
 ## 2026-12-17 (2) — 168 v22: Magma de #12, y los otros de COQUEIT no mejoran el set
 
 **El DJ:** "magma me parece que puede entrar en 168 en donde entraria?"; con los lugares a la vista, "12"; despues
