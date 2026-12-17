@@ -47,7 +47,7 @@ plomo/
 | `scripts/organizar_sets.py` | Ordenar la carpeta de sets | Mueve las playlists a una jerarquia por pico de energia. |
 | `scripts/recalcular_energia.py` | Recalcular energia | Reescribe `E:` en toda la biblioteca con `plomo.energy`, que es la formula vigente. |
 | `scripts/analyze_set.py` | Análisis y exploración | Analiza composición y métricas de un set. |
-| `scripts/backfill_energy.py` | Cuando hay tracks sin energía | Aplica cues + energía a lo que quedó fuera del pipeline. Elige por ESTADO (sin `E:`), no por carpeta como `post_import.py`. Idempotente y reanudable; preserva el comentario previo como `E:5.4 \| /* ... */`. |
+| `scripts/backfill_energy.py` | Cuando hay tracks sin energía | Aplica cues + energía a lo que quedó fuera del pipeline. Elige por ESTADO (sin `E:`), no por carpeta como `post_import.py`. Idempotente y reanudable; preserva el comentario previo como `E:5.4 \| /* ... */`. `--recalcular` toma los `E:1.4` y los `E:?` y mide lo que les falta (`--dry` primero). |
 | `scripts/dump_pool.py` | Antes de armar sets | Exporta la biblioteca a `data/pool.json` para `select_set.py`. Marca qué tracks ya están en algún set numerado. |
 | `scripts/select_set.py` | Armar un set nuevo | Beam search que ELIGE los tracks respetando a la vez escalera Camelot, arco de energía, BPM y tope por artista/remixer. Config JSON en `data/set_configs/`. |
 | `scripts/audit_sets.py` | Después de armar o al revisar | Audita sets existentes: arco de energía, saltos de Camelot y de BPM. |
@@ -224,8 +224,7 @@ Tipos: feat, fix, refactor, docs, test, chore, perf
 | `config.py` | Paths y variables de entorno |
 | `rekordbox_db.py` | Acceso a la base de datos SQLCipher de Rekordbox |
 | `cue_engine.py` | Análisis de tracks y aplicación de cues v8 |
-| `energy.py` | Energy score v1 |
-| `energy_v2.py` | Energy score v2 (groove ratio + features) |
+| `energy.py` | Energy score (`calculate_energy`) y `energia_con_respaldo`: sin cue de bajo o sin drop mide el audio sobre la grilla de Rekordbox, y si no puede deja `E:?` en vez del 1.4 inventado (2026-12-17). `energy_v2.py` se borro ese dia: solo lo usaban dos one-offs de `scripts/archive/` |
 | `set_builder.py` | Lógica de construcción de sets |
 | `camelot.py` | Utilidades de Camelot wheel (compatibilidad de keys) |
 | `cli.py` | Interfaz de línea de comandos |

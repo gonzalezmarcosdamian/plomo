@@ -17,8 +17,11 @@ sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 
 from plomo import config
 from plomo.cue_engine import analyze_track, apply_cues_v8_direct
-from plomo.energy import calculate_energy, energy_label
+from plomo.energy import Momentos, comentario_energia, energia_con_respaldo, energy_label
 import sqlcipher3
+
+sys.path.insert(0, str(Path(__file__).parent))
+from backfill_energy import medidor  # noqa: E402 - la medicion para cuando los cues no alcanzan
 
 MAPPING_FILE = Path(__file__).parent.parent / "data" / "track_playlist_mapping.json"
 PEN_SHARE = Path(r"C:\Users\gonza\AppData\Roaming\Pioneer\rekordbox\share")
@@ -89,6 +92,7 @@ def main():
 
     print(f"Procesando {len(new_tracks)} tracks...\n")
 
+    motivos: dict[str, str] = {}   # por que un tema quedo E:?
     for cid, fname, fpath, bpm_raw in new_tracks:
         bpm = (bpm_raw or 12200) / 100
         fpath_fixed = fpath.replace("\\", "/") if fpath else fpath
@@ -111,21 +115,21 @@ def main():
                 print(f"  [WARN] cues [{cid}] {fname[:30]}: {e}")
 
         # Energy score
+        # Sin drop o sin bajo en los cues, calculate_energy daba 1.4 (145 temas hasta el
+        # 2026-12-17): energia_con_respaldo completa lo que falta midiendo el audio sobre la
+        # grilla de Rekordbox, y si tampoco se puede deja E:? en vez de un numero inventado.
         if cues:
-            score = calculate_energy(
-                bpm=bpm,
-                bass_in_ms=int(cues.bass_in * 1000) if cues.bass_in else None,
-                breakdown_ms=int(cues.breakdown * 1000) if cues.breakdown else None,
-                drop_ms=int(cues.drop * 1000) if cues.drop else None,
-                outro_ms=int(cues.outro * 1000) if cues.outro else None,
-                track_length_ms=None,
-            )
-            label = energy_label(score)
+            def ms(seg):
+                return int(seg * 1000) if seg is not None else None
+            momentos = Momentos(ms(cues.bass_in), ms(cues.breakdown), ms(cues.drop), ms(cues.outro))
+            score = energia_con_respaldo(bpm, momentos, medidor(con, str(cid), motivos))
             con.execute(
                 "UPDATE djmdContent SET Commnt=?, updated_at=? WHERE ID=?",
-                (f"E:{score}", ts, str(cid))
+                (comentario_energia(score), ts, str(cid))
             )
-            print(f"  meta [{cid}] E:{score} [{label:7}] | {fname[:45]}")
+            label = energy_label(score) if score is not None else "?"
+            por_que = f" ({motivos[str(cid)]})" if score is None and str(cid) in motivos else ""
+            print(f"  meta [{cid}] {comentario_energia(score)} [{label:7}] | {fname[:45]}{por_que}")
 
         # Restaurar playlists
         if fname in mapping:

@@ -128,6 +128,10 @@ podría hacer solo — y lo hizo en 1 de los 20 configs.
 
 ## 4. La energía, que pesa 3.0, está apoyada sobre una detección rota
 
+> 2026-12-17: `energy_v2.py` se borró. Lo que quedó de esta sección vive en
+> `plomo.energy.energia_con_respaldo`: sin cue de bajo o sin drop, mide el audio sobre la
+> grilla de Rekordbox y completa solo lo que falta; si no puede, `E:?`. Ver la bitácora de ese día.
+
 **Qué se mide.** Los cues guardados en `djmdCue` (2331 tracks con marcadores) y
 la fórmula de `src/plomo/energy_v2.py`.
 

@@ -33,7 +33,7 @@ load_dotenv(RAIZ / ".env")
 
 import sqlcipher3  # noqa: E402
 from plomo import config  # noqa: E402
-from plomo.energy import calculate_energy, energy_label  # noqa: E402
+from plomo.energy import Momentos, calculate_energy, energy_label  # noqa: E402
 
 COMMIT_EVERY = 200
 E_RE = re.compile(r"^E:\s*([\d.]+)")
@@ -66,11 +66,16 @@ def main() -> None:
         FROM djmdContent c WHERE c.rb_local_deleted=0
     """).fetchall()
 
-    cambios, sin_cues, pares = [], 0, []
+    cambios, sin_cues, incompletos, pares = [], 0, 0, []
     for cid, bpm100, length_s, commnt, fname in filas:
         c = cues.get(str(cid))
         if not c:
             sin_cues += 1
+            continue
+        # Sin cue de bajo o sin drop la formula daba 1.4 (145 temas, 2026-12-17). Esos no se
+        # tocan aca: los recalcula backfill_energy.py --recalcular, que mide lo que falta.
+        if Momentos(c.get("bass_in"), c.get("breakdown"), c.get("drop"), c.get("outro")).incompletos():
+            incompletos += 1
             continue
         bpm = (bpm100 or 12200) / 100.0
         nueva = calculate_energy(
@@ -91,7 +96,8 @@ def main() -> None:
             partes.append(resto)
         cambios.append((cid, " | ".join(partes)))
 
-    print(f"tracks: {len(filas)} | con cues: {len(cambios)} | sin cues: {sin_cues}")
+    print(f"tracks: {len(filas)} | con cues: {len(cambios)} | sin cues: {sin_cues} | "
+          f"sin bajo o sin drop (no se tocan, ver backfill_energy.py --recalcular): {incompletos}")
     if pares:
         v1 = [p[0] for p in pares]
         v2 = [p[1] for p in pares]
