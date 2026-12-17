@@ -9,6 +9,20 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-12-17 (6) — 168 v24 y 169 v18: sale Earthrise
+
+**El DJ**, viendo la tanda del CDJ (Empathy > Shimo Kitazawa > ... sin Earthrise): "no me gusta y saque esa, sonaba bien esa
+transicion".
+
+Earthrise sale del 168, del 169 y de la rama 2B, sin reemplazo. El 168 queda Empathy > Shimo Kitazawa directo, como lo toco:
+24 temas, 131:25 de mezcla (2h11), juez OK. Por stems ese pase mide 1.09 (con Earthrise, 0.95 y 0.93): otra vez la medida
+dice "lejos" de un pase que le gusto. El 169 queda Empathy > Future Heights (1.13; Earthrise > Future Heights era 1.00), 19
+temas, 103:04 (1h43), sin escuchar; el juez da un_paso 0.39 con tope 0.38, porque Earthrise (9A) entre Empathy (9A) y Future
+Heights (8A) cortaba la seguidilla. Arbol: 2B termina en Empathy y todos sus caminos siguen a 3B; 12 caminos ok. Todo lo
+que venia despues del #8 sube un lugar: Opciones (Inferno #12, Evo #16), opciones_ofrecidas, el mapeo del pool (receta,
+hoja y descripcion en Spotify). Earthrise queda en energia_percibida como "no le gusta" y en opciones_ofrecidas como sacado.
+Spotify: 168, 169, Opciones y pool.
+
 ## 2026-12-17 (5) — 168 v23 en Rekordbox y en el pen, y el pen limpio
 
 **El DJ:** "ok" (pasar la v23 a Rekordbox con el arbol); despues "puse el pen dejalo bien".

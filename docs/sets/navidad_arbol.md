@@ -1,13 +1,13 @@
 # NAVIDAD 2026 · Árbol
 
-> **Al 17/12:** esta hoja es la del 168 v23 (2h17), con Magma (#12), Crisopea (#16) y Lost in My Head (#18), y el 169 v17
-> (1h49), que no cambia. La v23 está en Spotify y en Rekordbox (17/12, igual a la receta, con el árbol); el pen sigue con la v21 (2h01) hasta el próximo sync.
+> **Al 17/12:** esta hoja es la del 168 v24 (2h11), sin Earthrise, con Magma (#11), Crisopea (#15) y Lost in My Head (#17),
+> y la del 169 v18 (1h43), también sin Earthrise.
 > En Rekordbox y en el pen todo lo de Navidad vive junto, arriba de todo en `0 Fechas`:
 > `0 Fechas / NAVIDAD 2026`, con el 168, este árbol, el pool del 168, el 169, el 165 con su pool, el 166 y el 167, en ese orden.
 
 La receta está en `data/arboles/navidad.json` y se rearma con `python scripts/build_arbol.py navidad --escribir`.
 
-Es el 165 y el 168 v23 cruzados. Arrancan igual, terminan igual y en el medio
+Es el 165 y el 168 v24 cruzados. Arrancan igual, terminan igual y en el medio
 se puede pasar de uno al otro en los nudos.
 
 ```
@@ -16,8 +16,8 @@ se puede pasar de uno al otro en los nudos.
  17'          ┌─────────────────────┴─────────────────────┐
        2A · 165 · MAGMA 38'                         2B · 168 · FOGBOWS
        Magma · Roots · Sizer · State of             Fogbows · Love Made Me Do It ·
-       Progression · A Better Place ·               Looking For You · Empathy ·
-       Motor City · Control                         Earthrise
+       Progression · A Better Place ·               Looking For You · Empathy
+       Motor City · Control
               │                                            │
  ~50'  NUDO 1   Control ────────────────────→ Inferno
                 A Better Place ─────────────→ Shimo Kitazawa  (salida temprana)
@@ -44,9 +44,20 @@ se puede pasar de uno al otro en los nudos.
                      desde 4A: Mui → Your Love
 ```
 
-Las ramas A son tu 165 tal como lo depuraste. Las B son el 168 v23. Cada lista lleva el tema por el que se entra y sus minutos.
+Las ramas A son tu 165 tal como lo depuraste. Las B son el 168 v24. Cada lista lleva el tema por el que se entra y sus minutos.
 
-## Lo último (17/12, 2)
+## Lo último (17/12, 3)
+
+Dijiste de Earthrise: "no me gusta y saque esa", y de Empathy > Shimo Kitazawa: "sonaba bien esa transicion".
+
+- Sale Earthrise del 168 y del 169, sin reemplazo. En el 168 queda Empathy > Shimo Kitazawa directo, como lo tocaste.
+  Todo lo que venía después sube un lugar: Magma es el #11, Crisopea el #15, Evo el #16, Lost in My Head el #17.
+- El 168 queda en 24 temas y 2h11. Juez de los pros: bien.
+- El 169 queda en 19 temas y 1h43, con Empathy > Future Heights directo (sin escuchar). El juez da apenas afuera: 0.39
+  contra un tope de 0.38 en los pases de un paso de rueda.
+- En el árbol, 2B termina en Empathy y todos sus caminos siguen a Shimo Kitazawa. Los 12 caminos dan bien.
+
+## Antes (17/12, 2)
 
 Pediste: "sumalos ambos y actualiza spoty" (Crisopea y Lost in My Head, de COQUEIT).
 
@@ -152,7 +163,8 @@ progressive y melodic house, más bailable (más sub y menos medios que el tema 
 
 - **Del 1 al 22 es un set entero, armado sobre la v21.** El tema N va en lugar del tema de la columna "En el 168"
   (entre paréntesis, su número de hoy): entra desde el tema anterior y sale al siguiente. Magma, Crisopea y Lost in My
-  Head no tienen par en el pool: si vas por el pool, ahí seguís de largo. Podés irte al pool en cualquier lugar y volver al 168 en el próximo, o seguir por el pool.
+  Head no tienen par en el pool: si vas por el pool, ahí seguís de largo. El 8 era la opción para el lugar de Earthrise,
+  que salió: ese lugar ya no está (Empathy > Shimo Kitazawa va directo) y Get Lost queda en el pool sin lugar. Podés irte al pool en cualquier lugar y volver al 168 en el próximo, o seguir por el pool.
 - **Del 23 al 38**, una segunda opción para 16 lugares (los de la tercera columna, en ese orden).
 - **Del 39 al 54**, los que salieron del 168 sin veto: Movin' On, Now Is Just A Dream, Don't Leave Me, Nobody Knows,
   In The Ocean, Impossible, Love It, Lasa, TCL, Tomorrow, looking for you, Grey Skies, The Covern, Jodi Rush, Noo Tacchi y Metro.
@@ -166,21 +178,21 @@ progressive y melodic house, más bailable (más sub y menos medios que el tema 
 | 5 | Love Made Me Do It | Guy J - Karma | Zankee Gulati - Goofball |
 | 6 | Looking For You | Dave Seaman & AIKON - Promise You | Paul Ikky - Zero Point |
 | 7 | Empathy | Gai Barone - Macula (Hernan Cattaneo & Simply City Remix) | |
-| 8 | Earthrise | Nico Sparvieri - Get Lost | Eloy - Like Waves To The Sea (Henry Saiz Remix) |
-| 9 | Shimo Kitazawa | Tantum - Unblur | Tali Muss & Mayro - Dimension Of Space |
-| 10 | Zero Dark | Jonathan Kaspar - Take Control | DJ Ruby - Goldrake |
-| 11 | Zanzibar | BOg - Underwater (Hernan Cattaneo & Marcelo Vasami Remix) | Quivver - Another Storm (Mike Rish Remix) |
-| 12 | Inferno (#13) | Rauschhaus & GRAZZE - Canacona | David Hasert - Birdhouse |
-| 13 | Mesopotamia (#14) | Roy Rosenfeld - New Life | DAVI - Forbidden City (Khen Remix) |
-| 14 | Pulente (#15) | Stereo MC's - Relocate (Rodriguez Jr. Remix) | |
-| 15 | Evo (#17) | Juan Deminicis - Sacred Fire | Steve Parry - Turn Up The Juice |
-| 16 | Grey Area (#19) | Jamie Stevens - Crosses (Tantum Remix) | Simos Tagias - Daydreamer |
-| 17 | Tangiers (#20) | Gorje Hewek & Lost Desert - Fluminnese (Dub) | |
-| 18 | Mantra (#21) | Kamilo Sanclemente - The Background | Paul Thomas - Celeste |
-| 19 | Permission (#22) | Spencer Brown - Thanks, Guy | Robag Wruhme - Ratibor Numida |
-| 20 | Estimulo (#23) | Blancah - Walk In Clouds (Fur Coat Remix) | |
-| 21 | Through The Clouds (#24) | Dilby - Darkest Night | |
-| 22 | Your Love (#25) | BTYW - Spacetime (Ezequiel Arias Remix) | Kostya Outta - Flow |
+| 8 | (Earthrise, salió) | Nico Sparvieri - Get Lost | Eloy - Like Waves To The Sea (Henry Saiz Remix) |
+| 9 | Shimo Kitazawa (#8) | Tantum - Unblur | Tali Muss & Mayro - Dimension Of Space |
+| 10 | Zero Dark (#9) | Jonathan Kaspar - Take Control | DJ Ruby - Goldrake |
+| 11 | Zanzibar (#10) | BOg - Underwater (Hernan Cattaneo & Marcelo Vasami Remix) | Quivver - Another Storm (Mike Rish Remix) |
+| 12 | Inferno (#12) | Rauschhaus & GRAZZE - Canacona | David Hasert - Birdhouse |
+| 13 | Mesopotamia (#13) | Roy Rosenfeld - New Life | DAVI - Forbidden City (Khen Remix) |
+| 14 | Pulente (#14) | Stereo MC's - Relocate (Rodriguez Jr. Remix) | |
+| 15 | Evo (#16) | Juan Deminicis - Sacred Fire | Steve Parry - Turn Up The Juice |
+| 16 | Grey Area (#18) | Jamie Stevens - Crosses (Tantum Remix) | Simos Tagias - Daydreamer |
+| 17 | Tangiers (#19) | Gorje Hewek & Lost Desert - Fluminnese (Dub) | |
+| 18 | Mantra (#20) | Kamilo Sanclemente - The Background | Paul Thomas - Celeste |
+| 19 | Permission (#21) | Spencer Brown - Thanks, Guy | Robag Wruhme - Ratibor Numida |
+| 20 | Estimulo (#22) | Blancah - Walk In Clouds (Fur Coat Remix) | |
+| 21 | Through The Clouds (#23) | Dilby - Darkest Night | |
+| 22 | Your Love (#24) | BTYW - Spacetime (Ezequiel Arias Remix) | Kostya Outta - Flow |
 
 - El pool se armó contra el 168 v16. Con los cambios de la v18 se renderizaron los cruces con Sun Will Rise, Inferno y Evo
   (Macula y Dimension Of Space; Underwater, New Life, Another Storm y Forbidden City; Relocate, Crosses y Daydreamer): todos
@@ -203,16 +215,16 @@ progressive y melodic house, más bailable (más sub y menos medios que el tema 
 | Camino | Temas | Duración |
 |---|---|---|
 | A · A · A (= el 165) | 20 | 1h48 |
-| B · B · B (= el 168) | 25 | 2h17 (la mezcla entera medida: 2h17) |
+| B · B · B (= el 168) | 24 | 2h11 (la mezcla entera medida: 2h11) |
 | A · A · B | 28 | 2h32 |
 | A · B · A (entra por Inferno) | 22 | 2h02 |
 | A · B · B (entra por Inferno) | 23 | 2h04 |
-| B · A · A (con Shimo Kitazawa antes de Olimpo) | 19 | 1h45 |
-| B · A · A tarde (de Shimo Kitazawa a Inferno y Olimpo) | 23 | 2h07 |
-| B · A · B | 27 | 2h28 |
-| B · B · A | 24 | 2h15 |
+| B · A · A (con Shimo Kitazawa antes de Olimpo) | 18 | 1h39 |
+| B · A · A tarde (de Shimo Kitazawa a Inferno y Olimpo) | 22 | 2h01 |
+| B · A · B | 26 | 2h22 |
+| B · B · A | 23 | 2h09 |
 | A · A, atajo Aria → Permission | 18 | 1h35 |
-| B · A, atajo Aria → Permission | 17 | 1h31 |
+| B · A, atajo Aria → Permission | 16 | 1h25 |
 | A Better Place → Shimo Kitazawa (saltea Magma) | 24 | 2h09 |
 
 ## Los puentes

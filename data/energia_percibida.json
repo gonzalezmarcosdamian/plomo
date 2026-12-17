@@ -520,7 +520,8 @@
   "referencia_de": "el tema sirve de patron para medir a los demas en esa dimension: groove (Ipanema), polenta (Fading Silhouettes), pianitos y color (The Silver Lily).",
   "E": "la energia que EL escucho, que pisa a la calculada.",
   "_nota": "Estos campos salen de lo que el DJ dice, TEXTUAL. Si no dijo que si o que no sobre algo, no se anota nada de eso: no se supone.",
-  "rol": "la funcion que el DJ le da al tema DENTRO de un set, dicha por el: 'el momento emotivo', 'el cierre heroico'. No es que le guste ni que tenga groove: es para que sirve."
+  "rol": "la funcion que el DJ le da al tema DENTRO de un set, dicha por el: 'el momento emotivo', 'el cierre heroico'. No es que le guste ni que tenga groove: es para que sirve.",
+  "no_le_gusta": "dijo textual que no le gusta el tema ('no me gusta'). La fecha y el set van en la nota. No es un veto de lugar ni un 'cambia': es sobre el tema. Primero: Earthrise, 2026-12-17."
  },
  "66290210": {
   "artist": "Cid Inc.",
@@ -1770,7 +1771,8 @@
   "artist": "Emi Galvan",
   "title": "Empathy (Extended Mix)",
   "nota_168_3": "referencia de onda del 168 — textual: 'Quiero que empathy sea la onda de estos cambios que te pedí re hacelos' (2026-12-11)",
-  "nota_168_final": "empathy termina muy disco segui por ahi (2026-12-14)"
+  "nota_168_final": "empathy termina muy disco segui por ahi (2026-12-14)",
+  "nota_168_a_shimo": "'sonaba bien esa transicion' (2026-12-17): Empathy > Shimo Kitazawa directo, tocado en el CDJ sin Earthrise"
  },
  "221831821": {
   "artist": "Fran Baigo",
@@ -2122,6 +2124,8 @@
   "title": "Earthrise (Original Mix)",
   "nota_168": "'Earthrise va' (eleccion ante el bloqueo del revisor: corte de 24 compases y ya ofrecido en Opciones de la v20)",
   "fuente_168": "respuesta del DJ, 2026-12-16 (noche), sin haberlo escuchado en el set",
-  "_alcance_168": "aprueba que vaya en el #8 del 168/169 y a Rekordbox; no es un elogio de como suena"
+  "_alcance_168": "aprueba que vaya en el #8 del 168/169 y a Rekordbox; no es un elogio de como suena",
+  "nota_168_cdj": "'no me gusta y saque esa' (2026-12-17): lo salteo en el CDJ (tanda del pen, entre Empathy y Shimo Kitazawa) y sale del 168 y del 169",
+  "no_le_gusta": true
  }
 }

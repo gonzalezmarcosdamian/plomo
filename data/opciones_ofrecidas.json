@@ -9,7 +9,8 @@
    "fecha": "2026-12-15",
    "version": "v15",
    "elegido": false,
-   "en_lugar_de": null
+   "en_lugar_de": null,
+   "_lugar_v24": "ofrecido para el #8 de su version; desde la v24 ese lugar ya no esta: Empathy > Shimo Kitazawa va directo ('sonaba bien esa transicion') y el #8 es Shimo"
   },
   {
    "set": "168",
@@ -20,7 +21,8 @@
    "version": "v15",
    "elegido": false,
    "nota": "solo en Spotify, no esta en la biblioteca; lugar segun la bitacora del 15/12",
-   "en_lugar_de": null
+   "en_lugar_de": null,
+   "_lugar_v24": "ofrecido para el #8 de su version; desde la v24 ese lugar ya no esta: Empathy > Shimo Kitazawa va directo ('sonaba bien esa transicion') y el #8 es Shimo"
   },
   {
    "set": "168",
@@ -30,7 +32,8 @@
    "fecha": "2026-12-16",
    "version": "v18",
    "elegido": false,
-   "en_lugar_de": null
+   "en_lugar_de": null,
+   "_lugar_v24": "ofrecido para el #8 de su version; desde la v24 ese lugar ya no esta: Empathy > Shimo Kitazawa va directo ('sonaba bien esa transicion') y el #8 es Shimo"
   },
   {
    "set": "168",
@@ -40,7 +43,8 @@
    "fecha": "2026-12-16",
    "version": "v18",
    "elegido": false,
-   "en_lugar_de": null
+   "en_lugar_de": null,
+   "_lugar_v24": "ofrecido para el #8 de su version; desde la v24 ese lugar ya no esta: Empathy > Shimo Kitazawa va directo ('sonaba bien esa transicion') y el #8 es Shimo"
   },
   {
    "set": "168",
@@ -50,7 +54,8 @@
    "fecha": "2026-12-16",
    "version": "v18",
    "elegido": false,
-   "en_lugar_de": null
+   "en_lugar_de": null,
+   "_lugar_v24": "ofrecido para el #8 de su version; desde la v24 ese lugar ya no esta: Empathy > Shimo Kitazawa va directo ('sonaba bien esa transicion') y el #8 es Shimo"
   },
   {
    "set": "168",
@@ -61,7 +66,9 @@
    "version": "v20",
    "elegido": true,
    "nota": "no lo eligio de Opciones; entro en la v21 por medida y, frenado por el revisor, el DJ dijo 'Earthrise va'",
-   "en_lugar_de": "206444696"
+   "en_lugar_de": "206444696",
+   "_lugar_v24": "ofrecido para el #8 de su version; desde la v24 ese lugar ya no esta: Empathy > Shimo Kitazawa va directo ('sonaba bien esa transicion') y el #8 es Shimo",
+   "sacado": "'no me gusta y saque esa' (2026-12-17, lo salteo en el CDJ)"
   },
   {
    "set": "168",
@@ -71,7 +78,8 @@
    "fecha": "2026-12-16",
    "version": "v20",
    "elegido": false,
-   "en_lugar_de": "206444696"
+   "en_lugar_de": "206444696",
+   "_lugar_v24": "ofrecido para el #8 de su version; desde la v24 ese lugar ya no esta: Empathy > Shimo Kitazawa va directo ('sonaba bien esa transicion') y el #8 es Shimo"
   },
   {
    "set": "168",
@@ -81,11 +89,12 @@
    "fecha": "2026-12-16",
    "version": "v20",
    "elegido": false,
-   "en_lugar_de": "206444696"
+   "en_lugar_de": "206444696",
+   "_lugar_v24": "ofrecido para el #8 de su version; desde la v24 ese lugar ya no esta: Empathy > Shimo Kitazawa va directo ('sonaba bien esa transicion') y el #8 es Shimo"
   },
   {
    "set": "168",
-   "lugar": 13,
+   "lugar": 16,
    "content_id": "60950819",
    "titulo": "Luciano Lozz, Mathzz - Plasma",
    "fecha": "2026-12-16",
@@ -93,62 +102,67 @@
    "elegido": false,
    "nota": "por Metro en 12A",
    "en_lugar_de": "108314087",
-   "_renumerado": "2026-12-17: Magma entro de #12 en la v22 y este lugar paso a ser el que dice 'lugar'"
+   "_corregido_v24": "2026-12-17: se habia renumerado como si fuera del lugar de Inferno. Fue ofrecido por Metro, que era el #15 de la v16; ese lugar lo ocuparon Wanderlust (v17) y Evo (v18 en adelante), y en la v24 es el #16"
   },
   {
    "set": "168",
-   "lugar": 13,
+   "lugar": 12,
    "content_id": "20894273",
    "titulo": "Maze 28 - Red Lights From Afar",
    "fecha": "2026-12-16",
    "version": "v18",
    "elegido": false,
    "en_lugar_de": "12342979",
-   "_renumerado": "2026-12-17: Magma entro de #12 en la v22 y este lugar paso a ser el que dice 'lugar'"
+   "_renumerado": "2026-12-17: Magma entro de #12 en la v22 y este lugar paso a ser el que dice 'lugar'",
+   "_renumerado_v24": "era el #13 en la v23; desde la v24 (sin Earthrise) es el #12"
   },
   {
    "set": "168",
-   "lugar": 13,
+   "lugar": 12,
    "content_id": "217936146",
    "titulo": "Alex O'Rion, Antrim - Round Trip",
    "fecha": "2026-12-16",
    "version": "v18",
    "elegido": false,
    "en_lugar_de": "12342979",
-   "_renumerado": "2026-12-17: Magma entro de #12 en la v22 y este lugar paso a ser el que dice 'lugar'"
+   "_renumerado": "2026-12-17: Magma entro de #12 en la v22 y este lugar paso a ser el que dice 'lugar'",
+   "_renumerado_v24": "era el #13 en la v23; desde la v24 (sin Earthrise) es el #12"
   },
   {
    "set": "168",
-   "lugar": 13,
+   "lugar": 12,
    "content_id": "144054289",
    "titulo": "Anton Golubev - Gathering (Sofia Deren Remix)",
    "fecha": "2026-12-16",
    "version": "v18",
    "elegido": false,
    "en_lugar_de": "12342979",
-   "_renumerado": "2026-12-17: Magma entro de #12 en la v22 y este lugar paso a ser el que dice 'lugar'"
+   "_renumerado": "2026-12-17: Magma entro de #12 en la v22 y este lugar paso a ser el que dice 'lugar'",
+   "_renumerado_v24": "era el #13 en la v23; desde la v24 (sin Earthrise) es el #12"
   },
   {
    "set": "168",
-   "lugar": 17,
+   "lugar": 16,
    "content_id": "35086372",
    "titulo": "FAERO, Tom Pavicich - The Landing (Club Mix)",
    "fecha": "2026-12-16",
    "version": "v18",
    "elegido": false,
    "en_lugar_de": "56389471",
-   "_renumerado": "2026-12-17: Magma entro de #12 (v22) y Crisopea de #16 (v23); este lugar es el de Evo, que paso a ser el #17"
+   "_renumerado": "2026-12-17: Magma entro de #12 (v22) y Crisopea de #16 (v23); este lugar es el de Evo, que paso a ser el #17",
+   "_renumerado_v24": "era el #17 en la v23; desde la v24 (sin Earthrise) es el #16"
   },
   {
    "set": "168",
-   "lugar": 17,
+   "lugar": 16,
    "content_id": "235920832",
    "titulo": "D-Nox, Elan Myles - Everglades",
    "fecha": "2026-12-16",
    "version": "v18",
    "elegido": false,
    "en_lugar_de": "56389471",
-   "_renumerado": "2026-12-17: Magma entro de #12 (v22) y Crisopea de #16 (v23); este lugar es el de Evo, que paso a ser el #17"
+   "_renumerado": "2026-12-17: Magma entro de #12 (v22) y Crisopea de #16 (v23); este lugar es el de Evo, que paso a ser el #17",
+   "_renumerado_v24": "era el #17 en la v23; desde la v24 (sin Earthrise) es el #16"
   }
  ]
 }
