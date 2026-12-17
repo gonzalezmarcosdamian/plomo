@@ -1,0 +1,73 @@
+{
+ "fuente": "D:/PIONEER/rekordbox/export.pdb (tablas 11-12, historial del CDJ), leido el 2026-12-17 con scripts/historial_cdj.py",
+ "contexto": "HISTORY 001: 6 temas de 168. NAVIDAD 2026 — 2h17 (#7 a #14), sin #8 Earthrise (Original Mix) , #12 Magma (COQUEIT Extended Mix). Es lo que sono, no una opinion suya: lo salteado se pregunta, no es un veto.",
+ "historias": [
+  {
+   "nombre_en_pen": "HISTORY 001",
+   "temas": [
+    {
+     "pos": 1,
+     "title": "Empathy (Extended Mix)",
+     "content_id": "142248341",
+     "artist": "Emi Galvan",
+     "ambiguo": null,
+     "pos_en_set": 7
+    },
+    {
+     "pos": 2,
+     "title": "Shimo Kitazawa (Original Mix)",
+     "content_id": "156657583",
+     "artist": "Mariano Mellino",
+     "ambiguo": null,
+     "pos_en_set": 9
+    },
+    {
+     "pos": 3,
+     "title": "Zero Dark (Original Mix)",
+     "content_id": "229072013",
+     "artist": "Jamie Stevens",
+     "ambiguo": null,
+     "pos_en_set": 10
+    },
+    {
+     "pos": 4,
+     "title": "Zanzibar (Sthlm Edit)",
+     "content_id": "174122189",
+     "artist": "Jeremy Olander, Kamaliza",
+     "ambiguo": null,
+     "pos_en_set": 11
+    },
+    {
+     "pos": 5,
+     "title": "Inferno (Extended Mix)",
+     "content_id": "12342979",
+     "artist": "NUFECTS",
+     "ambiguo": null,
+     "pos_en_set": 13
+    },
+    {
+     "pos": 6,
+     "title": "Mesopotamia (Extended Mix)",
+     "content_id": "183884287",
+     "artist": "Rauschhaus, Peer Kusiv",
+     "ambiguo": null,
+     "pos_en_set": 14
+    }
+   ],
+   "set": {
+    "id": "2863712894",
+    "nombre": "168. NAVIDAD 2026 — 2h17",
+    "salteados": [
+     {
+      "pos": 8,
+      "title": "Earthrise (Original Mix) "
+     },
+     {
+      "pos": 12,
+      "title": "Magma (COQUEIT Extended Mix)"
+     }
+    ]
+   }
+  }
+ ]
+}

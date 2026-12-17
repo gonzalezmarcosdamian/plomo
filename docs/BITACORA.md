@@ -9,6 +9,24 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-12-17 (5) — 168 v23 en Rekordbox y en el pen, y el pen limpio
+
+**El DJ:** "ok" (pasar la v23 a Rekordbox con el arbol); despues "puse el pen dejalo bien".
+
+`pasar_a_rekordbox.py 168 --arbol navidad --pool 168`: backup, el 168 renombrado a "— 2h17", el arbol con 3B, 4B y el
+puente Zanzibar > Inferno, cues de los 79 temas; Rekordbox igual a la receta (94 temas, 0 sin cues, 0 loops).
+
+`sync_pen.py` en tres corridas. La primera llevo lo nuevo pero se trabo en el SYNC (2): Rekordbox pregunto "Changes are not
+synchronized. Are you sure you want to start sync?" y el script no conocia el cartel; se contesto Yes a mano y se cerro
+Rekordbox. La segunda borro las 7 viejas en la OneLibrary y 5 en la Device Library (la carpeta "6 · Puentes" no quedo
+abierta); la tercera borro los dos puentes que faltaban. Final: 305 listas iguales, nada falta ni sobra, cache vaciada.
+`pen_ui.confirmar_sync` ahora contesta ese cartel solo (test con el OCR de hoy).
+
+El historial del CDJ que estaba en el pen (guardado en `data/tandas_pen/pen_2026-12-17.json`): Empathy > Shimo Kitazawa >
+Zero Dark > Zanzibar > Inferno > Mesopotamia, de la v21 del pen; Earthrise (#8) no sono. Es lo que sono, no un veto.
+
+---
+
 ## 2026-12-17 (4) — Auditoria del 168 v23: lo que mide no coincide con lo que le gusta
 
 **El DJ:** "audita a deep el 168 buscando oportunidades de mejora, al oido me gusta"; y "son diferentes publicos asique

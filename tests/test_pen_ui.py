@@ -142,3 +142,17 @@ def test_el_sync_del_pen_es_el_de_la_derecha():
     textos = [Texto(694, 455, "SYNC >"), Texto(1184, 455, "SYNC >"), Texto(1487, 873, "Close")]
     assert boton_sync_del_pen(textos, 959).x == 1184
     assert boton_sync_del_pen(textos[:1], 959) is None      # solo el de iTunes: no se aprieta
+
+
+@pytest.mark.unit
+def test_el_cartel_de_confirmar_el_sync_se_contesta_con_yes():
+    from plomo.pen_ui import yes_de_confirmar_sync
+    # El cartel del 17/12, encima del Sync Manager: sin contestarlo el SYNC no corre y Rekordbox no cierra
+    cartel = [Texto(811, 447, "Changes are not synchronized."), Texto(815, 470, "Are you sure you want to start"),
+              Texto(930, 492, "sync?"), Texto(854, 515, 'Select "No" to cancel.'),
+              Texto(904, 619, "Yes"), Texto(991, 619, "No")]
+    assert yes_de_confirmar_sync(cartel).x == 904
+    sin_cartel = [Texto(1184, 455, "SYNC >"), Texto(1487, 873, "Close")]
+    assert yes_de_confirmar_sync(sin_cartel) is None
+    with pytest.raises(NoSeVe):
+        yes_de_confirmar_sync(cartel[:4])       # el cartel esta y no se lee el Yes: no se clickea a ciegas

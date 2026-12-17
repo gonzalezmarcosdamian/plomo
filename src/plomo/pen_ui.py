@@ -310,6 +310,32 @@ def apretar_sync(v) -> None:
     click(r.left + BOTON_SYNC_MEDIDO[0], r.top + BOTON_SYNC_MEDIDO[1])
 
 
+def yes_de_confirmar_sync(textos: list[Texto]) -> Texto | None:
+    """El "Yes" del cartel "Changes are not synchronized. Are you sure you want to start sync?", o None
+    si el cartel no esta. Visto el 2026-12-17, despues de marcar listas y repetir el SYNC: sin
+    contestarlo el SYNC no corre y Rekordbox no se deja cerrar. Si esta y no se lee el Yes, NoSeVe."""
+    if not any("not synchron" in t.texto.lower() for t in textos):
+        return None
+    b = _boton(textos, "Yes")
+    if b is None:
+        raise NoSeVe("esta el cartel de confirmar el SYNC y no leo su Yes")
+    return b
+
+
+def confirmar_sync(v) -> bool:
+    """Si despues de apretar SYNC aparecio el cartel de confirmar, aprieta Yes."""
+    time.sleep(2)
+    try:
+        caja = _caja(v)
+    except Exception:  # noqa: BLE001 — el Sync Manager ya paso a la ventana de progreso: no hubo cartel
+        return False
+    b = yes_de_confirmar_sync(ocr(caja))
+    if b is None:
+        return False
+    click(b.x + 8, b.y)
+    return True
+
+
 def esperar_sync(marca: Path, antes: float, segundos: float = ESPERA_SYNC_S) -> str:
     """'terminado' cuando la ventana de progreso aparecio y se fue, o el pen se escribio sin progreso
     a la vista; 'sin progreso' si en un minuto no paso ninguna de las dos; '' si no termino a tiempo.
@@ -353,6 +379,7 @@ def sincronizar(marca: Path) -> str:
     v = abrir_sync_manager()
     antes = time.time()
     apretar_sync(v)
+    confirmar_sync(v)
     estado = esperar_sync(marca, antes)
     if estado == "sin progreso" and esperar(lambda: ventana(SYNC_MANAGER, alto_max=ALTO_PROGRESO), 15):
         estado = esperar_sync(marca, antes)     # el progreso aparecio tarde: se espera de nuevo
