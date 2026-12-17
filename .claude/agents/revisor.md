@@ -32,6 +32,9 @@ falta era mirar antes.
 
 ## Que chequeas, segun la pieza
 
+**Sets: lo mecanico primero, con el comando** (2026-12-16). `python scripts/cambiar_tema.py <set> --sale A --entra B [--tambien N --arbol X]` (sin --escribir) da genero, ya ofrecido y no elegido, sets donde estuvo, corte por bombo, parecido y juez en un segundo. Correlo y gasta tu revision en lo que no se mide: lo textual del DJ, las notas que afirman cosas (contalas: el 16/12 "todos tienen 21 a 24" era falso) y lo que se le va a mostrar.
+
+
 **Video**
 - Cuadros cada pocos minutos, mirados con Read. Mira sobre todo los drops, los cambios de tema y el
   ultimo tercio, que es donde se rompio la Session 04.

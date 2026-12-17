@@ -1,0 +1,148 @@
+{
+ "_que_es": "Lo que se le ofrecio al DJ en una lista de Opciones para un lugar de un set, y si lo eligio. Antes de ofrecer o meter un tema en ese lugar, scripts/cambiar_tema.py lo busca aca: lo ofrecido y no elegido no se vuelve a ofrecer (regla de 'Tras un rechazo, opciones'; el revisor freno por esto la v18 con Wasting Time y la v21 con Earthrise). Empieza el 2026-12-15 con los lugares vivos del 168; lo anterior esta en docs/BITACORA.md. 'en_lugar_de' es el tema que estaba en ese lugar cuando se ofrecio: si el lugar cambio desde entonces, la opcion quedo pasada (el DJ pidio otro cambio sin elegirla).",
+ "ofrecidos": [
+  {
+   "set": "168",
+   "lugar": 8,
+   "content_id": "133774068",
+   "titulo": "Lost Boy - Wasting Time",
+   "fecha": "2026-12-15",
+   "version": "v15",
+   "elegido": false,
+   "en_lugar_de": null
+  },
+  {
+   "set": "168",
+   "lugar": 8,
+   "content_id": null,
+   "titulo": "Booka Shade - Night Falls (Jody Wisternoff Remix)",
+   "fecha": "2026-12-15",
+   "version": "v15",
+   "elegido": false,
+   "nota": "solo en Spotify, no esta en la biblioteca; lugar segun la bitacora del 15/12",
+   "en_lugar_de": null
+  },
+  {
+   "set": "168",
+   "lugar": 8,
+   "content_id": "219485196",
+   "titulo": "Serge Canteros - Heart Lifter",
+   "fecha": "2026-12-16",
+   "version": "v18",
+   "elegido": false,
+   "en_lugar_de": null
+  },
+  {
+   "set": "168",
+   "lugar": 8,
+   "content_id": "135706546",
+   "titulo": "Lost Boy - Ahista",
+   "fecha": "2026-12-16",
+   "version": "v18",
+   "elegido": false,
+   "en_lugar_de": null
+  },
+  {
+   "set": "168",
+   "lugar": 8,
+   "content_id": "102288890",
+   "titulo": "PRAANA - Dive",
+   "fecha": "2026-12-16",
+   "version": "v18",
+   "elegido": false,
+   "en_lugar_de": null
+  },
+  {
+   "set": "168",
+   "lugar": 8,
+   "content_id": "258437382",
+   "titulo": "Niceshot - Earthrise",
+   "fecha": "2026-12-16",
+   "version": "v20",
+   "elegido": true,
+   "nota": "no lo eligio de Opciones; entro en la v21 por medida y, frenado por el revisor, el DJ dijo 'Earthrise va'",
+   "en_lugar_de": "206444696"
+  },
+  {
+   "set": "168",
+   "lugar": 8,
+   "content_id": "145296301",
+   "titulo": "Cendryma - Opulence",
+   "fecha": "2026-12-16",
+   "version": "v20",
+   "elegido": false,
+   "en_lugar_de": "206444696"
+  },
+  {
+   "set": "168",
+   "lugar": 8,
+   "content_id": "98116821",
+   "titulo": "UCCELLI - The Soul Flows (Michael A Remix)",
+   "fecha": "2026-12-16",
+   "version": "v20",
+   "elegido": false,
+   "en_lugar_de": "206444696"
+  },
+  {
+   "set": "168",
+   "lugar": 12,
+   "content_id": "60950819",
+   "titulo": "Luciano Lozz, Mathzz - Plasma",
+   "fecha": "2026-12-16",
+   "version": "v17",
+   "elegido": false,
+   "nota": "por Metro en 12A",
+   "en_lugar_de": "108314087"
+  },
+  {
+   "set": "168",
+   "lugar": 12,
+   "content_id": "20894273",
+   "titulo": "Maze 28 - Red Lights From Afar",
+   "fecha": "2026-12-16",
+   "version": "v18",
+   "elegido": false,
+   "en_lugar_de": "12342979"
+  },
+  {
+   "set": "168",
+   "lugar": 12,
+   "content_id": "217936146",
+   "titulo": "Alex O'Rion, Antrim - Round Trip",
+   "fecha": "2026-12-16",
+   "version": "v18",
+   "elegido": false,
+   "en_lugar_de": "12342979"
+  },
+  {
+   "set": "168",
+   "lugar": 12,
+   "content_id": "144054289",
+   "titulo": "Anton Golubev - Gathering (Sofia Deren Remix)",
+   "fecha": "2026-12-16",
+   "version": "v18",
+   "elegido": false,
+   "en_lugar_de": "12342979"
+  },
+  {
+   "set": "168",
+   "lugar": 15,
+   "content_id": "35086372",
+   "titulo": "FAERO, Tom Pavicich - The Landing (Club Mix)",
+   "fecha": "2026-12-16",
+   "version": "v18",
+   "elegido": false,
+   "en_lugar_de": "56389471"
+  },
+  {
+   "set": "168",
+   "lugar": 15,
+   "content_id": "235920832",
+   "titulo": "D-Nox, Elan Myles - Everglades",
+   "fecha": "2026-12-16",
+   "version": "v18",
+   "elegido": false,
+   "en_lugar_de": "56389471"
+  }
+ ]
+}

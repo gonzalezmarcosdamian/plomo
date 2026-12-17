@@ -96,6 +96,23 @@ Rekordbox tiene que estar CERRADO en los pasos 2 y 4.
 9. python scripts/armar_sessions.py          # Solo si el set es una Session (data/sessions.json)
 ```
 
+### Cambiar un tema de un set ya armado (2026-12-16)
+
+Un ciclo entero, sin scripts sueltos. Los comandos y el orden estan en `.claude/agents/curador.md`
+("El ciclo de cambiar un tema"). Lo que vive donde:
+
+| Pieza | Donde | Que hace |
+|-------|-------|----------|
+| Chequeos + juez | `scripts/cambiar_tema.py` | genero, ya ofrecido, sets donde estuvo, corte, parecido, juez; `--escribir` cambia set, hermanos y arbol |
+| Juez de los pros | `src/plomo/juez_pros.py`, `scripts/juez_pros.py` | key y BPM contra ventanas de 18 de los setlists de otros DJs |
+| Parecido por stems | `src/plomo/parecido.py`, `scripts/stems_desc.py` | "entra cerca de como TERMINA el anterior"; mediciones en `data/medidas/stems_*.json` |
+| Corte por bombo | `src/plomo/corte_bombo.py` | breakdown mas largo; `data/medidas/corte_bombo.json` |
+| Pases sueltos | `scripts/mezclar_lista.py`, `src/plomo/grilla.py` | renderiza una lista con temas sin importar; `--plan` = solo la duracion |
+| Opciones | `scripts/opciones_spotify.py`, `data/opciones_ofrecidas.json` | la lista de Opciones desde la receta; no repite lo pasado |
+| A Rekordbox | `scripts/pasar_a_rekordbox.py` | backup, sets, arbol, cues y verificacion contra las recetas |
+
+`data/medidas` se versiona: son mediciones chicas (unos 250 KB) y caras de rehacer (Demucs, ~1 min por tema).
+
 ### El pen
 
 El pen tiene que verse igual que la PC: en la raiz **Sessions, Pro DJ Library y

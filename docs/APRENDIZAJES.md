@@ -8,6 +8,24 @@ peor que ninguno, porque se aplica con confianza.
 
 ---
 
+## Lo que la compuerta ataja dos veces, lo ataja el comando antes (2026-12-16)
+
+**Qué pasó.** En un dia el #8 del 168 cambio cinco veces. El revisor freno la v18 dos veces y la v21 una, y casi todo lo que
+encontro era mecanico: un tema que ya se habia ofrecido para ese lugar y no se eligio (dos veces), la lista de sets donde ya
+estuvo un tema incompleta (dos veces), un corte por bombo que habia ido subiendo de 16 a 24 sin que el DJ lo dijera, y una nota
+que afirmaba algo que nadie habia contado ("todos los de esta energia tienen cortes de 21 a 24": habia con 1, 15, 17 y 18).
+Cada freno costo una vuelta entera. Y las herramientas de cada vuelta (juez, aplicar, opciones, ranking) se reescribian en la
+carpeta temporal con un numero nuevo: el juez, la medicion por stems y la de cortes vivian solo ahi, con 270 temas medidos que
+un reinicio borraba.
+**Por qué.** La compuerta del final mira todo con la misma atencion, asi que lo que una maquina resuelve en un segundo se paga
+con una revision entera y, si falla, con otra vuelta. Y lo que se escribe "para esta vuelta" en un lugar temporal no se
+mejora: se vuelve a escribir, con los mismos huecos.
+**Cómo se aplica.** Cuando la compuerta frena dos veces por lo mismo, ese chequeo pasa a un comando que se corre antes y avisa
+solo (`scripts/cambiar_tema.py`), y la compuerta se queda con lo que no se mide. Lo que se ofrece queda registrado
+(`data/opciones_ofrecidas.json`) para poder preguntarle a una maquina "ya se lo ofreci?". Una herramienta que se usa en dos
+vueltas sale de la carpeta temporal a `scripts/` con su test, y sus mediciones a `data/`. Una frase con "todos" o "ninguno"
+en una nota se escribe despues de contar.
+
 ## Un camino que nunca corrio no esta probado: ensayarlo entero antes de dejarlo borrar (2026-12-16)
 
 **Qué pasó.** El borrado de listas viejas del pen por pantalla tenia tests y nunca habia corrido contra Rekordbox. El primer

@@ -219,6 +219,26 @@ Despues de importar, el juez se corre de nuevo con la key de Rekordbox. La de la
 4 en un tema recien importado es sospechosa (Impossible E3.6: bajo desde el segundo 0 y breakdown equivocado): se estima por
 receta y se marca, no se usa para ordenar.
 
+## El ciclo de cambiar un tema, con comandos (2026-12-16)
+
+Nada de scripts nuevos en la carpeta temporal por vuelta: el 16/12 se escribieron juez, aplicar, opciones y ranking cuatro
+veces, y el revisor freno dos vueltas por chequeos que una maquina hace sola.
+
+```
+python scripts/cambiar_tema.py 168 --sale A --entra B --tambien 169 --arbol navidad   # chequeos + juez, no escribe
+python scripts/stems_desc.py final A            # si falta como TERMINA el anterior (data/medidas)
+python scripts/mezclar_lista.py pase.json NOMBRE --transicion 1   # el pase; --plan da la duracion sin renderizar
+python scripts/cambiar_tema.py ... --escribir   # recien con avisos resueltos; las notas en texto, a mano
+python scripts/spotify_sync.py 168 && python scripts/spotify_sync.py 169
+python scripts/opciones_spotify.py 168          # lista de Opciones desde _opciones de la receta
+python scripts/pasar_a_rekordbox.py 168 169 --arbol navidad --pool 168   # revisor antes; verifica solo
+```
+
+`cambiar_tema.py` avisa: genero fuera de peak time, ya ofrecido para ese lugar y no elegido (`data/opciones_ofrecidas.json`),
+lo que dijo el DJ de ese tema, todos los sets suyos donde estuvo, corte por bombo de mas de 16, parecido en la zona de Sirio
+(1.1 o mas) y juez FUERA. Un aviso no se resuelve escribiendo una justificacion: se cambia el tema o se le pregunta al DJ.
+Una frase como "todos los de esta energia tienen cortes de 21 a 24" se escribe solo si se conto (el 16/12 era falsa).
+
 ## Lo que tenes prohibido
 
 Armar un set sin haber preguntado el contexto: donde, a que hora, cuanto dura,

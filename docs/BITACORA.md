@@ -9,6 +9,31 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-12-16 (noche, 6) — el pen con la v21, y el ciclo de cambiar un tema en comandos
+
+**El DJ:** "listo el sync" (lo apreto a mano). "hace una ronda de mejoras de eficiencia y velocidad en cada ciclo de trabajo",
+"si hay mas oportunidad de mejoras hacelas", "apagate cuando terminen ambas sesiones".
+
+**Pen.** `sync_pen.py --verificar`: 304 listas iguales a la compu tema por tema, con el 168 y el 169 de la v21, el arbol y los
+puentes nuevos. El SYNC a mano llevo todo; los tres de `sync_pen.py` de la v18 no habian llevado nada. No se sabe si la
+diferencia es la mano u otra cosa (entre una y otra cambiaron nombres y marcas de fecha). Quedan 4 listas viejas que el SYNC no
+borra porque cambiaron de nombre: el 169 "— 1h50", la 2B "· 30'" y los puentes Control > Infusion e Infusion > Olimpo.
+
+**Mejoras.** Lo que cada vuelta reescribia en la carpeta temporal paso al proyecto, con 22 tests (466 en total, todos pasan):
+- `pasar_a_rekordbox.py`: seis comandos y un verificador suelto en uno; la v21 entro en 2 minutos.
+- `mezclar.py --plan`: la duracion del mix sin renderizar (antes: render entero en segundo plano y matar el proceso).
+- `juez_pros.py` (y `plomo.juez_pros`): el juez sobre la receta, con `--cambio A=B`; 2 s. Da lo mismo que el de la carpeta.
+- `cambiar_tema.py`: el cambio en el set, sus hermanos y el arbol, y los chequeos que frenaron al revisor (genero, ya
+  ofrecido, sets donde estuvo, corte por bombo > 16, zona de Sirio, juez). Probado: con Deep Jungle avisa juez FUERA 0.24 y
+  corte de 21; con Opulence, "ya se le ofrecio para el #8".
+- `plomo.parecido`, `stems_desc.py`, `plomo.corte_bombo`, `plomo.grilla`, `mezclar_lista.py`: la medicion por stems, la de
+  cortes y el render de pases sueltos. Las mediciones a `data/medidas` (270 cuerpos, 8 finales, 767 cortes). Con el desvio
+  calculado solo sobre temas de la biblioteca las distancias se mueven 0.01-0.02 (In The Ocean 0.47, Earthrise 0.94).
+- `opciones_spotify.py` y `data/opciones_ofrecidas.json`: la lista de Opciones sale de `_opciones` de la receta, corta si una
+  opcion quedo pasada y arma la lista entera de sets donde ya estuvo cada una. Publicada: 5 temas (por Inferno y Evo); salen
+  Dive, Opulence y The Soul Flows, pasados para el #8. La descripcion anterior decia "Red Lights From Afar, The Landing y
+  Everglades (161 v1)": Red Lights estuvo en 29, 43, 102, 124 y 148, y The Landing en 45, 80 y 123.
+
 ## 2026-12-16 (noche, 5) — 168 v21 y 169 v17 en Rekordbox, con Earthrise elegido por el DJ ante un bloqueo
 
 **El DJ:** "dejame listo para hacer sync a rekor".
