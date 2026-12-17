@@ -1,13 +1,13 @@
 # NAVIDAD 2026 · Árbol
 
-> **Al 16/12 (noche):** esta hoja es la del 168 v21 (2h01) y el 169 v17 (1h49), con Earthrise en el #8. Eso está en Spotify
-> y en Rekordbox (verificado lista por lista). El pen todavía tiene la v17: falta que aprietes SYNC.
+> **Al 17/12:** esta hoja es la del 168 v22 (2h05), con Magma de #12, y el 169 v17 (1h49), que no cambia. La v22 está en
+> Spotify; Rekordbox y el pen siguen con la v21 (2h01).
 > En Rekordbox y en el pen todo lo de Navidad vive junto, arriba de todo en `0 Fechas`:
 > `0 Fechas / NAVIDAD 2026`, con el 168, este árbol, el pool del 168, el 169, el 165 con su pool, el 166 y el 167, en ese orden.
 
 La receta está en `data/arboles/navidad.json` y se rearma con `python scripts/build_arbol.py navidad --escribir`.
 
-Es el 165 y el 168 v21 cruzados. Arrancan igual, terminan igual y en el medio
+Es el 165 y el 168 v22 cruzados. Arrancan igual, terminan igual y en el medio
 se puede pasar de uno al otro en los nudos.
 
 ```
@@ -26,8 +26,9 @@ se puede pasar de uno al otro en los nudos.
               │                                            │
        3A · 165 · OLIMPO 33'                        3B · 168 · SHIMO KITAZAWA
        Olimpo · Amnesia · Thrill · Aria ·           Shimo Kitazawa · Zero Dark ·
-       Eterno · Crisopea                            Zanzibar · Inferno ·
+       Eterno · Crisopea                            Zanzibar · Magma · Inferno ·
                                                     Mesopotamia
+                                                    (si venís de 2A: Zanzibar → Inferno)
               │                                            │
  ~90'  NUDO 2   Jumbo ──────────→ Pulente    (del 165 al 168)
                 Tangiers ───────→ Jumbo      (del 168 al 165)
@@ -42,9 +43,20 @@ se puede pasar de uno al otro en los nudos.
                      desde 4A: Mui → Your Love
 ```
 
-Las ramas A son tu 165 tal como lo depuraste. Las B son el 168 v21. Cada lista lleva el tema por el que se entra y sus minutos.
+Las ramas A son tu 165 tal como lo depuraste. Las B son el 168 v22. Cada lista lleva el tema por el que se entra y sus minutos.
 
-## Lo último (16/12, noche)
+## Lo último (17/12)
+
+Preguntaste dónde entraba Magma en el 168 y elegiste: "12".
+
+- **#12 Magma** (COQUEIT Extended Mix), entre Zanzibar e Inferno. Es un agregado: no sale nada. Entra a 1.06 de cómo
+  termina Zanzibar y termina a 0.59 de Inferno. Lo que sabías al elegir: tiene 40 compases sin bombo, como In The Ocean,
+  y el juez de los pros se va de rango por un cambio de key. El 168 pasa a 2h05; desde acá Inferno es el #13 y Evo el #16.
+- Magma ya abría la rama 2A (165). Ningún camino lo toca dos veces: si venís por 2A y salís temprano a Shimo Kitazawa,
+  de Zanzibar vas directo a Inferno (puente nuevo).
+- El 169 no cambia: no tiene ese tramo. `168 · Opciones` ahora dice #13 y #16.
+
+## La v21 (16/12, noche)
 
 Pediste: "Cámbiala de nuevo" (Deep Jungle).
 

@@ -9,6 +9,32 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-12-17 (2) — 168 v22: Magma de #12, y los otros de COQUEIT no mejoran el set
+
+**El DJ:** "magma me parece que puede entrar en 168 en donde entraria?"; con los lugares a la vista, "12"; despues
+"analiza los otros de coqueit a ver si son mejores match que los que tenemos en el set".
+
+**Magma.** Se le propuso el #9 (despues de Earthrise: entra a 0.86, sale a Shimo a 0.92, juez ok) con el aviso de sus
+40 compases sin bombo, lo mismo que In The Ocean. Eligio el #12: entre Zanzibar (entra a 1.06) e Inferno (sale a 0.59), con
+el juez fuera por un cambio de key (un_paso 0.41). Agregado, no sale nada: 23 temas, 2h05 con su tecnica. En el arbol
+va en 3B; como 2A abre con Magma, el camino "A temprano a B" saltea Magma con un puente Zanzibar > Inferno, y los caminos
+que entran a 3B por Inferno pasaron del indice 3 al 4 (`build_arbol.py navidad`: 12 caminos ok, ninguno repite).
+`168 · Opciones` y `data/opciones_ofrecidas.json` siguen al tema: Inferno es el #13 y Evo el #16. En Spotify; Rekordbox y el
+pen siguen con la v21. El 169 no cambia (no tiene ese tramo).
+
+**Los otros siete de COQUEIT** (Return, Turbulence, Fox River, Warning, Lost in My Head, Dock, Crisopea), medidos por stems
+contra cada lugar del 168: ninguno mejora el set.
+- Todos tienen de 31 a 48 compases sin bombo: ninguno entra en el medio.
+- Donde el cuerpo se parece mas que el del lugar, el que esta es uno que el DJ eligio: Fogbows, Empathy (la referencia),
+  Mesopotamia ("sin tocar"), Evo ("evo temazo"), el tronco y Your Love (compartidos con el 165).
+- El unico lugar abierto es el de Pulente (#15), que salteo en el CDJ. Crisopea entra mejor (0.60 contra 0.97) pero termina
+  a 3.08 de Evo (Pulente, 1.23). Lost in My Head entra a 0.70 y sale a 1.19, pero el juez se va de rango (dos 0.23,
+  tres_o_mas 0.14), baja a 122 donde el set sube a 124 y ya estuvo en el 21, 143, 149 y 151.
+Medidas nuevas en `data/medidas/` (cuerpos, finales y corte por bombo). De paso: Pulente tiene 39 compases sin bombo y los
+del tronco de 32 a 38; el tope de 16 era del medio.
+
+---
+
 ## 2026-12-17 — COQUEIT: los cuatro de 2026, y artista de su sonido
 
 **El DJ:** "que nuevos releases hay de coqueit en muzpa de este 2026", "bajalos a los nuevos y pone como artista de mi
