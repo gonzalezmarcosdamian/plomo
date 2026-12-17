@@ -9,6 +9,45 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-12-17 (8) — Ronda de mejoras del tecnico, y una correccion de la (7)
+
+**Correccion de la (7).** Ahi dice que el mapeo del pen "apuntaba a las listas de la manana, que se habian borrado del pen".
+No se habian borrado: el mapeo apuntaba a las listas con el nombre de la manana (Dev_ID 287, 44 y 41) que SEGUIAN en el pen,
+y el Sync Manager no actualiza una lista que ya existe. Lo encontro el agente del pen leyendo export.pdb. Tampoco esta probado
+que soltar fuera necesario: esa vez la casilla del pen tambien estaba destildada. Y la fecha de export.pdb no prueba que se
+copio algo: Rekordbox reescribe el contador de la cabecera al cerrar.
+
+**El DJ:** "corre agente de tech para ver mejoras que podamos hacer", y despues "hace todas las mejoras que puedas". El
+tecnico dio un backlog de 10; tres errores chicos salieron enseguida (3f4e360). El resto, en seis frentes en paralelo:
+
+- **Spotify** (`spotify_sync.py`): lee antes de escribir y frena si la lista cambio desde lo ultimo publicado (`--pisar`
+  para reemplazar igual), escribe solo lo que cambia y lee de vuelta; registro en `data/spotify_publicado.json`. Sin
+  registro, una lista que no coincide con la receta frena: la primera vuelta de cada set lo puede pedir.
+  `spotify_borrador.publicar` no tiene esta guarda.
+- **Lugares** (`plomo/lugares.py`, `cambiar_tema.py`): sacar o mover un tema renumera opciones, ofertas y caminos solo.
+  Repetir v21 a v24 da lo mismo que las correcciones a mano de hoy (Plasma, lugar 8, Inferno, Evo).
+- **Pen** (`sync_pen.py`): suelta del mapeo y marca el XML antes del primer SYNC (ahorra un ciclo entero), reintenta el
+  borrado una vez, suelta al final las entradas colgadas de la Device Library, y no dice "terminado" si el pen no cambio.
+  Sin probar contra el pen real: la primera corrida se mira.
+- **Renders** (`mezcla.py`, `mezcla_motor.py`): sin estirar con factor 1 y estructura en cache; pasada A de 116 a 71 s, B
+  de 134 a 107 s, la misma tabla. `duracion_set.py 168` da 2h11.
+- **Backups y escritura** (`rekordbox_db.py` y los que escriben): un backup por corrida con su -wal y -shm, corte con
+  menos de 5 GB, sin restaurar solo encima de una base en WAL; listas y cues iguales no se reescriben (cada pasada dejaba
+  ~190 lapidas); `pasar_a_rekordbox` corta por content_id sin importar o muerto, en vez del grep de "muzpa:".
+- **Energia** (`energy.py`): los temas sin cue de bajo o sin drop salian con 1.4. `energia_con_respaldo` mide lo que falta
+  sobre la grilla de Rekordbox y, si no puede, deja `E:?`. En seco sobre los 150 con 1.4: 112 pasan a un numero (mediana
+  5.6, la biblioteca 5.8) y 38 quedan `E:?` (34 sin un tramo de 8 compases sin bombo). `post_import` ya usa lo mismo, y
+  `recalcular_energia` saltea esos temas en vez de volver a escribirles 1.4. La base NO se escribio. `energy_v2.py` se
+  borro (solo lo usaban dos one-offs del archivo).
+- **Guardian** (`hooks/guard_rekordbox.py`): diez scripts que escriben estaban afuera de la lista; un `--dry` en cualquier
+  tramo del comando dejaba pasar todo. Un test recorre `scripts/` y falla si aparece uno que escribe y no esta.
+
+Quedan para el DJ: escribir la energia nueva, mover los backups viejos (unos 17 GB en outputs) al disco externo, purgar las
+filas borradas de la base (108 mil en djmdCue, 77 mil en djmdSongPlaylist), y que el guardian tambien mire los comandos de
+PowerShell, no solo los de Bash.
+
+---
+
 ## 2026-12-17 (7) — 168 v24 y 169 v18 en Rekordbox y en el pen; dos trabas del sync, ahora solas
 
 `pasar_a_rekordbox.py 168 169 --arbol navidad --pool 168`: igual a la receta (98 temas, 0 sin cues, 0 loops).
