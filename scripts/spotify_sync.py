@@ -43,22 +43,44 @@ dos versiones del mismo tema; si tampoco, titulo y artista sueltos. Se queda con
 el candidato cuyo titulo y artista se parecen mas, y nunca con uno que apenas
 comparta una palabra.
 
+SI EL DJ LA TOCO EN SPOTIFY, NO SE PISA (2026-12-17)
+----------------------------------------------------
+"Spotify manda, se actualiza hacia abajo" (el DJ, 2026-10-27): el edita las
+listas desde el telefono y lo que queda ahi es la verdad del set. Este script
+reemplazaba el contenido sin mirarlo, igual que youtube_canal.py piso el texto
+que el DJ habia escrito en Studio el 2026-09-28.
+
+Ahora anota en data/spotify_publicado.json lo ultimo que publico en cada lista
+(por id: nombre y temas en orden) y antes de escribir lee Spotify:
+  - si esta como la dejamos, o ya es la receta, sigue;
+  - si no, FRENA sin tocar nada, muestra que se agrego, que se saco y que se
+    movio, y sale con error. El cambio se baja a la receta y se vuelve a
+    correr; `--pisar` reemplaza igual;
+  - si no hay registro (lista publicada antes de esto), compara con la receta:
+    igual o vacia sigue, distinta pide `--pisar`.
+Despues de escribir lee de vuelta, y si no quedo lo que se mando es error.
+
 USO
 ---
     python scripts/spotify_auth.py            # una sola vez
     python scripts/spotify_sync.py 143
     python scripts/spotify_sync.py 139 140 141 142 143 144 145
+    python scripts/spotify_sync.py 143 --dry     # que cambiaria, sin escribir
+    python scripts/spotify_sync.py 143 --pisar   # aunque la hayan tocado en Spotify
 """
 from __future__ import annotations
 
 import argparse
 import base64
+import datetime as dt
 import difflib
 import json
 import os
 import re
 import sys
 import unicodedata
+from collections import Counter
+from dataclasses import dataclass
 from pathlib import Path
 
 import requests
@@ -74,6 +96,11 @@ class CuotaAgotada(RuntimeError):
 
 TOKEN_F = RAIZ / "data" / "spotify_token.json"
 API = "https://api.spotify.com/v1"
+# Lo ultimo que se publico en cada lista, por id de Spotify. Vive bajo
+# RAIZ/data y se resuelve en main(), no aca, para que las pruebas lo muevan.
+PUBLICADO_ARCHIVO = "spotify_publicado.json"
+# Spotify no acepta mas de 100 temas por pedido ni devuelve mas por pagina.
+TOPE_PEDIDO = 100
 RUIDO = re.compile(r"\s*[\(\[](original|extended|radio|club|vocal|instrumental)[^\)\]]*[\)\]]",
                    re.I)
 # Un remix DE VERDAD, o sea con alguien acreditado. "(Original Mix)" y
@@ -293,33 +320,291 @@ class Spotify:
             )
         return encontradas[0] if encontradas else None
 
-    def items_de(self, pid: str) -> list[str]:
-        """Los URIs de una lista, paginados.
+    def temas_de(self, pid: str) -> list[tuple[str, str]]:
+        """(uri, "Artista - Titulo") de cada fila de una lista, paginado.
 
         El endpoint nuevo /items devuelve cada fila bajo la clave `item`; el
         viejo /tracks la devolvia bajo `track`. Leer `track` contra /items da
         cero temas, que leido de apuro parece "la lista esta vacia" y lleva a
         pisarla. Se aceptan las dos claves.
+
+        El nombre viaja con el uri para poder decirle al DJ QUE tema agrego o
+        movio: un uri suelto no le dice nada.
         """
-        off, uris = 0, []
+        off, temas = 0, []
         while True:
-            r = self.get(f"/playlists/{pid}/items", limit=100, offset=off)
+            r = self.get(f"/playlists/{pid}/items", limit=TOPE_PEDIDO, offset=off)
             for fila in r.get("items") or []:
                 t = (fila or {}).get("item") or (fila or {}).get("track")
                 if t and t.get("uri"):
-                    uris.append(t["uri"])
+                    temas.append((t["uri"], _nombre_tema(t)))
             if not r.get("next"):
-                return uris
-            off += 100
+                return temas
+            off += TOPE_PEDIDO
+
+    def items_de(self, pid: str) -> list[str]:
+        """Los URIs de una lista, en orden (ver temas_de)."""
+        return [uri for uri, _ in self.temas_de(pid)]
 
 
-def main() -> None:
+def _nombre_tema(t: dict) -> str:
+    artistas = t.get("artists") or []
+    primero = (artistas[0] or {}).get("name", "") if artistas else ""
+    return f"{primero} - {t.get('name', '')}" if primero else t.get("name", "")
+
+
+# ---------------------------------------------------------------------------
+# Leer antes de pisar y leer despues de escribir.
+#
+# Las funciones de abajo no saben de recetas ni de archivos: reciben el cliente,
+# el id y lo que hay que mandar. Asi se prueban con un Spotify falso en memoria
+# (tests/test_spotify_sync.py) sin gastar cuota ni arriesgar una lista real.
+# ---------------------------------------------------------------------------
+@dataclass(frozen=True)
+class Diferencia:
+    """De una lista a otra: que entro, que salio y que cambio de lugar."""
+
+    agregados: tuple[str, ...]
+    sacados: tuple[str, ...]
+    movidos: tuple[str, ...]
+
+    @property
+    def vacia(self) -> bool:
+        return not (self.agregados or self.sacados or self.movidos)
+
+
+def _primeros(lista: list[str], cuantos: Counter) -> tuple[str, ...]:
+    """Los elementos de `lista`, en su orden, hasta agotar lo que pide `cuantos`."""
+    resto, out = Counter(cuantos), []
+    for x in lista:
+        if resto[x] > 0:
+            out.append(x)
+            resto[x] -= 1
+    return tuple(out)
+
+
+def diferencia(antes: list[str], despues: list[str]) -> Diferencia:
+    """Que cambio de `antes` a `despues`, contando repetidos.
+
+    Movidos son los que quedan afuera de la secuencia comun mas larga: mover un
+    tema corre de lugar a todos los de en medio, y mostrarlos a todos esconde
+    cual fue el que se movio.
+    """
+    ca, cd = Counter(antes), Counter(despues)
+    comunes_a = [x for x in antes if x in cd]
+    comunes_d = [x for x in despues if x in ca]
+    sm = difflib.SequenceMatcher(None, comunes_a, comunes_d, autojunk=False)
+    quietos = {j for b in sm.get_matching_blocks() for j in range(b.b, b.b + b.size)}
+    return Diferencia(
+        agregados=_primeros(despues, cd - ca),
+        sacados=_primeros(antes, ca - cd),
+        movidos=tuple(x for j, x in enumerate(comunes_d) if j not in quietos),
+    )
+
+
+def describir(dif: Diferencia, antes: list[str], despues: list[str],
+              nombres: dict[str, str], de: str, a: str) -> list[str]:
+    """La diferencia en castellano y con nombres de tema, no con URIs."""
+    lineas = [f"+ {nombres.get(x) or x}   (en {a}, no en {de})" for x in dif.agregados]
+    lineas += [f"- {nombres.get(x) or x}   (en {de}, no en {a})" for x in dif.sacados]
+    lineas += [f"~ {nombres.get(x) or x}   (#{antes.index(x) + 1} en {de}, "
+               f"#{despues.index(x) + 1} en {a})" for x in dif.movidos]
+    return lineas
+
+
+def conflicto(actuales: list[str], nombre_actual: str, previo: dict | None,
+              uris: list[str], nombre: str) -> str | None:
+    """Por que NO hay que reemplazar la lista, o None si se puede.
+
+    - Si Spotify ya tiene lo que se va a mandar, no hay nada que perder. Pasa
+      cuando spotify_borrador.py publico la misma lista y la receta ya bajo.
+    - Con registro: si Spotify no es lo ultimo que publicamos, alguien la toco.
+    - Sin registro (publicada antes del registro): solo se acepta vacia; si
+      tiene temas y no son la receta no hay forma de saber si fue el DJ.
+    - El nombre: si no es el de la receta ni el que le pusimos, lo cambio el DJ.
+      Sin registro se renombra como antes, que es el caso del set renombrado
+      en su receta.
+    """
+    motivos = []
+    if actuales != list(uris):
+        if previo is not None and actuales != list(previo.get("uris") or []):
+            motivos.append("la lista cambio en Spotify desde lo ultimo que se publico "
+                           f"({previo.get('fecha', '?')})")
+        elif previo is None and actuales:
+            motivos.append("no hay registro de lo publicado y la lista de Spotify no "
+                           "coincide con la receta")
+    if (previo is not None and nombre_actual != nombre
+            and nombre_actual != previo.get("nombre")):
+        motivos.append(f"la renombraron en Spotify: dice {nombre_actual!r} y se publico "
+                       f"como {previo.get('nombre')!r}")
+    return "; ".join(motivos) or None
+
+
+@dataclass(frozen=True)
+class Resultado:
+    ok: bool
+    # actualizada | sin cambios | frenada | distinta | dry | sin verificar
+    estado: str
+    leidos: tuple[str, ...] | None          # lo que quedo en Spotify; None = no se pudo leer
+    nombre_leido: str
+    mensajes: tuple[str, ...]
+
+    @property
+    def registrable(self) -> bool:
+        """Se anota como publicado solo lo que escribimos o confirmamos, y leimos.
+
+        Una lista frenada NO: anotar la version del DJ como si fuera nuestra
+        haria que la proxima vuelta la pise sin avisar. Una que quedo distinta
+        SI, con lo que se leyo: asi la proxima vuelta reintenta en vez de creer
+        que el DJ la toco.
+        """
+        return self.leidos is not None and self.estado not in ("frenada", "dry")
+
+
+def _leer(sp: Spotify, pid: str) -> tuple[str, list[tuple[str, str]]]:
+    return sp.get(f"/playlists/{pid}").get("name") or "", sp.temas_de(pid)
+
+
+def _escribir(sp: Spotify, pid: str, renombrar_de: str | None, nombre: str,
+              uris: list[str] | None) -> list[str]:
+    """El PUT reemplaza los primeros 100 y el resto se agrega con POST de a 100."""
+    mensajes = []
+    try:
+        if renombrar_de is not None:
+            sp.put(f"/playlists/{pid}", {"name": nombre})
+            mensajes.append(f"renombrada: {renombrar_de!r} -> {nombre!r}")
+        if uris is not None:
+            sp.put(f"/playlists/{pid}/items", {"uris": uris[:TOPE_PEDIDO]})
+            for i in range(TOPE_PEDIDO, len(uris), TOPE_PEDIDO):
+                sp.post(f"/playlists/{pid}/items", {"uris": uris[i:i + TOPE_PEDIDO]})
+    except Exception as e:  # noqa: BLE001
+        # No se corta aca: la lista puede haber quedado a medias, y lo que
+        # quedo hay que leerlo, no suponerlo. La lectura decide si es error.
+        mensajes.append(f"fallo al escribir: {e}")
+    return mensajes
+
+
+def _verificar(sp: Spotify, pid: str, nombre: str, uris: list[str],
+               nombres: dict[str, str], mensajes: list[str]) -> Resultado:
+    try:
+        nombre_leido, temas = _leer(sp, pid)
+    except Exception as e:  # noqa: BLE001
+        return Resultado(False, "sin verificar", None, "",
+                         (*mensajes, f"hecho sin verificar: no se pudo leer de vuelta ({e})"))
+    leidos = [x for x, _ in temas]
+    if leidos == uris and nombre_leido == nombre:
+        return Resultado(True, "actualizada", tuple(leidos), nombre_leido, tuple(mensajes))
+    nombres = {**nombres, **{x: n for x, n in temas if n}}
+    mensajes = [*mensajes, "DISTINTA al leerla de vuelta: Spotify no quedo como se mando"]
+    if nombre_leido != nombre:
+        mensajes.append(f"nombre: dice {nombre_leido!r}, se mando {nombre!r}")
+    mensajes += describir(diferencia(uris, leidos), uris, leidos, nombres,
+                          "lo que se mando", "Spotify")
+    return Resultado(False, "distinta", tuple(leidos), nombre_leido, tuple(mensajes))
+
+
+def publicar(sp: Spotify, pid: str, nombre: str, uris: list[str], previo: dict | None,
+             *, pisar: bool = False, dry: bool = False,
+             nombres: dict[str, str] | None = None) -> Resultado:
+    """Deja la lista `pid` con `uris` y `nombre`, sin pisar lo que haya hecho el DJ.
+
+    Lee antes y frena si alguien la toco desde lo ultimo publicado (`previo`, o
+    None si no hay registro), escribe solo si algo cambia, y lee de vuelta.
+    `nombres` (uri -> "Artista - Titulo") es para que la diferencia se lea.
+    """
+    uris = list(uris)
+    nombre_actual, temas = _leer(sp, pid)
+    nombres = {**(nombres or {}), **{x: n for x, n in temas if n}}
+    actuales = [x for x, _ in temas]
+    mensajes: list[str] = []
+    motivo = conflicto(actuales, nombre_actual, previo, uris, nombre)
+    if motivo:
+        ref, de = ((list(previo.get("uris") or []), f"lo publicado el {previo.get('fecha', '?')}")
+                   if previo is not None else (uris, "la receta"))
+        mensajes += [motivo, *describir(diferencia(ref, actuales), ref, actuales,
+                                        nombres, de, "Spotify")]
+        if not pisar:
+            return Resultado(False, "frenada", tuple(actuales), nombre_actual, tuple(mensajes))
+        mensajes.append("--pisar: se reemplaza igual")
+    # El nombre tambien: al renombrar un set en su receta, Spotify quedaba con
+    # el nombre viejo y spotify_validar.py --que busca por nombre-- lo daba por
+    # inexistente. Y solo se escribe lo que cambia: un PUT igual no protege
+    # nada y gasta un pedido.
+    cambia_nombre, cambian_temas = nombre_actual != nombre, actuales != uris
+    if not (cambia_nombre or cambian_temas):
+        return Resultado(True, "sin cambios", tuple(actuales), nombre_actual,
+                         (*mensajes, "ya estaba igual: no se escribio nada"))
+    if dry:
+        if cambia_nombre:
+            mensajes.append(f"renombraria: {nombre_actual!r} -> {nombre!r}")
+        mensajes += describir(diferencia(actuales, uris), actuales, uris, nombres,
+                              "Spotify", "la receta")
+        return Resultado(True, "dry", tuple(actuales), nombre_actual, tuple(mensajes))
+    mensajes += _escribir(sp, pid, nombre_actual if cambia_nombre else None, nombre,
+                          uris if cambian_temas else None)
+    return _verificar(sp, pid, nombre, uris, nombres, mensajes)
+
+
+def cargar_publicado(f: Path) -> dict:
+    return json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+
+
+def registrar_publicado(registro: dict, pid: str, num: int | str, nombre: str,
+                        uris, fecha: str) -> dict:
+    """Un registro nuevo con la entrada de `pid` reemplazada; no toca el original."""
+    return {**registro, pid: {"set": str(num), "nombre": nombre, "uris": list(uris),
+                              "fecha": fecha}}
+
+
+def guardar_publicado(f: Path, registro: dict) -> None:
+    # A un temporal y despues se reemplaza: un corte a mitad de la escritura
+    # dejaria un JSON roto, y sin registro la proxima vuelta frena todo.
+    tmp = f.with_suffix(".tmp")
+    tmp.write_text(json.dumps(registro, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    tmp.replace(f)
+
+
+def resolver_lista(sp: Spotify, pid_guardado: str | None, nombre: str,
+                   crear: bool) -> tuple[str | None, str]:
+    """El id de la lista del set y si se creo ahora.
+
+    El id manda sobre el nombre: si ya publicamos esta lista alguna vez, se
+    actualiza ESA y no una que se le parezca, asi el link que el DJ tiene
+    guardado sigue siendo el que se actualiza. Solo un 404 dice que ya no
+    esta; cualquier otro error (cuota, red, un 500) antes caia a buscar por
+    nombre y, si el DJ la habia renombrado, creaba OTRA lista con el link nuevo.
+    """
+    pid = pid_guardado
+    if pid:
+        try:
+            sp.get(f"/playlists/{pid}")
+        except requests.HTTPError as e:
+            if e.response is None or e.response.status_code != 404:
+                raise
+            pid = None            # la borro a mano: se vuelve a buscar
+    if pid is None:
+        pid = sp.playlist_por_nombre(nombre)
+    if pid is not None:
+        return pid, "actualizada"
+    if not crear:
+        return None, "se crearia"
+    pid = sp.post("/me/playlists",
+                  {"name": nombre, "public": False,
+                   "description": "Set armado con plomo. Se re-sincroniza en cada iteracion."})["id"]
+    return pid, "creada"
+
+
+def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("nums", type=int, nargs="+")
     ap.add_argument("--prefijo", default="", help="texto delante del nombre de la lista")
     ap.add_argument("--archivo", action="store_true",
                     help="no escribe en Spotify: deja los links en data/spotify/ para pegar a mano")
-    args = ap.parse_args()
+    ap.add_argument("--dry", action="store_true",
+                    help="lee Spotify y muestra que cambiaria, sin escribir nada")
+    ap.add_argument("--pisar", action="store_true",
+                    help="reemplaza aunque la lista haya cambiado en Spotify desde lo ultimo publicado")
+    args = ap.parse_args(argv)
 
     # ESTE COMENTARIO DECIA que Spotify bloquea toda escritura para apps en modo
     # desarrollo y que hacia falta Extended Quota Mode. Era falso: los 403 venian
@@ -339,6 +624,10 @@ def main() -> None:
     cache = json.loads(cache_f.read_text(encoding="utf-8")) if cache_f.exists() else {}
     ids_f = RAIZ / "data" / "spotify_playlists.json"
     ids_listas = json.loads(ids_f.read_text(encoding="utf-8")) if ids_f.exists() else {}
+    pub_f = RAIZ / "data" / PUBLICADO_ARCHIVO
+    publicado = cargar_publicado(pub_f)
+    hoy = dt.date.today().isoformat()
+    fallas: list[str] = []
 
     for num in args.nums:
         f = RAIZ / "data" / "set_targets" / f"set_{num}.json"
@@ -389,50 +678,59 @@ def main() -> None:
             print(f"    {len(sin_preguntar)} temas SIN PREGUNTAR: {cortado}")
             for x in sin_preguntar[:5]:
                 print(f"      {x[:66]}")
-            print(f"    NO SE PUBLICO NADA: la lista de Spotify queda como estaba. "
-                  f"Re-correr cuando vuelva la cuota.")
+            print("    NO SE PUBLICO NADA: la lista de Spotify queda como estaba. "
+                  "Re-correr cuando vuelva la cuota.")
             continue
-        # El id manda sobre el nombre: si ya publicamos esta lista alguna vez,
-        # se actualiza ESA y no una que se le parezca. Asi el link que el DJ
-        # tiene guardado sigue siendo el que se actualiza.
-        pid = ids_listas.get(str(num))
-        if pid:
-            try:
-                sp.get(f"/playlists/{pid}")
-            except Exception:
-                pid = None            # la borro a mano: se vuelve a buscar
-        if pid is None:
-            pid = sp.playlist_por_nombre(nombre)
-        if pid is None:
-            pid = sp.post("/me/playlists",
-                          {"name": nombre, "public": False,
-                           "description": "Set armado con plomo. Se re-sincroniza en cada iteracion."})["id"]
-            estado = "creada"
-        else:
-            estado = "actualizada"
-        # RENOMBRAR SI EL SET CAMBIO DE NOMBRE. El sync resuelve la lista por id
-        # y le reemplaza el contenido, pero nunca le tocaba el nombre: al
-        # renombrar un set en su receta, Spotify quedaba con el nombre viejo y
-        # spotify_validar.py --que busca por nombre-- lo daba por inexistente.
+        if args.archivo:
+            # La ayuda de --archivo dice "no escribe en Spotify" y escribia
+            # igual: seguia de largo hasta el reemplazo de la lista.
+            continue
+        nombres = {v["uri"]: v["nombre"] for v in cache.values() if v}
         try:
-            actual = sp.get(f"/playlists/{pid}").get("name")
-            if actual and actual != nombre:
-                sp.put(f"/playlists/{pid}", {"name": nombre})
-                print(f"  renombrada: {actual!r} -> {nombre!r}")
-        except Exception as e:
-            print(f"  (no se pudo renombrar: {e})")
-        sp.put(f"/playlists/{pid}/items", {"uris": uris[:100]})
-        for i in range(100, len(uris), 100):
-            sp.post(f"/playlists/{pid}/items", {"uris": uris[i:i + 100]})
+            pid, estado = resolver_lista(sp, ids_listas.get(str(num)), nombre,
+                                         crear=not args.dry)
+            if pid is None:
+                print(f"{nombre}\n  dry: no esta en Spotify, se crearia con {len(uris)} temas")
+                continue
+            res = publicar(sp, pid, nombre, uris, publicado.get(pid),
+                           pisar=args.pisar, dry=args.dry, nombres=nombres)
+        except (requests.RequestException, RuntimeError) as e:
+            # Si no se pudo leer la lista, no se escribe: sin saber que hay no
+            # hay forma de saber que se pisa.
+            print(f"{nombre}\n  NO SE PUBLICO: {e}")
+            fallas.append(f"set {num}: {e}")
+            continue
         print(f"{nombre}")
-        print(f"  {estado}: {len(uris)}/{len(doc['tracks'])} temas   "
-              f"https://open.spotify.com/playlist/{pid}")
+        for m in res.mensajes:
+            print(f"    {m}")
+        if args.dry:
+            print(f"  dry ({res.estado}): no se escribio nada")
+            continue
+        if res.registrable:
+            publicado = registrar_publicado(publicado, pid, num, res.nombre_leido,
+                                            res.leidos, hoy)
+            guardar_publicado(pub_f, publicado)
         ids_listas[str(num)] = pid
         ids_f.write_text(json.dumps(ids_listas, ensure_ascii=False, indent=1),
                          encoding="utf-8")
+        if not res.ok:
+            fallas.append(f"set {num}: {res.estado}")
+            if res.estado == "frenada":
+                print(f"  NO SE TOCO. Spotify manda: bajar ese cambio a "
+                      f"data/set_targets/set_{num}.json y volver a correr, "
+                      f"o --pisar si hay que reemplazarla igual.")
+            continue
+        etiqueta = "creada" if estado == "creada" else res.estado
+        print(f"  {etiqueta}: {len(uris)}/{len(doc['tracks'])} temas   "
+              f"https://open.spotify.com/playlist/{pid}")
         for x in faltan:
             print(f"    no esta en Spotify: {x[:66]}")
     cache_f.write_text(json.dumps(cache, ensure_ascii=False, indent=1), encoding="utf-8")
+    if fallas:
+        print("\nCON PROBLEMAS (ver arriba):")
+        for x in fallas:
+            print(f"  {x}")
+        sys.exit(1)
 
 
 if __name__ == "__main__":
