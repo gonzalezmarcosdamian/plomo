@@ -9,6 +9,29 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-12-17 — COQUEIT: los cuatro de 2026, y artista de su sonido
+
+**El DJ:** "que nuevos releases hay de coqueit en muzpa de este 2026", "bajalos a los nuevos y pone como artista de mi
+sonido", "no la apagues" (la PC: se corto la espera para apagarla).
+
+**Radar.** Muzpa, por artista desde el 1/1: cinco temas, todos Progressive. Magma (COQUEIT Extended Mix) ya estaba (en el
+165). Faltaban Return y Turbulence (Melorama Musica, 17/9) y Fox River y Warning (Clubsonica, 4/1).
+
+**Importacion.** `importar.py --batch data/batch_coqueit_2026-12-17.txt`: 4/4 bajados, backup `antes_importar`
+verificado, Rekordbox los importo y post_import les puso 10 cues (ninguno loop) y energia: Return 8A 123 E6.3,
+Turbulence 8A 123 E5.7, Fox River 7A 122 E4.7, Warning 10A 123 E6.8 (keys de Rekordbox). Archivados en Nuevos/2026-12.
+`dump_pool.py`: 3299 temas en el pool, ocho de COQUEIT.
+
+**Mi sonido.** COQUEIT quedo en `docs/MI_SONIDO.md`, en Artistas de referencia, con la frase textual. Es una eleccion
+sobre el artista: los cuatro temas no estan escuchados y no se marcaron favoritos. Ya estaba en el radar
+(`data/radar_mis_artistas.txt`).
+
+**Muzpa.** El login con usuario y contrasena del `.env` da "wrong_password"; anda con `MUZPA_SESSION`. Para no repetir
+un login rechazado, la corrida fue con `MUZPA_USER=` y `MUZPA_PASS=` vacios. Cuando venza la sesion hay que actualizar
+la contrasena en el `.env`.
+
+---
+
 ## 2026-12-16 (noche, 6) — el pen con la v21, y el ciclo de cambiar un tema en comandos
 
 **El DJ:** "listo el sync" (lo apreto a mano). "hace una ronda de mejoras de eficiencia y velocidad en cada ciclo de trabajo",

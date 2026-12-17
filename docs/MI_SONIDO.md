@@ -53,6 +53,17 @@ Kostya Outta hay 8 temas, 6 sin usar.
 - **Carácter:** El maestro del viaje largo. Sets de 4-6 horas con narrativa completa. Técnica impecable.
 - **Qué tomar:** La arquitectura del set. Cada track tiene un rol. El conjunto cuenta una historia.
 
+### COQUEIT
+- **Por qué está acá:** lo pidió el DJ el 2026-12-17: "bajalos a los nuevos y
+  pone como artista de mi sonido". Es una elección suya sobre el artista, no
+  una medición; los temas nuevos todavía no los escuchó.
+- **Sellos:** Clubsonica Records, Melorama Música, Pattern, Sunexplosion, Venture Records.
+- **En la biblioteca:** Dock (favorito: "dock tecnoso bien", en la escucha del 150),
+  Lost in My Head, Crisopea, el remix de Magma (en el 165) y, desde el
+  2026-12-17, Return, Turbulence, Fox River y Warning (los cuatro de 2026, 122-123 BPM).
+- **Radar:** ya estaba en `data/radar_mis_artistas.txt`, así que lo nuevo que
+  saque aparece en la próxima corrida de `muzpa_new_releases.py`.
+
 ---
 
 ## Mi sonido — "Sonido Plomo"
