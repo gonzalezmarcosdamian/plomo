@@ -10,7 +10,7 @@ Chequeos (los que frenaron la v18 y la v21 el 16/12, cada uno una vuelta entera)
   - genero: nada afro ni organic en peak time ("no quiero nada afro"; Sun Will Rise era Afro House)
   - ya ofrecido para ese lugar y no elegido (data/opciones_ofrecidas.json)
   - lo que el DJ dijo de ese tema (data/energia_percibida.json)
-  - en que sets suyos ya estuvo (plomo.usados, la lista entera) y cuanto lo toco (plomo.tocados)
+  - como dato, si estuvo en un set que toco (150 o 159) y cuanto lo toco (plomo.tocados); repetir no es problema
   - corte por bombo contra 16 compases ("no haya breackdown tan largos")
   - parecido por stems: entra desde como TERMINA el anterior, y sale hacia el siguiente
   - el juez de los pros en cada set que cambia
@@ -86,9 +86,10 @@ def chequear(set_: str, lugar: int, ids: list[str], entra: str, pool: dict, gene
     if dijo:
         print("  lo que dijo el DJ: " + " | ".join(f"{k}: {v}" for k, v in dijo.items() if k.startswith(("nota", "veto", "_no"))))
     u = usados.buscar(p["artist"], p["title"])
-    print(f"  en sets suyos: {', '.join(u['misma']) or 'nunca'}"
-          + (f" | otra version: {', '.join(u['otra_version'])}" if u["otra_version"] else "")
-          + f" | CDJ: {tocados.etiqueta(p['title'])}")
+    # Repetir no es problema: "son diferentes publicos asique puedo tocar cualquier cosa" (el DJ, 2026-12-17).
+    # Queda como dato si estuvo en un set que toco (150 o 159), no como aviso.
+    tocado = usados.en_sets_tocados(u["misma"]) + [f"{n} (otra version)" for n in usados.en_sets_tocados(u["otra_version"])]
+    print(f"  sets tocados: {', '.join(tocado) or 'ninguno'} | CDJ: {tocados.etiqueta(p['title'])}")
     bd = corte_bombo.leer().get(entra)
     if bd is None:
         avisos.append("corte por bombo sin medir: python -c \"import sys;sys.path.insert(0,'src');from plomo import "

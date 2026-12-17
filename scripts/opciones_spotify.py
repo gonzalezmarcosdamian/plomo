@@ -10,9 +10,9 @@ Uso:
   python scripts/opciones_spotify.py 168
 
 Corta si una opcion ya quedo pasada: se le ofrecio para ese lugar, el lugar cambio despues
-y no la eligio (data/opciones_ofrecidas.json). La descripcion lista todos los sets suyos
-donde ya estuvo cada opcion (plomo.usados), no los que uno recuerda: el revisor freno
-dos veces por un set que faltaba (el 124 en Inferno, el 43 en Opulence).
+y no la eligio (data/opciones_ofrecidas.json). La descripcion ya no lista en que sets estuvo
+cada opcion: "cualquier otro set puede ser reutilizado" y "son diferentes publicos asique puedo
+tocar cualquier cosa" (el DJ, 2026-12-17).
 Antes era un opcionesNN.py nuevo por vuelta en una carpeta temporal (2026-12-16).
 """
 import argparse
@@ -44,19 +44,10 @@ def pasada(registro: dict, set_: str, lugar: int, cid: str, actual: str) -> dict
     return None
 
 
-def numeros_de_sets(donde: list[str], excluir: set[str]) -> list[str]:
-    """'131. Prime Time ...' y 'set 131' -> '131'; sin repetidos y sin los sets de ahora."""
-    nums = {m.group(1) for d in donde if (m := re.match(r"(?:set )?(\d+)", d))}
-    return sorted(nums - excluir, key=int)
-
-
-def descripcion(set_: str, version: str, bloques: list[tuple[int, int, int, str]], usados: dict[str, list[str]]) -> str:
+def descripcion(set_: str, version: str, bloques: list[tuple[int, int, int, str]]) -> str:
     partes = [f"{a}-{b}: en lugar de {titulo} (#{lugar})" if a != b else f"{a}: en lugar de {titulo} (#{lugar})"
               for a, b, lugar, titulo in bloques]
-    txt = f"Opciones del {set_} {version}. " + ". ".join(partes) + "."
-    if usados:
-        txt += " Ya en sets tuyos: " + ", ".join(f"{t} ({', '.join(n)})" for t, n in usados.items()) + "."
-    return txt
+    return f"Opciones del {set_} {version}. " + ". ".join(partes) + "."
 
 
 def main() -> None:
@@ -64,16 +55,14 @@ def main() -> None:
     ap.add_argument("set")
     ap.add_argument("--dry", action="store_true")
     a = ap.parse_args()
-    from plomo import usados as U
     receta = leer(DATA / "set_targets" / f"set_{a.set}.json")
     op = receta.get("_opciones") or sys.exit(f"set_{a.set}.json no tiene _opciones")
     pool = {str(t["id"]): t for t in leer(DATA / "pool.json")}
     registro = leer(REGISTRO)
     tracks = [str(t["content_id"]) for t in receta["tracks"]]
     version = (re.match(r"v\d+", receta.get("_nota", "")) or [""])[0]
-    hermanos = {a.set, "169"} if a.set == "168" else {a.set}
 
-    orden, bloques, usados, cortes = [], [], {}, []
+    orden, bloques, cortes = [], [], []
     for lug in op["lugares"]:
         actual = tracks[lug["lugar"] - 1]
         titulo_actual = pool[actual]["title"].split(" (")[0].strip()
@@ -82,12 +71,9 @@ def main() -> None:
             p = pool[cid]
             if o := pasada(registro, a.set, lug["lugar"], cid, actual):
                 cortes.append(f"{p['title']} (#{lug['lugar']}): ofrecido en la {o['version']} y el lugar cambio sin elegirlo")
-            n = numeros_de_sets(sum(U.buscar(p["artist"], p["title"]).values(), []), hermanos)
-            if n:
-                usados[p["title"].split(" (")[0].strip()] = n
             orden.append(cid)
         bloques.append((desde, len(orden), lug["lugar"], titulo_actual))
-    texto = descripcion(a.set, version, bloques, usados)
+    texto = descripcion(a.set, version, bloques)
     for i, cid in enumerate(orden, 1):
         print(f"  {i} {pool[cid]['artist']} - {pool[cid]['title']}")
     print(f"\n{texto}\n({len(texto)} caracteres)")

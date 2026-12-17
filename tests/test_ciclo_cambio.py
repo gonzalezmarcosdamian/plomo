@@ -100,7 +100,7 @@ def test_escribir_respeta_la_sangria(tmp_path):
 
 # --- opciones_spotify
 
-from opciones_spotify import descripcion, numeros_de_sets, pasada  # noqa: E402
+from opciones_spotify import descripcion, pasada  # noqa: E402
 
 
 def test_opcion_pasada_si_el_lugar_cambio_sin_elegirla():
@@ -114,12 +114,13 @@ def test_opcion_elegida_nunca_queda_pasada():
     assert pasada(reg, "168", 8, "5", actual="2") is None
 
 
-def test_numeros_de_sets_sin_repetidos_ni_los_de_ahora():
-    donde = ["131. Prime Time · Nuevo — 2h — 2026-09-20", "set 131", "set 168", "set 43"]
-    assert numeros_de_sets(donde, {"168", "169"}) == ["43", "131"]
-
-
 def test_descripcion():
-    txt = descripcion("168", "v21", [(1, 3, 12, "Inferno"), (4, 4, 15, "Evo")], {"The Landing": ["45"]})
-    assert txt == ("Opciones del 168 v21. 1-3: en lugar de Inferno (#12). 4: en lugar de Evo (#15). "
-                   "Ya en sets tuyos: The Landing (45).")
+    txt = descripcion("168", "v21", [(1, 3, 12, "Inferno"), (4, 4, 15, "Evo")])
+    assert txt == "Opciones del 168 v21. 1-3: en lugar de Inferno (#12). 4: en lugar de Evo (#15)."
+
+
+def test_solo_cuentan_los_sets_tocados():
+    from plomo.usados import en_sets_tocados
+    donde = ["150. Session 02 — 2h", "set 150", "set 143", "151. Los tres sets", "set 159"]
+    assert en_sets_tocados(donde) == ["150", "159"]
+    assert en_sets_tocados(["set 21", "143. Cumple Zorro"]) == []

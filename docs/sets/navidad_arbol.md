@@ -150,13 +150,14 @@ Pediste: "cambialos de nuevo los dos ingresados no me cierrran al oido" (los tre
 `168 · Pool · NAVIDAD 2026`, en Spotify, en Rekordbox y en el pen (54 temas). Lo rehicimos el 15/12 para tocar de 3 a 5:
 progressive y melodic house, más bailable (más sub y menos medios que el tema del lugar), breakdowns de 24 compases como mucho.
 
-- **Del 1 al 22 es un set entero.** El tema N reemplaza al #N del 168: entra desde el tema anterior del 168 y sale al
-  siguiente. Podés irte al pool en cualquier lugar y volver al 168 en el próximo, o seguir por el pool.
+- **Del 1 al 22 es un set entero, armado sobre la v21.** El tema N va en lugar del tema de la columna "En el 168"
+  (entre paréntesis, su número de hoy): entra desde el tema anterior y sale al siguiente. Magma, Crisopea y Lost in My
+  Head no tienen par en el pool: si vas por el pool, ahí seguís de largo. Podés irte al pool en cualquier lugar y volver al 168 en el próximo, o seguir por el pool.
 - **Del 23 al 38**, una segunda opción para 16 lugares (los de la tercera columna, en ese orden).
 - **Del 39 al 54**, los que salieron del 168 sin veto: Movin' On, Now Is Just A Dream, Don't Leave Me, Nobody Knows,
   In The Ocean, Impossible, Love It, Lasa, TCL, Tomorrow, looking for you, Grey Skies, The Covern, Jodi Rush, Noo Tacchi y Metro.
 
-| # | En el 168 | Camino paralelo (1-22) | Segunda opción (23-38) |
+| N del pool | En el 168 | Camino paralelo (1-22) | Segunda opción (23-38) |
 |---|---|---|---|
 | 1 | Astronauts Nightmares | Lean Robotti - Reload | Aera - Reverse The Process (Aera Remix) |
 | 2 | Simulator Reset | ShemoW & Redspace - Meglomania | |
@@ -169,17 +170,17 @@ progressive y melodic house, más bailable (más sub y menos medios que el tema 
 | 9 | Shimo Kitazawa | Tantum - Unblur | Tali Muss & Mayro - Dimension Of Space |
 | 10 | Zero Dark | Jonathan Kaspar - Take Control | DJ Ruby - Goldrake |
 | 11 | Zanzibar | BOg - Underwater (Hernan Cattaneo & Marcelo Vasami Remix) | Quivver - Another Storm (Mike Rish Remix) |
-| 12 | Inferno | Rauschhaus & GRAZZE - Canacona | David Hasert - Birdhouse |
-| 13 | Mesopotamia | Roy Rosenfeld - New Life | DAVI - Forbidden City (Khen Remix) |
-| 14 | Pulente | Stereo MC's - Relocate (Rodriguez Jr. Remix) | |
-| 15 | Evo | Juan Deminicis - Sacred Fire | Steve Parry - Turn Up The Juice |
-| 16 | Grey Area | Jamie Stevens - Crosses (Tantum Remix) | Simos Tagias - Daydreamer |
-| 17 | Tangiers | Gorje Hewek & Lost Desert - Fluminnese (Dub) | |
-| 18 | Mantra | Kamilo Sanclemente - The Background | Paul Thomas - Celeste |
-| 19 | Permission | Spencer Brown - Thanks, Guy | Robag Wruhme - Ratibor Numida |
-| 20 | Estimulo | Blancah - Walk In Clouds (Fur Coat Remix) | |
-| 21 | Through The Clouds | Dilby - Darkest Night | |
-| 22 | Your Love | BTYW - Spacetime (Ezequiel Arias Remix) | Kostya Outta - Flow |
+| 12 | Inferno (#13) | Rauschhaus & GRAZZE - Canacona | David Hasert - Birdhouse |
+| 13 | Mesopotamia (#14) | Roy Rosenfeld - New Life | DAVI - Forbidden City (Khen Remix) |
+| 14 | Pulente (#15) | Stereo MC's - Relocate (Rodriguez Jr. Remix) | |
+| 15 | Evo (#17) | Juan Deminicis - Sacred Fire | Steve Parry - Turn Up The Juice |
+| 16 | Grey Area (#19) | Jamie Stevens - Crosses (Tantum Remix) | Simos Tagias - Daydreamer |
+| 17 | Tangiers (#20) | Gorje Hewek & Lost Desert - Fluminnese (Dub) | |
+| 18 | Mantra (#21) | Kamilo Sanclemente - The Background | Paul Thomas - Celeste |
+| 19 | Permission (#22) | Spencer Brown - Thanks, Guy | Robag Wruhme - Ratibor Numida |
+| 20 | Estimulo (#23) | Blancah - Walk In Clouds (Fur Coat Remix) | |
+| 21 | Through The Clouds (#24) | Dilby - Darkest Night | |
+| 22 | Your Love (#25) | BTYW - Spacetime (Ezequiel Arias Remix) | Kostya Outta - Flow |
 
 - El pool se armó contra el 168 v16. Con los cambios de la v18 se renderizaron los cruces con Sun Will Rise, Inferno y Evo
   (Macula y Dimension Of Space; Underwater, New Life, Another Storm y Forbidden City; Relocate, Crosses y Daydreamer): todos
@@ -202,26 +203,28 @@ progressive y melodic house, más bailable (más sub y menos medios que el tema 
 | Camino | Temas | Duración |
 |---|---|---|
 | A · A · A (= el 165) | 20 | 1h48 |
-| B · B · B (= el 168) | 22 | 2h00 (la mezcla entera medida: 2h01) |
-| A · A · B | 26 | 2h20 |
-| A · B · A (entra por Inferno) | 20 | 1h50 |
-| A · B · B (entra por Inferno) | 21 | 1h52 |
+| B · B · B (= el 168) | 25 | 2h17 (la mezcla entera medida: 2h17) |
+| A · A · B | 28 | 2h32 |
+| A · B · A (entra por Inferno) | 22 | 2h02 |
+| A · B · B (entra por Inferno) | 23 | 2h04 |
 | B · A · A (con Shimo Kitazawa antes de Olimpo) | 19 | 1h45 |
-| B · A · A tarde (de Shimo Kitazawa a Inferno y Olimpo) | 22 | 2h02 |
-| B · A · B | 25 | 2h16 |
-| B · B · A | 21 | 1h58 |
+| B · A · A tarde (de Shimo Kitazawa a Inferno y Olimpo) | 23 | 2h07 |
+| B · A · B | 27 | 2h28 |
+| B · B · A | 24 | 2h15 |
 | A · A, atajo Aria → Permission | 18 | 1h35 |
 | B · A, atajo Aria → Permission | 17 | 1h31 |
-| A Better Place → Shimo Kitazawa | 22 | 1h57 |
+| A Better Place → Shimo Kitazawa (saltea Magma) | 24 | 2h09 |
 
 ## Los puentes
 
 `6 · Puentes` es una carpeta con una lista por puente, que se llama como el pase: `A Better Place > Shimo Kitazawa`,
 `Control > Inferno`, `Shimo Kitazawa > Olimpo`, `Inferno > Olimpo`, `Aria > Permission`, `Tangiers > Jumbo`,
-`Jumbo > Pulente`. Los cuatro primeros se renderizaron el 16/12, los dos de Inferno con la v18: todos ok. Los otros tres son del 11/12 y dieron ok.
+`Jumbo > Pulente` y, desde la v22, `Zanzibar > Inferno` (para saltear Magma si ya sonó en 2A). Los cuatro primeros se
+renderizaron el 16/12, los dos de Inferno con la v18: todos ok. Los otros tres son del 11/12 y dieron ok. El de
+Zanzibar > Inferno era el pase del 168 hasta la v21.
 
 ## Qué no se cruza
 
 Nothing Like It Was y Mui van juntos, pero no con Tangiers ni con Pulente: el groove salta demasiado (1.9 a 2.7, contra
-1.25 de los pros). A 4A desde 4B se entra por Jumbo, después de Tangiers, que en 4B es el cuarto (Pulente, Evo,
-Grey Area, Tangiers).
+1.25 de los pros). A 4A desde 4B se entra por Jumbo, después de Tangiers, que en 4B es el sexto (Pulente, Crisopea,
+Evo, Lost in My Head, Grey Area, Tangiers).

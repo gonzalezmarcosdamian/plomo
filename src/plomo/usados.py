@@ -35,6 +35,18 @@ from .tocados import normalizar
 
 RAIZ = Path(__file__).resolve().parents[2]
 TARGETS = "data/set_targets"
+
+# Los unicos sets que salieron a la pista. "los set que toque son 150 y 159
+# solamente ... cualquier otro set puede ser reutilizado" (el DJ, 2026-12-17).
+# Avisar de los demas era ruido: lo hacia dudar de temas que puede usar.
+SETS_TOCADOS = frozenset({"150", "159"})
+_NUMERO = re.compile(r"(?:set )?(\d+)")
+
+
+def en_sets_tocados(donde: list[str]) -> list[str]:
+    """De las listas donde estuvo un tema ('150. Session ...', 'set 159'), los sets tocados, sin repetir."""
+    nums = {m.group(1) for d in donde if (m := _NUMERO.match(d))}
+    return sorted(nums & SETS_TOCADOS, key=int)
 _SET_NUMERADO = re.compile(r"^\d{2,3}\.\s")
 _SIN_REMIX = re.compile(r"\((original|extended)[^)]*\)", re.I)
 _PARENTESIS = re.compile(r"\([^)]*\)|\[[^\]]*\]")
