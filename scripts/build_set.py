@@ -32,6 +32,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 
 from plomo import config
+from plomo.rules import R
 from plomo.set_builder import SetConfig, Movement, build_set
 # Sin RekordboxDB: abria pyrekordbox (y hacia otro backup) solo para agregar el nodo del XML,
 # con sqlcipher3 escribiendo la misma base al lado. El nodo se escribe sin abrir la base.
@@ -399,8 +400,9 @@ def _build(con, set_num: int, target: dict, dry: bool, rename: bool) -> None:
     if faltan:
         print(f"  [warn] {faltan} temas de la receta no estan en la DB: la lista queda distinta a la receta")
 
-    # Diversidad de artistas: max 3 tracks del mismo artista
-    max_per_artist = target.get("max_per_artist", 3)
+    # Diversidad de artistas: el tope de la receta, o el de la regla (era un 3 escrito aca, con la
+    # regla en 4 desde la v1.5.0)
+    max_per_artist = target.get("max_per_artist", R.get("repeticion.max_por_artista_en_set"))
     from collections import Counter
     artist_count: Counter = Counter()
     filtered = []

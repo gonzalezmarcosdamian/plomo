@@ -16,7 +16,8 @@ QUE HACE
    vara del par original si el set ya la rompe), energia cerca del N, "mas progressive" (menos medios
    y aire que el N; tocado por los de progressive clasico) y castigo si ya estuvo en un set suyo.
 3. Primeras variantes: el camino de costo minimo (Viterbi) sin repetir obra ni pasar el tope por
-   artista. El costo por paso de rueda sigue a los pros: se quedan o saltan 3+, casi nunca 2.
+   artista. El costo por paso de rueda es armonia.costo_por_distancia (lo raro que es ese pase para
+   los pros), igual que en select_set.py; la rueda no tiene tope.
 4. Segundas variantes: la mejor que queda en cada lugar.
 5. Los temas que ya estaban en el pool del set van al lugar donde mejor entran.
 
@@ -59,6 +60,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ / "src"))
 
 from plomo.camelot import distance  # noqa: E402
+from plomo.rules import R  # noqa: E402
 
 GENEROS = {"progressive": ("Progressive House", "Prog-House"),
            "peak": ("Progressive House", "Prog-House", "Melodic House & Techno", "Melodic House")}
@@ -66,20 +68,18 @@ GENEROS = {"progressive": ("Progressive House", "Prog-House"),
 # tocan tiene 14% de energia en medios y aire; el 168, armado hacia "color, brillo", 17%.
 CORE = ("hernan-cattaneo", "guy-j", "nick-warren", "john-digweed", "sasha", "guy-mantzur", "marsh",
         "nicolas-rada", "mariano-mellino", "lee-burridge")
-MAX_KEY, MAX_GROOVE, MAX_BPM = 2, 1.25, 2.01
-TOPE_ARTISTA_SET = 4          # rules/curaduria.json repeticion.max_por_artista_en_set
+MAX_GROOVE, MAX_BPM = 1.25, 2.01
+TOPE_ARTISTA_SET = R.get("repeticion.max_por_artista_en_set")
 TOPE_ARTISTA_POOL = 2
 MEDIO_PROGRESSIVE = 14.0
 # Lo bailable (perfil peak): a mitad de camino entre sus groove_ok si y no (ver PERFILES arriba).
 SUB_BAILABLE = 50.0
 MEDIO_BAILABLE = 15.0
-# costo por paso de rueda entre variantes consecutivas: 0, 1, 2, 3+. Con premio a la rueda quieta
-# el camino salia "demasiado prolijo" para los pros; sin premio, lleno de pasos de 2.
-COSTO_RUEDA = {0: 0.0, 1: 0.4, 2: 1.3}
-COSTO_RUEDA_LEJOS = -0.3
-# En peak, con los costos de arriba el camino salia con 8 de 21 pases de a un paso y 2 saltos de 3+:
-# FUERA del juez (un_paso <= 0.38, tres_o_mas >= 0.15). Con estos, 7 y 4 (2026-12-15, 168).
-RUEDA_PEAK = ({0: 0.0, 1: 0.6, 2: 1.3}, -1.3)
+# Costo por distancia de rueda, el mismo para los dos perfiles y para select_set.py. Aca habia dos
+# tablas a mano (COSTO_RUEDA y RUEDA_PEAK) que PREMIABAN los saltos de 3+ (-0.3 y -1.3) para pasar al
+# juez viejo, que rechazaba al 58% de los sets reales; y un tope duro de 2 (MAX_KEY) que la regla ya
+# no tiene desde la v1.23.0.
+COSTO_CAM = {int(k): float(v) for k, v in R.get("armonia.costo_por_distancia").items()}
 _REMIX = re.compile(r"\(([^()]*?)\s+(?:extended\s+)?(?:remix|rework|edit|reshape|dub)[^()]*\)", re.I)
 
 
@@ -87,10 +87,19 @@ def J(p):
     return json.loads(Path(p).read_text(encoding="utf-8"))
 
 
-def costo_rueda(kd: int, perfil: str = "progressive") -> float:
-    if perfil == "peak":
-        return RUEDA_PEAK[0].get(kd, RUEDA_PEAK[1])
-    return COSTO_RUEDA.get(kd, COSTO_RUEDA_LEJOS)
+def costo_rueda(kd: int) -> float:
+    """Lo que paga un pase a distancia kd de la rueda (armonia.costo_por_distancia).
+
+    Una distancia fuera de la tabla (99 = key ilegible) paga lo mismo que la peor."""
+    return COSTO_CAM.get(kd, max(COSTO_CAM.values()))
+
+
+def en_biblioteca(ids: list[str], P: dict) -> tuple[list[str], list[str]]:
+    """(los que estan en la biblioteca, los que no), en el orden de ids.
+
+    Un tema del pool viejo que ya no esta (ContentID cambiado o borrado) cortaba todo con KeyError
+    en armar(): el 168 no se podia rehacer el 2026-12-18 por uno solo."""
+    return [c for c in ids if c in P], [c for c in ids if c not in P]
 
 
 def tope_artista(en_set: int) -> int:
@@ -117,9 +126,11 @@ def costo_energia(e_lugar: float | None, e_cand: float | None, perfil: str) -> f
     return 0.3 * abs(e_lugar - e_cand)
 
 
-def vara(ref_key: int, ref_groove: float) -> tuple[int, float]:
-    """La vara de un par: la general, o la del par original del set si ya la rompe."""
-    return max(MAX_KEY, ref_key), max(MAX_GROOVE, ref_groove)
+def vara(ref_groove: float) -> float:
+    """La vara de groove de un par: la general, o la del par original del set si ya la rompe.
+
+    La rueda ya no tiene vara: cada distancia paga costo_rueda()."""
+    return max(MAX_GROOVE, ref_groove)
 
 
 def viterbi(tabla: list[list[tuple[float, str]]], paso, prohibidos: set) -> list[str] | None:
@@ -185,6 +196,9 @@ class Datos:
         receta = J(RAIZ / f"data/set_targets/set_{num}.json")
         self.S = [str(t["content_id"]) for t in receta["tracks"]]
         self.pool_viejo = [str(t["content_id"]) for t in receta.get("_pool", {}).get("tracks", [])]
+        self.pool_viejo, fuera = en_biblioteca(self.pool_viejo, self.P)
+        if fuera:
+            print(f"AVISO: {len(fuera)} temas del pool viejo no estan en data/pool.json, se ignoran: {fuera}")
         if conservar is not None:      # rehacer: del pool viejo queda solo lo que el DJ pidio guardar
             self.pool_viejo = [c for c in map(str, conservar) if c in self.P]
         self.ahora = set(self.S)
@@ -275,10 +289,12 @@ class Datos:
 
 
 def par(d: Datos, a, b, ref):
-    """(mezcla, distancia de key, groove) de a hacia b, con la vara del par original ref."""
+    """(mezcla, distancia de key, groove) de a hacia b, con la vara de groove del par original ref.
+
+    Mezcla = BPM y groove dentro de la vara. La key no decide si mezcla: la cobra costo_rueda()."""
     kd, gg = distance(d.P[a]["key"], d.P[b]["key"]), d.groove(a, b)
-    km, gm = vara(distance(d.P[ref[0]]["key"], d.P[ref[1]]["key"]), d.groove(*ref))
-    return kd <= km and abs(d.P[a]["bpm"] - d.P[b]["bpm"]) <= MAX_BPM and gg <= gm, kd, gg
+    gm = vara(d.groove(*ref))
+    return abs(d.P[a]["bpm"] - d.P[b]["bpm"]) <= MAX_BPM and gg <= gm, kd, gg
 
 
 def costo(d: Datos, i, c):
@@ -289,7 +305,7 @@ def costo(d: Datos, i, c):
         ok, kd, gg = par(d, a, b, ref)
         if not ok:
             return None
-        tot += 0.5 * kd + gg
+        tot += costo_rueda(kd) + gg
     tot += costo_energia(d.energia(S[i]), d.energia(c), d.perfil)
     if d.perfil == "peak":
         tot += costo_bailable(d.feats(S[i]), d.feats(c), d.SD[1])
@@ -325,7 +341,7 @@ def armar(d: Datos, cands, por_lugar=30, max_b=4.5):
 
     def paso(i, a, b):
         ok, kd, gg = par(d, a, b, (d.S[i - 1], d.S[i]))
-        return costo_rueda(kd, d.perfil) + gg if ok else None
+        return costo_rueda(kd) + gg if ok else None
 
     prohibidos: set = set()
     for _ in range(500):

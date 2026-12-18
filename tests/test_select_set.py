@@ -13,6 +13,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from plomo.rules import R  # noqa: E402
+import inspect  # noqa: E402
+
+import select_set as S  # noqa: E402
 from select_set import arc_target, cam_dist, camelot, names  # noqa: E402
 
 
@@ -77,10 +80,9 @@ class TestCamelot:
     def test_relativa_mayor_cuesta_un_paso_y_entra(self) -> None:
         # Cambiar de modo sin cambiar de numero cuesta UN paso, no cero: 8A y 8B
         # comparten las notas pero no el color, y el solver lo cobra como
-        # cualquier otro movimiento. Lo que importa es que entre, y entra porque
-        # el tope de la regla es 2.
+        # cualquier otro movimiento: lo mismo que un paso de rueda.
         assert cam_dist("8A", "8B") == 1
-        assert cam_dist("8A", "8B") <= R.get("armonia.max_camelot_dist")
+        assert S.costo_cam(cam_dist("8A", "8B")) == S.costo_cam(cam_dist("8A", "9A"))
 
     def test_salto_lejano(self) -> None:
         assert cam_dist("4A", "9A") == 5
@@ -123,3 +125,91 @@ class TestAcentos:
         a = names("Simon Vuarambón", "Afrika")
         b = names("Tantum, Hyunji-A", "Keep My Letters (Simon Vuarambon Remix)")
         assert a & b == {"simon vuarambon"}
+
+
+def _tema(i: str, artista: str, key: str, bpm: float = 122.0, e: float = 6.0) -> dict:
+    return {"id": i, "artist": artista, "title": f"Tema {i} (Original Mix)", "key": key,
+            "bpm": bpm, "energy": e, "genre": "Progressive House", "label": "Sello"}
+
+
+def _armar(pool: list[dict], n: int, **kw):
+    """El solver sobre un pool de juguete: energia plana, beam chico."""
+    return S.select(pool, n, 6.0, 6.0, beam=50, **kw)
+
+
+@pytest.mark.unit
+class TestRuedaComoCosto:
+    """armonia.max_camelot_dist dejo de ser filtro en la v1.23.0: los pros pasan de 2 en
+    el 34% de sus pases. El salto lo cobra armonia.costo_por_distancia."""
+
+    def test_la_tabla_de_costo_sale_de_las_reglas(self) -> None:
+        tabla = {int(k): float(v) for k, v in R.get("armonia.costo_por_distancia").items()}
+        assert S.COSTO_CAM == tabla
+        assert S.costo_cam(0) == 0.0
+        assert S.costo_cam(99) == max(tabla.values())
+
+    def test_sin_tope_un_salto_lejos_entra_si_es_lo_unico(self, monkeypatch) -> None:
+        # 1A -> 5A son 4 pasos. Con el tope duro de 2 esto era SIN SOLUCION.
+        monkeypatch.setattr(S, "CAM_DURO", False)
+        best = _armar([_tema("x", "Uno", "1A"), _tema("y", "Dos", "5A")], 2)
+        assert best is not None
+        assert {t["id"] for t in best[1]} == {"x", "y"}
+
+    def test_un_set_puede_pedir_tope_y_se_respeta(self, monkeypatch) -> None:
+        # el 159 va de a un paso con max_camelot=1 en su config
+        monkeypatch.setattr(S, "CAM_DURO", False)
+        pool = [_tema("x", "Uno", "1A"), _tema("y", "Dos", "5A")]
+        assert _armar(pool, 2, max_cam=2) is None
+
+    def test_si_la_regla_vuelve_a_ser_dura_filtra(self, monkeypatch) -> None:
+        monkeypatch.setattr(S, "CAM_DURO", True)
+        monkeypatch.setattr(S, "MAX_CAM", 2)
+        pool = [_tema("x", "Uno", "1A"), _tema("y", "Dos", "5A")]
+        assert _armar(pool, 2) is None
+
+    def test_a_igual_todo_elige_el_salto_mas_barato(self, monkeypatch) -> None:
+        # desde 8A: 9A es un paso (0.4), 1A son cinco (1.2)
+        monkeypatch.setattr(S, "CAM_DURO", False)
+        pool = [_tema("a", "Uno", "8A"), _tema("b", "Dos", "9A"), _tema("c", "Tres", "1A")]
+        best = _armar(pool, 2, inicio_fijo=["a"])
+        assert [t["id"] for t in best[1]] == ["a", "b"]
+
+    def test_el_primero_paga_el_empalme_con_el_set_anterior(self, monkeypatch) -> None:
+        # Antes `entrada` era un filtro a 2 y el nombre lo pisaba el monticulo despues del
+        # primer candidato. Ahora el primer tema paga costo_cam contra lo que viene sonando.
+        # cerca2 va antes en el pool: sin el costo del empalme ganaria el empate (cerca2, cerca).
+        monkeypatch.setattr(S, "CAM_DURO", False)
+        pool = [_tema("lejos", "Uno", "2A"), _tema("cerca2", "Dos", "9A"), _tema("cerca", "Tres", "8A")]
+        best = _armar(pool, 2, entrada={"key": "8A", "bpm": 122.0})
+        assert [t["id"] for t in best[1]] == ["cerca", "cerca2"]
+
+
+@pytest.mark.unit
+class TestRepeticion:
+    def test_el_tope_por_artista_por_defecto_es_el_de_la_regla(self) -> None:
+        # era 1 por defecto con la regla en 4 desde la v1.5.0
+        tope = R.get("repeticion.max_por_artista_en_set")
+        assert inspect.signature(S.select).parameters["max_per_artist"].default == tope
+        assert S.MAX_POR_ARTISTA == tope
+
+    def test_dos_del_mismo_productor_pueden_ir_pegados(self, monkeypatch) -> None:
+        # Los pros pegan un productor en el 44.5% de sus sets: "momentos de a pares".
+        # Con MIN_GAP=3 esto obligaba a separarlos aunque el set sonara peor.
+        monkeypatch.setattr(S, "CAM_DURO", False)
+        monkeypatch.setattr(S, "SEPARACION_MIN", 1)
+        pool = [_tema("d1", "Dilby", "8A"), _tema("d2", "Dilby", "8A"), _tema("o", "Otro", "1A")]
+        best = _armar(pool, 3, max_per_artist=2)
+        ids = [t["id"] for t in best[1]]
+        assert abs(ids.index("d1") - ids.index("d2")) == 1
+
+    def test_la_separacion_se_aplica_si_la_regla_la_sube(self, monkeypatch) -> None:
+        monkeypatch.setattr(S, "CAM_DURO", False)
+        monkeypatch.setattr(S, "SEPARACION_MIN", 2)
+        pool = [_tema("d1", "Dilby", "8A"), _tema("d2", "Dilby", "8A"), _tema("o", "Otro", "1A")]
+        ids = [t["id"] for t in _armar(pool, 3, max_per_artist=2)[1]]
+        assert abs(ids.index("d1") - ids.index("d2")) == 2
+
+    def test_el_tope_sigue_mandando(self, monkeypatch) -> None:
+        monkeypatch.setattr(S, "CAM_DURO", False)
+        pool = [_tema("d1", "Dilby", "8A"), _tema("d2", "Dilby", "8A")]
+        assert _armar(pool, 2, max_per_artist=1) is None

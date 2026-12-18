@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "version": "1.22.0",
+  "version": "1.23.0",
   "creado": "2026-09-07",
   "que_es": "Las reglas de curaduria de sets como DATO, no como constante hardcodeada. Cada regla lleva su valor, su porque y su evidencia. El agente analista las desafia con backtest_rules.py y propone cambios; el cambio lo aprueba el humano y queda versionado aca.",
   "como_se_cambia": "1) backtest_rules.py mide la regla contra setlists reales y contra los sets propios ya tocados. 2) Si la evidencia contradice la regla, se propone un valor nuevo con el numero que lo justifica. 3) Aprobado el cambio: se sube version, se mueve el valor viejo a historial y se escribe la evidencia.",
@@ -49,16 +49,76 @@
      "bpm_banda 120-124 -> 120-125; pct_zona_menor 86 -> 100",
      "nuevas: graves_medianos 50.4, densidad_mediana 14.0, color_mediano p68"
     ]
+   },
+   {
+    "version": "1.23.0",
+    "fecha": "2026-12-18",
+    "tema": "la rueda y la separacion eran restricciones nuestras, no del genero",
+    "cambios": [
+     {
+      "regla": "armonia.max_camelot_dist",
+      "antes": {
+       "valor": 2,
+       "duro": true
+      },
+      "despues": {
+       "valor": 2,
+       "duro": false
+      },
+      "por_que": "los pros pasan de 2 en el 33.8% de sus pases con key de Rekordbox (n=320) y en el 39% con la de la tienda (n=2195); el DJ en lo tocado 28.1% (n=872)"
+     },
+     {
+      "regla": "armonia.costo_por_distancia",
+      "antes": "no existia: d * peso_salto_camelot (0.5) en select_set y tablas a mano en pool_paralelo",
+      "despues": {
+       "0": 0.0,
+       "1": 0.4,
+       "2": 0.9,
+       "3": 1.2,
+       "4": 1.1,
+       "5": 1.2,
+       "6": 2.0,
+       "7": 4.6
+      },
+      "por_que": "-ln(p_d/p_0) sobre los 320 pases de los pros; sin cuota de saltos porque el 150 y el 159 no saltan y le gustan"
+     },
+     {
+      "regla": "repeticion.separacion_minima",
+      "antes": 5,
+      "despues": 1,
+      "por_que": "el 66% de los sets de los pros repite un productor ajeno a menos de 3 temas y el 44.5% lo pega (137 sets sin b2b)"
+     },
+     {
+      "regla": "repeticion.separacion_minima_codigo",
+      "antes": 3,
+      "despues": "eliminada",
+      "por_que": "existia solo hasta decidir el conflicto con separacion_minima; MIN_GAP salio de select_set.py"
+     },
+     {
+      "regla": "repeticion.max_por_artista_en_set (defaults del codigo)",
+      "antes": "1 en select_set.py, 3 en build_set.py, 99 y 2 en set_desde_setlist.py, 4 a mano en pool_paralelo.py",
+      "despues": "R.get en todos (4); la copia fiel de un setlist lleva su largo",
+      "por_que": "'un tema por artista hace mucho que deprecamos' (el DJ, 2026-10-19); el valor de la regla no cambia"
+     },
+     {
+      "regla": "armonia.peso_salto_camelot",
+      "antes": "lo cobraba el solver (0.5 por paso)",
+      "despues": "lo leen solo reordenar_set.py y sim_sonido_propio.py; el valor no cambia",
+      "por_que": "reemplazado por costo_por_distancia en select_set.py y pool_paralelo.py"
+     }
+    ],
+    "medido_al_aplicar": "Armados en seco con select_set, mismo config y pool congelado, antes y despues del cambio. medir_contra_referencia (en p10-p90 de las ventanas reales, n=19, techo 80%): banco momentos 109-138 (30 sets, tope 1 por artista: aisla la rueda) 65/90 (72%) -> 70/90 (78%): autocorrelacion 17->16, corr posicion-energia 20->26, rango 28->28; banco cumple/vecindario/housero/158/159/153 (9 sets) 18/27 -> 16/27, toda la baja por la rueda (con separacion 3 tambien da 16/27). Ganancias contra perdidas set a set: 17 a 14 (prueba de signos p=0.72): no empeora, tampoco es una mejora demostrada. Rueda del banco de 9: 3+ de 1% a 9% y dos pasos de 18% a 10% (pros 36% y 12%); el de momentos casi no se mueve (0% -> 1%) porque su forma de a pares la fija el config. El 159 sale identico. Pares del mismo productor pegados: 0 -> 4 de 9 sets (44%; pros 44.5%). Efecto lateral sin causa probada: 5 de 30 momentos quedan con un recorrido de BPM de 2.0 o menos (antes 2), que el juez marca fuera de los pros (por eso FUERA pasa de 2 a 5 en ese banco; las medidas de rueda del juez mejoran). El paso medio de BPM no cambia (0.94 -> 0.96) y el recorrido medio baja de 3.77 a 3.60: es el reparto de temas, no un solver mas plano. select_set ya tiene bpm_span para pedir recorrido; el config de momentos no lo usa."
    }
   ]
  },
  "armonia": {
   "max_camelot_dist": {
    "valor": 2,
-   "duro": true,
-   "porque": "Un salto de rueda mayor a 1 se escucha como choque tonal salvo que la transicion sea larga o con corte de bajos.",
-   "evidencia": "Medido 2026-09-21 contra 182 transiciones consecutivas con key de 11 DJs de referencia (scripts/medir_contra_referencia.py): 27% misma key o relativa, 21% un paso, 15% dos pasos, 36% tres o mas; 29% sin mover el numero de la rueda. Con el tope en 1 el solver daba 100% de pasos de un lugar: mas prolijo que cualquier profesional. Se sube a 2, que es lo que hacen el 15% de las veces y que la auditoria no considera flojo. Los saltos de 3+ NO se habilitan: la key de la referencia sale de nuestro analisis de los temas matcheados y parte de ese 36% puede ser error de deteccion. Verificar con una fuente externa antes de abrirlos.",
-   "sospecha": "DISPARADOR CUMPLIDO Y NO RESUELTO. El texto anterior decia: 'si el backtest muestra >15% de saltos >=2 en sets reales, la regla tiene que pasar de dura a penalizada'. La evidencia de este mismo nodo reporta 15% de dos pasos MAS 36% de tres o mas = 51%, o sea 3.4 veces el disparador, y la regla sigue con duro=true y tope 2. Lo que falta para moverla no es medir de nuevo: es una fuente EXTERNA de key, porque ese 36% sale de nuestro propio analisis y puede tener error de deteccion."
+   "duro": false,
+   "porque": "Desde la v1.23.0 NO es un filtro: el salto de rueda lo cobra armonia.costo_por_distancia. El valor queda como la marca de 'salto' que usan show() de select_set.py, audit_sets.py y backtest_rules.py, y como tope para el set que lo pida explicito con `max_camelot` en su config (el 159 va de a un paso porque asi lo quiere el DJ). Si esta regla vuelve a duro=true, select_set.py la aplica de nuevo como filtro. Lo que decia antes: 'un salto de rueda mayor a 1 se escucha como choque tonal salvo que la transicion sea larga o con corte de bajos'. Los pros lo hacen en un tercio de sus pases y sus sets funcionan.",
+   "evidencia": "2026-12-18, 159 setlists de referencia, solo posiciones consecutivas, key de Rekordbox en los dos temas (re-leida de data/pool.json: la key de Rekordbox manda): n=320, distancia 0: 102 (32%), 1: 69 (22%), 2: 41 (13%), 3: 30 (9%), 4: 35 (11%), 5: 30 (9%), 6: 13 (4%). Pasan de 2 el 33.8%. Con la key de la tienda, que es la fuente EXTERNA que pedia la sospecha vieja: 39.1% (n=2195); con la de Beatport 46.5% (n=127). Aun contando como error de deteccion los 22 pases a la tonalidad paralela (misma tonica, otro modo, el error tipico de los analizadores), 86/320 = 26.9%. Por set: 17 de los 20 sets con 5+ pases medibles pasan el 15%. Lo TOCADO (djmdHistory, 71 tandas, n=872): 28.1%, y 46 de 64 tandas pasan el 15%; matiza, no refuta. El 168 que le gusta: 5 de 23. El 150 y el 159, que tambien le gustan, 0 de 17 y 0 de 16: por eso no hay cuota de saltos, solo deja de estar prohibido. backtest_rules.py con la v1.22.0: REFUTADA (39% > 15%). Cuenta: pares de posiciones consecutivas de data/setlists cruzados con data/pool.json por plomo.matching.clave, distancia con plomo.camelot.distance. El script del dia quedo en un scratch, no en el repo; backtest_rules.py da casi lo mismo sin exigir posiciones consecutivas (n=324, 33.6%).",
+   "_sospecha_resuelta": "2026-12-18. La sospecha decia que el 36% de saltos de 3+ podia ser error de nuestra deteccion y pedia una fuente externa de key. La externa (tienda, Beatport) da MAS saltos, no menos: 39% y 47% contra 34% de Rekordbox. Disparador cumplido y resuelto: la regla pasa a costo.",
+   "CONFLICTO": "duro=false, pero cuatro scripts la siguen usando como filtro o tope de 2: reemplazar.py:199 (descarta reemplazos a mas de 2 de los vecinos), reordenar_set.py (cobra 10 por paso de mas sobre MAX_CAM), reordenar_groove.py (default de --cam) y sim_sonido_propio.py (copia vieja del solver). spotify_borrador.py usa max_cam=2 a mano. select_set.py y pool_paralelo.py ya cobran costo_por_distancia. Resolver pasandolos a la tabla."
   },
   "penal_misma_key_desde": {
    "valor": 2,
@@ -69,7 +129,8 @@
   },
   "peso_salto_camelot": {
    "valor": 0.5,
-   "porque": "Costo por hop de rueda dentro de lo permitido. Bajo a proposito: el arco de energia manda sobre Camelot."
+   "porque": "Costo por hop de rueda dentro de lo permitido. Bajo a proposito: el arco de energia manda sobre Camelot.",
+   "_estado": "Desde la v1.23.0 el solver (select_set.py) y pool_paralelo.py ya no cobran d * este peso: cobran armonia.costo_por_distancia. Lo siguen leyendo reordenar_set.py (como select_set.PESO_CAM) y sim_sonido_propio.py. Cuando esos dos pasen a la tabla, esta regla se borra."
   },
   "penal_misma_key_desde_peso": {
    "valor": 1.2,
@@ -99,6 +160,21 @@
   "peso_modo": {
    "valor": 2.0,
    "porque": "Cuota simetrica, igual mecanica que la de genero: ir corto descuenta lo mismo que pasarse cobra. Va arriba de la cuota de genero (1.5) y debajo de artistas (2.0): el modo es armonia, no etiqueta. Con 2.0 los sets normales dan 12% de mayores contra 11% de mediana de los pros."
+  },
+  "costo_por_distancia": {
+   "valor": {
+    "0": 0.0,
+    "1": 0.4,
+    "2": 0.9,
+    "3": 1.2,
+    "4": 1.1,
+    "5": 1.2,
+    "6": 2.0,
+    "7": 4.6
+   },
+   "duro": false,
+   "porque": "Cuanto paga un pase segun su distancia en la rueda (plomo.camelot.distance: 0 = misma key, 7 = la opuesta en el otro modo). Es -ln(p_d / p_0): lo raro que es ese pase para los pros comparado con quedarse en la misma key. Reemplaza al tope duro de 2 y al costo lineal d * peso_salto_camelot (0.5 por paso) en select_set.py, y a las tablas a mano de pool_paralelo.py (COSTO_RUEDA y RUEDA_PEAK, que premiaban los saltos de 3+ para pasar al juez viejo). No es una cuota: un set que nunca salta no paga nada de mas, y el 150 y el 159 no saltan nunca. Se suma a penal_quedarse_en_la_rueda (0.3 al no mover el numero) y a la penal de misma key, que no cambian.",
+   "evidencia": "2026-12-18, los mismos 320 pases de los pros que armonia.max_camelot_dist (key de Rekordbox en los dos temas, posiciones consecutivas). Conteo + 1 por distancia (la 7 no aparece en los 320; en lo tocado, 5 de 872): 0: 103, 1: 70, 2: 42, 3: 31, 4: 36, 5: 31, 6: 14, 7: 1. Costo = ln(103/conteo): 0.00, 0.39, 0.90, 1.20, 1.05, 1.20, 2.00, 4.64, redondeado a un decimal. Sin el +1 da lo mismo salvo 6: 2.06. Que 4 salga mas barato que 3 y 5 es ruido (35 contra 30 pases): no se aplano a proposito, para no inventar una forma que la medida no da."
   }
  },
  "energia": {
@@ -207,9 +283,9 @@
  "repeticion": {
   "max_por_artista_en_set": {
    "valor": 4,
-   "porque": "Cuantos temas del mismo productor entran en un set, contando remixers. No es una regla de higiene: es lo que decide si el set es una coleccion de temas sueltos o el recorrido por un vecindario. Los configs pueden bajarlo, nunca subirlo sin evidencia.",
-   "CONFLICTO": "Cuatro valores para la misma regla: 4 aca, 1 por defecto en select_set.py, 3 en build_set.py (target.get('max_per_artista', 3)) y 99 en set_desde_setlist.py:204. Este texto decia 'la regla escrita dice 2', que era el valor anterior a la v1.5.0. Y el porque dice que los configs pueden bajarlo pero nunca subirlo: el 99 lo sube. Resolver decidiendo UN default y pasandolo por config donde haga falta.",
-   "evidencia": "2026-09-22, invalidada la version anterior (2). Dos evidencias. La fuerte: medido sobre los 8 setlists de Maze 28 y Simon Vuarambon en ventanas de 17 temas —el largo de nuestros sets—, repiten un artista 5 veces (p90 9); los otros 26 DJs de referencia, 4; nuestros sets daban 0. La segunda: el set 43 del propio DJ ('Maze 28 + Cendryma', junio) tiene 24 temas de SIETE artistas —Cendryma 4, Gai Barone 4, Rockka 4, Maze 28 4— con Mango Alley nueve veces, y con el tope en 2 es imposible de armar. CORRECCION del 2026-09-22: en la primera version de esta evidencia se dijo que el DJ habia llamado 'increible' al set 43. No fue asi: hablaba del set de Maze 28 en el club La Biblioteca (Buenos Aires, 29/08/2026), que es otra cosa. El 43 sigue siendo un ejemplo valido de set suyo con el tope viejo roto, pero no es un set que el haya elogiado."
+   "porque": "Cuantos temas del mismo productor entran en un set, contando remixers. No es una regla de higiene: es lo que decide si el set es una coleccion de temas sueltos o el recorrido por un vecindario. Los configs pueden bajarlo, nunca subirlo sin evidencia. Desde la v1.23.0 es el default de select_set.py, build_set.py, set_desde_setlist.py (modo tocable) y pool_paralelo.py; la copia fiel de un setlist lleva como tope su propio largo, porque recortarla borraria lo que se estudia.",
+   "evidencia": "2026-09-22, invalidada la version anterior (2). Dos evidencias. La fuerte: medido sobre los 8 setlists de Maze 28 y Simon Vuarambon en ventanas de 17 temas —el largo de nuestros sets—, repiten un artista 5 veces (p90 9); los otros 26 DJs de referencia, 4; nuestros sets daban 0. La segunda: el set 43 del propio DJ ('Maze 28 + Cendryma', junio) tiene 24 temas de SIETE artistas —Cendryma 4, Gai Barone 4, Rockka 4, Maze 28 4— con Mango Alley nueve veces, y con el tope en 2 es imposible de armar. CORRECCION del 2026-09-22: en la primera version de esta evidencia se dijo que el DJ habia llamado 'increible' al set 43. No fue asi: hablaba del set de Maze 28 en el club La Biblioteca (Buenos Aires, 29/08/2026), que es otra cosa. El 43 sigue siendo un ejemplo valido de set suyo con el tope viejo roto, pero no es un set que el haya elogiado.",
+   "_resuelto": "2026-12-18: el CONFLICTO de cuatro valores (4 aca, 1 en select_set.py, 3 en build_set.py, 99 en set_desde_setlist.py) y un quinto escondido (2 en la llamada a select() de set_desde_setlist.py) se resolvio leyendo esta regla en los cinco lugares. Quedan copias a mano del mismo 4 en build_arbol.py y ordenar_como_150.py (TOPE_ARTISTA, MAX_POR_ARTISTA)."
   },
   "max_por_remixer_en_set": {
    "valor": 3,
@@ -220,9 +296,10 @@
    "porque": "Cuatro tracks del mismo sello ya es una compilacion, no un set."
   },
   "separacion_minima": {
-   "valor": 5,
-   "porque": "docs/REGLAS.md dice 5 tracks minimos entre dos temas del mismo productor.",
-   "CONFLICTO": "El codigo usa MIN_GAP=3 en select_set.py. La regla escrita dice 5."
+   "valor": 1,
+   "duro": true,
+   "porque": "Cuantas posiciones tiene que haber entre dos temas del mismo productor (contando remixers). En 1 pueden ir pegados: es como los pros arman los momentos de a pares, y es como el DJ pidio armar el 2026-12-13: de a dos o tres temas que van juntos, como el 150. Lo que limita la repeticion es max_por_artista_en_set, que sigue en 4. Si se sube de 1, select_set.py la aplica.",
+   "evidencia": "2026-12-18, 137 setlists de referencia sin b2b, sin contar las producciones del propio DJ del set: 91 (66.4%) repiten un productor ajeno a menos de 3 temas, lo que prohibia el MIN_GAP=3 del codigo; 61 (44.5%) lo ponen pegado. De las 636 repeticiones de un ajeno, el 52.7% esta a menos de 3 temas y el 64.9% a menos de 5, lo que prohibia el 5 escrito. Con b2b (159 sets): 64.8% y 43.4%. Lo TOCADO (71 tandas): 35 (49.3%) repiten a menos de 3 y 29 (40.8%) pegan; de sus 339 repeticiones, el 61.9% esta a menos de 3. Cuenta: names() de select_set.py sobre data/setlists, sin el propio DJ del set (ni el otro del b2b). backtest_rules.py no tiene esta pregunta: el script del dia quedo en un scratch, no en el repo. Pendiente: sumarla al backtest."
   },
   "repetidos_entre_sets_consecutivos": {
    "valor": 0,
@@ -231,11 +308,6 @@
   "detonantes_repetidos_entre_sets": {
    "valor": 0,
    "porque": "Un detonante repetido gasta la carta."
-  },
-  "separacion_minima_codigo": {
-   "valor": 3,
-   "porque": "Lo que el solver aplica HOY (MIN_GAP). Se deja explicito para no esconder el conflicto con separacion_minima=5 detras de un default. Cuando se resuelva el conflicto, este campo desaparece.",
-   "CONFLICTO": "Duplica separacion_minima con otro valor a proposito: el codigo usa 3, la regla escrita dice 5. Existe solo hasta que el analista decida cual gana."
   },
   "bonus_artista_repetido": {
    "valor": 0.0,

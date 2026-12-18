@@ -27,7 +27,8 @@ sys.path.insert(0, str(RAIZ / "src"))
 sys.path.insert(0, str(RAIZ / "scripts"))
 
 from select_set import (BAJA_CIERRE, MAX_CAM, MAX_E_STEP, MAX_RETROCESO,  # noqa: E402
-                        MIN_GAP, PENAL_MISMA_KEY_DESDE, PESO_ARCO, PESO_CAM,
+                        PENAL_MISMA_KEY_DESDE, PESO_ARCO, PESO_CAM,
+                        SEPARACION_MIN as MIN_GAP,
                         PESO_MISMA_KEY, PICO_PCT, arc_target, cam_dist,
                         camelot, names)
 

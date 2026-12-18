@@ -41,7 +41,10 @@ sys.path.insert(0, str(RAIZ / "src"))
 sys.path.insert(0, str(RAIZ / "scripts"))
 
 from plomo.matching import clave, GENERICOS  # noqa: E402
+from plomo.rules import R  # noqa: E402
 from select_set import select, camelot  # noqa: E402
+
+TOPE_ARTISTA = R.get("repeticion.max_por_artista_en_set")
 
 _P = re.compile(r"[(\[]([^)\]]*)[)\]]")
 _N = re.compile(r"[^a-z0-9]")
@@ -173,7 +176,7 @@ def main() -> None:
         # bonus alto a proposito: el solver tiene que preferir el material real
         # del DJ y recurrir a la biblioteca solo donde el puente no existe.
         best = select(cand, n, lo, hi, max_bpm_jump=2.0,
-                      prefer=ancla_ids, bonus=25.0, max_per_artist=2, beam=3000)
+                      prefer=ancla_ids, bonus=25.0, max_per_artist=TOPE_ARTISTA, beam=3000)
         if not best:
             sys.exit("sin solucion — ampliar el rango o bajar --n")
         seq = best[1]
@@ -201,7 +204,10 @@ def main() -> None:
         "_fuente": doc.get("fuente", ""),
         "duration_h": round(len(tracks) * 5.5 / 60, 1),
         "bpm_range": [int(min(bpms)), int(max(bpms))] if bpms else [0, 0],
-        "max_per_artist": 99,
+        # La copia fiel no se recorta: build_set saca lo que pase el tope, y en la secuencia real
+        # de un DJ que se toca a si mismo eso borraria lo que se estudia. El tope es su largo.
+        # La tocable la armo el solver con el tope de la regla.
+        "max_per_artist": len(tracks) if args.modo == "fiel" else TOPE_ARTISTA,
         "keep_order": True,
         "tracks": tracks,
     }

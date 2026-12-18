@@ -53,7 +53,8 @@ Regla nueva:
 
 ```
 dentro de un SET:
-  máx 4 tracks por artista        (regla; el solver usa 1 salvo que el config lo suba)
+  máx 4 tracks por artista        (repeticion.max_por_artista_en_set: el default de todo el código)
+  pueden ir pegados               (repeticion.separacion_minima = 1 desde la v1.23.0)
   máx 3 tracks por remixer/mano   ← el remixer cuenta como artista
   máx 4 tracks por sello
 
@@ -71,6 +72,27 @@ mete dos temas del mismo productor sin darse cuenta.
 set, hacían falta 31 sets para usarlos. Por eso había 78 sets. La regla no
 limitaba la pereza dentro del set: la exportaba hacia afuera.
 
+**Un solo tope, leído de la regla (2026-12-18, v1.23.0).** El tope por artista
+tenía cinco valores: 4 en la regla, 1 por defecto en `select_set.py`, 3 en
+`build_set.py`, 99 en el target de `set_desde_setlist.py` y 2 en su llamada al
+solver. Ahora todos leen `R.get("repeticion.max_por_artista_en_set")`; un config
+lo puede bajar. La única excepción es la copia **fiel** de un setlist, que lleva
+como tope su propio largo: recortarla borraría lo que se estudia.
+
+**Separación: dos del mismo productor pueden ir pegados (2026-12-18, v1.23.0).**
+La regla escrita pedía 5 temas entre dos del mismo productor y el código usaba
+3 (`MIN_GAP`). Ninguno de los dos describía a nadie: medido sobre 137 setlists
+de referencia sin b2b, sin contar las producciones del propio DJ, el **66%**
+repite un productor ajeno a menos de 3 temas y el **44,5%** lo pone pegado. Lo
+tocado (71 tandas): 49% y 41%. Es como se arman los momentos de a pares (ver
+abajo). `separacion_minima` quedó en 1 y `separacion_minima_codigo` se borró; lo
+que limita la repetición es el tope por artista.
+Armando en seco 9 sets con tope 4, el solver pegó un par del mismo productor en
+4 de los 9 (44%, como los pros) y no movió la medida contra la referencia
+(16/27 con separación 3 y con separación 1). Tres seguidos del mismo productor
+salió en 1 de 9; en los pros pasa en el 8,8% de los sets (12 de 137) y en lo
+tocado en el 25%: no hay regla para eso y por ahora no hace falta.
+
 ### Restricciones duras de tocabilidad
 
 Sin estas, el optimizador produce sets que se ven bien en la planilla y son
@@ -83,8 +105,8 @@ injugables. Están implementadas en `select_set.py` como condiciones duras:
    en **0.0** desde la v1.12.0 justamente porque forzaba a que los ocho sets de la
    noche terminaran bajando.
 3. Retroceso de energía durante la subida hasta **1.8** (decía 0.4)
-4. Key a distancia **<= 2** en Camelot, BPM **±3.0** (decía <=1 y ±2)
-5. Penalizar quedarse en la misma key más de 2 tracks seguidos
+4. BPM **±3.0** entre consecutivos (decía ±2). La key **ya no es dura**: ver abajo.
+5. Penalizar quedarse en la misma key más de 2 tracks seguidos (es un costo)
 
 > Los cinco números de esta lista estuvieron vencidos hasta el 2026-09-27, y el 2
 > decía justo lo contrario de lo que el DJ pidió. **Un número copiado a un doc se
@@ -94,6 +116,39 @@ injugables. Están implementadas en `select_set.py` como condiciones duras:
 **Prioridad cuando compiten:** el arco de energía manda. Un salto de Camelot se
 tapa con una transición larga o un corte de bajos; un bache de energía en el
 medio del set no se tapa con nada.
+
+### La rueda: un costo, no un filtro (2026-12-18, v1.23.0)
+
+`armonia.max_camelot_dist` era un filtro duro de 2 y quedó con `duro: false`.
+Medido sobre los 159 setlists de referencia, solo posiciones consecutivas y con
+la key de Rekordbox en los dos temas (n=320): los pros se quedan en la misma key
+el 32% de las veces, dan un paso el 22%, dos el 13% y **pasan de 2 el 34%**. Con
+la key de la tienda, que era la fuente externa que pedía la sospecha vieja, da
+más, no menos: 39% (n=2195). Aun descontando los pases a la tonalidad paralela
+(el error típico del analizador), 27%. Lo tocado por el DJ: 28% (n=872). El 168
+que le gusta salta más de 2 en 5 de 23 pases.
+
+Ahora cada pase paga `armonia.costo_por_distancia`, que es `-ln(p_d / p_0)`: lo
+raro que es esa distancia para los pros comparado con quedarse en la key. La
+leen `select_set.py` y `pool_paralelo.py` (que tenía dos tablas a mano que
+premiaban los saltos de 3+ para pasar al juez viejo). Los valores viven en la
+regla, no acá.
+
+**No es una cuota.** El 150 y el 159 no saltan nunca y le gustan: un set que va
+de a un paso no paga nada de más, y un config puede pedir `max_camelot` (el 159
+lo tiene en 1) y el solver lo respeta como tope. Si la regla vuelve a
+`duro: true`, `select_set.py` la aplica otra vez como filtro.
+
+Lo que hizo al aplicarla, armando en seco los mismos configs sobre el mismo pool:
+contra las ventanas reales (`medir_contra_referencia.py`, techo 80%) los 30
+momentos pasaron de 65/90 a 70/90 y los 9 sets de cumple, vecindario, housero,
+158, 159 y 153 de 18/27 a 16/27. Set por set son 17 ganancias contra 14
+pérdidas: no empeora, pero tampoco es una mejora probada. El 159 salió idéntico.
+El detalle está en el `historial` de la v1.23.0.
+
+Todavía la usan como tope de 2: `reemplazar.py`, `reordenar_set.py`,
+`reordenar_groove.py`, `sim_sonido_propio.py` y el `max_cam=2` de
+`spotify_borrador.py`. Está anotado como CONFLICTO en la regla.
 
 ### Detonantes
 

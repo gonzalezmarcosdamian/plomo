@@ -3,8 +3,9 @@
 A diferencia de reordenar (que trabaja con una seleccion ya fija), aca se ELIGE
 que tracks entran. Es la unica forma de que key y energia no se contradigan.
 
-Beam search: en cada posicion se prueba cada candidato cuyo key este a distancia
-<=1 del anterior, penalizando el desvio del arco. Se conservan los mejores K.
+Beam search: en cada posicion se prueba cada candidato que pase los topes duros
+(BPM, escalon de energia, tope por productor), cobrando el salto de rueda segun
+`armonia.costo_por_distancia` y el desvio del arco. Se conservan los mejores K.
 """
 import heapq
 import json
@@ -34,9 +35,23 @@ except Exception:                            # noqa: BLE001
 # Los numeros no viven aca: viven en rules/curaduria.json con su porque y su
 # evidencia, para que el agente analista pueda medirlos y discutirlos.
 BEAM = R.get("solver.beam")
-MIN_GAP = R.get("repeticion.separacion_minima_codigo", 3)  # separacion entre temas del mismo productor
+# Cuantas posiciones tiene que haber entre dos temas del mismo productor. En 1
+# pueden ir pegados: es como los pros arman los "momentos de a pares" (el 66% de
+# sus sets repite un productor a menos de 3 temas). Aca habia un MIN_GAP=3 que
+# contradecia a la regla escrita (5); quedo un solo numero y lo lee este archivo.
+SEPARACION_MIN = R.get("repeticion.separacion_minima")
+# El tope por productor del set cuando el config no dice otro. Era 1 por defecto,
+# con la regla en 4 desde la v1.5.0 ("un tema por artista hace mucho que
+# deprecamos", el DJ, 2026-10-19).
+MAX_POR_ARTISTA = R.get("repeticion.max_por_artista_en_set")
 MAX_E_STEP = R.get("energia.max_escalon")
+# La rueda: desde la v1.23.0 es un COSTO por distancia, no un filtro. Los pros
+# saltan mas de 2 en el 34% de sus pases. `max_camelot_dist` solo filtra si la
+# regla vuelve a ser dura o si un set lo pide con `max_camelot` (el 159, que va
+# de a un paso porque asi lo quiere el DJ); si no, marca los saltos en show().
 MAX_CAM = R.get("armonia.max_camelot_dist")
+CAM_DURO = R.es_dura("armonia.max_camelot_dist")
+COSTO_CAM = {int(k): float(v) for k, v in R.get("armonia.costo_por_distancia").items()}
 MAX_RETROCESO = R.get("energia.max_retroceso_en_subida")
 PICO_PCT = R.get("energia.pico_en_pct")
 CAIDA_PCT = R.get("energia.caida_post_pico_pct")
@@ -59,6 +74,8 @@ TOL_ARCO_FRAC = R.get("energia.tolerancia_arco_frac", 0.0)
 # salto de BPM) dejaron el rango clavado en 2.0 contra 2.9 de los DJ reales.
 SPAN_OBJETIVO = R.get("energia.span_objetivo", 0.0)
 PESO_SPAN = R.get("energia.span_peso", 0.0)
+# El solver ya no cobra d * PESO_CAM sino COSTO_CAM[d]. Queda exportado porque
+# reordenar_set.py lo usa como select_set.PESO_CAM.
 PESO_CAM = R.get("armonia.peso_salto_camelot")
 PENAL_MISMA_KEY_DESDE = R.get("armonia.penal_misma_key_desde")
 PESO_MISMA_KEY = R.get("armonia.penal_misma_key_desde_peso", 1.2)
@@ -286,6 +303,64 @@ def camelot(key):
 cam_dist = _cam_dist_canonico
 
 
+def costo_cam(d: int) -> float:
+    """Lo que cuesta un pase a distancia `d` de la rueda (armonia.costo_por_distancia).
+
+    Sale de cuantas veces dan ese pase los pros con key de Rekordbox: -ln(p_d/p_0).
+    Una distancia fuera de la tabla (99 = key ilegible) paga lo mismo que la peor.
+    """
+    return COSTO_CAM.get(d, max(COSTO_CAM.values()))
+
+
+# Margen de la poda: el costo final se suma en otro orden que la cota, y el
+# redondeo no puede hacer que se descarte un tema que el monticulo aceptaba.
+MARGEN_PODA = 1e-9
+
+
+def _cotas(pool, prefer, anclas, bonus, mezcla, peso_mezcla,
+           color_peso, housero_peso, empuje_peso, pesos_no_negativos) -> list[float]:
+    """Lo minimo que cada tema del pool puede sumarle al costo de una rama, sin
+    contar lo que depende de la rama (el pase de rueda, la cuota de modo, el premio
+    de recorrido), que select() suma por rama.
+
+    Sirve para descartar temprano: si la rama + esta cota ya pierde contra el peor
+    del monticulo lleno, el tema iba a perder igual en el chequeo del monticulo,
+    despues de calcular todo. Prefer, ancla, color, progresivo y ajeno entran
+    exactos; la cuota de genero y el bonus de artista repetido, por su peor caso.
+    Si algun peso que la cuenta supone >= 0 es negativo, no hay cota: -inf.
+    """
+    if any(p < 0 for p in pesos_no_negativos):
+        return [float("-inf")] * len(pool)
+    piso = min(0.0, min(COSTO_CAM.values()))      # el empalme de salida, si hay
+    if BONUS_ARTISTA:
+        piso -= max(0.0, BONUS_ARTISTA)
+    out = []
+    for t in pool:
+        c = piso
+        if color_peso:
+            c -= _COLOR.get(t["id"], 0.5) * color_peso
+        if housero_peso:
+            c -= _HOUSERO.get(t["id"], 0.0) * housero_peso
+        if empuje_peso:
+            c -= _EMPUJE.get(t["id"], 0.0) * empuje_peso
+        if PESO_PROG and t["_prog"]:
+            c -= PESO_PROG
+        if PESO_AJENO and t["_ajeno"]:
+            c += PESO_AJENO
+        if t["id"] in prefer:
+            c -= bonus
+        if t["id"] in anclas:
+            c -= BONUS_ANCLA
+        if mezcla:
+            objetivo = mezcla.get((t.get("genre") or "").strip())
+            if objetivo is not None:
+                c += min(-objetivo * peso_mezcla, (1 - objetivo) * peso_mezcla)
+            else:
+                c += peso_mezcla * FRAC_FUERA_MEZCLA
+        out.append(c)
+    return out
+
+
 def _primera(nodo):
     """Energia del primer tema de la rama. Sube por los padres hasta la raiz."""
     prev, padre = nodo[1], nodo[2]
@@ -339,7 +414,7 @@ def _minus(s: str) -> str:
 
 
 def select(pool, n, e_lo, e_hi, max_bpm_jump=None, prefer=(), bonus=6.0,
-           max_per_artist=1, beam=BEAM, mezcla=None, peso_mezcla=PESO_MEZCLA,
+           max_per_artist=MAX_POR_ARTISTA, beam=BEAM, mezcla=None, peso_mezcla=PESO_MEZCLA,
            objetivo_seg=None, arco=None, anclas=(), inicio_fijo=(),
            anclas_en=None, entrada=None, salida=None, bpm_arco=None,
            cierre_fijo=(), bpm_arco_peso=PESO_BPM_ARCO,
@@ -458,12 +533,12 @@ def select(pool, n, e_lo, e_hi, max_bpm_jump=None, prefer=(), bonus=6.0,
     # silencioso de la misma familia que peso_mezcla.
     if max_bpm_jump is None:
         max_bpm_jump = R.get("bpm.max_salto", 2.0)
-    # La distancia maxima en la rueda es global, pero REORDENAR un set cerrado
-    # es otro problema: hay que usar los 18 temas que ya estan, y si un solo par
-    # no cierra a distancia 2 no hay solucion posible. Poder aflojarla por set
-    # deja pedir "ordena esto lo mejor que puedas" sin cambiar la regla para
-    # todos los demas.
-    tope_cam = MAX_CAM if max_cam is None else max_cam
+    # La rueda no tiene tope desde la v1.23.0: cada distancia paga lo que dice
+    # armonia.costo_por_distancia. Un set puede PEDIR un tope con `max_cam` (el
+    # 159 va de a un paso porque asi le gusta al DJ, el 143 lo afloja a 4 para
+    # reordenar un set cerrado), y si la regla vuelve a ser dura, rige la regla.
+    # None = sin tope.
+    tope_cam = max_cam if max_cam is not None else (MAX_CAM if CAM_DURO else None)
     # Lo mismo que el tope de rueda, por el mismo motivo: reordenar un set
     # cerrado es un problema distinto de armarlo. Con los 18 temas del 143 no
     # existe ningun orden que respete un retroceso de 1.8 mientras sube, asi que
@@ -490,17 +565,51 @@ def select(pool, n, e_lo, e_hi, max_bpm_jump=None, prefer=(), bonus=6.0,
             t["_ajeno"] = (not (_art & _MUNDO_ART)
                            and _minus(t.get("label") or "") not in _MUNDO_SELLO)
 
-    # -- indice por vecindario de Camelot --------------------------------------
+    # -- tablas de rueda por key ---------------------------------------------------
+    # plomo.camelot.distance parsea los dos strings en cada llamada, y adentro del
+    # loop eran ~11 millones de llamadas por set: el 28% del tiempo, medido el
+    # 2026-12-18 con la rueda ya sin tope. Las keys de un pool son a lo sumo 24.
+    _keys = {t["key"] for t in pool} | {x["key"] for x in (entrada, salida) if x}
+    if key_hogar:
+        _keys.add(key_hogar)
+    dist_k = {a: {b: cam_dist(a, b) for b in _keys} for a in _keys}
+    costo_k = {a: {b: costo_cam(d) for b, d in fila.items()} for a, fila in dist_k.items()}
+    paso_k = {a: {b: _paso_firmado(camelot(a), camelot(b)) for b in _keys} for a in _keys}
+    lb = _cotas(pool, prefer, anclas, bonus, mezcla, peso_mezcla,
+                color_peso, housero_peso, empuje_peso,
+                pesos_no_negativos=(PESO_ARCO, PESO_MISMA_KEY, PESO_ENERGIA_QUIETA,
+                                    peso_racha, PENAL_RACHA_BAJANDO, peso_quieto, peso_mono,
+                                    PESO_GROOVE, peso_hogar if key_hogar else 0.0,
+                                    bpm_arco_peso if bpm_arco else 0.0))
+    key_de = [t["key"] for t in pool]
+    mayor_de = [t["key"].endswith("B") for t in pool]
+    fila_entrada = costo_k[entrada["key"]] if entrada else {k: 0.0 for k in _keys}
+
+    # -- candidatos por tema anterior -------------------------------------------
     # El loop probaba los ~1300 tracks del pool en cada posicion de cada rama y
-    # descartaba adentro los que no eran vecinos. Precalcular que indices estan a
-    # distancia <=MAX_CAM de cada key deja ~1/6. Se guardan los INDICES en orden
-    # ascendente para que el orden de evaluacion sea identico al de recorrer el
-    # pool entero: el desempate del beam depende del orden de insercion, asi que
-    # alterarlo cambiaria los sets sin cambiar una sola regla.
-    vecinos: dict[str, list[int]] = {}
-    for k in {t["key"] for t in pool}:
-        vecinos[k] = [j for j, u in enumerate(pool) if cam_dist(k, u["key"]) <= tope_cam]
+    # descartaba adentro los que no pasaban. Para cada tema que queda de
+    # anterior se precalculan los indices que pasan los topes que no dependen de
+    # la rama: la rueda (si hay tope), el BPM y el escalon de energia. En las
+    # posiciones libres esos tres se chequean igual adentro del loop, asi que
+    # sacarlos antes no cambia ningun set. Hasta la v1.22.0 el indice era solo
+    # por key y dejaba ~1/3 del pool; con la rueda sin tope dejaba el pool
+    # entero. Se guardan los INDICES en orden ascendente para que el orden de
+    # evaluacion sea identico al de recorrer el pool entero: el desempate del
+    # beam depende del orden de insercion, asi que alterarlo cambiaria los sets
+    # sin cambiar una sola regla.
     todos = list(range(len(pool)))
+    indice_de = {id(t): j for j, t in enumerate(pool)}
+    _vecinos: dict[int, list[int]] = {}
+
+    def vecinos_de(prev_t) -> list[int]:
+        jp = indice_de[id(prev_t)]
+        if jp not in _vecinos:
+            _vecinos[jp] = [
+                j for j, u in enumerate(pool)
+                if (tope_cam is None or cam_dist(prev_t["key"], u["key"]) <= tope_cam)
+                and abs(u["bpm"] - prev_t["bpm"]) <= max_bpm_jump + EPS
+                and abs(u["energy"] - prev_t["energy"]) <= MAX_E_STEP + EPS]
+        return _vecinos[jp]
 
     # (costo, track, padre, ids_mask, arts, run_num, ultimo_paso, mono_run,
     #  generos, max_e)
@@ -554,11 +663,36 @@ def select(pool, n, e_lo, e_hi, max_bpm_jump=None, prefer=(), bonus=6.0,
                 candidatos = [fijo_idx[i]]
             elif prev is None and entrada:
                 candidatos = [j for j in todos
-                              if cam_dist(entrada["key"], pool[j]["key"]) <= MAX_CAM
+                              if (tope_cam is None
+                                  or cam_dist(entrada["key"], pool[j]["key"]) <= tope_cam)
                               and abs(pool[j]["bpm"] - entrada["bpm"]) <= max_bpm_jump + EPS]
             else:
-                candidatos = vecinos[prev["key"]] if prev is not None else todos
+                candidatos = vecinos_de(prev) if prev is not None else todos
+            if prev is not None:
+                fila_d, fila_c, fila_p = dist_k[prev["key"]], costo_k[prev["key"]], paso_k[prev["key"]]
+            else:
+                fila_c = fila_entrada
+            # Lo que la rama le suma a cualquier tema, para la poda: la cuota de
+            # modo es exacta; el premio de recorrido, a lo sumo lo que falta cubrir.
+            if p_modo and modo_obj:
+                m_may = ((may_cnt + 1) / (i + 1) - modo_obj) * p_modo
+                m_men = ((i - may_cnt + 1) / (i + 1) - (1 - modo_obj)) * p_modo
+            else:
+                m_may = m_men = 0.0
+            piso_rama = cost
+            if PESO_SPAN and max_e > float("-inf"):
+                piso_rama -= max(0.0, PESO_SPAN) * max(
+                    0.0, SPAN_OBJETIVO - min(max_e - min_e, SPAN_OBJETIVO))
+            if bpm_span_peso and bpm_span and bpm_hi > float("-inf"):
+                piso_rama -= max(0.0, bpm_span_peso) * max(
+                    0.0, bpm_span - min(bpm_hi - bpm_lo, bpm_span))
             for j in candidatos:
+                # poda exacta: ni con lo minimo que puede sumar este tema la rama
+                # le gana al peor del monticulo lleno (ver _cotas)
+                if len(nxt) >= beam and (
+                        piso_rama + lb[j] + fila_c[key_de[j]] + (m_may if mayor_de[j] else m_men)
+                        > -nxt[0][0] + MARGEN_PODA):
+                    continue
                 t = pool[j]
                 if ids >> j & 1:
                     continue
@@ -566,27 +700,38 @@ def select(pool, n, e_lo, e_hi, max_bpm_jump=None, prefer=(), bonus=6.0,
                 if j in cierre_set and k_cierre < 0:
                     continue
                 # el tema anterior al cierre fijo tiene que empalmar con el: sin
-                # esto el 141 llegaba a Haunted con un salto de 5 en la rueda
+                # esto el 141 llegaba a Haunted con un salto de 5 en la rueda.
+                # Desde la v1.23.0 la rueda solo corta aca si hay tope; si no, el
+                # salto al cierre lo cobra costo_cam cuando entra el tema del cierre.
                 if (k_cierre == -1 and cierre_idx and (
-                        cam_dist(t["key"], pool[cierre_idx[0]]["key"]) > MAX_CAM
+                        (tope_cam is not None
+                         and cam_dist(t["key"], pool[cierre_idx[0]]["key"]) > tope_cam)
                         or abs(t["bpm"] - pool[cierre_idx[0]]["bpm"]) > max_bpm_jump + EPS)):
                     continue
                 if ultima and salida and (
-                        cam_dist(t["key"], salida["key"]) > MAX_CAM
+                        (tope_cam is not None and cam_dist(t["key"], salida["key"]) > tope_cam)
                         or abs(t["bpm"] - salida["bpm"]) > max_bpm_jump + EPS):
                     continue
                 ven = anclas_en.get(t["id"])
                 if ven and not (ven[0] <= frac <= ven[1]):
                     continue
                 na = t["_names"]
-                # tope por productor + separacion minima: un showcase se banca
-                # repetir artista, pero no dos seguidos ni tres en cinco tracks
-                if any(len(arts.get(a, ())) >= max_per_artist for a in na):
+                # tope por productor: es lo que manda. La separacion minima esta
+                # en 1 desde la v1.23.0 (dos del mismo productor pueden ir
+                # pegados, como los "momentos de a pares" de los pros), y con 1
+                # no descarta nada, asi que ni se recorre.
+                lleno = False
+                for a in na:
+                    if len(arts.get(a, ())) >= max_per_artist:
+                        lleno = True
+                        break
+                if lleno:
                     continue
-                if any(i - p < MIN_GAP for a in na for p in arts.get(a, ())):
+                if SEPARACION_MIN > 1 and any(
+                        i - p < SEPARACION_MIN for a in na for p in arts.get(a, ())):
                     continue
                 if prev is not None:
-                    d = cam_dist(prev["key"], t["key"])
+                    d = fila_d[t["key"]]
                     if not fijo and abs(t["bpm"] - prev["bpm"]) > max_bpm_jump + EPS:
                         continue
                     # no retroceder energia durante la subida
@@ -614,7 +759,10 @@ def select(pool, n, e_lo, e_hi, max_bpm_jump=None, prefer=(), bonus=6.0,
                     # en `prev`. Antes esto se recalculaba recorriendo el set
                     # entero en cada candidato.
                     same = run_num if prev["_cam"][0] == t["_cam"][0] else 0
-                    step = d * PESO_CAM + max(0, same - PENAL_MISMA_KEY_DESDE + 1) * PESO_MISMA_KEY
+                    # El salto de rueda paga lo que dice la tabla de los pros, no
+                    # d * peso_salto_camelot: para ellos dos pasos es casi tan
+                    # raro como tres, cuatro o cinco, y seis el doble de raro.
+                    step = fila_c[t["key"]] + max(0, same - PENAL_MISMA_KEY_DESDE + 1) * PESO_MISMA_KEY
                     # [2026-09-21: el 14% de referencia citado abajo era de una medicion vieja;
                     # medido contra 11 DJs es 29%. Ver armonia.penal_quedarse_en_la_rueda.]
                     # Quedarse en la misma rueda costaba CERO, y por eso pasaba
@@ -656,7 +804,7 @@ def select(pool, n, e_lo, e_hi, max_bpm_jump=None, prefer=(), bonus=6.0,
                         # que a estos sets les faltaba.
                         if PENAL_RACHA_BAJANDO and n_signo < 0 and n_racha >= 3:
                             step += (n_racha - 2) * PENAL_RACHA_BAJANDO
-                    paso = _paso_firmado(prev["_cam"], t["_cam"])
+                    paso = fila_p[t["key"]]
                     if paso == 0:
                         step += peso_quieto
                     else:
@@ -670,9 +818,13 @@ def select(pool, n, e_lo, e_hi, max_bpm_jump=None, prefer=(), bonus=6.0,
                             step += (corrida - MONOTONIA_DESDE + 1) * peso_mono
                 else:
                     paso = None
-                    step = 0.0
+                    # el primero empalma con lo que viene sonando del set anterior:
+                    # antes era un filtro a distancia 2, ahora paga como cualquier pase
+                    step = costo_k[entrada["key"]][t["key"]] if entrada else 0.0
+                if ultima and salida:
+                    step += costo_k[t["key"]][salida["key"]]
                 if key_hogar and peso_hogar:
-                    step += cam_dist(key_hogar, t["key"]) * peso_hogar
+                    step += dist_k[key_hogar][t["key"]] * peso_hogar
                 # GROOVE CONSTANTE. No es que los pasos de energia sean chicos
                 # --en los setlists reales la mediana del paso es 0.90 y el p90
                 # es 2.50, o sea que un pro se mueve--: es que el groove no se
@@ -817,12 +969,15 @@ def select(pool, n, e_lo, e_hi, max_bpm_jump=None, prefer=(), bonus=6.0,
                              n_may,
                              (ventana + (t["energy"],))[-(VENTANA_ARCO - 1):]
                              if VENTANA_ARCO > 1 else ())
-                entrada = (-c, -orden, nodo_hijo)
+                # `item` y no `entrada`: con ese nombre pisaba el parametro `entrada`
+                # (el tema que viene sonando del set anterior) despues del primer
+                # candidato.
+                item = (-c, -orden, nodo_hijo)
                 orden += 1
                 if len(nxt) < beam:
-                    heapq.heappush(nxt, entrada)
+                    heapq.heappush(nxt, item)
                 else:
-                    heapq.heappushpop(nxt, entrada)
+                    heapq.heappushpop(nxt, item)
         if not nxt:
             return None
         # ascendente por costo y, en empate, por orden de insercion: es lo mismo
@@ -846,7 +1001,7 @@ def show(seq, prefer=()):
         flag = "  [NUEVO]" if t["id"] in set(prefer) else ""
         if prev:
             d = cam_dist(prev["key"], t["key"])
-            if d >= 2:
+            if d > MAX_CAM:  # lo que hasta la v1.22.0 estaba prohibido
                 flag += f"  <-- CAMELOT {d}"
             if abs(t["bpm"] - prev["bpm"]) > 2:
                 flag += f"  <-- BPM +{abs(t['bpm']-prev['bpm']):.0f}"
@@ -977,7 +1132,7 @@ def correr(cfg_ruta, escribir: bool = True, callado: bool = False) -> list:
             max_bpm_jump=spec.get("max_bpm_jump"),
             prefer=set(spec.get("prefer_ids", [])),
             bonus=spec.get("prefer_bonus", 6.0),
-            max_per_artist=spec.get("max_per_artist", 1),
+            max_per_artist=spec.get("max_per_artist", MAX_POR_ARTISTA),
             beam=spec.get("beam", BEAM),
             mezcla=spec.get("mezcla_objetivo"),
             peso_mezcla=spec.get("peso_mezcla", PESO_MEZCLA),
@@ -1014,7 +1169,7 @@ def correr(cfg_ruta, escribir: bool = True, callado: bool = False) -> list:
             **({"carpeta": spec["carpeta"]} if spec.get("carpeta") else {}),
             "duration_h": spec["duration_h"],
             "bpm_range": spec["bpm"],
-            "max_per_artist": spec.get("max_per_artist", 1),
+            "max_per_artist": spec.get("max_per_artist", MAX_POR_ARTISTA),
             "keep_order": True,
             "tracks": [
                 {"artist": t["artist"], "title": t["title"], "content_id": t["id"]}

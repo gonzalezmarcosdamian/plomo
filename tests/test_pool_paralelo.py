@@ -6,27 +6,69 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
 import pool_paralelo as PP  # noqa: E402
+import select_set as S  # noqa: E402
+from plomo.rules import R  # noqa: E402
 
 
-def test_la_rueda_castiga_dos_pasos_mas_que_tres():
-    # los pros se quedan o saltan lejos, casi nunca 2
-    assert PP.costo_rueda(0) < PP.costo_rueda(1) < PP.costo_rueda(2)
-    assert PP.costo_rueda(3) < PP.costo_rueda(2)
-    assert PP.costo_rueda(5) == PP.costo_rueda(3)
+def test_la_rueda_cobra_la_tabla_de_las_reglas_sin_premiar_ningun_salto():
+    # Habia dos tablas a mano que PREMIABAN los saltos de 3+ (-0.3 y -1.3) para pasar al juez viejo.
+    # Ahora es armonia.costo_por_distancia: quedarse no cuesta, nada descuenta.
+    tabla = {int(k): float(v) for k, v in R.get("armonia.costo_por_distancia").items()}
+    for kd, costo in tabla.items():
+        assert PP.costo_rueda(kd) == costo
+    assert PP.costo_rueda(0) == 0.0
+    assert all(PP.costo_rueda(kd) >= 0 for kd in range(8))
+    assert PP.costo_rueda(99) == max(tabla.values())   # key ilegible: lo peor, no gratis
+
+
+def test_el_camino_paralelo_y_el_solver_miden_la_rueda_con_la_misma_vara():
+    for kd in list(range(8)) + [99]:
+        assert PP.costo_rueda(kd) == S.costo_cam(kd)
 
 
 def test_tope_por_artista_cuenta_lo_que_ya_tiene_el_set():
-    assert PP.tope_artista(0) == 2
-    assert PP.tope_artista(3) == 1      # Kamilo x3 en el 168: entra uno solo
-    assert PP.tope_artista(4) == 0
-    assert PP.tope_artista(6) == 0
+    tope = PP.TOPE_ARTISTA_SET
+    assert tope == R.get("repeticion.max_por_artista_en_set")
+    assert PP.tope_artista(0) == min(PP.TOPE_ARTISTA_POOL, tope)
+    assert PP.tope_artista(tope - 1) == 1      # Kamilo x3 en el 168 con tope 4: entra uno solo
+    assert PP.tope_artista(tope) == 0
+    assert PP.tope_artista(tope + 2) == 0
 
 
-def test_la_vara_es_la_del_par_original_si_el_set_ya_la_rompe():
-    assert PP.vara(1, 0.5) == (2, 1.25)
-    # Pulente 4A -> Metro 12A: 4 pasos; la alternativa no puede pedirse mas dura que eso
-    assert PP.vara(4, 0.8) == (4, 1.25)
-    assert PP.vara(0, 1.9) == (2, 1.9)
+def test_la_vara_de_groove_es_la_del_par_original_si_el_set_ya_la_rompe():
+    assert PP.vara(0.5) == PP.MAX_GROOVE
+    assert PP.vara(1.9) == 1.9
+
+
+class _Datos:
+    """Lo minimo que lee par(): P con key y BPM, y el groove de cada par."""
+
+    def __init__(self, P, groove=None):
+        self.P, self._g = P, groove or {}
+
+    def groove(self, a, b):
+        return self._g.get((a, b), 0.5)
+
+
+def test_un_salto_lejos_mezcla_si_el_bpm_y_el_groove_dan():
+    # Pulente 4A -> Metro 12A son 4 pasos. Antes la vara de key rechazaba la alternativa;
+    # ahora mezcla y paga costo_rueda(4).
+    d = _Datos({"a": {"key": "4A", "bpm": 122}, "b": {"key": "12A", "bpm": 123},
+                "x": {"key": "4A", "bpm": 122}, "y": {"key": "5A", "bpm": 122}})
+    ok, kd, _ = PP.par(d, "a", "b", ("x", "y"))
+    assert ok and kd == 4
+
+
+def test_el_bpm_y_el_groove_siguen_cortando():
+    P = {"a": {"key": "4A", "bpm": 122}, "b": {"key": "4A", "bpm": 126}}
+    assert PP.par(_Datos(P), "a", "b", ("a", "a"))[0] is False          # 4 BPM
+    P["b"]["bpm"] = 122
+    assert PP.par(_Datos(P, {("a", "b"): 3.0}), "a", "b", ("a", "a"))[0] is False   # groove fuera de vara
+
+
+def test_un_tema_del_pool_viejo_que_ya_no_esta_se_ignora():
+    dentro, fuera = PP.en_biblioteca(["1", "138450965", "2"], {"1": {}, "2": {}})
+    assert dentro == ["1", "2"] and fuera == ["138450965"]
 
 
 def _paso_si(pares_ok, extra=0.0):
@@ -99,9 +141,3 @@ def test_en_peak_bajar_la_energia_cuesta_mas_que_subirla():
 def test_peak_suma_melodic_house_al_progressive():
     assert set(PP.GENEROS["progressive"]) < set(PP.GENEROS["peak"])
     assert "Melodic House & Techno" in PP.GENEROS["peak"]
-
-
-def test_en_peak_la_rueda_premia_mas_el_salto_lejos_y_castiga_mas_el_paso_de_a_uno():
-    assert PP.costo_rueda(3, "peak") < PP.costo_rueda(3)
-    assert PP.costo_rueda(1, "peak") > PP.costo_rueda(1)
-    assert PP.costo_rueda(0, "peak") < PP.costo_rueda(1, "peak") < PP.costo_rueda(2, "peak")
