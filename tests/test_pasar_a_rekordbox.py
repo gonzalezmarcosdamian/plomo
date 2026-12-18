@@ -20,9 +20,14 @@ def test_escribe_con_backup_primero_y_cues_al_final():
         "build_set.py 168 --renombrar --sin-backup",
         "build_set.py 169 --renombrar --sin-backup",
         "build_arbol.py navidad --escribir --sin-backup",
-        "recuear.py 168 --receta --con-pool --sin-backup",
-        "recuear.py 169 --receta --sin-backup",
+        "recuear.py 168 169 --receta --pool 168 --sin-backup",
     ]
+
+
+def test_un_solo_recueo_con_todos_los_sets():
+    # un recueo por set media dos veces los temas compartidos: 11 de los 19 del 169 (2026-12-18)
+    n = _nombres(pasos(["168", "169"], None, set(), dry=True))
+    assert [x for x in n if x.startswith("recuear.py")] == ["recuear.py 168 169 --receta --dry"]
 
 
 def test_un_solo_backup_por_corrida():
@@ -133,3 +138,43 @@ def test_si_el_paso_falla_se_ve_el_final_de_stderr():
 
 def test_un_error_en_stderr_se_ve_aunque_no_falle():
     assert resumen("ok", "ERROR: algo") == ["ok", "ERROR: algo"]
+
+
+# --- verificar: el nombre exacto, o la misma lista con el nombre viejo ----------------------------
+
+def _con_listas(listas: dict[str, tuple[str, list[str]]]):
+    import sqlite3
+    con = sqlite3.connect(":memory:")
+    con.execute("CREATE TABLE djmdPlaylist (ID TEXT, Name TEXT, Attribute INTEGER, rb_local_deleted INTEGER)")
+    con.execute("CREATE TABLE djmdSongPlaylist (PlaylistID TEXT, ContentID TEXT, TrackNo INTEGER, rb_local_deleted INTEGER)")
+    for pl, (nombre, ids) in listas.items():
+        con.execute("INSERT INTO djmdPlaylist VALUES (?, ?, 0, 0)", (pl, nombre))
+        con.executemany("INSERT INTO djmdSongPlaylist VALUES (?, ?, ?, 0)", [(pl, i, k) for k, i in enumerate(ids, 1)])
+    return con
+
+
+def test_la_lista_con_su_nombre_y_sus_temas_esta_bien():
+    from pasar_a_rekordbox import lista_en_rekordbox
+    x = lista_en_rekordbox(_con_listas({"1": ("2B · 168 · Fogbows", ["5", "6"])}), "2B · 168 · Fogbows", ["5", "6"])
+    assert x.ok and x.otro_nombre is None
+
+
+def test_una_rama_con_los_minutos_viejos_tiene_los_temas_pero_no_el_nombre():
+    # hasta el 2026-12-18 las ramas llevaban " · 31'": antes se daban por buenas, ahora se renombran
+    from pasar_a_rekordbox import lista_en_rekordbox
+    x = lista_en_rekordbox(_con_listas({"1": ("2B · 168 · Fogbows · 31'", ["5", "6"])}), "2B · 168 · Fogbows", ["5", "6"])
+    assert not x.ok and x.hay == ["5", "6"] and x.otro_nombre == "2B · 168 · Fogbows · 31'"
+    assert "se renombra en la proxima pasada" in x.linea()
+
+
+def test_un_set_con_la_duracion_vieja_se_encuentra_por_su_numero():
+    from pasar_a_rekordbox import lista_en_rekordbox
+    con = _con_listas({"1": ("168. NAVIDAD 2026 — 2h11", ["5"]), "2": ("1680. Otro", ["9"])})
+    x = lista_en_rekordbox(con, "168. NAVIDAD 2026 — 2h15", ["5"])
+    assert x.otro_nombre == "168. NAVIDAD 2026 — 2h11" and x.hay == ["5"] and not x.ok
+
+
+def test_una_lista_que_no_esta():
+    from pasar_a_rekordbox import lista_en_rekordbox
+    x = lista_en_rekordbox(_con_listas({}), "170. Nuevo", ["5"])
+    assert not x.ok and x.candidatas == 0 and x.hay is None

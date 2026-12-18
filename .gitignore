@@ -201,3 +201,5 @@ data/set_borradores/*_pool_*.json
 # Cache de la estructura por compas de cada tema para los renders (2026-12-17): su huella usa
 # la fecha de los archivos de esta PC, en otra no sirve. Se rehace sola.
 data/medidas/estructura_mezcla.json
+# Lo mismo para los medios por compas de los cues (plomo.cues_mezcla, 2026-12-18)
+data/medidas/medios_cues.json

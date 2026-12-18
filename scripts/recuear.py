@@ -9,6 +9,11 @@ Uso:
     python scripts/recuear.py 159 --dry     # compara, en compases, los cues de hoy con los nuevos
     python scripts/recuear.py 159           # backup y escribe (Rekordbox cerrado)
     python scripts/recuear.py 168 --receta --con-pool --dry   # los temas de la receta y de su pool
+    python scripts/recuear.py 168 169 --receta --pool 168 --dry   # varios sets, cada tema una vez
+
+Con varios sets cada tema se mide y se escribe una sola vez: 11 de los 19 del 169 estan en el 168 y
+su pool, y pasar_a_rekordbox corria un recueo por set (2026-12-18). Lo medido queda en cache
+(plomo.cues_mezcla): la segunda corrida no vuelve a decodificar ningun tema que no cambio.
 
 `--receta` lee los temas de data/set_targets/set_NNN.json y no de la playlist de Rekordbox: sirve
 cuando el set cambio en Spotify y Rekordbox todavia no (el 168 v14 el 2026-12-15).
@@ -47,6 +52,13 @@ def ids_de_receta(num: str, con_pool: bool = False, carpeta: Path = RAIZ / "data
     return [i for i in ids if i.isdigit() != sin_importar]
 
 
+def ids_de_sets(sets: list[str], con_pool: set[str] = frozenset(), carpeta: Path = RAIZ / "data" / "set_targets",
+                sin_importar: bool = False) -> list[str]:
+    """Los de `ids_de_receta` de varios sets juntos, cada tema una vez, en el orden en que aparecen."""
+    ids = (cid for n in sets for cid in ids_de_receta(n, n in con_pool, carpeta, sin_importar))
+    return list(dict.fromkeys(ids))
+
+
 def cues_iguales(con, content_id: str, analisis) -> bool:
     """Si el tema ya tiene exactamente los cues que escribiria apply_cues_v8_direct.
 
@@ -78,10 +90,12 @@ def cues_iguales(con, content_id: str, analisis) -> bool:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("set", help="el numero de la playlist, ej. 159")
+    ap.add_argument("sets", nargs="+", help="los numeros de las playlists, ej. 159, o 168 169")
     ap.add_argument("--dry", action="store_true")
     ap.add_argument("--receta", action="store_true", help="los temas de data/set_targets, no de Rekordbox")
-    ap.add_argument("--con-pool", action="store_true", help="con --receta: suma los temas de su _pool")
+    ap.add_argument("--con-pool", action="store_true", help="con --receta: suma el _pool de todos los sets")
+    ap.add_argument("--pool", nargs="+", default=[], metavar="SET",
+                    help="con --receta: suma el _pool solo de esos sets, ej. --pool 168")
     ap.add_argument("--sin-backup", action="store_true",
                     help="no hace backup propio: lo hizo quien llama (pasar_a_rekordbox)")
     a = ap.parse_args()
@@ -93,15 +107,20 @@ def main() -> None:
 
     if not a.dry and esta_abierto():
         raise SystemExit("Rekordbox esta abierto: cerralo y volve a correr.")
+    if (a.con_pool or a.pool) and not a.receta:
+        raise SystemExit("--con-pool y --pool van con --receta")
+    if set(a.pool) - set(a.sets):
+        raise SystemExit(f"--pool {' '.join(a.pool)}: tiene que ser alguno de los sets ({' '.join(a.sets)})")
     if a.receta:
         from plomo.mezcla import _tema
         ro = _abrir_db()
-        temas = [_tema(ro, cid) for cid in ids_de_receta(a.set, a.con_pool)]
-        faltan = ids_de_receta(a.set, a.con_pool, sin_importar=True)
+        con_pool = {n for n in a.sets if a.con_pool or n in a.pool}
+        temas = [_tema(ro, cid) for cid in ids_de_sets(a.sets, con_pool)]
+        faltan = ids_de_sets(a.sets, con_pool, sin_importar=True)
         if faltan:
             print(f"{len(faltan)} temas de la receta no estan en Rekordbox y quedan sin cues: {', '.join(faltan)}")
     else:
-        temas = leer_set(a.set)
+        temas = list({t.content_id: t for n in a.sets for t in leer_set(n)}.values())
         ro = _abrir_db()
     nuevos, saltear, iguales = {}, {}, set()
     print(f"{'tema':38s} " + " ".join(f"{c:>13s}" for c, _ in CAMPOS) + "   (compases: hoy -> nuevo)")
@@ -144,7 +163,7 @@ def main() -> None:
     if a.sin_backup:
         print("  [sin backup propio: lo hizo quien llama]")
     else:
-        respaldar(f"antes_recuear_{a.set}{'_receta' if a.receta else ''}")
+        respaldar(f"antes_recuear_{'_'.join(a.sets)}{'_receta' if a.receta else ''}")
     con = db_connect()
     escritos = 0
     try:

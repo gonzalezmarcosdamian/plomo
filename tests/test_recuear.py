@@ -101,3 +101,23 @@ def test_content_cue_distinto_se_reescribe():
 def test_un_color_nulo_no_rompe_la_comparacion():
     raro = ("7", "Mix-IN First Beat", 207, -1, 1, None, 0)
     assert cues_iguales(_con_cues(layout_v9(ANALISIS), extra=[raro]), "7", ANALISIS) is False
+
+
+# --- varios sets en un recueo: cada tema una vez (2026-12-18) -------------------------------------
+
+from recuear import ids_de_sets  # noqa: E402
+
+
+@pytest.mark.unit
+def test_varios_sets_cada_tema_una_vez_y_el_pool_solo_del_que_lo_pide(tmp_path):
+    # 11 de los 19 del 169 estan en el 168 y su pool: pasar_a_rekordbox los media dos veces
+    (tmp_path / "set_168.json").write_text(json.dumps({
+        "tracks": [{"content_id": "1"}, {"content_id": "2"}],
+        "_pool": {"tracks": [{"content_id": "3"}]}}), encoding="utf-8")
+    (tmp_path / "set_169.json").write_text(json.dumps({
+        "tracks": [{"content_id": "2"}, {"content_id": "muzpa:9"}, {"content_id": "4"}],
+        "_pool": {"tracks": [{"content_id": "5"}]}}), encoding="utf-8")
+    assert ids_de_sets(["168", "169"], {"168"}, carpeta=tmp_path) == ["1", "2", "3", "4"]
+    assert ids_de_sets(["168", "169"], carpeta=tmp_path) == ["1", "2", "4"]
+    assert ids_de_sets(["168", "169"], {"168", "169"}, carpeta=tmp_path) == ["1", "2", "3", "4", "5"]
+    assert ids_de_sets(["168", "169"], carpeta=tmp_path, sin_importar=True) == ["muzpa:9"]

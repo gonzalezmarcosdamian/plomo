@@ -28,6 +28,7 @@ import json
 import re
 import subprocess
 import sys
+from dataclasses import dataclass
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -55,15 +56,17 @@ def pasos(sets: list[str], arbol: str | None, pools: set[str], dry: bool) -> lis
         out.append(py + [f"{s}/build_set.py", n, "--renombrar"] + modo)
     if arbol:
         out.append(py + [f"{s}/build_arbol.py", arbol] + ([] if dry else ["--escribir", "--sin-backup"]))
-    for n in sets:
-        out.append(py + [f"{s}/recuear.py", n, "--receta"] + (["--con-pool"] if n in pools else []) + modo)
+    # un solo recueo con todos los sets: los temas compartidos se miden y se escriben una vez
+    con_pool = [n for n in sets if n in pools]
+    out.append(py + [f"{s}/recuear.py", *sets, "--receta"] + (["--pool", *con_pool] if con_pool else []) + modo)
     return out
 
 
 # Lo que los scripts imprimen cuando algo no salio como la receta. Son las marcas de cada uno y no
 # un "warn" cualquiera: librosa avisa por cada tema que lee y eso tapaba todo (por eso antes se
 # escondia toda linea con "warn", y con ella el "[warn] content_id ... no encontrado" de build_set).
-AVISO = re.compile(r"\[warn\]|\[div\]|\bERROR\b|\bOJO\b|NO SE PUDO|no estan en Rekordbox|no se toca|\bFALLA\b")
+AVISO = re.compile(r"\[warn\]|\[div\]|\bERROR\b|\bOJO\b|NO SE PUDO|no estan en Rekordbox|no se toca|\bFALLA\b"
+                   r"|se renombra")
 
 
 def _elegir(texto: str, ultimas: int) -> list[str]:
@@ -173,33 +176,82 @@ def listas_esperadas(recetas: dict[str, dict], arbol: dict | None, pools: set[st
     return out
 
 
-def verificar(esperadas: list[tuple[str, list[str]]]) -> int:
-    """Lee Rekordbox (solo lectura) y compara. Devuelve cuantas listas no coinciden."""
-    c = _abrir_ro()
-    mal, todos = 0, set()
-    for nombre, want in esperadas:
-        todos |= set(want)
-        # las ramas llevan los minutos al final del nombre ("2B · 168 · Fogbows · 31 min")
-        r = c.execute("SELECT ID FROM djmdPlaylist WHERE (Name=? OR Name LIKE ?) AND rb_local_deleted=0 AND Attribute=0",
-                      (nombre, nombre + " · %")).fetchall()
-        got = None
-        if len(r) == 1:
-            got = [str(x[0]) for x in c.execute(
-                "SELECT ContentID FROM djmdSongPlaylist WHERE PlaylistID=? AND rb_local_deleted=0 ORDER BY TrackNo",
-                (r[0][0],))]
-        ok = got == want
-        mal += not ok
-        detalle = "" if ok else f"  (listas con ese nombre: {len(r)}, temas en Rekordbox: {len(got or [])})"
-        print(f"  {'ok ' if ok else 'MAL'} {len(want):>3}  {nombre}{detalle}")
+@dataclass(frozen=True)
+class Lista:
+    """Una lista esperada contra lo que hay en Rekordbox."""
+    nombre: str
+    esperados: list[str]
+    hay: list[str] | None           # los temas en Rekordbox; None si no se encontro una sola lista
+    candidatas: int                 # cuantas listas se encontraron
+    otro_nombre: str | None = None  # la misma lista con el nombre viejo
+
+    @property
+    def ok(self) -> bool:
+        return self.hay == self.esperados and self.otro_nombre is None
+
+    def linea(self) -> str:
+        if self.ok:
+            detalle = ""
+        elif self.otro_nombre and self.hay == self.esperados:
+            detalle = f"  (temas iguales; en Rekordbox se llama {self.otro_nombre!r}: se renombra en la proxima pasada)"
+        else:
+            detalle = (f"  (listas con ese nombre: {self.candidatas}, temas en Rekordbox: {len(self.hay or [])}"
+                       + (f", con el nombre {self.otro_nombre!r}" if self.otro_nombre else "") + ")")
+        return f"  {'ok ' if self.ok else 'MAL'} {len(self.esperados):>3}  {self.nombre}{detalle}"
+
+
+def _parecidas(nombre: str) -> str:
+    """Donde buscar la misma lista con otro nombre: un set por su numero ("168.%"); una rama por su
+    clave y lo que sigue, que hasta el 2026-12-18 llevaba los minutos al final ("2B · 168 · %")."""
+    m = re.match(r"(\d+)\.\s", nombre)
+    return f"{m.group(1)}.%" if m else nombre + " · %"
+
+
+def lista_en_rekordbox(c, nombre: str, esperados: list[str]) -> Lista:
+    """La lista por su nombre exacto; si no esta, la misma con otro nombre (un rename pendiente)."""
+    q = "SELECT ID, Name FROM djmdPlaylist WHERE {} AND rb_local_deleted=0 AND Attribute=0"
+    filas = c.execute(q.format("Name=?"), (nombre,)).fetchall()
+    otro = None
+    if not filas:
+        filas = c.execute(q.format("Name LIKE ?"), (_parecidas(nombre),)).fetchall()
+        otro = filas[0][1] if len(filas) == 1 else None
+    hay = None
+    if len(filas) == 1:
+        hay = [str(x[0]) for x in c.execute(
+            "SELECT ContentID FROM djmdSongPlaylist WHERE PlaylistID=? AND rb_local_deleted=0 ORDER BY TrackNo",
+            (filas[0][0],))]
+    return Lista(nombre, list(esperados), hay, len(filas), otro)
+
+
+def comparar(c, esperadas: list[tuple[str, list[str]]]) -> tuple[list[Lista], dict[str, object]]:
+    """Cada lista esperada contra Rekordbox, y de todos sus temas: sin cues, loops e integridad."""
+    listas = [lista_en_rekordbox(c, nombre, want) for nombre, want in esperadas]
+    todos = sorted({i for _, want in esperadas for i in want})
     q = ",".join("?" * len(todos))
     loops = c.execute(f"SELECT COUNT(*) FROM djmdCue WHERE rb_local_deleted=0 AND OutMsec>0 AND ContentID IN ({q})",
-                      list(todos)).fetchone()[0]
+                      todos).fetchone()[0]
     sin_cues = c.execute(f"SELECT COUNT(*) FROM djmdContent c WHERE c.ID IN ({q}) AND NOT EXISTS (SELECT 1 FROM djmdCue x "
-                         "WHERE x.ContentID=c.ID AND x.rb_local_deleted=0)", list(todos)).fetchone()[0]
-    integridad = c.execute("PRAGMA quick_check").fetchone()[0]
-    c.close()
-    print(f"  temas: {len(todos)} | sin cues: {sin_cues} | loops: {loops} | integridad: {integridad}")
-    return mal + (loops > 0) + (integridad != "ok")
+                         "WHERE x.ContentID=c.ID AND x.rb_local_deleted=0)", todos).fetchone()[0]
+    return listas, {"temas": len(todos), "sin_cues": sin_cues, "loops": loops,
+                    "integridad": c.execute("PRAGMA quick_check").fetchone()[0]}
+
+
+def verificar(esperadas: list[tuple[str, list[str]]]) -> int:
+    """Lee Rekordbox (solo lectura) y compara. Devuelve cuantos problemas hay.
+
+    Una lista con el nombre viejo cuenta como problema aunque tenga los temas bien: despues de
+    escribir tiene que llamarse como la receta.
+    """
+    c = _abrir_ro()
+    try:
+        listas, total = comparar(c, esperadas)
+    finally:
+        c.close()
+    for x in listas:
+        print(x.linea())
+    print(f"  temas: {total['temas']} | sin cues: {total['sin_cues']} | loops: {total['loops']} "
+          f"| integridad: {total['integridad']}")
+    return sum(not x.ok for x in listas) + (total["loops"] > 0) + (total["integridad"] != "ok")
 
 
 def main() -> None:
