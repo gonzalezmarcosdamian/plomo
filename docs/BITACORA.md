@@ -9,6 +9,32 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-12-18 (2) — Segunda tanda: reglas 1.23.0, ciclo de cambio, velocidad y nombres
+
+Tres agentes en paralelo con archivos separados. Suite entera: 979 pasan, 3 xfail, en 30 s (eran 91).
+
+- **Reglas 1.23.0 (70431d2, tag `reglas-v1.23.0`).** La rueda pasa de tope duro a costo por distancia, sacado de los
+  pros con key de Rekordbox (n=320): 0:0, 1:0.4, 2:0.9, 3:1.2, 4:1.1, 5:1.2, 6:2.0, 7:4.6. `separacion_minima` 5 a 1 (mismo
+  productor pegado vale). Los cinco defaults del tope por artista leen la regla (4). Medido armando en seco antes y
+  despues con el pool congelado: momentos 109-138 65/90 a 70/90 dentro de la banda de los pros; 9 sets (139-141,
+  146-148, 153, 158, 159) 18/27 a 16/27, toda la baja por la rueda; set a set 17 mejoras contra 14 (p=0.72): no empeora
+  en el total y tampoco es una mejora demostrada. El 159 sale identico. Se dejo por el total y porque el juez de la
+  rueda mejora (OK de 4 a 6 en momentos, de 3 a 5 en los 9). Quedan usando el tope de 2 a mano: `reemplazar.py`,
+  `reordenar_set.py`, `reordenar_groove.py`, `sim_sonido_propio.py`, `spotify_borrador.py`.
+- **Ciclo de cambio (3888e8f, 92ac950, 038eafd).** `cambiar_tema --agrega B --en P`; despues de `--escribir`,
+  `renderizar_pases.py` hace los pases nuevos en segundo plano. Aviso de breakdown solo dentro de `_tramo_sin_breakdown`
+  (168: de Empathy a Mesopotamia, tope 16). `opciones_spotify` publica con `spotify_sync`. `revisar_set`: los cruces del
+  pool son aviso. Los 10 pases que faltaban, con render: 7 ok; Zanzibar > Magma (10 ms), Evo > Lost in My Head (7 ms) y
+  Sizer > State of Progression (7 ms) quedan REVISAR por el golpe.
+- **Velocidad y nombres (18f710b, ae50576, 69bcf73, 95444b2, 708f24a, 5a01249).** Cache de recuear: el 168 con pool de
+  66 s a 3 s, `pasar_a_rekordbox --dry` de 96 s a 9 s, igual tema por tema. `cue_engine` numera cues y bajas con
+  `next_usn` (antes NULL; y un tema sin ContentCue cortaba con NameError). La duracion del nombre va al cuarto de hora
+  (`plomo.textos_set.minutos_del_nombre`) y las ramas sin minutos: se aplica en la proxima pasada (168 2h15, 169 1h45, 8
+  ramas renombradas; en el pen van a quedar las 8 viejas). `estado_sets.py` nuevo. `respaldo_externo` exige el testigo
+  `RESPALDO_PC_TESTIGO.txt` y corta si el disco tiene PIONEER. El test de copiar_tema, de 148 s a 1.5 s.
+
+---
+
 ## 2026-12-18 (1) — Analisis de mejoras y primera tanda: escritura segura, juez que informa, revisar_set
 
 **El DJ:** "mejoras posible corre analisis" / "o itera los agentes que hacen sets analiznado set reales ,". Tres analisis
