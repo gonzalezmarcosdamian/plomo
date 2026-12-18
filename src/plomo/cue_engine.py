@@ -34,6 +34,8 @@ import librosa
 import numpy as np
 from scipy.signal import butter, filtfilt
 
+from plomo.rekordbox_db import next_usn
+
 try:
     from pyrekordbox.db6 import DjmdContent, DjmdCue, ContentCue
 except ImportError:
@@ -326,101 +328,107 @@ def id_de_cue_libre(con, usados: set[str] | None = None) -> str:
         return candidato
 
 
-def apply_cues_v8_direct(con, content_id: int, cues: CueAnalysis) -> int:
-    """Write v8 cues directly via sqlcipher3 — safe, no pyrekordbox writes.
+def id_de_content_cue_libre(con, content_uuid: str | None) -> str:
+    """El ID de una fila nueva de ContentCue.
 
-    Args:
-        con: Active sqlcipher3 connection (PRAGMA key already set)
-        content_id: djmdContent.ID as integer
-        cues: Analysis result from analyze_track()
-
-    Returns:
-        Number of markers written (0 if track not found)
+    Las que crea Rekordbox llevan el UUID del tema como ID; se usa ese si esta libre (una fila
+    dada de baja lo sigue ocupando) y si no uno al azar de 9 cifras que no exista. Antes llamaba a
+    un `new_id()` que no existia: un tema sin ContentCue cortaba el recueo con NameError.
     """
-    row = con.execute(
-        "SELECT UUID FROM djmdContent WHERE ID=? AND rb_local_deleted=0",
-        (str(content_id),)
-    ).fetchone()
+    if content_uuid and not con.execute("SELECT 1 FROM ContentCue WHERE ID=?", (content_uuid,)).fetchone():
+        return content_uuid
+    while True:
+        candidato = str(random.randint(100_000_000, 999_999_999))
+        if not con.execute("SELECT 1 FROM ContentCue WHERE ID=?", (candidato,)).fetchone():
+            return candidato
+
+
+def _insertar_cue(con, content_id: str, content_uuid: str, x: Marcador, usn: int, ahora: str,
+                  ahora_iso: str, usados: set[str]) -> dict:
+    """Una fila de djmdCue con su numero de cambio; devuelve lo que va en el JSON de ContentCue.
+
+    -1 en OutMsec y None en ActiveLoop/BeatLoopSize: eso es lo que hace que un marcador sea un
+    punto y no un loop.
+    """
+    cue_id, cue_uuid, in_frame = id_de_cue_libre(con, usados), str(uuid_lib.uuid4()), int(x.msec * 0.150)
+    con.execute("""
+        INSERT INTO djmdCue (
+            ID, ContentID, InMsec, InFrame, InMpegFrame, InMpegAbs,
+            OutMsec, OutFrame, OutMpegFrame, OutMpegAbs,
+            Kind, Color, ColorTableIndex, ActiveLoop,
+            Comment, BeatLoopSize, ContentUUID, UUID,
+            rb_data_status, rb_local_data_status, rb_local_deleted, rb_local_synced,
+            usn, rb_local_usn, created_at, updated_at
+        ) VALUES (?,?,?,?,0,0, -1,0,0,0, ?,?,NULL,NULL, ?,NULL,?,?, 0,0,0,0, NULL,?,?,?)
+    """, (cue_id, content_id, int(x.msec), in_frame, x.kind, x.color, x.nombre, content_uuid, cue_uuid,
+          usn, ahora, ahora))
+    return {
+        "ID": cue_id, "ContentID": content_id,
+        "InMsec": int(x.msec), "InFrame": in_frame,
+        "InMpegFrame": 0, "InMpegAbs": 0,
+        "OutMsec": -1, "OutFrame": 0,
+        "OutMpegFrame": 0, "OutMpegAbs": 0,
+        "Kind": x.kind, "Color": x.color,
+        "ContentUUID": content_uuid, "UUID": cue_uuid,
+        "BeatLoopSize": None, "ActiveLoop": None,
+        "Comment": x.nombre,
+        "created_at": ahora_iso, "updated_at": ahora_iso,
+    }
+
+
+def _escribir_content_cue(con, content_id: str, content_uuid: str, cues_json: str, usn: int, ahora: str) -> None:
+    """La copia de los cues que lee Rekordbox (ContentCue.Cues), con su numero de cambio."""
+    existente = con.execute("SELECT ID FROM ContentCue WHERE ContentID=? AND rb_local_deleted=0",
+                            (content_id,)).fetchone()
+    if existente:
+        con.execute("UPDATE ContentCue SET Cues=?, rb_local_synced=0, rb_local_usn=?, updated_at=? WHERE ID=?",
+                    (cues_json, usn, ahora, existente[0]))
+        return
+    con.execute("""
+        INSERT INTO ContentCue (
+            ID, ContentID, Cues, UUID,
+            rb_data_status, rb_local_data_status, rb_local_deleted, rb_local_synced,
+            usn, rb_local_usn, created_at, updated_at
+        ) VALUES (?,?,?,?, 0,0,0,0, NULL,?,?,?)
+    """, (id_de_content_cue_libre(con, content_uuid), content_id, cues_json, str(uuid_lib.uuid4()),
+          usn, ahora, ahora))
+
+
+def apply_cues_v8_direct(con, content_id: int, cues: CueAnalysis) -> int:
+    """Escribe los cues del layout v9 por sqlcipher3, sin pyrekordbox. No hace commit.
+
+    `con`: conexion sqlcipher3 con la clave puesta. Devuelve cuantos marcadores escribio (0 si el
+    tema no esta).
+
+    Cada fila que cambia lleva su numero de cambio, sacado del contador de Rekordbox
+    (`rekordbox_db.next_usn`, como pyrekordbox): la baja de los cues viejos, cada cue nuevo, el
+    ContentCue y el djmdContent. Antes las filas nuevas quedaban con rb_local_usn NULL y la baja
+    sin numerar, y el sync al pen lleva lo que esta por encima del ultimo sync: un recueo podia no
+    llegar al pen. Los n numeros de un tema se reservan de una vez.
+    """
+    cid = str(content_id)
+    row = con.execute("SELECT UUID FROM djmdContent WHERE ID=? AND rb_local_deleted=0", (cid,)).fetchone()
     if not row:
         return 0
     content_uuid = row[0]
-
     now = datetime.now()
     now_str = now.strftime("%Y-%m-%d %H:%M:%S")
     now_iso = now.strftime("%Y-%m-%dT%H:%M:%S.%f")[:-3] + "+00:00"
-
-    con.execute(
-        "UPDATE djmdCue SET rb_local_deleted=1 WHERE ContentID=? AND rb_local_deleted=0",
-        (str(content_id),)
-    )
-
-    inserted = []
+    marcadores = layout_v9(cues)        # sin loops: ningun cue lleva OutMsec/BeatLoopSize
+    hay_viejos = con.execute("SELECT 1 FROM djmdCue WHERE ContentID=? AND rb_local_deleted=0 LIMIT 1",
+                             (cid,)).fetchone() is not None
+    # uno para la baja (si hay que dar de baja), uno por cue nuevo, uno para ContentCue y otro para djmdContent
+    usn = next_usn(con, int(hay_viejos) + len(marcadores) + 2)
+    if hay_viejos:
+        con.execute("UPDATE djmdCue SET rb_local_deleted=1, rb_local_synced=0, rb_local_usn=?, updated_at=?"
+                    " WHERE ContentID=? AND rb_local_deleted=0", (usn, now_str, cid))
+        usn += 1
     usados: set[str] = set()
-
-    def insert_cue(in_msec, out_msec, kind, color, comment, active_loop=None, beat_loop_size=None):
-        cue_id = id_de_cue_libre(con, usados)
-        cue_uuid = str(uuid_lib.uuid4())
-        in_frame = int(in_msec * 0.150)
-        out_frame = int(out_msec * 0.150) if out_msec >= 0 else 0
-        con.execute("""
-            INSERT INTO djmdCue (
-                ID, ContentID, InMsec, InFrame, InMpegFrame, InMpegAbs,
-                OutMsec, OutFrame, OutMpegFrame, OutMpegAbs,
-                Kind, Color, ColorTableIndex, ActiveLoop,
-                Comment, BeatLoopSize, ContentUUID, UUID,
-                rb_data_status, rb_local_data_status, rb_local_deleted, rb_local_synced,
-                usn, rb_local_usn, created_at, updated_at
-            ) VALUES (?,?,?,?,0,0, ?,?,0,0, ?,?,NULL,?, ?,?,?,?, 0,0,0,0, NULL,NULL,?,?)
-        """, (
-            cue_id, str(content_id), int(in_msec), in_frame,
-            int(out_msec), out_frame,
-            kind, color, active_loop,
-            comment, beat_loop_size, content_uuid, cue_uuid,
-            now_str, now_str,
-        ))
-        inserted.append({
-            "ID": cue_id, "ContentID": str(content_id),
-            "InMsec": int(in_msec), "InFrame": in_frame,
-            "InMpegFrame": 0, "InMpegAbs": 0,
-            "OutMsec": int(out_msec), "OutFrame": out_frame,
-            "OutMpegFrame": 0, "OutMpegAbs": 0,
-            "Kind": kind, "Color": color,
-            "ContentUUID": content_uuid, "UUID": cue_uuid,
-            "BeatLoopSize": beat_loop_size, "ActiveLoop": active_loop,
-            "Comment": comment,
-            "created_at": now_iso, "updated_at": now_iso,
-        })
-
-    # -1 en OutMsec y None en ActiveLoop/BeatLoopSize: eso es lo que hace que un
-    # marcador sea un punto y no un loop.
-    for x in layout_v9(cues):
-        insert_cue(x.msec, -1, x.kind, x.color, x.nombre, None, None)
-
-    # Sin loops: ningun cue lleva OutMsec/BeatLoopSize. Ver apply_cues_v8.
-
-    cue_json = json.dumps(inserted)
-
-    existing_cc = con.execute(
-        "SELECT ID FROM ContentCue WHERE ContentID=? AND rb_local_deleted=0",
-        (str(content_id),)
-    ).fetchone()
-    if existing_cc:
-        con.execute(
-            "UPDATE ContentCue SET Cues=?, updated_at=? WHERE ID=?",
-            (cue_json, now_str, existing_cc[0])
-        )
-    else:
-        con.execute("""
-            INSERT INTO ContentCue (
-                ID, ContentID, Cues, UUID,
-                rb_data_status, rb_local_data_status, rb_local_deleted, rb_local_synced,
-                usn, rb_local_usn, created_at, updated_at
-            ) VALUES (?,?,?,?, 0,0,0,0, NULL,NULL,?,?)
-        """, (new_id(), str(content_id), cue_json, str(uuid_lib.uuid4()), now_str, now_str))
-
-    con.execute(
-        "UPDATE djmdContent SET CueUpdated='1', updated_at=? WHERE ID=?",
-        (now_str, str(content_id))
-    )
-
+    inserted = []
+    for x in marcadores:
+        inserted.append(_insertar_cue(con, cid, content_uuid, x, usn, now_str, now_iso, usados))
+        usn += 1
+    _escribir_content_cue(con, cid, content_uuid, json.dumps(inserted), usn, now_str)
+    con.execute("UPDATE djmdContent SET CueUpdated='1', rb_local_synced=0, rb_local_usn=?, updated_at=? WHERE ID=?",
+                (usn + 1, now_str, cid))
     return len(inserted)
