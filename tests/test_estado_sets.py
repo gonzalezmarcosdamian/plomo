@@ -94,7 +94,34 @@ def test_el_resumen_de_rekordbox_separa_el_nombre_viejo_de_los_temas_distintos()
 def test_sin_pen_lo_dice(monkeypatch, tmp_path):
     import sync_pen
     monkeypatch.setattr(sync_pen, "CARPETA_PEN", tmp_path / "PIONEER" / "rekordbox")
-    assert E.estado_pen() == ["  pen no conectado"]
+    monkeypatch.setattr(sync_pen, "pendiente_sin_pen", lambda: ({}, None))
+    assert E.estado_pen()[0] == "  pen no conectado"
+
+
+@pytest.mark.unit
+def test_sin_pen_muestra_el_pendiente_con_lo_que_hay_que_borrar(monkeypatch, tmp_path):
+    # 2026-12-18: sin el pen se sabe igual que hay que borrar las ramas viejas de Navidad
+    import sync_pen
+    p = {"pen_leido": {"cuando": "2026-12-17 14:32:00", "leido": True},
+         "llevar": [{"lista": "Pro / 2B · 168 · Fogbows", "por": "falta", "desde": "2026-12-18 16:00:00"}],
+         "borrar": [{"lista": "Pro / 2B · 168 · Fogbows · 23'", "como": "la borra sync_pen",
+                     "desde": "2026-12-18 16:00:00"}]}
+    monkeypatch.setattr(sync_pen, "CARPETA_PEN", tmp_path / "PIONEER" / "rekordbox")
+    monkeypatch.setattr(sync_pen, "pendiente_sin_pen", lambda: (p, None))
+    lineas = E.estado_pen()
+    assert lineas[1].startswith("  pen: llevar 1, borrar 1 viejas (desde 18/12 16:00)")
+    assert "    BORRAR del pen (la borra sync_pen): Pro / 2B · 168 · Fogbows · 23'" in lineas
+
+
+@pytest.mark.unit
+def test_sin_pen_y_sin_base_muestra_lo_guardado(monkeypatch, tmp_path):
+    import sync_pen
+    from plomo import pen_pendiente
+    monkeypatch.setattr(sync_pen, "CARPETA_PEN", tmp_path / "PIONEER" / "rekordbox")
+    monkeypatch.setattr(sync_pen, "pendiente_sin_pen", lambda: (_ for _ in ()).throw(RuntimeError("base tomada")))
+    monkeypatch.setattr(pen_pendiente, "leer", lambda archivo=None: {"borrar": [{"lista": "x", "desde": "2026-12-18 10:00:00"}]})
+    lineas = E.estado_pen()
+    assert "borrar 1 viejas" in lineas[1] and "sin recalcular: RuntimeError: base tomada" in lineas[-1]
 
 
 @pytest.mark.unit

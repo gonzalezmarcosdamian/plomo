@@ -414,3 +414,156 @@ def test_sincronizar_no_reintenta_si_el_borrado_se_llevo_algo_vivo(guion, tmp_pa
     assert sincronizar(tmp_path, pen0, plan, True, a_mano) == 1
     assert g.pasos.count("borrar") == 1
     assert any("no reintento" in x for x in a_mano)
+
+
+# ------------------------------------------------------------- diagnostico, --pendiente y --fondo (2026-12-18)
+
+
+@pytest.fixture
+def pendiente_en_tmp(monkeypatch, tmp_path):
+    """data/pen_pendiente.json y outputs/pen_diagnostico en tmp, y el pen sin enchufar."""
+    from plomo import pen_pendiente as pp
+    from plomo import rekordbox_app
+    import sync_pen
+    monkeypatch.setattr(pp, "ARCHIVO", tmp_path / "pen_pendiente.json")
+    monkeypatch.setattr(pp, "DIAGNOSTICOS", tmp_path / "diag")
+    monkeypatch.setattr(sync_pen, "CARPETA_PEN", tmp_path / "sin_pen")
+    monkeypatch.setattr(rekordbox_app, "esta_abierto", lambda: False)
+    return pp
+
+
+def test_pendiente_sin_pen_lista_la_renombrada_para_borrar(pendiente_en_tmp, monkeypatch, capsys):
+    # el caso de Navidad: la rama pierde los minutos en la PC; el pen tiene la vieja
+    import sync_pen
+    pp = pendiente_en_tmp
+    pen = [PRO, nodo("Pro/2B · 168 · Fogbows · 23'", False, "a")]
+    pp.guardar_lectura(pp.DIAGNOSTICOS / "2026-12-17_143200_sync" / "pen_01_antes.json", pen,
+                       "2026-12-17 14:32:00", "sync_pen sync, antes")
+    monkeypatch.setattr(sync_pen, "compu", lambda: [PRO, nodo("Pro/2B · 168 · Fogbows", False, "a")])
+    assert sync_pen.calcular_pendiente() == 1
+    p = pp.leer()
+    assert [it["lista"] for it in p["llevar"]] == ["Pro / 2B · 168 · Fogbows"]
+    assert [(it["lista"], it["como"]) for it in p["borrar"]] == [("Pro / 2B · 168 · Fogbows · 23'", "la borra sync_pen")]
+    assert "contra el pen leido el 2026-12-17 14:32:00" in p["como"]
+    assert capsys.readouterr().out.startswith("pen: llevar 1, borrar 1 viejas")
+    cambio = p["cambio"]
+    assert sync_pen.calcular_pendiente() == 1 and pp.leer()["cambio"] == cambio     # igual: no se reescribe
+
+
+def test_pendiente_sin_ninguna_lectura_lo_dice_y_no_escribe(pendiente_en_tmp, monkeypatch, capsys):
+    import sync_pen
+    monkeypatch.setattr(sync_pen, "compu", lambda: pytest.fail("sin lectura del pen no hace falta la base"))
+    assert sync_pen.calcular_pendiente() == 2
+    assert "no hay ninguna lectura del pen guardada" in capsys.readouterr().out
+    assert not pendiente_en_tmp.ARCHIVO.exists()
+
+
+def test_main_pendiente_no_pide_el_pen(pendiente_en_tmp, monkeypatch):
+    import sync_pen
+    monkeypatch.setattr(sync_pen, "calcular_pendiente", lambda: 0)
+    with pytest.raises(SystemExit) as e:
+        sync_pen.main(["--pendiente"])
+    assert e.value.code == 0
+
+
+def test_informe_con_diagnostico_guarda_la_lectura(pendiente_en_tmp, monkeypatch, tmp_path):
+    import sync_pen
+    pp = pendiente_en_tmp
+    pen = [PRO, VIEJA]
+    monkeypatch.setattr(sync_pen, "leer_pen", lambda ruta: None)
+    monkeypatch.setattr(sync_pen, "nodos_del_pen", lambda p: pen)
+    monkeypatch.setattr(sync_pen, "compu", lambda: [PRO, NUEVA])
+    diag = pp.Diagnostico(tmp_path / "corrida", "verificar")
+    (tmp_path / "corrida").mkdir()
+    monkeypatch.setattr(pp, "EN_CURSO", diag)
+    diag.etapa("antes")
+    _, inf = sync_pen.informe(tmp_path)
+    assert diag.ultima[1] == inf and (tmp_path / "corrida" / "pen_01_antes.json").exists()
+    assert pp.ultima_lectura(tmp_path).nodos == tuple(pen)
+
+
+def _args(**kw):
+    import sync_pen
+    a = sync_pen.argumentos().parse_args([])
+    for k, v in kw.items():
+        setattr(a, k, v)
+    return a
+
+
+def test_una_corrida_deja_veredicto_y_pendiente(pendiente_en_tmp, monkeypatch, tmp_path, capsys):
+    import sync_pen
+    pp = pendiente_en_tmp
+    pen, compu_ = [PRO, VIEJA], [PRO, NUEVA]
+
+    def correr(a, a_mano):
+        pp.EN_CURSO.etapa("final")
+        pp.EN_CURSO.lectura(tmp_path, pen, compu_, comparar(pen, compu_))
+        a_mano.append("algo para hacer a mano")
+        return 1
+    monkeypatch.setattr(sync_pen, "correr", correr)
+    assert sync_pen.con_diagnostico(_args(verificar=True), "verificar") == 1
+    carpeta = next((tmp_path / "diag").iterdir())
+    veredicto = (carpeta / "veredicto.txt").read_text(encoding="utf-8")
+    assert veredicto.startswith("FALTA ARREGLAR: 1 por llevar, 1 viejas por borrar")
+    assert "a mano: algo para hacer a mano" in veredicto
+    p = pp.leer()
+    assert p["ultima_corrida"]["estado"] == "termino" and [it["lista"] for it in p["borrar"]] == ["Pro / 168 — 2h17"]
+    assert "VEREDICTO" in (carpeta / "salida.txt").read_text(encoding="utf-8")
+    assert pp.EN_CURSO is None
+
+
+def test_una_corrida_que_para_lo_dice_en_el_veredicto_y_en_el_pendiente(pendiente_en_tmp, monkeypatch, tmp_path):
+    import sync_pen
+    from plomo import pen_ui
+    pp = pendiente_en_tmp
+    monkeypatch.setattr(sync_pen, "correr", lambda a, a_mano: (_ for _ in ()).throw(SystemExit("Rekordbox no se cerro")))
+    with pytest.raises(SystemExit):
+        sync_pen.con_diagnostico(_args(), "sync")
+    carpeta = next(d for d in (tmp_path / "diag").iterdir() if d.is_dir())
+    assert (carpeta / "veredicto.txt").read_text(encoding="utf-8").startswith("PARO: Rekordbox no se cerro")
+    assert pp.leer()["ultima_corrida"]["estado"] == "paro"
+    assert pp.corriendo(tmp_path / "diag") is None and pen_ui.AL_LEER is None     # suelta todo
+
+
+def test_fondo_lanza_y_vuelve_sin_correr_nada(pendiente_en_tmp, monkeypatch, tmp_path, capsys):
+    import sync_pen
+    (tmp_path / "pen").mkdir()
+    (tmp_path / "pen" / "export.pdb").write_bytes(b"x")
+    lanzados = []
+
+    class Proceso:
+        pid = 4321
+    monkeypatch.setattr(pendiente_en_tmp, "_popen", lambda cmd, flags: lanzados.append((cmd, flags)) or Proceso())
+    monkeypatch.setattr(sync_pen, "con_diagnostico", lambda a, m: pytest.fail("--fondo no corre aca"))
+    with pytest.raises(SystemExit) as e:
+        sync_pen.main(["--carpeta", str(tmp_path / "pen"), "--dry", "--fondo"])
+    assert e.value.code == 0
+    (cmd, flags), = lanzados
+    assert cmd[1].endswith("sin_ventana.py") and cmd[2].endswith("salida.txt")
+    assert "--fondo" not in cmd and cmd[-2] == "--diagnostico" and "--dry" in cmd
+    assert flags & pendiente_en_tmp.CREATE_NO_WINDOW                    # los powershell del OCR sin ventanas encima
+    assert "segundo plano (pid 4321)" in capsys.readouterr().out
+
+
+def test_fondo_sin_el_pen_avisa_antes_de_lanzar(pendiente_en_tmp, monkeypatch):
+    import sync_pen
+    monkeypatch.setattr(pendiente_en_tmp, "_popen", lambda cmd, flags: pytest.fail("no tenia que lanzar"))
+    with pytest.raises(SystemExit, match="el pen no esta enchufado"):
+        sync_pen.main(["--fondo"])
+
+
+def test_fondo_si_el_job_no_deja_salir_lanza_adentro(pendiente_en_tmp, monkeypatch, tmp_path):
+    pp = pendiente_en_tmp
+    intentos = []
+
+    class Proceso:
+        pid = 1
+
+    def popen(cmd, flags):
+        intentos.append(flags)
+        if flags & pp.CREATE_BREAKAWAY_FROM_JOB:
+            raise PermissionError("acceso denegado")
+        return Proceso()
+    monkeypatch.setattr(pp, "_popen", popen)
+    assert pp.lanzar_en_fondo(tmp_path / "sync_pen.py", ["--pendiente", "--fondo"], "pendiente", False) == 0
+    assert len(intentos) == 2 and not intentos[1] & pp.CREATE_BREAKAWAY_FROM_JOB

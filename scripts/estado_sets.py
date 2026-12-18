@@ -15,7 +15,9 @@ QUE MIRA
    sin cuota lo dice y sigue.
 3. Rekordbox: lo mismo que pasar_a_rekordbox --verificar (master.db en solo lectura).
 4. Pases sin escuchar, textos viejos y bitacora: los encabezados de revisar_set.
-5. El pen: sync_pen --verificar si esta enchufado (pide Rekordbox cerrado); si no, "pen no conectado".
+5. El pen: sync_pen --verificar si esta enchufado (pide Rekordbox cerrado). Si no esta, el pendiente
+   (data/pen_pendiente.json): que le falta y que le sobra segun la ultima lectura guardada del pen,
+   recalculado contra master.db en solo lectura y sin escribir el archivo.
 
 Uso:
     python scripts/estado_sets.py 168 169 --arbol navidad
@@ -211,7 +213,7 @@ def estado_pen() -> list[str]:
     import sync_pen
     carpeta = sync_pen.CARPETA_PEN
     if not (carpeta / "export.pdb").exists():
-        return ["  pen no conectado"]
+        return ["  pen no conectado"] + lineas_pendiente()
     from plomo import rekordbox_app
     if rekordbox_app.esta_abierto():
         return ["  pen enchufado, sin verificar: Rekordbox esta abierto (el pen se escribe al cerrarlo)"]
@@ -221,6 +223,20 @@ def estado_pen() -> list[str]:
         return [f"  pen enchufado, sin leer: {type(e).__name__}: {e}"]
     return ([f"  pen: {'igual a la compu' if plan.ok else 'distinto de la compu'}"]
             + ["    " + l for l in sync_pen.lineas_informe(plan)])
+
+
+def lineas_pendiente() -> list[str]:
+    """Sin el pen: lo de sync_pen --pendiente, sin escribir data/pen_pendiente.json. Si la base no se
+    puede leer, lo ultimo guardado, diciendo que no se recalculo."""
+    import sync_pen
+    from plomo import pen_pendiente
+    extra = []
+    try:
+        p, _ = sync_pen.pendiente_sin_pen()
+    except Exception as e:          # noqa: BLE001 - la base tomada o cualquier otra cosa: se informa
+        p = pen_pendiente.leer()
+        extra = [f"    (sin recalcular: {type(e).__name__}: {e})"]
+    return (["  " + pen_pendiente.resumen(p)] + ["    " + l for l in pen_pendiente.detalle(p)] + extra)
 
 
 def main() -> None:

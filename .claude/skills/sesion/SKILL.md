@@ -20,9 +20,19 @@ Si `en_curso.py` muestra algo "MURIO SIN TERMINAR", eso va primero. Se lee su lo
 relanzar nada: un render que se retoma por piezas no se rehace entero. Si era una subida a
 YouTube, el video quedo roto en el canal y hay que borrarlo.
 
+El pen: leer `data/pen_pendiente.json` (con Read, sin correr nada) y mostrar su campo `resumen`
+tal cual, en una linea. Dice que falta llevar al pen, cuantas listas viejas hay que borrar y desde
+cuando, y contra que lectura del pen se calculo. Si dice "sin recalcular" (algo se marco para el
+pen despues del ultimo calculo), `./.venv/Scripts/python.exe scripts/sync_pen.py --pendiente` lo
+recalcula leyendo master.db en solo lectura, sin el pen. Si dice "paro", el detalle esta en el
+`veredicto.txt` de la carpeta que nombra. Si dice "corriendo" y `en_curso.py` no lo muestra vivo,
+se corto: su `salida.txt` dice hasta donde llego. No se diagnostica el pen mirando capturas ni export.pdb:
+eso lo deja escrito cada corrida de `sync_pen.py` en `outputs/pen_diagnostico/`.
+
 Reportar en cinco lineas como maximo:
 
 - lo que quedo corriendo o murio a medias (`en_curso.py`)
+- el pen (`resumen` de `data/pen_pendiente.json`)
 - tracks en la biblioteca y cuantos sin energia (invisibles para el selector)
 - cuantos sets hay y cual es el numero mas alto
 - conflictos de reglas abiertos

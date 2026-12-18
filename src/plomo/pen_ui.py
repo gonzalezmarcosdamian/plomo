@@ -50,6 +50,10 @@ MAX_BAJADAS = 25                # vueltas de rueda buscando una fila
 ESPERAS_DESPLIEGUE = 6          # lecturas de 1.5 s esperando que una carpeta muestre sus hijas
 LIBRERIAS = ("Device Library", "OneLibrary")
 
+# sync_pen pone aca el guardado del diagnostico (plomo.pen_pendiente.Diagnostico.captura): recibe
+# cada captura con lo que leyo el OCR. Desde 2026-12-18; antes las capturas se tiraban al leerlas.
+AL_LEER: Callable[..., None] | None = None
+
 
 class NoSeVe(RuntimeError):
     """Algo que tenia que estar en pantalla no esta: se para antes de clickear mal."""
@@ -169,8 +173,8 @@ def consciente_dpi() -> None:
 
 def ocr(caja: tuple[int, int, int, int]) -> list[Texto]:
     from PIL import ImageGrab
-    img = ImageGrab.grab(bbox=caja, all_screens=False)   # la pantalla principal, como se midio
-    img = img.resize((img.width * ESCALA_OCR, img.height * ESCALA_OCR))
+    original = ImageGrab.grab(bbox=caja, all_screens=False)   # la pantalla principal, como se midio
+    img = original.resize((original.width * ESCALA_OCR, original.height * ESCALA_OCR))
     with tempfile.TemporaryDirectory() as d:
         f = Path(d) / "ocr.png"
         img.save(f)
@@ -182,7 +186,31 @@ def ocr(caja: tuple[int, int, int, int]) -> list[Texto]:
         partes = linea.split("\t", 2)
         if len(partes) == 3 and partes[0].lstrip("-").isdigit() and partes[1].lstrip("-").isdigit():
             out.append(Texto(caja[0] + int(partes[0]) // ESCALA_OCR, caja[1] + int(partes[1]) // ESCALA_OCR, partes[2]))
+    _al_leer(original, caja, out)
     return out
+
+
+def _al_leer(img, caja: tuple[int, int, int, int], textos: list[Texto], etiqueta: str = "") -> None:
+    """Le pasa la captura al diagnostico, si hay uno. Guardarla nunca frena el sync."""
+    if AL_LEER is None:
+        return
+    try:
+        AL_LEER(img, caja, textos, etiqueta)
+    except Exception as e:  # noqa: BLE001 — el diagnostico es un extra: se avisa y se sigue
+        print(f"  aviso: no pude guardar la captura ({type(e).__name__}: {e})")
+
+
+def foto_de_pantalla(etiqueta: str) -> None:
+    """La pantalla entera al diagnostico (cuando algo falla, antes de cerrar Rekordbox)."""
+    if AL_LEER is None:
+        return
+    try:
+        from PIL import ImageGrab
+        img = ImageGrab.grab(all_screens=False)
+    except Exception as e:  # noqa: BLE001 — sin foto se sigue igual
+        print(f"  aviso: no pude sacar la foto de la pantalla ({type(e).__name__}: {e})")
+        return
+    _al_leer(img, (0, 0, img.width, img.height), [], etiqueta)
 
 
 def es_de_rekordbox(x: int, y: int) -> bool:

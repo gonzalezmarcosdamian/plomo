@@ -322,9 +322,24 @@ def con_hijas(xml: str, ids: set[str]) -> set[str]:
 
 def marcar_cambio(ids: Iterable[str], xml_path: Path = config.REKORDBOX_XML_PATH,
                   hijas: bool = True) -> int:
-    """Le pone la fecha de ahora a esas listas en el XML, y a lo que tengan adentro. Con Rekordbox CERRADO."""
+    """Le pone la fecha de ahora a esas listas en el XML, y a lo que tengan adentro. Con Rekordbox CERRADO.
+
+    Si es el XML de Rekordbox (no una copia), lo anota en data/pen_pendiente.json: esas listas van a
+    viajar en el proximo SYNC (plomo.pen_pendiente, desde 2026-12-18)."""
     xml = xml_path.read_bytes().decode("utf-8")
     pedidas = con_hijas(xml, set(ids)) if hijas else set(ids)
     texto, tocados = con_fecha_nueva(xml, pedidas, int(time.time() * 1000))
     xml_path.write_bytes(texto.encode("utf-8"))
+    _anotar_para_el_pen(xml_path, pedidas)
     return tocados
+
+
+def _anotar_para_el_pen(xml_path: Path, ids: Iterable[str]) -> None:
+    """Sin abrir la base (el que llama esta escribiendo): solo los IDs. Nunca frena la escritura."""
+    try:
+        if Path(xml_path).resolve() != Path(config.REKORDBOX_XML_PATH).resolve():
+            return
+        from . import pen_pendiente
+        pen_pendiente.anotar_marcadas(ids)
+    except Exception as e:  # noqa: BLE001 — el XML ya se escribio: anotar es un extra
+        print(f"  aviso: no pude anotarlo en data/pen_pendiente.json ({type(e).__name__}: {e})")

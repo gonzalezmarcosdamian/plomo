@@ -1,0 +1,16 @@
+{
+ "resumen": "pen: al dia; pen sembrado, sin leer, el 17/12 14:32",
+ "cambio": "2026-12-18 17:09:24",
+ "como": "sync_pen --pendiente: master.db en solo lectura contra el pen sembrado (sin leer) el 2026-12-17 14:32:20",
+ "desde": null,
+ "pen_leido": {
+  "cuando": "2026-12-17 14:32:20",
+  "leido": false,
+  "origen": "sembrado el 2026-12-18 sin el pen: la copia de export.pdb de las 14:32 del 17/12 (outputs/pen_2026-12-17_antes_sync_6) menos las 3 listas viejas que borro la corrida siguiente (BITACORA 2026-12-17 (7): final 305 iguales). La primera corrida de sync_pen con el pen la reemplaza",
+  "archivo": "outputs/pen_diagnostico/2026-12-17_143220_sembrado/pen_01_sembrado.json"
+ },
+ "llevar": [],
+ "borrar": [],
+ "repetidas": [],
+ "marcadas": []
+}

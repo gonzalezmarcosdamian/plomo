@@ -28,12 +28,23 @@ y se informa el pen contra la compu como haya quedado.
 La OneLibrary del pen va cifrada y no se puede leer: se verifica la Device Library, que el
 Sync Manager escribe a la par.
 
+DIAGNOSTICO Y PENDIENTE (2026-12-18)
+Cada corrida con el pen deja en outputs/pen_diagnostico/<fecha>_<modo>/ lo que leyo del pen (pen_NN.json
+y la copia de export.pdb y playlists3.sync), que esperaba y que encontro (comparacion_NN.json), las
+capturas del OCR con lo leido (capturas/), la salida (salida.txt) y un veredicto corto (veredicto.txt).
+Y deja en data/pen_pendiente.json que falta llevar, que sobra en el pen y desde cuando
+(plomo.pen_pendiente). `--pendiente` lo calcula sin el pen: master.db en solo lectura contra la
+ultima lectura guardada. Asi una lista renombrada en la PC aparece como "a borrar del pen" antes de
+enchufarlo.
+
 Uso:
     python scripts/sync_pen.py --dry          # 1 y 3 sin tocar nada (el historial se muestra, no se guarda)
     python scripts/sync_pen.py                # todo
     python scripts/sync_pen.py --sin-borrar   # sincroniza, no borra lo que sobra
     python scripts/sync_pen.py --verificar    # solo el pen contra la compu (Rekordbox cerrado)
     python scripts/sync_pen.py --ensayo "168. NAVIDAD 2026 — 1h57"   # recorre el borrado y aprieta Cancel
+    python scripts/sync_pen.py --pendiente    # sin el pen: que le falta y que le sobra (solo lee)
+    python scripts/sync_pen.py --fondo        # lanza cualquiera de los de arriba en segundo plano y vuelve
 """
 from __future__ import annotations
 
@@ -63,6 +74,7 @@ FILAS_FIJAS = ("Devices", "Device Library", "OneLibrary", *sorted(HIJAS_LIBRERIA
 MAX_BORRAR = 40             # listas y carpetas, contando lo que cuelga de cada carpeta: mas no es un renombre
 QUIETO_S = 20               # el pen sin escribirse este tiempo = termino el sync de arranque
 ESPERA_QUIETO_S = 300
+ABREN_REKORDBOX = ("sync", "ensayo")
 
 
 @dataclass(frozen=True)
@@ -336,6 +348,27 @@ def soltar_colgadas(carpeta: Path, pen: list[Nodo], inf: Informe) -> int:
     return n
 
 
+# ------------------------------------------------------------- diagnostico
+
+
+def _diag():
+    """El diagnostico de la corrida en curso (plomo.pen_pendiente.EN_CURSO), o None."""
+    from plomo import pen_pendiente
+    return pen_pendiente.EN_CURSO
+
+
+def _etapa(nombre: str) -> None:
+    """Nombra lo que viene en el diagnostico: las lecturas y capturas quedan con ese nombre."""
+    if _diag() is not None:
+        _diag().etapa(nombre)
+
+
+def _foto(motivo: str) -> None:
+    if _diag() is not None:
+        from plomo import pen_ui as ui
+        ui.foto_de_pantalla(motivo)
+
+
 # ------------------------------------------------------------- compu y pen
 
 
@@ -357,9 +390,77 @@ def raices(pen: list[Nodo]) -> set[str]:
 
 
 def informe(carpeta: Path, esperadas: set[str] = frozenset()) -> tuple[list[Nodo], Informe]:
-    """`esperadas`: las raices que tenia el pen al empezar, para que ninguna deje de mirarse."""
+    """`esperadas`: las raices que tenia el pen al empezar, para que ninguna deje de mirarse.
+    Con un diagnostico en curso, la lectura queda guardada en su carpeta."""
     pen = nodos_del_pen(leer_pen(carpeta / "export.pdb"))
-    return pen, comparar(pen, compu(), esperadas)
+    de_la_compu = compu()
+    inf = comparar(pen, de_la_compu, esperadas)
+    if (diag := _diag()) is not None:
+        try:
+            diag.lectura(carpeta, pen, de_la_compu, inf, esperadas)
+        except Exception as e:  # noqa: BLE001 — el diagnostico es un extra: no frena el sync
+            print(f"  aviso: no pude guardar la lectura del pen en el diagnostico ({type(e).__name__}: {e})")
+    return pen, inf
+
+
+def como_borrar(pen: list[Nodo], inf: Informe) -> dict[str, str]:
+    """Por cada lista que sobra en el pen: si la borra sync_pen sola o va a mano, y por que."""
+    borrables, a_mano = planear_borrado(list(inf.viejas), pen, list(inf.faltan))
+    solas = {b.nodo.nombre for b in borrables}
+    out = {}
+    for v in inf.viejas:
+        if v.nombre in solas:
+            out[v.nombre] = "la borra sync_pen"
+            continue
+        motivo = next((x[len(v.nombre) + 2:] for x in a_mano if x.startswith(f"{v.nombre}: ")),
+                      a_mano[0] if a_mano else "no se puede borrar por pantalla")
+        out[v.nombre] = f"a mano: {motivo}"
+    return out
+
+
+def _armar_pendiente(lectura, inf: Informe, como: str, cuando: str | None = None) -> Callable[[dict], dict]:
+    """El cambio del pendiente desde una lectura del pen; `cuando`, si no es la hora de la lectura."""
+    from plomo import pen_pendiente as pp
+    borrar = como_borrar(list(lectura.nodos), inf)
+    return lambda viejo: pp.armar(inf, borrar, lectura, viejo, como, cuando or lectura.cuando)
+
+
+def pendiente_sin_pen() -> tuple[dict, Callable[[dict], dict] | None]:
+    """(pendiente recalculado sin escribir, el cambio para guardarlo). Lee master.db en solo lectura y
+    la ultima lectura del pen guardada; sin lectura guardada, el pendiente como esta y None."""
+    from plomo import pen_pendiente as pp
+    lectura = pp.ultima_lectura()
+    viejo = pp.leer()
+    if lectura is None:
+        return viejo, None
+    cuando = pp.ahora()
+    inf = comparar(list(lectura.nodos), compu(), raices(list(lectura.nodos)))
+    estado = "leido" if lectura.leida else "sembrado (sin leer)"
+    cambio = _armar_pendiente(lectura, inf, f"sync_pen --pendiente: master.db en solo lectura contra el pen "
+                                            f"{estado} el {lectura.cuando}", cuando)
+    return pp.con_resumen(cambio(viejo)), cambio
+
+
+def calcular_pendiente() -> int:
+    """--pendiente: sin el pen. 0 si no falta ni sobra nada, 1 si hay pendiente, 2 sin lectura guardada."""
+    from plomo import pen_pendiente as pp
+    from plomo import rekordbox_app as rb
+    p, cambio = pendiente_sin_pen()
+    if cambio is None:
+        print(f"no hay ninguna lectura del pen guardada en {pp.relativa(pp.DIAGNOSTICOS)}: enchufar el pen y "
+              "correr sync_pen.py --verificar")
+        print(pp.resumen(p))
+        return 2
+    p = pp.actualizar(cambio)
+    print(p["resumen"])
+    for linea in pp.detalle(p):
+        print("  " + linea)
+    print(f"en {pp.relativa(pp.ARCHIVO)} (ultimo cambio: {pp.corta(p.get('cambio'))})")
+    if rb.esta_abierto():
+        print("  ojo: Rekordbox esta abierto; lo que cambie al cerrarse no esta contado")
+    if (CARPETA_PEN / "export.pdb").exists():
+        print("  el pen esta enchufado: sync_pen.py --verificar lo lee de verdad")
+    return 1 if pp.hay_pendiente(p) else 0
 
 
 def respaldar(carpeta: Path, fecha: str) -> Path:
@@ -447,6 +548,7 @@ def borrar_en_pen(plan: dict[str, list[Borrado]], letra: str, ensayo: bool = Fal
                 ui.cerrar([(n, set(h)) for n, h in b.cerrar])
                 r = ui.borrar_fila(b.nodo.ruta[-1], b.nodo.es_carpeta, ensayo=ensayo)
             except Exception as e:  # noqa: BLE001 — se informa por fila; lo que quedo abierto se cierra
+                _foto(f"fallo {libreria} {b.nodo.ruta[-1]}")
                 ui.limpiar_carteles()
                 r = f"NO: {type(e).__name__}: {e}"
             print(f"  {libreria}: {b.nodo.nombre} -> {r}")
@@ -481,6 +583,9 @@ def sesion(carpeta: Path, accion: Callable[[], object]) -> object:
     try:
         abrir_rekordbox(carpeta)
         return accion()
+    except BaseException:
+        _foto("al fallar, antes de cerrar Rekordbox")
+        raise
     finally:
         if rb.esta_abierto():
             try:
@@ -532,6 +637,7 @@ def sync_con_red(carpeta: Path, esperadas: set[str], pen: list[Nodo],
             print(f"quedaron {len(pendientes)} listas sin llevar: repito el SYNC una vez")
         preparar_sync(carpeta, inf)
         print(f"SYNC ({intento})...")
+        _etapa(f"sync {intento}")
         pantalla, antes, durante = sesion(carpeta, lambda: _sync_observado(carpeta))
         pen_despues, inf = informe(carpeta, esperadas)
         print("  " + describir_sync(pantalla, (antes, durante, fecha_pdb(carpeta)), len(pendientes),
@@ -562,6 +668,7 @@ def borrar_lo_que_sobra(carpeta: Path, esperadas: set[str], pen: list[Nodo], inf
         print("borrando lo que sobra en el pen..." if vuelta == 1 else
               "reintento en otra sesion de Rekordbox, una sola vez: "
               + "; ".join(f"{lib}: {', '.join(b.nodo.nombre for b in bs)}" for lib, bs in plan.items()))
+        _etapa(f"borrado {vuelta}")
         fallas = _sesion_de_borrado(carpeta, plan)
         pen, inf = informe(carpeta, esperadas)
         if inf.faltan or inf.distintas:
@@ -593,6 +700,8 @@ def sincronizar(carpeta: Path, pen0: list[Nodo], plan: Informe, borrar: bool, a_
                 pen, inf = borrar_lo_que_sobra(carpeta, esperadas, pen, inf, a_mano)
     except Exception as e:  # noqa: BLE001 — se informa, Rekordbox ya quedo cerrado, y se verifica igual
         print(f"\nPARO: {type(e).__name__}: {e}")
+        a_mano.append(f"la corrida paro en el medio: {type(e).__name__}: {e}")
+        _etapa("despues de parar")
         pen, inf = informe(carpeta, esperadas)
     if inf.faltan:
         try:
@@ -607,29 +716,51 @@ def sincronizar(carpeta: Path, pen0: list[Nodo], plan: Informe, borrar: bool, a_
     return 0 if inf.ok else 1
 
 
-def main() -> None:
+def argumentos() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--carpeta", type=Path, default=CARPETA_PEN, help="PIONEER/rekordbox del pen")
     ap.add_argument("--dry", action="store_true", help="historial y plan, sin tocar nada")
     ap.add_argument("--verificar", action="store_true", help="solo el pen contra la compu")
     ap.add_argument("--sin-borrar", action="store_true", help="no borrar lo que sobra en el pen")
     ap.add_argument("--ensayo", metavar="NOMBRE", help="recorrer el borrado de esa lista y apretar Cancel; con nombre repetido, \"0 Fechas/X\"")
-    a = ap.parse_args()
+    ap.add_argument("--pendiente", action="store_true",
+                    help="sin el pen: que le falta y que le sobra, desde master.db en solo lectura contra la "
+                         "ultima lectura del pen; lo guarda en data/pen_pendiente.json")
+    ap.add_argument("--fondo", action="store_true",
+                    help="lanzar en segundo plano y volver; el resultado queda en el diagnostico y en el pendiente")
+    ap.add_argument("--diagnostico", type=Path, help=argparse.SUPPRESS)     # lo pone --fondo
+    return ap
+
+
+def modo(a: argparse.Namespace) -> str:
+    """El nombre de la corrida: va en la carpeta del diagnostico y en el pendiente."""
+    return next(m for m, si in (("pendiente", a.pendiente), ("ensayo", a.ensayo), ("verificar", a.verificar),
+                                ("dry", a.dry), ("sync", True)) if si)
+
+
+def chequear_arranque(carpeta: Path) -> None:
     from plomo import rekordbox_app as rb
-    if not (a.carpeta / "export.pdb").exists():
-        raise SystemExit(f"no esta {a.carpeta / 'export.pdb'}: el pen no esta enchufado")
+    if not (carpeta / "export.pdb").exists():
+        raise SystemExit(f"no esta {carpeta / 'export.pdb'}: el pen no esta enchufado "
+                         "(sin el pen: sync_pen.py --pendiente)")
     if rb.esta_abierto():
         raise SystemExit("Rekordbox esta abierto: cerralo y corre de nuevo (el pen se escribe al cerrarlo)")
+
+
+def correr(a: argparse.Namespace, a_mano: list[str]) -> int:
+    """Lo que hace cada modo con el pen enchufado. `a_mano` junta lo que queda para hacer a mano."""
     if a.ensayo:
         ensayar(a.carpeta, a.ensayo)
-        return
+        return 0
     fecha = dt.date.today().isoformat()
     if not a.verificar:
         historial(a.carpeta, fecha, guardar=not a.dry)
+    _etapa("antes")
     pen0, plan = informe(a.carpeta)
     print("\nEL PEN CONTRA LA COMPU, ANTES")
     print("\n".join(lineas_informe(plan)))
-    borrables, a_mano = planear_borrado(list(plan.viejas), pen0, list(plan.faltan))
+    borrables, no = planear_borrado(list(plan.viejas), pen0, list(plan.faltan))
+    a_mano += no
     if a.sin_borrar:
         a_mano += [f"{b.nodo.nombre}: no se borra (--sin-borrar)" for b in borrables]
     else:
@@ -637,11 +768,32 @@ def main() -> None:
     for x in a_mano:
         print(f"  a mano: {x}")
     if a.dry or a.verificar:
-        sys.exit(0 if plan.ok else 1)
+        return 0 if plan.ok else 1
     print(f"copia del pen: {respaldar(a.carpeta, fecha)}")
     # lo de a mano se vuelve a planear despues del SYNC, contra el pen de ese momento
-    a_mano = [x for x in a_mano if x.endswith("(--sin-borrar)")]
-    sys.exit(sincronizar(a.carpeta, pen0, plan, not a.sin_borrar, a_mano))
+    a_mano[:] = [x for x in a_mano if x.endswith("(--sin-borrar)")]
+    return sincronizar(a.carpeta, pen0, plan, not a.sin_borrar, a_mano)
+
+
+def con_diagnostico(a: argparse.Namespace, modo_: str) -> int:
+    """`correr` con su diagnostico: lecturas y capturas guardadas, veredicto y pendiente al final."""
+    from plomo import pen_pendiente as pp
+    return pp.correr_con_diagnostico(modo_, lambda a_mano: correr(a, a_mano), _armar_pendiente,
+                                     carpeta=a.diagnostico, abre_rekordbox=modo_ in ABREN_REKORDBOX)
+
+
+def main(argv: list[str] | None = None) -> None:
+    argv = list(sys.argv[1:] if argv is None else argv)
+    a = argumentos().parse_args(argv)
+    modo_ = modo(a)
+    if a.pendiente and not a.fondo:
+        sys.exit(calcular_pendiente())
+    if not a.pendiente:
+        chequear_arranque(a.carpeta)
+    if a.fondo:
+        from plomo import pen_pendiente as pp
+        sys.exit(pp.lanzar_en_fondo(Path(__file__).resolve(), argv, modo_, modo_ in ABREN_REKORDBOX))
+    sys.exit(con_diagnostico(a, modo_))
 
 
 if __name__ == "__main__":
