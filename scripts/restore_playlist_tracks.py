@@ -12,6 +12,9 @@ sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 # emergencia de la base: fallaban con ImportError justo cuando mas se necesitan.
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'src'))
 from plomo import config
+# Los numeros de cambio salen del contador de Rekordbox (next_usn), no del MAX(rb_local_usn) de
+# una tabla: con eso el sync al pen no ve el cambio (el 157, 2026-10-20).
+from plomo.rekordbox_db import next_usn
 import sqlcipher3
 from datetime import datetime
 
@@ -67,7 +70,6 @@ print(f"  {len(pl_map)} playlists mapeadas")
 # Restaurar tracks en cada playlist
 print("\nRestaurando tracks...")
 total_added = 0
-max_usn = live.execute("SELECT MAX(rb_local_usn) FROM djmdSongPlaylist").fetchone()[0] or 0
 
 playlists = dead.execute(
     "SELECT ID, Name FROM djmdPlaylist WHERE rb_local_deleted=0 AND Attribute=0"
@@ -100,12 +102,11 @@ for old_pl_id, pl_name in playlists:
         new_cid = dead_to_live.get(str(old_cid))
         if not new_cid:
             continue
-        max_usn += 1
         live.execute("""INSERT INTO djmdSongPlaylist
             (ID,PlaylistID,ContentID,TrackNo,UUID,rb_data_status,rb_local_data_status,
              rb_local_deleted,rb_local_synced,usn,rb_local_usn,created_at,updated_at)
             VALUES(?,?,?,?,?,0,0,0,0,NULL,?,?,?)""",
-            (safe_id(), new_pl_id, new_cid, track_no, str(uuid_lib.uuid4()), max_usn, ts, ts))
+            (safe_id(), new_pl_id, new_cid, track_no, str(uuid_lib.uuid4()), next_usn(live), ts, ts))
         added += 1
 
     if added > 0:

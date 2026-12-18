@@ -35,6 +35,7 @@ import psutil  # noqa: E402
 import sqlcipher3  # noqa: E402
 
 from plomo import config  # noqa: E402
+from plomo.rekordbox_db import next_usn  # noqa: E402
 
 RAIZ = config.MUSIC_LIBRARY_ROOT
 DEPOSITO = RAIZ / "Biblioteca"
@@ -112,15 +113,14 @@ def main() -> None:
     shutil.copy2(config.REKORDBOX_DB_PATH, backup)
     print(f"\n  backup -> {backup}")
 
-    usn = con.execute("SELECT MAX(rb_local_usn) FROM djmdContent").fetchone()[0] or 0
     sacadas = movidos = fallos = 0
     ahora = dt.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     for cid, ruta in sobrantes:
         try:
-            usn += 1
+            # numero del contador de Rekordbox: con MAX(rb_local_usn) el sync al pen no ve la baja
             con.execute(
                 "UPDATE djmdContent SET rb_local_deleted=1, rb_local_usn=?, "
-                "updated_at=? WHERE ID=?", (usn, ahora, cid))
+                "updated_at=? WHERE ID=?", (next_usn(con), ahora, cid))
             con.commit()
             sacadas += 1
         except Exception as e:  # noqa: BLE001

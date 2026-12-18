@@ -33,7 +33,7 @@ ESCRIBEN = {
     "repair_db.py", "recover_db.py", "vacuum_db.py", "reorganize_library.py",
     "tidy_library.py", "strip_anlz_loops.py",
     # db_audit hace soft-delete de tracks, reasigna entradas de playlist y mueve
-    # archivos. Sin --dry escribe, y se habia colado fuera de esta lista.
+    # archivos. Desde el 2026-12-18 escribe solo con --aplicar (ESCRIBE_SOLO_CON).
     "db_audit.py", "undo_import.py",
     # Toda la ola de scripts nuevos de septiembre estaba sin proteger: la lista
     # se actualizo por ultima vez con db_audit.py y nadie la volvio a mirar.
@@ -76,6 +76,7 @@ ESCRIBE_SOLO_CON = {
     "tidy_library.py": "--si",
     "build_arbol.py": "--escribir",
     "purgar_borrados.py": "--si",
+    "db_audit.py": "--aplicar",
 }
 # Lo que corta un comando en tramos. `2>&1` se saca antes: no separa nada.
 _REDIRECCION = re.compile(r"\d*>&\d+")

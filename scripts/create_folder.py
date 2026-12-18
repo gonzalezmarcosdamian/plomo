@@ -23,7 +23,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 import sqlcipher3  # noqa: E402
 
 from plomo import config  # noqa: E402
-from plomo.rekordbox_db import RekordboxDB  # noqa: E402
+from plomo.rekordbox_db import RekordboxDB, next_usn  # noqa: E402
 
 
 def safe_id() -> str:
@@ -64,14 +64,15 @@ def main() -> None:
 
     pl_id = safe_id()
     ts = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-    max_usn = con.execute("SELECT MAX(rb_local_usn) FROM djmdPlaylist").fetchone()[0] or 0
+    # el numero sale del contador de Rekordbox (next_usn), no del MAX(rb_local_usn) de la tabla:
+    # con eso el sync al pen no ve el cambio (el 157, 2026-10-20)
     con.execute(
         """INSERT INTO djmdPlaylist
            (ID, Seq, Name, ImagePath, Attribute, ParentID, SmartList, UUID,
             rb_data_status, rb_local_data_status, rb_local_deleted, rb_local_synced,
             usn, rb_local_usn, created_at, updated_at)
            VALUES (?,0,?,NULL,1,?,NULL,?,0,0,0,0,NULL,?,?,?)""",
-        (pl_id, args.name, parent, str(uuid_lib.uuid4()), max_usn + 1, ts, ts),
+        (pl_id, args.name, parent, str(uuid_lib.uuid4()), next_usn(con), ts, ts),
     )
     con.commit()
     print("Integridad:", con.execute("PRAGMA integrity_check").fetchone()[0])

@@ -61,6 +61,7 @@ import psutil  # noqa: E402
 import sqlcipher3  # noqa: E402
 
 from plomo import config  # noqa: E402
+from plomo.rekordbox_db import next_usn  # noqa: E402
 
 # Tablas de entidad fusionables: op -> (tabla, columna en djmdContent, columna nombre)
 ENTIDADES = {
@@ -273,15 +274,17 @@ def plan_entidad(con, tabla: str, columna: str, namecol: str,
 # ------------------------------------------------------------------- ejecucion
 
 def escribir_espacios(con, plan, ahora: str) -> tuple[int, int]:
-    """Un UPDATE y un commit por track. Un fallo no arrastra a los demas."""
-    usn = con.execute("SELECT MAX(rb_local_usn) FROM djmdContent").fetchone()[0] or 0
+    """Un UPDATE y un commit por track. Un fallo no arrastra a los demas.
+
+    Cada fila lleva un numero del contador de Rekordbox (next_usn), dentro de su transaccion:
+    con el MAX(rb_local_usn) de una tabla el sync al pen no ve el cambio (el 157, 2026-10-20).
+    """
     ok = fallos = 0
     for cid, viejo, nuevo in plan:
         try:
-            usn += 1
             con.execute(
                 "UPDATE djmdContent SET Title=?, rb_local_usn=?, updated_at=? WHERE ID=?",
-                (nuevo, usn, ahora, cid),
+                (nuevo, next_usn(con), ahora, cid),
             )
             con.commit()
             ok += 1
@@ -300,8 +303,6 @@ def escribir_entidad(con, tabla: str, columna: str, namecol: str,
     una operacion de sync que Rekordbox tiene que decidir, y una fila de sello
     sin uso no molesta a nadie.
     """
-    usn_tabla = con.execute(f"SELECT MAX(rb_local_usn) FROM {tabla}").fetchone()[0] or 0
-    usn_content = con.execute("SELECT MAX(rb_local_usn) FROM djmdContent").fetchone()[0] or 0
     columnas = [columna] + COLUMNAS_EXTRA.get(tabla, [])
     ok = fallos = 0
 
@@ -314,16 +315,14 @@ def escribir_entidad(con, tabla: str, columna: str, namecol: str,
                         (perdedor,),
                     ).fetchall()
                     for (cid,) in afectados:
-                        usn_content += 1
                         con.execute(
                             f"UPDATE djmdContent SET {col}=?, rb_local_usn=?, "
                             f"updated_at=? WHERE ID=?",
-                            (ganador, usn_content, ahora, cid),
+                            (ganador, next_usn(con), ahora, cid),
                         )
-            usn_tabla += 1
             con.execute(
                 f"UPDATE {tabla} SET {namecol}=?, rb_local_usn=?, updated_at=? WHERE ID=?",
-                (final, usn_tabla, ahora, ganador),
+                (final, next_usn(con), ahora, ganador),
             )
             con.commit()          # commit por grupo fusionado
             ok += 1
@@ -334,10 +333,9 @@ def escribir_entidad(con, tabla: str, columna: str, namecol: str,
 
     for eid, viejo, nuevo in renombres:
         try:
-            usn_tabla += 1
             con.execute(
                 f"UPDATE {tabla} SET {namecol}=?, rb_local_usn=?, updated_at=? WHERE ID=?",
-                (nuevo, usn_tabla, ahora, eid),
+                (nuevo, next_usn(con), ahora, eid),
             )
             con.commit()
             ok += 1
@@ -356,7 +354,6 @@ def borrar_vacias(con, tabla: str, columna: str, vacias: list,
     fila sigue en la tabla para que el sync sepa que desaparecio. Antes de tocar
     cada fila se vuelve a contar el uso — si alguien quedo colgado, se saltea.
     """
-    usn_tabla = con.execute(f"SELECT MAX(rb_local_usn) FROM {tabla}").fetchone()[0] or 0
     columnas = [columna] + COLUMNAS_EXTRA.get(tabla, [])
     ok = saltadas = 0
     for eid, nombre in vacias:
@@ -371,10 +368,9 @@ def borrar_vacias(con, tabla: str, columna: str, vacias: list,
             print(f"    [SALTEADA] {tabla} {nombre!r} todavia tiene tracks")
             continue
         try:
-            usn_tabla += 1
             con.execute(
                 f"UPDATE {tabla} SET rb_local_deleted=1, rb_local_usn=?, updated_at=? "
-                f"WHERE ID=?", (usn_tabla, ahora, eid))
+                f"WHERE ID=?", (next_usn(con), ahora, eid))
             con.commit()
             ok += 1
         except Exception as e:  # noqa: BLE001

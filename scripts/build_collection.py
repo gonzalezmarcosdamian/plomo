@@ -45,6 +45,7 @@ sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 
 from plomo import config
+from plomo.rekordbox_db import next_usn
 import sqlcipher3
 
 # ─── Configuracion ────────────────────────────────────────────────────────────
@@ -136,8 +137,8 @@ def get_or_create_folder(con, name: str, parent_id: str | None, ts: str) -> str:
     con.execute("""INSERT INTO djmdPlaylist
         (ID,Name,Attribute,ParentID,UUID,rb_data_status,rb_local_data_status,
          rb_local_deleted,rb_local_synced,usn,rb_local_usn,created_at,updated_at)
-        VALUES(?,?,1,?,?,0,0,0,0,NULL,1,?,?)""",
-        (pid, name, parent_id, str(uuid_lib.uuid4()), ts, ts))
+        VALUES(?,?,1,?,?,0,0,0,0,NULL,?,?,?)""",
+        (pid, name, parent_id, str(uuid_lib.uuid4()), next_usn(con), ts, ts))
     return pid
 
 def get_or_create_playlist(con, name: str, parent_id: str, ts: str) -> str:
@@ -151,13 +152,15 @@ def get_or_create_playlist(con, name: str, parent_id: str, ts: str) -> str:
     con.execute("""INSERT INTO djmdPlaylist
         (ID,Name,Attribute,ParentID,UUID,rb_data_status,rb_local_data_status,
          rb_local_deleted,rb_local_synced,usn,rb_local_usn,created_at,updated_at)
-        VALUES(?,?,0,?,?,0,0,0,0,NULL,1,?,?)""",
-        (pid, name, parent_id, str(uuid_lib.uuid4()), ts, ts))
+        VALUES(?,?,0,?,?,0,0,0,0,NULL,?,?,?)""",
+        (pid, name, parent_id, str(uuid_lib.uuid4()), next_usn(con), ts, ts))
     return pid
 
 def fill_playlist(con, playlist_id: str, tracks: list[dict], ts: str):
     con.execute("DELETE FROM djmdSongPlaylist WHERE PlaylistID=?", (playlist_id,))
-    max_usn = con.execute("SELECT MAX(rb_local_usn) FROM djmdSongPlaylist").fetchone()[0] or 0
+    # numeros del contador de Rekordbox, reservados de una: con MAX(rb_local_usn) de la tabla
+    # el sync al pen no ve el cambio (el 157, 2026-10-20)
+    max_usn = next_usn(con, len(tracks)) - 1 if tracks else 0
     for i, t in enumerate(tracks, 1):
         max_usn += 1
         con.execute("""INSERT INTO djmdSongPlaylist

@@ -13,6 +13,9 @@ sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 # emergencia de la base: fallaban con ImportError justo cuando mas se necesitan.
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'src'))
 from plomo import config
+# Los numeros de cambio salen del contador de Rekordbox (next_usn), no del MAX(rb_local_usn) de
+# una tabla ni de un 1 fijo: con eso el sync al pen no ve el cambio (el 157, 2026-10-20).
+from plomo.rekordbox_db import next_usn
 import sqlcipher3
 from datetime import datetime
 
@@ -76,8 +79,8 @@ for old_id, name, attr, parent_id, seq in dead_playlists:
     live.execute("""INSERT INTO djmdPlaylist
         (ID,Name,Attribute,ParentID,Seq,UUID,rb_data_status,rb_local_data_status,
          rb_local_deleted,rb_local_synced,usn,rb_local_usn,created_at,updated_at)
-        VALUES(?,?,?,?,?,?,0,0,0,0,NULL,1,?,?)""",
-        (new_id, name, attr, new_parent, seq or 0, str(uuid_lib.uuid4()), ts, ts))
+        VALUES(?,?,?,?,?,?,0,0,0,0,NULL,?,?,?)""",
+        (new_id, name, attr, new_parent, seq or 0, str(uuid_lib.uuid4()), next_usn(live), ts, ts))
 
     if attr == 1:
         created_folders += 1
@@ -125,20 +128,18 @@ for old_id, name, attr, parent_id, seq in dead_playlists:
         continue  # Ya tiene tracks, no sobreescribir
 
     # Verificar que los ContentIDs existen en el live DB
-    max_usn = live.execute("SELECT MAX(rb_local_usn) FROM djmdSongPlaylist").fetchone()[0] or 0
     added = 0
     for content_id, track_no in tracks:
         exists = live.execute(
             "SELECT 1 FROM djmdContent WHERE ID=? AND rb_local_deleted=0", (str(content_id),)
         ).fetchone()
         if exists:
-            max_usn += 1
             live.execute("""INSERT INTO djmdSongPlaylist
                 (ID,PlaylistID,ContentID,TrackNo,UUID,rb_data_status,rb_local_data_status,
                  rb_local_deleted,rb_local_synced,usn,rb_local_usn,created_at,updated_at)
                 VALUES(?,?,?,?,?,0,0,0,0,NULL,?,?,?)""",
                 (safe_id(), new_pl_id, content_id, track_no,
-                 str(uuid_lib.uuid4()), max_usn, ts, ts))
+                 str(uuid_lib.uuid4()), next_usn(live), ts, ts))
             added += 1
 
     if added > 0:

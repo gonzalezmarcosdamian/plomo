@@ -42,6 +42,7 @@ import psutil  # noqa: E402
 import sqlcipher3  # noqa: E402
 
 from plomo import config  # noqa: E402
+from plomo.rekordbox_db import next_usn  # noqa: E402
 
 RAIZ = config.MUSIC_LIBRARY_ROOT
 DEPOSITO = RAIZ / "Biblioteca"
@@ -201,7 +202,6 @@ def fase_b(ejecutar: bool, con_relink: bool) -> None:
     print(f"\n  backup -> {backup}")
 
     con = _conectar()
-    usn = con.execute("SELECT MAX(rb_local_usn) FROM djmdContent").fetchone()[0] or 0
     movidos = fallos = saltados = 0
     for origen, destino, cid in mudanzas:
         if destino.exists():
@@ -213,10 +213,10 @@ def fase_b(ejecutar: bool, con_relink: bool) -> None:
         # lado con la DB apuntando al viejo: el track desaparece de Rekordbox.
         try:
             destino.parent.mkdir(parents=True, exist_ok=True)
-            usn += 1
+            # numero del contador de Rekordbox: con MAX(rb_local_usn) el sync al pen no lo ve
             con.execute(
                 "UPDATE djmdContent SET FolderPath=?, rb_local_usn=? WHERE ID=?",
-                (_rb(destino), usn, cid))
+                (_rb(destino), next_usn(con), cid))
             shutil.move(str(origen), str(destino))
             con.commit()
             movidos += 1

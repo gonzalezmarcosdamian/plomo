@@ -42,6 +42,7 @@ import psutil  # noqa: E402
 import sqlcipher3  # noqa: E402
 
 from plomo import config  # noqa: E402
+from plomo.rekordbox_db import next_usn  # noqa: E402
 
 EJECUTAR = "--si" in sys.argv
 SOLO_MUDANZA = "--solo-mudanza" in sys.argv
@@ -166,16 +167,16 @@ def main() -> None:
     print(f"\n  backup -> {backup}")
 
     # El USN se actualiza junto con el path: escribir uno sin el otro deja la
-    # fila inconsistente para el sync, que es como quedo la mudanza de hoy.
-    usn = con.execute("SELECT MAX(rb_local_usn) FROM djmdContent").fetchone()[0] or 0
+    # fila inconsistente para el sync, que es como quedo la mudanza de hoy. Sale
+    # del contador de Rekordbox (next_usn), no del MAX(rb_local_usn) de la tabla:
+    # con eso el sync al pen no ve el cambio (el 157, 2026-10-20).
     ahora = dt.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     ok = fallos = 0
     for cid, nuevo, _ in plan:
         try:
-            usn += 1
             con.execute(
                 "UPDATE djmdContent SET FolderPath=?, rb_local_usn=?, updated_at=? "
-                "WHERE ID=?", (nuevo, usn, ahora, str(cid)))
+                "WHERE ID=?", (nuevo, next_usn(con), ahora, str(cid)))
             con.commit()
             ok += 1
         except Exception as e:  # noqa: BLE001 — un fallo no aborta la tanda

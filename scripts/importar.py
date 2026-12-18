@@ -164,7 +164,10 @@ def main() -> None:
     else:
         print("\nEl Inbox no tiene nada sin importar.")
 
-    correr("scripts/post_import.py")
+    # --sin-backup: el backup verificado de esta corrida es el "antes_importar" de arriba. Si
+    # post_import rompe algo, restaurarlo pierde el import de Rekordbox, pero los archivos siguen
+    # en el Inbox (el archivado va despues) y correr esto de nuevo los vuelve a importar.
+    correr("scripts/post_import.py", "--sin-backup")
     correr("scripts/import_all.py", "--archive")
 
     print("\n=== IMPORTACION TERMINADA ===")
