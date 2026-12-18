@@ -17,6 +17,15 @@ SALTO DE DENSIDAD entre temas consecutivos. Los temas son los mismos; lo que
 cambia es que los de densidad baja no queden todos juntos ni pegados a los mas
 densos.
 
+La rueda sigue la regla (v1.23.0): cada pase paga `armonia.costo_por_distancia`
+con `select_set.costo_cam`, y solo hay tope si el config del set lo pide
+(`max_camelot`: el 159 va de a uno), si se pasa --cam, o si la regla vuelve a ser
+dura. Hasta la v1.23.0 el tope de 2 de la regla filtraba siempre y cada paso
+cobraba 0.8.
+
+Los sets que el DJ toco (150 y 159) se pueden ver en --dry pero no se escriben sin
+--forzar: el orden del 150 es el modelo de las Sessions, no algo a corregir.
+
 USO
 ---
     python scripts/reordenar_groove.py 143 --peso 3 --dry
@@ -34,10 +43,13 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ / "src"))
+sys.path.insert(0, str(RAIZ / "scripts"))
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 from plomo.camelot import distance as cam  # noqa: E402
-from plomo.rules import R  # noqa: E402
+from plomo.rules import R, pedido_del_set  # noqa: E402
+from plomo.usados import SETS_TOCADOS  # noqa: E402
+from select_set import costo_cam  # noqa: E402
 
 TOLERANCIA_GROOVE = 1.5     # cuanto puede cambiar la densidad sin que moleste
 PISO_GROOVE = 12.0          # debajo de esto el tema no sostiene el groove solo
@@ -50,9 +62,12 @@ def main() -> None:
     ap.add_argument("--cierre-denso", type=int, default=0,
                     help="cuantos temas del final tienen que sostener el groove")
     ap.add_argument("--cam", type=int, default=None,
-                    help="tope de Camelot para ESTE reorden; por defecto el de la regla")
+                    help="tope de rueda para ESTE reorden; si no, el que pida el config del set "
+                         "(max_camelot) o ninguno: cada salto paga armonia.costo_por_distancia")
     ap.add_argument("--beam", type=int, default=4000)
     ap.add_argument("--dry", action="store_true")
+    ap.add_argument("--forzar", action="store_true",
+                    help="escribe aunque sea un set que el DJ toco (150, 159)")
     args = ap.parse_args()
 
     POOL = {t["id"]: t for t in json.loads((RAIZ / "data/pool.json").read_text(encoding="utf-8"))}
@@ -74,11 +89,12 @@ def main() -> None:
         v = P.get(c)
         return v.get("E", POOL[c]["energy"]) if isinstance(v, dict) else POOL[c]["energy"]
 
-    max_cam = args.cam or R.get("armonia.max_camelot_dist", 2)
+    max_cam = R.tope("armonia.max_camelot_dist",
+                     args.cam if args.cam is not None else pedido_del_set(args.num, "max_camelot"))
     max_bpm = R.get("bpm.max_salto", 3.0)
 
     def enlaza(a, b):
-        return (cam(POOL[a]["key"], POOL[b]["key"]) <= max_cam
+        return ((max_cam is None or cam(POOL[a]["key"], POOL[b]["key"]) <= max_cam)
                 and abs(POOL[a]["bpm"] - POOL[b]["bpm"]) <= max_bpm)
 
     hi = max(E(c) for c in ids)
@@ -95,7 +111,7 @@ def main() -> None:
         k = max(0.0, abs(E(c) - arco(len(seq))) - 0.9) * 3.0
         if seq:
             p = seq[-1]
-            k += cam(POOL[p]["key"], POOL[c]["key"]) * 0.8
+            k += costo_cam(cam(POOL[p]["key"], POOL[c]["key"]))
             k += abs(POOL[p]["bpm"] - POOL[c]["bpm"]) * 0.4
             # El salto de densidad, PERO poco: castigarlo fuerte agrupa a los
             # densos adelante y deja el ultimo tercio entero sin groove, que es
@@ -146,7 +162,7 @@ def main() -> None:
               f"| salto medio {st.mean(saltos):.2f} | {es[0]:.1f} -> {es[-1]:.1f} "
               f"cima al {es.index(max(es)) / (n - 1):.0%} | racha energia {peor}")
 
-    print(f"{doc['name'][:54]}")
+    print(f"{doc['name'][:54]}  (rueda: {'tope ' + str(max_cam) if max_cam is not None else 'sin tope, costo por distancia'})")
     informe(ids, "antes")
     informe(mejor, "despues")
     print()
@@ -159,6 +175,8 @@ def main() -> None:
     if args.dry:
         print("\n--dry: no se escribio nada")
         return
+    if str(args.num) in SETS_TOCADOS and not args.forzar:
+        sys.exit(f"\nel {args.num} lo toco el DJ: no se reescribe su orden (--forzar si de verdad hace falta)")
     doc["tracks"] = [{"artist": POOL[c]["artist"], "title": POOL[c]["title"], "content_id": c}
                      for c in mejor]
     doc["keep_order"] = True

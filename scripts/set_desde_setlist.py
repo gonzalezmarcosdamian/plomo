@@ -45,6 +45,10 @@ from plomo.rules import R  # noqa: E402
 from select_set import select, camelot  # noqa: E402
 
 TOPE_ARTISTA = R.get("repeticion.max_por_artista_en_set")
+# El salto de BPM del modo tocable es el de la regla. Era un 2.0 a mano desde el
+# 2026-09-10, de antes de que la regla subiera a 3.0 (2026-09-21: con 2 el solver daba
+# 0% de saltos mayores, mas rigido que cualquier profesional).
+MAX_BPM = R.get("bpm.max_salto")
 
 _P = re.compile(r"[(\[]([^)\]]*)[)\]]")
 _N = re.compile(r"[^a-z0-9]")
@@ -175,7 +179,7 @@ def main() -> None:
         n = args.n or min(len(anclas), 20)
         # bonus alto a proposito: el solver tiene que preferir el material real
         # del DJ y recurrir a la biblioteca solo donde el puente no existe.
-        best = select(cand, n, lo, hi, max_bpm_jump=2.0,
+        best = select(cand, n, lo, hi, max_bpm_jump=MAX_BPM,
                       prefer=ancla_ids, bonus=25.0, max_per_artist=TOPE_ARTISTA, beam=3000)
         if not best:
             sys.exit("sin solucion — ampliar el rango o bajar --n")

@@ -22,6 +22,17 @@ temas), BPM imposibles (122122) y 22 energias 1.4 del bug viejo. Un BPM fuera de
 energia exacta 1.4 se descartan. Los pases con key de Rekordbox en los dos temas se reportan
 aparte. `--crudo` repite la lectura vieja, para comparar.
 
+Desde la v1.23.1 de las reglas (2026-12-18):
+- Una transicion es un par de posiciones CONSECUTIVAS del setlist: un hueco no es una
+  transicion (antes se emparejaban los temas que quedaban a los lados del hueco).
+- Una regla con `duro: false` no se juzga como tope (REFUTADA/SOSTENIDA): si tiene tabla
+  de costo (la rueda: armonia.costo_por_distancia) se mide si la tabla sigue la
+  distribucion de los pros, distancia por distancia, con su error de muestreo.
+- Se mide la separacion entre temas del mismo productor (repeticion.separacion_minima):
+  cuantos sets pegan dos del mismo productor y cuantos repiten a menos de 3 temas, en los
+  tres corpus. En la referencia no cuentan las producciones del propio DJ del set (ni las
+  del otro en un b2b), y la cifra principal es sin los b2b.
+
 Uso:
     python scripts/backtest_rules.py                # todo lo que haya
     python scripts/backtest_rules.py --solo-propio
@@ -32,6 +43,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
+import re
 import statistics
 import sys
 from collections import Counter
@@ -54,6 +67,16 @@ UMBRAL_REFUTACION = 0.15  # >15% de violaciones en sets reales refuta una regla 
 # falso es peor que ninguno porque despues se usa para cambiar una regla.
 N_MINIMO_PARA_REFUTAR = 40
 ENERGIA_DEL_BUG = 1.4  # el valor que daba el bug viejo de energia (resuelto el 2026-12-17)
+# Cuantos errores estandar puede apartarse un costo de la tabla del que sale de los pros
+# antes de decir que hay que ajustarlo. Con 2, una distancia rara (la 7 aparece una vez en
+# 320 pases) no pide ajuste por ruido; una comun (la 1, ~70 pases) si, si se aparta.
+ERRORES_ESTANDAR_TOLERADOS = 2.0
+# Lo que se redondea al escribir la tabla (un decimal): menos que esto no es un desvio.
+REDONDEO_TABLA = 0.05
+# Artistas que no son nadie: un tema sin identificar no es una repeticion de productor.
+NO_SON_PRODUCTORES = frozenset({"id", "unknown", "?", ""})
+# Un b2b se reconoce en el nombre del DJ del setlist ("Guy J b2b Guy Mantzur").
+B2B = re.compile(r"\s+b2b\s+", re.I)
 
 
 # -- carga de corpus --------------------------------------------------------
@@ -91,7 +114,7 @@ def _corpus_releido(tracks: list[dict], indice: dict[str, dict] | None) -> tuple
         datos, hecho = releer(t, indice)
         limpieza += hecho
         out.append({"artist": t.get("artist", ""), "title": t.get("title", ""), **datos,
-                    "label": t.get("label", "")})
+                    "label": t.get("label", ""), "pos": t.get("pos"), "es_id": bool(t.get("es_id"))})
     return out, limpieza
 def _pool_indices() -> tuple[dict[str, dict], dict[str, dict]]:
     """Pool indexado por ContentID y por artista+titulo.
@@ -136,6 +159,7 @@ def corpus_propio(incluir_pools: bool = False) -> list[dict]:
                     _COBERTURA[2] += 1
             tracks.append({
                 "artist": t.get("artist", ""), "title": t.get("title", ""),
+                "pos": len(tracks) + 1,
                 "key": m["key"] if m else None,
                 "bpm": m["bpm"] if m else None,
                 "energy": m["energy"] if m else None,
@@ -186,17 +210,28 @@ def corpus_referencia(indice: dict[str, dict] | None = None) -> list[dict]:
         if tracks:
             sets.append({
                 "nombre": f"{d.get('dj')} - {d.get('evento', '')}".strip(" -"),
-                "origen": f.name, "tracks": tracks, "limpieza": limpieza})
+                "origen": f.name, "tracks": tracks, "limpieza": limpieza,
+                "dj": d.get("dj") or ""})
     return sets
 
 
 # -- metricas ---------------------------------------------------------------
+def _consecutivos(a: dict, b: dict) -> bool:
+    """Si a y b son posiciones seguidas del set. Sin posicion (corpus viejos), se asume que si."""
+    pa, pb = a.get("pos"), b.get("pos")
+    return pa is None or pb is None or pb == pa + 1
+
+
 def _pares(sets: list[dict], campo: str):
-    """Transiciones consecutivas donde ambos tracks tienen el campo cargado."""
+    """Transiciones consecutivas donde ambos tracks tienen el campo cargado.
+
+    Un hueco no es una transicion: si entre a y b falta una posicion del setlist, el par
+    no se cuenta (antes se contaba como si se hubieran mezclado).
+    """
     for s in sets:
         ts = s["tracks"]
         for a, b in zip(ts, ts[1:]):
-            if a.get(campo) is not None and b.get(campo) is not None:
+            if a.get(campo) is not None and b.get(campo) is not None and _consecutivos(a, b):
                 yield s, a, b
 
 
@@ -217,6 +252,94 @@ def _bpm(js: list[float]) -> dict:
         "p90": round(sorted(js)[int(len(js) * 0.9)], 2),
         "max": round(max(js), 2),
     }
+
+
+def _productores_del_dj(dj: str, names) -> set[str]:
+    """Los nombres del DJ del set, y los dos de un b2b, como los cuenta names()."""
+    return {n for parte in B2B.split(dj or "") for n in names(parte, "")} if dj else set()
+
+
+def separacion(sets: list[dict], separacion_minima: int | None = None) -> dict:
+    """Cuanto separan los sets dos temas del mismo productor (contando remixers).
+
+    Mismo criterio que select_set.py: `names()` de artista y titulo. Una repeticion es cada
+    vez que un productor vuelve; su distancia, cuantas posiciones hay desde la vez anterior
+    (1 = pegados). Los temas sin identificar ocupan su lugar pero no son nadie. El MISMO tema
+    listado dos veces tampoco es una repeticion de productor: en los setlists de referencia
+    hay 226 temas repetidos dentro de su set, 73 pegados a si mismos, que son artefactos del
+    tracklist (un ID largo partido en dos) y no dos temas del mismo productor. Contarlos
+    inflaba la medida: 44.5% de sets que pegan contra 33.6% sin ellos. En un setlist de
+    referencia tampoco cuentan las producciones del propio DJ (ni del otro en un b2b): que
+    un DJ toque tres temas suyos es otra pregunta.
+
+    Devuelve el % de sets que pegan dos del mismo productor, el % que repite a menos de 3
+    temas (lo que prohibia el MIN_GAP=3 del codigo hasta la v1.22.0), y de todas las
+    repeticiones, que % esta a menos de 3 y de 5 (el 5 escrito hasta la v1.22.0).
+    `viol_pct` es el % de repeticiones a menos de `separacion_minima`: con 1 no hay ninguna.
+    """
+    from select_set import names  # import aca: select_set carga indices al importarse
+    from plomo.matching import clave
+    if separacion_minima is None:
+        separacion_minima = R.get("repeticion.separacion_minima")
+    n_sets = pegan = menos3 = 0
+    distancias: list[int] = []
+    for s in sets:
+        propios = _productores_del_dj(s.get("dj", ""), names)
+        ultima: dict[str, int] = {}
+        temas: set[str] = set()
+        ds_set: list[int] = []
+        for i, t in enumerate(s["tracks"], 1):
+            if t.get("es_id"):
+                continue
+            tema = clave(t.get("artist") or "", t.get("title") or "")
+            if tema in temas:
+                continue
+            temas.add(tema)
+            pos = t.get("pos") or i
+            for prod in names(t.get("artist") or "", t.get("title") or "") - NO_SON_PRODUCTORES - propios:
+                if prod in ultima:
+                    ds_set.append(pos - ultima[prod])
+                ultima[prod] = pos
+        n_sets += 1
+        pegan += any(d == 1 for d in ds_set)
+        menos3 += any(d < 3 for d in ds_set)
+        distancias += ds_set
+    if not n_sets:
+        return {"n_sets": 0}
+    n = len(distancias)
+    return {
+        "n_sets": n_sets,
+        "sets_pegan_pct": pegan / n_sets,
+        "sets_menos_de_3_pct": menos3 / n_sets,
+        "n": n,
+        "rep_pegadas_pct": sum(d == 1 for d in distancias) / n if n else 0.0,
+        "rep_menos_de_3_pct": sum(d < 3 for d in distancias) / n if n else 0.0,
+        "rep_menos_de_5_pct": sum(d < 5 for d in distancias) / n if n else 0.0,
+        "viol_pct": sum(d < separacion_minima for d in distancias) / n if n else 0.0,
+        "separacion_minima": separacion_minima,
+    }
+
+
+def ajuste_costo(dist: dict[int, int], tabla: dict) -> dict:
+    """Si una tabla de costo por distancia sigue la distribucion de los pros.
+
+    La tabla de la rueda es -ln(p_d / p_0): lo raro que es la distancia d comparada con
+    quedarse en la key. Se recalcula con los conteos de hoy (+1 por distancia, como la
+    tabla) y se compara costo por costo. El error estandar de ln(n_0/n_d) es
+    sqrt(1/n_0 + 1/n_d): una distancia con pocos pases tiene mucho margen, una comun poco.
+    Una distancia pide ajuste si se aparta mas de ERRORES_ESTANDAR_TOLERADOS errores (y mas
+    que el redondeo a un decimal con que se escribe la tabla).
+    """
+    filas = []
+    n0 = dist.get(0, 0) + 1
+    costos = {int(k): float(v) for k, v in tabla.items()}
+    for d, costo in sorted(costos.items()):
+        nd = dist.get(d, 0) + 1
+        medido = math.log(n0 / nd)
+        ee = math.sqrt(1 / n0 + 1 / nd)
+        filas.append({"d": d, "pases": nd - 1, "tabla": costo, "pros": round(medido, 2), "ee": round(ee, 2),
+                      "ok": abs(costo - medido) <= max(ERRORES_ESTANDAR_TOLERADOS * ee, REDONDEO_TABLA)})
+    return {"n": sum(dist.values()), "filas": filas, "ok": all(f["ok"] for f in filas)}
 
 
 def medir(sets: list[dict]) -> dict:
@@ -308,19 +431,65 @@ def medir(sets: list[dict]) -> dict:
             "media_max_artista": round(statistics.mean(por_artista), 2),
             "max_sello_observado": max(por_sello) if por_sello else None,
         }
+
+    # separacion entre temas del mismo productor; en la referencia, la cifra principal es
+    # sin los b2b (dos DJs se pasan temas del mismo productor a proposito) y aparte con ellos
+    sin_b2b = [s for s in sets if not B2B.search(s.get("dj", ""))]
+    out["separacion"] = separacion(sin_b2b)
+    if len(sin_b2b) < len(sets):
+        out["separacion_con_b2b"] = separacion(sets)
     return out
 
 
 # -- veredictos -------------------------------------------------------------
+def _pct(m: dict | None, campo: str = "viol_pct") -> str:
+    return f"{m[campo]:.0%}" if m and m.get(campo) is not None else "s/d"
+
+
+def _veredicto_costo(ruta: str, metrica: str, texto: str, v: object, tabla: str | None,
+                     prop: dict, ref: dict, toc: dict) -> dict:
+    """Una regla con duro=false no es un tope: no se refuta ni se sostiene como tal.
+
+    Si tiene tabla de costo, la pregunta es si la tabla sigue a los pros. La fuente es la de
+    la tabla: los pases con key de Rekordbox en los dos temas, si los hay.
+    """
+    m = ref.get(f"{metrica}_rb") or ref.get(metrica)
+    fuente = "con key de Rekordbox en los dos temas" if ref.get(f"{metrica}_rb") else "de referencia"
+    pasan = (f"Pasan de {v}: pros {_pct(m)} (n={m['n'] if m else 0}), lo tocado {_pct(toc.get(metrica))}, "
+             f"lo propio {_pct(prop.get(metrica))} (circular: lo armo el solver).")
+    if not m:
+        return {"veredicto": "SIN DATOS", "detalle": "regla de costo sin pases de referencia para medirla."}
+    if tabla is None or not m.get("dist"):
+        return {"veredicto": "COSTO, NO TOPE",
+                "detalle": f"duro=false: no filtra, asi que no se juzga como tope. En sets reales el "
+                           f"{m['viol_pct']:.0%} de las transiciones " + texto.format(v=v) + f" (n={m['n']})."}
+    aj = ajuste_costo(m["dist"], R.get(tabla))
+    fuera = [f for f in aj["filas"] if not f["ok"]]
+    filas = ", ".join(f"{f['d']}: {f['tabla']:.1f}/{f['pros']:.2f}+-{f['ee']:.2f}" for f in aj["filas"])
+    if m["n"] < N_MINIMO_PARA_REFUTAR:
+        veredicto = "MUESTRA INSUFICIENTE"
+    else:
+        veredicto = "COSTO QUE SIGUE A LOS PROS" if not fuera else "COSTO A AJUSTAR"
+    detalle = (f"duro=false: no se juzga como tope. {tabla} contra los pases {fuente} (n={aj['n']}), "
+               f"distancia: tabla/pros+-error: {filas}. ")
+    detalle += ("Todas dentro de " + f"{ERRORES_ESTANDAR_TOLERADOS:g} errores. " if not fuera else
+                "Se apartan: " + ", ".join(str(f["d"]) for f in fuera) + ". ")
+    return {"veredicto": veredicto, "detalle": detalle + pasan, "ajuste_costo": aj,
+            "tabla": tabla, "referencia_fuente": fuente}
+
+
 def veredictos(prop: dict, ref: dict, toc: dict | None = None) -> list[dict]:
-    """Confronta cada regla dura con lo que hacen los sets reales."""
+    """Confronta cada regla con lo que hacen los sets reales: las duras como tope, las de costo
+    contra la distribucion de los pros."""
     pruebas = [
-        ("armonia.max_camelot_dist", "camelot", "salta la rueda mas de {v}"),
-        ("bpm.max_salto", "bpm", "salta mas de {v} BPM"),
-        ("energia.max_escalon", "escalon_energia", "escalon de energia mayor a {v}"),
+        ("armonia.max_camelot_dist", "camelot", "salta la rueda mas de {v}", "armonia.costo_por_distancia"),
+        ("bpm.max_salto", "bpm", "salta mas de {v} BPM", None),
+        ("energia.max_escalon", "escalon_energia", "escalon de energia mayor a {v}", None),
+        ("repeticion.separacion_minima", "separacion",
+         "repite un productor a menos de {v} temas de la vez anterior", None),
     ]
     out = []
-    for ruta, metrica, texto in pruebas:
+    for ruta, metrica, texto, tabla in pruebas:
         v = R.get(ruta)
         m_ref, m_pro = ref.get(metrica), prop.get(metrica)
         item = {
@@ -332,6 +501,10 @@ def veredictos(prop: dict, ref: dict, toc: dict | None = None) -> list[dict]:
             "n_referencia": m_ref["n"] if m_ref else 0,
         }
         m_toc = (toc or {}).get(metrica)
+        if not R.es_dura(ruta):
+            item.update(_veredicto_costo(ruta, metrica, texto, v, tabla, prop, ref, toc or {}))
+            out.append(item)
+            continue
         if not m_ref and m_toc:
             # Lo tocado no es circular — no lo produjo el solver — pero es la
             # practica propia, no la de un DJ de referencia. Puede mostrar que
@@ -384,6 +557,8 @@ def veredictos(prop: dict, ref: dict, toc: dict | None = None) -> list[dict]:
             item["referencia_rb_viol_pct"], item["n_referencia_rb"] = m_rb["viol_pct"], m_rb["n"]
             item["detalle"] += (f" Con {dato} de Rekordbox en los dos temas (los que el DJ tiene): "
                                 f"{m_rb['viol_pct']:.0%} (n={m_rb['n']}).")
+        if metrica == "separacion":
+            item["detalle"] += " " + _detalle_separacion(prop, ref, toc or {})
         out.append(item)
 
     fuente = ref if ref.get("forma") else (toc or {})
@@ -421,6 +596,23 @@ def veredictos(prop: dict, ref: dict, toc: dict | None = None) -> list[dict]:
             "n_referencia": fuente["forma"]["n_sets"],
         })
     return out
+
+
+def _detalle_separacion(prop: dict, ref: dict, toc: dict) -> str:
+    """Lo que hace cada corpus con dos temas del mismo productor, en una frase."""
+    partes = []
+    for nombre, m in (("pros", ref.get("separacion")), ("lo tocado", toc.get("separacion")),
+                      ("lo propio", prop.get("separacion"))):
+        if m and m.get("n_sets"):
+            partes.append(f"{nombre} {_pct(m, 'sets_pegan_pct')} de los sets pega dos y "
+                          f"{_pct(m, 'sets_menos_de_3_pct')} repite a menos de 3 "
+                          f"({m['n_sets']} sets; de {m['n']} repeticiones, {_pct(m, 'rep_pegadas_pct')} pegadas, "
+                          f"{_pct(m, 'rep_menos_de_3_pct')} a menos de 3 y {_pct(m, 'rep_menos_de_5_pct')} a menos de 5)")
+    con = ref.get("separacion_con_b2b")
+    extra = (f" Con los b2b ({con['n_sets']} sets): {_pct(con, 'sets_pegan_pct')} y "
+             f"{_pct(con, 'sets_menos_de_3_pct')}.") if con else ""
+    return ("Sin b2b ni las producciones del propio DJ: " + "; ".join(partes) + "." + extra
+            + " Lo propio es circular: lo armo el solver.")
 
 
 def sin_lector() -> list[str]:
@@ -470,13 +662,15 @@ def imprimir(nombre: str, m: dict) -> None:
         print(f"  releidos de la biblioteca: {lp.get('releidos', 0)} temas; descartados: "
               f"{lp.get('bpm_descartado', 0)} BPM fuera de 105-135, "
               f"{lp.get('energia_1.4_descartada', 0)} energias 1.4")
+    # una regla de costo no se "viola": se pasa del valor y paga
+    rueda = ("viola>" if R.es_dura("armonia.max_camelot_dist") else "pasa de ") + str(R.get("armonia.max_camelot_dist"))
     if "camelot" in m:
         c = m["camelot"]
-        print(f"  Camelot   n={c['n']:4d}  viola>{R.get('armonia.max_camelot_dist')}: "
+        print(f"  Camelot   n={c['n']:4d}  {rueda}: "
               f"{c['viol_pct']:6.1%}  media={c['media']}  dist={c['dist']}")
     if "camelot_rb" in m:
         c = m["camelot_rb"]
-        print(f"   key RB en los dos temas  n={c['n']:4d}  viola>{R.get('armonia.max_camelot_dist')}: "
+        print(f"   key RB en los dos temas  n={c['n']:4d}  {rueda}: "
               f"{c['viol_pct']:6.1%}  media={c['media']}  dist={c['dist']}")
     if "bpm" in m:
         b = m["bpm"]
@@ -498,6 +692,13 @@ def imprimir(nombre: str, m: dict) -> None:
         r = m["repeticion"]
         print(f"  Repeticion  max artista en un set={r['max_artista_observado']}  "
               f"media={r['media_max_artista']}  max sello={r['max_sello_observado']}")
+    for clave_sep, etiqueta in (("separacion", "Separacion"), ("separacion_con_b2b", " con b2b")):
+        sp = m.get(clave_sep)
+        if sp and sp.get("n_sets"):
+            print(f"  {etiqueta:10s}{sp['n_sets']:4d} sets  pegan dos del mismo productor: {sp['sets_pegan_pct']:.1%}  "
+                  f"repiten a menos de 3: {sp['sets_menos_de_3_pct']:.1%}  | {sp['n']} repeticiones: "
+                  f"pegadas {sp['rep_pegadas_pct']:.1%}  <3 {sp['rep_menos_de_3_pct']:.1%}  "
+                  f"<5 {sp['rep_menos_de_5_pct']:.1%}")
 
 
 def main() -> None:

@@ -42,11 +42,14 @@ from plomo import config  # noqa: E402
 # Sin RekordboxDB: abria pyrekordbox (y hacia un backup mas) solo para el nodo del XML, con
 # sqlcipher3 escribiendo la misma base al lado ("database locked", feedback_db_lock.md).
 from plomo.rekordbox_db import agregar_nodo_xml, marcar_cambio  # noqa: E402
+from plomo.rules import R  # noqa: E402
 import uuid as uuid_lib  # noqa: E402
 
 ARBOLES = RAIZ / "data" / "arboles"
 FACTOR_DURACION = 0.78  # lo que dura un tema mezclado contra su largo entero (medido en los sets)
-TOPE_ARTISTA = 4        # rules/curaduria.json -> repeticion.max_por_artista_en_set
+# El tope por productor de cada camino es el de la regla (era un 4 copiado a mano: si la regla
+# cambiaba, el arbol seguia chequeando con el numero viejo sin que nadie se enterara).
+TOPE_ARTISTA = R.get("repeticion.max_por_artista_en_set")
 
 
 def cargar(nombre: str) -> dict:

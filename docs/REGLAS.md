@@ -26,9 +26,9 @@
 - ✅ DB integrity check después de cada cambio (`PRAGMA integrity_check`)
 - ✅ Verificar en Rekordbox antes de avanzar al siguiente lote
 
-## Algoritmo de cues v8
+## Algoritmo de cues v8 (layout v9)
 
-10 markers por track:
+Hasta 10 markers por track (`src/plomo/cue_engine.py`):
 
 | # | Tipo | Color | Posición |
 |---|------|-------|----------|
@@ -36,7 +36,11 @@
 | Cue 2 / M2 | Bass IN | Verde | Primer kick sustained |
 | Cue 3 / M3 | Breakdown | Cyan | Longest kick-absent stretch |
 | Cue 4 / M4 | DROP | Azul | Kick re-entry post-breakdown |
-| Cue 5 | Mix-OUT | Amarillo | 16 bars antes del último kick |
+| Cue 5 (E) | Medio | — | Solo si el tramo final pasa de 32 compases: la frase o el respiro del medio |
+| Cue 6 (F) | Mix-OUT | Amarillo | 16 bars antes del último kick |
+
+Acá figuraba el Mix-OUT como Cue 5: desde el layout v9 el Medio se queda con la E y
+el Mix-OUT pasa a la F, para que las letras sigan el orden del tiempo.
 
 **Sin loops** (desde 2026-08-06). El engine no escribe ningún cue con `OutMsec`
 ni `BeatLoopSize`. El loop se arma a mano en el CDJ.
@@ -53,15 +57,27 @@ Regla nueva:
 
 ```
 dentro de un SET:
-  máx 4 tracks por artista        (repeticion.max_por_artista_en_set: el default de todo el código)
+  máx 4 tracks por productor      (repeticion.max_por_artista_en_set: el default de todo el código;
+                                   el remixer cuenta como productor, así que entra en este tope)
   pueden ir pegados               (repeticion.separacion_minima = 1 desde la v1.23.0)
-  máx 3 tracks por remixer/mano   ← el remixer cuenta como artista
-  máx 4 tracks por sello
+  escritas, sin código que las aplique: máx 3 por remixer, máx 4 por sello
+                                  (max_por_remixer_en_set y max_por_sello_en_set: nadie las lee)
 
-entre SETS CONSECUTIVOS:
-  0 tracks repetidos
-  0 detonantes (E>=7.5) repetidos
+entre SETS:
+  en una misma noche (un config con varios momentos): un tema no se repite entre momentos
+  entre sets numerados en general: no hay regla que corra (ver abajo)
 ```
+
+**Entre sets no se filtra (2026-12-18).** Acá decía "entre sets consecutivos: 0 tracks
+repetidos, 0 detonantes repetidos". Las dos reglas siguen escritas en
+`rules/curaduria.json` (`repetidos_entre_sets_consecutivos` y
+`detonantes_repetidos_entre_sets`, en 0) pero **ningún código las lee**: el backtest las
+lista sin lector. Lo que sí corre es más chico: `select_set.py` no repite un tema entre
+momentos distintos de un mismo config (son la misma noche) y `reemplazar.py` no trae lo
+que ya suena esa noche. Y el DJ, el 2026-12-17: *"los set que toque son 150 y 159
+solamente ... cualquier otro set puede ser reutilizado"* y *"son diferentes publicos
+asique puedo tocar cualquier cosa"*. `plomo.usados` informa en qué set tocado estuvo un
+tema; no filtra.
 
 El remixer se cuenta parseando `(X Remix|Mix|Edit|Version)` del título además
 del campo artista — ver `names()` en `scripts/select_set.py`. Cuidado con los
@@ -82,16 +98,25 @@ como tope su propio largo: recortarla borraría lo que se estudia.
 **Separación: dos del mismo productor pueden ir pegados (2026-12-18, v1.23.0).**
 La regla escrita pedía 5 temas entre dos del mismo productor y el código usaba
 3 (`MIN_GAP`). Ninguno de los dos describía a nadie: medido sobre 137 setlists
-de referencia sin b2b, sin contar las producciones del propio DJ, el **66%**
-repite un productor ajeno a menos de 3 temas y el **44,5%** lo pone pegado. Lo
-tocado (71 tandas): 49% y 41%. Es como se arman los momentos de a pares (ver
+de referencia sin b2b, sin contar las producciones del propio DJ ni el mismo tema
+listado dos veces, el **47%** repite un productor ajeno a menos de 3 temas y el
+**34%** lo pone pegado; de sus 384 repeticiones, el 18% va pegada, el 30% a menos
+de 3 y el 46% a menos de 5. Las tres separaciones posibles (2, 3 y 5) pasan el 15%
+de los pros: son restricciones nuestras. Lo tocado (71 tandas de djmdHistory): 49%
+repite a menos de 3 y 41% pega. Es como se arman los momentos de a pares (ver
 abajo). `separacion_minima` quedó en 1 y `separacion_minima_codigo` se borró; lo
 que limita la repetición es el tope por artista.
 Armando en seco 9 sets con tope 4, el solver pegó un par del mismo productor en
-4 de los 9 (44%, como los pros) y no movió la medida contra la referencia
+4 de los 9 (44%; los pros, 34%) y no movió la medida contra la referencia
 (16/27 con separación 3 y con separación 1). Tres seguidos del mismo productor
-salió en 1 de 9; en los pros pasa en el 8,8% de los sets (12 de 137) y en lo
-tocado en el 25%: no hay regla para eso y por ahora no hace falta.
+salió en 1 de 9; en los pros pasa en el 2,9% de los sets (4 de 137) y en lo
+tocado en el 25% (18 de 71): no hay regla para eso y por ahora no hace falta.
+
+> **Corrección (v1.23.1).** La primera versión de este párrafo decía 66%, 44,5% y
+> 8,8%: la cuenta contaba como dos temas del mismo productor al mismo tema listado
+> dos veces (hay 226 así en los setlists, 73 pegados a sí mismos: un ID largo que el
+> tracklist parte en dos). La decisión no cambia. La medida vive ahora en
+> `backtest_rules.py`, que la da para los tres corpus.
 
 ### Restricciones duras de tocabilidad
 
@@ -146,16 +171,44 @@ momentos pasaron de 65/90 a 70/90 y los 9 sets de cumple, vecindario, housero,
 pérdidas: no empeora, pero tampoco es una mejora probada. El 159 salió idéntico.
 El detalle está en el `historial` de la v1.23.0.
 
-Todavía la usan como tope de 2: `reemplazar.py`, `reordenar_set.py`,
-`reordenar_groove.py`, `sim_sonido_propio.py` y el `max_cam=2` de
-`spotify_borrador.py`. Está anotado como CONFLICTO en la regla.
+**Todo el código la sigue (v1.23.1).** `reemplazar.py`, `reordenar_set.py`,
+`reordenar_groove.py` y `sim_sonido_propio.py` la usaban como tope de 2; ahora
+cobran cada pase con la misma función del solver (`select_set.costo_cam`) y solo
+topean si el config del set pide `max_camelot` (`R.tope` y
+`plomo.rules.pedido_del_set`: el 159 y el 154 piden 1, el 143 pide 4).
+`spotify_borrador.py` pasó en la misma tanda. La excepción a propósito es
+`ordenar_como_150.py`: es el modelo del 150 (rueda a 2 = 15, a 3 o más prohibido),
+no la regla general.
+
+Lo que cambió en las salidas, en seco y contra el juez de los pros:
+- `reemplazar.py`, lugar por lugar en el 168 y el 169: antes elegía lo que estaba
+  justo en el borde (la mitad de los contactos con sus vecinos a 2 pasos, ninguno a
+  3+); ahora la mayoría queda a 0 o 1 y uno de cada seis salta 3 o más. Contra la
+  distribución de los pros queda a la mitad de distancia que antes.
+- `reordenar_set.py` y `reordenar_groove.py`: de 8 órdenes (150, 159, 168, 169 con
+  cada uno), el juez daba 5 fuera de los pros; ahora 4 de esos 5 quedan dentro (el
+  del 159 con `reordenar_set` sigue fuera, menos raro) y ninguno empeoró. Pero los
+  dos ya le cambiaban el orden al 150 antes de este cambio (por tres saltos de BPM),
+  y ahora lo hacen con saltos de rueda de 5: **los sets que el DJ tocó (150 y 159)
+  no se reescriben sin `--forzar`**.
+
+**El backtest ya no la da REFUTADA.** Una regla con `duro: false` no se juzga como
+tope: `backtest_rules.py` mide si `costo_por_distancia` sigue a los pros distancia
+por distancia, con su error de muestreo. Con los 324 pases de key de Rekordbox: las
+8 distancias dentro de 2 errores estándar.
 
 ### Detonantes
 
-Los tracks de E>=7.5 (23 en la biblioteca) viven en `[POOL] Detonantes`.
-Todo set de 2h+ lleva **uno o dos**, ubicados entre el 70% y el 85% del set.
-Nunca al final, nunca dos seguidos, y no se repite el mismo en dos sets
-consecutivos.
+Los tracks de E>=7.5 viven en `[POOL] Detonantes`. El criterio escrito
+(`detonantes.*` en las reglas): un set de 2h+ lleva **uno o dos**, entre el 70% y
+el 85% del set, nunca al final, nunca dos seguidos.
+
+**Es criterio, no código (2026-12-18).** Ningún script ubica detonantes ni lee
+`detonantes.*` (el backtest las lista sin lector). El 7.5 está copiado a mano en
+`exportar_copia.py` y `build_views.py` para armar carpetas, y un config que no
+quiere detonantes lo pone de techo en `e_pool` (el 159 va hasta 6.8). Que un set
+de 2h lleve uno o dos al 70-85% no lo controla nadie, y "no se repite en dos sets
+consecutivos" no corre (ver Repetición).
 
 El peak de un set progressive no lo hace el track de peak: lo hacen las dos
 horas de contención anteriores.
@@ -176,11 +229,28 @@ El parecido entre dos temas se midió con la receta (balance, ancho, densidad y 
 1,35, los pases del DJ 1,19 y los de los pros 1,11. Es una guía, no un umbral probado. Y por key, los pros no muestran
 pares: el 69% de sus tandas en la misma zona son de un solo tema.
 
+### Groove: más parejo que los pros (2026-12-18)
+
+`groove.salto_tolerado` (1.25) es hasta dónde el salto de groove entre dos temas
+(densidad + graves, normalizados) no paga en `select_set.py`. Nació como la mediana
+de los pros (236 pares, 2026-09-23). Remedido con el índice de hoy: la mediana de
+los pros es **1.73** (259 pares consecutivos de 67 setlists) y la de lo tocado 1.72
+(813). El 1.25 no se reproduce ni con el índice de septiembre. Los sets que le gustan
+al DJ van más parejos que los pros: 150 1.03, 168 1.08, 159 1.56. El valor queda; lo
+que cambió es su porqué (ya no es "la mediana de los pros") y `perfilar_gusto.py` lo
+lee de la regla en vez de tenerlo a mano. Subirlo a 1.73 no se puede validar con
+`medir_contra_referencia`, que no mide groove.
+
 ### Caja, no playlist
 
-Un set de 1h30 lleva **18-20 tracks**, no 12. Con 12 tracks a 7:30 cada uno no
-hay margen para estirar, saltar ni leer la pista — eso es una playlist para
-reproducir, no una caja para tocar. Se eligen los 12 arriba del escenario.
+Cuántos temas entran lo dice `densidad.tracks_por_hora`: **8.8 por hora**, o sea
+unos 13 para 1h30. Acá decía "18-20 tracks para 1h30", que son 12-13 por hora: la
+regla vieja, cuya propia evidencia dice que con 12 por hora ocho de cada diez sets no
+entraban en su horario (el 108 duraba 2h59 con cartel de 2h). El 8.8 sale del reloj
+de djmdHistory: 6.8 minutos por tema, sonando el 93% del archivo. `select_set.py` no
+lee ese número: calcula cuántos entran con la duración mediana del pool del set por
+0.93, que da lo mismo con material de 7.3 minutos. La caja para leer la pista se arma
+con la reserva del set, no inflando la lista.
 
 ## Aprendizajes técnicos críticos
 
@@ -219,6 +289,6 @@ reproducir, no una caja para tocar. Se eligen los 12 arriba del escenario.
 1. ¿Rekordbox cerrado? (`psutil` no detecta `rekordbox.exe`)
 2. ¿Backup hecho? (master.db + masterPlaylists6.xml)
 3. ¿IDs en rango 1.5B-4.0B?
-4. ¿`rb_local_usn` incremental?
+4. ¿`rb_local_usn` del contador de Rekordbox (`rekordbox_db.next_usn`)?
 5. ¿NODE agregado al XML para playlists nuevas?
 6. ¿DB integrity check después?

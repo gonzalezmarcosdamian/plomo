@@ -63,6 +63,19 @@ class Reglas:
         nodo = self._nodo(ruta)
         return bool(nodo.get("duro", False)) if isinstance(nodo, dict) else False
 
+    def tope(self, ruta: str, pedido: Any = None) -> Any:
+        """El tope que rige para un caso: lo que pide el set, si pide; si no, el valor de la
+        regla si es dura; si es un costo, None (no hay tope).
+
+        Es la misma cuenta que hace select_set.select() con la rueda desde la v1.23.0, para
+        que los scripts que reordenan o reemplazan no sigan filtrando con un tope que la
+        regla ya no tiene: el 159 pide `max_camelot` 1 en su config y eso se respeta; un set
+        que no pide nada paga cada salto con armonia.costo_por_distancia.
+        """
+        if pedido is not None:
+            return pedido
+        return self.get(ruta) if self.es_dura(ruta) else None
+
     @property
     def version(self) -> str:
         return self._data.get("_meta", {}).get("version", "?")
@@ -134,6 +147,29 @@ class Reglas:
         self.path.write_text(
             json.dumps(self._data, ensure_ascii=False, indent=1), encoding="utf-8"
         )
+
+
+CONFIGS_PATH = RULES_PATH.parents[1] / "data" / "set_configs"
+
+
+def pedido_del_set(num: int, campo: str, carpeta: Path = CONFIGS_PATH) -> Any:
+    """Lo que el config del set `num` pide en `campo` (p.ej. `max_camelot`), o None.
+
+    Los set_targets no guardan de que config salieron, asi que reordenar o reemplazar un
+    set no se enteraba de que el 159 va de a un paso en la rueda. Se busca el set por su
+    `num` en `data/set_configs/*.json`; si dos configs lo piden distinto, gana el mas
+    estricto (el menor), que es el que no rompe ninguno de los dos.
+    """
+    pedidos = []
+    for f in sorted(carpeta.glob("*.json")):
+        try:
+            cfg = json.loads(f.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        for spec in cfg.get("sets", []) if isinstance(cfg, dict) else []:
+            if isinstance(spec, dict) and spec.get("num") == num and spec.get(campo) is not None:
+                pedidos.append(spec[campo])
+    return min(pedidos) if pedidos else None
 
 
 R = Reglas()

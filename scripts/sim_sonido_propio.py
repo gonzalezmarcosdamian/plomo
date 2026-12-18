@@ -12,6 +12,13 @@ de energia, cuanto se degrada la escalera Camelot, y si el set sigue teniendo
 solucion. Los pesos se barren: la pregunta no es "sirve" sino "a partir de que
 peso cambia algo y a partir de cual rompe el arco".
 
+La rueda, el tope por artista y el salto de BPM siguen las reglas como en
+select_set.py (v1.23.0): cada pase paga `armonia.costo_por_distancia`
+(`select_set.costo_cam`), y solo hay tope de rueda si el set lo pide con
+`max_camelot` o si la regla vuelve a ser dura. Hasta la v1.23.0 esta copia filtraba
+con el tope de 2, cobraba 0.5 por paso y tomaba 1 tema por artista y 2.0 de BPM por
+defecto.
+
 Uso:
     python scripts/sim_sonido_propio.py data/set_configs/serie_argentina.json
 """
@@ -26,21 +33,27 @@ RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ / "src"))
 sys.path.insert(0, str(RAIZ / "scripts"))
 
-from select_set import (BAJA_CIERRE, MAX_CAM, MAX_E_STEP, MAX_RETROCESO,  # noqa: E402
-                        PENAL_MISMA_KEY_DESDE, PESO_ARCO, PESO_CAM,
+from plomo.rules import R  # noqa: E402
+from select_set import (BAJA_CIERRE, MAX_E_STEP, MAX_POR_ARTISTA,  # noqa: E402
+                        MAX_RETROCESO, PENAL_MISMA_KEY_DESDE, PESO_ARCO,
                         SEPARACION_MIN as MIN_GAP,
                         PESO_MISMA_KEY, PICO_PCT, arc_target, cam_dist,
-                        camelot, names)
+                        camelot, costo_cam, names)
 
 
-def select_adj(pool, n, e_lo, e_hi, max_bpm_jump=2.0, max_per_artist=1,
-               beam=400, adj=None):
+def select_adj(pool, n, e_lo, e_hi, max_bpm_jump=None, max_per_artist=MAX_POR_ARTISTA,
+               beam=400, adj=None, max_cam=None):
     """Igual que select_set.select pero con un ajuste de costo por track.
 
     `adj[id]` se RESTA del costo: positivo = premio, negativo = castigo.
     Ninguna restriccion dura se toca — la regla nueva solo mueve preferencias.
+    `max_cam` es el tope de rueda que pide el set (None: ninguno, salvo que la regla
+    vuelva a ser dura); `max_bpm_jump` None es el de la regla, como en select().
     """
     adj = adj or {}
+    if max_bpm_jump is None:
+        max_bpm_jump = R.get("bpm.max_salto")
+    tope_cam = R.tope("armonia.max_camelot_dist", max_cam)
     for t in pool:
         if "_names" not in t:
             t["_names"] = names(t["artist"], t["title"])
@@ -61,7 +74,7 @@ def select_adj(pool, n, e_lo, e_hi, max_bpm_jump=2.0, max_per_artist=1,
                     continue
                 if prev:
                     d = cam_dist(prev["key"], t["key"])
-                    if d > MAX_CAM:
+                    if tope_cam is not None and d > tope_cam:
                         continue
                     if abs(t["bpm"] - prev["bpm"]) > max_bpm_jump:
                         continue
@@ -77,7 +90,7 @@ def select_adj(pool, n, e_lo, e_hi, max_bpm_jump=2.0, max_per_artist=1,
                             same += 1
                         else:
                             break
-                    step = d * PESO_CAM + max(0, same - PENAL_MISMA_KEY_DESDE + 1) * PESO_MISMA_KEY
+                    step = costo_cam(d) + max(0, same - PENAL_MISMA_KEY_DESDE + 1) * PESO_MISMA_KEY
                 else:
                     step = 0.0
                 c = cost + abs(t["energy"] - tgt) * PESO_ARCO + step - adj.get(t["id"], 0.0)
@@ -149,9 +162,9 @@ def main():
                 adj = {t["id"]: wl * (t["_lift"] - 1.0) - wr * t["_veces"] for t in pool}
                 best = select_adj(
                     pool, spec["n"], spec["e_lo"], spec["e_hi"],
-                    max_bpm_jump=spec.get("max_bpm_jump", 2.0),
-                    max_per_artist=spec.get("max_per_artist", 1),
-                    beam=spec.get("beam", 400), adj=adj)
+                    max_bpm_jump=spec.get("max_bpm_jump"),
+                    max_per_artist=spec.get("max_per_artist", MAX_POR_ARTISTA),
+                    beam=spec.get("beam", 400), adj=adj, max_cam=spec.get("max_camelot"))
                 if not best:
                     filas.append({"set": spec["num"], "w_lift": wl, "w_rep": wr, "sin_solucion": True})
                     continue

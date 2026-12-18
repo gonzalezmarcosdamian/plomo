@@ -17,7 +17,12 @@ QUE MIRA PARA ELEGIR
 --------------------
 En orden, todo respecto de los vecinos que quedan fijos:
 
-1. Que se pueda mezclar: distancia Camelot y salto de BPM contra los dos lados.
+1. Que se pueda mezclar: salto de BPM contra los dos lados (tope de la regla), y
+   la rueda contra los dos lados, que paga `armonia.costo_por_distancia` con
+   `select_set.costo_cam`, como en el solver. Hasta la v1.23.0 de las reglas era
+   un filtro de 2: ahora solo hay tope si el config del set lo pide
+   (`max_camelot`: el 159 va de a uno), si se pasa --max-cam o si la regla vuelve
+   a ser dura.
 2. Que la energia no haga un pozo ni un pico: el candidato se compara con el
    promedio de sus vecinos.
 3. Que sea de su mundo: artista o sello que aparezca en lo que toco de verdad
@@ -38,6 +43,10 @@ USO
 ---
     python scripts/reemplazar.py 143 --dry
     python scripts/reemplazar.py 143            # escribe a Rekordbox
+    python scripts/reemplazar.py 168 --dry --desde data/set_targets/set_168.json --posiciones 8
+
+La base se abre en solo lectura: este script escribe el target y Rekordbox lo
+escribe build_set.py.
 """
 from __future__ import annotations
 
@@ -57,19 +66,33 @@ sys.path.insert(0, str(RAIZ / "scripts"))
 import sqlcipher3  # noqa: E402
 
 from plomo.camelot import distance as cam_dist  # noqa: E402
-from plomo.rules import R  # noqa: E402
+from plomo.rules import R, pedido_del_set  # noqa: E402
+from select_set import costo_cam  # noqa: E402
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-MAX_CAM = R.get("armonia.max_camelot_dist", 2)
+REGLA_RUEDA = "armonia.max_camelot_dist"
 MAX_BPM = R.get("bpm.max_salto", 3.0)
 PESO_AJENO = R.get("sonido_propio.peso_ajeno", 2.0)
 COLORIDO = R.get("estilo.colorido") or {}
 NOCHE = (139, 140, 141, 142, 143, 144, 145)
 
 
+def pase(sale: dict, entra: dict, tope: int | None) -> float | None:
+    """Lo que cuesta por rueda mezclar `sale` con `entra`; None si no se puede.
+
+    No se puede si el salto de BPM pasa la regla o si hay tope de rueda y lo pasa.
+    Si no hay tope, cualquier distancia entra y paga lo que dice la regla.
+    """
+    d = cam_dist(sale["key"], entra["key"])
+    if (tope is not None and d > tope) or abs(sale["bpm"] - entra["bpm"]) > MAX_BPM:
+        return None
+    return costo_cam(d)
+
+
 def conectar():
-    con = sqlcipher3.connect(os.environ["REKORDBOX_DB_PATH"])
+    # Solo lectura: lo que se escribe es el target, y Rekordbox lo escribe build_set.py.
+    con = sqlcipher3.connect(f"file:{os.environ['REKORDBOX_DB_PATH']}?mode=ro", uri=True)
     con.execute(f"PRAGMA key='{os.environ['SQLCIPHER_KEY']}'")
     con.execute("PRAGMA cipher_compatibility=4")
     return con
@@ -97,7 +120,12 @@ def main() -> None:
                     help="artistas que no pueden entrar en este reemplazo")
     ap.add_argument("--posiciones", type=int, nargs="*", default=[],
                     help="rehacer estos lugares (1 = el primero) sin vetar lo que sale")
+    ap.add_argument("--max-cam", type=int, default=None,
+                    help="tope de rueda contra los vecinos; si no, el que pida el config del set "
+                         "(max_camelot) o ninguno: cada salto paga armonia.costo_por_distancia")
     args = ap.parse_args()
+    tope = R.tope(REGLA_RUEDA, args.max_cam if args.max_cam is not None
+                  else pedido_del_set(args.num, "max_camelot"))
 
     POOL = {t["id"]: t for t in json.loads((RAIZ / "data/pool.json").read_text(encoding="utf-8"))}
     PERC = json.loads((RAIZ / "data/energia_percibida.json").read_text(encoding="utf-8"))
@@ -164,7 +192,8 @@ def main() -> None:
     if not huecos:
         print(f"{nom}\n  sin temas vetados, no hay nada que reemplazar")
         return
-    print(f"{nom}\n{len(huecos)} temas a reemplazar\n")
+    print(f"{nom}\n{len(huecos)} temas a reemplazar  (rueda: "
+          f"{'tope ' + str(tope) if tope is not None else 'sin tope, costo por distancia'})\n")
 
     nuevos = list(ids)
     usados = set(ids) | suena
@@ -193,15 +222,10 @@ def main() -> None:
                 continue
             if sin and any(x in minus(t["artist"]) for x in sin):
                 continue
-            ok = True
-            for v in vecinos:
-                tv = POOL[v]
-                if cam_dist(tv["key"], t["key"]) > MAX_CAM or abs(tv["bpm"] - t["bpm"]) > MAX_BPM:
-                    ok = False
-                    break
-            if not ok:
+            pases = [pase(POOL[v], t, tope) for v in vecinos]
+            if None in pases:
                 continue
-            c = abs(E(cid) - e_obj) * 3.0
+            c = abs(E(cid) - e_obj) * 3.0 + sum(pases)
             if ajeno(t):
                 c += PESO_AJENO
             if como:
@@ -225,9 +249,10 @@ def main() -> None:
         vt, nt = POOL[ids[i]], POOL[mejor]
         print(f"  {i+1:2d}. sale  E{E(ids[i]):.1f} {vt['bpm']:.0f} {vt['key']:>3s}  "
               f"{vt['artist'][:20]} - {vt['title'][:32]}")
+        rueda = "/".join(str(cam_dist(POOL[v]["key"], nt["key"])) for v in vecinos)
         print(f"      entra E{E(mejor):.1f} {nt['bpm']:.0f} {nt['key']:>3s}  "
               f"{nt['artist'][:20]} - {nt['title'][:32]}"
-              f"{'  [de su mundo]' if not ajeno(nt) else '  [AJENO]'}")
+              f"{'  [de su mundo]' if not ajeno(nt) else '  [AJENO]'}  rueda {rueda}")
 
     destino = RAIZ / "data/set_targets" / f"set_{args.num}.json"
     doc = json.loads(destino.read_text(encoding="utf-8"))

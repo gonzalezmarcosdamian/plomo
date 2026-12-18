@@ -21,10 +21,13 @@ Densidad ritmica media y peso de graves de cada tema indexado, con los desvios
 de la biblioteca para normalizar. Con eso el solver puede cobrar el SALTO de
 groove entre dos temas consecutivos, que es lo que se escucha como "se corta".
 
-El numero de referencia sale de los setlists reales: sobre 236 pares
-consecutivos donde los dos temas estan indexados, el salto mediano es 1.25.
-Nuestros sets del cumple estaban entre 1.68 y 2.37, y el mejor de todos segun
-el oido del DJ (el 140) era justo el mas cercano al pro.
+Lo que el solver tolera sin cobrar es `groove.salto_tolerado` de las reglas, y
+el indice lo copia de ahi (era un 1.25 a mano). Ese 1.25 fue la mediana de los
+pros el 2026-09-23 (236 pares); remedido el 2026-12-18 con el indice de hoy, la
+mediana de los pros es 1.73 (259 pares consecutivos de 67 setlists) y la de lo
+tocado 1.72 (813 pares). O sea que hoy el solver es mas parejo de groove que los
+pros, como los sets que le gustan al DJ (150: 1.03, 168: 1.08, 159: 1.56). El
+numero y su discusion viven en la regla, no aca.
 
 Uso:
     python scripts/perfilar_gusto.py
@@ -44,7 +47,10 @@ from dotenv import load_dotenv
 
 RAIZ = Path(__file__).resolve().parent.parent
 load_dotenv(RAIZ / ".env")
+sys.path.insert(0, str(RAIZ / "src"))
 import sqlcipher3  # noqa: E402
+
+from plomo.rules import R  # noqa: E402
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
@@ -64,7 +70,8 @@ def artistas(txt: str) -> set[str]:
 
 
 def conectar():
-    con = sqlcipher3.connect(os.environ["REKORDBOX_DB_PATH"])
+    # Solo lectura: este script lee el historial y no escribe nunca en master.db.
+    con = sqlcipher3.connect(f"file:{os.environ['REKORDBOX_DB_PATH']}?mode=ro", uri=True)
     con.execute(f"PRAGMA key='{os.environ['SQLCIPHER_KEY']}'")
     con.execute("PRAGMA cipher_compatibility=4")
     return con
@@ -136,8 +143,12 @@ def groove_index() -> dict:
     arr = np.array(list(tracks.values()))
     return {
         "generado": "scripts/perfilar_gusto.py",
-        "referencia_salto_mediano": 1.25,
-        "referencia_fuente": "236 pares consecutivos de data/setlists/ con los dos temas indexados",
+        # El nombre del campo queda por entrenar_criterio.py, que lo lee como el objetivo de
+        # groove. El valor es la TOLERANCIA de la regla, no una medida de los pros: la
+        # mediana de los pros esta en la evidencia de groove.salto_tolerado.
+        "referencia_salto_mediano": R.get("groove.salto_tolerado"),
+        "referencia_fuente": "rules/curaduria.json groove.salto_tolerado (tolerancia del solver; "
+                             "la mediana de los pros, en la evidencia de la regla)",
         "desvios": [float(arr[:, 0].std() or 1.0), float(arr[:, 1].std() or 1.0)],
         "tracks": tracks,
         # percentil de color en la biblioteca: 0 es lo mas oscuro que hay, 1 lo
