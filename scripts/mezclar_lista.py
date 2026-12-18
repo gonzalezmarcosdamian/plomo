@@ -11,6 +11,9 @@ Uso (mismos flags que mezclar.py):
   python scripts/mezclar_lista.py pase.json NOMBRE --transicion 1  # solo el primer cambio
   python scripts/mezclar_lista.py pase.json NOMBRE --plan          # duracion, sin renderizar
 
+Corre mezclar.py por adentro, asi que cada pase medido queda en data/medidas/pases.json igual que
+con mezclar.py (los de un archivo suelto sin content_id numerico no: al importarse cambia el id).
+
 Vivia en una carpeta temporal como mezclar_arch.py (2026-12-16).
 """
 import json

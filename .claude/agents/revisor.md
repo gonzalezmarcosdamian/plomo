@@ -32,6 +32,8 @@ falta era mirar antes.
 
 ## Que chequeas, segun la pieza
 
+**Sets: antes que nada, `python scripts/revisar_set.py N [M] --arbol X --pool N`** (2026-12-18): pases sin render, textos viejos (nombre, `_nota`, `como_se_lee`, `_opciones`, `rol`, `pendiente`, la hoja del arbol), la bitacora contra la receta e ids; si sale distinto de 0 es BLOQUEADO con ese informe, y no se repite a mano.
+
 **Sets: lo mecanico primero, con el comando** (2026-12-16). `python scripts/cambiar_tema.py <set> --sale A --entra B [--tambien N --arbol X]` (sin --escribir) da genero, ya ofrecido y no elegido, sets donde estuvo, corte por bombo, parecido y juez en un segundo. Correlo y gasta tu revision en lo que no se mide: lo textual del DJ, las notas que afirman cosas (contalas: el 16/12 "todos tienen 21 a 24" era falso) y lo que se le va a mostrar.
 
 

@@ -26,6 +26,10 @@ USO
 
 La estructura de cada tema se mide una vez y queda en data/medidas/estructura_mezcla.json
 (ver `plomo.mezcla.medir_cacheado`); un tema que ya esta al tempo del mix no pasa por Rubber Band.
+
+Cada pase medido (golpe, volumen, pozo, de que render salio) queda anotado en
+data/medidas/pases.json (`plomo.pases`): `scripts/revisar_set.py` lista los pases de un set que
+nunca pasaron por un render.
 """
 from __future__ import annotations
 
@@ -42,6 +46,7 @@ from scipy.signal import butter, sosfilt
 
 RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ / "src"))
+from plomo import pases as registro_pases  # noqa: E402
 from plomo.mezcla import en_compases, leer_receta, leer_set, medir_cacheado  # noqa: E402
 from plomo.mezcla_motor import SR, Plantilla, masterizar, planificar, renderizar_tema, tempo_mediano  # noqa: E402
 
@@ -138,6 +143,18 @@ def informe_estructura(temas, estructuras) -> list[dict]:
             "bass_in": e.bass_in, "breakdown": e.breakdown, "drop": e.drop, "mix_out": e.mix_out(),
             "fin_bombo": e.fin_bombo}, "crudo": e.crudo, "cues_en_compases": cue})
     return filas
+
+
+def anotar_pases(plan, chequeo: list[dict], informe: Path) -> None:
+    """Cada pase medido va a data/medidas/pases.json, de donde lo lee revisar_set.py. Si no se puede
+    escribir, se avisa y el render queda igual: el WAV y su JSON ya estan escritos."""
+    from datetime import date
+    temas = [(c.tema.content_id, f"{c.tema.artista} - {c.tema.titulo}") for c in plan]
+    try:
+        n = registro_pases.anotar(registro_pases.de_render(temas, chequeo, informe, date.today().isoformat()))
+        print(f"  pases en el registro: {len(chequeo)} medidos, {n} nuevos ({registro_pases.REGISTRO.name})")
+    except (OSError, ValueError) as err:
+        print(f"[warn] los pases de este render NO quedaron en {registro_pases.REGISTRO.name}: {err}")
 
 
 def main() -> None:
@@ -264,6 +281,7 @@ def main() -> None:
                "desfase_grilla_ms": desfases, "empujones_ms": empujes, "master": master, "transiciones": chequeo, "loudness_3s": informe_curva,
                "estructura": informe_estructura(temas, estructuras)}
     salida.with_suffix(".json").write_text(json.dumps(informe, ensure_ascii=False, indent=2), encoding="utf-8")
+    anotar_pases(plan, chequeo, salida.with_suffix(".json"))
 
     print(f"\n{'cambio':>7} {'minuto':>7} {'golpe':>8} {'volumen':>8} {'pozo':>7} {'2 bajos':>8}")
     for ch in chequeo:

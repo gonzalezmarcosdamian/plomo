@@ -18,6 +18,10 @@ Antes de escribir (y en --dry) corta si algun content_id de las recetas o del ar
 numerico (un muzpa: sin importar) o no esta en Rekordbox, y si quedan menos de 5 GB libres.
 Hace UN backup verificado y les pasa --sin-backup a los pasos: antes cada uno hacia el suyo,
 ~500 MB por corrida con el disco al 96% (2026-12-17).
+
+Antes de escribir (y en --dry) corre scripts/revisar_set.py con los mismos sets, arbol y pool: pases
+sin escuchar, textos viejos y la bitacora contra la receta. Si encuentra algo, corta con el informe;
+`--forzar` sigue igual, y es para cuando lo pide el DJ (2026-12-18).
 """
 import argparse
 import json
@@ -130,6 +134,32 @@ def chequear_ids(esperadas: list[tuple[str, list[str]]], arbol: dict | None) -> 
     return problemas
 
 
+def comando_revisar(sets: list[str], arbol: str | None, pools: set[str]) -> list[str]:
+    """revisar_set con los mismos sets, arbol y pool. Sin ids: este script ya los chequeo."""
+    cmd = [sys.executable, str(RAIZ / "scripts" / "revisar_set.py"), *sets]
+    if arbol:
+        cmd += ["--arbol", arbol]
+    if pools:
+        cmd += ["--pool", *sorted(pools)]
+    return cmd + ["--sin-ids"]
+
+
+def correr_revisar(sets: list[str], arbol: str | None, pools: set[str], forzar: bool) -> None:
+    """Corre el control mecanico y corta si encontro algo, salvo --forzar."""
+    print("\n== revisar_set (pases sin escuchar, textos viejos, bitacora)", flush=True)
+    r = subprocess.run(comando_revisar(sets, arbol, pools), cwd=RAIZ, capture_output=True, text=True,
+                       encoding="utf-8", errors="replace")
+    print(r.stdout.rstrip())
+    if r.returncode == 0:
+        return
+    if forzar:
+        print("\n--forzar: sigue igual, con lo de arriba sin arreglar (lo pidio el DJ).")
+        return
+    errores = "\n".join(_elegir(r.stderr, 6)) if r.returncode != 1 else ""
+    sys.exit(f"\nCORTA antes de escribir: revisar_set salio con {r.returncode}. Arreglar lo de arriba, "
+             f"o --forzar si el DJ pide seguir igual.{chr(10) + errores if errores else ''}")
+
+
 def listas_esperadas(recetas: dict[str, dict], arbol: dict | None, pools: set[str]) -> list[tuple[str, list[str]]]:
     """(nombre de la lista, content_ids en orden) para cada lista que tiene que haber en Rekordbox."""
     ids = lambda tracks: [str(t["content_id"]) for t in tracks]
@@ -179,6 +209,8 @@ def main() -> None:
     ap.add_argument("--pool", nargs="*", default=[], help="sets cuyo _pool tambien lleva cues y se verifica")
     ap.add_argument("--dry", action="store_true", help="corre todo en modo ensayo, no escribe")
     ap.add_argument("--verificar", action="store_true", help="solo lee Rekordbox contra las recetas")
+    ap.add_argument("--forzar", action="store_true",
+                    help="sigue aunque revisar_set encuentre algo (solo si lo pide el DJ)")
     a = ap.parse_args()
     pools = set(a.pool)
     recetas = {n: _leer(TARGETS / f"set_{n}.json") for n in a.sets}
@@ -189,6 +221,7 @@ def main() -> None:
         problemas = chequear_ids(esperadas, arbol)
         if problemas:
             sys.exit("CORTA antes de escribir, hay ids que no sirven:\n  " + "\n  ".join(problemas))
+        correr_revisar(a.sets, a.arbol, pools, a.forzar)
         if not a.dry:
             from plomo import config, rekordbox_app
             from plomo.rekordbox_db import PocoEspacioError, exigir_espacio
