@@ -51,6 +51,7 @@ from plomo.lugares import (  # noqa: E402
     version_siguiente,
 )
 from plomo.parecido import ZONA_SIRIO, Vara  # noqa: E402
+from plomo.pool import por_id  # noqa: E402
 
 DATA = RAIZ / "data"
 REGISTRO = DATA / "opciones_ofrecidas.json"
@@ -311,9 +312,9 @@ def argumentos() -> argparse.Namespace:
 
 def main() -> None:
     a = argumentos()
-    pool = {str(t["id"]): t for t in leer(DATA / "pool.json")}
+    pool = por_id(DATA)   # con los E:? (data/pool_sin_energia.json)
     if a.entra and a.entra not in pool:
-        sys.exit(f"{a.entra} no esta en data/pool.json (correr scripts/dump_pool.py)")
+        sys.exit(f"{a.entra} no esta en data/pool.json ni en pool_sin_energia.json (correr scripts/dump_pool.py)")
     titulo_sale = pool[a.sale]["title"].split(" (")[0].strip() if a.sale in pool else a.sale
     nuevo = None
     if a.entra:
@@ -321,7 +322,7 @@ def main() -> None:
         nuevo = {"artist": e["artist"].strip(), "title": e["title"].strip(), "content_id": a.entra}
         motivo = f"{titulo_sale} -> {nuevo['title'].split(' (')[0]}"
         print(f"sale {titulo_sale} | entra {nuevo['artist']} - {nuevo['title']} "
-              f"({e['key']}, E{e.get('energy')}, {e.get('genre')})")
+              f"({e['key']}, E{e.get('energy') if e.get('energy') is not None else '?'}, {e.get('genre')})")
     else:
         motivo = f"sale {titulo_sale}"
         print(f"sale {titulo_sale}, sin reemplazo")

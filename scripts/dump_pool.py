@@ -22,6 +22,8 @@ sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 import sqlcipher3  # noqa: E402
 
 from plomo import config  # noqa: E402
+from plomo.energy import DESCONOCIDA  # noqa: E402
+from plomo.pool import SIN_ENERGIA  # noqa: E402
 
 ENERGY_RE = re.compile(r"E:(\d+(?:\.\d+)?)")
 DEFAULT_OUT = Path(__file__).parent.parent / "data" / "pool.json"
@@ -63,10 +65,13 @@ def main() -> None:
     ).fetchall()
     con.close()
 
-    pool, vistos = [], set()
+    # Los E:? (energia que no se pudo medir, 2026-12-17) van aparte: no son candidatos para
+    # ordenar por energia, pero siguen en sets y pools y cambiar_tema/opciones/juez los buscan
+    # por id (plomo.pool.por_id lee los dos archivos).
+    pool, sin_energia, vistos = [], [], set()
     for cid, artist, title, bpm_raw, key, commnt, label, genre, folder, largo in rows:
         m = ENERGY_RE.match(commnt or "")
-        if not m:
+        if not m and not (commnt or "").startswith(DESCONOCIDA):
             continue
         bpm = (bpm_raw or 0) / 100
         if not args.bpm[0] <= bpm <= args.bpm[1]:
@@ -75,14 +80,14 @@ def main() -> None:
         if firma in vistos:  # la biblioteca no deberia tener duplicados, pero por las dudas
             continue
         vistos.add(firma)
-        pool.append(
+        (pool if m else sin_energia).append(
             {
                 "id": str(cid),
                 "artist": artist or "?",
                 "title": title or "?",
                 "bpm": bpm,
                 "key": key or "?",
-                "energy": float(m.group(1)),
+                "energy": float(m.group(1)) if m else None,
                 "label": label or "",
                 "genre": genre or "",
                 "carpeta": Path(folder).parent.name if folder else "",
@@ -95,6 +100,9 @@ def main() -> None:
 
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(pool, ensure_ascii=False, indent=1), encoding="utf-8")
+    aparte = args.out.with_name(SIN_ENERGIA)
+    aparte.write_text(json.dumps(sin_energia, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"{len(sin_energia)} con E:? -> {aparte}")
     sin_usar = sum(1 for t in pool if not t["usado"])
     print(f"{len(pool)} tracks -> {args.out}  ({sin_usar} sin usar en ningun set)")
 

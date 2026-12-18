@@ -20,6 +20,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ / "src"))
 
 from plomo.juez_pros import Fila, camelot, juzgar  # noqa: E402
+from plomo.pool import por_id  # noqa: E402
 
 TARGETS = RAIZ / "data" / "set_targets"
 POOL = RAIZ / "data" / "pool.json"
@@ -66,7 +67,7 @@ def main() -> None:
         ok, tablas = juzgar(keys, bpms)
         mostrar(a.lista, keys, ok, tablas, a.detalle)
         todo_ok &= ok
-    pool = {str(t["id"]): t for t in json.loads(POOL.read_text(encoding="utf-8"))} if a.sets else {}
+    pool = por_id(POOL.parent) if a.sets else {}   # con los E:? (data/pool_sin_energia.json)
     for n in a.sets:
         receta = json.loads((TARGETS / f"set_{n}.json").read_text(encoding="utf-8"))
         ids = aplicar_cambios([str(t["content_id"]) for t in receta["tracks"]], cambios)

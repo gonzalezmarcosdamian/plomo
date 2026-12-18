@@ -28,6 +28,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(RAIZ / "src"), str(RAIZ / "scripts")]
 
 from plomo.lugares import problemas_de_opciones, version_de  # noqa: E402
+from plomo.pool import por_id  # noqa: E402
 
 DATA = RAIZ / "data"
 REGISTRO = DATA / "opciones_ofrecidas.json"
@@ -83,7 +84,7 @@ def main() -> None:
     a = ap.parse_args()
     receta = leer(DATA / "set_targets" / f"set_{a.set}.json")
     op = receta.get("_opciones") or sys.exit(f"set_{a.set}.json no tiene _opciones")
-    pool = {str(t["id"]): t for t in leer(DATA / "pool.json")}
+    pool = por_id(DATA)   # con los E:? (data/pool_sin_energia.json)
     registro = leer(REGISTRO)
     tracks = [str(t["content_id"]) for t in receta["tracks"]]
     version = version_de(receta.get("_nota")) or ""
