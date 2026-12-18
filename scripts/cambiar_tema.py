@@ -38,7 +38,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ / "src"))
 
 from plomo import corte_bombo  # noqa: E402
-from plomo.juez_pros import camelot, juzgar  # noqa: E402
+from plomo.juez_pros import camelot, juzgar, juzgar_controles, resumen  # noqa: E402
 from plomo.lugares import (  # noqa: E402
     correr_caminos,
     correr_ofertas,
@@ -179,10 +179,21 @@ def pase_nuevo(ids: list[str], lugar: int, pool: dict) -> None:
 
 
 def juez(n: str, ids: list[str], pool: dict) -> list[str]:
-    ok, tablas = juzgar([camelot(pool[i]["key"]) for i in ids], [float(pool[i]["bpm"]) for i in ids], con_dj=False)
-    fuera = [f"{f.medida} {f.valor:.2f}" for f in tablas["pros"] if not f.ok]
-    print(f"  juez de los pros: {'OK' if ok else 'FUERA (' + ', '.join(fuera) + ')'}")
-    return [] if ok else [f"set {n}: juez FUERA ({', '.join(fuera)})"]
+    """El juez v2 informa, no bloquea: da el dato del set y, si no es OK, al lado como dan los que
+    el DJ toco y le gustan (150, 159, 168 v24). FUERA es fuera de los pros Y de lo que toca. Las
+    referencias se cargan una vez por corrida y los tres controles cuestan milisegundos."""
+    keys = [camelot(pool[i].get("key")) for i in ids]
+    if None in keys:
+        sin = [i for i, k in zip(ids, keys) if k is None]
+        print(f"  juez: sin key en {sin}, no se juzga")
+        return [f"set {n}: juez sin correr (sin key: {', '.join(sin)})"]
+    v = juzgar(keys, [float(pool[i]["bpm"]) for i in ids])
+    print(f"  juez: {resumen(v)}")
+    if v.ok:
+        return []
+    controles = "; ".join(f"{c} {x.texto}" for c, x in juzgar_controles().items())
+    print(f"         para comparar: {controles}")
+    return [f"set {n}: juez {v.texto} (dato, no bloquea; para comparar: {controles})"]
 
 
 def renumerar_set(receta: dict, registro: dict, set_: str, tracks_nuevos: list[dict], sale: str,

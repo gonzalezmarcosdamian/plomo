@@ -15,10 +15,18 @@ cosas distintas:
                 Digweed viola la regla seguido y sus sets funcionan, la regla es
                 una restriccion autoimpuesta y no una ley de la musica.
 
+Key, BPM y energia de TOCADO y REFERENCIA se releen de la biblioteca (data/pool.json y
+pool_sin_energia.json, por plomo.matching.clave) cuando el tema esta ahi (2026-12-18). Antes se
+tomaban del archivo tal cual: la key de la tienda (Muzpa da el modo paralelo en ~19% de los
+temas), BPM imposibles (122122) y 22 energias 1.4 del bug viejo. Un BPM fuera de 105-135 y una
+energia exacta 1.4 se descartan. Los pases con key de Rekordbox en los dos temas se reportan
+aparte. `--crudo` repite la lectura vieja, para comparar.
+
 Uso:
     python scripts/backtest_rules.py                # todo lo que haya
     python scripts/backtest_rules.py --solo-propio
     python scripts/backtest_rules.py --json informe.json
+    python scripts/backtest_rules.py --crudo        # como antes del 2026-12-18
 """
 from __future__ import annotations
 
@@ -33,6 +41,7 @@ sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
 from plomo.camelot import distance as cam_dist, from_musical  # noqa: E402
+from plomo.juez_pros import bpm_valido, camelot, en_biblioteca, indice_biblioteca  # noqa: E402
 from plomo.matching import clave as _clave  # noqa: E402
 from plomo.rules import R  # noqa: E402
 
@@ -44,9 +53,46 @@ UMBRAL_REFUTACION = 0.15  # >15% de violaciones en sets reales refuta una regla 
 # regla de energia con n=9: nueve transiciones no refutan nada, y un veredicto
 # falso es peor que ninguno porque despues se usa para cambiar una regla.
 N_MINIMO_PARA_REFUTAR = 40
+ENERGIA_DEL_BUG = 1.4  # el valor que daba el bug viejo de energia (resuelto el 2026-12-17)
 
 
 # -- carga de corpus --------------------------------------------------------
+def energia_valida(e: object) -> float | None:
+    """La energia si es un numero y no es el 1.4 del bug viejo."""
+    return float(e) if isinstance(e, (int, float)) and e != ENERGIA_DEL_BUG else None
+
+
+def releer(t: dict, indice: dict[str, dict] | None) -> tuple[dict, Counter]:
+    """Key, BPM y energia de un tema de TOCADO o REFERENCIA, y que se hizo para obtenerlos.
+
+    De la biblioteca si el tema esta (la key de Rekordbox manda); si no, los del archivo. Sin
+    indice (`--crudo`) se toman del archivo tal cual, como antes del 2026-12-18.
+    """
+    key_archivo = from_musical(t["key"]) if t.get("key") else None
+    if indice is None:
+        return {"key": key_archivo, "bpm": t.get("bpm"), "energy": t.get("energy"),
+                "key_fuente": None, "bpm_fuente": None}, Counter()
+    p = None if t.get("es_id") else en_biblioteca(t, indice)
+    key_rb, bpm_rb = (camelot(p.get("key")), bpm_valido(p.get("bpm"))) if p else (None, None)
+    bpm = bpm_rb or bpm_valido(t.get("bpm"))
+    hecho = +Counter(releidos=1 if p else 0,   # el + saca los ceros
+                     bpm_descartado=int(not bpm_rb and t.get("bpm") is not None and bpm is None),
+                     **{"energia_1.4_descartada": int(p is None and t.get("energy") == ENERGIA_DEL_BUG)})
+    key = key_rb or key_archivo
+    return {"key": key, "bpm": bpm,
+            "energy": energia_valida(p.get("energy")) if p else energia_valida(t.get("energy")),
+            "key_fuente": (key_rb and "rekordbox") or (key and "archivo") or None,
+            "bpm_fuente": (bpm_rb and "rekordbox") or (bpm and "archivo") or None}, hecho
+
+
+def _corpus_releido(tracks: list[dict], indice: dict[str, dict] | None) -> tuple[list[dict], Counter]:
+    out, limpieza = [], Counter()
+    for t in tracks:
+        datos, hecho = releer(t, indice)
+        limpieza += hecho
+        out.append({"artist": t.get("artist", ""), "title": t.get("title", ""), **datos,
+                    "label": t.get("label", "")})
+    return out, limpieza
 def _pool_indices() -> tuple[dict[str, dict], dict[str, dict]]:
     """Pool indexado por ContentID y por artista+titulo.
 
@@ -101,48 +147,46 @@ def corpus_propio(incluir_pools: bool = False) -> list[dict]:
     return sets
 
 
-def corpus_tocado() -> list[dict]:
+def corpus_tocado(indice: dict[str, dict] | None = None) -> list[dict]:
     """Sets que Gonzalo toco de verdad, del historial de Rekordbox.
 
     Es el corpus que rompe la circularidad sin depender de nadie: los
     `set_targets` los produjo el solver, que impone las reglas, asi que medirlas
     ahi siempre da que se cumplen. Lo tocado es donde se desvio del plan arriba
     del escenario, con key y BPM que salen de la misma DB — cobertura 100%, sin
-    matcheo por nombre.
+    matcheo por nombre. La energia es la de cuando se ingesto: con `indice` se
+    relee de la biblioteca (la de hoy), igual que key y BPM.
 
     Lo genera scripts/ingest_history.py.
     """
     sets = []
     for f in sorted((RAIZ / "data" / "tocados").glob("*.json")):
         d = json.loads(f.read_text(encoding="utf-8"))
-        tracks = [{
-            "artist": t.get("artist", ""), "title": t.get("title", ""),
-            "key": t.get("key"), "bpm": t.get("bpm"), "energy": t.get("energy"),
-            "label": t.get("label", ""),
-        } for t in d.get("tracks", [])]
+        tracks, limpieza = _corpus_releido(d.get("tracks", []), indice)
+        # todo lo tocado tiene key y BPM de Rekordbox: no hay nada que separar
+        tracks = [{**t, "key_fuente": None, "bpm_fuente": None} for t in tracks]
         if tracks:
             sets.append({"nombre": d.get("evento", f.stem), "origen": f.name,
-                         "tracks": tracks})
+                         "tracks": tracks, "limpieza": limpieza})
     return sets
 
 
-def corpus_referencia() -> list[dict]:
-    """Setlists de otros DJs cargados con ingest_setlist.py."""
+def corpus_referencia(indice: dict[str, dict] | None = None) -> list[dict]:
+    """Setlists de otros DJs cargados con ingest_setlist.py.
+
+    Con `indice` (la biblioteca por clave) key, BPM y energia salen de Rekordbox cuando el
+    tema esta en la biblioteca; si no, del setlist. Sin indice, del setlist tal cual.
+    """
     sets = []
     for f in sorted((RAIZ / "data" / "setlists").glob("*.json")):
         d = json.loads(f.read_text(encoding="utf-8"))
         if not d.get("orden_confiable", True):
             continue
-        tracks = [{
-            "artist": t.get("artist", ""), "title": t.get("title", ""),
-            "key": from_musical(t["key"]) if t.get("key") else None,
-            "bpm": t.get("bpm"), "energy": t.get("energy"),
-            "label": t.get("label", ""),
-        } for t in d.get("tracks", [])]
+        tracks, limpieza = _corpus_releido(d.get("tracks", []), indice)
         if tracks:
             sets.append({
                 "nombre": f"{d.get('dj')} - {d.get('evento', '')}".strip(" -"),
-                "origen": f.name, "tracks": tracks})
+                "origen": f.name, "tracks": tracks, "limpieza": limpieza})
     return sets
 
 
@@ -156,31 +200,53 @@ def _pares(sets: list[dict], campo: str):
                 yield s, a, b
 
 
+def _camelot(ds: list[int]) -> dict:
+    return {
+        "n": len(ds),
+        "dist": dict(sorted(Counter(ds).items())),
+        "viol_pct": sum(d > R.get("armonia.max_camelot_dist") for d in ds) / len(ds),
+        "media": round(statistics.mean(ds), 2),
+    }
+
+
+def _bpm(js: list[float]) -> dict:
+    return {
+        "n": len(js),
+        "viol_pct": sum(j > R.get("bpm.max_salto") for j in js) / len(js),
+        "media": round(statistics.mean(js), 2),
+        "p90": round(sorted(js)[int(len(js) * 0.9)], 2),
+        "max": round(max(js), 2),
+    }
+
+
 def medir(sets: list[dict]) -> dict:
     if not sets:
         return {"n_sets": 0}
     out: dict = {"n_sets": len(sets),
                  "n_tracks": sum(len(s["tracks"]) for s in sets)}
+    limpieza = sum((s.get("limpieza", Counter()) for s in sets), Counter())
+    if limpieza:
+        out["limpieza"] = dict(limpieza)
 
-    ds = [cam_dist(a["key"], b["key"]) for _, a, b in _pares(sets, "key")]
-    ds = [d for d in ds if d < 99]
-    if ds:
-        out["camelot"] = {
-            "n": len(ds),
-            "dist": dict(sorted(Counter(ds).items())),
-            "viol_pct": sum(d > R.get("armonia.max_camelot_dist") for d in ds) / len(ds),
-            "media": round(statistics.mean(ds), 2),
-        }
+    pares_key = [(a, b) for _, a, b in _pares(sets, "key") if cam_dist(a["key"], b["key"]) < 99]
+    if pares_key:
+        out["camelot"] = _camelot([cam_dist(a["key"], b["key"]) for a, b in pares_key])
+    # La key de la tienda da el modo paralelo en ~19% de los temas: los pases con key de
+    # Rekordbox en los dos temas son la medida limpia, aunque sean menos.
+    if any(t.get("key_fuente") == "archivo" for s in sets for t in s["tracks"]):
+        rb = [cam_dist(a["key"], b["key"]) for a, b in pares_key
+              if a.get("key_fuente") == b.get("key_fuente") == "rekordbox"]
+        if rb:
+            out["camelot_rb"] = _camelot(rb)
 
-    js = [abs(b["bpm"] - a["bpm"]) for _, a, b in _pares(sets, "bpm")]
-    if js:
-        out["bpm"] = {
-            "n": len(js),
-            "viol_pct": sum(j > R.get("bpm.max_salto") for j in js) / len(js),
-            "media": round(statistics.mean(js), 2),
-            "p90": round(sorted(js)[int(len(js) * 0.9)], 2),
-            "max": round(max(js), 2),
-        }
+    pares_bpm = [(a, b) for _, a, b in _pares(sets, "bpm")]
+    if pares_bpm:
+        out["bpm"] = _bpm([abs(b["bpm"] - a["bpm"]) for a, b in pares_bpm])
+    if any(t.get("bpm_fuente") == "archivo" for s in sets for t in s["tracks"]):
+        rb = [abs(b["bpm"] - a["bpm"]) for a, b in pares_bpm
+              if a.get("bpm_fuente") == b.get("bpm_fuente") == "rekordbox"]
+        if rb:
+            out["bpm_rb"] = _bpm(rb)
 
     es = [abs(b["energy"] - a["energy"]) for _, a, b in _pares(sets, "energy")]
     if es:
@@ -310,6 +376,14 @@ def veredictos(prop: dict, ref: dict, toc: dict | None = None) -> list[dict]:
             item["detalle"] = (f"los sets reales tambien la cumplen "
                                f"({m_ref['viol_pct']:.0%} de violaciones, "
                                f"n={m_ref['n']}).")
+        m_rb = ref.get(f"{metrica}_rb")
+        if m_rb:
+            # Dato aparte, no cambia el veredicto: es una submuestra sesgada (los temas de los pros
+            # que el DJ tiene en su biblioteca), no la version limpia del numero de arriba.
+            dato = "key" if metrica == "camelot" else "BPM"
+            item["referencia_rb_viol_pct"], item["n_referencia_rb"] = m_rb["viol_pct"], m_rb["n"]
+            item["detalle"] += (f" Con {dato} de Rekordbox en los dos temas (los que el DJ tiene): "
+                                f"{m_rb['viol_pct']:.0%} (n={m_rb['n']}).")
         out.append(item)
 
     fuente = ref if ref.get("forma") else (toc or {})
@@ -391,13 +465,26 @@ def imprimir(nombre: str, m: dict) -> None:
         marca = "" if c["pct"] >= COBERTURA_MINIMA else "   <-- MUESTRA INSUFICIENTE"
         print(f"  cobertura {c['pct']:.0%}  ({c['por_id']} por ContentID + "
               f"{c['por_nombre']} por nombre de {c['total']}){marca}")
+    if m.get("limpieza"):
+        lp = m["limpieza"]
+        print(f"  releidos de la biblioteca: {lp.get('releidos', 0)} temas; descartados: "
+              f"{lp.get('bpm_descartado', 0)} BPM fuera de 105-135, "
+              f"{lp.get('energia_1.4_descartada', 0)} energias 1.4")
     if "camelot" in m:
         c = m["camelot"]
         print(f"  Camelot   n={c['n']:4d}  viola>{R.get('armonia.max_camelot_dist')}: "
               f"{c['viol_pct']:6.1%}  media={c['media']}  dist={c['dist']}")
+    if "camelot_rb" in m:
+        c = m["camelot_rb"]
+        print(f"   key RB en los dos temas  n={c['n']:4d}  viola>{R.get('armonia.max_camelot_dist')}: "
+              f"{c['viol_pct']:6.1%}  media={c['media']}  dist={c['dist']}")
     if "bpm" in m:
         b = m["bpm"]
         print(f"  BPM       n={b['n']:4d}  viola>{R.get('bpm.max_salto')}: "
+              f"{b['viol_pct']:6.1%}  media={b['media']}  p90={b['p90']}  max={b['max']}")
+    if "bpm_rb" in m:
+        b = m["bpm_rb"]
+        print(f"   BPM RB en los dos temas  n={b['n']:4d}  viola>{R.get('bpm.max_salto')}: "
               f"{b['viol_pct']:6.1%}  media={b['media']}  p90={b['p90']}  max={b['max']}")
     if "escalon_energia" in m:
         e = m["escalon_energia"]
@@ -419,9 +506,12 @@ def main() -> None:
     ap.add_argument("--incluir-pools", action="store_true",
                     help="mide tambien los [POOL], que no tienen orden de ejecucion")
     ap.add_argument("--json", type=Path, help="guarda el informe completo")
+    ap.add_argument("--crudo", action="store_true",
+                    help="key, BPM y energia de TOCADO y REFERENCIA tal cual vienen (como antes del 2026-12-18)")
     args = ap.parse_args()
 
-    print(f"reglas v{R.version}  -  umbral de refutacion {UMBRAL_REFUTACION:.0%}")
+    print(f"reglas v{R.version}  -  umbral de refutacion {UMBRAL_REFUTACION:.0%}"
+          + ("  -  CRUDO: sin releer de la biblioteca ni descartar" if args.crudo else ""))
     sets_propios = corpus_propio(args.incluir_pools)
     prop = medir(sets_propios)
     total, por_id, por_nombre = _COBERTURA
@@ -429,8 +519,9 @@ def main() -> None:
         prop["cobertura"] = {"total": total, "por_id": por_id,
                              "por_nombre": por_nombre,
                              "pct": (por_id + por_nombre) / total}
-    toc = medir(corpus_tocado())
-    ref = {} if args.solo_propio else medir(corpus_referencia())
+    indice = None if args.crudo else indice_biblioteca()
+    toc = medir(corpus_tocado(indice))
+    ref = {} if args.solo_propio else medir(corpus_referencia(indice))
     imprimir("PROPIO — armado por el solver (data/set_targets)", prop)
     imprimir("TOCADO — historial real de Rekordbox (data/tocados)", toc)
     imprimir("REFERENCIA — otros DJs (data/setlists)", ref)
@@ -456,7 +547,7 @@ def main() -> None:
 
     if args.json:
         args.json.write_text(json.dumps(
-            {"version_reglas": R.version, "propio": prop, "referencia": ref,
+            {"version_reglas": R.version, "crudo": args.crudo, "propio": prop, "referencia": ref,
              "tocado": toc, "veredictos": vs, "conflictos": R.conflictos()},
             ensure_ascii=False, indent=2), encoding="utf-8")
         print(f"\n  informe -> {args.json}")
