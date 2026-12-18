@@ -301,6 +301,8 @@ proxima vez que se enchufe, con `python scripts/sync_pen.py` (copia, SYNC, borra
   Dive, Opulence y The Soul Flows, pasados para el #8. La descripcion anterior decia "Red Lights From Afar, The Landing y
   Everglades (161 v1)": Red Lights estuvo en 29, 43, 102, 124 y 148, y The Landing en 45, 80 y 123.
 
+---
+
 ## 2026-12-16 (noche, 5) — 168 v21 y 169 v17 en Rekordbox, con Earthrise elegido por el DJ ante un bloqueo
 
 **El DJ:** "dejame listo para hacer sync a rekor".
@@ -326,6 +328,8 @@ vuelta: las 11 listas iguales a las recetas, 97 temas con cues, 0 loops, integri
 **Queda en Spotify contra la regla:** `168 · Opciones` vuelve a ofrecer para el #8 a Dive (desde la v18), Opulence y The
 Soul Flows (desde la v20). Opulence estuvo en el 30, el 43 y el 82, no solo en el 30 y el 82.
 
+---
+
 ## 2026-12-16 (noche, 4) — 168 v21 y 169 v17: Earthrise por Deep Jungle, solo Spotify
 
 **El DJ:** "Cámbiala de nuevo" (Deep Jungle, sin motivo: cambio, no veto; no va al pool).
@@ -338,6 +342,8 @@ Aporta 5:43 como Deep Jungle: 2h01 y 1h49, sin renombrar.
 
 **Spotify:** 168 22/22 y 169 20/20 leidos de vuelta. `168 · Opciones` con 8: Dive, Opulence y The Soul Flows por el #8.
 Rekordbox sigue en la v18 y el pen en la v17.
+
+---
 
 ## 2026-12-16 (noche, 3) — 168 v20 y 169 v16: Deep Jungle por Quimera, solo Spotify
 
@@ -365,6 +371,8 @@ Stage Flight y Jupiter Code: tenian menos energia que Quimera.
 
 **Arbol:** 2B termina en Deep Jungle; los 12 caminos validan. Rekordbox sigue en la v18 y el pen en la v17.
 
+---
+
 ## 2026-12-16 (noche, 2) — 168 v19 y 169 v15: Quimera por Sun Will Rise, solo Spotify
 
 **El DJ:** "Cambia sun will rise / Está bien pero es afro el Groove". No es veto del tema en otros sets y no va al pool
@@ -389,6 +397,8 @@ Sanclemente; estuvo en el 83) por el #8; las del #12 y el #15 igual. Ahista sale
 **Arbol:** 2B termina en Quimera; los 12 caminos validan. **Rekordbox** queda en la v18 y **el pen** en la v17.
 
 En el pool del 168 queda un tema etiquetado Organic House: Lasa (JFR), de los que salieron del set sin veto.
+
+---
 
 ## 2026-12-16 (noche) — 168 v18 y 169 v14 en Rekordbox (al pen no llego); el #8 es Sun Will Rise, no Undertow
 
@@ -442,6 +452,8 @@ Infusion. No borro nada (lo nuevo no llego), asi que el pen tiene la v17 entera.
   con el del pen (`DBID` 1444396884).
 Falta probar: que el DJ apriete SYNC a mano una vez, para separar Rekordbox de la automatizacion.
 
+---
+
 ## 2026-12-16 (tarde) — 168 v18 y 169 v14: los tres de la v17 afuera, solo Spotify
 
 **El DJ:** "cambialos de nuevo los dos ingresados no me cierrran al oido"; preguntado cuales (entraron tres), "Los tres".
@@ -468,6 +480,8 @@ pen por un minuto.
 **Spotify:** 168 22/22 y 169 20/20, leidos de vuelta iguales a las recetas. `168 · Opciones` con 8: 1-3 por el #8 (Heart
 Lifter, Ahista, Dive), 4-6 por el #12 (Red Lights From Afar de Maze 28, Round Trip, Gathering), 7-8 por el #15 (The Landing,
 Everglades). Rekordbox, el pen y el arbol siguen en la v17; lo que hay que rehacer del arbol esta en su `pendiente`.
+
+---
 
 ## 2026-12-16 — 168 v17 y 169 v13, carpeta NAVIDAD 2026 para la consola, y el borrado por pantalla anda
 
@@ -516,6 +530,8 @@ y 7 puentes, cache vaciada.
 **Revisor:** BLOQUEADO con cinco puntos (IDs muzpa, avisos de uso incompletos, flams de Infusion sin decir, cruces del pool
 sin render, docs viejos); los cinco se corrigieron. Tests: 449 pasan, ruff limpio.
 
+---
+
 ## 2026-12-15 (noche, 3) — Cues del 168 v16 y del pool nuevo, y dos arreglos al detector
 
 **El DJ:** "hace mejoras en los cue y luego apaga la pc. previo versionado".
@@ -539,6 +555,8 @@ DROP queda en el 136; Walk In Clouds, Birdhouse, Goldrake y Reverse The Process 
 primero y no el que tenian. Macula no tiene breakdown.
 
 **Al pen** llegan con el proximo sync. Despues de versionar se apago la PC, como pidio.
+
+---
 
 ## 2026-12-15 (noche, 2) — 168 v16 y 169 v12 mas bailables, y el pool del 168 rehecho para peak time
 
@@ -572,6 +590,8 @@ fueron los 44 del camino progressive de la manana y los cinco de la v14: los hab
 **Spotify** leido antes (igual a git) y despues: 168 22/22, 169 20/20, pool 52/52 iguales a las recetas. Rekordbox, el pen
 y el arbol siguen en la v13 (`pendiente` del arbol actualizado). "168 · Opciones" no se toco: Noo Tacchi, que estaba ahi,
 ahora esta en el set.
+
+---
 
 ## 2026-12-15 (noche, cues) — Hot cues nuevos para el 168 y su pool
 
@@ -910,6 +930,8 @@ cifrada y de ella solo se ve el mapeo, que tiene las cinco. Audio de los tres te
 4B Tangiers, A Better Place > Reborn, Control > Get Down y Shine Tomorrow > Olimpo. El permiso para borrarlas lo rechazó el
 modo automático. Falta la escucha del DJ.
 
+---
+
 ## 2026-12-13 (noche) — 168 v7, 169 v3 y árbol en Rekordbox, listos para el sync
 
 **El DJ:** "esta para hacer sync el pen ?" y, a la propuesta de importar y pasar las tres piezas, "hace todo si".
@@ -933,6 +955,8 @@ de abrir Rekordbox en `outputs/pen_2026-12-13_antes_sync`.
 **Queda:** el sync lo hace el DJ. Las listas nuevas entran solas y las viejas no se van: en el pen hay que borrar el 168 de
 2h10, tres ramas (2B Crossing the Styx, 3B Get Down, 4B Tangiers) y tres puentes (los de Reborn, Get Down y Shine Tomorrow).
 Nadie confirmó la escucha.
+
+---
 
 ## 2026-12-13 — Lo curado pasa a las combinaciones, y los cambios van de a pares
 
@@ -1345,6 +1369,28 @@ del artista: su ultimo lanzamiento ahi es Flow / Through The Clouds, del 20/11. 
 
 Pendiente: su escucha, y despues el revisor, Rekordbox y el pen. Criterio completo en
 `data/set_configs/167_arriba_colorido.json`.
+
+---
+
+## 2026-12-01 — 165 v6 con los huecos llenos y 166, alternativa más arriba, en Spotify
+
+- **Spotify al día.** Las 27 listas coinciden con su receta. Lo que marcaba el validador en el 159 y el 162 eran claves
+  viejas del cache, no temas cambiados.
+- **165 v6.** "saque de 165 los que no van tenes que remplazar y subir energia en esos huecos, lo que deje esta
+  validado".
+  - Salieron Tidings, Black Mirage, Shine, Songstar y Azal.
+  - Lo que sacó tiene menos tiempo en drop y menos aire que lo que dejó: 0.18 contra 0.31, y 3.8 contra 4.9 (E070).
+  - Los reemplazos tienen ese perfil: Cosmos, Lunar Circuit, Initiation, Roots, Motor City y Control.
+  - 23 temas y 2:04:04 mezclados, juez OK, en Spotify.
+- **166.** "modelo 165 pero mas energia aun, no mas rapido". Es una alternativa al 165 que puede usar su reserva.
+  - El revisor bloqueó la v1 por evidencia floja y mal citada, una apertura de warm-up y Deep Truth sin segmentar.
+  - Con evidencia robusta (2 o más DJs independientes arriba), el 165 ya tenía el mejor material de pico.
+  - De 25 temas bajados con pases de pros pasaron 5. Los pros ponen arriba temas con breakdown largo, rango alto y
+    color oscuro, lo contrario de lo que pide el DJ.
+  - La v2 sale del perfil de energía más la evidencia: 23 temas, 2:06:17, juez OK, último tercio de 124 a 126, en
+    Spotify.
+- **Flujo.** "es mucho lo que tardas asique hace mas eficiente el flujo". Desde ahora cada vuelta de set va con juez,
+  renders y a Spotify. El revisor completo queda para antes de Rekordbox y el pen.
 
 ---
 
@@ -1847,26 +1893,6 @@ el arquitecto 33%, aprendizaje 55%.
 
 ---
 
-## 2026-12-01 — 165 v6 con los huecos llenos y 166, alternativa más arriba, en Spotify
-
-- **Spotify al día.** Las 27 listas coinciden con su receta. Lo que marcaba el validador en el 159 y el 162 eran claves
-  viejas del cache, no temas cambiados.
-- **165 v6.** "saque de 165 los que no van tenes que remplazar y subir energia en esos huecos, lo que deje esta
-  validado".
-  - Salieron Tidings, Black Mirage, Shine, Songstar y Azal.
-  - Lo que sacó tiene menos tiempo en drop y menos aire que lo que dejó: 0.18 contra 0.31, y 3.8 contra 4.9 (E070).
-  - Los reemplazos tienen ese perfil: Cosmos, Lunar Circuit, Initiation, Roots, Motor City y Control.
-  - 23 temas y 2:04:04 mezclados, juez OK, en Spotify.
-- **166.** "modelo 165 pero mas energia aun, no mas rapido". Es una alternativa al 165 que puede usar su reserva.
-  - El revisor bloqueó la v1 por evidencia floja y mal citada, una apertura de warm-up y Deep Truth sin segmentar.
-  - Con evidencia robusta (2 o más DJs independientes arriba), el 165 ya tenía el mejor material de pico.
-  - De 25 temas bajados con pases de pros pasaron 5. Los pros ponen arriba temas con breakdown largo, rango alto y
-    color oscuro, lo contrario de lo que pide el DJ.
-  - La v2 sale del perfil de energía más la evidencia: 23 temas, 2:06:17, juez OK, último tercio de 124 a 126, en
-    Spotify.
-- **Flujo.** "es mucho lo que tardas asique hace mas eficiente el flujo". Desde ahora cada vuelta de set va con juez,
-  renders y a Spotify. El revisor completo queda para antes de Rekordbox y el pen.
-
 ## 2026-11-28 — set 165 v5: salen Eskimo y Stella, Too High a la reserva, cierra Your Love
 
 "del 165 cambia eskimo", "magma viene volando y este hace un freno", "cambia stella". Los dos son cambios, no
@@ -1917,6 +1943,8 @@ reserva, y ninguno va al pool.
     - El 165 coincide tema por tema con la receta. El lector se saltea una entrada (la 1 en el 165, la 11 en el
       148), pero la numeración muestra que está.
 
+---
+
 ## 2026-11-28 — set 161 v2: peak time de verdad, 2 h con su técnica
 
 "itera el 161 tambien": el mismo tratamiento que el 165 y el 164.
@@ -1955,6 +1983,8 @@ reserva, y ninguno va al pool.
     Se arregló con `remixer_ajeno` y dos tests.
   - Dark Heaven e I Love a Robot solo existen como edit.
 - **En Spotify y Rekordbox.** Falta el pen (borrar el 161 en las dos bibliotecas y sincronizar) y la escucha.
+
+---
 
 ## 2026-11-28 — carpeta "Trabajados y escuchados" en Sets Armados
 
@@ -2053,6 +2083,8 @@ molicocha"), We Are All y Reactive ("muy tecno") cambiados, Pekovanye a la reser
   - Pen al cerrar la lista.
   - Despues, lo mismo con los sets de organic.
 
+---
+
 ## 2026-11-27 — 165 v2, after de Navidad: escucha del DJ, el 150 y la rueda de los pros
 
 "el set de after bibi sera de navidad una fecha core para mi", "2 horas tocadas tiene que ser, los 3 primeros
@@ -2092,6 +2124,8 @@ marcan el set", "que la fecha ahora se llame navidad y dejame un pool mas amplio
   - El DJ lo escucha entero.
   - El pen sigue con la v1. Se actualiza al cerrar: borrar el 165 en las dos bibliotecas del pen y
     sincronizar.
+
+---
 
 ## 2026-11-22 — set 165, after en lo de Bibi, progressive bien arriba (Spotify, Rekordbox y pen)
 
@@ -2142,6 +2176,8 @@ marcan el set", "que la fecha ahora se llame navidad y dejame un pool mas amplio
   - Tests: `tests/test_fallas_2026_11_22.py`, la suite pasa 167 de 167.
 - **Pendiente.** Nada aprobado: si el DJ cambia algo, se cambia en Spotify y se baja.
 
+---
+
 ## 2026-11-20 — el 164 entra a Rekordbox; 161-164 listos para el pen
 
 "dejame todo listo para sync y versiona."
@@ -2168,6 +2204,8 @@ marcan el set", "que la fecha ahora se llame navidad y dejame un pool mas amplio
 - Falta el sync al pen, que lo hace el DJ. Nada del 164 está aprobado: si cambia algo, se cambia en
   Spotify y se baja.
 
+---
+
 ## 2026-11-19 (4) — los nuevos del research organic, todos en una lista de Spotify
 
 "haceme todos los nuevos en spoty."
@@ -2185,6 +2223,8 @@ marcan el set", "que la fecha ahora se llame navidad y dejame un pool mas amplio
   - Electric Litany - Reciprocate encontró el original y no el remix de Roy: el buscador no reconoce
     "RMX" como remix.
   - Quedan 37 sin lista, en su mayoría IDs que no salieron a la venta.
+
+---
 
 ## 2026-11-19 (3) — set 164, organic como el 159 para la Session 06 (v1 en Spotify)
 
@@ -2889,6 +2929,8 @@ transiciones con golpes a 0-3 ms, volumen a 0.4-1.9 dB, pozo de -4.8 a -8.8 dB
 (la grabacion en vivo del 23 da 4.2-4.6: el limitador aprieta un poco). Es un mix
 de estudio, no tocado: el DJ lo escucha antes de que se suba nada.
 
+---
+
 ## 2026-09-28 — el arquetipo 1.0.0: lo que prometía, entregado
 
 "Ordená el arquetipo y versioná." Dos agentes: `analista` para coherencia (probó
@@ -2910,6 +2952,8 @@ sale a su nombre es suyo; la fuente se lee en el momento. Versión en
 `arquetipo/VERSION`, cambios en `arquetipo/CHANGELOG.md`, tag `arquetipo-v1.0.0`.
 Probado de punta a punta: un proyecto generado pasa sus propios 4 tests, y
 `tests/test_arquetipo.py` chequea que lo que el README promete llegue.
+
+---
 
 ## 2026-09-28 — el atardecer del 23, pulido y animado para YouTube
 
@@ -3835,6 +3879,8 @@ para cuando termina ya no te acordás del principio.
 - Los tresillos de conga contra las semicorcheas del hat: poliritmia deliberada,
   y lo único que el `musico` marcó como posible aspereza restante.
 - El agente `musico` no aparece en el registro hasta reiniciar la sesión.
+
+---
 
 ## 2026-09-08 — producción: de la síntesis propia a Live, y de la opinión a la medición
 
