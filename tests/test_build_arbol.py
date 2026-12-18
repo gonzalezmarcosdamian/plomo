@@ -153,3 +153,56 @@ def test_un_puente_renombrado_sube_el_numero_de_cambio(tmp_path):
 @pytest.mark.unit
 def test_build_arbol_no_abre_pyrekordbox():
     assert "RekordboxDB" not in vars(ba)
+
+
+# --- las ramas sin minutos en el nombre (2026-12-18) ---------------------------------------------
+# con los minutos, cada tema que cambiaba renombraba la rama, y en el pen entra como lista nueva
+
+def _arbol_navidad():
+    return {"nombre": "Navidad", "carpeta_padre": "Sets", "carpeta_puentes": "Puentes",
+            "ramas": [{"clave": "2B", "lista": "2B · 168 · Fogbows", "tracks": [{"content_id": "1"}]},
+                      {"clave": "3A", "lista": "3A · 165 · Olimpo", "tracks": [{"content_id": "5"}]}],
+            "puentes": [{"sale": "1", "entra": "5", "sale_titulo": "Control", "entra_titulo": "Nanda"}]}
+
+
+def _con_carpetas(ramas: dict[str, str], puentes: dict[str, str]):
+    con = sqlite3.connect(":memory:")
+    con.executescript(ESQUEMA)
+    filas = [("10", "Sets", 1, "root"), (CARPETA, "Navidad", 1, "10"), ("30", "Puentes", 1, CARPETA)]
+    filas += [(i, n, 0, CARPETA) for i, n in ramas.items()] + [(i, n, 0, "30") for i, n in puentes.items()]
+    con.executemany("INSERT INTO djmdPlaylist (ID, Name, Attribute, ParentID, rb_local_deleted, Seq)"
+                    " VALUES (?, ?, ?, ?, 0, 1)", filas)
+    return con
+
+
+@pytest.mark.unit
+def test_una_rama_vieja_con_minutos_se_encuentra_por_su_clave():
+    hijas = [("1", "2B · 168 · Fogbows · 31'"), ("2", "Control > Nanda")]
+    assert ba.lista_actual(hijas, "2B") == ("1", "2B · 168 · Fogbows · 31'")
+    assert ba.lista_actual(hijas, "Control > Nanda") == ("2", "Control > Nanda")
+    assert ba.lista_actual(hijas, "3A") is None
+
+
+@pytest.mark.unit
+def test_en_seco_dice_que_ramas_pierden_los_minutos():
+    con = _con_carpetas({"21": "2B · 168 · Fogbows · 31'", "22": "3A · 165 · Olimpo"}, {"31": "Control > Nanda"})
+    assert ba.nombres_que_cambian(_arbol_navidad(), con) == [("2B · 168 · Fogbows · 31'", "2B · 168 · Fogbows")]
+
+
+@pytest.mark.unit
+def test_en_seco_un_puente_que_cambia_tambien_se_avisa():
+    con = _con_carpetas({"21": "2B · 168 · Fogbows", "22": "3A · 165 · Olimpo"}, {"31": "Control > Get Down"})
+    assert ba.nombres_que_cambian(_arbol_navidad(), con) == [("Control > Get Down", "Control > Nanda")]
+
+
+@pytest.mark.unit
+def test_en_seco_sin_la_carpeta_no_hay_nada_que_renombrar():
+    con = sqlite3.connect(":memory:")
+    con.executescript(ESQUEMA)
+    assert ba.nombres_que_cambian(_arbol_navidad(), con) == []
+
+
+@pytest.mark.unit
+def test_escribir_ya_no_pone_minutos_en_las_ramas():
+    import inspect
+    assert "minutos(" not in inspect.getsource(ba.escribir)

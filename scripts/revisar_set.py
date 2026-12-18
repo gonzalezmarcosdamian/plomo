@@ -336,12 +336,13 @@ def catalogo(f: Fuentes, historicos: Iterable[str], duracion: Callable[[str], fl
 
 
 def revisar_nombre(n: str, receta: dict, cat: T.Catalogo) -> list[str]:
-    m = re.search(r"(?<= \u2014 )(\d+)h(\d{2})(?= \u2014 |$)", receta.get("name", ""))
+    m = re.search(r"(?<= \u2014 )(\d+)h(\d{2})?(?= \u2014 |$)", receta.get("name", ""))
     medido = cat.duracion(n)
     if not m or medido is None:
         return []
-    dicho = int(m.group(1)) * 60 + int(m.group(2))
-    if abs(dicho - int(medido // 60)) <= 1:
+    dicho = int(m.group(1)) * 60 + int(m.group(2) or 0)
+    # vale la exacta (+-1 min, los nombres de antes) o la redondeada al cuarto de hora (duracion_set)
+    if abs(dicho - int(medido // 60)) <= 1 or dicho == T.minutos_del_nombre(medido):
         return []
     return [f"el nombre dice {m.group(0)} y la mezcla mide {T.texto_duracion(medido)}: '{receta['name']}'"]
 

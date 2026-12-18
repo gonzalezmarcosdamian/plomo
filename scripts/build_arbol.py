@@ -11,8 +11,12 @@ sean conocidos: consecutivos en una rama, consecutivos en un set de origen
 (`fuentes`, ya renderizados) o un puente declarado. Un camino con un pase que no
 es ninguna de las tres cosas corta la escritura.
 
+Las ramas se llaman como su `lista` en la receta ("2B · 168 · Fogbows"), sin los minutos: hasta el
+2026-12-18 llevaban " · 31'" al final y cada tema que cambiaba renombraba la rama, que en el pen
+entra como lista nueva y deja la vieja al lado. En seco dice que listas cambiarian de nombre.
+
 Uso:
-  python scripts/build_arbol.py navidad             # muestra caminos y chequeos, no escribe
+  python scripts/build_arbol.py navidad             # muestra caminos, chequeos y renombres, no escribe
   python scripts/build_arbol.py navidad --escribir  # crea o rearma la carpeta y sus listas
   python scripts/build_arbol.py navidad --escribir --sin-backup  # el backup lo hizo quien llama
 
@@ -119,9 +123,41 @@ def chequear(arbol: dict, con) -> bool:
     return todo_bien
 
 
-def minutos(con, ids: list[str]) -> int:
-    largo = dict(con.execute(f"SELECT ID, Length FROM djmdContent WHERE ID IN ({','.join('?' * len(ids))})", ids).fetchall())
-    return round(sum(largo[c] for c in ids) * FACTOR_DURACION / 60)
+def lista_actual(hijas: list[tuple], base: str) -> tuple | None:
+    """La fila (ID, Name, ...) de la carpeta que corresponde a `base`: la clave de una rama ("2B")
+    o el nombre de un puente. Una rama vieja con los minutos al final ("2B · 168 · Fogbows · 31'")
+    se encuentra igual: asi pierde los minutos en vez de quedar al lado de una nueva."""
+    return next((h for h in hijas if h[1] == base or h[1].startswith(base + " · ")), None)
+
+
+def _carpeta_existente(con, nombre: str, padre_id: str) -> str | None:
+    fila = con.execute("SELECT ID FROM djmdPlaylist WHERE Name=? AND Attribute=1 AND ParentID=? AND rb_local_deleted=0",
+                       (nombre, padre_id)).fetchone()
+    return fila[0] if fila else None
+
+
+def nombres_que_cambian(arbol: dict, con) -> list[tuple[str, str]]:
+    """(nombre en Rekordbox, nombre que le pondria --escribir) de las listas del arbol que se renombran.
+
+    Solo lee. Una rama se reconoce por su clave, como en `lista`; un puente, como en `preparar_puentes`.
+    Sin la carpeta en Rekordbox no hay nada que renombrar: se crearia entera.
+    """
+    padre = con.execute("SELECT ID FROM djmdPlaylist WHERE Name=? AND Attribute=1 AND rb_local_deleted=0",
+                        (arbol["carpeta_padre"],)).fetchone()
+    fid = _carpeta_existente(con, arbol["nombre"], padre[0]) if padre else None
+    if fid is None:
+        return []
+    hijas = con.execute("SELECT ID, Name FROM djmdPlaylist WHERE ParentID=? AND Attribute=0 AND rb_local_deleted=0",
+                        (fid,)).fetchall()
+    out = [(actual[1], r["lista"]) for r in arbol["ramas"]
+           if (actual := lista_actual(hijas, r["clave"])) and actual[1] != r["lista"]]
+    pid = _carpeta_existente(con, arbol["carpeta_puentes"], fid)
+    if pid is not None:
+        existentes = dict(con.execute("SELECT ID, Name FROM djmdPlaylist WHERE ParentID=? AND Attribute=0"
+                                      " AND rb_local_deleted=0 ORDER BY Seq", (pid,)).fetchall())
+        destino, _ = asignar_puentes(existentes, [f"{p['sale_titulo']} > {p['entra_titulo']}" for p in arbol["puentes"]])
+        out += [(existentes[pl], nombre) for nombre, pl in destino.items() if pl is not None and existentes[pl] != nombre]
+    return out
 
 
 def carpeta(con, nombre: str, padre_id: str, xml: Path, seq: int = 0) -> str:
@@ -184,7 +220,7 @@ def preparar_puentes(con, carpeta_id: str, nombres: list[str], xml: Path) -> Non
 
 
 def lista(con, xml: Path, carpeta_id: str, base: str, nombre: str, ids: list[str], seq: int) -> None:
-    """Crea o rearma una lista. Se busca por `base` para que un cambio de minutos no cree otra.
+    """Crea o rearma una lista. Se busca por `base` (`lista_actual`) para que un nombre nuevo no cree otra.
 
     Una rama se busca por su clave ("2B · "): si cambia el tema de entrada cambia el nombre,
     y buscarla por el nombre entero dejaba la vieja en la carpeta y creaba otra al lado.
@@ -196,7 +232,7 @@ def lista(con, xml: Path, carpeta_id: str, base: str, nombre: str, ids: list[str
     """
     hijas = con.execute("SELECT ID, Name, Seq FROM djmdPlaylist WHERE ParentID=? AND Attribute=0"
                         " AND rb_local_deleted=0", (carpeta_id,)).fetchall()
-    actual = next(((i, n, s) for i, n, s in hijas if n == base or n.startswith(base + " · ")), None)
+    actual = lista_actual(hijas, base)
     pistas = [{"id": c} for c in ids]
     ts = now_str()
     if actual is None:
@@ -221,7 +257,7 @@ def lista(con, xml: Path, carpeta_id: str, base: str, nombre: str, ids: list[str
 
 
 def escribir(arbol: dict, con, xml: Path | None = None) -> None:
-    """Una lista por rama (con sus minutos) y una subcarpeta con una lista por puente.
+    """Una lista por rama (con el nombre de la receta, sin minutos) y una subcarpeta con una lista por puente.
 
     Los puentes van cada uno en su lista ("Control > Get Down") y no todos en una: en el
     CDJ una lista de pares seguidos se lee como pases, y Reborn -> Control no es un pase.
@@ -235,7 +271,7 @@ def escribir(arbol: dict, con, xml: Path | None = None) -> None:
     ramas = arbol["ramas"]
     for seq, r in enumerate(ramas, 1):
         ids = [t["content_id"] for t in r["tracks"]]
-        lista(con, xml, fid, r["clave"], f"{r['lista']} · {minutos(con, ids)}'", ids, seq)
+        lista(con, xml, fid, r["clave"], r["lista"], ids, seq)
     pid = carpeta(con, arbol["carpeta_puentes"], fid, xml, seq=len(ramas) + 1)
     preparar_puentes(con, pid, [f"{p['sale_titulo']} > {p['entra_titulo']}" for p in arbol["puentes"]], xml)
     for seq, p in enumerate(arbol["puentes"], 1):
@@ -253,12 +289,22 @@ def main() -> None:
                     help="no hace backup propio: lo hizo quien llama (pasar_a_rekordbox)")
     a = ap.parse_args()
     arbol = cargar(a.nombre)
+    if not a.escribir:
+        from pasar_a_rekordbox import _abrir_ro      # en seco, solo lectura: no molesta a otra sesion
+        con = _abrir_ro()
+        try:
+            print(f"{arbol['nombre']} — caminos:")
+            chequear(arbol, con)
+            cambian = nombres_que_cambian(arbol, con)
+        finally:
+            con.close()
+        for viejo, nuevo in cambian:
+            print(f"  se renombra: {viejo!r} -> {nuevo!r}")
+        print(f"\n(dry: no se escribio nada{f'; con --escribir se renombran {len(cambian)} listas' if cambian else ''})")
+        return
     con = db_connect()
     print(f"{arbol['nombre']} — caminos:")
     bien = chequear(arbol, con)
-    if not a.escribir:
-        print("\n(dry: no se escribio nada)")
-        return
     if not bien:
         raise SystemExit("Hay caminos que fallan: no se escribe.")
     # Antes el chequeo de Rekordbox abierto y el backup venian de RekordboxDB; ahora son explicitos

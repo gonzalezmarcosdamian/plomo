@@ -381,10 +381,21 @@ _DURACIONES = (
 )
 
 
+CUARTO_DE_HORA = 15   # minutos: el redondeo de la duracion en el nombre de un set (2026-12-18)
+
+
+def minutos_del_nombre(segundos: float) -> int:
+    """Los minutos que dice el nombre de un set: al cuarto de hora mas cercano (a mitad de camino
+    sube). 2h11 -> 135 (2h15), 1h43 -> 105 (1h45), 2h05 -> 120 (2h)."""
+    return int(segundos / (CUARTO_DE_HORA * 60) + 0.5) * CUARTO_DE_HORA
+
+
 def _difiere(dicho_s: int, truncado: bool, medido_s: float) -> bool:
-    """Con tolerancia de 1 minuto. '2h11' trunca los segundos, como duracion_set."""
+    """Con tolerancia de 1 minuto. '2h11' trunca los segundos, como duracion_set; '2h15' tambien
+    vale si es la duracion redondeada que lleva el nombre."""
     if truncado:
-        return abs(dicho_s // 60 - int(medido_s // 60)) > 1
+        dicho_m = dicho_s // 60
+        return abs(dicho_m - int(medido_s // 60)) > 1 and dicho_m != minutos_del_nombre(medido_s)
     return abs(dicho_s - medido_s) > 60
 
 

@@ -8,8 +8,15 @@ a mano un JSON para mezclar_lista.py --plan, porque mezclar.py N --plan lee la l
 si existe y, si la receta cambio despues, da la duracion de la version vieja. Esto mide la RECETA.
 
 La duracion es la del plan de la mezcla (lo mismo que mezclar.py N --receta --plan): donde termina
-el ultimo tema con la tecnica del DJ, al tempo mediano del set. Los minutos se truncan (131:25 ->
-2h11, 103:04 -> 1h43, 137:09 -> 2h17), como se nombraron siempre.
+el ultimo tema con la tecnica del DJ, al tempo mediano del set.
+
+EL NOMBRE VA AL CUARTO DE HORA (2026-12-18)
+-------------------------------------------
+En pantalla se muestra la exacta (131:25 = 2h11). En el nombre va redondeada al cuarto de hora mas
+cercano: 131:25 -> 2h15, 103:04 -> 1h45, 125:00 -> 2h. Con los minutos exactos, 9 de cada 11
+cambios a un set obligaban a renombrarlo, y renombrar es lo mas caro del pen: la lista renombrada
+entra como nueva y la vieja hay que borrarla a mano en las dos bibliotecas. Un tema que entra o sale
+mueve la mezcla unos minutos y casi nunca cambia el cuarto de hora.
 
 USO
 ---
@@ -38,16 +45,27 @@ RAYA = " — "
 _DURACION = re.compile(r"(?<= — )\d+h(?:\d{2})?(?= — |$)")
 
 
+from plomo.textos_set import CUARTO_DE_HORA, minutos_del_nombre  # noqa: E402,F401  (el redondeo vive ahi)
+
+
 def duracion_texto(segundos: float) -> str:
-    """'2h11': horas y minutos, con los segundos truncados."""
+    """'2h11': horas y minutos exactos, con los segundos truncados. Lo que se muestra en pantalla."""
     minutos = int(segundos // 60)
     return f"{minutos // 60}h{minutos % 60:02d}"
 
 
+def duracion_nombre(segundos: float) -> str:
+    """La duracion que va en el nombre: al cuarto de hora mas cercano, '2h15', '1h45', '2h'.
+
+    A mitad de camino (7 min 30 s) sube."""
+    horas, minutos = divmod(minutos_del_nombre(segundos), 60)
+    return f"{horas}h{minutos:02d}" if minutos else f"{horas}h"
+
+
 def nombre_con_duracion(nombre: str, segundos: float) -> str:
-    """El nombre con su duracion cambiada por la nueva; si no tenia, se agrega al final."""
-    nuevo, cambios = _DURACION.subn(duracion_texto(segundos), nombre, count=1)
-    return nuevo if cambios else f"{nombre}{RAYA}{duracion_texto(segundos)}"
+    """El nombre con su duracion cambiada por la nueva (al cuarto de hora); si no tenia, se agrega."""
+    nuevo, cambios = _DURACION.subn(duracion_nombre(segundos), nombre, count=1)
+    return nuevo if cambios else f"{nombre}{RAYA}{duracion_nombre(segundos)}"
 
 
 def reescribir_nombre(texto: str, nuevo: str) -> str:
@@ -123,7 +141,7 @@ def main() -> None:
         else:
             estado = f"la receta dice: {viejo}  (--escribir para cambiarlo)"
         print(f"{numero}  {len(temas)} temas a {tempo:.2f} BPM  mezcla {int(segundos // 60)}:{int(segundos % 60):02d}"
-              f"  ->  {nuevo}\n     {estado}")
+              f" ({duracion_texto(segundos)} exacta, el nombre va al cuarto de hora)  ->  {nuevo}\n     {estado}")
         en_rb = nombre_en_rekordbox(numero)
         if en_rb != nuevo:
             print(f"     Rekordbox: {en_rb or '(no esta)'}")

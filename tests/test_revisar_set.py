@@ -118,6 +118,15 @@ def test_el_nombre_contra_la_mezcla_medida():
     assert "2h17" in h and "2h11" in h
 
 
+def test_el_nombre_redondeado_al_cuarto_de_hora_no_frena():
+    # 2h11 medidos: duracion_set --escribir pone 2h15; 1h58 pone 2h, sin minutos
+    cat = R.T.Catalogo({}, frozenset(), {}, {}, {}, {"168": 7885.8, "169": 7090.0}.get)
+    assert R.revisar_nombre("168", {"name": "168. NAVIDAD 2026 \u2014 2h15"}, cat) == []
+    assert R.revisar_nombre("169", {"name": "169. Otro \u2014 2h \u2014 2026-12-18"}, cat) == []
+    [h] = R.revisar_nombre("168", {"name": "168. NAVIDAD 2026 \u2014 2h"}, cat)
+    assert "2h11" in h
+
+
 # --- pasar_a_rekordbox corta con el informe
 
 def test_pasar_corre_revisar_con_los_mismos_sets_y_sin_ids():

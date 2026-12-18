@@ -12,7 +12,8 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
-from duracion_set import duracion_texto, escribir, nombre_con_duracion, reescribir_nombre  # noqa: E402
+from duracion_set import (duracion_nombre, duracion_texto, escribir, nombre_con_duracion,  # noqa: E402
+                          reescribir_nombre)
 
 
 @pytest.mark.unit
@@ -28,30 +29,62 @@ def test_duracion_en_horas_y_minutos(segundos, texto):
     assert duracion_texto(segundos) == texto
 
 
+# --- el nombre lleva la duracion al cuarto de hora (2026-12-18) ----------------------------------
+# con los minutos exactos, 9 de cada 11 cambios obligaban a renombrar, y renombrar es lo mas caro del pen
+
+@pytest.mark.unit
+@pytest.mark.parametrize("segundos, texto", [
+    (131 * 60 + 25, "2h15"),          # el 168 v24: 2h11
+    (103 * 60 + 4, "1h45"),           # el 169 v18: 1h43
+    (125 * 60, "2h"),                 # 2h05: la hora justa va sin minutos
+    (137 * 60 + 9, "2h15"),           # el 168 v23: 2h17
+    (127 * 60 + 29, "2h"),            # justo antes de la mitad baja
+    (127 * 60 + 30, "2h15"),          # a mitad de camino sube
+    (150 * 60, "2h30"),
+    (172 * 60 + 40, "3h"),            # 2h52 -> 3h
+    (52 * 60, "0h45"),
+])
+def test_la_duracion_del_nombre_va_al_cuarto_de_hora(segundos, texto):
+    assert duracion_nombre(segundos) == texto
+
+
+@pytest.mark.unit
+def test_un_cambio_de_pocos_minutos_no_renombra():
+    # 2h11 -> 2h17 era renombrar la lista en Rekordbox, en Spotify y en el pen; ahora queda igual
+    nombre = nombre_con_duracion("168. NAVIDAD 2026 — 2h11", 131 * 60 + 25)
+    assert nombre_con_duracion(nombre, 137 * 60 + 9) == nombre == "168. NAVIDAD 2026 — 2h15"
+
+
 @pytest.mark.unit
 def test_cambia_la_duracion_al_final():
-    assert nombre_con_duracion("168. NAVIDAD 2026 — 2h17", 131 * 60 + 25) == "168. NAVIDAD 2026 — 2h11"
+    assert nombre_con_duracion("168. NAVIDAD 2026 — 2h17", 131 * 60 + 25) == "168. NAVIDAD 2026 — 2h15"
     assert nombre_con_duracion("169. NAVIDAD 2026 · tramo oscuro — 1h49", 103 * 60 + 4) == \
-        "169. NAVIDAD 2026 · tramo oscuro — 1h43"
+        "169. NAVIDAD 2026 · tramo oscuro — 1h45"
 
 
 @pytest.mark.unit
 def test_cambia_la_duracion_en_el_medio_y_deja_lo_que_sigue():
     assert nombre_con_duracion("169. 168 x 150 · con el tramo oscuro — 1h50 — 2026-12-12", 100 * 60) == \
-        "169. 168 x 150 · con el tramo oscuro — 1h40 — 2026-12-12"
-    assert nombre_con_duracion("165. After Bibi · Progressive bien arriba — 2h — Navidad", 125 * 60) == \
-        "165. After Bibi · Progressive bien arriba — 2h05 — Navidad"
+        "169. 168 x 150 · con el tramo oscuro — 1h45 — 2026-12-12"
+    assert nombre_con_duracion("165. After Bibi · Progressive bien arriba — 2h05 — Navidad", 125 * 60) == \
+        "165. After Bibi · Progressive bien arriba — 2h — Navidad"
+
+
+@pytest.mark.unit
+def test_un_nombre_ya_redondeado_se_reconoce_como_duracion():
+    # "2h" sin minutos tambien es duracion: no se agrega otra al final
+    assert nombre_con_duracion("165. After Bibi — 2h — Navidad", 140 * 60) == "165. After Bibi — 2h15 — Navidad"
 
 
 @pytest.mark.unit
 def test_sin_duracion_la_agrega():
-    assert nombre_con_duracion("170. Algo nuevo", 103 * 60 + 4) == "170. Algo nuevo — 1h43"
+    assert nombre_con_duracion("170. Algo nuevo", 103 * 60 + 4) == "170. Algo nuevo — 1h45"
 
 
 @pytest.mark.unit
 def test_un_numero_del_nombre_no_es_la_duracion():
     # "168 x 150" o "Session 02" no son duraciones: solo lo que va despues de una raya
-    assert nombre_con_duracion("169. 168 x 150", 100 * 60) == "169. 168 x 150 — 1h40"
+    assert nombre_con_duracion("169. 168 x 150", 100 * 60) == "169. 168 x 150 — 1h45"
 
 
 def _receta(indent: int, nombre: str = "168. NAVIDAD 2026 — 2h17") -> dict:

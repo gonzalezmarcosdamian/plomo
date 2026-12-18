@@ -160,6 +160,16 @@ def test_duracion_vieja(cat):
     assert "2h11" in h
 
 
+def test_la_duracion_redondeada_del_nombre_no_esta_vieja(cat):
+    assert _r("en el pen el 168 '— 2h15' queda bien", cat) == []
+    assert [h for h in _r("el 168 dura 2h30", cat) if h.startswith("dice 2h30")]
+
+
+def test_minutos_del_nombre_al_cuarto_de_hora():
+    from plomo.textos_set import minutos_del_nombre
+    assert [minutos_del_nombre(m * 60) for m in (131, 103, 125, 127.5, 112)] == [135, 105, 120, 135, 105]
+
+
 def test_cantidad_vieja(cat):
     [h] = _r("El 168 queda en 25 temas.", cat)
     assert "25 temas" in h and "24" in h
