@@ -15,7 +15,9 @@ Uso:
 
 Escribiendo hace un backup verificado (backup.py) salvo con --sin-backup, y corta con menos de
 5 GB libres. Una lista ya igual a la receta (mismos temas, mismo orden) no se reescribe. Los
-errores salen con codigo != 0, para que pasar_a_rekordbox corte.
+errores salen con codigo != 0, para que pasar_a_rekordbox corte. docs/sets_log.md se escribe
+solo si la entrada del set cambia (la fecha de armado sola no cuenta) y conserva las notas
+escritas a mano debajo de la tabla.
 """
 import re
 import subprocess
@@ -321,51 +323,77 @@ def print_tracklist(tracks: list[dict], name: str) -> None:
               f"{t['artist'][:18]:18} — {t['title'][:36]}")
 
 
-def update_sets_log(set_num: int, name: str, tracks: list[dict], target: dict) -> None:
-    """Agrega o actualiza la entrada del set en docs/sets_log.md."""
-    SETS_LOG.parent.mkdir(parents=True, exist_ok=True)
+SETS_LOG_VACIO = "# Sets Log\n\nDocumento vivo — sets armados por fecha.\n"
+ARMADO = re.compile(r"^\*\*Armado:\*\*.*$", re.M)
 
-    date_str = datetime.now().strftime("%Y-%m-%d")
-    duration_h = target.get("duration_h", "?")
+
+def entrada_sets_log(set_num: int, name: str, tracks: list[dict], target: dict, fecha: str) -> str:
+    """La seccion del set en docs/sets_log.md, con la fecha de armado que se le pase."""
     bpm_range = target.get("bpm_range", ["?", "?"])
+    lineas = [f"\n## Set {set_num:02d}. {name}",
+              f"**Armado:** {fecha}  ",
+              f"**Duracion:** {target.get('duration_h', '?')}h  ",
+              f"**Tracks:** {len(tracks)}  ",
+              f"**BPM range:** {bpm_range[0]}-{bpm_range[1]}  ",
+              "",
+              "| # | Artist | Title | BPM | E |",
+              "|---|--------|-------|-----|---|"]
+    lineas += [f"| {i} | {t['artist']} | {t['title']} | {t['bpm']:.0f} | {t['energy']:.1f} |"
+               for i, t in enumerate(tracks, 1)]
+    return "\n".join(lineas) + "\n\n"
 
-    # Contar origenes
-    in_library = sum(1 for t in target.get("tracks", []) if t.get("content_id"))
-    total = len(tracks)
 
-    section = f"\n## Set {set_num:02d}. {name}\n"
-    section += f"**Armado:** {date_str}  \n"
-    section += f"**Duracion:** {duration_h}h  \n"
-    section += f"**Tracks:** {total}  \n"
-    section += f"**BPM range:** {bpm_range[0]}-{bpm_range[1]}  \n"
-    section += "\n| # | Artist | Title | BPM | E |\n"
-    section += "|---|--------|-------|-----|---|\n"
-    for i, t in enumerate(tracks, 1):
-        section += f"| {i} | {t['artist']} | {t['title']} | {t['bpm']:.0f} | {t['energy']:.1f} |\n"
-    section += "\n"
+FILA_TABLA = re.compile(r"^\| (#|\d+) \||^\|---\|")
 
-    # Leer log existente
-    if SETS_LOG.exists():
-        content = SETS_LOG.read_text(encoding="utf-8")
-    else:
-        content = "# Sets Log\n\nDocumento vivo — sets armados por fecha.\n"
 
-    # Reemplazar entrada existente o agregar nueva
+def notas_a_mano(seccion: str) -> str:
+    """Lo escrito debajo de la tabla de temas de una seccion ('' si no hay nada)."""
+    lineas = seccion.split("\n")
+    tabla = [k for k, linea in enumerate(lineas) if FILA_TABLA.match(linea)]
+    return "\n".join(lineas[tabla[-1] + 1:]).strip("\n") if tabla else ""
+
+
+def con_entrada(contenido: str, set_num: int, seccion: str) -> str:
+    """El log con la seccion del set reemplazada (hasta el proximo `## `) o agregada al final.
+
+    Al reemplazar se regenera el encabezado y la tabla, y se conserva lo que haya escrito a
+    mano debajo de la tabla (pedido, identidad, rueda, audit: lo tienen el 154, 155, 156, 159 y
+    164), que antes se borraba en el siguiente build_set. Y se queda con el separador que la
+    seccion ya tenia: pegarle siempre el de una seccion nueva sumaba una linea en blanco por
+    corrida donde el log estaba escrito a mano.
+    """
     marker = f"## Set {set_num:02d}."
-    if marker in content:
-        # Encontrar y reemplazar la seccion existente
-        start = content.index(marker)
-        # Buscar el proximo ## o fin
-        next_section = content.find("\n## ", start + 1)
-        if next_section == -1:
-            content = content[:start] + section.lstrip("\n")
-        else:
-            content = content[:start] + section.lstrip("\n") + content[next_section:]
-    else:
-        content += section
+    if marker not in contenido:
+        return contenido + seccion
+    start = contenido.index(marker)
+    sigue = contenido.find("\n## ", start + 1)
+    fin = len(contenido) if sigue == -1 else sigue
+    viejo = contenido[start:fin]
+    cola = viejo[len(viejo.rstrip("\n")):]
+    notas = notas_a_mano(viejo)
+    bloque = seccion.strip("\n") + (f"\n\n{notas}" if notas else "")
+    return contenido[:start] + bloque + cola + contenido[fin:]
 
-    SETS_LOG.write_text(content, encoding="utf-8")
-    print(f"\nsets_log.md actualizado: Set {set_num:02d}")
+
+def update_sets_log(set_num: int, name: str, tracks: list[dict], target: dict,
+                    log: Path | None = None) -> bool:
+    """Agrega o actualiza la entrada del set en docs/sets_log.md. True si escribio.
+
+    Antes reescribia el archivo en cada corrida, y una lista que no habia cambiado dejaba
+    igual una fecha de "Armado" nueva: el diff de cada commit traia sets_log.md aunque el set
+    fuera el mismo. Ahora escribe solo si cambia algo mas que esa fecha, y lo dice.
+    """
+    log = log or SETS_LOG
+    actual = log.read_text(encoding="utf-8") if log.exists() else SETS_LOG_VACIO
+    seccion = entrada_sets_log(set_num, name, tracks, target, datetime.now().strftime("%Y-%m-%d"))
+    nuevo = con_entrada(actual, set_num, seccion)
+    if log.exists() and ARMADO.sub("", nuevo) == ARMADO.sub("", actual):
+        print(f"\n{log.name} sin cambios: Set {set_num:02d} ya estaba igual (no se reescribio)")
+        return False
+    log.parent.mkdir(parents=True, exist_ok=True)
+    log.write_text(nuevo, encoding="utf-8")
+    print(f"\n{log.name} actualizado: Set {set_num:02d}")
+    return True
 
 
 def build_one(set_num: int, dry: bool = False, rename: bool = False) -> None:
