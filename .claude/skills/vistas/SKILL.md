@@ -14,8 +14,8 @@ ingreso y no se mueven — asi ningun path de Rekordbox se rompe. La organizacio
 vive en `C:\Users\gonza\Music\Vistas`, un arbol de hardlinks que se borra y se
 regenera entero sin consecuencias.
 
-Un hardlink no copia el archivo: apunta al mismo dato en disco. 10.123 enlaces
-sobre 1816 tracks ocupan cero bytes extra, y un track que aparece en seis vistas
+Un hardlink no copia el archivo: apunta al mismo dato en disco. Los enlaces de
+toda la biblioteca ocupan cero bytes extra, y un track que aparece en seis vistas
 sigue siendo un solo archivo.
 
 Vive fuera de OneDrive a proposito: OneDrive convierte archivos en placeholders

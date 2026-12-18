@@ -1,6 +1,6 @@
 # Arquitectura del Proyecto Plomo
 
-Toolkit Python para automatización de DJ workflow con Rekordbox 6.
+Toolkit Python para automatización de DJ workflow con Rekordbox 7.2 (unos 3300 temas).
 
 ---
 
@@ -39,19 +39,25 @@ plomo/
 | Script | Cuándo usarlo | Qué hace |
 |--------|---------------|----------|
 | `scripts/importar.py` | Siempre que entre música nueva | El ciclo entero: descarga opcional, backup, import_all, Rekordbox importa y analiza solo (Ctrl+O), post_import, archivo del Inbox. |
-| `scripts/import_all.py` | Fase 1 del pipeline | Mueve archivos de Downloads → Music/YYYY-MM. Para tracks ya en DB: fija FolderPath y DeliveryControl para export USB sin error [2]. NO importa a DB ni aplica cues. |
-| `scripts/post_import.py` | Fase 3 del pipeline (después de que RB analice) | Aplica cues v8, energy score, restaura playlists para tracks recién importados. |
+| `scripts/import_all.py` | Fase 1 del pipeline | Pasa Descargas → Inbox, sin repetidos; `--archive` vacía el Inbox a `Nuevos/AAAA-MM`. Para tracks ya en DB: fija FolderPath y DeliveryControl para export USB sin error [2]. NO importa a DB ni aplica cues. |
+| `scripts/post_import.py` | Fase 3 del pipeline (después de que RB analice) | Cues v8 y energía para lo de `Nuevos`/`Inbox` que todavía no tiene `E:` y ya tiene BPM. Escribe con Rekordbox cerrado, backup verificado y `next_usn`; `--dry` solo lista. Desde el 2026-12-18 no restaura playlists ni copia ANLZ al pen. |
+| `scripts/db_audit.py` | Después de importar | Duplicados, huérfanos, listas vacías. Sin flags solo reporta; `--aplicar` limpia, con Rekordbox cerrado y backup verificado. |
+| `scripts/purgar_borrados.py` | Cuando la base crece | Cuenta las lápidas de djmdCue y djmdSongPlaylist; `--si` las borra y compacta en el lugar. Reemplaza a `vacuum_db.py`, que copiaba la base encima sin tocar el -wal. |
+| `scripts/respaldo_externo.py` | Respaldo | Copia a `D:\Respaldo PC` y verifica por hash. Exige `RESPALDO_PC_TESTIGO.txt` en la raíz del disco y corta si tiene `PIONEER` (el pen también monta como D:). |
 | `scripts/muzpa_download.py` | Cuando hay tracks nuevos en Muzpa | Descarga tracks desde la plataforma Muzpa. |
-| `scripts/build_set.py` | Escribir un set en Rekordbox | Toma el target JSON y crea la playlist. Es el que ESCRIBE; `select_set.py` es el que ELIGE. |
+| `scripts/build_set.py` | Escribir un set en Rekordbox | Toma el target JSON y crea la playlist; `--renombrar` le pone el nombre de la receta. Es el que ESCRIBE; `select_set.py` es el que ELIGE. Para sets en curso, `pasar_a_rekordbox.py` lo corre con todo lo demas. |
 | `scripts/reordenar_set.py` | Reordenar un set cerrado | Cambia el orden sin cambiar los temas. Acepta tolerancia y topes por set. |
 | `scripts/organizar_sets.py` | Ordenar la carpeta de sets | Mueve las playlists a una jerarquia por pico de energia. |
 | `scripts/recalcular_energia.py` | Recalcular energia | Reescribe `E:` en toda la biblioteca con `plomo.energy`, que es la formula vigente. |
 | `scripts/analyze_set.py` | Análisis y exploración | Analiza composición y métricas de un set. |
 | `scripts/backfill_energy.py` | Cuando hay tracks sin energía | Aplica cues + energía a lo que quedó fuera del pipeline. Elige por ESTADO (sin `E:`), no por carpeta como `post_import.py`. Idempotente y reanudable; preserva el comentario previo como `E:5.4 \| /* ... */`. `--recalcular` toma los `E:1.4` y los `E:?` y mide lo que les falta (`--dry` primero). |
-| `scripts/dump_pool.py` | Antes de armar sets | Exporta la biblioteca a `data/pool.json` para `select_set.py`. Marca qué tracks ya están en algún set numerado. |
-| `scripts/select_set.py` | Armar un set nuevo | Beam search que ELIGE los tracks respetando a la vez escalera Camelot, arco de energía, BPM y tope por artista/remixer. Config JSON en `data/set_configs/`. |
+| `scripts/dump_pool.py` | Antes de armar sets | Exporta la biblioteca a `data/pool.json` para `select_set.py`. Marca qué tracks ya están en algún set numerado. Los `E:?` van aparte, a `data/pool_sin_energia.json` (`plomo.pool.por_id` lee los dos). |
+| `scripts/select_set.py` | Armar un set nuevo | Beam search que ELIGE los tracks respetando a la vez la rueda (costo `armonia.costo_por_distancia`), arco de energía, BPM y tope por artista/remixer. Con `duration_h` calcula cuántos entran desde la duración mediana del pool. Config JSON en `data/set_configs/`. |
 | `scripts/audit_sets.py` | Después de armar o al revisar | Audita sets existentes: arco de energía, saltos de Camelot y de BPM. |
-| `scripts/watcher.py` | Daemon en background | Vigila la carpeta Downloads y procesa nuevos archivos automáticamente. |
+| `scripts/sync_pen.py` | Llevar los sets al pen | Historial del CDJ, SYNC, verificación y borrado de lo que sobra, en un comando. Ver "El pen". |
+
+> `scripts/watcher.py` no está en la tabla: es un esqueleto con TODO que no procesa nada (y
+> planeaba `add_content`, prohibido). `importar.py` lo reemplazó (BACKLOG 7.12).
 
 > **Cinco scripts salieron de esta tabla el 2026-09-27** y estan en
 > `scripts/archive/`: `build_set_v2.py`, `rebuild_all_sets.py`,
@@ -71,30 +77,41 @@ Desde 2026-10-19 los pasos 1-5 los corre `python scripts/importar.py` (con
 1. python scripts/import_all.py         # Descargas → Inbox, sin repetidos, fix metadata
 2. Rekordbox importa el Inbox            # importar.py: Ctrl+O + espera del análisis
 3. Cerrar Rekordbox                      # importar.py: WM_CLOSE, espera que salga
-4. python scripts/post_import.py        # Cues v8 + energy + playlists
+4. python scripts/post_import.py        # Cues v8 + energy (backup y Rekordbox cerrado)
 5. python scripts/import_all.py --archive  # Inbox → Nuevos/AAAA-MM
-6. python scripts/db_audit.py --dry     # Verificar duplicados post-import
-7. Abrir Rekordbox → sync pen           # Export a USB (manual)
+6. python scripts/db_audit.py           # Duplicados post-import (solo reporta; --aplicar limpia)
+7. python scripts/sync_pen.py --dry     # y con el OK del DJ, sync_pen.py
 ```
 
 Rekordbox no tiene carpeta vigilada: el paso 2 lo hace `plomo.rekordbox_app`
 manejando la ventana. Ver CLAUDE.md → "Pipeline de importación".
 
-### Flujo para armar un set
+### Flujo para armar un set: Spotify manda
 
-Rekordbox tiene que estar CERRADO en los pasos 2 y 4.
+"spotify manda siempre, hay que actualizar hacia abajo" (el DJ, 2026-10-27). El set se
+itera en Spotify, donde el DJ escucha y decide; la receta (`data/set_targets/set_NNN.json`)
+se publica ahí en cada vuelta, y Rekordbox y el pen se tocan recién cuando el set se cierra.
+Rekordbox CERRADO en los pasos 2, 7 y 9.
 
 ```
 1. python scripts/backfill_energy.py     # Solo si hay tracks sin energía
-2. python scripts/dump_pool.py           # Exporta la biblioteca a data/pool.json
-3. Editar data/set_configs/<nombre>.json # Concepto, BPM, banda de energía, N tracks
-4. python scripts/select_set.py data/set_configs/<nombre>.json   # Escribe el target
-5. python scripts/build_set.py <num> --dry   # Revisar antes de escribir
-6. python scripts/build_set.py <num>         # Escribe la playlist en la DB
-7. python scripts/audit_sets.py <num>        # Verificar arco y transiciones
-8. python scripts/ordenar_playlists.py       # El set nuevo a su lugar (los nuevos arriba)
-9. python scripts/armar_sessions.py          # Solo si el set es una Session (data/sessions.json)
+2. python scripts/dump_pool.py           # data/pool.json (y los E:? a pool_sin_energia.json)
+3. Editar data/set_configs/<nombre>.json # Concepto, BPM, banda de energía, duration_h
+4. python scripts/select_set.py data/set_configs/<nombre>.json   # Escribe la receta
+5. python scripts/spotify_sync.py <num>  # La lista en Spotify, en orden; el DJ escucha ahí
+6. Cada cambio: cambiar_tema.py (ver abajo) y spotify_sync.py <num> otra vez
+7. Al cerrar: python scripts/importar.py # Lo que falte; los muzpa: pasan a su ContentID
+8. python scripts/duracion_set.py <num> --escribir           # El nombre, al cuarto de hora
+9. python scripts/pasar_a_rekordbox.py <num> --dry, y sin --dry   # Corre revisar_set y corta si hay algo
+10. python scripts/ordenar_playlists.py  # El set nuevo a su lugar (los nuevos arriba)
+11. python scripts/armar_sessions.py     # Solo si el set es una Session (data/sessions.json)
+12. python scripts/sync_pen.py --dry     # Y con el OK del DJ, sin --dry
 ```
+
+Si el DJ tocó la lista desde el teléfono, `spotify_sync.py` frena (lee antes y compara con
+`data/spotify_publicado.json`): manda la de él, y se baja a la receta. Para iterar con el
+catálogo entero de Spotify, `spotify_borrador.py`. `estado_sets.py <num> [--arbol X]` dice
+dónde está cada set. Con árbol y pool, los comandos llevan `--arbol X --pool <num>`.
 
 ### Cambiar un tema de un set ya armado (2026-12-16)
 
@@ -103,13 +120,17 @@ Un ciclo entero, sin scripts sueltos. Los comandos y el orden estan en `.claude/
 
 | Pieza | Donde | Que hace |
 |-------|-------|----------|
-| Chequeos + juez | `scripts/cambiar_tema.py` | genero, ya ofrecido, sets donde estuvo, corte, parecido, juez; `--escribir` cambia set, hermanos y arbol |
-| Juez de los pros | `src/plomo/juez_pros.py`, `scripts/juez_pros.py` | key y BPM contra ventanas de 18 de los setlists de otros DJs |
+| Chequeos + juez | `scripts/cambiar_tema.py` | genero, ya ofrecido, sets donde estuvo, corte, parecido, juez; `--sale/--entra`, `--agrega B --en P` (agregar sin sacar); `--escribir` cambia set, hermanos y arbol y lanza los renders de los pases nuevos |
+| Juez de los pros | `src/plomo/juez_pros.py`, `scripts/juez_pros.py` | key y BPM contra ventanas de 18 de los setlists de otros DJs y de lo que toca el DJ; informa, no bloquea: FUERA es afuera de los dos |
 | Parecido por stems | `src/plomo/parecido.py`, `scripts/stems_desc.py` | "entra cerca de como TERMINA el anterior"; mediciones en `data/medidas/stems_*.json` |
-| Corte por bombo | `src/plomo/corte_bombo.py` | breakdown mas largo; `data/medidas/corte_bombo.json` |
+| Corte por bombo | `src/plomo/corte_bombo.py` | breakdown mas largo; `data/medidas/corte_bombo.json`. Es aviso solo adentro del `_tramo_sin_breakdown` de la receta |
+| Pases | `scripts/renderizar_pases.py`, `src/plomo/pases.py` | renderiza de a uno los pases que faltan en `data/medidas/pases.json` (sets, arbol, puentes; los cruces del pool no) |
 | Pases sueltos | `scripts/mezclar_lista.py`, `src/plomo/grilla.py` | renderiza una lista con temas sin importar; `--plan` = solo la duracion |
-| Opciones | `scripts/opciones_spotify.py`, `data/opciones_ofrecidas.json` | la lista de Opciones desde la receta; no repite lo pasado |
-| A Rekordbox | `scripts/pasar_a_rekordbox.py` | backup, sets, arbol, cues y verificacion contra las recetas |
+| Nombre | `scripts/duracion_set.py`, `src/plomo/textos_set.py` | la duracion de la mezcla de la receta; `--escribir` pone el nombre, al cuarto de hora (`minutos_del_nombre`); las ramas del arbol, sin minutos |
+| Opciones | `scripts/opciones_spotify.py`, `data/opciones_ofrecidas.json` | la lista de Opciones desde la receta; no repite lo pasado; publica con `spotify_sync` (frena si el DJ la toco, `--pisar`) |
+| Control mecanico | `scripts/revisar_set.py` | pases sin render, textos viejos, bitacora contra la receta, ids; sale 1 si encuentra algo. Los cruces del pool son aviso |
+| Estado | `scripts/estado_sets.py` | receta, Spotify, Rekordbox, pases y pen de unos sets, sin escribir |
+| A Rekordbox | `scripts/pasar_a_rekordbox.py` | revisar_set (corta), backup, sets, arbol, cues (`recuear.py` con todos los sets juntos, con cache por tema) y verificacion contra las recetas |
 
 `data/medidas` se versiona: son mediciones chicas (unos 250 KB) y caras de rehacer (Demucs, ~1 min por tema).
 
@@ -124,8 +145,8 @@ compañia). Rekordbox escribe las dos recien al cerrarse.
 historial del CDJ y que falta, que cambio y que sobra en el pen; sin `--dry` lo hace: guarda el
 historial, copia el pen a `outputs/`, SYNC, verifica contra la compu, reintenta una vez lo que no
 llego, borra lo que sobra en una segunda sesion (solo si lo nuevo ya esta) y vacia la cache. El
-borrado por pantalla todavia no se probo con el pen enchufado: la primera vez,
-`--ensayo "<lista>"`, que hace todo y aprieta Cancel. Las piezas: `src/plomo/pen.py` (leer el
+borrado por pantalla anduvo con el pen el 2026-12-16 (BITACORA de ese dia). `--ensayo "<lista>"`
+hace todo y aprieta Cancel: usarlo si cambio algo de la pantalla de Rekordbox. Las piezas: `src/plomo/pen.py` (leer el
 `export.pdb` y compararlo con la compu), `src/plomo/pen_ui.py` (Sync Manager y Devices por OCR) y
 `scripts/historial_cdj.py`.
 
@@ -133,9 +154,10 @@ borrado por pantalla todavia no se probo con el pen enchufado: la primera vez,
   al enchufar el pen; el DJ aprieta SYNC. Crea en su carpeta las listas que faltan,
   y decide si una cambio por el `Timestamp` de su nodo en `masterPlaylists6.xml`, contra
   el de `playlists3.sync` del pen. Si son iguales no la toca, aunque en la base haya
-  otros temas. Desde el 2026-12-13 `build_set.py` y `build_arbol.py` ponen esa fecha
-  (`rekordbox_db.marcar_cambio`). Una lista que cambio entra como NUEVA y la anterior
-  queda al lado: la vieja se borra a mano.
+  otros temas. Desde el 2026-12-13 `build_set.py`, `build_arbol.py` y `mover_a_carpeta.py`
+  ponen esa fecha (`rekordbox_db.marcar_cambio`). Una lista renombrada entra como NUEVA y
+  la anterior queda al lado: la borra `sync_pen.py` en la segunda sesion. Por eso el nombre
+  de un set lleva la duracion al cuarto de hora (`duracion_set.py`): casi nunca cambia.
 - **Sessions** no esta en el Sync Manager: va con click derecho en Sessions ->
   Export Folder -> D:USB, que la crea en la raiz del pen. Para sumar una Session,
   borrar Sessions del pen y exportarla de nuevo.
@@ -166,7 +188,8 @@ Los siguientes archivos viven en `data/` y NO en la raíz:
 | `data/dj_sets_new.json` | Sets generados | NO |
 | `data/sunset_day2.json` | Set sunset day 2 | NO |
 | `data/sunset_trip_muzpa.json` | Set sunset trip | NO |
-| `data/track_playlist_mapping.json` | Mapeo track→playlist | NO (dato personal) |
+| `data/track_playlist_mapping.json` | Mapeo track→playlist del 22/5; sin uso desde el 2026-12-18 (`post_import` dejo de restaurar listas: las 12 ya no existen) | NO (dato personal) |
+| `data/pool_sin_energia.json` | Los `E:?` que `dump_pool` deja fuera de `pool.json`; `plomo.pool.por_id` junta los dos | NO (se regenera) |
 | `data/transition_feedback.json` | Feedback de transiciones | SI (config del sistema) |
 
 > Regla: JSONs de datos personales → NO al repo. JSONs de configuración del sistema (que afectan el comportamiento del pipeline) → SÍ al repo.
@@ -228,3 +251,10 @@ Tipos: feat, fix, refactor, docs, test, chore, perf
 | `set_builder.py` | Lógica de construcción de sets |
 | `camelot.py` | Utilidades de Camelot wheel (compatibilidad de keys) |
 | `cli.py` | Interfaz de línea de comandos |
+| `rules.py` | Sirve `rules/curaduria.json` (`R.get("seccion.clave")`) |
+| `pool.py` | `por_id`: los temas por content_id, de `pool.json` y `pool_sin_energia.json` |
+| `cues_mezcla.py` | Los cues con la misma estructura que usa la mezcla (`recuear.py`), con cache por tema |
+| `textos_set.py` | Textos de una receta que quedaron viejos; `minutos_del_nombre` (el cuarto de hora del nombre) |
+| `lugares.py` | Los `#N` guardados como número (opciones, ofertas, caminos del árbol), corridos al entrar o salir un tema |
+| `pases.py` | El registro de pases renderizados (`data/medidas/pases.json`) |
+| `pen.py`, `pen_ui.py` | Leer el `export.pdb` del pen y compararlo con la compu; Sync Manager y Devices por OCR |

@@ -11,23 +11,20 @@ que, con que herramientas, y que cosas el sistema no deja hacer.
 proyecto: ver `arquetipo/README.md`.)
 
 Plomo no es un proyecto de software con una tarea. Son cinco dominios que se
-tocan entre si:
+tocan entre si, y 22 agentes (contados en `.claude/agents/` el 2026-12-18):
 
 ```
-                            master
-                (decide quien, en que orden, y consolida)
-                                |
-   +------------+------------+--+---------+------------+------------+
-   |            |            |            |            |            |
- curador     analista     research     tecnico     archivista    productor
- (criterio    (mide y      (trae       (pipeline    (carpetas     (ingenieria
-  de DJ)      discute)     material)    y DB)        y vistas)     inversa)
-                                |
-                          +-----+-----+
-                          |           |
-                        video       redes
-                      (YouTube)   (IG/TikTok,
-                                   identidad)
+                                 master
+                     (decide quien, en que orden, y consolida)
+                                    |
+  sets           medir y reglas   biblioteca          produccion            contenido
+  curador        analista         tecnico             aprendizaje           video
+  digweed        research         archivista          productor             editor
+  hernan                                              musico, guitarra      director
+                                                      bateria, bajo         redes
+                                                      armonia, mezclador
+
+  transversales: revisor (la compuerta antes del DJ), arquitecto (el sistema mismo)
 ```
 
 Cada uno vive en `.claude/agents/<nombre>.md`. No son roles decorativos: cada
@@ -42,12 +39,14 @@ que ya costaron caro, y lo que tiene prohibido hacer.
 | `research` | descubrir musica y setlists | proponer sin decir por que entra |
 | `tecnico` | pipeline, Rekordbox, DB | tocar la DB con Rekordbox abierto |
 | `archivista` | carpetas, deposito, vistas | mover un archivo sin relink |
-| `musico` | Melodia, armonia, forma y tension. Escribe y critica ideas musicales, no mide senal. |
+| `musico` | melodia, armonia, forma y tension: escribe y critica ideas musicales | medir senal |
+| `guitarra` | solos, frases, articulacion y cadena de amplificacion: lineas que suenan tocadas | programar una melodia de teclado y llamarla guitarra |
+| `digweed` | la lente de John Digweed sobre un set: arquitectura del viaje, donde cae el pico, rol de cada tema | "Digweed siempre hace X" con un solo tramo medido |
 | `productor` | analisis de produccion | opinar de oido en vez de medir |
 | `video` | YouTube | publicar por su cuenta |
 | `editor` | edicion y color de las piezas de video, tomas reales del DJ | recortarlo del fondo, mostrar algo sin revisarlo |
 | `director` | direccion de lo animado por codigo: historia, cuadro, movimiento, luz, ritmo con la musica | stock, texto que no sea un tema, renders de mas |
-| `hernan` | la lente de Hernán Cattaneo sobre un set, medida en 10 sets reales y 120 Resident (docs/HERNAN_PATRONES.md) | reemplazar las decisiones del DJ, inventar patrones sin dato |
+| `hernan` | la lente de Hernán Cattaneo sobre un set, medida en 10 sets reales y 120 Resident (docs/HERNAN_PATRONES.md; desde el 27/11 hay 16 sets suyos en `data/setlists`) | reemplazar las decisiones del DJ, inventar patrones sin dato |
 | `aprendizaje` | que el proyecto aprenda a producir: experimentos con metodo cientifico (pre-registro, ablacion, ramas paralelas, calco, hold-out, prueba ciega), reparte a los especialistas, cierra contra la medicion y ensena a los agentes lo que se sostiene (`docs/ESTUDIO.md`) | decidir que suena bien: eso es del DJ, a ciegas |
 | `arquitecto` | arquitecto de IA del sistema: quien hace que y en que orden, briefs, herramientas compartidas, costo por ronda en tokens y minutos (`data/agentes/corridas.json`), fallas de handoff | trabajo de dominio (musica, sets, video) y el criterio musical de los agentes |
 | `revisor` | ultima compuerta antes del DJ: contra `data/video/veredictos.json`, `energia_percibida.json` y la memoria | construir o arreglar; responde APROBADO o BLOQUEADO |
@@ -68,7 +67,7 @@ para retomar despues de un corte.
 | Skill | Que hace |
 |---|---|
 | `/sesion` | arranque: estado real + preguntar el foco antes de tocar nada |
-| `/set` | armar un set de punta a punta |
+| `/set` | armar un set de punta a punta: Spotify primero, Rekordbox y el pen al cerrar |
 | `/reglas` | desafiar el criterio con el backtest |
 | `/vistas` | regenerar el arbol de carpetas navegable |
 | `/receta` | ingenieria inversa de un track de referencia |
@@ -85,6 +84,28 @@ contra `comparar_calco.py`; para calcar un tema ENTERO el camino es otro: ver "E
 un tema entero" mas abajo.
 
 Viven en `.claude/skills/<nombre>/SKILL.md`.
+
+---
+
+## Agentes en paralelo (regla del 2026-12-18)
+
+Vale para cualquier tanda, del estudio o no, y para el arbol de trabajo compartido.
+
+1. **Maximo 3 agentes Opus a la vez.** La ronda 1 lanzo cinco especialistas juntos: ~17.5 M
+   eq y 73 min, y a mitad de ronda la vara resulto mal puesta para los cinco.
+2. **El costo se estima antes de lanzar**, con `data/agentes/corridas.json` (`costo_medido.eq_M`)
+   y no de cabeza: un especialista de unos 100 turnos costo ~3 M eq; una lente corta (`digweed`,
+   `hernan`), 0.4-0.7 M eq. Si la tanda es grande, se le dice al DJ antes ("estas comiendo todos
+   los tokens", 2026-10-26).
+3. **Cada agente corre solo sus tests** (`pytest tests/test_<lo suyo>.py`); **el orquestador corre
+   la suite entera al final**, una vez, con todos los cambios juntos. Si cada uno corre la suite,
+   la corre tres veces y lee como propias las fallas del cambio del otro.
+4. **El pedido lista los archivos de cada agente y los modulos que importan.** Que archivos son
+   suyos y cuales no toca; y que modulos de `src/plomo/` usan los scripts que va a cambiar. Dos
+   agentes que no comparten archivo igual se pisan si uno cambia un modulo que el otro importa.
+   Un archivo, un dueño por tanda; lo compartido lo cambia el orquestador entre tandas.
+5. Lo que no se comparte nunca a la vez: escribir master.db, abrir Rekordbox y renderizar. Uno
+   por vez, avisando. Commitea el orquestador, por nombre de archivo.
 
 ---
 
@@ -261,7 +282,9 @@ eso hay tres corpus y no uno:
 El corpus TOCADO sale del historial de Rekordbox: que se puso, en que orden y a
 que hora, con key y BPM de la misma DB. Cobertura 100%, sin matcheo por nombre,
 y no lo produjo el solver — es donde uno se desvia del plan arriba del escenario.
-Hoy son 18 tandas, 299 tracks, 281 transiciones.
+`data/tocados/` tiene 25 tandas y 340 temas, hasta el 2026-09-04 (contado el 2026-12-18; se
+regenera con `ingest_history.py`). El juez de los pros no depende de esa carpeta: lee
+`djmdHistory` directo y las tandas del pen que Rekordbox todavia no importo (`data/tandas_pen/`).
 
 **Y una trampa que el sistema NO evitaba:** el cruce entre `set_targets` y
 `pool.json` iba por ContentID, y los ContentID de Rekordbox cambian cuando se
@@ -285,8 +308,8 @@ mueve — si no puede relinkear, no mueve.
 
 **Vistas** — `C:\Users\gonza\Music\Vistas`, arbol de hardlinks generado por
 `scripts/build_views.py`. Por rol de set, energia, genero, key, BPM y sello.
-10.123 enlaces sobre 1816 tracks, cero bytes extra: un hardlink apunta al mismo
-dato en disco. Se borra y se regenera entero.
+Cero bytes extra: un hardlink apunta al mismo dato en disco. Se borra y se
+regenera entero.
 
 Cambiar de opinion sobre como ver la coleccion cuesta una funcion de tres lineas
 en `VISTAS` y una corrida. Ese es todo el punto.
@@ -338,40 +361,27 @@ pedido explicito.
 
 ## El guardarrail
 
-`scripts/hooks/guard_rekordbox.py` es un hook PreToolUse sobre Bash. Ve si el
-comando invoca un script que escribe en `master.db` y, si `rekordbox.exe` esta
-corriendo, corta la llamada antes de que pase nada.
+`scripts/hooks/guard_rekordbox.py` es un hook PreToolUse sobre Bash y PowerShell
+(`"matcher": "Bash|PowerShell"` en `.claude/settings.json`, desde el 2026-12-17; antes
+miraba solo Bash). Ve si el comando ejecuta un script que escribe en `master.db` o en
+`masterPlaylists6.xml` y, si `rekordbox.exe` esta corriendo, corta la llamada antes de
+que pase nada. Se mira tramo por tramo: un `--dry` en un tramo no habilita al siguiente.
 
 Existe porque el error es silencioso y caro: Rekordbox carga la DB en memoria al
 abrir y la vuelca al cerrar, asi que un cambio externo hecho con el programa
 abierto se pierde sin dar ningun error. Este proyecto ya perdio una biblioteca
 entera por eso.
 
-**Instalado y verificado** el 2026-09-07 en `.claude/settings.json`:
+En el mismo `settings.json` corre `scripts/hooks/guard_onedrive.py` sobre
+`Write|Edit|NotebookEdit|Bash|PowerShell`: bloquea cualquier escritura en OneDrive.
 
-```json
-{
-  "hooks": {
-    "PreToolUse": [
-      {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "\"C:\\Users\\gonza\\Documents\\plomo\\.venv\\Scripts\\python.exe\" \"C:\\Users\\gonza\\Documents\\plomo\\scripts\\hooks\\guard_rekordbox.py\"",
-            "timeout": 10
-          }
-        ]
-      }
-    ]
-  }
-}
-```
-
-La lista de scripts que escriben esta en la constante `ESCRIBEN` del hook. Todo
-script nuevo que toque la DB tiene que sumarse ahi: esa lista es lo unico que
-separa un descuido de perder la biblioteca. `db_audit.py` se habia quedado
-afuera de esa lista aunque hace soft-delete de tracks y mueve archivos.
+La lista de scripts que escriben esta en la constante `ESCRIBEN` del hook;
+`ESCRIBE_SOLO_CON` tiene los que escriben recien con un flag (`db_audit.py --aplicar`,
+`purgar_borrados.py --si`, `build_arbol.py --escribir`, `tidy_library.py --si`), y
+`EXCEPTUADOS` los que escriben sin bloquearse, con el porque (`importar.py`, que cierra
+Rekordbox el mismo). Todo script nuevo que toque la DB tiene que sumarse:
+`tests/test_guard_rekordbox.py` recorre `scripts/` y falla si aparece uno que escribe y
+no esta en ninguna de las listas.
 
 ---
 
@@ -379,10 +389,11 @@ afuera de esa lista aunque hace soft-delete de tracks y mueve archivos.
 
 ```
 /sesion                 arranque, estado y foco
-/set                    armar un set
+/set                    armar un set (Spotify primero, Rekordbox y pen al cerrar)
 /reglas                 discutir el criterio con numeros
 /vistas                 regenerar las carpetas
 /receta <track>         ingenieria inversa
+/boceto                 esqueleto de track para Ableton
 ```
 
 Para lo demas, pedirselo al `master` y que reparta.

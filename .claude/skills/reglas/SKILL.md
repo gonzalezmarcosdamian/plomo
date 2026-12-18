@@ -43,7 +43,9 @@ tracks: tocar deja 6-8 minutos, cargar decks deja segundos. Y parte las sesiones
 donde hay una pausa larga, porque el track que sigue a tres horas de nada no es
 una transicion.
 
-Hoy da 18 tandas, 299 tracks, 281 transiciones.
+`data/tocados/` tiene 25 tandas y 340 temas, hasta el 2026-09-04 (contado el
+2026-12-18): para usarlo como corpus, correrlo de nuevo antes. El juez de los pros
+no depende de esa carpeta: lee `djmdHistory` directo.
 
 ## 4. Traer corpus de referencia cuando falta
 
@@ -84,17 +86,11 @@ Sube la version menor y deja historial con el valor viejo y la evidencia.
 `backtest_rules.py` agrega `[SIN LECTOR]`: reglas que existen en el JSON y que
 ningun codigo lee, o sea que editarlas no cambia nada. El 2026-09-27 eran 21.
 
-Los conflictos abiertos:
-
-1. `max_por_artista_en_set`: **cuatro** valores para la misma regla — 4 en la
-   regla, 1 por defecto en `select_set.py`, 3 en `build_set.py` y 99 en
-   `set_desde_setlist.py`. Aca decia "la regla dice 2", que es el valor previo a
-   la v1.5.0.
-2. `separacion_minima`: la regla escrita dice 5 tracks, el codigo usa 3.
-3. `armonia.max_camelot_dist`: su campo `sospecha` dice que si el backtest
-   muestra >15% de saltos >=2 en sets reales, la regla pasa de dura a penalizada.
-   La evidencia del mismo nodo reporta 51% (15% dos pasos + 36% tres o mas): el
-   disparador esta cumplido 3.4 veces y la regla sigue dura en 2. Lo que falta no
-   es medir de nuevo, es una fuente EXTERNA de key.
+Los conflictos abiertos se leen corriendo `R.conflictos()`, no de aca: esta lista
+se quedo vieja dos veces. Con las reglas 1.23.0 (2026-12-18) se cerraron tres:
+`max_por_artista_en_set` (los scripts leen la regla), `separacion_minima` (1:
+pueden ir pegados) y `armonia.max_camelot_dist` paso a no dura, con la rueda como
+costo (`armonia.costo_por_distancia`); los scripts que todavia la usaban como
+tope de 2 los lista `R.conflictos()` mientras quede alguno.
 
 `R.sin_evidencia()` lista las reglas duras que nadie midio nunca.

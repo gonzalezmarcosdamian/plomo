@@ -47,23 +47,24 @@ mano. El protocolo de recuperacion es fresh library mas restore por FolderPath.
   en background.
 - **Re-importar el Inbox es seguro**: Rekordbox saltea por path lo que ya tiene.
 - **Sync Manager SI copia audio.** Lo que falla es el alcance: sincroniza solo
-  lo tildado, y tildar una carpeta no arrastra a las hijas. `PEN — Todo` pasa de
-  1000 tracks y Rekordbox avisa que algunos CDJ no la muestran entera: es
-  inofensivo, esa playlist es para copiar, no para navegar.
+  lo tildado y lo que cambio de fecha, y tildar una carpeta no arrastra a las
+  hijas. Una carpeta renombrada llega a medias si no se marca con todo su
+  contenido: `sync_pen.py` la marca entera (`marcar_cambio`, con las hijas).
 
 ## La base compartida entre sesiones y el pen (2026-10-20)
 
-- **Varias sesiones de Claude usan la misma master.db.** Antes de escribir (build_set, importar,
-  armar_pen) se avisa a las otras con SendMessage y se espera el "dale". Al terminar se avisa que
+- **Varias sesiones de Claude usan la misma master.db.** Antes de escribir (pasar_a_rekordbox, importar,
+  sync_pen) se avisa a las otras con SendMessage y se espera el "dale". Al terminar se avisa que
   la base quedo libre. Leer con sqlcipher3 `mode=ro` no molesta a nadie. Si otra sesion pide la
   base, se le contesta corto: "dale" o "espera, escribo X".
 - **Los numeros de cambio salen del contador de Rekordbox**, `agentRegistry.localUpdateCount`, y
   el contador se sube (`rekordbox_db.next_usn`, igual que pyrekordbox `increment_local_usn`). Con
   `MAX(rb_local_usn)` de la tabla, el 157 quedo en 102485 con el contador en 105981.
-- **Un cambio a una lista que ya esta en el pen puede no llegar.** Con el 157 fallaron tres Sync
-  Manager seguidos: seguia con el nombre viejo y con Fading Out. Funciono exportar esa lista a
-  mano (clic derecho > Export Playlist > D:USB), pero quedo duplicada en el pen. La causa no esta
-  confirmada; la pista es el Timestamp del NODE en masterPlaylists6.xml.
+- **Un cambio a una lista que ya esta en el pen no llegaba** (el 157, tres Sync Manager seguidos). El
+  Sync Manager decide si una lista cambio por el `Timestamp` de su NODE en masterPlaylists6.xml. Desde
+  el 2026-12-13 `build_set.py`, `build_arbol.py` y `mover_a_carpeta.py` le ponen la fecha
+  (`rekordbox_db.marcar_cambio`), y `sync_pen.py` marca lo que falta o cambio con todo su contenido.
+  No exportar a mano lo que lleva el Sync Manager: deja la lista duplicada en el pen.
 - **El pen guarda dos bibliotecas, Device Library y OneLibrary**, y un duplicado se borra en las
   dos: el 2026-10-26 borrar en una no lo saco de la otra. Export Folder y Export Playlist pueden
   dejar una copia en la RAIZ del pen (paso con Sets Armados y con el 157). Procedimiento y verificacion (`scripts/read_pen_playlists.py`, con Rekordbox
@@ -76,7 +77,9 @@ mano. El protocolo de recuperacion es fresh library mas restore por FolderPath.
 - **Desde el 2026-12-15 el sync es `python scripts/sync_pen.py`** (`--dry` primero, `--verificar` para comparar nada mas).
   Lo de abajo es lo que hace por dentro, y sirve si algo de la pantalla cambia. Borra lo que sobra solo si el nombre no se
   confunde por pantalla con ningun otro (el OCR junta "Techno [PEAK]" y "Techno (Peak)"), nunca una carpeta de arriba de
-  todo, y recien cuando lo nuevo ya llego. El borrado por pantalla no se probo con el pen: la primera vez, `--ensayo`.
+  todo, y recien cuando lo nuevo ya llego. El borrado por pantalla anduvo con el pen el 2026-12-16 (ensayo limpio y despues la
+  corrida entera, en las dos bibliotecas). `--ensayo "<lista>"` recorre el borrado y aprieta Cancel: usarlo si cambio algo de
+  la pantalla de Rekordbox.
 - **El sync no borra.** Una lista renombrada en la PC entra al pen como lista nueva y la vieja se queda. Despues de cada
   sync con nombres cambiados: `scripts/read_pen_playlists.py` (Rekordbox cerrado) contra las recetas, y las viejas se
   borran en el pen, en Device Library y en OneLibrary.
@@ -98,6 +101,8 @@ igual a la receta, el pen leido es igual a Rekordbox, la unidad ya no esta monta
 sin verificar".
 
 Antes de pisar una lista de Spotify, leerla y compararla con lo ultimo publicado: el DJ la edita desde el telefono.
+`spotify_sync.py` y `opciones_spotify.py` lo hacen solos (`data/spotify_publicado.json`): frenan si la lista cambio, y
+`--pisar` reemplaza igual, solo si lo pide el DJ.
 
 ## Despues de importar, ningun id provisorio (2026-12-14)
 
@@ -117,44 +122,77 @@ Desde 2026-10-19 es un comando (ver CLAUDE.md):
 
 Cierra Rekordbox, hace backup, pasa Descargas al Inbox, abre Rekordbox e importa con Ctrl+O, espera
 el analisis, lo cierra, corre `post_import.py` (cues v8 + energia) y archiva el Inbox. Despues:
-`db_audit.py --dry`, cambiar los `muzpa:` por los ids reales, y el juez con la key de Rekordbox. Lo
-manual que queda es el sync al pen (o lo hago yo con su OK).
+`db_audit.py` (sin flags solo reporta), cambiar los `muzpa:` por los ids reales, y el juez con la key
+de Rekordbox. El pen: `sync_pen.py --dry` y, con el OK del DJ, `sync_pen.py`.
+
+`post_import.py` y `db_audit.py --aplicar` escriben con Rekordbox cerrado, 5 GB libres, un backup
+verificado (`backup.py`) y un numero de cambio del contador por fila (`rekordbox_db.next_usn`); si algo
+falta, no abren la base. `post_import.py --dry` lista lo que procesaria; `--sin-backup` es para
+`importar.py`, que hizo el suyo. Desde el 2026-12-18 `post_import` ya no restaura listas desde
+`data/track_playlist_mapping.json` ni copia ANLZ a `D:\PIONEER`, y `db_audit` sin `--aplicar` no
+escribe nada (antes limpiaba por defecto, sin backup).
 
 ## La trampa de la energia faltante
 
-`post_import.py` procesa **por carpeta** (`FolderPath LIKE '%Inbox%'`). Todo lo
-que entro a la biblioteca por otro camino nunca recibe energia y queda invisible
-para `select_set.py`. Para eso esta `backfill_energy.py`, que procesa **por
-estado** (sin `E:` en el comentario), es idempotente y reanudable.
+`post_import.py` procesa **por carpeta**: lo de `Nuevos` o `Inbox` que todavia no
+tiene `E:` y ya tiene BPM. Todo lo que entro a la biblioteca por otro camino nunca
+recibe energia y queda invisible para `select_set.py`. Para eso esta
+`backfill_energy.py`, que procesa **por estado** (sin `E:` en el comentario), es
+idempotente y reanudable.
 
 Sintoma: `dump_pool.py` reporta menos tracks de los esperados. Un backfill
 anterior recupero 471 tracks que estaban invisibles — el 29% de la biblioteca.
 
+Desde el 2026-12-17 un tema cuya energia no se pudo medir queda `E:?`, no con el
+1.4 inventado (`plomo.energy.energia_con_respaldo`). `dump_pool.py` los deja en
+`data/pool_sin_energia.json`: no son candidatos de `select_set`, pero las
+herramientas que buscan un tema por id los leen con `plomo.pool.por_id`.
+
 ## Cues
 
-9 o 10 markers (layout v9, `apply_cues_v8()`; el Medio en hot E solo si el tramo final pasa 32 compases, y el Mix-OUT va en hot F), ninguno es loop. El proyecto **no genera loops**: ningun cue lleva
+Hasta 10 markers (layout v9, `cue_engine.layout_v9`, el mismo para `apply_cues_v8()` y la
+escritura por SQL), ninguno es loop. El proyecto **no genera loops**: ningun cue lleva
 `OutMsec` ni `BeatLoopSize`. Se eliminaron los 2204 que existian. Si vuelven a
 aparecer desde Rekordbox, `scripts/remove_loops.py`.
 
-| Cue | Que es | Posicion |
-|---|---|---|
-| 1 | Mix-IN First Beat | primer onset absoluto |
-| 2 | Bass IN | primer kick sostenido |
-| 3 | Breakdown | tramo mas largo sin kick |
-| 4 | DROP | reentrada del kick post-breakdown |
-| 5 | Mix-OUT | 16 compases antes del ultimo kick |
+| Hot | Que es | Posicion | Memory gemelo |
+|---|---|---|---|
+| A | Mix-IN First Beat | primer onset absoluto | si |
+| B | Bass IN | primer kick sostenido | si |
+| C | Breakdown | tramo mas largo sin kick (si hay) | si |
+| D | DROP | reentrada del kick post-breakdown (si hay) | si |
+| E | Medio | solo si el tramo final es largo | no |
+| F | Mix-OUT | 16 compases antes del ultimo kick | no |
+
+`recuear.py` los vuelve a poner con la estructura de la mezcla (`plomo.cues_mezcla`), mismo
+layout. Acepta varios sets (`recuear.py 168 169 --receta --pool 168`): cada tema se mide y se
+escribe una vez, lo medido queda en cache, y un tema que ya tiene esos cues no se reescribe (cada
+reescritura deja 10 lapidas en djmdCue).
 
 ## Diagnostico y reparacion
 
 ```
-scripts/db_audit.py --dry          # duplicados y reasignaciones
+scripts/db_audit.py                # duplicados y reasignaciones; solo reporta (--aplicar limpia)
 scripts/check_db.py                # estado general
 scripts/fix_missing_paths.py       # paths rotos
 scripts/repair_db.py               # reparacion
 scripts/recover_db.py              # recovery post-corrupcion
-scripts/vacuum_db.py               # compactar
+scripts/purgar_borrados.py         # cuenta las lapidas; --si las borra y compacta (VACUUM en el lugar)
 scripts/fix_db_wal.py              # WAL colgado
 ```
+
+Para compactar, `purgar_borrados.py --si`, con el pen recien sincronizado (el Sync Manager usa las
+lapidas nuevas para saber que sacar). `vacuum_db.py` no se usa: solo compacta y copia la base encima
+sin tocar el -wal (BITACORA, 2026-12-17).
+
+**El guardian** (`scripts/hooks/guard_rekordbox.py`) corre antes de cada comando de Bash o PowerShell
+y corta si un script de su lista `ESCRIBEN` va a escribir con Rekordbox abierto. Todo script nuevo
+que escriba master.db o masterPlaylists6.xml entra ahi (o en `ESCRIBE_SOLO_CON` si escribe solo con un
+flag); `tests/test_guard_rekordbox.py` falla si falta.
+
+**Respaldo al disco externo:** `respaldo_externo.py` exige el testigo `RESPALDO_PC_TESTIGO.txt` en la
+raiz del disco y corta si el disco tiene `PIONEER`: el pen tambien monta como D:. La primera vez en
+el Toshiba, `--marcar-disco`. Rekordbox cerrado al copiar su carpeta.
 
 ## Estilo de codigo del proyecto
 

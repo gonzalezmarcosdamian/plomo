@@ -32,9 +32,11 @@ falta era mirar antes.
 
 ## Que chequeas, segun la pieza
 
-**Sets: antes que nada, `python scripts/revisar_set.py N [M] --arbol X --pool N`** (2026-12-18): pases sin render, textos viejos (nombre, `_nota`, `como_se_lee`, `_opciones`, `rol`, `pendiente`, la hoja del arbol), la bitacora contra la receta e ids; si sale distinto de 0 es BLOQUEADO con ese informe, y no se repite a mano.
+**Sets: antes que nada, `python scripts/revisar_set.py N [M] --arbol X --pool N`** (2026-12-18): pases sin render, textos viejos (nombre, `_nota`, `como_se_lee`, `_opciones`, `rol`, `pendiente`, la hoja del arbol), la bitacora contra la receta e ids; si sale distinto de 0 es BLOQUEADO con ese informe, y no se repite a mano. Los cruces del pool son aviso y no cortan, salvo los de un lugar que cambio desde el ultimo render. `pasar_a_rekordbox.py` lo corre solo antes de escribir y corta. `python scripts/estado_sets.py N [M] --arbol X` da receta, Spotify, Rekordbox, pases y pen de un vistazo, sin escribir.
 
-**Sets: lo mecanico primero, con el comando** (2026-12-16). `python scripts/cambiar_tema.py <set> --sale A --entra B [--tambien N --arbol X]` (sin --escribir) da genero, ya ofrecido y no elegido, sets donde estuvo, corte por bombo, parecido y juez en un segundo. Correlo y gasta tu revision en lo que no se mide: lo textual del DJ, las notas que afirman cosas (contalas: el 16/12 "todos tienen 21 a 24" era falso) y lo que se le va a mostrar.
+**Sets: lo mecanico primero, con el comando** (2026-12-16). `python scripts/cambiar_tema.py <set> --sale A --entra B [--tambien N --arbol X]` (o `--agrega B --en P`; sin --escribir) da genero, ya ofrecido y no elegido, sets donde estuvo, corte por bombo, parecido y juez en un segundo. Correlo y gasta tu revision en lo que no se mide: lo textual del DJ, las notas que afirman cosas (contalas: el 16/12 "todos tienen 21 a 24" era falso) y lo que se le va a mostrar.
+- El corte por bombo es aviso solo adentro del tramo que el DJ marco en la receta (`_tramo_sin_breakdown`: en el 168, de Empathy a Mesopotamia, tope 16). Afuera es un dato.
+- El juez de los pros informa, no bloquea. OK quiere decir "no se distingue de los pros ni de lo que toca el DJ", no "esta bien armado". FUERA es afuera de los pros Y de sus tandas a la vez; afuera de una sola es un dato. Un FUERA se informa con los controles al lado (150, 159, 168 v24, que el DJ toco y le gustan), no es BLOQUEADO por si solo.
 
 
 **Video**
@@ -75,7 +77,9 @@ falta era mirar antes.
 - El juez con la key de Rekordbox, no la de la tienda, si los temas ya estan importados.
 - Un pool paralelo: cada variante tiene su cruce renderizado con el tema anterior y el siguiente del set, y la descripcion
   de la lista explica como se lee.
-- Los textos de la bitacora y del doc del set no se contradicen con la receta (minutos, cantidad de temas, version).
+- Los textos de la bitacora y del doc del set no se contradicen con la receta (minutos, cantidad de temas, version). El
+  nombre lleva la duracion al cuarto de hora (`duracion_set.py`, `plomo.textos_set.minutos_del_nombre`): 2h15 en el nombre
+  con 2h11 de mezcla esta bien. Las ramas de un arbol van sin minutos.
 
 ## Como respondes
 

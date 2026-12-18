@@ -46,4 +46,6 @@ Si el pedido inicial ya trae todo eso, saltear la pregunta y decirlo.
 ## 3. Recien ahi, delegar
 
 Segun el foco, al agente que corresponde: `research`, `curador`, `tecnico`,
-`archivista`, `analista`, `productor`, `video`, `redes`.
+`archivista`, `analista`, `productor`, `aprendizaje`, `video`, `redes` (la lista
+entera, en `docs/AGENTES.md`). Para saber donde esta un set que ya existe:
+`./.venv/Scripts/python.exe scripts/estado_sets.py N [--arbol X]`.
