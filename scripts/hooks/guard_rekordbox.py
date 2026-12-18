@@ -53,6 +53,8 @@ ESCRIBEN = {
     "build_arbol.py", "recuear.py", "mover_a_carpeta.py", "ordenar_playlists.py",
     "armar_sessions.py", "sync_pen.py", "pasar_a_rekordbox.py", "mejorar_sets.py",
     "reemplazar.py", "reordenar_groove.py",
+    # 2026-12-17: borra las lapidas de djmdCue/djmdSongPlaylist y compacta (VACUUM).
+    "purgar_borrados.py",
 }
 # Escriben la base pero no se bloquean, con el porque. El test de la lista los
 # acepta solo si estan aca.
@@ -73,6 +75,7 @@ LEE_CON = {
 ESCRIBE_SOLO_CON = {
     "tidy_library.py": "--si",
     "build_arbol.py": "--escribir",
+    "purgar_borrados.py": "--si",
 }
 # Lo que corta un comando en tramos. `2>&1` se saca antes: no separa nada.
 _REDIRECCION = re.compile(r"\d*>&\d+")
