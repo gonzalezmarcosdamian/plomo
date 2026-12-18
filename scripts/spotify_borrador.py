@@ -30,12 +30,27 @@ Uso:
     python scripts/spotify_borrador.py poner 159 6=<spotify_id> --textual "lo que dijo"
     python scripts/spotify_borrador.py estado 159
     python scripts/spotify_borrador.py aprobar 159 9 10 --textual "lo que dijo"
+    python scripts/spotify_borrador.py publicar 159 --dry   # lee Spotify y muestra que cambiaria
     python scripts/spotify_borrador.py publicar 159      # lo pendiente, cuando vuelve la cuota
+    python scripts/spotify_borrador.py publicar 159 --pisar  # aunque el DJ la haya tocado
 
 CUOTA: la app del proyecto tiene una cuota diaria. Una busqueda de candidatos sin
 cache la agoto el 2026-10-25 (Retry-After 85569 s). Por eso el pool de candidatos se
 guarda por dia (data/set_borradores/<num>_pool_<fecha>.json) y `poner` funciona sin
 Spotify: anota el cambio como pendiente y `publicar` lo sube despues.
+
+PUBLICAR lee antes de escribir (2026-12-18). Antes hacia un PUT directo de la lista: si el DJ
+la habia editado desde el telefono, se pisaba sin aviso. Ahora publica con spotify_sync.publicar,
+igual que los sets y opciones_spotify.py: lee la lista, frena si cambio desde lo ultimo publicado
+(data/spotify_publicado.json), escribe solo lo que cambia, la lee de vuelta y la anota. `--pisar`
+la reemplaza igual; `--dry` (en `publicar` y `poner`) lee y muestra la diferencia sin escribir
+nada, ni en Spotify ni en el borrador.
+
+LA RUEDA de los candidatos es costo, no filtro, desde las reglas 1.23.0: cada vecino suma
+`armonia.costo_por_distancia` con la misma funcion de select_set.py (costo_cam), y el puntaje de
+familia se le descuenta. Habia un tope de 1 (y de 2 en los "casi") escrito a mano. Hay tope solo
+si el set lo pide con `max_camelot` en su config (el 159 va de a un paso) o si la regla vuelve a
+ser dura, igual que en select_set.py.
 """
 from __future__ import annotations
 
@@ -44,6 +59,7 @@ import json
 import re
 import sys
 from collections import Counter
+from datetime import date
 from pathlib import Path
 from urllib.parse import quote_plus
 
@@ -52,7 +68,10 @@ sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 sys.path.insert(0, str(RAIZ / "src"))
 sys.path.insert(0, str(RAIZ / "scripts"))
 
-from plomo.camelot import distance as cam_dist, from_musical  # noqa: E402
+from plomo.camelot import from_musical  # noqa: E402
+from plomo.rules import R, pedido_del_set  # noqa: E402
+# La rueda como la cobra el solver: la misma distancia y la misma tabla que select_set.py.
+from select_set import cam_dist, costo_cam  # noqa: E402
 
 API = "https://api.spotify.com/v1"
 BORRADORES = RAIZ / "data" / "set_borradores"
@@ -89,15 +108,63 @@ def escucha_de(cfg: dict) -> dict:
     return {}
 
 
+def tope_rueda(num: int) -> int | None:
+    """El tope de rueda del set, como select_set.py y los que reordenan: el `max_camelot` que pida
+    su config (el 159 y el 154 piden 1), o el de la regla si vuelve a ser dura. None = sin tope:
+    desde la v1.23.0 la rueda es costo."""
+    return R.tope("armonia.max_camelot_dist", pedido_del_set(num, "max_camelot"))
+
+
+def costo_rueda(key: str | None, vecinos: list[dict]) -> float:
+    """Lo que cuestan los pases de rueda con los vecinos (armonia.costo_por_distancia)."""
+    if not key:
+        return 0.0
+    return sum(costo_cam(cam_dist(key, v["key"])) for v in vecinos if v.get("key"))
+
+
 def mezcla_ok(key: str | None, bpm: float | None, vecinos: list[dict],
-              max_cam: int = 1, max_bpm: float = 2.0) -> bool:
-    """Mezcla con cada vecino que tenga dato: rueda y BPM dentro del tope."""
+              max_cam: int | None = None, max_bpm: float = 2.0) -> bool:
+    """Mezcla con cada vecino que tenga dato: BPM dentro del tope, y rueda solo si hay tope.
+
+    Sin key o sin BPM no entra: sin el dato no se puede saber si mezcla.
+    """
     for v in vecinos:
-        if key and v.get("key") and cam_dist(key, v["key"]) > max_cam:
+        if max_cam is not None and key and v.get("key") and cam_dist(key, v["key"]) > max_cam:
             return False
         if bpm and v.get("bpm") and abs(float(bpm) - float(v["bpm"])) > max_bpm:
             return False
     return bool(key and bpm)
+
+
+def valor(c: dict, vecinos: list[dict]) -> float:
+    """El orden de los candidatos: el puntaje de familia menos lo que cuesta la rueda.
+    Nunca pasa al puntaje (el costo es >= 0), y eso deja cortar la busqueda temprano."""
+    return puntaje(c) - costo_rueda(c.get("key"), vecinos)
+
+
+def mejores(candidatos: list[dict], vecinos: list[dict], top: int, info, max_cam: int | None,
+            max_bpm: float, max_bpm_casi: float, tope_consultas: int = 120) -> tuple[list[dict], list[dict]]:
+    """(los que mezclan, los casi) en orden de `valor`, consultando a `info` lo minimo.
+
+    `candidatos` viene ordenado por puntaje. Se corta cuando hay `top` y el siguiente ya no puede
+    superar al ultimo de ellos ni sin costo de rueda. `info(c)` devuelve BPM, key y genero (Muzpa),
+    o None si no hay dato o el genero no es del set.
+    """
+    buenos: list[dict] = []
+    casi: list[dict] = []
+    for c in candidatos[:tope_consultas]:
+        if len(buenos) >= top and puntaje(c) <= min(x["valor"] for x in buenos):
+            break
+        datos = info(c)
+        if not datos:
+            continue
+        c = {**c, **datos}
+        c["valor"] = valor(c, vecinos)
+        if mezcla_ok(c["key"], c["bpm"], vecinos, max_cam=max_cam, max_bpm=max_bpm):
+            buenos = sorted(buenos + [c], key=lambda x: x["valor"], reverse=True)[:top]
+        elif mezcla_ok(c["key"], c["bpm"], vecinos, max_cam=max_cam, max_bpm=max_bpm_casi):
+            casi.append(c)
+    return buenos, sorted(casi, key=lambda x: x["valor"], reverse=True)
 
 
 def puntaje(c: dict) -> float:
@@ -212,26 +279,77 @@ def cargar(num: int) -> dict:
     return json.loads(ruta(num).read_text(encoding="utf-8"))
 
 
+def config_del_set(num: int) -> dict | None:
+    """El config del set (data/set_configs/<num>_*.json), o None si no tiene."""
+    cfgs = sorted((RAIZ / "data/set_configs").glob(f"{num}_*.json"))
+    return json.loads(cfgs[0].read_text(encoding="utf-8")) if cfgs else None
+
+
 def guardar(num: int, b: dict) -> None:
     BORRADORES.mkdir(parents=True, exist_ok=True)
     ruta(num).write_text(json.dumps(b, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
-def publicar(s, b: dict) -> bool:
-    """Reescribe la lista de Spotify desde el borrador. False si no hubo cuota."""
+def uris_y_nombres(b: dict) -> tuple[list[str], dict[str, str]]:
+    """Los URIs del borrador en orden, y su "Artista - Titulo" para que la diferencia se lea."""
     uris = [f"spotify:track:{t['spotify_id']}" for t in b["temas"]]
-    r = s.put(f"{API}/playlists/{b['playlist']}/items", json={"uris": uris[:100]}, timeout=25)
-    if r.status_code == 429:
-        horas = int(r.headers.get("Retry-After", "0")) / 3600
-        print(f"  NO publicada: Spotify corto por cuota, vuelve en {horas:.1f} h. "
-              "Queda pendiente en el borrador: `publicar` cuando vuelva.")
+    return uris, {u: f"{t['artista']} - {t['titulo']}" for u, t in zip(uris, b["temas"])}
+
+
+def publicar_en(sp, b: dict, previo: dict | None, *, pisar: bool = False, dry: bool = False):
+    """Lleva la lista del borrador a Spotify con spotify_sync.publicar (lee, frena si el DJ la
+    toco, escribe lo que cambia y relee). El nombre no lo maneja el borrador: se deja el que tiene."""
+    from spotify_sync import publicar as publicar_lista
+    uris, nombres = uris_y_nombres(b)
+    nombre = sp.get(f"/playlists/{b['playlist']}").get("name") or ""
+    return publicar_lista(sp, b["playlist"], nombre, uris, previo, pisar=pisar, dry=dry, nombres=nombres)
+
+
+def _cuota(err: Exception) -> str | None:
+    """'vuelve en X h' si el error es el 429 de la cuota diaria, o None."""
+    resp = getattr(err, "response", None)
+    if resp is None or resp.status_code != 429:
+        return None
+    return f"vuelve en {int(resp.headers.get('Retry-After', '0')) / 3600:.1f} h"
+
+
+def publicar(b: dict, *, pisar: bool = False, dry: bool = False) -> bool:
+    """Publica el borrador y anota lo publicado. True si Spotify quedo igual al borrador.
+
+    False sin escribir el registro si no hubo cuota, si el DJ la toco (frenada) o si no se pudo
+    leer: queda pendiente en el borrador. En dry no escribe nada y devuelve si se podria.
+    """
+    import requests
+    from spotify_sync import (PUBLICADO_ARCHIVO, Spotify, acceso, cargar_publicado, guardar_publicado,
+                              registrar_publicado)
+    pub_f = RAIZ / "data" / PUBLICADO_ARCHIVO
+    publicado = cargar_publicado(pub_f)
+    try:
+        res = publicar_en(Spotify(acceso()), b, publicado.get(b["playlist"]), pisar=pisar, dry=dry)
+    except requests.RequestException as err:
+        cuota = _cuota(err)
+        print(f"  NO publicada: {'Spotify corto por cuota, ' + cuota if cuota else err}. "
+              "Queda pendiente en el borrador: `publicar` cuando se pueda.")
         return False
-    if r.status_code not in (200, 201):
-        raise SystemExit(f"Spotify no acepto la lista: {r.status_code} {r.text[:200]}")
-    leida = [t["id"] for t in _items_playlist(s, b["playlist"])]
-    esperada = [t["spotify_id"] for t in b["temas"]]
-    print(f"  publicada: {len(leida)} temas, {'en orden' if leida == esperada else 'NO COINCIDE'}")
-    return leida == esperada
+    print(f"  Spotify ({res.estado}):")
+    for m in res.mensajes:
+        print(f"    {m}")
+    if dry:
+        if res.estado == "frenada":
+            print(f"  sin --dry tambien frenaria: Spotify manda, o `publicar {b['num']} --pisar`")
+        print("  (dry: no se escribio nada, ni en Spotify ni en el borrador)")
+        return res.ok
+    if res.registrable:
+        guardar_publicado(pub_f, registrar_publicado(publicado, b["playlist"], b["num"], res.nombre_leido,
+                                                     res.leidos, date.today().isoformat()))
+    uris, _ = uris_y_nombres(b)
+    igual = res.ok and list(res.leidos or []) == uris
+    if res.estado == "frenada":
+        print("  NO SE TOCO: el DJ la cambio en Spotify. Spotify manda: bajar ese cambio al borrador, "
+              f"o `publicar {b['num']} --pisar` para reemplazarla igual.")
+    elif igual:
+        print(f"  publicada: {len(uris)} temas, en orden, releida")
+    return igual
 
 
 def _del_pool_guardado(num: int, sid: str) -> dict | None:
@@ -250,8 +368,8 @@ def cmd_importar(num: int) -> None:
     temas = [_tema(t) for t in _items_playlist(s, pid)]
     target = json.loads((RAIZ / f"data/set_targets/set_{num}.json").read_text(encoding="utf-8"))
     ids = [str(x.get("content_id") or x.get("id")) for x in (target.get("tracks") or [])]
-    cfgs = list((RAIZ / "data/set_configs").glob(f"{num}_*.json"))
-    esc = escucha_de(json.loads(cfgs[0].read_text(encoding="utf-8"))) if cfgs else {}
+    cfg = config_del_set(num)
+    esc = escucha_de(cfg) if cfg else {}
     aprobados = set(esc.get("aprobados", []))
     # Para lo que ya esta en la biblioteca manda la key y el BPM de Rekordbox: es
     # con lo que el DJ mezcla (Coral: 8A en Rekordbox, 9A en Muzpa).
@@ -326,7 +444,6 @@ def _pool_crudo(s, b: dict, refrescar: bool = False) -> dict[str, dict]:
     y una corrida sin cache por cada lugar agoto la cuota diaria de la app. Los
     aprobados cambian poco entre una vuelta y otra: el pool del dia alcanza.
     """
-    from datetime import date
     cache = BORRADORES / f"{b['num']}_pool_{date.today().isoformat()}.json"
     aprob = sorted(t["spotify_id"] for t in b["temas"] if t["estado"] == "aprobado")
     if cache.exists() and not refrescar:
@@ -376,41 +493,45 @@ def cmd_candidatos(num: int, pos: int, top: int, refrescar: bool = False) -> Non
     temas = b["temas"]
     vecinos = [temas[j] for j in (pos - 2, pos) if 0 <= j < len(temas)]
     sm, api = _muzpa()
+    tope = tope_rueda(num)
+    # BPM: 2 para entrar, y hasta el tope duro de las reglas para los "casi": con un hueco de
+    # 121-122 BPM, lo perfecto puede no existir.
+    max_bpm, max_bpm_casi = 2.0, float(R.get("bpm.max_salto"))
     print(f"\n#{pos}: sale {temas[pos - 1]['artista']} - {temas[pos - 1]['titulo']}")
     print("  vecinos: " + " | ".join(f"{v['artista'][:20]} - {v['titulo'][:28]} {v.get('bpm')} {v.get('key')}" for v in vecinos))
-    vistos = 0
-    casi: list[dict] = []
+    print(f"  rueda: {'tope ' + str(tope) + ' (lo pide el set)' if tope is not None else 'sin tope, cobra costo_por_distancia'}"
+          f" | BPM <= {max_bpm:g} (casi <= {max_bpm_casi:g})")
     orden = [c for c in orden if clave_nombre(c["artista"], c["titulo"]) not in nombres_fuera]
-    for c in orden[:120]:
-        info = muzpa_info(sm, api, c["artista"], c["titulo"])
-        if not info or not genero_ok(info.get("genero")):
-            continue
-        if not mezcla_ok(info["key"], info["bpm"], vecinos):
-            # Los que mezclan con rueda 2 o BPM 3 se muestran aparte: con un hueco
-            # de 121-122 BPM y 6A-7A, lo perfecto puede no existir.
-            if mezcla_ok(info["key"], info["bpm"], vecinos, max_cam=2, max_bpm=3):
-                casi.append({**c, **info})
-            continue
-        c.update(info)
+
+    def info(c: dict) -> dict | None:
+        datos = muzpa_info(sm, api, c["artista"], c["titulo"])
+        return datos if datos and genero_ok(datos.get("genero")) else None
+
+    buenos, casi = mejores(orden, vecinos, top, info, tope, max_bpm, max_bpm_casi)
+    for c in buenos:
         motivos = [m for m, v in (("coaparece x%d" % c["coaparicion"], c["coaparicion"]),
                                   ("sello de un aprobado", c["por_sello"]), ("artista de un aprobado", c["por_artista"]))
                    if v]
-        print(f"  {puntaje(c):4.1f} | {c['bpm']} {c['key']:>3} {c['genero'][:22]:22} | {c['artista'][:28]} - "
-              f"{c['titulo'][:40]} | {', '.join(motivos)}{' | ojo: voz' if c['voz_probable'] else ''}")
+        print(f"  {c['valor']:4.1f} | {c['bpm']} {c['key']:>3} {_rueda(c, vecinos)} {c['genero'][:22]:22} | "
+              f"{c['artista'][:28]} - {c['titulo'][:40]} | {', '.join(motivos)}{' | ojo: voz' if c['voz_probable'] else ''}")
         print(f"         spotify:{c['spotify_id']}  muzpa: {c['muzpa_nombre'][:60]} {c.get('duracion')}")
-        vistos += 1
-        if vistos >= top:
-            break
-    if not vistos:
-        print("  ninguno mezcla con los dos vecinos dentro de rueda 1 / BPM 2")
-    if casi and vistos < top:
-        print("  casi (rueda <= 2 o BPM <= 3 con algun vecino):")
-        for c in casi[:top - vistos]:
-            print(f"  {puntaje(c):4.1f} | {c['bpm']} {c['key']:>3} {c['genero'][:22]:22} | {c['artista'][:28]} - "
-                  f"{c['titulo'][:40]} | spotify:{c['spotify_id']}")
+    if not buenos:
+        print(f"  ninguno mezcla con los dos vecinos dentro de BPM {max_bpm:g}"
+              + (f" y rueda {tope}" if tope is not None else ""))
+    if casi and len(buenos) < top:
+        print(f"  casi (BPM <= {max_bpm_casi:g} con algun vecino):")
+        for c in casi[:top - len(buenos)]:
+            print(f"  {c['valor']:4.1f} | {c['bpm']} {c['key']:>3} {_rueda(c, vecinos)} {c['genero'][:22]:22} | "
+                  f"{c['artista'][:28]} - {c['titulo'][:40]} | spotify:{c['spotify_id']}")
 
 
-def cmd_poner(num: int, asignaciones: list[str], textual: str) -> None:
+def _rueda(c: dict, vecinos: list[dict]) -> str:
+    """'d1,3 -1.6': las distancias a cada vecino y lo que se le descuenta por ellas."""
+    ds = ",".join(str(cam_dist(c["key"], v["key"])) for v in vecinos if v.get("key"))
+    return f"d{ds or '?'} -{costo_rueda(c['key'], vecinos):.1f}"
+
+
+def cmd_poner(num: int, asignaciones: list[str], textual: str, pisar: bool = False, dry: bool = False) -> None:
     b = cargar(num)
     s = _spotify()
     sm, api = _muzpa()
@@ -439,15 +560,19 @@ def cmd_poner(num: int, asignaciones: list[str], textual: str) -> None:
         print("  " + ronda["cambios"][-1])
     b["rondas"].append(ronda)
     b["pendiente_publicar"] = True
+    if dry:
+        publicar(b, pisar=pisar, dry=True)
+        print("  (dry: el borrador no se guardo)")
+        return
     guardar(num, b)
-    if publicar(s, b):
+    if publicar(b, pisar=pisar):
         b["pendiente_publicar"] = False
         guardar(num, b)
 
 
-def cmd_publicar(num: int) -> None:
+def cmd_publicar(num: int, pisar: bool = False, dry: bool = False) -> None:
     b = cargar(num)
-    if publicar(_spotify(), b):
+    if publicar(b, pisar=pisar, dry=dry) and not dry:
         b["pendiente_publicar"] = False
         guardar(num, b)
 
@@ -477,8 +602,12 @@ def main() -> None:
     c.add_argument("pos", type=int)
     c.add_argument("--top", type=int, default=8)
     c.add_argument("--refrescar", action="store_true", help="rehacer el pool del dia (gasta cuota)")
-    sub.add_parser("publicar").add_argument("num", type=int)
-    p = sub.add_parser("poner")
+    pub = argparse.ArgumentParser(add_help=False)
+    pub.add_argument("--dry", action="store_true", help="lee Spotify y muestra que cambiaria, sin escribir nada")
+    pub.add_argument("--pisar", action="store_true",
+                     help="reemplaza aunque la lista haya cambiado en Spotify desde lo ultimo publicado")
+    sub.add_parser("publicar", parents=[pub]).add_argument("num", type=int)
+    p = sub.add_parser("poner", parents=[pub])
     p.add_argument("num", type=int)
     p.add_argument("asignaciones", nargs="+", help="POS=spotify_id")
     p.add_argument("--textual", default="", help="lo que dijo el DJ")
@@ -495,9 +624,9 @@ def main() -> None:
     elif a.cmd == "candidatos":
         cmd_candidatos(a.num, a.pos, a.top, a.refrescar)
     elif a.cmd == "publicar":
-        cmd_publicar(a.num)
+        cmd_publicar(a.num, a.pisar, a.dry)
     elif a.cmd == "poner":
-        cmd_poner(a.num, a.asignaciones, a.textual)
+        cmd_poner(a.num, a.asignaciones, a.textual, a.pisar, a.dry)
     else:
         cmd_estado(a.num)
 
