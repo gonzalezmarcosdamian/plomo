@@ -9,6 +9,36 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-12-18 (4) — Cuarta tanda: espacio, pen con diagnostico propio, lo tocado y la energia de referencia
+
+Tres agentes en paralelo (archivista, tecnico, analista). Primera medicion de E071: 0 archivos tocados por dos agentes y
+la suite entera verde en la primera corrida final (1165 pasan, 3 xfail, 31 s). E071 queda abierto: es una replica y no
+tiene una base medida con que comparar.
+
+- **Espacio (c34f641).** `limpiar_cache.py` (por defecto solo muestra; `--borrar`; protege los temas de los sets que se
+  dan). Primera pasada: 14.65 GB, C: de 33 a 48 GB libres. Separaciones ya medidas en `stems_*.json` 7.28 GB, formato
+  viejo 2.78, recortes `_s0` 2.54, 77 WAV de transiciones del 1-2/12 2.04 (sus JSON quedan). Rehacer una separacion: 8.8 s
+  de mediana. Quedan 7.97 GB: los temas del 165 al 169 con su pool y el arbol (4.02), 63 separaciones de los catalogos de
+  busqueda del 168 sin medidas guardadas (~2.9) y las referencias del estudio. Los mp3 de catalogo y radar de Muzpa sin
+  importar (7.6 GB) no se tocaron: son descargas.
+- **Pen (4dc5233).** `sync_pen` guarda su diagnostico en `outputs/pen_diagnostico/` (lo leido, lo esperado, capturas con
+  OCR, veredicto OK / FALTA ARREGLAR / PARO). `data/pen_pendiente.json` dice que falta llevar y que sobra; se recalcula
+  sin el pen (`--pendiente`, base en solo lectura) y `marcar_cambio` anota lo marcado. `--fondo` con candado. Caso
+  Navidad en una copia con los renombres de la proxima pasada: llevar 10, borrar 10 viejas (8 ramas, 168 y 169). La
+  lectura de partida esta sembrada del export.pdb del 17/12. Abierto: el guardian trata `--pendiente` como escritura.
+- **Lo tocado y la energia de referencia (15d5397, fd6ab3e, tag `reglas-v1.23.2`).** `ingest_history` descartaba las
+  tandas del CDJ: Rekordbox les pone a todas las filas la hora de la importacion y el filtro las tomaba por "0 min".
+  `data/tocados` pasa de 25 a 73 tandas (898 temas); ahora dice lo mismo que djmdHistory (pegan productor 43.8% contra
+  40.8%). La energia de los setlists, refrescada: 123 temas en 56 setlists, 22 del bug E:1.4. Con la energia de hoy,
+  `medir_contra_referencia` da momentos 66/90 a 81/90 y 9 sets 15/27 a 18/27: cambio la vara, no los sets, y la vara son
+  4 setlists. Reglas 1.23.2: sale `peso_salto_camelot` (nadie la cobraba); ningun valor cambia.
+- **Propuesto por el analista, sin aplicar:** `energia.span_objetivo` 2.9 a 2.6 (el 2.9 salio del bug); un escape por set
+  para `max_escalon` (2.3, matizada: 6.6% en los pros); `caida_post_pico_pct` 0.5 a 0.4 (senal debil). `entrenar_criterio
+  --aplicar` no se corre sin revisar: su objetivo de groove es el de los pros (1.89) y los sets que el DJ aprueba van entre
+  1.03 y 1.56.
+
+---
+
 ## 2026-12-18 (3) — Tercera tanda: la rueda en todos los scripts, limpieza y docs al dia
 
 Tres agentes en paralelo con archivos separados. Suite entera verde en la primera corrida final: 1069 pasan, 3 xfail,
