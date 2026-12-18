@@ -3385,5 +3385,33 @@
   ],
   "refuta_si": "el DJ vuelve a sacar 2 o mas de los 5 reemplazos",
   "estado": "abierto"
+ },
+ {
+  "id": "E071",
+  "fecha": "2026-12-18",
+  "hora": "2026-12-18T16:38:05",
+  "agente": "arquitecto",
+  "objeto": "agente",
+  "sobre": "regla de agentes en paralelo (docs/AGENTES.md)",
+  "receta": null,
+  "base": "tandas del 17/12: 6 agentes juntos, archivos sin repartir",
+  "rama": "tandas de 3 con archivos disjuntos; se mide en la proxima tanda paralela (4a del 18/12 en adelante)",
+  "metodo": "hipotetico-deductivo",
+  "hipotesis": "con un maximo de 3 agentes Opus, cada uno con su lista de archivos y sus propios tests, el orquestador no tiene que arreglar choques entre agentes",
+  "cambio": "max 3 Opus, costo estimado antes, archivos y modulos de cada uno en el brief, suite entera solo al final",
+  "prediccion": [
+   {
+    "dimension": "archivos pisados entre agentes",
+    "direccion": "=",
+    "umbral": 0.0
+   },
+   {
+    "dimension": "corridas de la suite entera hasta verde",
+    "direccion": "=",
+    "umbral": 1.0
+   }
+  ],
+  "refuta_si": "un archivo tocado por dos agentes, o la suite final con fallas que vienen de cruzar los cambios de dos agentes",
+  "estado": "abierto"
  }
 ]
