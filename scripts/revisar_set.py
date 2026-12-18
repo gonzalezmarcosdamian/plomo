@@ -15,6 +15,10 @@ QUE MIRA
    y el de despues del set), que no esten en data/medidas/pases.json. Ese registro lo escribe
    mezclar.py (y mezclar_lista.py) en cada render. Un pase que sono seguido en el CDJ
    (data/tandas_pen) se lista aparte y no corta: el DJ ya lo escucho.
+   Los cruces del pool son un aviso y no cortan (eran 66 en el 168 y el DJ elige del pool en el
+   momento), salvo los de un lugar que cambio desde el ultimo render: uno cuyo pase de entrada o de
+   salida en el set todavia no se escucho (ni render ni CDJ). Ahi el set cambio alrededor del lugar
+   y los cruces son nuevos. Los pases para renderizar: scripts/renderizar_pases.py.
 2. Textos viejos (plomo.textos_set): `name`, la entrada mas nueva de `_nota`, `_pool.como_se_lee`,
    `_opciones`, el `origen`, el `pendiente` y los `rol` del arbol, y la hoja docs/sets/<arbol>*.md.
 3. La ultima entrada de docs/BITACORA.md que nombra cada set: version, cantidad de temas, duracion.
@@ -47,7 +51,7 @@ sys.path[:0] = [str(RAIZ / "src"), str(RAIZ / "scripts")]
 
 from plomo import pases as registro  # noqa: E402
 from plomo import textos_set as T  # noqa: E402
-from plomo.lugares import mapa_lugares, problemas_de_opciones, version_de  # noqa: E402
+from plomo.lugares import desplegar, mapa_lugares, problemas_de_opciones, version_de  # noqa: E402
 
 TARGETS = "data/set_targets"
 ARBOLES = "data/arboles"
@@ -55,6 +59,7 @@ MIXES = RAIZ / "postproduction" / "mixes"
 TANDAS = RAIZ / "data" / "tandas_pen"
 _SECCION_PASADA = re.compile(r"\bantes\b|^la v\d+|escuchaste|^historia")
 _BASE_POOL = re.compile(r"(?:numeracion|armado sobre)\s+(?:de\s+)?la\s+(v\d+)")
+_CRUCE = re.compile(r"^cruce pool (\S+) \d+ en el #(\d+)$")   # lo que escribe _etiqueta_cruce
 
 
 # --- leer: el arbol de trabajo o un commit -----------------------------------------------------
@@ -150,15 +155,6 @@ def _sumar(pares: dict, a: str, b: str, donde: str) -> None:
             pares[(a, b)].append(donde)
 
 
-def desplegar(arbol: dict, tramos: list) -> list[str]:
-    """Lo mismo que build_arbol.desplegar, sin importar build_set (que abre la base para escribir)."""
-    ramas = {r["clave"]: _ids(r["tracks"]) for r in arbol["ramas"]}
-    out: list[str] = []
-    for tr in tramos:
-        out += ramas[tr[0]][tr[1] if len(tr) > 1 else 0: tr[2] if len(tr) > 2 else None]
-    return out
-
-
 def lugares_del_pool(receta: dict, base: list[str] | None) -> list[tuple[int, str, int | None]]:
     """(N del pool, content_id, lugar de hoy en el set) de cada tema del pool que tiene lugar.
 
@@ -210,9 +206,32 @@ def _pares_del_pool(pares: dict, n: str, receta: dict, base: list[str] | None) -
         if lugar is None:
             continue
         if lugar > 1:
-            _sumar(pares, hoy[lugar - 2], cid, f"cruce pool {n} {num} en el #{lugar}")
+            _sumar(pares, hoy[lugar - 2], cid, _etiqueta_cruce(n, num, lugar))
         if lugar < len(hoy):
-            _sumar(pares, cid, hoy[lugar], f"cruce pool {n} {num} en el #{lugar}")
+            _sumar(pares, cid, hoy[lugar], _etiqueta_cruce(n, num, lugar))
+
+
+def _etiqueta_cruce(n: str, num: int, lugar: int) -> str:
+    return f"cruce pool {n} {num} en el #{lugar}"
+
+
+def cruce_de(donde: str) -> tuple[str, int] | None:
+    """(set, lugar de hoy) de una etiqueta de cruce del pool, o None si es otro tipo de pase."""
+    m = _CRUCE.match(donde)
+    return (m.group(1), int(m.group(2))) if m else None
+
+
+def lugares_cambiados_desde_render(ids: list[str], escuchados) -> set[int]:
+    """Lugares (desde 1) cuyo pase de entrada o de salida en el set todavia no se escucho: el set
+    cambio alrededor de ese lugar despues del ultimo render que lo tuvo. `escuchados` es lo que se
+    puede preguntar con `in`: los pases con render registrado y los que sonaron en el CDJ."""
+    out = set()
+    for lugar in range(1, len(ids) + 1):
+        vecinos = [(ids[lugar - 2], ids[lugar - 1])] if lugar > 1 else []
+        vecinos += [(ids[lugar - 1], ids[lugar])] if lugar < len(ids) else []
+        if any(par not in escuchados for par in vecinos):
+            out.add(lugar)
+    return out
 
 
 def pares_del_cdj(carpeta: Path = TANDAS) -> dict[tuple[str, str], str]:
@@ -229,23 +248,38 @@ def pares_del_cdj(carpeta: Path = TANDAS) -> dict[tuple[str, str], str]:
 
 @dataclasses.dataclass(frozen=True)
 class Pases:
-    sin_escuchar: list[tuple[tuple[str, str], list[str]]]
+    sin_escuchar: list[tuple[tuple[str, str], list[str]]]       # cortan
     solo_cdj: list[tuple[tuple[str, str], list[str], str]]
     revisar: list[tuple[tuple[str, str], list[str], dict]]
     medidos: int
+    cruces_aviso: list[tuple[tuple[str, str], list[str]]] = dataclasses.field(default_factory=list)  # no cortan
 
 
-def clasificar(pares: dict, medidas: dict[tuple[str, str], dict], cdj: dict[tuple[str, str], str]) -> Pases:
-    sin, solo_cdj, revisar, medidos = [], [], [], 0
+def _solo_cruces_quietos(donde: list[str], cambiados: set[tuple[str, int]]) -> bool:
+    """El pase aparece solo como cruce del pool, y en lugares que no cambiaron desde su render."""
+    cruces = [cruce_de(x) for x in donde]
+    return all(c is not None and c not in cambiados for c in cruces)
+
+
+def clasificar(pares: dict, medidas: dict[tuple[str, str], dict], cdj: dict[tuple[str, str], str],
+               cambiados: set[tuple[str, int]] | None = None) -> Pases:
+    """`cambiados` son los (set, lugar) que cambiaron desde el ultimo render: sus cruces del pool
+    cortan. Sin `cambiados`, todos los cruces del pool cortan (como antes)."""
+    sin, solo_cdj, revisar, avisos, medidos = [], [], [], [], 0
     for par, donde in pares.items():
         m = medidas.get(par)
         if m is None:
-            (solo_cdj.append((par, donde, cdj[par])) if par in cdj else sin.append((par, donde)))
+            if par in cdj:
+                solo_cdj.append((par, donde, cdj[par]))
+            elif cambiados is not None and _solo_cruces_quietos(donde, cambiados):
+                avisos.append((par, donde))
+            else:
+                sin.append((par, donde))
             continue
         medidos += 1
         if m.get("ok") is False:
             revisar.append((par, donde, m))
-    return Pases(sin, solo_cdj, revisar, medidos)
+    return Pases(sin, solo_cdj, revisar, medidos, avisos)
 
 
 # --- 2 y 3. textos -----------------------------------------------------------------------------
@@ -476,13 +510,20 @@ def _donde(donde: list[str]) -> str:
     return ", ".join(donde[:3]) + (f" y {len(donde) - 3} mas" if len(donde) > 3 else "")
 
 
-def imprimir_pases(p: Pases, nombres: dict[str, str], total: int, registro_vacio: bool) -> None:
-    print(f"\n== 1. Pases sin escuchar: {len(p.sin_escuchar)} de {total} ({p.medidos} medidos en un render)")
+def imprimir_pases(p: Pases, nombres: dict[str, str], total: int, registro_vacio: bool, comando: str = "") -> None:
+    print(f"\n== 1. Pases sin escuchar que cortan: {len(p.sin_escuchar)} de {total} ({p.medidos} medidos en un render)")
     if registro_vacio:
         print("   OJO: data/medidas/pases.json esta vacio o no existe: todo figura sin escuchar. "
               "Sembrarlo con --sembrar (los renders de postproduction/mixes) o renderizar.")
     for par, donde in p.sin_escuchar:
         print(f"   {_par(nombres, par)}   [{_donde(donde)}]")
+    if p.sin_escuchar and comando:
+        print(f"   Para renderizarlos: {comando}  (los cruces del pool que cortan, con mezclar_lista.py)")
+    if p.cruces_aviso:
+        print(f"\n   Cruces del pool sin render, en lugares que no cambiaron desde su render (aviso, no corta): "
+              f"{len(p.cruces_aviso)}")
+        for par, donde in p.cruces_aviso:
+            print(f"   {_par(nombres, par)}   [{_donde(donde)}]")
     if p.solo_cdj:
         print(f"\n   Sin render pero sonaron seguidos en el CDJ (no corta): {len(p.solo_cdj)}")
         for par, donde, tanda in p.solo_cdj:
@@ -510,8 +551,14 @@ def revisar(f: Fuentes, lector: Lector, con_ids: bool = True) -> int:
     bases = {n: _base_del_pool(lector, n, f.recetas[n], avisos) for n in f.pools if n in f.recetas}
     pares = pares_a_escuchar(f, bases)
     lista = registro.leer()
-    p = clasificar(pares, registro.ultimo_por_par(lista), pares_del_cdj())
-    imprimir_pases(p, _nombres(f), len(pares), not lista)
+    medidas, cdj = registro.ultimo_por_par(lista), pares_del_cdj()
+    escuchados = set(medidas) | set(cdj)
+    cambiados = {(n, lugar) for n in f.pools if n in f.recetas
+                 for lugar in lugares_cambiados_desde_render(_ids(f.recetas[n]["tracks"]), escuchados)}
+    p = clasificar(pares, medidas, cdj, cambiados)
+    comando = "python scripts/renderizar_pases.py " + " ".join(f.recetas) + (
+        f" --arbol {f.arbol_nombre}" if f.arbol_nombre else "")
+    imprimir_pases(p, _nombres(f), len(pares), not lista, comando)
 
     rels = [f"{TARGETS}/set_{n}.json" for n in (*f.recetas, *f.fuentes)]
     rels += [f"{ARBOLES}/{f.arbol_nombre}.json"] if f.arbol_nombre else []

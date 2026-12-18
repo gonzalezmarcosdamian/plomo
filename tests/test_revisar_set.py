@@ -169,3 +169,47 @@ def test_e92fc7d_solo_lo_que_estaba_viejo_de_verdad():
     assert all(t.startswith("navidad.json") for t in textos)
     assert any("rama 3B rol" in t and "Sun Will Rise" in t for t in textos)
     assert any("rama 4B rol: dice 168 #15-#23" in t for t in textos)
+
+
+# --- los cruces del pool: aviso, salvo en un lugar que cambio desde el ultimo render
+
+def test_un_lugar_cambio_si_su_pase_de_entrada_o_salida_no_se_escucho():
+    ids = ["a", "b", "M", "c", "d"]                 # M entro entre b y c; b>M y M>c sin render
+    escuchados = {("a", "b"), ("c", "d")}
+    assert R.lugares_cambiados_desde_render(ids, escuchados) == {2, 3, 4}
+    assert R.lugares_cambiados_desde_render(ids, escuchados | {("b", "M"), ("M", "c")}) == set()
+
+
+def test_cruce_de_lee_la_etiqueta_que_escribe_el_pool():
+    assert R.cruce_de(R._etiqueta_cruce("168", 12, 13)) == ("168", 13)
+    assert R.cruce_de("168 #1>#2") is None and R.cruce_de("camino del pool 168 (1>2)") is None
+
+
+def test_clasificar_deja_los_cruces_quietos_como_aviso():
+    pares = {("a", "p"): ["cruce pool 168 1 en el #2"],                     # lugar quieto: aviso
+             ("q", "c"): ["cruce pool 168 2 en el #3"],                     # lugar que cambio: corta
+             ("p", "b"): ["cruce pool 168 1 en el #2", "168 #4>#5"],        # tambien es del set: corta
+             ("x", "y"): ["camino del pool 168 (1>2)"]}                     # camino del pool: corta
+    p = R.clasificar(pares, {}, {}, cambiados={("168", 3)})
+    assert [par for par, _ in p.cruces_aviso] == [("a", "p")]
+    assert sorted(par for par, _ in p.sin_escuchar) == [("p", "b"), ("q", "c"), ("x", "y")]
+    sin_cambiados = R.clasificar(pares, {}, {})                               # como antes: todos cortan
+    assert len(sin_cambiados.sin_escuchar) == 4 and sin_cambiados.cruces_aviso == []
+
+
+def test_revisar_cuenta_solo_lo_que_corta(monkeypatch, capsys):
+    receta = {"tracks": [_t(c, c.upper()) for c in "abc"], "_nota": "v2 (x)",
+              "_pool": {"paralelo": 3, "tracks": [_t("pa", "PA"), _t("pb", "PB"), _t("pc", "PC")]}}
+    f = _fuentes({"168": receta}, pools={"168"}, bitacora="## 2026-12-18 168 v2\n")
+    medidas = [{"sale": s, "entra": e, "render": "r", "fecha": "2026-12-18", "ok": True}
+               for s, e in (("a", "b"), ("b", "c"), ("pa", "pb"), ("pb", "pc"))]
+    monkeypatch.setattr(R.registro, "leer", lambda: medidas)
+    monkeypatch.setattr(R, "pares_del_cdj", lambda: {})
+    monkeypatch.setattr(R, "_base_del_pool", lambda *a: None)
+    monkeypatch.setattr(R, "revisar_textos", lambda *a: [])
+    monkeypatch.setattr(R, "revisar_bitacora", lambda *a: [])
+    lector = R.Lector()
+    monkeypatch.setattr(lector, "titulos_historicos", lambda rels: set())
+    assert R.revisar(f, lector, con_ids=False) == 0
+    salida = capsys.readouterr().out
+    assert "aviso, no corta): 4" in salida and "NADA QUE ARREGLAR" in salida
