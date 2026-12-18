@@ -196,6 +196,17 @@ def test_el_detector_ve_los_que_faltaban():
 
 
 @pytest.mark.unit
+def test_la_lista_no_nombra_scripts_que_no_existen():
+    # Un script que se archiva sigue en la lista (el hook matchea por nombre y se puede correr
+    # desde scripts/archive/). Un nombre que no esta en ningun lado es un renombrado que dejo
+    # al script nuevo sin proteger.
+    fantasmas = sorted(n for n in set(guard.ESCRIBEN) | set(guard.EXCEPTUADOS)
+                       if not (RAIZ / "scripts" / n).exists()
+                       and not (RAIZ / "scripts" / "archive" / n).exists())
+    assert not fantasmas, f"El guardian nombra scripts que no estan en scripts/ ni en scripts/archive/: {fantasmas}"
+
+
+@pytest.mark.unit
 def test_los_exceptuados_dicen_por_que():
     for nombre, motivo in guard.EXCEPTUADOS.items():
         assert nombre not in guard.ESCRIBEN and len(motivo) > 20

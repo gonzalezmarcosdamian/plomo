@@ -23,27 +23,32 @@ import sys
 # Scripts que escriben en master.db. Si agregas uno nuevo que escriba, sumalo
 # aca: la lista es la unica cosa que separa un descuido de perder la biblioteca.
 ESCRIBEN = {
-    "post_import.py", "build_set.py", "build_set_v2.py", "backfill_energy.py",
-    "apply_energy_v2.py", "rebuild_all_sets.py", "reorder_sets_energy.py",
-    "build_setlist_sets.py", "setup_playlists.py", "create_folder.py",
-    "build_collection.py", "build_pools.py", "import_all.py",
-    "remove_loops.py", "drop_cues.py", "fix_cues.py", "fix_folders.py",
+    "post_import.py", "build_set.py", "backfill_energy.py",
+    "setup_playlists.py", "create_folder.py",
+    "build_collection.py", "import_all.py",
+    "remove_loops.py", "drop_cues.py",
     "fix_missing_paths.py", "fix_playlist_root.py", "fix_db_wal.py",
     "restore_playlist_tracks.py", "restore_playlists_from_dead.py",
-    "repair_db.py", "recover_db.py", "vacuum_db.py", "reorganize_library.py",
+    "repair_db.py", "recover_db.py", "vacuum_db.py",
     "tidy_library.py", "strip_anlz_loops.py",
     # db_audit hace soft-delete de tracks, reasigna entradas de playlist y mueve
     # archivos. Desde el 2026-12-18 escribe solo con --aplicar (ESCRIBE_SOLO_CON).
     "db_audit.py", "undo_import.py",
     # Toda la ola de scripts nuevos de septiembre estaba sin proteger: la lista
     # se actualizo por ultima vez con db_audit.py y nadie la volvio a mirar.
-    # Estos siete escriben en djmdPlaylist, djmdSongPlaylist, djmdCue o
-    # djmdContent y ninguno se bloqueaba con Rekordbox abierto.
-    "mi_sonido.py", "cue_medio.py", "armar_pen.py", "borrar_candidatos.py",
-    "recalcular_energia.py", "organizar_sets.py", "limpiar_metadata.py",
-    # One-offs que borran tracks. Viven en scripts/archive/ y el hook matchea
-    # por nombre de archivo, asi que siguen cubiertos ahi.
-    "_remove_epika.py", "_remove_track.py",
+    # Estos escriben en djmdPlaylist, djmdSongPlaylist, djmdCue o djmdContent y
+    # ninguno se bloqueaba con Rekordbox abierto.
+    "mi_sonido.py", "cue_medio.py", "armar_pen.py",
+    "recalcular_energia.py", "organizar_sets.py",
+    # Los que viven en scripts/archive/: one-offs ya corridos que escriben la base.
+    # El hook matchea por nombre de archivo, asi que siguen cubiertos ahi; un
+    # script que se archiva NO sale de la lista (se puede volver a correr a mano).
+    # El test verifica que cada nombre exista en scripts/ o en scripts/archive/.
+    "_remove_epika.py", "_remove_track.py", "build_set_v2.py", "apply_energy_v2.py",
+    "rebuild_all_sets.py", "reorder_sets_energy.py", "build_setlist_sets.py", "fix_cues.py",
+    # archivados el 2026-12-18 (sin referencias en codigo, docs, agentes ni skills)
+    "build_pools.py", "fix_folders.py", "reorganize_library.py", "borrar_candidatos.py",
+    "limpiar_metadata.py",
     # 2026-12-17: la ola de noviembre-diciembre tambien habia quedado afuera.
     # build_arbol, recuear, mover_a_carpeta, ordenar_playlists y armar_sessions
     # escriben djmdPlaylist/djmdSongPlaylist/djmdCue; sync_pen marca listas en
