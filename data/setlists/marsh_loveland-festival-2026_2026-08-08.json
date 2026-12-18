@@ -38,7 +38,7 @@
       "es_id": false,
       "key": "Db",
       "bpm": 124.0,
-      "energy": null,
+      "energy": 6.2,
       "fuente_datos": "muzpa",
       "muzpa_fullname": "D-Nox, Andre Moret - I Love a Robot (Radio Edit)"
     },
@@ -81,7 +81,7 @@
       "es_id": false,
       "key": "Bbm",
       "bpm": 124.0,
-      "energy": null,
+      "energy": 5.5,
       "fuente_datos": "muzpa",
       "muzpa_fullname": "Marsh - Party People (Extended Mix)"
     },
@@ -297,7 +297,7 @@
       "es_id": false,
       "key": "Bm",
       "bpm": 124.0,
-      "energy": null,
+      "energy": 4.5,
       "fuente_datos": "muzpa",
       "muzpa_fullname": "Marsh, Leo Wood, Phenoir - In My Arms (Extended Mix)"
     },
@@ -335,5 +335,6 @@
   ],
   "orden_campos_revisado": true,
   "cobertura_key": 0.8,
-  "cobertura_bpm": 0.8
+  "cobertura_bpm": 0.8,
+  "energia_refrescada": "2026-12-18"
 }

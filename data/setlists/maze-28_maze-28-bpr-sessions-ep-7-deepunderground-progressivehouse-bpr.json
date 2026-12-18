@@ -28,10 +28,11 @@
       "es_id": false,
       "key": "2A",
       "bpm": 122.0,
-      "energy": 1.4,
+      "energy": null,
       "fuente_datos": "biblioteca",
       "muzpa_fullname": "Shayan Pasha - After All (Christian Monique Remix)",
-      "label": "BC2"
+      "label": "BC2",
+      "energia_sin_medir": true
     },
     {
       "pos": 3,
@@ -117,7 +118,7 @@
       "es_id": false,
       "key": "12B",
       "bpm": 122.0,
-      "energy": 1.4,
+      "energy": 7.5,
       "fuente_datos": "biblioteca",
       "muzpa_fullname": "Chris Cargo - Wide Eyed (Subandrio Remix)",
       "label": "Particles"
@@ -125,5 +126,6 @@
   ],
   "cobertura_key": 0.8,
   "cobertura_bpm": 0.8,
-  "orden_campos_revisado": true
+  "orden_campos_revisado": true,
+  "energia_refrescada": "2026-12-18"
 }

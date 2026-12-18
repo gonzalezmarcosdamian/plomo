@@ -27,7 +27,7 @@
       "es_id": false,
       "key": "Am",
       "bpm": 125.0,
-      "energy": null,
+      "energy": 6.8,
       "fuente_datos": "muzpa",
       "muzpa_fullname": "Andre Moret - Bluish (Extended Mix)"
     },
@@ -38,7 +38,7 @@
       "es_id": false,
       "key": "Am",
       "bpm": 125.0,
-      "energy": null,
+      "energy": 6.8,
       "fuente_datos": "muzpa",
       "muzpa_fullname": "Andre Moret - Bluish (Extended Mix)"
     },
@@ -49,7 +49,7 @@
       "es_id": false,
       "key": "Em",
       "bpm": 125.0,
-      "energy": null,
+      "energy": 5.4,
       "fuente_datos": "muzpa",
       "muzpa_fullname": "YOTTO - Come Back Baby (Extended Mix)"
     },
@@ -114,7 +114,7 @@
       "es_id": false,
       "key": "Abm",
       "bpm": 124.0,
-      "energy": null,
+      "energy": 6.2,
       "fuente_datos": "muzpa",
       "muzpa_fullname": "D-Nox, Andre Moret - I Love a Robot (Original Mix)"
     },
@@ -125,7 +125,7 @@
       "es_id": false,
       "key": "Abm",
       "bpm": 124.0,
-      "energy": null,
+      "energy": 5.7,
       "fuente_datos": "muzpa",
       "muzpa_fullname": "D-Nox, M.O.S. - Music Matters (Extended Mix)"
     },
@@ -136,7 +136,7 @@
       "es_id": false,
       "key": "Ebm",
       "bpm": 123.0,
-      "energy": null,
+      "energy": 6.0,
       "fuente_datos": "muzpa",
       "muzpa_fullname": "Seyah - Empathy"
     },
@@ -147,7 +147,7 @@
       "es_id": false,
       "key": "Em",
       "bpm": 125.0,
-      "energy": null,
+      "energy": 5.4,
       "fuente_datos": "muzpa",
       "muzpa_fullname": "YOTTO - Come Back Baby (Extended Mix)"
     },
@@ -263,5 +263,6 @@
   ],
   "orden_campos_revisado": true,
   "cobertura_key": 0.913,
-  "cobertura_bpm": 0.913
+  "cobertura_bpm": 0.913,
+  "energia_refrescada": "2026-12-18"
 }

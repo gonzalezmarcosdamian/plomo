@@ -220,7 +220,7 @@
       "es_id": false,
       "key": "F#m",
       "bpm": 122.0,
-      "energy": null,
+      "energy": 7.0,
       "fuente_datos": "muzpa",
       "muzpa_fullname": "Sebastien Leger - Pakpak (Extended Mix)"
     },
@@ -378,5 +378,6 @@
   ],
   "orden_campos_revisado": true,
   "cobertura_key": 0.848,
-  "cobertura_bpm": 0.848
+  "cobertura_bpm": 0.848,
+  "energia_refrescada": "2026-12-18"
 }

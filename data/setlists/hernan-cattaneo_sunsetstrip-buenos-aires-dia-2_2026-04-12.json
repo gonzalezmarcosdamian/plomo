@@ -357,9 +357,10 @@
       "es_id": false,
       "key": "8A",
       "bpm": 123.0,
-      "energy": 1.4,
+      "energy": null,
       "label": "Univack",
-      "fuente_datos": "biblioteca"
+      "fuente_datos": "biblioteca",
+      "energia_sin_medir": true
     },
     {
       "pos": 34,
@@ -441,7 +442,7 @@
       "es_id": false,
       "key": "Dm",
       "bpm": 123.0,
-      "energy": null,
+      "energy": 4.9,
       "fuente_datos": "muzpa",
       "muzpa_fullname": "Ed Steele, Anna Speedy - Don't Leave Me (D-Nox & André Moret Extended Remix)",
       "label": "Sprout",
@@ -885,5 +886,6 @@
   "fuente_tracklist": "tracklist escrito a mano en la descripcion del video (con tiempos). Mismo criterio de huecos por salto >9.5 min. Key/BPM: biblioteca y, si no, Muzpa (enrich_setlist.py).",
   "es_b2b": false,
   "cargado": "2026-10-31, agente research (patrones de Hernan)",
-  "nota": "7 h 31 min, Ciudad Universitaria. Grabacion de un asistente; 'Abity - Roots (Gai Barone Remix)' figura dos veces (03:00 y 05:42), probable error del transcriptor."
+  "nota": "7 h 31 min, Ciudad Universitaria. Grabacion de un asistente; 'Abity - Roots (Gai Barone Remix)' figura dos veces (03:00 y 05:42), probable error del transcriptor.",
+  "energia_refrescada": "2026-12-18"
 }

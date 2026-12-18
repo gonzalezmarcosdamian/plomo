@@ -48,7 +48,7 @@
       "es_id": false,
       "key": "6A",
       "bpm": 122.0,
-      "energy": 1.4,
+      "energy": 4.4,
       "fuente_datos": "biblioteca",
       "muzpa_fullname": "Sudhaus & The Wash - Spectron (Jamie Stevens Remix)",
       "label": "Mango Alley"
@@ -181,5 +181,6 @@
   ],
   "cobertura_key": 0.312,
   "cobertura_bpm": 0.312,
-  "orden_campos_revisado": true
+  "orden_campos_revisado": true,
+  "energia_refrescada": "2026-12-18"
 }

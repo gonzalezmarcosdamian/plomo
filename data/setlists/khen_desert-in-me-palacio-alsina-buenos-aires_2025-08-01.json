@@ -242,7 +242,7 @@
       "es_id": false,
       "key": "Gm",
       "bpm": 124.0,
-      "energy": null,
+      "energy": 6.2,
       "fuente_datos": "muzpa",
       "muzpa_fullname": "Zehv - Are We Dreaming"
     },
@@ -350,7 +350,7 @@
       "es_id": false,
       "key": "Fm",
       "bpm": 125.0,
-      "energy": null,
+      "energy": 6.8,
       "fuente_datos": "muzpa",
       "muzpa_fullname": "Amtrac - Just (Patrice Baumel Remix)"
     },
@@ -388,5 +388,6 @@
   ],
   "orden_campos_revisado": true,
   "cobertura_key": 0.929,
-  "cobertura_bpm": 0.929
+  "cobertura_bpm": 0.929,
+  "energia_refrescada": "2026-12-18"
 }

@@ -264,7 +264,7 @@
       "es_id": false,
       "key": "Gm",
       "bpm": 124.0,
-      "energy": null,
+      "energy": 6.8,
       "fuente_datos": "muzpa",
       "muzpa_fullname": "D-Nox, Elan Myles - Love It (Original Mix)"
     },
@@ -303,5 +303,6 @@
   ],
   "orden_campos_revisado": true,
   "cobertura_key": 0.917,
-  "cobertura_bpm": 0.917
+  "cobertura_bpm": 0.917,
+  "energia_refrescada": "2026-12-18"
 }

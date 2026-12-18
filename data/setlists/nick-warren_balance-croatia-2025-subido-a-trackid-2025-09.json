@@ -222,7 +222,7 @@
       "es_id": false,
       "key": null,
       "bpm": null,
-      "energy": null,
+      "energy": 6.8,
       "fuente_datos": null
     },
     {
@@ -365,5 +365,6 @@
   ],
   "orden_campos_revisado": true,
   "cobertura_key": 0.852,
-  "cobertura_bpm": 0.815
+  "cobertura_bpm": 0.815,
+  "energia_refrescada": "2026-12-18"
 }

@@ -303,7 +303,7 @@
       "es_id": false,
       "key": "8A",
       "bpm": 125.0,
-      "energy": 1.4,
+      "energy": 6.4,
       "label": "Spiritual Enhancer",
       "fuente_datos": "biblioteca"
     },
@@ -524,5 +524,6 @@
   ],
   "orden_campos_revisado": true,
   "cobertura_key": 0.875,
-  "cobertura_bpm": 0.875
+  "cobertura_bpm": 0.875,
+  "energia_refrescada": "2026-12-18"
 }

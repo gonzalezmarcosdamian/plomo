@@ -97,7 +97,7 @@
       "es_id": false,
       "key": "9A",
       "bpm": 124.0,
-      "energy": 1.4,
+      "energy": 4.4,
       "fuente_datos": "biblioteca",
       "muzpa_fullname": "Trikk - Sagrado (Original Mix)",
       "label": "Innervisions"
@@ -169,7 +169,7 @@
       "es_id": false,
       "key": "11A",
       "bpm": 127.0,
-      "energy": 1.4,
+      "energy": 5.3,
       "fuente_datos": "biblioteca",
       "muzpa_fullname": "Works of Intent - Erase It (Original Mix)",
       "label": "COD3 QR"
@@ -323,5 +323,6 @@
   ],
   "cobertura_key": 0.815,
   "cobertura_bpm": 0.815,
-  "orden_campos_revisado": true
+  "orden_campos_revisado": true,
+  "energia_refrescada": "2026-12-18"
 }

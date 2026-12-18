@@ -38,7 +38,7 @@
       "es_id": false,
       "key": "Gm",
       "bpm": 122.0,
-      "energy": null,
+      "energy": 4.6,
       "fuente_datos": "muzpa",
       "muzpa_fullname": "Danny Howells - Endless Dust (Extended Mix)"
     },
@@ -92,7 +92,7 @@
       "es_id": false,
       "key": "7A",
       "bpm": 126.0,
-      "energy": 1.4,
+      "energy": 5.9,
       "fuente_datos": "biblioteca",
       "muzpa_fullname": "Paul Ursin - Resonance (Original Mix)",
       "label": "Essential Part"
@@ -133,5 +133,6 @@
   ],
   "cobertura_key": 0.636,
   "cobertura_bpm": 0.636,
-  "orden_campos_revisado": true
+  "orden_campos_revisado": true,
+  "energia_refrescada": "2026-12-18"
 }

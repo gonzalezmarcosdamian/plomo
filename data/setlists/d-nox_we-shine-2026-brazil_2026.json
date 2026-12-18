@@ -113,7 +113,7 @@
       "es_id": false,
       "key": "Bbm",
       "bpm": 125.0,
-      "energy": null,
+      "energy": 4.6,
       "fuente_datos": "muzpa",
       "muzpa_fullname": "Dosem - Levitize (Extended Mix)"
     },
@@ -331,7 +331,7 @@
       "es_id": false,
       "key": "Em",
       "bpm": 125.0,
-      "energy": null,
+      "energy": 5.4,
       "fuente_datos": "muzpa",
       "muzpa_fullname": "YOTTO - Come Back Baby (Extended Mix)"
     },
@@ -342,12 +342,13 @@
       "es_id": false,
       "key": "Em",
       "bpm": 125.0,
-      "energy": null,
+      "energy": 5.4,
       "fuente_datos": "muzpa",
       "muzpa_fullname": "YOTTO - Come Back Baby (Extended Mix)"
     }
   ],
   "orden_campos_revisado": true,
   "cobertura_key": 0.931,
-  "cobertura_bpm": 0.931
+  "cobertura_bpm": 0.931,
+  "energia_refrescada": "2026-12-18"
 }

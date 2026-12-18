@@ -294,7 +294,7 @@
       "es_id": false,
       "key": "Dm",
       "bpm": 122.0,
-      "energy": null,
+      "energy": 6.9,
       "fuente_datos": "muzpa",
       "muzpa_fullname": "Maze 28 - Eureka (Original Mix)"
     },
@@ -333,5 +333,6 @@
   ],
   "orden_campos_revisado": true,
   "cobertura_key": 0.862,
-  "cobertura_bpm": 0.862
+  "cobertura_bpm": 0.862,
+  "energia_refrescada": "2026-12-18"
 }

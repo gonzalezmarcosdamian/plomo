@@ -289,7 +289,7 @@
       "es_id": false,
       "key": "Dbm",
       "bpm": 125.0,
-      "energy": null,
+      "energy": 6.3,
       "fuente_datos": "muzpa",
       "muzpa_fullname": "Cass (UK) - NotKansas (Baunder Remix)",
       "label": "Our Secret Lab Sounds",
@@ -326,7 +326,7 @@
       "es_id": false,
       "key": "Em",
       "bpm": 126.0,
-      "energy": null,
+      "energy": 4.2,
       "fuente_datos": "muzpa",
       "muzpa_fullname": "Nick Muir, Marc Romboy, John Digweed - Sigani Meomchun (Extended Mix)",
       "label": "Bedrock Records",
@@ -393,5 +393,6 @@
   "fuente_tracklist": "trackid.net (deteccion automatica, API publica /audiostreams/<slug>). Se unieron detecciones repetidas del mismo tema, se descartaron blips de <90 s y por cada salto >9.5 min entre inicios se insertaron huecos ID (uno cada 5.5 min sobrantes) para no inventar transiciones. Key/BPM: biblioteca y, si no, Muzpa (enrich_setlist.py); sello: biblioteca o nombre de archivo de Muzpa.",
   "es_b2b": false,
   "cargado": "2026-10-31, agente research (patrones de Hernan)",
-  "nota": "3 h de festival. Los primeros 11 min no se detectaron: van 2 huecos al principio. trackid timeHitRate 0.73."
+  "nota": "3 h de festival. Los primeros 11 min no se detectaron: van 2 huecos al principio. trackid timeHitRate 0.73.",
+  "energia_refrescada": "2026-12-18"
 }

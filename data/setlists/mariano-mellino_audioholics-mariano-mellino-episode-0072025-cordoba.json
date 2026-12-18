@@ -95,7 +95,7 @@
       "es_id": false,
       "key": "7A",
       "bpm": 122.0,
-      "energy": 1.4,
+      "energy": 6.9,
       "fuente_datos": "biblioteca",
       "muzpa_fullname": "Monuloku - Floor Control (Yohai Mor Remix)",
       "label": "Progressive House Argentina"
@@ -393,7 +393,7 @@
       "es_id": false,
       "key": "D",
       "bpm": 122.0,
-      "energy": null,
+      "energy": 6.5,
       "fuente_datos": "muzpa",
       "muzpa_fullname": "B SØUL (SL) - Lustrise (Original Mix)"
     },
@@ -526,5 +526,6 @@
   "cobertura_key": 0.795,
   "cobertura_bpm": 0.795,
   "orden_invertido_corregido": true,
-  "orden_campos_revisado": true
+  "orden_campos_revisado": true,
+  "energia_refrescada": "2026-12-18"
 }

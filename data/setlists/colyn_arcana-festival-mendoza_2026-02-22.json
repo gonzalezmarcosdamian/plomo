@@ -316,7 +316,7 @@
       "es_id": false,
       "key": "Gm",
       "bpm": 122.0,
-      "energy": null,
+      "energy": 5.1,
       "fuente_datos": "muzpa",
       "muzpa_fullname": "Massano - System"
     },
@@ -327,7 +327,7 @@
       "es_id": false,
       "key": "3A",
       "bpm": 124.0,
-      "energy": 6.7,
+      "energy": 6.4,
       "label": "Rose Avenue/Reprise",
       "fuente_datos": "biblioteca"
     },
@@ -424,7 +424,7 @@
       "es_id": false,
       "key": "12A",
       "bpm": 120.0,
-      "energy": 4.3,
+      "energy": 5.0,
       "label": "Afterlife Records",
       "fuente_datos": "biblioteca"
     },
@@ -485,5 +485,6 @@
   ],
   "cobertura_key": 0.588,
   "cobertura_bpm": 0.588,
-  "orden_campos_revisado": true
+  "orden_campos_revisado": true,
+  "energia_refrescada": "2026-12-18"
 }

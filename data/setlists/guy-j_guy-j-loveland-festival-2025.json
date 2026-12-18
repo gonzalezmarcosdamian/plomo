@@ -70,7 +70,7 @@
       "es_id": false,
       "key": "Gm",
       "bpm": 123.0,
-      "energy": null,
+      "energy": 4.4,
       "fuente_datos": "muzpa",
       "muzpa_fullname": "Guy J - A Moment Of Clarity (Original Mix)"
     },
@@ -146,7 +146,7 @@
       "es_id": false,
       "key": "Dm",
       "bpm": 122.0,
-      "energy": null,
+      "energy": 6.9,
       "fuente_datos": "muzpa",
       "muzpa_fullname": "Maze 28 - Eureka"
     },
@@ -165,5 +165,6 @@
   ],
   "cobertura_key": 0.643,
   "cobertura_bpm": 0.643,
-  "orden_campos_revisado": true
+  "orden_campos_revisado": true,
+  "energia_refrescada": "2026-12-18"
 }

@@ -146,7 +146,7 @@
       "es_id": false,
       "key": "2B",
       "bpm": 122.0,
-      "energy": 6.1,
+      "energy": 6.6,
       "label": "Movement Recordings",
       "fuente_datos": "biblioteca"
     },
@@ -319,7 +319,7 @@
       "es_id": false,
       "key": "Em",
       "bpm": 124.0,
-      "energy": null,
+      "energy": 6.9,
       "fuente_datos": "muzpa",
       "muzpa_fullname": "Estiva & Julia Church - On the Line"
     },
@@ -413,5 +413,6 @@
   ],
   "cobertura_key": 0.8,
   "cobertura_bpm": 0.8,
-  "orden_campos_revisado": true
+  "orden_campos_revisado": true,
+  "energia_refrescada": "2026-12-18"
 }

@@ -137,7 +137,7 @@
       "es_id": false,
       "key": "G",
       "bpm": 123.0,
-      "energy": null,
+      "energy": 6.3,
       "fuente_datos": "muzpa",
       "muzpa_fullname": "M.O.S. - Nanda (Roger Martinez Remix)"
     },
@@ -273,5 +273,6 @@
   ],
   "orden_campos_revisado": true,
   "cobertura_key": 0.875,
-  "cobertura_bpm": 0.875
+  "cobertura_bpm": 0.875,
+  "energia_refrescada": "2026-12-18"
 }

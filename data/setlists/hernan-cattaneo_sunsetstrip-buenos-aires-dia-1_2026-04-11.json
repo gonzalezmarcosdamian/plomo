@@ -268,7 +268,7 @@
       "es_id": false,
       "key": "Dm",
       "bpm": 124.0,
-      "energy": null,
+      "energy": 4.9,
       "fuente_datos": "muzpa",
       "muzpa_fullname": "Eelke Kleijn - Transmission (Joris Voorn Extended Remix)"
     },
@@ -533,7 +533,7 @@
       "es_id": false,
       "key": "Bm",
       "bpm": 125.0,
-      "energy": null,
+      "energy": 5.5,
       "fuente_datos": "muzpa",
       "muzpa_fullname": "Hernan Cattaneo, Soundexile - Mad Zen (Original Mix)"
     },
@@ -687,5 +687,6 @@
   ],
   "orden_campos_revisado": true,
   "cobertura_key": 0.766,
-  "cobertura_bpm": 0.766
+  "cobertura_bpm": 0.766,
+  "energia_refrescada": "2026-12-18"
 }

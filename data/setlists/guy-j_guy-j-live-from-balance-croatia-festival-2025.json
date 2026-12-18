@@ -78,7 +78,7 @@
       "es_id": false,
       "key": "Bb",
       "bpm": 123.0,
-      "energy": null,
+      "energy": 6.3,
       "fuente_datos": "muzpa",
       "muzpa_fullname": "Guy J - Million Years from Now"
     },
@@ -186,5 +186,6 @@
   ],
   "cobertura_key": 0.25,
   "cobertura_bpm": 0.25,
-  "orden_campos_revisado": true
+  "orden_campos_revisado": true,
+  "energia_refrescada": "2026-12-18"
 }

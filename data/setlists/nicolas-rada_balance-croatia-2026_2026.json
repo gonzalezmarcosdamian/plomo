@@ -57,7 +57,7 @@
       "es_id": false,
       "key": "G",
       "bpm": 122.0,
-      "energy": null,
+      "energy": 5.6,
       "fuente_datos": "muzpa",
       "muzpa_fullname": "AØVA - Grotto (Original Mix)"
     },
@@ -256,5 +256,6 @@
   ],
   "orden_campos_revisado": true,
   "cobertura_key": 0.75,
-  "cobertura_bpm": 0.75
+  "cobertura_bpm": 0.75,
+  "energia_refrescada": "2026-12-18"
 }

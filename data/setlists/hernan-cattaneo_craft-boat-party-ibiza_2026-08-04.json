@@ -311,7 +311,7 @@
       "es_id": false,
       "key": "Em",
       "bpm": 125.0,
-      "energy": null,
+      "energy": 5.9,
       "fuente_datos": "muzpa",
       "muzpa_fullname": "Tim Engelhardt - In Your Head (Extended Mix)"
     },
@@ -411,5 +411,6 @@
   ],
   "orden_campos_revisado": true,
   "cobertura_key": 0.8,
-  "cobertura_bpm": 0.8
+  "cobertura_bpm": 0.8,
+  "energia_refrescada": "2026-12-18"
 }

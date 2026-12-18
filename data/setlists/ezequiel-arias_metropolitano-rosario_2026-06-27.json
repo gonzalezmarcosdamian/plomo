@@ -52,7 +52,7 @@
       "es_id": false,
       "key": "6A",
       "bpm": 124.0,
-      "energy": 6.4,
+      "energy": 6.0,
       "label": "Anjunadeep",
       "fuente_datos": "biblioteca"
     },
@@ -103,7 +103,7 @@
       "es_id": false,
       "key": "7A",
       "bpm": 123.0,
-      "energy": 6.1,
+      "energy": 6.0,
       "label": "Sudbeat Music",
       "fuente_datos": "biblioteca"
     },
@@ -114,7 +114,7 @@
       "es_id": false,
       "key": "10B",
       "bpm": 124.0,
-      "energy": 5.3,
+      "energy": 4.4,
       "label": "Anjunadeep",
       "fuente_datos": "biblioteca"
     },
@@ -185,7 +185,7 @@
       "es_id": false,
       "key": "9B",
       "bpm": 122.0,
-      "energy": 5.5,
+      "energy": 5.7,
       "label": "Solis Records",
       "fuente_datos": "biblioteca"
     },
@@ -196,7 +196,7 @@
       "es_id": false,
       "key": "1A",
       "bpm": 120.0,
-      "energy": 5.6,
+      "energy": 6.9,
       "label": "Bedrock",
       "fuente_datos": "biblioteca"
     },
@@ -207,7 +207,7 @@
       "es_id": false,
       "key": "11A",
       "bpm": 124.0,
-      "energy": 6.4,
+      "energy": 5.9,
       "label": "Anjunadeep",
       "fuente_datos": "biblioteca"
     },
@@ -280,10 +280,11 @@
       "es_id": false,
       "key": "2A",
       "bpm": 124.0,
-      "energy": 1.4,
+      "energy": null,
       "fuente_datos": "biblioteca",
       "muzpa_fullname": "Deestopia - Humanity (Jerome Isma-Ae Extended Remix)",
-      "label": "Magical Comps"
+      "label": "Magical Comps",
+      "energia_sin_medir": true
     },
     {
       "pos": 27,
@@ -352,7 +353,7 @@
       "es_id": false,
       "key": "7A",
       "bpm": 125.0,
-      "energy": 4.1,
+      "energy": 2.2,
       "label": "Anjunadeep",
       "fuente_datos": "biblioteca"
     },
@@ -369,5 +370,6 @@
   ],
   "cobertura_key": 0.387,
   "cobertura_bpm": 0.387,
-  "orden_campos_revisado": true
+  "orden_campos_revisado": true,
+  "energia_refrescada": "2026-12-18"
 }

@@ -57,7 +57,7 @@
       "es_id": false,
       "key": "Cm",
       "bpm": 123.0,
-      "energy": null,
+      "energy": 7.5,
       "fuente_datos": "muzpa",
       "muzpa_fullname": "Tim Green - Body Stars (Original Mix)"
     },
@@ -250,7 +250,7 @@
       "es_id": false,
       "key": "F#m",
       "bpm": 124.0,
-      "energy": null,
+      "energy": 6.6,
       "fuente_datos": "muzpa",
       "muzpa_fullname": "Pete K, L.GU. - This Moment (Extended Mix)"
     },
@@ -290,5 +290,6 @@
   ],
   "orden_campos_revisado": true,
   "cobertura_key": 0.76,
-  "cobertura_bpm": 0.76
+  "cobertura_bpm": 0.76,
+  "energia_refrescada": "2026-12-18"
 }

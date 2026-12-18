@@ -26,7 +26,7 @@
       "es_id": false,
       "key": "6A",
       "bpm": 122.0,
-      "energy": 1.4,
+      "energy": 5.9,
       "label": "Warung Recordings",
       "fuente_datos": "biblioteca"
     },
@@ -366,5 +366,6 @@
   ],
   "cobertura_key": 0.615,
   "cobertura_bpm": 0.615,
-  "orden_campos_revisado": true
+  "orden_campos_revisado": true,
+  "energia_refrescada": "2026-12-18"
 }

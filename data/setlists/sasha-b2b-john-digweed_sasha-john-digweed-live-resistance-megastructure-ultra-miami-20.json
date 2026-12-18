@@ -166,7 +166,7 @@
       "es_id": false,
       "key": "Ebm",
       "bpm": 127.0,
-      "energy": null,
+      "energy": 4.9,
       "fuente_datos": "muzpa",
       "muzpa_fullname": "Rolasoul - Crystal Skies (Original Mix)"
     },
@@ -375,5 +375,6 @@
   ],
   "cobertura_key": 0.346,
   "cobertura_bpm": 0.346,
-  "orden_campos_revisado": true
+  "orden_campos_revisado": true,
+  "energia_refrescada": "2026-12-18"
 }

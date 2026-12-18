@@ -264,7 +264,7 @@
       "es_id": false,
       "key": "D#maj",
       "bpm": 121.0,
-      "energy": null,
+      "energy": 7.4,
       "fuente_datos": "muzpa",
       "muzpa_fullname": "Dmitry Molosh - Ambition (Original Mix)"
     },
@@ -415,7 +415,7 @@
       "es_id": false,
       "key": "Fm",
       "bpm": 125.0,
-      "energy": null,
+      "energy": 6.8,
       "fuente_datos": "muzpa",
       "muzpa_fullname": "Amtrac - Just (Patrice Baumel Remix)"
     },
@@ -426,7 +426,7 @@
       "es_id": false,
       "key": "Fm",
       "bpm": 125.0,
-      "energy": null,
+      "energy": 6.8,
       "fuente_datos": "muzpa",
       "muzpa_fullname": "Amtrac - Just (Patrice Baumel Remix)"
     },
@@ -469,7 +469,7 @@
       "es_id": false,
       "key": "G",
       "bpm": 123.0,
-      "energy": null,
+      "energy": 6.3,
       "fuente_datos": "muzpa",
       "muzpa_fullname": "M.O.S. - Nanda (Roger Martinez Remix)"
     },
@@ -491,7 +491,7 @@
       "es_id": false,
       "key": "G",
       "bpm": 123.0,
-      "energy": null,
+      "energy": 6.3,
       "fuente_datos": "muzpa",
       "muzpa_fullname": "M.O.S. - Nanda (Roger Martinez Remix)"
     },
@@ -513,7 +513,7 @@
       "es_id": false,
       "key": "G",
       "bpm": 123.0,
-      "energy": null,
+      "energy": 6.3,
       "fuente_datos": "muzpa",
       "muzpa_fullname": "M.O.S. - Nanda (Roger Martinez Remix)"
     },
@@ -819,5 +819,6 @@
   ],
   "orden_campos_revisado": true,
   "cobertura_key": 0.773,
-  "cobertura_bpm": 0.773
+  "cobertura_bpm": 0.773,
+  "energia_refrescada": "2026-12-18"
 }

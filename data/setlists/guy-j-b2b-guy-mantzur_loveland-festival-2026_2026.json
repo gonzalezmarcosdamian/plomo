@@ -198,12 +198,13 @@
       "es_id": false,
       "key": "Am",
       "bpm": 123.0,
-      "energy": null,
+      "energy": 7.3,
       "fuente_datos": "muzpa",
       "muzpa_fullname": "Federico Epis - Floyd (Original Mix)"
     }
   ],
   "orden_campos_revisado": true,
   "cobertura_key": 1.0,
-  "cobertura_bpm": 1.0
+  "cobertura_bpm": 1.0,
+  "energia_refrescada": "2026-12-18"
 }

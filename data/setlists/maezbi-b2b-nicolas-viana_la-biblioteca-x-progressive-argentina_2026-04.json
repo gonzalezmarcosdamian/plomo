@@ -494,11 +494,12 @@
       "es_id": false,
       "key": null,
       "bpm": null,
-      "energy": null,
+      "energy": 5.0,
       "fuente_datos": null
     }
   ],
   "orden_campos_revisado": true,
   "cobertura_key": 0.974,
-  "cobertura_bpm": 0.923
+  "cobertura_bpm": 0.923,
+  "energia_refrescada": "2026-12-18"
 }

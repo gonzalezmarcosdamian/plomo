@@ -476,7 +476,7 @@
       "es_id": false,
       "key": "Gb",
       "bpm": 122.0,
-      "energy": null,
+      "energy": 7.0,
       "fuente_datos": "muzpa",
       "muzpa_fullname": "Artic White - Luce (Original Mix)",
       "label": "Rubicunda",
@@ -635,5 +635,6 @@
   "fuente_tracklist": "trackid.net (deteccion automatica, API publica /audiostreams/<slug>). Se unieron detecciones repetidas del mismo tema, se descartaron blips de <90 s y por cada salto >9.5 min entre inicios se insertaron huecos ID (uno cada 5.5 min sobrantes) para no inventar transiciones. Key/BPM: biblioteca y, si no, Muzpa (enrich_setlist.py); sello: biblioteca o nombre de archivo de Muzpa.",
   "es_b2b": false,
   "cargado": "2026-10-31, agente research (patrones de Hernan)",
-  "nota": "5 h, all night long. trackid timeHitRate 0.62."
+  "nota": "5 h, all night long. trackid timeHitRate 0.62.",
+  "energia_refrescada": "2026-12-18"
 }

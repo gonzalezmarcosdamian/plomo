@@ -191,7 +191,7 @@
       "es_id": false,
       "key": "Dm",
       "bpm": 124.0,
-      "energy": null,
+      "energy": 6.4,
       "fuente_datos": "muzpa",
       "muzpa_fullname": "Monolink - Return to Oz (Artbat Remix)"
     },
@@ -365,7 +365,7 @@
       "es_id": false,
       "key": "Gm",
       "bpm": 123.0,
-      "energy": null,
+      "energy": 8.4,
       "fuente_datos": "muzpa",
       "muzpa_fullname": "Franco Camiolo - We Come (Extended Mix)"
     },
@@ -376,7 +376,7 @@
       "es_id": false,
       "key": "Gm",
       "bpm": 122.0,
-      "energy": null,
+      "energy": 5.0,
       "fuente_datos": "muzpa",
       "muzpa_fullname": "Claudio Cornejo (AR) - Rivix (Original Mix)"
     },
@@ -634,7 +634,7 @@
       "es_id": false,
       "key": "8A",
       "bpm": 126.5,
-      "energy": 1.4,
+      "energy": 5.9,
       "label": "keep my letters",
       "fuente_datos": "biblioteca"
     },
@@ -687,7 +687,7 @@
       "es_id": false,
       "key": "Bbm",
       "bpm": 123.0,
-      "energy": null,
+      "energy": 6.5,
       "fuente_datos": "muzpa",
       "muzpa_fullname": "Ruben Karapetyan - Cycling Through Amsterdam (HAFT Remix)"
     },
@@ -823,5 +823,6 @@
   ],
   "orden_campos_revisado": true,
   "cobertura_key": 0.899,
-  "cobertura_bpm": 0.884
+  "cobertura_bpm": 0.884,
+  "energia_refrescada": "2026-12-18"
 }

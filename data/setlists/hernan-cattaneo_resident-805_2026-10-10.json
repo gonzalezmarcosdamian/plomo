@@ -130,5 +130,6 @@
   "cobertura_bpm": 0.7,
   "fuente_tracklist": "tracklist oficial del feed del podcast Resident (podcast.hernancattaneo.com/feed.xml). Desde 2024 el programa dura ~1 h y trae 10 temas. Key/BPM: biblioteca y, si no, Muzpa.",
   "es_b2b": false,
-  "cargado": "2026-10-31, agente research (patrones de Hernan)"
+  "cargado": "2026-10-31, agente research (patrones de Hernan)",
+  "energia_refrescada": "2026-12-18"
 }

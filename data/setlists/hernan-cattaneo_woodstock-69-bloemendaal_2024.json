@@ -717,5 +717,6 @@
   "fuente_tracklist": "tracklist escrito a mano en la descripcion del video (con tiempos). Mismo criterio de huecos por salto >9.5 min. Key/BPM: biblioteca y, si no, Muzpa (enrich_setlist.py).",
   "es_b2b": false,
   "cargado": "2026-10-31, agente research (patrones de Hernan)",
-  "nota": "6 h. Anio inferido: video publicado nov-2024 y temas de 2024 (Because of Art - Circle of Light, Marsh - Hymn HC & Simply City Remix). Dia exacto sin confirmar."
+  "nota": "6 h. Anio inferido: video publicado nov-2024 y temas de 2024 (Because of Art - Circle of Light, Marsh - Hymn HC & Simply City Remix). Dia exacto sin confirmar.",
+  "energia_refrescada": "2026-12-18"
 }

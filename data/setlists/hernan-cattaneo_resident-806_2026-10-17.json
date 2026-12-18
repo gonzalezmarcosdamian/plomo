@@ -93,7 +93,7 @@
       "es_id": false,
       "key": "Am",
       "bpm": 125.0,
-      "energy": null,
+      "energy": 6.4,
       "fuente_datos": "muzpa",
       "muzpa_fullname": "Gorkiz, Tavaresgui - Solar Wind (Original Mix)",
       "label": "Spiritual Enhancer",
@@ -116,7 +116,7 @@
       "es_id": false,
       "key": null,
       "bpm": null,
-      "energy": null,
+      "energy": 6.2,
       "fuente_datos": null
     }
   ],
@@ -125,5 +125,6 @@
   "cobertura_bpm": 0.4,
   "fuente_tracklist": "tracklist oficial del feed del podcast Resident (podcast.hernancattaneo.com/feed.xml). Desde 2024 el programa dura ~1 h y trae 10 temas. Key/BPM: biblioteca y, si no, Muzpa.",
   "es_b2b": false,
-  "cargado": "2026-10-31, agente research (patrones de Hernan)"
+  "cargado": "2026-10-31, agente research (patrones de Hernan)",
+  "energia_refrescada": "2026-12-18"
 }

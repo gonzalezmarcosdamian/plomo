@@ -91,7 +91,7 @@
       "es_id": false,
       "key": "Cm",
       "bpm": 124.0,
-      "energy": null,
+      "energy": 4.8,
       "fuente_datos": "muzpa",
       "muzpa_fullname": "Heard Right - All Night Long (Extended Mix)"
     },
@@ -113,9 +113,10 @@
       "es_id": false,
       "key": "4A",
       "bpm": 123.0,
-      "energy": 1.4,
+      "energy": null,
       "label": "Anjunadeep",
-      "fuente_datos": "biblioteca"
+      "fuente_datos": "biblioteca",
+      "energia_sin_medir": true
     },
     {
       "pos": 11,
@@ -301,5 +302,6 @@
   ],
   "orden_campos_revisado": true,
   "cobertura_key": 0.88,
-  "cobertura_bpm": 0.88
+  "cobertura_bpm": 0.88,
+  "energia_refrescada": "2026-12-18"
 }

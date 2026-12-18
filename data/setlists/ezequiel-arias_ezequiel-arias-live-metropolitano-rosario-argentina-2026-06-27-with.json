@@ -36,7 +36,7 @@
       "es_id": false,
       "key": "G",
       "bpm": 121.0,
-      "energy": null,
+      "energy": 5.6,
       "fuente_datos": "muzpa",
       "muzpa_fullname": "Drunken Kong, D-SHIFT - Where You Need To Be (Radio Edit)"
     },
@@ -353,5 +353,6 @@
   ],
   "cobertura_key": 0.04,
   "cobertura_bpm": 0.04,
-  "orden_campos_revisado": true
+  "orden_campos_revisado": true,
+  "energia_refrescada": "2026-12-18"
 }

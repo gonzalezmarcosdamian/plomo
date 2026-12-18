@@ -144,7 +144,7 @@
       "es_id": false,
       "key": "7A",
       "bpm": 120.0,
-      "energy": 1.4,
+      "energy": 5.9,
       "fuente_datos": "biblioteca",
       "muzpa_fullname": "Luciano Scheffer - Tudo Passa",
       "label": "SONIDO PROFUNDO"
@@ -190,10 +190,11 @@
       "es_id": false,
       "key": "8B",
       "bpm": 124.99,
-      "energy": 1.4,
+      "energy": null,
       "fuente_datos": "biblioteca",
       "muzpa_fullname": "Optometry, John Tejada & March Adstrum - Chameleon",
-      "label": ""
+      "label": "",
+      "energia_sin_medir": true
     },
     {
       "pos": 18,
@@ -273,5 +274,6 @@
   ],
   "cobertura_key": 0.542,
   "cobertura_bpm": 0.542,
-  "orden_campos_revisado": true
+  "orden_campos_revisado": true,
+  "energia_refrescada": "2026-12-18"
 }

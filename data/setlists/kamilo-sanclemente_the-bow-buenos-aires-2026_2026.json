@@ -16,7 +16,7 @@
       "es_id": false,
       "key": "Gm",
       "bpm": 124.0,
-      "energy": null,
+      "energy": 4.7,
       "fuente_datos": "muzpa",
       "muzpa_fullname": "HAFT - Kaleidoscope (Original Mix)"
     },
@@ -273,7 +273,7 @@
       "es_id": false,
       "key": "Cm",
       "bpm": 124.0,
-      "energy": null,
+      "energy": 6.4,
       "fuente_datos": "muzpa",
       "muzpa_fullname": "Kamilo Sanclemente - No Regrets (Mayro Extended Remix)"
     },
@@ -400,12 +400,13 @@
       "es_id": false,
       "key": "Abm",
       "bpm": 124.0,
-      "energy": null,
+      "energy": 6.2,
       "fuente_datos": "muzpa",
       "muzpa_fullname": "D-Nox, Andre Moret - I Love a Robot (Original Mix)"
     }
   ],
   "orden_campos_revisado": true,
   "cobertura_key": 0.962,
-  "cobertura_bpm": 0.962
+  "cobertura_bpm": 0.962,
+  "energia_refrescada": "2026-12-18"
 }

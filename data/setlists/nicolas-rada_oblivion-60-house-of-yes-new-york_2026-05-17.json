@@ -233,7 +233,7 @@
       "es_id": false,
       "key": "Gm",
       "bpm": 124.0,
-      "energy": null,
+      "energy": 4.7,
       "fuente_datos": "muzpa",
       "muzpa_fullname": "HAFT - Kaleidoscope (Original Mix)"
     },
@@ -349,5 +349,6 @@
   ],
   "orden_campos_revisado": true,
   "cobertura_key": 0.935,
-  "cobertura_bpm": 0.935
+  "cobertura_bpm": 0.935,
+  "energia_refrescada": "2026-12-18"
 }

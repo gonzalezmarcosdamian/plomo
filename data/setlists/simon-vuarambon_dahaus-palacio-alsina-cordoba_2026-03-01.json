@@ -106,7 +106,7 @@
       "es_id": false,
       "key": "6A",
       "bpm": 122.0,
-      "energy": 1.4,
+      "energy": 5.1,
       "fuente_datos": "biblioteca",
       "muzpa_fullname": "ALPHA21, JUNIOR (SL) - Breaking the Reality (Not Demure Remix)",
       "label": "Kitchen Recordings"
@@ -176,7 +176,7 @@
       "es_id": false,
       "key": "12A",
       "bpm": 122.0,
-      "energy": 6.5,
+      "energy": 7.1,
       "label": "Cydana Sounds",
       "fuente_datos": "biblioteca"
     },
@@ -298,7 +298,7 @@
       "es_id": false,
       "key": "11A",
       "bpm": 121.0,
-      "energy": 5.2,
+      "energy": 5.9,
       "label": "Global Underground",
       "fuente_datos": "biblioteca"
     },
@@ -331,7 +331,7 @@
       "es_id": false,
       "key": "9B",
       "bpm": 125.0,
-      "energy": 1.4,
+      "energy": 5.0,
       "fuente_datos": "biblioteca",
       "muzpa_fullname": "Alan Dixon, Mystery Affair - NRGY (More Acid Mix)",
       "label": "Correspondant"
@@ -551,7 +551,7 @@
       "es_id": false,
       "key": "6A",
       "bpm": 122.0,
-      "energy": 5.1,
+      "energy": 5.2,
       "label": "keep my letters",
       "fuente_datos": "biblioteca"
     },
@@ -584,7 +584,7 @@
       "es_id": false,
       "key": "10A",
       "bpm": 121.0,
-      "energy": 5.1,
+      "energy": 5.7,
       "label": "Moments",
       "fuente_datos": "biblioteca"
     },
@@ -653,12 +653,13 @@
       "es_id": false,
       "key": "1A",
       "bpm": 123.0,
-      "energy": 5.0,
+      "energy": 4.5,
       "label": "diviine",
       "fuente_datos": "biblioteca"
     }
   ],
   "cobertura_key": 0.78,
   "cobertura_bpm": 0.78,
-  "orden_campos_revisado": true
+  "orden_campos_revisado": true,
+  "energia_refrescada": "2026-12-18"
 }

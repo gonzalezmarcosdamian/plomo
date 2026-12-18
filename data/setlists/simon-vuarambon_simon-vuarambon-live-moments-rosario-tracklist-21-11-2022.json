@@ -36,7 +36,7 @@
       "es_id": false,
       "key": "Fmaj",
       "bpm": 122.0,
-      "energy": null,
+      "energy": 7.8,
       "fuente_datos": "muzpa",
       "muzpa_fullname": "Ezequiel Arias - Passenger (Original Mix)"
     },
@@ -221,7 +221,7 @@
       "es_id": false,
       "key": "Gm",
       "bpm": 122.0,
-      "energy": null,
+      "energy": 7.7,
       "fuente_datos": "muzpa",
       "muzpa_fullname": "Kamilo Sanclemente - Delusion (Original Mix)"
     },
@@ -260,5 +260,6 @@
   ],
   "cobertura_key": 0.8,
   "cobertura_bpm": 0.8,
-  "orden_campos_revisado": true
+  "orden_campos_revisado": true,
+  "energia_refrescada": "2026-12-18"
 }

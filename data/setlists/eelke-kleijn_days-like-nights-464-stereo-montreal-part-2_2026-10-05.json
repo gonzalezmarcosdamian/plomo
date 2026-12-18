@@ -154,5 +154,6 @@
   "fuente_tracklist": "oficial: descripcion de SoundCloud (fecha = emision, no la del show)",
   "es_b2b": false,
   "cargado": "2026-10-22, agente research (backlog del 158)",
-  "nota_keys": "key/bpm: biblioteca (Rekordbox) y, si no esta, Muzpa via enrich_setlist.py, igual que el resto del corpus. key_beatport es la lectura de Beatport, aparte a proposito: sobre 391 temas de los setlists, Beatport da el modo opuesto (misma tonica) en 174 y casi siempre dice mayor donde la biblioteca dice menor. No mezclar las dos fuentes en una misma medicion."
+  "nota_keys": "key/bpm: biblioteca (Rekordbox) y, si no esta, Muzpa via enrich_setlist.py, igual que el resto del corpus. key_beatport es la lectura de Beatport, aparte a proposito: sobre 391 temas de los setlists, Beatport da el modo opuesto (misma tonica) en 174 y casi siempre dice mayor donde la biblioteca dice menor. No mezclar las dos fuentes en una misma medicion.",
+  "energia_refrescada": "2026-12-18"
 }

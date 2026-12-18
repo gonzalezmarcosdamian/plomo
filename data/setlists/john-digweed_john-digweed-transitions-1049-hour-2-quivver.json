@@ -71,7 +71,7 @@
       "es_id": false,
       "key": "6A",
       "bpm": 122.0,
-      "energy": 1.4,
+      "energy": 6.9,
       "fuente_datos": "biblioteca",
       "muzpa_fullname": "Four Candles, Feemarx - Eudaimonia 303 (Original Mix)",
       "label": "Bedrock Records"
@@ -233,5 +233,6 @@
   ],
   "cobertura_key": 0.286,
   "cobertura_bpm": 0.286,
-  "orden_campos_revisado": true
+  "orden_campos_revisado": true,
+  "energia_refrescada": "2026-12-18"
 }

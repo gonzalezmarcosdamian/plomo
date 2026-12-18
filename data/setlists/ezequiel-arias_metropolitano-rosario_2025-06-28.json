@@ -16,7 +16,7 @@
       "es_id": false,
       "key": "11A",
       "bpm": 123.0,
-      "energy": 4.7,
+      "energy": 4.1,
       "label": "Anjunadeep",
       "fuente_datos": "biblioteca"
     },
@@ -74,7 +74,7 @@
       "es_id": false,
       "key": "10B",
       "bpm": 123.0,
-      "energy": 5.7,
+      "energy": 5.5,
       "label": "Movement Recordings",
       "fuente_datos": "biblioteca"
     },
@@ -131,7 +131,7 @@
       "es_id": false,
       "key": "6A",
       "bpm": 122.0,
-      "energy": 5.5,
+      "energy": 5.7,
       "label": "UV",
       "fuente_datos": "biblioteca"
     },
@@ -176,7 +176,7 @@
       "es_id": false,
       "key": "10B",
       "bpm": 124.0,
-      "energy": 5.3,
+      "energy": 4.4,
       "label": "Anjunadeep",
       "fuente_datos": "biblioteca"
     },
@@ -199,7 +199,7 @@
       "es_id": false,
       "key": "7A",
       "bpm": 122.0,
-      "energy": 5.9,
+      "energy": 6.3,
       "label": "Early Morning",
       "fuente_datos": "biblioteca"
     },
@@ -222,7 +222,7 @@
       "es_id": false,
       "key": "8A",
       "bpm": 123.0,
-      "energy": 5.2,
+      "energy": 4.7,
       "label": "Univack",
       "fuente_datos": "biblioteca"
     },
@@ -267,7 +267,7 @@
       "es_id": false,
       "key": "11A",
       "bpm": 124.0,
-      "energy": 6.4,
+      "energy": 5.9,
       "label": "Anjunadeep",
       "fuente_datos": "biblioteca"
     },
@@ -340,7 +340,7 @@
       "es_id": false,
       "key": "4A",
       "bpm": 125.0,
-      "energy": 7.8,
+      "energy": 7.5,
       "label": "Bedrock Records",
       "fuente_datos": "biblioteca"
     },
@@ -357,5 +357,6 @@
   ],
   "cobertura_key": 0.786,
   "cobertura_bpm": 0.786,
-  "orden_campos_revisado": true
+  "orden_campos_revisado": true,
+  "energia_refrescada": "2026-12-18"
 }

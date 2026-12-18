@@ -26,7 +26,7 @@
       "es_id": false,
       "key": "Gm",
       "bpm": 123.0,
-      "energy": null,
+      "energy": 6.0,
       "fuente_datos": "muzpa",
       "muzpa_fullname": "Supacooks, Bondarev - Activator (Original Mix)"
     },
@@ -69,7 +69,7 @@
       "es_id": false,
       "key": "Gm",
       "bpm": 123.0,
-      "energy": null,
+      "energy": 5.5,
       "fuente_datos": "muzpa",
       "muzpa_fullname": "Kyotto - Sorry I'm Late (HAFT Remix)"
     },
@@ -201,7 +201,7 @@
       "es_id": false,
       "key": "Am",
       "bpm": 123.0,
-      "energy": null,
+      "energy": 4.7,
       "fuente_datos": "muzpa",
       "muzpa_fullname": "Kamilo Sanclemente - Anagram (Mayro Extended Remix)"
     },
@@ -332,5 +332,6 @@
   ],
   "cobertura_key": 0.304,
   "cobertura_bpm": 0.304,
-  "orden_campos_revisado": true
+  "orden_campos_revisado": true,
+  "energia_refrescada": "2026-12-18"
 }
