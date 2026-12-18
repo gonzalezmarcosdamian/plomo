@@ -9,6 +9,25 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-12-17 (9) — Energia escrita, base purgada, guardian tambien en PowerShell
+
+**El DJ:** "hace todo y apagate al termiar vos y la otra" (las cuatro cosas de la (8)).
+
+- **Energia:** `backfill_energy.py --recalcular` escribio los 150 E:1.4: 112 con numero, 38 `E:?` (34 sin tramo de 8
+  compases sin bombo, 4 que no se pudieron medir). Backup `master_20261217_212040_antes_backfill_energia_recalcular.db`.
+  El antes y despues tema por tema, en `data/medidas/energia_recalculada_2026-12-17.json`. `pool.json` regenerado: 3262.
+- **Base purgada:** `purgar_borrados.py --si` (nuevo) borro 108.421 lapidas de djmdCue y 77.306 de djmdSongPlaylist y
+  compacto en el lugar: 126 MB a 55 MB, integridad ok, vivas iguales (3313 temas, 305 listas, 9281 entradas, 29700 cues).
+  Probado antes sobre una copia. `vacuum_db.py` no servia: solo compacta, y copia la base encima sin tocar el -wal. Se abrio
+  Rekordbox una vez y cargo la coleccion con ondas y cues; despues del cierre, integridad ok otra vez. Backup
+  `master_20261217_212652_antes_purgar_borrados.db`. El pen estaba sincronizado de esta tarde: las lapidas ya no hacian
+  falta para llevar bajas.
+- **Guardian:** `.claude/settings.json` lo corre tambien sobre PowerShell (`Bash|PowerShell`).
+- **Backups viejos al disco externo: NO.** El Toshiba no estaba enchufado (solo C:). Siguen en `Music\plomo\outputs`,
+  18 GB; no se borra nada sin la copia verificada en D:.
+
+---
+
 ## 2026-12-17 (8) — Ronda de mejoras del tecnico, y una correccion de la (7)
 
 **Correccion de la (7).** Ahi dice que el mapeo del pen "apuntaba a las listas de la manana, que se habian borrado del pen".

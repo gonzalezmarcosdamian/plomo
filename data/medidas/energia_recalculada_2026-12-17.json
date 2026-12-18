@@ -1,0 +1,1352 @@
+[
+ {
+  "id": "47137834",
+  "artista": "ALPHA21, JUNIOR (SL)",
+  "titulo": "Breaking the Reality (Not Demure Remix)",
+  "antes": 1.4,
+  "despues": 5.1,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "50391923",
+  "artista": "Alaa Jazaeri",
+  "titulo": "Ah Babe (Extended Mix)",
+  "antes": 1.4,
+  "despues": 6.5,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "7370382",
+  "artista": "Alan Dixon, Mystery Affair",
+  "titulo": "NRGY (More Acid Mix)",
+  "antes": 1.4,
+  "despues": 5.0,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "170877237",
+  "artista": "Alan Marshall",
+  "titulo": "Annunaki (Da Syk Remix)",
+  "antes": 1.4,
+  "despues": 6.4,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "228175080",
+  "artista": "Albuquerque",
+  "titulo": "Permission (Original Mix)",
+  "antes": 1.4,
+  "despues": 5.0,
+  "fuente": "cues",
+  "motivo": ""
+ },
+ {
+  "id": "178608254",
+  "artista": "Andre Espeut, Andrew Sant",
+  "titulo": "The Call (2025 Remaster)",
+  "antes": 1.4,
+  "despues": null,
+  "fuente": "medida",
+  "motivo": "medido sin breakdown de 8 compases o mas"
+ },
+ {
+  "id": "24571088",
+  "artista": "Andre Espeut, Andrew Sant",
+  "titulo": "The Call (Instrumental)",
+  "antes": 1.4,
+  "despues": null,
+  "fuente": "medida",
+  "motivo": "medido sin breakdown de 8 compases o mas"
+ },
+ {
+  "id": "217806257",
+  "artista": "Andre Espeut, Andrew Sant",
+  "titulo": "The Call (Radio Edit)",
+  "antes": 1.4,
+  "despues": null,
+  "fuente": "medida",
+  "motivo": "medido sin breakdown de 8 compases o mas"
+ },
+ {
+  "id": "139630443",
+  "artista": "Andy Page",
+  "titulo": "Blob and Wriggle (Original Mix)",
+  "antes": 1.4,
+  "despues": 5.4,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "133335711",
+  "artista": "Andy Woldman",
+  "titulo": "Whispers In The Sand (Extended Mix)",
+  "antes": 1.4,
+  "despues": 5.2,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "141409330",
+  "artista": "Blake Toth, Kilowatt",
+  "titulo": "Time After Time (Extended Mix)",
+  "antes": 1.4,
+  "despues": 5.5,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "152248633",
+  "artista": "Booka Shade, Joplyn",
+  "titulo": "Polar Lights (John Monkman Remix Extended)",
+  "antes": 1.4,
+  "despues": 5.1,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "166704129",
+  "artista": "C-Dock",
+  "titulo": "Traffic Jam (feat. David Wells) [C-Dock Dub]",
+  "antes": 1.4,
+  "despues": 3.3,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "39586631",
+  "artista": "Chaum, Hobin Rude",
+  "titulo": "Cressida (Original Mix)",
+  "antes": 1.4,
+  "despues": 5.7,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "93935585",
+  "artista": "Chris Cargo",
+  "titulo": "Wide Eyed (Subandrio Remix)",
+  "antes": 1.4,
+  "despues": 7.5,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "234898103",
+  "artista": "Danny Howells",
+  "titulo": "Powershow (Payoff Mix)",
+  "antes": 1.4,
+  "despues": null,
+  "fuente": "medida",
+  "motivo": "medido sin breakdown de 8 compases o mas"
+ },
+ {
+  "id": "138453401",
+  "artista": "David Penn & Jabato",
+  "titulo": "El Sur",
+  "antes": 1.4,
+  "despues": null,
+  "fuente": "medida",
+  "motivo": "medido sin breakdown de 8 compases o mas"
+ },
+ {
+  "id": "127451670",
+  "artista": "Deep Dish",
+  "titulo": "Say Hello (Deep Dish Goes Peak Extended Remix)",
+  "antes": 1.4,
+  "despues": 5.9,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "149992581",
+  "artista": "Deestopia",
+  "titulo": "Humanity (Jerome Isma-Ae Remix)",
+  "antes": 1.4,
+  "despues": null,
+  "fuente": "medida",
+  "motivo": "medido sin breakdown de 8 compases o mas"
+ },
+ {
+  "id": "66043294",
+  "artista": "Dilby & Pornbugs",
+  "titulo": "Beyond That",
+  "antes": 1.4,
+  "despues": 5.3,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "93560439",
+  "artista": "Dilby",
+  "titulo": "Remember Me (Extended Mix)",
+  "antes": 1.4,
+  "despues": 5.5,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "162068832",
+  "artista": "Dilby, DÉ SAINT.",
+  "titulo": "Give It Up Again (Original Mix)",
+  "antes": 1.4,
+  "despues": 6.2,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "42760536",
+  "artista": "Floormagnet",
+  "titulo": "Eyes Off (Zoo Brazil Remix)",
+  "antes": 1.4,
+  "despues": 6.9,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "190063554",
+  "artista": "Four Candles, Feemarx",
+  "titulo": "Eudaimonia 303 (Original Mix)",
+  "antes": 1.4,
+  "despues": 6.9,
+  "fuente": "cues",
+  "motivo": ""
+ },
+ {
+  "id": "74465718",
+  "artista": "Fran Garay",
+  "titulo": "Lufthansa (Original Mix)",
+  "antes": 1.4,
+  "despues": null,
+  "fuente": "medida",
+  "motivo": "ValueError: File type '' not supported!"
+ },
+ {
+  "id": "124353545",
+  "artista": "Gavin Hardkiss, Colin Rist",
+  "titulo": "False Alarm (Original Mix)",
+  "antes": 1.4,
+  "despues": 3.7,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "99644128",
+  "artista": "Gruuve",
+  "titulo": "You Say (James Dexter Remix)",
+  "antes": 1.4,
+  "despues": 6.4,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "219707672",
+  "artista": "J'EAN",
+  "titulo": "STAAHP (Tim Green Edit)",
+  "antes": 1.4,
+  "despues": 5.1,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "180065640",
+  "artista": "Jadon Fonka",
+  "titulo": "Floor Is Lava (Original Mix)",
+  "antes": 1.4,
+  "despues": 7.2,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "154568504",
+  "artista": "Jamie Stevens, Zankee Gulati",
+  "titulo": "The Rip (Original Mix)",
+  "antes": 1.4,
+  "despues": 6.6,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "154820569",
+  "artista": "John Cosani",
+  "titulo": "Hoba (Original Mix)",
+  "antes": 1.4,
+  "despues": 6.2,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "81388914",
+  "artista": "John Cosani",
+  "titulo": "Vectoria (Original Mix)",
+  "antes": 1.4,
+  "despues": 6.6,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "233872134",
+  "artista": "Juan Deminicis",
+  "titulo": "Sounds of Freedom (Original Mix)",
+  "antes": 1.4,
+  "despues": 6.4,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "115502242",
+  "artista": "Kiko Navarro feat. Concha Buika",
+  "titulo": "Sonando Contigo (Manoo Remix with Guitar)",
+  "antes": 1.4,
+  "despues": null,
+  "fuente": "medida",
+  "motivo": "medido sin breakdown de 8 compases o mas"
+ },
+ {
+  "id": "13468477",
+  "artista": "LARSa, Swanya",
+  "titulo": "Postcards from the Club (Extended Mix)",
+  "antes": 1.4,
+  "despues": 3.7,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "229587286",
+  "artista": "Luciano Scheffer",
+  "titulo": "Tudo Passa",
+  "antes": 1.4,
+  "despues": 5.9,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "193182386",
+  "artista": "Marcelo Vasami, John Cosani",
+  "titulo": "Modern Boxes (Original Mix)",
+  "antes": 1.4,
+  "despues": 6.4,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "104205197",
+  "artista": "Marsh",
+  "titulo": "Beside (Extended Mix)",
+  "antes": 1.4,
+  "despues": null,
+  "fuente": "medida",
+  "motivo": "medido sin breakdown de 8 compases o mas"
+ },
+ {
+  "id": "25846211",
+  "artista": "Men From The Nile, Roy Davis Jr.",
+  "titulo": "Watch Them Come",
+  "antes": 1.4,
+  "despues": 4.7,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "195230353",
+  "artista": "Monuloku",
+  "titulo": "Floor Control (Yohai Mor Remix)",
+  "antes": 1.4,
+  "despues": 6.9,
+  "fuente": "cues",
+  "motivo": ""
+ },
+ {
+  "id": "165777623",
+  "artista": "Mustafa Ismaeel",
+  "titulo": "Up My Pimp Game (Original Mix)",
+  "antes": 1.4,
+  "despues": 5.7,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "35381230",
+  "artista": "Neverdogs, Sebastian Ledher",
+  "titulo": "Sumbae (Original Mix)",
+  "antes": 1.4,
+  "despues": 5.8,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "117724778",
+  "artista": "Neverdogs, Sebastian Ledher",
+  "titulo": "Una (Original Mix)",
+  "antes": 1.4,
+  "despues": 6.0,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "255108048",
+  "artista": "Nick Warren",
+  "titulo": "Big Down (Original Mix)",
+  "antes": 1.4,
+  "despues": 5.4,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "231621565",
+  "artista": "Optometry, John Tejada & March Adstrum",
+  "titulo": "Chameleon",
+  "antes": 1.4,
+  "despues": null,
+  "fuente": "medida",
+  "motivo": "ValueError: Chameleon: no se encontro ningun compas con bombo y bajo"
+ },
+ {
+  "id": "81976209",
+  "artista": "Paul Ursin",
+  "titulo": "Resonance (Original Mix)",
+  "antes": 1.4,
+  "despues": 5.9,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "53582823",
+  "artista": "Pauline Taylor, Andrew Sant",
+  "titulo": "Rollin On (Dub Mix)",
+  "antes": 1.4,
+  "despues": null,
+  "fuente": "medida",
+  "motivo": "medido sin breakdown de 8 compases o mas"
+ },
+ {
+  "id": "178277615",
+  "artista": "Pauline Taylor, Andrew Sant",
+  "titulo": "Rollin On' (Vocal Mix)",
+  "antes": 1.4,
+  "despues": null,
+  "fuente": "medida",
+  "motivo": "medido sin breakdown de 8 compases o mas"
+ },
+ {
+  "id": "26273126",
+  "artista": "Redspace",
+  "titulo": "Precursor (Original Mix)",
+  "antes": 1.4,
+  "despues": 6.7,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "66363301",
+  "artista": "Rick Pier O'Neil, Echo Daft",
+  "titulo": "God's Garden (Original Mix)",
+  "antes": 1.4,
+  "despues": 8.5,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "80052623",
+  "artista": "Roy Davis Jr, Peven Everett",
+  "titulo": "Gabriel (Live Garage Mix)",
+  "antes": 1.4,
+  "despues": null,
+  "fuente": "medida",
+  "motivo": "medido sin breakdown de 8 compases o mas"
+ },
+ {
+  "id": "255159129",
+  "artista": "SAAND",
+  "titulo": "Deep Baby (Extended Mix)",
+  "antes": 1.4,
+  "despues": 4.5,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "151174486",
+  "artista": "Shai T",
+  "titulo": "Our Time",
+  "antes": 1.4,
+  "despues": 5.7,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "74773976",
+  "artista": "Shai T",
+  "titulo": "The Song Of Dolores (Original Mix)",
+  "antes": 1.4,
+  "despues": 6.2,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "174932101",
+  "artista": "Shayan Pasha",
+  "titulo": "After All (Christian Monique Remix)",
+  "antes": 1.4,
+  "despues": null,
+  "fuente": "medida",
+  "motivo": "medido sin breakdown de 8 compases o mas"
+ },
+ {
+  "id": "105423402",
+  "artista": "Steve Parry",
+  "titulo": "Turn Up The Juice (Original Mix)",
+  "antes": 1.4,
+  "despues": 4.2,
+  "fuente": "cues",
+  "motivo": ""
+ },
+ {
+  "id": "127915010",
+  "artista": "Steve Parry, Four Candles",
+  "titulo": "Mysko (Original Mix)",
+  "antes": 1.4,
+  "despues": 5.9,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "74206852",
+  "artista": "Sunchain",
+  "titulo": "The Final Lap (Original Mix)",
+  "antes": 1.4,
+  "despues": 5.9,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "6609096",
+  "artista": "Super Flu, CIOZ",
+  "titulo": "Jodi Bush",
+  "antes": 1.4,
+  "despues": 5.0,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "265721170",
+  "artista": "Trikk",
+  "titulo": "Sagrado (Original Mix)",
+  "antes": 1.4,
+  "despues": 4.4,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "15479622",
+  "artista": "Upercent, Knowkontrol",
+  "titulo": "Submissive feat. KnowKontrol (Chaim Remix)",
+  "antes": 1.4,
+  "despues": 4.6,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "225482201",
+  "artista": "Works of Intent",
+  "titulo": "Erase It (Original Mix)",
+  "antes": 1.4,
+  "despues": 5.3,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "9619777",
+  "artista": "Yamil",
+  "titulo": "No More (Extended Mix)",
+  "antes": 1.4,
+  "despues": 4.9,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "137864639",
+  "artista": "Zeleon",
+  "titulo": "Etiolum (Extended Mix)",
+  "antes": 1.4,
+  "despues": 6.6,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "235479137",
+  "artista": "Sirch",
+  "titulo": "Grey Matter (Original Mix)",
+  "antes": 1.4,
+  "despues": 3.7,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "4525148",
+  "artista": "Gorkiz, Tavaresgui",
+  "titulo": "Solar Wind (Original Mix)",
+  "antes": 1.4,
+  "despues": 6.4,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "60692774",
+  "artista": "Hernan Cattaneo, Soundexile",
+  "titulo": "Mad Zen (Original Mix)",
+  "antes": 1.4,
+  "despues": 5.5,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "162503890",
+  "artista": "Danny Howells",
+  "titulo": "Stoned Waves (Original Mix)",
+  "antes": 1.4,
+  "despues": null,
+  "fuente": "medida",
+  "motivo": "medido sin breakdown de 8 compases o mas"
+ },
+ {
+  "id": "252544908",
+  "artista": "Chanknous, Jose Aranda, Valentina",
+  "titulo": "Mira (Original Mix)",
+  "antes": 1.4,
+  "despues": 4.3,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "209086050",
+  "artista": "Darksidevinyl",
+  "titulo": "Babalih (Original Mix)",
+  "antes": 1.4,
+  "despues": 5.6,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "206316728",
+  "artista": "Dj Hermes, Fly",
+  "titulo": "Bésame Mucho (Afro Mix)",
+  "antes": 1.4,
+  "despues": 5.7,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "188511989",
+  "artista": "Tmansoul",
+  "titulo": "Vibrations (Dub Mix)",
+  "antes": 1.4,
+  "despues": 5.6,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "128157709",
+  "artista": "Victor Wick",
+  "titulo": "Smells Like Teen Spirit (Cover Mix)",
+  "antes": 1.4,
+  "despues": 4.4,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "208267274",
+  "artista": "Oliver Heldens, Ian Asher, Sérgio Mendes",
+  "titulo": "Mas Que Nada (Extended Mix)",
+  "antes": 1.4,
+  "despues": 4.2,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "145224430",
+  "artista": "Sandhog",
+  "titulo": "Accent (Renato Cohen Remix)",
+  "antes": 1.4,
+  "despues": null,
+  "fuente": "medida",
+  "motivo": "medido sin breakdown de 8 compases o mas"
+ },
+ {
+  "id": "167801376",
+  "artista": "Benja Molina",
+  "titulo": "Aura (Original Mix)",
+  "antes": 1.4,
+  "despues": 6.9,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "138450965",
+  "artista": "Gai Barone",
+  "titulo": "Macula (Hernan Cattaneo & Simply City Extended Remix)",
+  "antes": 1.4,
+  "despues": null,
+  "fuente": "medida",
+  "motivo": "medido sin breakdown de 8 compases o mas"
+ },
+ {
+  "id": "7756059",
+  "artista": "Gai Barone, Luke Brancaccio, Kiki Cave",
+  "titulo": "All I Need (Hernan Cattaneo & Mercurio remix)",
+  "antes": 1.4,
+  "despues": 5.4,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "165194326",
+  "artista": "Golan Zocher & Choopie",
+  "titulo": "SAO (Hernan Cattaneo & Simply City Extended Remix)",
+  "antes": 1.4,
+  "despues": 5.9,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "14601563",
+  "artista": "Hermanez",
+  "titulo": "Eight Years (Original Mix)",
+  "antes": 1.4,
+  "despues": 5.3,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "151713870",
+  "artista": "Monika Kruse",
+  "titulo": "Luvsucka (Remastered)",
+  "antes": 1.4,
+  "despues": null,
+  "fuente": "medida",
+  "motivo": "medido sin breakdown de 8 compases o mas"
+ },
+ {
+  "id": "250127019",
+  "artista": "Panorama Channel",
+  "titulo": "Kinly Estellar",
+  "antes": 1.4,
+  "despues": 5.6,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "85283488",
+  "artista": "ABDEL HALIM HAFEZ",
+  "titulo": "EL TOBA (BEDOUIN EDIT)",
+  "antes": 1.4,
+  "despues": 4.0,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "240122476",
+  "artista": "Adriatique",
+  "titulo": "Mystery (Isolee Remix)",
+  "antes": 1.4,
+  "despues": 6.4,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "69682061",
+  "artista": "Analog Trip",
+  "titulo": "Harmony (Ariel Lander Remix)",
+  "antes": 1.4,
+  "despues": 4.6,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "84206604",
+  "artista": "Antrim & Juan Fernandez",
+  "titulo": "Hide and Seek (Ric Niels Remix)",
+  "antes": 1.4,
+  "despues": 5.5,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "259231238",
+  "artista": "Atish & Mark Slee",
+  "titulo": "Chameleon (Nick Warren + Nicolas Rada Remix)",
+  "antes": 1.4,
+  "despues": null,
+  "fuente": "medida",
+  "motivo": "medido sin breakdown de 8 compases o mas"
+ },
+ {
+  "id": "77829817",
+  "artista": "Bedouin",
+  "titulo": "Set The Controls For The Heart Of The Sun (Original Mix)",
+  "antes": 1.4,
+  "despues": 5.0,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "165050816",
+  "artista": "Bicep",
+  "titulo": "Apricots",
+  "antes": 1.4,
+  "despues": 4.8,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "3310476",
+  "artista": "Cendryma, THMS (US)",
+  "titulo": "Practical Retention (Extended Mix)",
+  "antes": 1.4,
+  "despues": 6.2,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "174331674",
+  "artista": "Darque, Thandi Draai & Rodriguez Jr.",
+  "titulo": "Yonke (Rodriguez Jr. Remix)",
+  "antes": 1.4,
+  "despues": 5.1,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "248592651",
+  "artista": "Dmitry Molosh",
+  "titulo": "Cascade",
+  "antes": 1.4,
+  "despues": 7.5,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "157092506",
+  "artista": "Dmitry Molosh",
+  "titulo": "Only U",
+  "antes": 1.4,
+  "despues": 6.1,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "99232845",
+  "artista": "Durante & Nathan Nicholson",
+  "titulo": "Holding On (Extended Mix)",
+  "antes": 1.4,
+  "despues": null,
+  "fuente": "medida",
+  "motivo": "medido sin breakdown de 8 compases o mas"
+ },
+ {
+  "id": "184603903",
+  "artista": "Eitan Reiter",
+  "titulo": "Fade Away (Guy J Remix)",
+  "antes": 1.4,
+  "despues": null,
+  "fuente": "medida",
+  "motivo": "medido sin breakdown de 8 compases o mas"
+ },
+ {
+  "id": "138531110",
+  "artista": "Eli & Fur",
+  "titulo": "Night Blooming Jasmine (Rodriguez Jr. Remix)",
+  "antes": 1.4,
+  "despues": 5.4,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "85768917",
+  "artista": "Emi Galvan",
+  "titulo": "Synchronicity",
+  "antes": 1.4,
+  "despues": 5.4,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "242011605",
+  "artista": "Emi Galvan",
+  "titulo": "Taking Over (Rogier Remix)",
+  "antes": 1.4,
+  "despues": 6.9,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "48216853",
+  "artista": "Ewan Rill, K Loveski",
+  "titulo": "Jala (Original Mix)",
+  "antes": 1.4,
+  "despues": 6.4,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "128196378",
+  "artista": "Fur Coat",
+  "titulo": "Doppler Effect",
+  "antes": 1.4,
+  "despues": 5.3,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "159431134",
+  "artista": "Fur Coat",
+  "titulo": "Isolated Soundwaves",
+  "antes": 1.4,
+  "despues": 4.7,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "253299370",
+  "artista": "Gable",
+  "titulo": "Open Space (Original Mix)",
+  "antes": 1.4,
+  "despues": 5.6,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "80827792",
+  "artista": "Gorje Hewek & Volen Sentir",
+  "titulo": "Otoko (Extended Mix)",
+  "antes": 1.4,
+  "despues": 5.9,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "64669607",
+  "artista": "Gorje Hewek",
+  "titulo": "Forest Song in the Morning (Original Mix",
+  "antes": 1.4,
+  "despues": 4.1,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "235494120",
+  "artista": "Gorje Hewek",
+  "titulo": "Full of Wonder feat. Volen Sentir (Original Mix)",
+  "antes": 1.4,
+  "despues": 5.9,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "222504753",
+  "artista": "Hernan Cattaneo, Hicky & Kalo",
+  "titulo": "Voyage",
+  "antes": 1.4,
+  "despues": 6.3,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "135524860",
+  "artista": "Hraach",
+  "titulo": "Apricot Tree (Original Mix)",
+  "antes": 1.4,
+  "despues": 5.9,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "72483335",
+  "artista": "Jamie Stevens & GMJ",
+  "titulo": "Force of Nature (Original Mix)",
+  "antes": 1.4,
+  "despues": null,
+  "fuente": "medida",
+  "motivo": "medido sin breakdown de 8 compases o mas"
+ },
+ {
+  "id": "258656217",
+  "artista": "Jan Blomqvist",
+  "titulo": "Our Broken Mind Embassy (Boris Brejcha Remix)",
+  "antes": 1.4,
+  "despues": null,
+  "fuente": "medida",
+  "motivo": "medido sin breakdown de 8 compases o mas"
+ },
+ {
+  "id": "72884414",
+  "artista": "Jon Towell",
+  "titulo": "49 Miles (Original Mix)",
+  "antes": 1.4,
+  "despues": null,
+  "fuente": "medida",
+  "motivo": "medido sin breakdown de 8 compases o mas"
+ },
+ {
+  "id": "220195272",
+  "artista": "Kamilo Sanclemente, Andre Moret",
+  "titulo": "Surge (Original Mix)",
+  "antes": 1.4,
+  "despues": 5.9,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "94472636",
+  "artista": "Lane 8 & Kidnap",
+  "titulo": "Matcha Mistake",
+  "antes": 1.4,
+  "despues": 4.8,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "123683878",
+  "artista": "Max Cooper",
+  "titulo": "Cyclic (John Tejada Remix)",
+  "antes": 1.4,
+  "despues": 4.0,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "27039211",
+  "artista": "Max Cooper",
+  "titulo": "Music of the Tides (Original Mix)",
+  "antes": 1.4,
+  "despues": null,
+  "fuente": "medida",
+  "motivo": "medido sin breakdown de 8 compases o mas"
+ },
+ {
+  "id": "95994838",
+  "artista": "Max Cooper",
+  "titulo": "Resynthesis (Original Mix)",
+  "antes": 1.4,
+  "despues": 4.6,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "131799020",
+  "artista": "Maze 28",
+  "titulo": "This Is Just a Dream (Hernan Cattaneo & Marcelo Vasami Remix)",
+  "antes": 1.4,
+  "despues": null,
+  "fuente": "medida",
+  "motivo": "medido sin breakdown de 8 compases o mas"
+ },
+ {
+  "id": "67995442",
+  "artista": "Mind Against",
+  "titulo": "Reveries",
+  "antes": 1.4,
+  "despues": 4.5,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "184215383",
+  "artista": "Moderat",
+  "titulo": "Bad Kingdom (DJ Koze Remix)",
+  "antes": 1.4,
+  "despues": null,
+  "fuente": "medida",
+  "motivo": "medido sin breakdown de 8 compases o mas"
+ },
+ {
+  "id": "58543771",
+  "artista": "Monika Kruse, Voodooamt",
+  "titulo": "Luvsucka (Tantum Remix)",
+  "antes": 1.4,
+  "despues": 5.9,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "235825972",
+  "artista": "Nick Muir, John Digweed, Eagles & Butterflies",
+  "titulo": "Divenire (Original Mix)",
+  "antes": 1.4,
+  "despues": 6.1,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "152407965",
+  "artista": "Rodriguez Jr.",
+  "titulo": "1PM Sunrise",
+  "antes": 1.4,
+  "despues": null,
+  "fuente": "medida",
+  "motivo": "medido sin breakdown de 8 compases o mas"
+ },
+ {
+  "id": "168290009",
+  "artista": "Ruben Karapetyan, Maze 28",
+  "titulo": "Cosmic Dot (Yonsh Remix)",
+  "antes": 1.4,
+  "despues": 6.1,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "204202645",
+  "artista": "Solomun",
+  "titulo": "Hypnotize",
+  "antes": 1.4,
+  "despues": 5.1,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "98507814",
+  "artista": "Sudhaus & The Wash",
+  "titulo": "Spectron (Jamie Stevens Remix)",
+  "antes": 1.4,
+  "despues": 4.4,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "61091531",
+  "artista": "Yohai Mor",
+  "titulo": "Keep It Dark (Dowden Reformat)",
+  "antes": 1.4,
+  "despues": 6.8,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "164841863",
+  "artista": "Acid Pauli, Afar",
+  "titulo": "Moon Body Eyes (Acid Pauli Relab)",
+  "antes": 1.4,
+  "despues": null,
+  "fuente": "medida",
+  "motivo": "ValueError: Moon Body Eyes (Acid Pauli Relab): no se encontro ningun compas con bombo y bajo"
+ },
+ {
+  "id": "247690173",
+  "artista": "Adham Zahran",
+  "titulo": "Little Inspirations (Original Mix)",
+  "antes": 1.4,
+  "despues": null,
+  "fuente": "medida",
+  "motivo": "medido sin breakdown de 8 compases o mas"
+ },
+ {
+  "id": "98189656",
+  "artista": "Barda",
+  "titulo": "Flor Con Forma De Campana (Original Mix)",
+  "antes": 1.4,
+  "despues": 5.0,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "116202130",
+  "artista": "Fort Romeau",
+  "titulo": "Jack Rollin' (Original Mix)",
+  "antes": 1.4,
+  "despues": 4.2,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "106024100",
+  "artista": "Goldcap, Budajevo, Munaylayt",
+  "titulo": "East Route (Miret Remix)",
+  "antes": 1.4,
+  "despues": null,
+  "fuente": "medida",
+  "motivo": "medido sin breakdown de 8 compases o mas"
+ },
+ {
+  "id": "54281220",
+  "artista": "Hernan Cattaneo, Tom Pavicich",
+  "titulo": "Bloom (Original Mix)",
+  "antes": 1.4,
+  "despues": null,
+  "fuente": "medida",
+  "motivo": "medido sin breakdown de 8 compases o mas"
+ },
+ {
+  "id": "698862",
+  "artista": "Kevin Di Serna",
+  "titulo": "Amapola",
+  "antes": 1.4,
+  "despues": 4.7,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "164157994",
+  "artista": "Monolink",
+  "titulo": "Powerful Play (Acid Pauli Remix)",
+  "antes": 1.4,
+  "despues": 3.9,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "104132628",
+  "artista": "Nick Warren & Nicolas Rada",
+  "titulo": "Fuego (Extended Mix)",
+  "antes": 1.4,
+  "despues": null,
+  "fuente": "medida",
+  "motivo": "medido sin breakdown de 8 compases o mas"
+ },
+ {
+  "id": "191284535",
+  "artista": "Rival Consoles",
+  "titulo": "If Not Now (Original Mix)",
+  "antes": 1.4,
+  "despues": null,
+  "fuente": "medida",
+  "motivo": "ValueError: If Not Now (Original Mix): no se encontro ningun compas con bombo y bajo"
+ },
+ {
+  "id": "103660053",
+  "artista": "RÜFÜS DU SOL",
+  "titulo": "Standing at the Gates (Weval Remix)",
+  "antes": 1.4,
+  "despues": null,
+  "fuente": "medida",
+  "motivo": "medido sin breakdown de 8 compases o mas"
+ },
+ {
+  "id": "189515386",
+  "artista": "Tripolism, Kingstarlight",
+  "titulo": "Hurricane (Extended Mix)",
+  "antes": 1.4,
+  "despues": 5.3,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "144699663",
+  "artista": "Troja",
+  "titulo": "Jungle Dance (Goldcap Remix)",
+  "antes": 1.4,
+  "despues": 4.7,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "214664804",
+  "artista": "Gai Barone, Tiefstone",
+  "titulo": "Boundaries (Original Mix)",
+  "antes": 1.4,
+  "despues": 6.8,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "32943869",
+  "artista": "Gorkiz, Kaito Aman",
+  "titulo": "From Above (Chris Cargo Remix)",
+  "antes": 1.4,
+  "despues": 6.4,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "103541754",
+  "artista": "Jamie Stevens, Kasey Taylor",
+  "titulo": "L'alba (Original Mix)",
+  "antes": 1.4,
+  "despues": 6.1,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "89579295",
+  "artista": "Jero Nougues",
+  "titulo": "Panta Rhei (Hobin Rude Remix)",
+  "antes": 1.4,
+  "despues": 6.3,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "36357011",
+  "artista": "Cid Inc & Dmitry Molosh",
+  "titulo": "Impending Storm",
+  "antes": 1.4,
+  "despues": 6.8,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "169526710",
+  "artista": "Cubicolor",
+  "titulo": "Hardly A Day, Hardly A Night",
+  "antes": 1.4,
+  "despues": null,
+  "fuente": "medida",
+  "motivo": "medido sin breakdown de 8 compases o mas"
+ },
+ {
+  "id": "159112704",
+  "artista": "Guy Mantzur & Sahar Z",
+  "titulo": "Small Heart Attack (Guy J mix )",
+  "antes": 1.4,
+  "despues": 4.9,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "83825250",
+  "artista": "Henry Saiz, Band",
+  "titulo": "Me Llama Una Voz (Hernan Cattaneo & Audio Junkies Remix)",
+  "antes": 1.4,
+  "despues": 5.5,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "66618206",
+  "artista": "John Cosani",
+  "titulo": "Snano (Original Mix)",
+  "antes": 1.4,
+  "despues": 6.5,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "115364971",
+  "artista": "Juan Deminicis",
+  "titulo": "Under Control (Original Mix)",
+  "antes": 1.4,
+  "despues": null,
+  "fuente": "medida",
+  "motivo": "medido sin breakdown de 8 compases o mas"
+ },
+ {
+  "id": "125563603",
+  "artista": "Nicholas Van Orton, Redspace",
+  "titulo": "Dark and Housey (Original Mix)",
+  "antes": 1.4,
+  "despues": 5.5,
+  "fuente": "medida",
+  "motivo": ""
+ },
+ {
+  "id": "218342537",
+  "artista": "Loopmasters",
+  "titulo": "Demo Track 2",
+  "antes": 1.4,
+  "despues": null,
+  "fuente": "medida",
+  "motivo": "medido sin breakdown de 8 compases o mas"
+ }
+]
