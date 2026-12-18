@@ -9,6 +9,36 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-12-18 (3) — Tercera tanda: la rueda en todos los scripts, limpieza y docs al dia
+
+Tres agentes en paralelo con archivos separados. Suite entera verde en la primera corrida final: 1069 pasan, 3 xfail,
+en 29 s. Ningun archivo tocado por dos agentes; `spotify_borrador` dependia de dos funciones nuevas de `plomo.rules` del
+otro agente y se commiteo despues.
+
+- **Reglas 1.23.1 (3afcbfc, tag `reglas-v1.23.1`).** Ningun valor cambia: la rueda como costo llega a `reemplazar`,
+  `reordenar_set`, `reordenar_groove`, `sim_sonido_propio` y `build_arbol` (`R.tope` y `pedido_del_set`: el 159 y el 154
+  piden 1). `reemplazar` en el 168 elige mas cerca en la rueda (distancia a los pros de 0.52 a 0.29). El 150 y el 159 no
+  se reordenan sin `--forzar`. `ordenar_como_150` queda con su costo propio: es el modelo del 150. El backtest mide una
+  regla con `duro: false` contra la distribucion de los pros y mide separacion.
+- **Correccion de la (2):** la evidencia de separacion decia 66.4% y 44.5% porque contaba un mismo tema repetido como dos
+  del mismo productor. Medido bien: los pros pegan dos del mismo productor en el 33.6% de los sets y el 18.5% de sus
+  repeticiones van pegadas; "tres seguidos" es el 2.9% de los sets, no el 8.8%. La separacion en 1 se sostiene.
+- **Groove:** la mediana de los pros es 1.73 (259 pares), no 1.25. Se corrigio la evidencia y no el valor: nada mide el
+  groove contra la referencia; hace falta escucha del DJ para moverlo.
+- **`spotify_borrador` (82220bb)** publica con `spotify_sync`: en `--dry` el 165 frena porque Spotify tiene la v6 en
+  adelante y el borrador es viejo; el publicar de antes lo habria pisado.
+- **Limpieza (8e351fc, ecad22e, 4a54dfd).** 16 scripts sin uso a `scripts/archive/`. `bitacora.py nueva/revisar`: la
+  bitacora tenia 23 separadores faltantes (no 11) y una entrada fuera de orden; arreglado sin cambiar una letra
+  (verificado comparando el texto). `sets_log` se escribe solo si cambio y ya no borra las notas a mano del 154, 155,
+  156, 159 y 164.
+- **Docs (edaecef: agentes, skills, ARCHITECTURE, AGENTES).** Al dia con el codigo; regla de agentes en paralelo en
+  AGENTES.md y registrada como E071. Lo que hay que cambiar en CLAUDE.md espera el OK del DJ.
+- **Abierto:** `data/tocados` llega al 2026-09-04 (hace falta `ingest_history.py`); la energia guardada en los setlists es
+  de septiembre, con valores del bug E:1.4; `repeticion.repetidos_entre_sets_consecutivos` sigue en 0 aunque el DJ dijo
+  el 17/12 "puedo tocar cualquier cosa" (ningun codigo la lee); `PESO_CAM` de select_set no se usa.
+
+---
+
 ## 2026-12-18 (2) — Segunda tanda: reglas 1.23.0, ciclo de cambio, velocidad y nombres
 
 Tres agentes en paralelo con archivos separados. Suite entera: 979 pasan, 3 xfail, en 30 s (eran 91).
