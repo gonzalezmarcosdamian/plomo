@@ -9,6 +9,44 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-12-18 (1) — Analisis de mejoras y primera tanda: escritura segura, juez que informa, revisar_set
+
+**El DJ:** "mejoras posible corre analisis" / "o itera los agentes que hacen sets analiznado set reales ,". Tres analisis
+de solo lectura (tecnico, arquitecto, analista). Despues "si" a: arreglar lo que no cambia su criterio en tandas de 3, y
+que el MCP de Rekordbox pregunte antes de escribir. Lo de criterio: "segun criterio que hagas cond ata"; la duracion en los
+nombres y el cache de stems: "definilo".
+
+- **Regresion mia de la (9), arreglada (36c9113):** al escribir `E:?`, `dump_pool.py` dejaba esos temas afuera y
+  `cambiar_tema`, `opciones_spotify` y el juez fallaban con ellos (Macula, en el pool del 168). Ahora van a
+  `data/pool_sin_energia.json` y `plomo.pool.por_id` junta los dos.
+- **MCP de Rekordbox:** sus 9 herramientas que escriben pasan de permitidas a preguntar (ajuste global, fuera del repo).
+- **Escritura segura (733c7e4):** `post_import` exige Rekordbox cerrado, espacio y backup antes de escribir, numera cada
+  cambio con `next_usn` y si un tema falla deshace ese tema entero. `db_audit` solo informa; escribe con `--aplicar`.
+  Otros 11 scripts dejan de usar `MAX(rb_local_usn)`.
+- **Juez de los pros (07261b8):** usa la key y el BPM de Rekordbox cuando el tema esta, calibra cada referencia con sus
+  propias ventanas y da FUERA solo si el pase esta afuera de los pros Y de las tandas del DJ. El 150, el 159 y el 168 v24
+  dan OK. Los tres controles negativos no los distingue: OK quiere decir "no se distingue", no "esta bien". Queda como dato
+  al lado de `cambiar_tema`, no corta. Backtest con la key de Rekordbox: `max_camelot_dist` 39.1% REFUTADA, `bpm.max_salto`
+  14.4% MATIZADA (era 16.1% REFUTADA), `max_escalon` 6.6%, `pico_en_pct` 60% SOSTENIDA.
+- **`revisar_set.py` (c7c5e13):** antes de Rekordbox controla pases sin render (registro `data/medidas/pases.json`, 612
+  sembrados), textos viejos en recetas y arbol, bitacora contra receta e ids. `pasar_a_rekordbox` lo corre y corta.
+  Encontro 6 textos viejos en el arbol de Navidad (v17, v22, v23, Sun Will Rise): arreglados (127e3de), da 0.
+- Suite: 853 pasan, 3 xfail.
+
+**Decisiones de criterio que tome con los datos**, en la segunda tanda (corriendo):
+- Camelot pasa de tope duro a costo por distancia, sacado de la frecuencia en los pros (el 33.8% de sus pases salta mas
+  de 2; el DJ, 28.1%). Sin premio a los saltos de 3+: el 150 y el 159 no tienen ninguno.
+- Dos del mismo productor pueden ir pegados (66% de los sets de los pros lo hace; el DJ, 62%). El tope por artista sigue
+  en 4, y los tres defaults que decian 1, 3 y 99 lo leen de la regla.
+- El aviso de breakdown largo vale solo en el tramo que el DJ marco (168, de Empathy a Mesopotamia); afuera es dato. El
+  89% de los temas de los pros pasa de 16 compases sin bombo.
+- La duracion del nombre se redondea al cuarto de hora; las ramas del arbol dejan de llevar minutos. Con el numero
+  exacto, 9 de los 11 renombres del 168 eran solo por duracion.
+- Cache de stems: se borra solo lo que ya esta medido en `data/medidas` y se rehace solo.
+- Cada cambio de criterio se deja solo si `backtest_rules` y `medir_contra_referencia` no empeoran.
+
+---
+
 ## 2026-12-17 (9) — Energia escrita, base purgada, guardian tambien en PowerShell
 
 **El DJ:** "hace todo y apagate al termiar vos y la otra" (las cuatro cosas de la (8)).
