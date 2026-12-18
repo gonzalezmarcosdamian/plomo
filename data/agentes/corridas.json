@@ -396,5 +396,141 @@
    "fuente": "transcript subagents/agent-a63de7f5c47e14a2a.jsonl, medido a los 15 min (faltaban unos turnos)"
   },
   "nota": "estimado previo por corridas.json (C006): ~170-185k ultimo contexto y 0.6-1.0 M eq como las dos anteriores; salio ~255k y ~2.0 M eq (el doble), por leer el transcript del orquestador"
+ },
+ {
+  "fecha": "2026-12-18",
+  "ronda": "tanda 2",
+  "agente": "analista",
+  "tarea": "reglas 1.23.0: rueda como costo, separacion 1, tope por artista de la regla",
+  "tokens": 127465,
+  "herramientas": 198,
+  "minutos": 91,
+  "estimado": false,
+  "ramas": 0,
+  "experimentos": [
+   "E071"
+  ],
+  "aporte": "rueda como costo medida en dos bancos (70/90 y 16/27), solver con poda exacta",
+  "fuente": "subagent_tokens de la notificacion de fin (ultimo contexto, como la unidad de este archivo)"
+ },
+ {
+  "fecha": "2026-12-18",
+  "ronda": "tanda 2",
+  "agente": "tecnico",
+  "tarea": "ciclo de cambio: --agrega, renderizar_pases, tramo sin breakdown, opciones_spotify con spotify_sync, 10 pases",
+  "tokens": 310757,
+  "herramientas": 72,
+  "minutos": 21,
+  "estimado": false,
+  "ramas": 0,
+  "experimentos": [],
+  "aporte": "agregar sin sacar probado contra v21->v23; 10 pases con render",
+  "fuente": "subagent_tokens de la notificacion de fin (ultimo contexto, como la unidad de este archivo)"
+ },
+ {
+  "fecha": "2026-12-18",
+  "ronda": "tanda 2",
+  "agente": "tecnico",
+  "tarea": "velocidad: cache de recuear, next_usn en cue_engine, nombres al cuarto de hora, estado_sets, testigo del disco",
+  "tokens": 294121,
+  "herramientas": 98,
+  "minutos": 30,
+  "estimado": false,
+  "ramas": 0,
+  "experimentos": [],
+  "aporte": "pasar_a_rekordbox --dry 96 s -> 9 s; bug NameError en cue_engine",
+  "fuente": "subagent_tokens de la notificacion de fin (ultimo contexto, como la unidad de este archivo)"
+ },
+ {
+  "fecha": "2026-12-18",
+  "ronda": "tanda 3",
+  "agente": "arquitecto",
+  "tarea": "docs, agentes y skills al dia con el codigo",
+  "tokens": 298617,
+  "herramientas": 185,
+  "minutos": 17,
+  "estimado": false,
+  "ramas": 0,
+  "experimentos": [
+   "E071"
+  ],
+  "aporte": "13 archivos; datos falsos de digweed y hernan; propuesta para CLAUDE.md",
+  "fuente": "subagent_tokens de la notificacion de fin (ultimo contexto, como la unidad de este archivo)"
+ },
+ {
+  "fecha": "2026-12-18",
+  "ronda": "tanda 3",
+  "agente": "tecnico",
+  "tarea": "16 scripts al archivo, bitacora.py, sets_log, spotify_borrador con spotify_sync",
+  "tokens": 275685,
+  "herramientas": 113,
+  "minutos": 23,
+  "estimado": false,
+  "ramas": 0,
+  "experimentos": [],
+  "aporte": "23 separadores perdidos; bug que borraba notas de sets_log; el 165 frena en vez de pisarse",
+  "fuente": "subagent_tokens de la notificacion de fin (ultimo contexto, como la unidad de este archivo)"
+ },
+ {
+  "fecha": "2026-12-18",
+  "ronda": "tanda 3",
+  "agente": "analista",
+  "tarea": "reglas 1.23.1: la rueda en todos los scripts, backtest de costo y separacion",
+  "tokens": 353425,
+  "herramientas": 140,
+  "minutos": 27,
+  "estimado": false,
+  "ramas": 0,
+  "experimentos": [],
+  "aporte": "corrigio su propia evidencia de separacion (66% -> 33.6%); groove de los pros 1.73",
+  "fuente": "subagent_tokens de la notificacion de fin (ultimo contexto, como la unidad de este archivo)"
+ },
+ {
+  "fecha": "2026-12-18",
+  "ronda": "tanda 4",
+  "agente": "archivista",
+  "tarea": "liberar espacio: separaciones medidas, recortes, WAV viejos",
+  "tokens": 189416,
+  "herramientas": 62,
+  "minutos": 13,
+  "estimado": false,
+  "ramas": 0,
+  "experimentos": [
+   "E071"
+  ],
+  "aporte": "14.65 GB; rehacer una separacion 8.8 s",
+  "fuente": "subagent_tokens de la notificacion de fin (ultimo contexto, como la unidad de este archivo)"
+ },
+ {
+  "fecha": "2026-12-18",
+  "ronda": "tanda 4",
+  "agente": "tecnico",
+  "tarea": "sync_pen con diagnostico propio y pen_pendiente.json",
+  "tokens": 312332,
+  "herramientas": 81,
+  "minutos": 23,
+  "estimado": false,
+  "ramas": 0,
+  "experimentos": [
+   "E071"
+  ],
+  "aporte": "caso Navidad: llevar 10, borrar 10",
+  "fuente": "subagent_tokens de la notificacion de fin (ultimo contexto, como la unidad de este archivo)"
+ },
+ {
+  "fecha": "2026-12-18",
+  "ronda": "tanda 4",
+  "agente": "analista",
+  "tarea": "lo tocado con las tandas del CDJ, energia de los setlists, reglas 1.23.2",
+  "tokens": 311178,
+  "herramientas": 114,
+  "minutos": 24,
+  "estimado": false,
+  "ramas": 0,
+  "experimentos": [
+   "E071"
+  ],
+  "aporte": "tocados 25 -> 73 tandas; la vara de medir_contra_referencia son 4 setlists",
+  "fuente": "subagent_tokens de la notificacion de fin (ultimo contexto, como la unidad de este archivo)"
  }
 ]
