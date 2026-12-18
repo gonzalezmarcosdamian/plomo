@@ -118,11 +118,19 @@ def _grilla(drums: np.ndarray, sr: int, bpm: float) -> np.ndarray:
     dos y el cuatro, y eso si desambigua. Sin esto el loop queda corrido un
     tiempo y se siente mal aunque cada golpe este exactamente en la grilla.
     """
-    negra = 60.0 / bpm
     kicks = _golpes(_envolvente(drums, sr, *BANDAS["kick"][:2]), sr)
-    cero = _fase(kicks, negra) if len(kicks) else 0.0
-
     claps = _golpes(_envolvente(drums, sr, *BANDAS["clap"][:2]), sr)
+    return _grilla_de_golpes(kicks, claps, bpm)
+
+
+def _grilla_de_golpes(kicks: np.ndarray, claps: np.ndarray, bpm: float) -> np.ndarray:
+    """La grilla de `_grilla` desde los golpes ya detectados.
+
+    Aparte porque los golpes no dependen del BPM: `_afinar_bpm` prueba 161 tempos sobre los
+    mismos golpes, y volver a filtrar y detectar en cada uno tardaba 150 s en el test (2026-12-18).
+    """
+    negra = 60.0 / bpm
+    cero = _fase(kicks, negra) if len(kicks) else 0.0
     if len(claps):
         mejor, puntaje = 0, -1
         for corrimiento in range(4):
@@ -151,8 +159,9 @@ def _afinar_bpm(drums: np.ndarray, sr: int, bpm: float) -> float:
     kicks = _golpes(_envolvente(drums, sr, *BANDAS["kick"][:2]), sr)
     if len(kicks) < 8:
         return bpm
+    claps = _golpes(_envolvente(drums, sr, *BANDAS["clap"][:2]), sr)
     candidatos = np.arange(bpm - 4.0, bpm + 4.01, 0.05)
-    desvios = [np.abs(kicks[:, None] - _grilla(drums, sr, float(c))[None, :])
+    desvios = [np.abs(kicks[:, None] - _grilla_de_golpes(kicks, claps, float(c))[None, :])
                .min(axis=1).mean() for c in candidatos]
     return float(candidatos[int(np.argmin(desvios))])
 
