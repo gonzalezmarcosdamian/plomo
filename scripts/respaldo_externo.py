@@ -18,6 +18,13 @@ ahi salen las decisiones de este script:
     python scripts/respaldo_externo.py                       # copia y verifica todo en "D:\\Respaldo PC"
     python scripts/respaldo_externo.py --fuentes musica,rekordbox
     python scripts/respaldo_externo.py --solo-verificar      # vuelve a leer el disco contra la PC
+    python scripts/respaldo_externo.py --marcar-disco        # la primera vez: deja el testigo en el Toshiba
+
+SOLO EN EL DISCO DE RESPALDO (2026-12-18). El pen de Rekordbox tambien monta como D:, asi que con el
+pen enchufado el destino por defecto "D:\\Respaldo PC" caia en el pen. Corta si el disco tiene la carpeta
+PIONEER (un pen exportado) y exige en la raiz el testigo RESPALDO_PC_TESTIGO.txt, que solo tiene el
+Toshiba. La primera vez se crea con --marcar-disco, y solo si el disco mide mas de 2 TB (el Toshiba es
+de 3; un pen, de decenas o cientos de GB).
 
 Rekordbox tiene que estar CERRADO al copiar su carpeta: master.db abierto con WAL pendiente se copia a medias.
 Despues de respaldar, desenchufar el disco: enchufado todo el tiempo comparte los riesgos de la PC (un pico de
@@ -31,6 +38,7 @@ import fnmatch
 import gzip
 import hashlib
 import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -55,13 +63,56 @@ FUENTES = {
     "videos": HOME / "Videos",
 }
 BLOQUE = 1 << 20
+TESTIGO = "RESPALDO_PC_TESTIGO.txt"      # en la raiz del Toshiba: lo que lo distingue del pen
+MINIMO_DISCO = 2 * 10 ** 12              # 2 TB: el Toshiba mide 3; un pen, decenas o cientos de GB
+TEXTO_TESTIGO = ("Este es el disco de respaldo de la PC (Toshiba 3 TB).\n"
+                 "scripts/respaldo_externo.py (plomo) busca este archivo antes de copiar: sin el no respalda aca.\n"
+                 "No borrarlo. Creado el {fecha} por --marcar-disco.\n")
 
 
-def destino_valido(destino: Path) -> None:
-    """Ni en C: (no es otro medio) ni en OneDrive (dejo de subir callado)."""
+def raiz_de(destino: Path) -> Path:
+    return Path(destino.resolve().anchor)
+
+
+def problema_del_disco(raiz: Path) -> str | None:
+    """Por que ese disco no es el de respaldo, o None si lo es."""
+    if not raiz.exists():
+        return f"no hay ningun disco en {raiz}: enchufar el Toshiba"
+    if (raiz / "PIONEER").exists():
+        return f"{raiz} es un pen de Rekordbox (tiene la carpeta PIONEER), no el disco de respaldo"
+    if not (raiz / TESTIGO).exists():
+        return (f"{raiz} no tiene el testigo {TESTIGO} en la raiz. Si es el Toshiba de 3 TB, correr una vez "
+                "con --marcar-disco (lo crea solo si el disco mide mas de 2 TB)")
+    return None
+
+
+def marcar_disco(raiz: Path, total: int | None = None) -> str:
+    """Crea el testigo en la raiz si el disco mide mas de MINIMO_DISCO y no es un pen. Devuelve que hizo."""
+    if (raiz / "PIONEER").exists():
+        sys.exit(f"  {raiz} es un pen de Rekordbox (tiene PIONEER): no se marca")
+    if (raiz / TESTIGO).exists():
+        return f"{raiz / TESTIGO} ya estaba"
+    total = shutil.disk_usage(raiz).total if total is None else total
+    if total <= MINIMO_DISCO:
+        sys.exit(f"  {raiz} mide {total / 1e12:.2f} TB: el disco de respaldo mide mas de 2 TB. No se marca.")
+    (raiz / TESTIGO).write_text(TEXTO_TESTIGO.format(fecha=dt.date.today().isoformat()), encoding="utf-8")
+    if not (raiz / TESTIGO).exists():
+        sys.exit(f"  no se pudo crear {raiz / TESTIGO}")
+    return f"testigo creado en {raiz / TESTIGO} ({total / 1e12:.2f} TB)"
+
+
+def destino_valido(destino: Path, raiz: Path | None = None, marcar: bool = False) -> None:
+    """Ni en C: (no es otro medio) ni en OneDrive (dejo de subir callado), ni en el pen: solo en el
+    disco que tiene el testigo. `raiz` es la del disco (por defecto, la de `destino`)."""
     texto = str(destino.resolve()).lower()
     if texto.startswith("c:") or "onedrive" in texto:
         sys.exit(f"  destino {destino} no sirve: tiene que ser un disco externo, no C: ni OneDrive")
+    raiz = raiz or raiz_de(destino)
+    if marcar and raiz.exists():
+        print(f"  {marcar_disco(raiz)}")
+    problema = problema_del_disco(raiz)
+    if problema:
+        sys.exit(f"  destino {destino} no sirve: {problema}")
 
 
 def queda_afuera(nombre: str) -> bool:
@@ -136,8 +187,10 @@ def main() -> None:
     ap.add_argument("--destino", type=Path, default=Path(r"D:\Respaldo PC"))
     ap.add_argument("--fuentes", help="coma: " + ",".join(FUENTES))
     ap.add_argument("--solo-verificar", action="store_true")
+    ap.add_argument("--marcar-disco", action="store_true",
+                    help=f"crea {TESTIGO} en la raiz del destino si el disco mide mas de 2 TB (la primera vez)")
     a = ap.parse_args()
-    destino_valido(a.destino)
+    destino_valido(a.destino, marcar=a.marcar_disco)
     elegidas = a.fuentes.split(",") if a.fuentes else list(FUENTES)
     a.destino.mkdir(parents=True, exist_ok=True)
     fecha = dt.datetime.now().strftime("%Y%m%d_%H%M")

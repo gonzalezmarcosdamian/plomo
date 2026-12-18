@@ -55,3 +55,53 @@ def test_la_copia_buena_verifica_y_deja_el_manifiesto(tmp_path):
 def test_no_respalda_en_c_ni_en_onedrive(destino):
     with pytest.raises(SystemExit):
         R.destino_valido(Path(destino))
+
+
+# --- solo en el Toshiba, nunca en el pen (2026-12-18) ---------------------------------------------
+# el pen de Rekordbox tambien monta como D:, y el destino por defecto es "D:\Respaldo PC"
+
+def test_corta_si_el_disco_es_un_pen_de_rekordbox(tmp_path):
+    (tmp_path / "PIONEER" / "rekordbox").mkdir(parents=True)
+    (tmp_path / R.TESTIGO).write_text("x")                     # ni con testigo: PIONEER manda
+    with pytest.raises(SystemExit, match="pen de Rekordbox"):
+        R.destino_valido(Path(r"D:\Respaldo PC"), raiz=tmp_path)
+
+
+def test_sin_testigo_no_respalda_y_dice_como_marcarlo(tmp_path):
+    with pytest.raises(SystemExit, match="--marcar-disco"):
+        R.destino_valido(Path(r"D:\Respaldo PC"), raiz=tmp_path)
+
+
+def test_con_testigo_sigue(tmp_path):
+    (tmp_path / R.TESTIGO).write_text("x")
+    R.destino_valido(Path(r"D:\Respaldo PC"), raiz=tmp_path)
+
+
+def test_sin_disco_lo_dice(tmp_path):
+    with pytest.raises(SystemExit, match="no hay ningun disco"):
+        R.destino_valido(Path(r"D:\Respaldo PC"), raiz=tmp_path / "no_esta")
+
+
+def test_marcar_un_disco_de_3_tb_crea_el_testigo(tmp_path):
+    assert "testigo creado" in R.marcar_disco(tmp_path, total=3_000_592_982_016)
+    assert (tmp_path / R.TESTIGO).read_text(encoding="utf-8").startswith("Este es el disco de respaldo")
+    assert R.problema_del_disco(tmp_path) is None
+
+
+def test_no_marca_un_disco_chico(tmp_path):
+    with pytest.raises(SystemExit, match="mas de 2 TB"):
+        R.marcar_disco(tmp_path, total=256 * 10 ** 9)            # un pen de 256 GB
+    assert not (tmp_path / R.TESTIGO).exists()
+
+
+def test_no_marca_un_pen_aunque_sea_grande(tmp_path):
+    (tmp_path / "PIONEER").mkdir()
+    with pytest.raises(SystemExit, match="pen de Rekordbox"):
+        R.marcar_disco(tmp_path, total=4 * 10 ** 12)
+    assert not (tmp_path / R.TESTIGO).exists()
+
+
+def test_el_flag_marca_y_despues_valida(tmp_path, monkeypatch):
+    monkeypatch.setattr(R.shutil, "disk_usage", lambda r: type("U", (), {"total": 3 * 10 ** 12})())
+    R.destino_valido(Path(r"D:\Respaldo PC"), raiz=tmp_path, marcar=True)
+    assert (tmp_path / R.TESTIGO).exists()
