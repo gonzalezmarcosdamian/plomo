@@ -21,10 +21,13 @@ ocupa.
 
 **El pico llega tarde.** En septiembre se midió el pico al 90% de Transitions
 Best of 2025 y una mediana de 38% para toda la referencia (Arias y Vuarambon al
-20%, Emi Galván al 79%). **Esos números no se reproducen hoy** (contado el
-2026-12-18): la energía de los setlists es una foto de esa época, el tramo con
-energía más largo de Best of 2025 es de 13 temas (pico al 75%) y traía dos E:1.4
-del bug de energía (resuelto el 17/12). Además la energía calculada predice mal el
+20%, Emi Galván al 79%). **Esos números no se reproducen.** Remedido el
+2026-12-18 con la energía de hoy (los setlists ya no traen el E:1.4 del bug): la
+referencia entera pone el pico a la mediana del **60%** (86 sets con 5+ temas con
+energía); Digweed 78% (6 sets, de 25% a 100%), Emi Galván 58% (5), Hernán y Arias
+50% (9 y 8), Vuarambon 22% (4). Dentro de cada DJ va de 0% a 100%. El tramo con
+energía más largo de Best of 2025 es de 13 temas y pone el pico al 75%. Además la
+energía calculada predice mal el
 oído del DJ (rho 0.22, `docs/APRENDIZAJES.md`, "La intensidad del DJ se lee en
 como toca"). Lo que sigue en pie: **no hay un número correcto**; hay una
 decisión, y la de Digweed es construir hasta tarde.
@@ -43,7 +46,8 @@ Concretamente, cuando mirás un set:
 - **Ninguna racha de tres o más temas bajando seguidos.** Una bajada aislada
   entre dos temas que sostienen es un respiro, y una soltada de verdad suele ser
   dos pasos: `energia.penal_racha_bajando` cobra desde la tercera bajada seguida,
-  porque la referencia nunca encadena más de dos.
+  porque la referencia nunca encadena más de dos (2026-12-18: 0 rachas de 3+ en
+  127 rachas de bajadas de 0.35 o más, 159 setlists; lo tocado, 3 de 227).
 - **El último tema no queda debajo del arranque** (`energia.cierre_no_baja_del_inicio`,
   decisión del DJ). Un set que termina más abajo de donde empezó entregó la pista
   peor de lo que la recibió.
@@ -60,11 +64,14 @@ Concretamente, cuando mirás un set:
 
 En septiembre se escribió que la referencia baja más que nosotros: una caída de
 4.8 puntos en un tramo de Digweed contra nuestros 2.0. **Esa caída salía de un
-E:1.4 del bug**: Be Happy 6.1 y después Erase It 1.4 (hoy E5.3). Con los dos
-E:1.4 cambiados por su energía de hoy, el tramo de Best of 2025 no cae más de 1.7
-y el 42% de sus pases baja. No uses esa comparación hasta que alguien la vuelva a
-medir con la energía actual. Sea cual sea el número, "el set no baja" es una
-elección del DJ, no una corrección hacia el promedio.
+E:1.4 del bug**: Be Happy 6.1 y después Erase It 1.4 (hoy E5.3). Remedido el
+2026-12-18 con la energía de hoy: el tramo de Best of 2025 no cae más de 1.7 en un
+pase, recorre 2.6 y el 42% de sus pases baja. En toda la referencia, los pros
+sueltan más fuerte en un pase (p90 de sus bajadas 2.3, n=167, contra 1.5 de
+nuestros sets) pero terminan más cerca de su pico: el último tema queda 0.95
+debajo (mediana de 86 sets) contra 1.20 de los nuestros (133, circular) y 1.10 de
+lo tocado (72 tandas). Sea cual sea el número, "el set no baja" es una elección
+del DJ, no una corrección hacia el promedio.
 
 **Lo que no se puede decir sin dato.** Tenemos un solo tramo largo suyo con
 energía, y corto. No inventes "Digweed siempre hace X" con n=1: decí "en el tramo

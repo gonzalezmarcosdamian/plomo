@@ -74,9 +74,9 @@ TOL_ARCO_FRAC = R.get("energia.tolerancia_arco_frac", 0.0)
 # salto de BPM) dejaron el rango clavado en 2.0 contra 2.9 de los DJ reales.
 SPAN_OBJETIVO = R.get("energia.span_objetivo", 0.0)
 PESO_SPAN = R.get("energia.span_peso", 0.0)
-# El solver ya no cobra d * PESO_CAM sino COSTO_CAM[d]. Queda exportado porque
-# reordenar_set.py lo usa como select_set.PESO_CAM.
-PESO_CAM = R.get("armonia.peso_salto_camelot")
+# El salto de rueda lo cobra COSTO_CAM[d] (armonia.costo_por_distancia). El precio
+# fijo por paso (PESO_CAM = armonia.peso_salto_camelot) se borro en la 1.23.2: desde
+# la 1.23.1 no lo cobraba nadie.
 PENAL_MISMA_KEY_DESDE = R.get("armonia.penal_misma_key_desde")
 PESO_MISMA_KEY = R.get("armonia.penal_misma_key_desde_peso", 1.2)
 PESO_QUIETO = R.get("armonia.penal_quedarse_en_la_rueda", 0.8)
@@ -760,8 +760,9 @@ def select(pool, n, e_lo, e_hi, max_bpm_jump=None, prefer=(), bonus=6.0,
                     # entero en cada candidato.
                     same = run_num if prev["_cam"][0] == t["_cam"][0] else 0
                     # El salto de rueda paga lo que dice la tabla de los pros, no
-                    # d * peso_salto_camelot: para ellos dos pasos es casi tan
-                    # raro como tres, cuatro o cinco, y seis el doble de raro.
+                    # un precio fijo por paso (el viejo peso_salto_camelot): para
+                    # ellos dos pasos es casi tan raro como tres, cuatro o cinco,
+                    # y seis el doble de raro.
                     step = fila_c[t["key"]] + max(0, same - PENAL_MISMA_KEY_DESDE + 1) * PESO_MISMA_KEY
                     # [2026-09-21: el 14% de referencia citado abajo era de una medicion vieja;
                     # medido contra 11 DJs es 29%. Ver armonia.penal_quedarse_en_la_rueda.]
@@ -828,12 +829,14 @@ def select(pool, n, e_lo, e_hi, max_bpm_jump=None, prefer=(), bonus=6.0,
                 # GROOVE CONSTANTE. No es que los pasos de energia sean chicos
                 # --en los setlists reales la mediana del paso es 0.90 y el p90
                 # es 2.50, o sea que un pro se mueve--: es que el groove no se
-                # corte. Medido sobre 236 pares consecutivos de referencia con
-                # los dos temas indexados, el salto mediano de densidad + graves
-                # es 1.25. Nuestros sets del cumple daban 1.68 a 2.37, y el
-                # unico que el DJ elogio entero era el mas cercano al pro.
-                # Los temas sin receta indexada no pagan: no se castiga a un
-                # tema por no estar medido.
+                # corte. Arriba de SALTO_GROOVE (groove.salto_tolerado, 1.25)
+                # el salto de densidad + graves paga. El 1.25 nacio como "la
+                # mediana de 236 pares de los pros" y ya no lo es: remedido el
+                # 2026-12-18, los pros dan 1.73 (n=259) y lo tocado 1.72; los
+                # sets que le gustan al DJ van mas parejos (150 1.03, 168 1.08).
+                # Es una tolerancia mas pareja que los pros, sin validar: ver la
+                # evidencia de la regla. Los temas sin receta indexada no pagan:
+                # no se castiga a un tema por no estar medido.
                 if PESO_GROOVE and prev is not None and t["_gr"] and prev["_gr"]:
                     salto = (abs(t["_gr"][0] - prev["_gr"][0])
                              + abs(t["_gr"][1] - prev["_gr"][1]))

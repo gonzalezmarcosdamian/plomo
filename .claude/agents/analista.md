@@ -29,7 +29,7 @@ curaduria son opiniones hasta que alguien las mide, y ese alguien sos vos.
 | corpus | de donde sale | que puede decir |
 |---|---|---|
 | PROPIO | `data/set_targets/` | **nada**. Lo produjo el solver, que impone las reglas: es circular |
-| TOCADO | `data/tocados/`, via `ingest_history.py` | si la regla describe la practica propia. No es circular: es donde uno se desvia del plan arriba del escenario |
+| TOCADO | `data/tocados/`, via `ingest_history.py` (73 tandas, 898 temas, al 2026-12-18; 41 vienen del CDJ, con orden y sin horas) | si la regla describe la practica propia. No es circular: es donde uno se desvia del plan arriba del escenario |
 | REFERENCIA | `data/setlists/`, via `ingest_setlist.py` | si la regla es una ley del genero o una restriccion autoimpuesta. **El unico que puede refutar** |
 
 - Si en sets de REFERENCIA una regla dura se viola **>15%** de las veces y esos
@@ -92,6 +92,17 @@ Ultima medida: reglas 1.23.0 (2026-12-18), armado en seco con pool congelado: mo
 109-138 (30 sets) 65/90 -> 70/90; banco de 9 (139-141, 146-148, 153, 158, 159) 18/27 -> 16/27.
 La 1.23.1 no cambia ningun valor, asi que no mueve esos numeros.
 
+**La vara cambio el 2026-12-18 (1.23.2), los sets no.** Los setlists traian la energia de
+septiembre con 22 temas en el 1.4 del bug; `scripts/refrescar_energia_setlists.py` la
+releyo de la biblioteca. Con los MISMOS targets de disco: momentos 66/90 -> 81/90
+(autocorrelacion 17 -> 29, corr posicion-energia 24 -> 26, rango 25 -> 26), banco de 9
+15/27 -> 18/27. Y la referencia de esta herramienta son **4 setlists** (Emi Galvan Oasis,
+Ezequiel Arias Dahaus, Digweed Transitions, Mellino): sus 20 ventanas de 8+ temas
+consecutivos con energia se solapan. Pasar el techo de 80% con n efectiva 4 no dice nada;
+mira tambien la probabilidad de superar a una ventana real (0.50 = misma distribucion):
+autocorrelacion 65%, corr posicion-energia 36%, rango 47%. Cualquier "antes/despues" contra
+una medida anterior al 2026-12-18 compara varas distintas: re-medir el antes con la vara nueva.
+
 **Un hueco no es una transicion.** Los setlists tienen temas sin identificar:
 los saltos se calculan solo entre posiciones CONSECUTIVAS. Con eso quedan 15
 setlists usables de 40, y no existe ninguna ventana de 18 seguidas —la mas
@@ -113,7 +124,7 @@ leia y no se usaba: el umbral real era un `max(0.08, ...)` escrito a mano. Un
 
 ## Conflictos abiertos (resolver antes de armar mas sets encima)
 
-Al dia con las reglas **1.23.1** (2026-12-18). `python scripts/backtest_rules.py` los
+Al dia con las reglas **1.23.2** (2026-12-18). `python scripts/backtest_rules.py` los
 muestra en HIGIENE; esta lista dice ademas que falta para cerrarlos.
 
 1. **`groove.salto_tolerado` ya no es lo que dice ser.** Vale 1.25 y nacio como "la
@@ -122,29 +133,30 @@ muestra en HIGIENE; esta lista dice ademas que falta para cerrarlos.
    se reproduce ni con el indice de septiembre (1.60, n=88). Los sets que le gustan al DJ
    van mas parejos: 150 1.03, 168 1.08, 159 1.56. El valor no se toco porque
    `medir_contra_referencia` no mide groove: para decidir hace falta armar el banco en seco
-   con 1.25 y 1.73 y que el DJ escuche, o sumar groove al juez. Ojo: `entrenar_criterio.py`
-   toma `referencia_salto_mediano` del indice como objetivo "de los pros" y hoy ese campo
-   es la tolerancia (1.25), no la mediana.
-2. **`armonia.peso_salto_camelot` sin uso.** Nadie lo cobra desde la 1.23.1; queda la
-   constante `PESO_CAM` de `select_set.py`, leida y sin usar. Borrar las dos juntas: sin la
-   regla, `R.get` sin default corta `select_set.py` al importarse.
+   con 1.25 y 1.73 y que el DJ escuche, o sumar groove al juez. Desde la 1.23.2
+   `entrenar_criterio.py` mide el groove de los pros en el momento (1.89 por tramo, 70
+   tramos; 1.75 agrupado, n=305): **no correr `--aplicar` sin mirar eso**, porque el loop
+   va a empujar el groove hacia los pros y los sets que el DJ aprueba van mas parejos.
+2. **`energia.span_objetivo` salio del bug.** Vale 2.9: la mediana del recorrido en las
+   ventanas de referencia, que con la energia de hoy es **2.6** (IQR 2.3-2.9, antes
+   2.3-4.7). Las 6 ventanas de Digweed tenian un 1.4 y median 4.7. Propuesta (no aplicada):
+   2.9 -> 2.6, validada con armado en seco de los dos bancos. Con 4 setlists detras, la
+   evidencia es fragil en los dos sentidos.
 3. **`sonido_propio.penalizacion_por_reproducciones`** tiene CONFLICTO (relacion
    w_rep / w_lift >= 1.5 que nada hace cumplir). Apagada mientras no se encienda.
-4. **`energia.max_escalon`** (2.3) es dura y no tiene evidencia escrita. El backtest la da
-   MATIZADA: 7% de los pases de los pros con energia (n=378), 6% de lo tocado.
+4. **`energia.max_escalon`** (2.3) es dura y desde la 1.23.2 tiene evidencia: MATIZADA,
+   6.6% de los pases de los pros (n=378; con el bug daba 9.7%), 4.7% de lo tocado (n=809).
+   Por el criterio (5-15% = default con escape, no filtro) le falta el escape: hoy es un
+   filtro global sin pedido por set (la rueda ya tiene `pedido_del_set`). Para que fuera
+   SOSTENIDA el tope tendria que rondar 2.5 (p95 de los pros).
 5. **34 reglas sin lector**: criterio escrito que no corre nadie. Las que mas confunden:
    `detonantes.*` (nadie ubica detonantes), `repetidos_entre_sets_consecutivos` y
    `detonantes_repetidos_entre_sets` (el DJ el 2026-12-17: "son diferentes publicos asique
    puedo tocar cualquier cosa"), `densidad.tracks_por_hora` (select_set calcula con la
    mediana del pool x 0.93), `max_por_remixer_en_set` y `max_por_sello_en_set`. Cada una
    se cablea o se borra; no se deja escrita como si rigiera.
-6. **Dos corpus TOCADO que no dicen lo mismo.** El backtest lee `data/tocados/` (25 sets):
-   72% pegan dos temas del mismo productor. Las 71 tandas de djmdHistory dan 41%. Hasta
-   que el backtest lea el historial (`plomo.juez_pros.leer_historial`), citar los dos con
-   su n.
-7. **Copias a mano que quedan.** `reordenar_set.py` cuenta y cobra el BPM con 2.0, no con
-   `bpm.max_salto` (3.0). El comentario del termino de groove en `select_set.py` sigue
-   diciendo "236 pares, 1.25". `spotify_borrador.py` tiene su propio `tope_rueda` (podria
+6. **Copias a mano que quedan.** `reordenar_set.py` cuenta y cobra el BPM con 2.0, no con
+   `bpm.max_salto` (3.0). `spotify_borrador.py` tiene su propio `tope_rueda` (podria
    usar `R.tope`). `ordenar_como_150.py` tiene rueda y tope por artista propios **a
    proposito**: es el modelo del 150 (0 saltos de 3+, le gusta), no la regla general.
 
@@ -156,7 +168,12 @@ rueda dura y "falta una fuente externa de key" (1.23.0: la tienda y Beatport dan
 saltos que Rekordbox, 39% y 47% contra 34%; la rueda es costo, `costo_por_distancia`, y
 el backtest la da dentro de 2 errores estandar en las 8 distancias, n=324); los scripts
 que la seguian usando como tope de 2 (1.23.1). La rigidez del solver con la rueda que
-destapo el 139 era ese tope.
+destapo el 139 era ese tope. En la 1.23.2: `armonia.peso_salto_camelot` y `PESO_CAM`
+borradas juntas; el comentario "236 pares, 1.25" de `select_set.py` corregido; y los dos
+corpus TOCADO dicen lo mismo: `ingest_history.py` tiraba las 41 tandas que Rekordbox
+importa del CDJ (todas sus filas a la hora de la importacion, "dura 0 min") y pedia 8
+temas a una sesion entera. Hoy `data/tocados` tiene 73 tandas y 898 temas: pegan dos del
+mismo productor el 43.8% (djmdHistory, 71 tandas de 5+: 40.8%), no el 72% de las 25 viejas.
 
 ## La energia calculada no es la escuchada (2026-09-21)
 

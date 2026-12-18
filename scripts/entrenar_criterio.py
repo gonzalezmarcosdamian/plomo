@@ -146,15 +146,33 @@ def rasgos(energias, bpms, keys, artistas, grooves) -> dict:
     }
 
 
+def tramos_en_biblioteca(tracks: list[dict], buscar) -> list[list[tuple[dict, dict]]]:
+    """Tramos de posiciones CONSECUTIVAS con cada tema en la biblioteca: [(tema, el de la biblioteca)].
+
+    Un hueco del setlist, un ID o un tema que no esta en la biblioteca cortan el tramo. Hasta el
+    2026-12-18 los temas sin datos de la biblioteca se sacaban de ADENTRO del tramo, y los que
+    quedaban a los dos lados se median como si se hubieran mezclado.
+    """
+    tramos, actual = [], []
+    for t in sorted(tracks, key=lambda x: x["pos"]):
+        p = None if t.get("es_id") else buscar(t)
+        if p is None or (actual and t["pos"] != actual[-1][0]["pos"] + 1):
+            if len(actual) > 1:
+                tramos.append(actual)
+            actual = []
+        if p is not None:
+            actual.append((t, p))
+    if len(actual) > 1:
+        tramos.append(actual)
+    return tramos
+
+
 def objetivos() -> dict:
     """Los rasgos de los DJ de referencia, medidos en el momento."""
+    from refrescar_energia_setlists import buscador_biblioteca
     acum = {k: [] for k in ("paso_energia", "salto_groove", "paso_bpm",
                             "corr_pos_energia", "top5_artistas")}
-    # el indice de groove esta por content id; para los setlists hay que ir por
-    # titulo, asi que se reusa el mismo criterio que scripts/groove por nombre
-    idx_titulo = {}
-    for cid, v in S._GROOVE.get("tracks", {}).items():
-        idx_titulo[cid] = v
+    buscar = buscador_biblioteca()
     n = 0
     for f in sorted((RAIZ / "data" / "setlists").glob("*.json")):
         d = json.loads(f.read_text(encoding="utf-8"))
@@ -162,32 +180,20 @@ def objetivos() -> dict:
             continue
         n += 1
         tr = d["tracks"]
-        # cortar en tramos consecutivos: un hueco no es una transicion
-        tramos, actual = [], []
-        for t in tr:
-            if actual and t["pos"] != actual[-1]["pos"] + 1:
-                tramos.append(actual)
-                actual = []
-            actual.append(t)
-        tramos.append(actual)
-        for tramo in tramos:
+        # SOLO pares medidos con la misma vara: energia, BPM, key y groove salen los cuatro de
+        # la biblioteca (Rekordbox y data/groove_index.json). El BPM del setlist viene de dos
+        # fuentes, la biblioteca y muzpa, y mezclarlas inventa saltos: el paso mediano de BPM
+        # daba 2.0 con fuentes mezcladas y 1.0 con la nuestra en los dos temas. El loop
+        # persiguio ese 2.0 durante tres rondas: era ruido de medicion.
+        for tramo in tramos_en_biblioteca(tr, buscar):
             if len(tramo) < 3:
                 continue
-            # SOLO pares medidos con la misma vara. El BPM de estos setlists sale
-            # de dos fuentes: nuestra biblioteca (analisis de Rekordbox) y muzpa.
-            # Mezclarlas inventa saltos: el paso mediano de BPM da 2.0 con
-            # fuentes mezcladas y 1.0 cuando los dos temas salen de la nuestra,
-            # que es exactamente lo que ya hacian nuestros sets. El loop persiguio
-            # ese 2.0 durante tres rondas: no era una diferencia con los pros,
-            # era ruido de medicion.
-            tramo = [t for t in tramo if t.get("fuente_datos") == "biblioteca"]
-            if len(tramo) < 3:
-                continue
-            r = rasgos([t.get("energy") for t in tramo],
-                       [t.get("bpm") for t in tramo],
-                       [t.get("key") for t in tramo],
-                       [t.get("artist") for t in tramo],
-                       [None] * len(tramo))
+            ps = [p for _, p in tramo]
+            r = rasgos([p.get("energy") for p in ps],
+                       [p.get("bpm") for p in ps],
+                       [p.get("key") for p in ps],
+                       [t.get("artist") for t, _ in tramo],
+                       _groove_de([str(p.get("id")) for p in ps]))
             for k, v in r.items():
                 if v is not None:
                     acum[k].append(v)
@@ -199,10 +205,12 @@ def objetivos() -> dict:
             if r[k] is not None:
                 acum[k].append(r[k])
     obj = {k: float(np.median(v)) for k, v in acum.items() if v}
-    # el salto de groove no sale de los setlists (no todos sus temas estan en la
-    # biblioteca indexada): viene medido aparte, sobre los 236 pares que si
-    obj["salto_groove"] = S._GROOVE.get("referencia_salto_mediano", 1.25)
+    # El salto de groove sale de los mismos tramos. Hasta el 2026-12-18 se tomaba del campo
+    # `referencia_salto_mediano` del indice, que perfilar_gusto.py llena con la TOLERANCIA de la
+    # regla (groove.salto_tolerado, 1.25), no con la mediana de los pros (1.73 en la v1.23.1):
+    # el loop entrenaba hacia la regla y lo llamaba "los pros".
     obj["_n_setlists"] = n
+    obj["_n_tramos_groove"] = len(acum["salto_groove"])
     return obj
 
 
@@ -265,13 +273,14 @@ def main() -> None:
     args = ap.parse_args()
 
     obj = objetivos()
-    print(f"objetivos, medidos sobre {obj.pop('_n_setlists')} setlists de referencia:")
+    print(f"objetivos, medidos sobre {obj.pop('_n_setlists')} setlists de referencia "
+          f"(groove: {obj.pop('_n_tramos_groove')} tramos con los temas en el indice):")
     for k, v in obj.items():
         print(f"   {k:20s} {v:+.2f}")
 
     pesos = {k: float(getattr(S, k)) for k in ORDEN if k.startswith("PESO_")}
     pesos["MAX_E_STEP"] = float(S.MAX_E_STEP)
-    pesos["MAX_BPM_JUMP"] = 2.0
+    pesos["MAX_BPM_JUMP"] = float(R.get("bpm.max_salto"))   # era 2.0 a mano; la regla es 3.0 desde la 1.4.0
     pesos["VENTANA_ARCO"] = float(S.VENTANA_ARCO)
     pesos["BONUS_ARTISTA"] = float(S.BONUS_ARTISTA)
     print(f"\narranque (reglas {json.loads((RAIZ/'rules/curaduria.json').read_text(encoding='utf-8'))['_meta']['version']}): "

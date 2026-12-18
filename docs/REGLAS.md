@@ -102,8 +102,9 @@ de referencia sin b2b, sin contar las producciones del propio DJ ni el mismo tem
 listado dos veces, el **47%** repite un productor ajeno a menos de 3 temas y el
 **34%** lo pone pegado; de sus 384 repeticiones, el 18% va pegada, el 30% a menos
 de 3 y el 46% a menos de 5. Las tres separaciones posibles (2, 3 y 5) pasan el 15%
-de los pros: son restricciones nuestras. Lo tocado (71 tandas de djmdHistory): 49%
-repite a menos de 3 y 41% pega. Es como se arman los momentos de a pares (ver
+de los pros: son restricciones nuestras. Lo tocado (73 tandas de `data/tocados`,
+v1.23.2): 51% repite a menos de 3 y 44% pega; las 71 tandas de 5+ de djmdHistory
+dan 49% y 41%. Es como se arman los momentos de a pares (ver
 abajo). `separacion_minima` quedó en 1 y `separacion_minima_codigo` se borró; lo
 que limita la repetición es el tope por artista.
 Armando en seco 9 sets con tope 4, el solver pegó un par del mismo productor en
@@ -123,13 +124,17 @@ tocado en el 25% (18 de 71): no hay regla para eso y por ahora no hace falta.
 Sin estas, el optimizador produce sets que se ven bien en la planilla y son
 injugables. Están implementadas en `select_set.py` como condiciones duras:
 
-1. Escalón de energía **<= 2.3** entre tracks consecutivos
+1. Escalón de energía **<= 2.3** entre tracks consecutivos. Medido el 2026-12-18
+   (v1.23.2): los pros lo pasan en el 6.6% de sus pases (n=378) y lo tocado en el
+   4.7% (n=809). Es un default con excepciones, no una ley; con la energía de
+   septiembre daba 9.7% porque el bug del 1.4 fabricaba escalones de 4 y 5 puntos.
 2. **El cierre NO baja del arranque** (`energia.cierre_no_baja_del_inicio`). El DJ,
    2026-09-23: *"quiero que no baje"*. Acá decía lo contrario —"el cierre baja al
    menos 0.6 del pico, nunca terminar arriba"— que era `baja_minima_al_cierre`,
    en **0.0** desde la v1.12.0 justamente porque forzaba a que los ocho sets de la
    noche terminaran bajando.
-3. Retroceso de energía durante la subida hasta **1.8** (decía 0.4)
+3. Retroceso de energía durante la subida hasta **1.8** (decía 0.4). Los pros bajan
+   más de 1.8 antes del 60% del set en el 7.7% de esos pases (n=246, 2026-12-18)
 4. BPM **±3.0** entre consecutivos (decía ±2). La key **ya no es dura**: ver abajo.
 5. Penalizar quedarse en la misma key más de 2 tracks seguidos (es un costo)
 
@@ -178,7 +183,9 @@ topean si el config del set pide `max_camelot` (`R.tope` y
 `plomo.rules.pedido_del_set`: el 159 y el 154 piden 1, el 143 pide 4).
 `spotify_borrador.py` pasó en la misma tanda. La excepción a propósito es
 `ordenar_como_150.py`: es el modelo del 150 (rueda a 2 = 15, a 3 o más prohibido),
-no la regla general.
+no la regla general. En la v1.23.2 se borró `armonia.peso_salto_camelot`, el precio
+fijo por paso que ya no cobraba nadie, junto con `PESO_CAM`, la constante de
+`select_set.py` que lo leía sin usarlo.
 
 Lo que cambió en las salidas, en seco y contra el juez de los pros:
 - `reemplazar.py`, lugar por lugar en el 168 y el 169: antes elegía lo que estaba
@@ -240,6 +247,30 @@ al DJ van más parejos que los pros: 150 1.03, 168 1.08, 159 1.56. El valor qued
 que cambió es su porqué (ya no es "la mediana de los pros") y `perfilar_gusto.py` lo
 lee de la regla en vez de tenerlo a mano. Subirlo a 1.73 no se puede validar con
 `medir_contra_referencia`, que no mide groove.
+
+`entrenar_criterio.py` tomaba ese 1.25 como "el objetivo de los pros" (lo leía del
+índice, donde `perfilar_gusto.py` copia la regla). Desde la v1.23.2 lo mide en el
+momento, sobre posiciones consecutivas con los dos temas en el índice: **1.89** de
+mediana por tramo (70 tramos, que es como mide nuestros sets) y 1.75 agrupando los
+pares (n=305 de 78 setlists).
+
+### La energía de referencia, sin el bug (2026-12-18, v1.23.2)
+
+Los setlists guardaban la energía del día que se cargaron, con 22 temas en el 1.4
+del bug (resuelto el 17/12). `scripts/refrescar_energia_setlists.py` la relee de la
+biblioteca: cambiaron 123 temas de 56 setlists (16 del bug a un número, 6 a `E:?`,
+23 re-medidos y 78 que entraron a la biblioteca después de cargarlos). Un `E:?`
+queda en `null` con `energia_sin_medir`: es faltante, no cero. Volver a correrlo
+cada vez que cambie la fórmula o entren temas.
+
+El backtest no se movió (ya releía la energía de la biblioteca). `medir_contra_referencia`,
+que la lee del archivo, sí: con los mismos sets, los 30 momentos pasan de 66/90 a
+81/90. **No mejoraron los sets: cambió la vara.** El 1.4 metía picos hacia abajo
+que hacían ver a los pros más zigzagueantes y con más recorrido. Y la vara es
+finita: las ventanas de 8 a 18 temas con energía salen de **4 setlists** (Emi
+Galván, Ezequiel Arias, Digweed Transitions, Mariano Mellino), así que pasar el
+techo del 80% no dice nada. El `span_objetivo` de 2.9 salía de ahí: las 6
+ventanas de Digweed tenían un 1.4 y medían 4.7; sin el bug, la mediana es 2.6.
 
 ### Caja, no playlist
 

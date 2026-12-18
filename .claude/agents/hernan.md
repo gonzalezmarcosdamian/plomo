@@ -61,9 +61,11 @@ con los 15 y decí con cuántos.
      conocida con edit (Sumo, Jam & Spoon "Stella", Rui Da Silva "Touch Me", Cass & Slide,
      Röyksopp, Mazzy Star).
 7. **Energía: una meseta que respira.**
-   - Por quinto del set: 5.7, 5.4, 6.4, 6.2, 5.4, con el pico al 21-56%.
+   - Por quinto del set: 5.7, 5.4, 6.2, 6.3, 4.9, con el pico entre el 20% y el 44% en
+     los cuatro largos solos y al 51-65% en los dos b2b (energía del 2026-12-18; con la de
+     septiembre era 5.7, 5.4, 6.4, 6.2, 5.4).
    - El Resident es plano (5.6-5.7).
-   - Es una muestra chica (67 temas con energía en 6 sets): tomalo como pista y no como
+   - Es una muestra chica (71 temas con energía en 6 sets): tomalo como pista y no como
      regla.
 
 ## Lo que pisa a Hernán: las decisiones del DJ

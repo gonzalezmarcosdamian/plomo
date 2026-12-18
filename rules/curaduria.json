@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "version": "1.23.1",
+  "version": "1.23.2",
   "creado": "2026-09-07",
   "que_es": "Las reglas de curaduria de sets como DATO, no como constante hardcodeada. Cada regla lleva su valor, su porque y su evidencia. El agente analista las desafia con backtest_rules.py y propone cambios; el cambio lo aprueba el humano y queda versionado aca.",
   "como_se_cambia": "1) backtest_rules.py mide la regla contra setlists reales y contra los sets propios ya tocados. 2) Si la evidencia contradice la regla, se propone un valor nuevo con el numero que lo justifica. 3) Aprobado el cambio: se sube version, se mueve el valor viejo a historial y se escribe la evidencia.",
@@ -158,6 +158,48 @@
      }
     ],
     "medido_al_aplicar": "Ningun valor ni ningun duro cambia (verificado regla por regla contra la 1.23.0): select_set.py arma lo mismo y medir_contra_referencia no se mueve. En seco, version vieja contra nueva: REEMPLAZAR (un lugar por vez, --desde el target): el elegido cambia en 19 de 24 lugares del 168 y 15 de 19 del 169. Rueda de cada elegido contra sus vecinos, 168: {0:6, 1:16, 2:22} -> {0:17, 1:21, 2:1, 3:3, 4:3, 5:1}; 169: {0:4, 1:14, 2:18} -> {0:16, 1:12, 2:1, 3:5, 4:2}. Antes elegia en el borde (la mitad a 2 pasos, porque hasta 2 era gratis); contra los pros (0/1/2/3+ = 32/22/13/34%) la distancia de variacion total baja de 0.52 a 0.29 y de 0.54 a 0.24. El lugar 13 del 168 no tenia candidato y ahora tiene. REORDENAR_SET y REORDENAR_GROOVE sobre 150, 159, 168 y 169 (8 ordenes), juzgados con plomo.juez_pros: el juez daba 5 fuera de los pros y ahora 4 de esos 5 quedan dentro (sigue fuera el 159 con reordenar_set: 0% -> 5% de ventanas igual de raras); ninguno empeora. Los dos scripts ya le cambiaban el orden al 150 con la version vieja (tres saltos de BPM de 3 a 5 contaban como flojos) y la nueva lo hace con dos saltos de rueda de 5: los sets tocados (150, 159) no se reescriben sin --forzar. BUILD_ARBOL navidad: salida identica. SET_DESDE_SETLIST tocable: Guy J en Forja, mismas 12 anclas de 18 en otro orden con 4 saltos de BPM de 3 (el juez: OK en los dos, 'nada fuera' el nuevo); Ezequiel Arias Limbo 039 identico. BACKTEST: la rueda deja de salir REFUTADA y sale COSTO QUE SIGUE A LOS PROS (8 de 8 distancias dentro de 2 errores estandar, n=324); separacion: pros 33.6% pegan y 47.4% repiten a menos de 3 (137 sets), lo tocado de data/tocados 72% y 76% (25), lo propio 25.6% y 33.8% (133, circular)."
+   },
+   {
+    "version": "1.23.2",
+    "fecha": "2026-12-18",
+    "tema": "los datos de referencia al dia: energia sin el bug en los setlists, lo tocado completo; ningun valor cambia",
+    "cambios": [
+     {
+      "regla": "armonia.peso_salto_camelot",
+      "antes": {
+       "valor": 0.5,
+       "porque": "Costo por hop de rueda dentro de lo permitido. Bajo a proposito: el arco de energia manda sobre Camelot.",
+       "_estado": "Desde la v1.23.1 no lo cobra ningun calculo: select_set.py y pool_paralelo.py (v1.23.0) y reordenar_set.py y sim_sonido_propio.py (v1.23.1) cobran armonia.costo_por_distancia. Lo unico que queda es la constante PESO_CAM de select_set.py, que se lee y no se usa. Borrar la regla y esa constante juntas: si se borra solo la regla, R.get sin default corta select_set.py al importarse."
+      },
+      "despues": "eliminada",
+      "por_que": "desde la 1.23.1 no la cobraba nadie; se borra junto con PESO_CAM de select_set.py, su unico lector (que la leia y no la usaba)"
+     },
+     {
+      "regla": "energia.max_escalon (evidencia)",
+      "antes": "PENDIENTE",
+      "despues": "pros 6.6% (n=378), lo tocado 4.7% (n=809): MATIZADA; valor 2.3 sin cambio",
+      "por_que": "era la unica regla dura sin evidencia escrita (HIGIENE del backtest)"
+     },
+     {
+      "regla": "energia.max_retroceso_en_subida, energia.span_objetivo, energia.caida_post_pico_pct, energia.techo_pro (evidencia)",
+      "antes": "medidas el 2026-09 con 22 temas de los setlists en el 1.4 del bug",
+      "despues": "remedidas con la energia de hoy; valores sin cambio",
+      "por_que": "un porque desactualizado se cita como si fuera medicion; span_objetivo (2.9) salia de ventanas infladas por el bug y hoy da 2.6"
+     },
+     {
+      "regla": "repeticion.separacion_minima (evidencia)",
+      "antes": "lo tocado de data/tocados: 25 sets, 72% pegan y 76% repiten a menos de 3",
+      "despues": "73 tandas, 43.8% y 50.7% (las 71 de djmdHistory: 40.8% y 49.3%); valor 1 sin cambio",
+      "por_que": "data/tocados se quedo en el 2026-09-04: ingest_history.py tiraba las tandas del CDJ"
+     },
+     {
+      "regla": "groove.salto_tolerado (lee)",
+      "antes": "entrenar_criterio.py tomaba referencia_salto_mediano del indice (la tolerancia, 1.25) como objetivo de los pros",
+      "despues": "entrenar_criterio.py mide el groove de los pros en el momento: 1.89 por tramo (70 tramos), 1.75 agrupado (n=305); valor 1.25 sin cambio",
+      "por_que": "el loop entrenaba hacia la regla y lo llamaba los pros"
+     }
+    ],
+    "medido_al_aplicar": "Ningun valor ni ningun duro cambia (verificado regla por regla contra la 1.23.1); select_set.py arma lo mismo. Lo que cambio son los DATOS. (1) data/tocados: de 25 tandas y 340 temas a 73 tandas y 898 temas (ingest_history.py: las 41 tandas que Rekordbox importa del CDJ llegan con todas sus filas a la misma hora y el filtro las tiraba como 'dura 0 min'; piso unico de 5 temas). Backtest TOCADO antes -> despues: rueda pasa de 2 28.3% (n=315) -> 28.6% (n=825); BPM > 3 4.2% -> 4.7%; escalon > 2.3 6.3% (n=301) -> 4.7% (n=809); pico mediana 57% -> 58%; cierran cerca del pico 4% -> 19%; terminan abajo del arranque 32% -> 39%; pegan dos del mismo productor 72% -> 43.8% y repiten a menos de 3 76% -> 50.7% (las 71 tandas de djmdHistory daban 40.8% y 49.3%: los dos corpus TOCADO ya dicen lo mismo). (2) data/setlists: energia releida de la biblioteca (refrescar_energia_setlists.py) en 123 temas de 56 setlists: 22 del bug (16 a un numero, 6 a E:?), 23 re-medidos, 78 que hoy estan en la biblioteca. El backtest de REFERENCIA no se mueve (ya releia la energia de la biblioteca). medir_contra_referencia, que la lee del archivo, con los mismos targets: momentos 109-138 66/90 -> 81/90 (autocorrelacion 17 -> 29, corr posicion-energia 24 -> 26, rango 25 -> 26); banco de 9 (139-141, 146-148, 153, 158, 159) 15/27 -> 18/27. Nuestros sets no cambiaron: cambio la vara. Las ventanas de referencia salen de 4 setlists; el techo de 80% no se puede leer con esa n."
    }
   ]
  },
@@ -176,11 +218,6 @@
    "porque": "Quedarse mas de 2 tracks en la misma tonalidad aplana el set. Se penaliza desde la tercera repeticion.",
    "evidencia": "Criterio propio, sin medir.",
    "_nota": "Tenia un campo `peso: 1.2` que NINGUN codigo lee: R.get() devuelve `valor`. El peso que usa el solver es la regla hermana `armonia.penal_misma_key_desde_peso`. Estaba escrito dos veces y editar el de adentro no hacia nada."
-  },
-  "peso_salto_camelot": {
-   "valor": 0.5,
-   "porque": "Costo por hop de rueda dentro de lo permitido. Bajo a proposito: el arco de energia manda sobre Camelot.",
-   "_estado": "Desde la v1.23.1 no lo cobra ningun calculo: select_set.py y pool_paralelo.py (v1.23.0) y reordenar_set.py y sim_sonido_propio.py (v1.23.1) cobran armonia.costo_por_distancia. Lo unico que queda es la constante PESO_CAM de select_set.py, que se lee y no se usa. Borrar la regla y esa constante juntas: si se borra solo la regla, R.get sin default corta select_set.py al importarse."
   },
   "penal_misma_key_desde_peso": {
    "valor": 1.2,
@@ -232,11 +269,12 @@
    "valor": 2.3,
    "duro": true,
    "porque": "Un escalon mayor lo nota el publico como corte. La continuidad la sostiene la energia, no la key. | 2026-09-23: el loop probo 1.8, 2.3 y 2.8 y las tres EMPEORAN (perdida 3.107 contra 2.467). La hipotesis era que este techo era lo que nos dejaba dando pasos de 0.55 contra 1.00 de los pros; queda refutada, el freno esta en el costo y no aca. | 2026-09-23, segunda vuelta: con ventana_arco en 3 el techo de 2.3 MEJORA, al reves que cuando el arco tiraba de cada tema. Tiene sentido: si la tendencia la gobierna la ventana, el tema suelto puede saltar mas sin desarmar el arco.",
-   "evidencia": "PENDIENTE"
+   "evidencia": "2026-12-18, backtest_rules.py (pases de posiciones CONSECUTIVAS con energia en los dos temas, energia releida de la biblioteca de hoy): REFERENCIA 6.6% de los pases pasan 2.3 (n=378 de 159 setlists; p90 2.1, p95 2.5, maximo 4.5). Con la energia de septiembre, que tenia 22 temas en el 1.4 del bug, daba 9.7% (n=339; p95 3.6, maximo 6.4): un 1.4 entre dos temas de 6 son dos escalones de 4.6. LO TOCADO (73 tandas de djmdHistory, n=809): 4.7%. Veredicto MATIZADA (entre 5% y 15%): vale como default con escape, no como ley. Para que fuera SOSTENIDA (<5%) el tope tendria que rondar 2.5, el p95 de los pros. El valor no se toco."
   },
   "max_retroceso_en_subida": {
    "valor": 1.8,
-   "porque": "Backtest sobre 133 pares consecutivos de referencia anteriores al 60% del set (11 DJs, 24 setlists, energia de biblioteca en los dos temas): 0.9 lo violan el 25.6% y 1.8 el 11.3%. Por el criterio del proyecto, arriba del 15% no es ley del genero sino restriccion propia. Lo que destapo el numero: nuestros ocho sets tenian CERO bajadas de 1.2 o mas en el primer tercio contra el 23% de la referencia, y su bajada mas grande era 0.9, o sea exactamente este techo. El DJ escuchaba 'se cae' no porque bajaramos de mas sino porque en 83 minutos nada aflojaba nunca, y despues la primera bajada real llegaba sin nada que la precediera."
+   "porque": "Backtest sobre 133 pares consecutivos de referencia anteriores al 60% del set (11 DJs, 24 setlists, energia de biblioteca en los dos temas): 0.9 lo violan el 25.6% y 1.8 el 11.3%. Por el criterio del proyecto, arriba del 15% no es ley del genero sino restriccion propia. Lo que destapo el numero: nuestros ocho sets tenian CERO bajadas de 1.2 o mas en el primer tercio contra el 23% de la referencia, y su bajada mas grande era 0.9, o sea exactamente este techo. El DJ escuchaba 'se cae' no porque bajaramos de mas sino porque en 83 minutos nada aflojaba nunca, y despues la primera bajada real llegaba sin nada que la precediera.",
+   "evidencia": "2026-12-18, con la energia de hoy (sin el 1.4 del bug): pases consecutivos hasta el 60% del set, 159 setlists: bajan mas de 1.8 el 7.7% (n=246; con la energia de septiembre 9.0%, n=223) y mas de 0.9 el 22.8%. LO TOCADO (73 tandas): 5.9% y 17.5% (n=457). El 11.3% de n=133 del porque no se reproduce, pero la lectura no cambia: 0.9 pasa el 15% de los pros, 1.8 queda entre 5 y 15%."
   },
   "baja_minima_al_cierre": {
    "valor": 0.0,
@@ -250,7 +288,7 @@
    "valor": 0.5,
    "anterior": 0.3,
    "porque": "Cuanto del rango se baja despues del pico.",
-   "evidencia": "2026-09-19: los sets de referencia bajan 1.62 puntos desde el pico contra 1.23 los propios, y el 39% de los propios terminan arriba del 90% del pico contra el 15% de la referencia."
+   "evidencia": "2026-09-19: los sets de referencia bajan 1.62 puntos desde el pico contra 1.23 los propios, y el 39% de los propios terminan arriba del 90% del pico contra el 15% de la referencia. | 2026-12-18, energia de hoy, sets de referencia con 5+ temas con energia (n=86): del pico al ultimo tema bajan 0.95 de mediana (media 1.25), y la fraccion del rango que se baja al final tiene mediana 0.35 (la regla pide 0.5). LO TOCADO (71 tandas): 1.10 y 0.44. El 1.62 de septiembre no se reproduce (con la energia vieja da 0.95 y media 1.31). El valor no se toco."
   },
   "peso_desvio_arco": {
    "valor": 4.0,
@@ -290,7 +328,7 @@
   "span_objetivo": {
    "valor": 2.9,
    "porque": "Cuanta energia recorre el set de punta a punta. Es lo unico GLOBAL que mira el solver: todos los demas terminos son locales —por transicion o por posicion— y por eso nadie estaba pidiendo el recorrido. La banda del arco PERMITE alejarse del centro, pero permitido no es preferido: sin premio, el solver se queda donde estan los temas armonicamente mas comodos, que es el centro denso del pool.",
-   "evidencia": "Mediana del recorrido de energia en ventanas de 8 a 18 tracks consecutivos de los setlists de referencia (n=19, IQR 2.3 a 4.7)."
+   "evidencia": "Mediana del recorrido de energia en ventanas de 8 a 18 tracks consecutivos de los setlists de referencia (n=19, IQR 2.3 a 4.7). | 2026-12-18, con la energia de hoy: mediana 2.6 (n=20 ventanas, IQR 2.3 a 2.9, p10-p90 2.1 a 4.2). El 2.9 y el techo de 4.7 salian del bug: las 6 ventanas del Digweed Transitions tenian un tema en 1.4 y median 4.7; con su energia real miden 2.6 y 1.7. OJO: las ventanas salen de solo 4 setlists (Emi Galvan Oasis, Ezequiel Arias Dahaus x Fruta, Digweed Transitions, Mariano Mellino), la n efectiva es 4. El valor no se toco: bajarlo a 2.6 es una propuesta que pide armado en seco."
   },
   "span_peso": {
    "valor": 0.4,
@@ -299,7 +337,8 @@
   },
   "techo_pro": {
    "valor": 6.9,
-   "porque": "p90 de los pros; su mediana es 5.7. Nuestros sets iban de 6.0 a 7.2 de mediana y tocaban 8.2-8.5 arriba: tocabamos MAS FUERTE que la referencia todo el tiempo, que es lo que el DJ escucho como 'muy pasados'. Medido el 2026-09-23 sobre 487 temas de los setlists de referencia con BPM y 358 con energia. El DJ escucho los sets y dijo 'estan o muy oscuros o muy pasados o muy lentos'. Las tres cosas estaban medidas y ninguna era un par de temas sueltos."
+   "porque": "p90 de los pros; su mediana es 5.7. Nuestros sets iban de 6.0 a 7.2 de mediana y tocaban 8.2-8.5 arriba: tocabamos MAS FUERTE que la referencia todo el tiempo, que es lo que el DJ escucho como 'muy pasados'. Medido el 2026-09-23 sobre 487 temas de los setlists de referencia con BPM y 358 con energia. El DJ escucho los sets y dijo 'estan o muy oscuros o muy pasados o muy lentos'. Las tres cosas estaban medidas y ninguna era un par de temas sueltos.",
+   "evidencia": "2026-12-18, energia de hoy: 1068 apariciones de temas de los setlists con energia de la biblioteca, mediana 5.9 y p90 7.1 (el porque dice 5.7 y 6.9, medidos el 2026-09-23 con el bug). Nadie la lee: editarla no cambia nada."
   },
   "ventana_arco": {
    "valor": 3,
@@ -349,7 +388,7 @@
    "valor": 1,
    "duro": true,
    "porque": "Cuantas posiciones tiene que haber entre dos temas del mismo productor (contando remixers). En 1 pueden ir pegados: es como los pros arman los momentos de a pares, y es como el DJ pidio armar el 2026-12-13: de a dos o tres temas que van juntos, como el 150. Lo que limita la repeticion es max_por_artista_en_set, que sigue en 4. Si se sube de 1, select_set.py la aplica.",
-   "evidencia": "2026-12-18, corregida en la v1.23.1 con scripts/backtest_rules.py (que ahora la mide en los tres corpus). 137 setlists de referencia sin b2b, sin las producciones del propio DJ del set ni el mismo tema listado dos veces: 65 (47.4%) repiten un productor a menos de 3 temas, lo que prohibia el MIN_GAP=3 del codigo; 46 (33.6%) lo ponen pegado. De sus 384 repeticiones, el 18.5% esta pegada, el 29.9% a menos de 3 y el 45.8% a menos de 5 (lo que prohibia el 5 escrito). Con b2b (159 sets): 32.7% pegan y 46.5% repiten a menos de 3. Las tres separaciones (2, 3 y 5) pasan el 15% de las repeticiones de los pros: son restricciones nuestras, no del genero, y el valor 1 se sostiene. LO TOCADO: en las 71 tandas de 5+ temas de djmdHistory, 40.8% pegan y 49.3% repiten a menos de 3 (igual que en la v1.23.0: el historial no tiene temas duplicados); en data/tocados (25 sets, el corpus del backtest) 72% pegan y 76% repiten a menos de 3, con 51.3% de sus 193 repeticiones pegadas. Matiza, no refuta. Tres seguidos del mismo productor: pros 2.9% de los sets (4 de 137; la v1.23.0 decia 8.8%, con los duplicados), tocado 25% (18 de 71 tandas). LO PROPIO (133 sets, circular): 25.6% pegan. CORRECCION: la evidencia de la v1.23.0 decia 66.4% y 44.5% (y 52.7% / 64.9% de 636 repeticiones) porque contaba el mismo tema listado dos veces como dos temas del mismo productor: hay 226 temas repetidos dentro de su setlist, 73 pegados a si mismos (un ID largo partido en dos por el tracklist). La decision no cambia."
+   "evidencia": "2026-12-18, corregida en la v1.23.1 con scripts/backtest_rules.py (que ahora la mide en los tres corpus). 137 setlists de referencia sin b2b, sin las producciones del propio DJ del set ni el mismo tema listado dos veces: 65 (47.4%) repiten un productor a menos de 3 temas, lo que prohibia el MIN_GAP=3 del codigo; 46 (33.6%) lo ponen pegado. De sus 384 repeticiones, el 18.5% esta pegada, el 29.9% a menos de 3 y el 45.8% a menos de 5 (lo que prohibia el 5 escrito). Con b2b (159 sets): 32.7% pegan y 46.5% repiten a menos de 3. Las tres separaciones (2, 3 y 5) pasan el 15% de las repeticiones de los pros: son restricciones nuestras, no del genero, y el valor 1 se sostiene. LO TOCADO: en las 71 tandas de 5+ temas de djmdHistory, 40.8% pegan y 49.3% repiten a menos de 3 (igual que en la v1.23.0: el historial no tiene temas duplicados); en data/tocados (25 sets, el corpus del backtest) 72% pegan y 76% repiten a menos de 3, con 51.3% de sus 193 repeticiones pegadas. Matiza, no refuta. Tres seguidos del mismo productor: pros 2.9% de los sets (4 de 137; la v1.23.0 decia 8.8%, con los duplicados), tocado 25% (18 de 71 tandas). LO PROPIO (133 sets, circular): 25.6% pegan. CORRECCION: la evidencia de la v1.23.0 decia 66.4% y 44.5% (y 52.7% / 64.9% de 636 repeticiones) porque contaba el mismo tema listado dos veces como dos temas del mismo productor: hay 226 temas repetidos dentro de su setlist, 73 pegados a si mismos (un ID largo partido en dos por el tracklist). La decision no cambia. | 2026-12-18 (v1.23.2): data/tocados se regenero con las tandas que Rekordbox importa del CDJ: 73 tandas, 43.8% pegan y 50.7% repiten a menos de 3; de sus 300 repeticiones, 47.0% pegadas, 62.7% a menos de 3 y 83.7% a menos de 5. Ya coincide con las 71 tandas de djmdHistory (40.8% y 49.3%): el 72% salia de 25 tandas largas de junio a septiembre."
   },
   "repetidos_entre_sets_consecutivos": {
    "valor": 0,
@@ -1183,7 +1222,7 @@
    "valor": 1.25,
    "porque": "Hasta donde el salto de groove entre dos consecutivos (densidad + graves, normalizados por los desvios de data/groove_index.json) no paga; arriba de esto, select_set.py cobra (salto - 1.25) * peso_continuidad. Nacio el 2026-09-23 como la mediana de los pros (236 pares). Hoy NO es la mediana de los pros: es mas parejo que ellos, igual que los sets que le gustan al DJ. Nuestros sets del cumple daban 1.68 a 2.37; el 140, el unico que el DJ elogio entero, era el mas cercano al pro con 1.68.",
    "evidencia": "2026-12-18, remedido con el indice de hoy (2769 temas, desvios densidad 2.237 y graves 10.879): los PROS, en pares de posiciones consecutivas de data/setlists con los dos temas en el indice (cruce por plomo.matching.clave), mediana 1.73 (n=259 de 67 setlists; p25 0.98, p75 2.50, p90 3.22): el 62.9% de sus pases pasa 1.25. LO TOCADO (djmdHistory, 115 tandas): 1.72 (n=813). Los sets que le gustan al DJ: 150 1.03, 168 1.08, 159 1.56 (circular: el solver o el DJ los armaron con esta regla). El 1.25 no se reproduce ni con el indice del 2026-09-23 (1584 temas): da 1.60 sobre los 41 setlists de entonces (n=88) y 1.52 sobre los de hoy; los 236 pares de la medida original salieron de un cruce que ya no existe. NO se cambia el valor: subirlo a 1.73 lo pone a la par de los pros pero lejos de lo que el DJ aprueba, y medir_contra_referencia no mide groove, asi que no hay con que validar el cambio. Para decidirlo hace falta armar en seco el banco con 1.25 y 1.73 y que el DJ escuche, o una medida de groove en el juez de los pros.",
-   "lee": "select_set.py (SALTO_GROOVE) y perfilar_gusto.py, que la copia al indice como referencia_salto_mediano (lo lee entrenar_criterio.py como el objetivo de groove: hoy entrena hacia la tolerancia, no hacia la mediana de los pros)"
+   "lee": "select_set.py (SALTO_GROOVE) y perfilar_gusto.py, que la copia al indice como referencia_salto_mediano. Desde la 1.23.2 entrenar_criterio.py ya no usa ese campo: mide el groove de los pros en el momento, sobre posiciones consecutivas con los dos temas en el indice (1.89 de mediana por tramo, 70 tramos; agrupado 1.75, n=305 pares de 78 setlists)."
   },
   "peso_continuidad": {
    "valor": 4.0,
