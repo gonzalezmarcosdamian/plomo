@@ -465,5 +465,15 @@
     ]
    }
   ]
+ },
+ "_tramo_sin_breakdown": {
+  "despues_de": "142248341",
+  "despues_de_titulo": "Empathy",
+  "antes_de": "183884287",
+  "antes_de_titulo": "Mesopotamia",
+  "tope": 16,
+  "textual": "necesito que cambies de desde in the ocean hasta mesopotamia, de nuevo , sin tocar mesopotamia, quiero que no haya breackdown tan largos, energeticamente estan bien, pero cambialos",
+  "fecha": "2026-12-15",
+  "como_se_lee": "El tramo son los temas entre Empathy y Mesopotamia, sin contar a ninguno de los dos (In The Ocean era el primero despues de Empathy). Va por content_id para que no se corra cuando entra o sale un tema. cambiar_tema.py avisa si un tema que entra en este tramo tiene un corte por bombo de mas compases que el tope; en el resto del set el corte es un dato (los pros pasan 16 compases sin bombo en el 89% de sus temas y el DJ en el 93%)."
  }
 }
