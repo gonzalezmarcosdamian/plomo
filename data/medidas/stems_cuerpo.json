@@ -3734,6 +3734,25 @@
 "bpm": 123.0,
 "key": "4A"
 },
+"32081699": {
+"hat_contra": 1.6642777919769287,
+"hat_abierto": 1.508195400238037,
+"clap_24": 1.378616452217102,
+"bajo_octavas": 0.14018691588785046,
+"bajo_mov": 4.639566395663957,
+"bajo_notas": 6,
+"mel_centroide": 423.89612580036857,
+"mel_1_4k": 0.10933195054531097,
+"mel_ataque": 0.2192850112915039,
+"mel_sincopa": 1.0289945602416992,
+"mel_nivel": -21.860395156261024,
+"mayor_menos_menor": -0.17631866140713187,
+"acordes_cambio": 0.021019160747528076,
+"desde": 244.8475283446712,
+"nombre": "Kasey Taylor, Stereo Und - Lose Your Mind (Original Mix)",
+"bpm": 123.0,
+"key": "9A"
+},
 "33253510": {
 "hat_contra": 1.8067060654291405,
 "hat_abierto": 1.582953898147106,

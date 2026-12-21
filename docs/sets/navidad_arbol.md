@@ -1,13 +1,13 @@
 # NAVIDAD 2026 · Árbol
 
-> **Al 17/12:** esta hoja es la del 168 v24 (2h11), sin Earthrise, con Magma (#11), Crisopea (#15) y Lost in My Head (#17),
-> y la del 169 v18 (1h43), también sin Earthrise.
+> **Al 21/12:** esta hoja es la del 168 v25 (2h16) y la del 169 v19 (1h48). Los dos cierran ahora con Lose Your Mind, después
+> de Your Love. En Rekordbox y en el pen está todavía la versión anterior, sin ese tema.
 > En Rekordbox y en el pen todo lo de Navidad vive junto, arriba de todo en `0 Fechas`:
 > `0 Fechas / NAVIDAD 2026`, con el 168, este árbol, el pool del 168, el 169, el 165 con su pool, el 166 y el 167, en ese orden.
 
 La receta está en `data/arboles/navidad.json` y se rearma con `python scripts/build_arbol.py navidad --escribir`.
 
-Es el 165 y el 168 v24 cruzados. Arrancan igual, terminan igual y en el medio
+Es el 165 y el 168 v25 cruzados. Arrancan igual, terminan casi igual (el 168 suma Lose Your Mind) y en el medio
 se puede pasar de uno al otro en los nudos.
 
 ```
@@ -40,13 +40,21 @@ se puede pasar de uno al otro en los nudos.
                                                     Tangiers · Mantra ·
                                                     Permission · Estimulo
               └─────────────────────┬─────────────────────┘
-       5 · CIERRE    desde 4B: Through The Clouds → Your Love
-                     desde 4A: Mui → Your Love
+       5 · CIERRE    desde 4B: Through The Clouds → Your Love → Lose Your Mind
+                     desde 4A: Mui → Your Love → Lose Your Mind (o cortás en Your Love, como el 165)
 ```
 
-Las ramas A son tu 165 tal como lo depuraste. Las B son el 168 v24. Cada lista lleva el tema por el que se entra y sus minutos.
+Las ramas A son tu 165 tal como lo depuraste. Las B son el 168 v25. Cada lista lleva el tema por el que se entra y sus minutos.
 
-## Lo último (17/12, 3)
+## Lo último (21/12)
+
+En el CDJ hiciste Estimulo > Your Love > Lose Your Mind. Te pregunté si sacaba Through The Clouds y dijiste: "no saque agrega".
+
+- Entra Lose Your Mind al final del 168 (#25) y del 169 (#20). No sale nadie. Juez de los pros: bien en los dos.
+- En el árbol va al final de la rama 5. Los caminos con parte del 168 ganan unos 5 minutos; el del 165 solo termina en Your Love.
+- Por mis medidas el pase es lejano (6 pasos de rueda y un corte de 32 compases). Queda porque lo tocaste así.
+
+## Antes (17/12, 3)
 
 Dijiste de Earthrise: "no me gusta y saque esa", y de Empathy > Shimo Kitazawa: "sonaba bien esa transicion".
 
@@ -215,17 +223,17 @@ progressive y melodic house, más bailable (más sub y menos medios que el tema 
 | Camino | Temas | Duración |
 |---|---|---|
 | A · A · A (= el 165) | 20 | 1h48 |
-| B · B · B (= el 168) | 24 | 2h11 (la mezcla entera medida: 2h11) |
-| A · A · B | 28 | 2h32 |
-| A · B · A (entra por Inferno) | 22 | 2h02 |
-| A · B · B (entra por Inferno) | 23 | 2h04 |
-| B · A · A (con Shimo Kitazawa antes de Olimpo) | 18 | 1h39 |
-| B · A · A tarde (de Shimo Kitazawa a Inferno y Olimpo) | 22 | 2h01 |
-| B · A · B | 26 | 2h22 |
-| B · B · A | 23 | 2h09 |
-| A · A, atajo Aria → Permission | 18 | 1h35 |
-| B · A, atajo Aria → Permission | 16 | 1h25 |
-| A Better Place → Shimo Kitazawa (saltea Magma) | 24 | 2h09 |
+| B · B · B (= el 168) | 25 | 2h17 (la mezcla entera medida: 2h16) |
+| A · A · B | 29 | 2h37 |
+| A · B · A (entra por Inferno) | 23 | 2h07 |
+| A · B · B (entra por Inferno) | 24 | 2h09 |
+| B · A · A (con Shimo Kitazawa antes de Olimpo) | 19 | 1h44 |
+| B · A · A tarde (de Shimo Kitazawa a Inferno y Olimpo) | 23 | 2h06 |
+| B · A · B | 27 | 2h28 |
+| B · B · A | 24 | 2h15 |
+| A · A, atajo Aria → Permission | 19 | 1h40 |
+| B · A, atajo Aria → Permission | 17 | 1h31 |
+| A Better Place → Shimo Kitazawa (saltea Magma) | 25 | 2h14 |
 
 ## Los puentes
 

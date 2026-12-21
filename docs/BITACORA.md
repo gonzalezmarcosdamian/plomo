@@ -9,6 +9,20 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-12-21 (4) — 168 v25 y 169 v19: Lose Your Mind al final, en Spotify
+
+**El DJ:** "no saque agrega", a si sacaba Through The Clouds y cerraba con Lose Your Mind, como lo toco en el CDJ.
+
+- **Entra Lose Your Mind** al final del 168 (#25, v25, 25 temas, 136:36) y del 169 (#20, v19, 20 temas, 108:15), despues de Your
+  Love. No sale nadie. Los nombres no cambian: redondean igual. En el arbol, al final de la rama 5; el camino AAA sigue
+  siendo el 165 y termina en Your Love.
+- Juez de los pros: OK en los dos. Dato: por stems el pase da 2.69, 6 pasos de rueda, y el tema tiene un corte de 32
+  compases. Manda que lo toco asi y lo pidio.
+- **Publicado en Spotify** (25/25 y 20/20). Rekordbox y el pen siguen en v24 y v18: se pasan cuando lo pida.
+- GitHub al dia hasta ab0fee1 (86 commits y 5 etiquetas; repo publico, revisado sin claves ni datos personales nuevos).
+
+---
+
 ## 2026-12-21 (3) — Pen al dia con los nombres nuevos; el script no apretaba SYNC
 
 **El DJ:** "dejo el pen para que cierre todo y versiones".
