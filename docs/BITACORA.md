@@ -9,6 +9,21 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-12-21 (1) — CLAUDE.md al dia y el pendiente del pen completo
+
+**El DJ:** "continua", despues de preguntarle si se actualizaba CLAUDE.md y si se borraban los catalogos del 168.
+
+- **CLAUDE.md (b511cde):** Spotify manda, el tope por artista sale de la regla, el pen con `sync_pen`, 22 agentes y 3 en
+  paralelo como maximo, duracion del nombre al cuarto de hora. Sale "0 repetidos entre sets consecutivos". El "continua" se
+  tomo como un si para esto, que se deshace con git.
+- **Catalogos del 168: no se borraron** (63 separaciones, ~2.9 GB, y los mp3 de Muzpa, 7.6 GB). La pregunta era borrar o
+  dejar, y "continua" no elige.
+- **`mover_a_carpeta` (8ddb8b7)** anota lo movido en `data/pen_pendiente.json`; antes el pendiente podia decir "al dia" sin estarlo.
+- Suite: 1166 pasan, 3 xfail. El 168 v24 y el 169 v18 coinciden en Spotify y Rekordbox; faltan los nombres nuevos (8
+  ramas), que se aplican en la proxima pasada.
+
+---
+
 ## 2026-12-18 (4) — Cuarta tanda: espacio, pen con diagnostico propio, lo tocado y la energia de referencia
 
 Tres agentes en paralelo (archivista, tecnico, analista). Primera medicion de E071: 0 archivos tocados por dos agentes y
