@@ -9,6 +9,16 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-12-21 (6) — Pen al dia con el 168 v25 y el 169 v19
+
+**El DJ:** "ahi enchufrfe".
+
+- `sync_pen.py`: 3 de 3 listas en la primera pasada, un minuto y medio. 305 iguales, 0 de mas. El 168, el 169 y 5 · Cierre terminan en
+  Lose Your Mind tambien en el pen, leido de vuelta. Primer sync entero con el boton arreglado y sin repetir nada.
+- El pen no traia tandas nuevas. Versiones: `set168-v25` y `set169-v19`.
+
+---
+
 ## 2026-12-21 (5) — 168 v25, 169 v19 y el arbol en Rekordbox; falta el pen
 
 **El DJ:** "si", a pasarlo ya a Rekordbox y, cuando enchufe el pen, sincronizar y expulsar.

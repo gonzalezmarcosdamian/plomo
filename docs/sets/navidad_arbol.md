@@ -1,7 +1,7 @@
 # NAVIDAD 2026 · Árbol
 
 > **Al 21/12:** esta hoja es la del 168 v25 (2h16) y la del 169 v19 (1h48). Los dos cierran ahora con Lose Your Mind, después
-> de Your Love. En el pen está todavía la versión anterior, sin ese tema.
+> de Your Love. Están iguales en Spotify, Rekordbox y el pen.
 > En Rekordbox y en el pen todo lo de Navidad vive junto, arriba de todo en `0 Fechas`:
 > `0 Fechas / NAVIDAD 2026`, con el 168, este árbol, el pool del 168, el 169, el 165 con su pool, el 166 y el 167, en ese orden.
 

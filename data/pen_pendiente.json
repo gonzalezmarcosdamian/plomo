@@ -1,43 +1,24 @@
 {
- "resumen": "pen: llevar 3 (desde 21/12 15:15); pen leido el 21/12 13:24",
- "cambio": "2026-12-21 15:15:41",
- "como": "sync_pen --pendiente: master.db en solo lectura contra el pen leido el 2026-12-21 13:24:45",
- "desde": "2026-12-21 15:15:41",
+ "resumen": "pen: al dia; pen leido el 21/12 15:22",
+ "cambio": "2026-12-21 15:22:13",
+ "como": "sync_pen sync: pen leido",
+ "desde": null,
  "pen_leido": {
-  "cuando": "2026-12-21 13:24:45",
+  "cuando": "2026-12-21 15:22:09",
   "leido": true,
-  "origen": "sync_pen sync, borrado 1",
-  "archivo": "outputs/pen_diagnostico/2026-12-21_132025_sync/pen_03_borrado_1.json"
+  "origen": "sync_pen sync, sync 1",
+  "archivo": "outputs/pen_diagnostico/2026-12-21_152035_sync/pen_02_sync_1.json"
  },
- "llevar": [
-  {
-   "lista": "Pro DJ Library / Sets Armados / 0 Fechas / NAVIDAD 2026 / 168. NAVIDAD 2026 — 2h15",
-   "id": "2863712894",
-   "por": "otros temas (compu 25, pen 24)",
-   "desde": "2026-12-21 15:15:41"
-  },
-  {
-   "lista": "Pro DJ Library / Sets Armados / 0 Fechas / NAVIDAD 2026 / NAVIDAD 2026 · Árbol / 5 · Cierre",
-   "id": "3850982455",
-   "por": "otros temas (compu 3, pen 2)",
-   "desde": "2026-12-21 15:15:41"
-  },
-  {
-   "lista": "Pro DJ Library / Sets Armados / 0 Fechas / NAVIDAD 2026 / 169. NAVIDAD 2026 · tramo oscuro — 1h45",
-   "id": "1528406233",
-   "por": "otros temas (compu 20, pen 19)",
-   "desde": "2026-12-21 15:15:41"
-  }
- ],
+ "llevar": [],
  "borrar": [],
  "repetidas": [],
  "marcadas": [],
  "ultima_corrida": {
-  "carpeta": "outputs/pen_diagnostico/2026-12-21_132025_sync",
+  "carpeta": "outputs/pen_diagnostico/2026-12-21_152035_sync",
   "modo": "sync",
-  "inicio": "2026-12-21 13:20:25",
+  "inicio": "2026-12-21 15:20:35",
   "estado": "termino",
-  "fin": "2026-12-21 13:24:48",
+  "fin": "2026-12-21 15:22:13",
   "veredicto": "OK: el pen igual a la compu (305 listas)"
  }
 }
