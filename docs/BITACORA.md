@@ -9,6 +9,25 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-12-21 (2) — Catalogos del 168 borrados y los nombres nuevos en Rekordbox y Spotify
+
+**El DJ:** "si hacelo todo para dejar solo pending el pien", a borrar los catalogos del 168 y con los nombres nuevos sin
+pasar a Rekordbox.
+
+- **Borrado, 9.44 GB:** los 382 mp3 de `catalogo_168_2026-12-12` y `catalogo_168_2026-12-14` (6.6 GB) y 62 separaciones
+  suyas (2.84). Antes: Rekordbox no apuntaba a ninguno y ninguna receta los usaba. Quedan 8 separaciones de temas que
+  tambien estan en la biblioteca o protegidos. Los nombres, para volver a bajarlos, en `data/batch_catalogo_168_2026-12.txt`
+  (local, fuera de git).
+- **Correccion:** los 7.6 GB que le dije al DJ incluian `radar_2026-12-12` (1.4 GB), que no es de la busqueda del 168: son
+  80 lanzamientos de sus artistas, auditados, que esperan que elija. No se borro.
+- **Nombres:** 168 a 2h15, 169 a 1h45 y las 8 ramas sin minutos, en Rekordbox (backup `antes_pasar_168_169`) y Spotify.
+  Ningun tema ni cue cambio. Leido de vuelta: los 98 temas con cues, 0 loops, integridad ok, todo igual a la receta.
+- **Primer registro de `data/spotify_publicado.json`:** desde ahora `spotify_sync` nota si el DJ toco el 168 o el 169.
+- **Pendiente: el pen.** Llevar 10 listas y borrar las 10 de nombre viejo (`data/pen_pendiente.json`). No estaba conectado.
+- Suite: 1166 pasan, 3 xfail.
+
+---
+
 ## 2026-12-21 (1) — CLAUDE.md al dia y el pendiente del pen completo
 
 **El DJ:** "continua", despues de preguntarle si se actualizaba CLAUDE.md y si se borraban los catalogos del 168.

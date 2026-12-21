@@ -1,16 +1,138 @@
 {
- "resumen": "pen: al dia; pen sembrado, sin leer, el 17/12 14:32",
- "cambio": "2026-12-18 17:09:24",
+ "resumen": "pen: llevar 10, borrar 10 viejas (desde 21/12 11:52); pen sembrado, sin leer, el 17/12 14:32",
+ "cambio": "2026-12-21 11:52:29",
  "como": "sync_pen --pendiente: master.db en solo lectura contra el pen sembrado (sin leer) el 2026-12-17 14:32:20",
- "desde": null,
+ "desde": "2026-12-21 11:52:28",
  "pen_leido": {
   "cuando": "2026-12-17 14:32:20",
   "leido": false,
   "origen": "sembrado el 2026-12-18 sin el pen: la copia de export.pdb de las 14:32 del 17/12 (outputs/pen_2026-12-17_antes_sync_6) menos las 3 listas viejas que borro la corrida siguiente (BITACORA 2026-12-17 (7): final 305 iguales). La primera corrida de sync_pen con el pen la reemplaza",
   "archivo": "outputs/pen_diagnostico/2026-12-17_143220_sembrado/pen_01_sembrado.json"
  },
- "llevar": [],
- "borrar": [],
+ "llevar": [
+  {
+   "lista": "Pro DJ Library / Sets Armados / 0 Fechas / NAVIDAD 2026 / 168. NAVIDAD 2026 — 2h15",
+   "id": "2863712894",
+   "por": "falta",
+   "desde": "2026-12-21 11:52:28"
+  },
+  {
+   "lista": "Pro DJ Library / Sets Armados / 0 Fechas / NAVIDAD 2026 / NAVIDAD 2026 · Árbol / 1 · Tronco",
+   "id": "3783731138",
+   "por": "falta",
+   "desde": "2026-12-21 11:52:28"
+  },
+  {
+   "lista": "Pro DJ Library / Sets Armados / 0 Fechas / NAVIDAD 2026 / NAVIDAD 2026 · Árbol / 2A · 165 · Magma",
+   "id": "1699570420",
+   "por": "falta",
+   "desde": "2026-12-21 11:52:28"
+  },
+  {
+   "lista": "Pro DJ Library / Sets Armados / 0 Fechas / NAVIDAD 2026 / NAVIDAD 2026 · Árbol / 2B · 168 · Fogbows",
+   "id": "1681188023",
+   "por": "falta",
+   "desde": "2026-12-21 11:52:28"
+  },
+  {
+   "lista": "Pro DJ Library / Sets Armados / 0 Fechas / NAVIDAD 2026 / NAVIDAD 2026 · Árbol / 3A · 165 · Olimpo",
+   "id": "3367021062",
+   "por": "falta",
+   "desde": "2026-12-21 11:52:28"
+  },
+  {
+   "lista": "Pro DJ Library / Sets Armados / 0 Fechas / NAVIDAD 2026 / NAVIDAD 2026 · Árbol / 3B · 168 · Shimo Kitazawa",
+   "id": "2832037985",
+   "por": "falta",
+   "desde": "2026-12-21 11:52:28"
+  },
+  {
+   "lista": "Pro DJ Library / Sets Armados / 0 Fechas / NAVIDAD 2026 / NAVIDAD 2026 · Árbol / 4A · 165 · Jumbo",
+   "id": "1817845732",
+   "por": "falta",
+   "desde": "2026-12-21 11:52:28"
+  },
+  {
+   "lista": "Pro DJ Library / Sets Armados / 0 Fechas / NAVIDAD 2026 / NAVIDAD 2026 · Árbol / 4B · 168 · Pulente",
+   "id": "2585696842",
+   "por": "falta",
+   "desde": "2026-12-21 11:52:28"
+  },
+  {
+   "lista": "Pro DJ Library / Sets Armados / 0 Fechas / NAVIDAD 2026 / NAVIDAD 2026 · Árbol / 5 · Cierre",
+   "id": "3850982455",
+   "por": "falta",
+   "desde": "2026-12-21 11:52:28"
+  },
+  {
+   "lista": "Pro DJ Library / Sets Armados / 0 Fechas / NAVIDAD 2026 / 169. NAVIDAD 2026 · tramo oscuro — 1h45",
+   "id": "1528406233",
+   "por": "falta",
+   "desde": "2026-12-21 11:52:28"
+  }
+ ],
+ "borrar": [
+  {
+   "lista": "Pro DJ Library / Sets Armados / 0 Fechas / NAVIDAD 2026 / NAVIDAD 2026 · Árbol / 3B · 168 · Shimo Kitazawa · 33'",
+   "carpeta": false,
+   "como": "la borra sync_pen",
+   "desde": "2026-12-21 11:52:28"
+  },
+  {
+   "lista": "Pro DJ Library / Sets Armados / 0 Fechas / NAVIDAD 2026 / NAVIDAD 2026 · Árbol / 2B · 168 · Fogbows · 23'",
+   "carpeta": false,
+   "como": "la borra sync_pen",
+   "desde": "2026-12-21 11:52:28"
+  },
+  {
+   "lista": "Pro DJ Library / Sets Armados / 0 Fechas / NAVIDAD 2026 / NAVIDAD 2026 · Árbol / 4B · 168 · Pulente · 49'",
+   "carpeta": false,
+   "como": "la borra sync_pen",
+   "desde": "2026-12-21 11:52:28"
+  },
+  {
+   "lista": "Pro DJ Library / Sets Armados / 0 Fechas / NAVIDAD 2026 / 168. NAVIDAD 2026 — 2h11",
+   "carpeta": false,
+   "como": "la borra sync_pen",
+   "desde": "2026-12-21 11:52:28"
+  },
+  {
+   "lista": "Pro DJ Library / Sets Armados / 0 Fechas / NAVIDAD 2026 / 169. NAVIDAD 2026 · tramo oscuro — 1h43",
+   "carpeta": false,
+   "como": "la borra sync_pen",
+   "desde": "2026-12-21 11:52:28"
+  },
+  {
+   "lista": "Pro DJ Library / Sets Armados / 0 Fechas / NAVIDAD 2026 / NAVIDAD 2026 · Árbol / 1 · Tronco · 17'",
+   "carpeta": false,
+   "como": "la borra sync_pen",
+   "desde": "2026-12-21 11:52:28"
+  },
+  {
+   "lista": "Pro DJ Library / Sets Armados / 0 Fechas / NAVIDAD 2026 / NAVIDAD 2026 · Árbol / 2A · 165 · Magma · 38'",
+   "carpeta": false,
+   "como": "la borra sync_pen",
+   "desde": "2026-12-21 11:52:28"
+  },
+  {
+   "lista": "Pro DJ Library / Sets Armados / 0 Fechas / NAVIDAD 2026 / NAVIDAD 2026 · Árbol / 3A · 165 · Olimpo · 33'",
+   "carpeta": false,
+   "como": "la borra sync_pen",
+   "desde": "2026-12-21 11:52:28"
+  },
+  {
+   "lista": "Pro DJ Library / Sets Armados / 0 Fechas / NAVIDAD 2026 / NAVIDAD 2026 · Árbol / 4A · 165 · Jumbo · 16'",
+   "carpeta": false,
+   "como": "la borra sync_pen",
+   "desde": "2026-12-21 11:52:28"
+  },
+  {
+   "lista": "Pro DJ Library / Sets Armados / 0 Fechas / NAVIDAD 2026 / NAVIDAD 2026 · Árbol / 5 · Cierre · 9'",
+   "carpeta": false,
+   "como": "la borra sync_pen",
+   "desde": "2026-12-21 11:52:28"
+  }
+ ],
  "repetidas": [],
  "marcadas": []
 }

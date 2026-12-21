@@ -3826,8 +3826,8 @@ Linea Zero y Kashmir. OK de la referencia (pros y sus tandas) y sin rachas de ba
 | 11 | M.O.S. | Skywalkers (Extended Mix) | 126 | 5.6 |
 
 
-## Set 168. 168. NAVIDAD 2026 — 2h11
-**Armado:** 2026-12-17  
+## Set 168. 168. NAVIDAD 2026 — 2h15
+**Armado:** 2026-12-21  
 **Duracion:** 2.0h  
 **Tracks:** 24  
 **BPM range:** 100-140  
@@ -3854,14 +3854,14 @@ Linea Zero y Kashmir. OK de la referencia (pros y sus tandas) y sin rachas de ba
 | 18 | Simon Vuarambon | Grey Area (Original Mix) | 123 | 5.7 |
 | 19 | Kamilo Sanclemente | Tangiers (Original Mix) | 123 | 6.9 |
 | 20 | Durante, Mayro | Mantra (Extended Mix) | 124 | 6.0 |
-| 21 | Albuquerque | Permission (Original Mix) | 126 | 1.4 |
+| 21 | Albuquerque | Permission (Original Mix) | 126 | 5.0 |
 | 22 | Ezequiel Arias | Estimulo (Extended Mix) | 125 | 2.2 |
 | 23 | Kostya Outta | Through The Clouds (Original Mix) | 124 | 5.0 |
 | 24 | D-Nox | Your Love (Extended Mix) | 124 | 5.6 |
 
 
-## Set 169. 169. NAVIDAD 2026 · tramo oscuro — 1h43
-**Armado:** 2026-12-17  
+## Set 169. 169. NAVIDAD 2026 · tramo oscuro — 1h45
+**Armado:** 2026-12-21  
 **Duracion:** 1.8h  
 **Tracks:** 19  
 **BPM range:** 120-126  
@@ -3883,7 +3883,7 @@ Linea Zero y Kashmir. OK de la referencia (pros y sus tandas) y sin rachas de ba
 | 13 | Ruben Karapetyan | Midnight Current (Original Mix) | 121 | 6.2 |
 | 14 | Gonzalo Cotroneo | Thrill (Extended Mix) | 122 | 7.2 |
 | 15 | Andre Moret | Aria (Gorkiz Remix) | 125 | 5.8 |
-| 16 | Albuquerque | Permission (Original Mix) | 126 | 1.4 |
+| 16 | Albuquerque | Permission (Original Mix) | 126 | 5.0 |
 | 17 | Ezequiel Arias | Estimulo (Extended Mix) | 125 | 2.2 |
 | 18 | Kostya Outta | Through The Clouds (Original Mix) | 124 | 5.0 |
 | 19 | D-Nox | Your Love (Extended Mix) | 124 | 5.6 |
