@@ -31,6 +31,7 @@ from .pen import norm
 
 OCR_PS1 = Path(__file__).with_name("ocr.ps1")
 ESCALA_OCR = 2                  # se agranda la captura: el OCR lee mejor la letra chica de Rekordbox
+ESCALA_RELECTURA = 3            # el 21/12 leyo "2h11" como "21-111" con 2; con 3, 4 y 5, bien
 ICONO_SYNC = (33, -67)          # desde la esquina inferior izquierda de la ventana principal
 ICONO_DEVICES = (31, 260)       # desde la superior izquierda
 PANEL = (59, 129, 1169, 994)    # la caja del arbol de la izquierda, desde la superior izquierda
@@ -171,10 +172,10 @@ def consciente_dpi() -> None:
     ctypes.windll.shcore.SetProcessDpiAwareness(2)
 
 
-def ocr(caja: tuple[int, int, int, int]) -> list[Texto]:
+def ocr(caja: tuple[int, int, int, int], escala: int = ESCALA_OCR) -> list[Texto]:
     from PIL import ImageGrab
     original = ImageGrab.grab(bbox=caja, all_screens=False)   # la pantalla principal, como se midio
-    img = original.resize((original.width * ESCALA_OCR, original.height * ESCALA_OCR))
+    img = original.resize((original.width * escala, original.height * escala))
     with tempfile.TemporaryDirectory() as d:
         f = Path(d) / "ocr.png"
         img.save(f)
@@ -185,7 +186,7 @@ def ocr(caja: tuple[int, int, int, int]) -> list[Texto]:
     for linea in salida.splitlines():
         partes = linea.split("\t", 2)
         if len(partes) == 3 and partes[0].lstrip("-").isdigit() and partes[1].lstrip("-").isdigit():
-            out.append(Texto(caja[0] + int(partes[0]) // ESCALA_OCR, caja[1] + int(partes[1]) // ESCALA_OCR, partes[2]))
+            out.append(Texto(caja[0] + int(partes[0]) // escala, caja[1] + int(partes[1]) // escala, partes[2]))
     _al_leer(original, caja, out)
     return out
 
@@ -319,8 +320,12 @@ def abrir_sync_manager():
 
 def boton_sync_del_pen(textos: list[Texto], centro_x: int) -> Texto | None:
     """El Sync Manager tiene dos "SYNC >": iTunes -> rekordbox a la izquierda y rekordbox -> Device
-    a la derecha (visto el 2026-12-15). El del pen es el de la derecha, pasando el centro."""
-    syncs = [t for t in textos if t.texto.strip().lower().startswith("sync")]
+    a la derecha (visto el 2026-12-15). El del pen es el de la derecha, pasando el centro.
+
+    "SYNC" como palabra entera: el texto de la casilla, "Synchronize playlists with a device", empieza
+    igual y queda mas a la derecha que el boton. Hasta el 2026-12-21 el click iba a ese texto y la
+    destildaba en vez de sincronizar."""
+    syncs = [t for t in textos if re.match(r"sync\b", t.texto.strip(), re.IGNORECASE)]
     derecho = max(syncs, key=lambda t: t.x, default=None)
     return derecho if derecho is not None and derecho.x > centro_x else None
 
@@ -627,6 +632,18 @@ def _leer_cartel(titulo: str = "Delete") -> tuple[object, list[Texto]]:
     return d, ocr(_caja(d))
 
 
+def _renglones(textos: list[Texto]) -> list[str]:
+    return [t.texto for t in sorted(textos, key=lambda t: t.y)]
+
+
+def releer_si_no_nombra(cartel, textos: list[Texto], nombre: str) -> list[Texto]:
+    """El cartel leido otra vez, mas ampliado, si la primera lectura no nombra la lista. No afloja nada:
+    la segunda lectura pasa por el mismo control que la primera, con los mismos numeros."""
+    if nombra(_renglones(textos), nombre):
+        return textos
+    return ocr(_caja(cartel), ESCALA_RELECTURA)
+
+
 def borrar_fila(nombre: str, es_carpeta: bool, ensayo: bool = False) -> str:
     """Click derecho en la fila, Delete Playlist o Delete Folder, y OK solo si el cartel la nombra.
 
@@ -645,7 +662,8 @@ def borrar_fila(nombre: str, es_carpeta: bool, ensayo: bool = False) -> str:
         raise NoSeVe(f"el menu de '{nombre}' no tiene {'Delete Folder' if es_carpeta else 'Delete Playlist'}")
     click(opcion.x + 20, opcion.y)
     cartel, textos = _leer_cartel()
-    leido = [t.texto for t in sorted(textos, key=lambda t: t.y)]
+    textos = releer_si_no_nombra(cartel, textos, nombre)
+    leido = _renglones(textos)
     aceptar = nombra(leido, nombre) and not ensayo
     boton = _boton(textos, "OK" if aceptar else "Cancel")
     if boton is None:

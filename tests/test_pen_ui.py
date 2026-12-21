@@ -145,6 +145,34 @@ def test_el_sync_del_pen_es_el_de_la_derecha():
 
 
 @pytest.mark.unit
+def test_el_sync_del_pen_no_es_el_texto_de_la_casilla():
+    from plomo.pen_ui import boton_sync_del_pen
+    # OCR del Sync Manager del 21/12: "Synchronize playlists with a device" tambien empieza con "sync" y queda
+    # a la derecha del boton. El script le hacia click a ese texto, que destilda la casilla, y no apretaba SYNC.
+    casillas = [Texto(318, 208, "Synchronize iTunes playlists"), Texto(1298, 208, "Synchronize playlists with a device")]
+    botones = [Texto(694, 455, "SYNC >"), Texto(1184, 455, "SYNC >")]
+    assert boton_sync_del_pen(casillas + botones, 959) == botones[1]
+    assert boton_sync_del_pen(casillas + botones[:1], 959) is None      # sin el del pen no se aprieta otra cosa
+    assert boton_sync_del_pen([*casillas, Texto(1184, 455, "SYNC")], 959).y == 455
+
+
+@pytest.mark.unit
+def test_el_cartel_mal_leido_se_relee_ampliado(monkeypatch):
+    # 2026-12-21: con ampliacion 2 el OCR leyo "2h11" como "21-111" y el borrado se cancelo tres veces
+    import plomo.pen_ui as ui
+    vieja, nueva = "168. NAVIDAD 2026 — 2h11", "168. NAVIDAD 2026 — 2h15"
+    mal = [Texto(700, 500, "'168. NAVIDAD 2026 — 21-111'"), Texto(900, 619, "OK")]
+    bien = [Texto(700, 500, "'168. NAVIDAD 2026 — 2h11'"), Texto(900, 619, "OK")]
+    escalas = []
+    monkeypatch.setattr(ui, "_caja", lambda v: (0, 0, 10, 10))
+    monkeypatch.setattr(ui, "ocr", lambda caja, escala=ui.ESCALA_OCR: escalas.append(escala) or bien)
+    assert ui.releer_si_no_nombra(None, mal, vieja) == bien and escalas == [ui.ESCALA_RELECTURA]
+    assert ui.releer_si_no_nombra(None, bien, vieja) == bien and len(escalas) == 1      # ya la nombraba
+    # el cartel de la vieja nunca habilita a borrar la nueva, se lea como se lea
+    assert not nombra([t.texto for t in ui.releer_si_no_nombra(None, mal, nueva)], nueva)
+
+
+@pytest.mark.unit
 def test_el_cartel_de_confirmar_el_sync_se_contesta_con_yes():
     from plomo.pen_ui import yes_de_confirmar_sync
     # El cartel del 17/12, encima del Sync Manager: sin contestarlo el SYNC no corre y Rekordbox no cierra
