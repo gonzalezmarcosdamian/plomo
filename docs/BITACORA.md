@@ -9,6 +9,16 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-12-21 (5) — 168 v25, 169 v19 y el arbol en Rekordbox; falta el pen
+
+**El DJ:** "si", a pasarlo ya a Rekordbox y, cuando enchufe el pen, sincronizar y expulsar.
+
+- `pasar_a_rekordbox.py 168 169 --arbol navidad --pool 168`: las 11 listas iguales a la receta, 99 temas, 0 sin cues, 0 loops,
+  integridad ok. Solo se escribieron los cues de Lose Your Mind.
+- **Pendiente: el pen**, 3 listas por llevar (168, 169 y 5 · Cierre). No estaba enchufado.
+
+---
+
 ## 2026-12-21 (4) — 168 v25 y 169 v19: Lose Your Mind al final, en Spotify
 
 **El DJ:** "no saque agrega", a si sacaba Through The Clouds y cerraba con Lose Your Mind, como lo toco en el CDJ.

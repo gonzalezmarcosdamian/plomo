@@ -3829,7 +3829,7 @@ Linea Zero y Kashmir. OK de la referencia (pros y sus tandas) y sin rachas de ba
 ## Set 168. 168. NAVIDAD 2026 — 2h15
 **Armado:** 2026-12-21  
 **Duracion:** 2.0h  
-**Tracks:** 24  
+**Tracks:** 25  
 **BPM range:** 100-140  
 
 | # | Artist | Title | BPM | E |
@@ -3858,12 +3858,13 @@ Linea Zero y Kashmir. OK de la referencia (pros y sus tandas) y sin rachas de ba
 | 22 | Ezequiel Arias | Estimulo (Extended Mix) | 125 | 2.2 |
 | 23 | Kostya Outta | Through The Clouds (Original Mix) | 124 | 5.0 |
 | 24 | D-Nox | Your Love (Extended Mix) | 124 | 5.6 |
+| 25 | Kasey Taylor, Stereo Underground | Lose Your Mind (Original Mix) | 123 | 5.6 |
 
 
 ## Set 169. 169. NAVIDAD 2026 · tramo oscuro — 1h45
 **Armado:** 2026-12-21  
 **Duracion:** 1.8h  
-**Tracks:** 19  
+**Tracks:** 20  
 **BPM range:** 120-126  
 
 | # | Artist | Title | BPM | E |
@@ -3887,4 +3888,5 @@ Linea Zero y Kashmir. OK de la referencia (pros y sus tandas) y sin rachas de ba
 | 17 | Ezequiel Arias | Estimulo (Extended Mix) | 125 | 2.2 |
 | 18 | Kostya Outta | Through The Clouds (Original Mix) | 124 | 5.0 |
 | 19 | D-Nox | Your Love (Extended Mix) | 124 | 5.6 |
+| 20 | Kasey Taylor, Stereo Underground | Lose Your Mind (Original Mix) | 123 | 5.6 |
 

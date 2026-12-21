@@ -1,15 +1,34 @@
 {
- "resumen": "pen: al dia; pen leido el 21/12 13:24",
- "cambio": "2026-12-21 13:24:48",
- "como": "sync_pen sync: pen leido",
- "desde": null,
+ "resumen": "pen: llevar 3 (desde 21/12 15:15); pen leido el 21/12 13:24",
+ "cambio": "2026-12-21 15:15:41",
+ "como": "sync_pen --pendiente: master.db en solo lectura contra el pen leido el 2026-12-21 13:24:45",
+ "desde": "2026-12-21 15:15:41",
  "pen_leido": {
   "cuando": "2026-12-21 13:24:45",
   "leido": true,
   "origen": "sync_pen sync, borrado 1",
   "archivo": "outputs/pen_diagnostico/2026-12-21_132025_sync/pen_03_borrado_1.json"
  },
- "llevar": [],
+ "llevar": [
+  {
+   "lista": "Pro DJ Library / Sets Armados / 0 Fechas / NAVIDAD 2026 / 168. NAVIDAD 2026 — 2h15",
+   "id": "2863712894",
+   "por": "otros temas (compu 25, pen 24)",
+   "desde": "2026-12-21 15:15:41"
+  },
+  {
+   "lista": "Pro DJ Library / Sets Armados / 0 Fechas / NAVIDAD 2026 / NAVIDAD 2026 · Árbol / 5 · Cierre",
+   "id": "3850982455",
+   "por": "otros temas (compu 3, pen 2)",
+   "desde": "2026-12-21 15:15:41"
+  },
+  {
+   "lista": "Pro DJ Library / Sets Armados / 0 Fechas / NAVIDAD 2026 / 169. NAVIDAD 2026 · tramo oscuro — 1h45",
+   "id": "1528406233",
+   "por": "otros temas (compu 20, pen 19)",
+   "desde": "2026-12-21 15:15:41"
+  }
+ ],
  "borrar": [],
  "repetidas": [],
  "marcadas": [],
