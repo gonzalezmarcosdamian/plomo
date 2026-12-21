@@ -82,6 +82,8 @@ la música, en un disco externo.
 ## Numeración de sets
 
 - Sets activos: `XX. Nombre — Duración — Fecha` (ej: `09. Progressive Dark — 3h — 2026-05-21`)
+- La duración del nombre va al cuarto de hora más cercano (2h11 → `2h15`): la pone
+  `duracion_set.py --escribir`. Las ramas de un árbol no llevan minutos.
 - El número más alto = más nuevo
 - **El número tiene que ser único** — `build_set.py` resuelve la playlist por
   `LIKE 'NN.%'` y ahora falla si hay ambigüedad en vez de agarrar cualquiera.
@@ -98,12 +100,17 @@ Lo esencial:
 - Se **selecciona** con key y energía a la vez (`select_set.py`), no se elige
   por vibe y se ordena después — una selección incoherente no se arregla
   reordenando.
-- Tope por artista: la regla dice **4** (`repeticion.max_por_artista_en_set`) y
-  `select_set.py` usa **1** por defecto, que los configs suben cuando el set es el
-  recorrido por un vecindario. 0 repetidos entre sets consecutivos.
-  Aca decia "2 por artista", que es el valor anterior a la v1.5.0 de las reglas:
-  el numero vive en `rules/curaduria.json` y este archivo no lo puede repetir sin
-  quedarse viejo. Ante la duda, `python -c "...R.get('repeticion.max_por_artista_en_set')"`.
+- Tope por artista: el de `repeticion.max_por_artista_en_set` en
+  `rules/curaduria.json`. Los scripts que arman sets lo leen de ahi desde las reglas
+  1.23.0 (menos `ordenar_como_150.py`, que es el modelo del 150), y un config puede
+  bajarlo. Dos del mismo productor pueden ir pegados. El numero no se repite aca
+  porque se queda viejo.
+- Repetir un tema entre sets no es problema ("puedo tocar cualquier cosa", el DJ,
+  2026-12-17): se informa, no se filtra.
+- **Spotify manda** ("spotify manda siempre, hay que actualizar hacia abajo", el DJ,
+  2026-10-27): el set se itera en Spotify (`cambiar_tema.py`, `spotify_sync.py`) y
+  recien al cerrarlo baja a Rekordbox (`pasar_a_rekordbox.py`) y al pen
+  (`sync_pen.py`). `estado_sets.py N` dice en que paso esta cada uno.
 - Cuantos temas entran: `densidad.tracks_por_hora` = **8.8**, o sea 13 para 1h30.
   Aca decia 18-20, que son 12-13 por hora — la regla vieja cuya propia evidencia
   dice que con 12/hora ocho de cada diez sets no entraban en su horario y el 108
@@ -128,7 +135,8 @@ python scripts/importar.py --dry                      # muestra qué haría
 Hace solo: cerrar Rekordbox → backup → `import_all.py` (Descargas → Inbox, sin
 repetidos) → abrir Rekordbox e importar el Inbox con Ctrl+O → esperar el análisis
 → cerrarlo → `post_import.py` (cues v8 + energía) → `import_all.py --archive`
-(Inbox → Nuevos/AAAA-MM). Lo único manual que queda es el **sync al pen**.
+(Inbox → Nuevos/AAAA-MM). El pen va aparte: `sync_pen.py --dry` y, con el OK del
+DJ, `sync_pen.py`. Lo que falta llevar está en `data/pen_pendiente.json`.
 
 - **Rekordbox no tiene carpeta vigilada**, ni la 6 ni la 7.2 (manual 7.2.3 y
   notas de versión hasta 7.2.19). Lo automático es apretar el botón por el DJ:
@@ -164,10 +172,9 @@ Resumen:
 
 Ver `docs/AGENTES.md`. Resumen de lo que cambia el modo de trabajo:
 
-**Los agentes** viven en `.claude/agents/`: `master` orquesta, y reparte entre
-`curador` (sets), `analista` (medir y discutir reglas), `research` (buscar
-música y setlists), `tecnico` (pipeline y DB), `archivista` (carpetas),
-`productor` (ingeniería inversa de tracks), `video` y `redes`.
+**Los agentes** viven en `.claude/agents/` (22 al 2026-12-18): `master` orquesta y
+reparte; el dominio de cada uno está en `docs/AGENTES.md`. En paralelo, 3 como
+máximo, cada uno con su lista de archivos.
 
 **Las skills** en `.claude/skills/`: `/sesion` para arrancar, `/set` para armar,
 `/reglas` para desafiar el criterio, `/vistas` para regenerar carpetas,
