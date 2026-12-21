@@ -8,6 +8,20 @@ peor que ninguno, porque se aplica con confianza.
 
 ---
 
+## Una automatización que anda a veces: mirar qué apretó, no qué contestó (2026-12-21)
+
+**Qué pasó.** El sync al pen fallaba un día sí y uno no desde el 16/12, y cada vez se le encontró una causa distinta (la
+casilla destildada, el mapeo viejo, un cartel). El 21/12 se sacó una foto por segundo y se vio: el script buscaba el botón
+como "el texto más a la derecha que empieza con *sync*", y ese texto era el de la casilla, "Synchronize playlists with a
+device". No apretaba SYNC: daba vuelta la casilla. Andaba cuando la corrida anterior la había dejado destildada.
+**Por qué.** El test del botón usaba tres textos elegidos a mano y le faltaba justo el que lo confundía. Y las causas
+anteriores eran reales, así que cada arreglo parecía el último.
+**Cómo se aplica.** Si algo anda una vez sí y otra no, buscar qué estado se da vuelta en cada corrida. En pantalla, guardar
+dónde cayó el click y la foto de después. Un botón se busca por la palabra entera, y el test lleva TODO lo que el OCR leyó de
+la ventana, no el recorte que hace falta.
+
+---
+
 ## Lo que la compuerta ataja dos veces, lo ataja el comando antes (2026-12-16)
 
 **Qué pasó.** En un dia el #8 del 168 cambio cinco veces. El revisor freno la v18 dos veces y la v21 una, y casi todo lo que

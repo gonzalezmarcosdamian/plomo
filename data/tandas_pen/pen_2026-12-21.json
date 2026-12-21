@@ -1,0 +1,163 @@
+{
+ "fuente": "D:/PIONEER/rekordbox/export.pdb (tablas 11-12, historial del CDJ), leido el 2026-12-21 con scripts/historial_cdj.py",
+ "contexto": "HISTORY 001: 4 temas de 168. NAVIDAD 2026 — 2h15 (#14 a #17); HISTORY 002: 6 temas de 168. NAVIDAD 2026 — 2h15 (#19 a #24), sin #23 Through The Clouds (Original Mix); HISTORY 003: 3 temas de 169. NAVIDAD 2026 · tramo oscuro — 1h45 (#1 a #3); HISTORY 004: 1 temas de 159. Work · Organic con brillo — 2h — 2026-10-25 (#1 a #1). Es lo que sono, no una opinion suya: lo salteado se pregunta, no es un veto.",
+ "historias": [
+  {
+   "nombre_en_pen": "HISTORY 001",
+   "temas": [
+    {
+     "pos": 1,
+     "title": "Pulente (Extended Mix)",
+     "content_id": "126903064",
+     "artist": "This Guy Ben",
+     "ambiguo": null,
+     "pos_en_set": 14
+    },
+    {
+     "pos": 2,
+     "title": "Crisopea (Original Mix)",
+     "content_id": "167579272",
+     "artist": "COQUEIT",
+     "ambiguo": null,
+     "pos_en_set": 15
+    },
+    {
+     "pos": 3,
+     "title": "Evo (Original Mix)",
+     "content_id": "56389471",
+     "artist": "Guy J",
+     "ambiguo": null,
+     "pos_en_set": 16
+    },
+    {
+     "pos": 4,
+     "title": "Lost in My Head (Original Mix)",
+     "content_id": "163317399",
+     "artist": "COQUEIT",
+     "ambiguo": null,
+     "pos_en_set": 17
+    }
+   ],
+   "set": {
+    "id": "2863712894",
+    "nombre": "168. NAVIDAD 2026 — 2h15",
+    "salteados": []
+   }
+  },
+  {
+   "nombre_en_pen": "HISTORY 002",
+   "temas": [
+    {
+     "pos": 1,
+     "title": "Tangiers (Original Mix)",
+     "content_id": "145310718",
+     "artist": "Kamilo Sanclemente",
+     "ambiguo": null,
+     "pos_en_set": 19
+    },
+    {
+     "pos": 2,
+     "title": "Mantra (Extended Mix)",
+     "content_id": "147555802",
+     "artist": "Durante, Mayro",
+     "ambiguo": null,
+     "pos_en_set": 20
+    },
+    {
+     "pos": 3,
+     "title": "Permission (Original Mix)",
+     "content_id": "228175080",
+     "artist": "Albuquerque",
+     "ambiguo": null,
+     "pos_en_set": 21
+    },
+    {
+     "pos": 4,
+     "title": "Estimulo (Extended Mix)",
+     "content_id": "104948479",
+     "artist": "Ezequiel Arias",
+     "ambiguo": null,
+     "pos_en_set": 22
+    },
+    {
+     "pos": 5,
+     "title": "Your Love (Extended Mix)",
+     "content_id": "208007595",
+     "artist": "D-Nox",
+     "ambiguo": null,
+     "pos_en_set": 24
+    },
+    {
+     "pos": 6,
+     "title": "Lose Your Mind (Original Mix)",
+     "content_id": "32081699",
+     "artist": "Kasey Taylor, Stereo Underground",
+     "ambiguo": null,
+     "pos_en_set": null
+    }
+   ],
+   "set": {
+    "id": "2863712894",
+    "nombre": "168. NAVIDAD 2026 — 2h15",
+    "salteados": [
+     {
+      "pos": 23,
+      "title": "Through The Clouds (Original Mix)"
+     }
+    ]
+   }
+  },
+  {
+   "nombre_en_pen": "HISTORY 003",
+   "temas": [
+    {
+     "pos": 1,
+     "title": "Astronauts Nightmares (DJ Ruby Extended Remix)",
+     "content_id": "117129270",
+     "artist": "Kamilo Sanclemente",
+     "ambiguo": null,
+     "pos_en_set": 1
+    },
+    {
+     "pos": 2,
+     "title": "Simulator Reset (Original Mix)",
+     "content_id": "206315618",
+     "artist": "Julian Nates",
+     "ambiguo": null,
+     "pos_en_set": 2
+    },
+    {
+     "pos": 3,
+     "title": "Molicocha (Extended Mix)",
+     "content_id": "263165508",
+     "artist": "Melodiam (AR)",
+     "ambiguo": null,
+     "pos_en_set": 3
+    }
+   ],
+   "set": {
+    "id": "1528406233",
+    "nombre": "169. NAVIDAD 2026 · tramo oscuro — 1h45",
+    "salteados": []
+   }
+  },
+  {
+   "nombre_en_pen": "HISTORY 004",
+   "temas": [
+    {
+     "pos": 1,
+     "title": "Aura (Original Mix)",
+     "content_id": "184188342",
+     "artist": "Jordi Ruz, Artic White",
+     "ambiguo": null,
+     "pos_en_set": 1
+    }
+   ],
+   "set": {
+    "id": "3820145040",
+    "nombre": "159. Work · Organic con brillo — 2h — 2026-10-25",
+    "salteados": []
+   }
+  }
+ ]
+}

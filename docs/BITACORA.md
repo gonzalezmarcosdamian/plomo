@@ -9,6 +9,25 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-12-21 (3) — Pen al dia con los nombres nuevos; el script no apretaba SYNC
+
+**El DJ:** "dejo el pen para que cierre todo y versiones".
+
+- **Pen al dia: 305 listas iguales a la compu, 0 de mas.** Llegaron las 10 renombradas (168 — 2h15, 169 — 1h45 y las 8 ramas) y
+  se borraron las 10 viejas en las dos bibliotecas. Costo cinco corridas; en el medio el pen siempre quedo tocable.
+- **Causa de las trabas del 16, 17 y 21/12:** `pen_ui.boton_sync_del_pen` tomaba por boton el texto de la casilla
+  ("Synchronize playlists with a device"): la destildaba en vez de apretar SYNC. Ahora busca SYNC como palabra entera. La
+  explicacion del 17/12 (la casilla destildada) era el efecto: la destildaba el propio script.
+- **Cartel de borrado:** el OCR leyo "2h11" como "21-111" y el borrado se cancelo tres veces. Si la primera lectura no nombra la
+  lista, se relee ampliado x3 con el mismo control: 21 de 21 carteles de hoy bien, ninguno confundido con la lista nueva.
+- **Sin explicar:** en la primera corrida Rekordbox se cerro solo al arrancar, sin registro de falla, y dejo a rekordboxAgent
+  con la base abierta. No se mato: se copio la base, se abrio y cerro Rekordbox normal y consolido. No se repitio.
+- **Tandas del CDJ guardadas** (`data/tandas_pen/pen_2026-12-21.json`): 168 #14 a #17; 168 #19 a #22 y #24, sin Through The
+  Clouds, y despues Lose Your Mind; 169 #1 a #3. Es lo que sono, no un veto.
+- Suite: 1168 pasan, 3 xfail.
+
+---
+
 ## 2026-12-21 (2) — Catalogos del 168 borrados y los nombres nuevos en Rekordbox y Spotify
 
 **El DJ:** "si hacelo todo para dejar solo pending el pien", a borrar los catalogos del 168 y con los nombres nuevos sin
