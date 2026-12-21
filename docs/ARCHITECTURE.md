@@ -55,6 +55,10 @@ plomo/
 | `scripts/select_set.py` | Armar un set nuevo | Beam search que ELIGE los tracks respetando a la vez la rueda (costo `armonia.costo_por_distancia`), arco de energía, BPM y tope por artista/remixer. Con `duration_h` calcula cuántos entran desde la duración mediana del pool. Config JSON en `data/set_configs/`. |
 | `scripts/audit_sets.py` | Después de armar o al revisar | Audita sets existentes: arco de energía, saltos de Camelot y de BPM. |
 | `scripts/sync_pen.py` | Llevar los sets al pen | Historial del CDJ, SYNC, verificación y borrado de lo que sobra, en un comando. Ver "El pen". |
+| `scripts/limpiar_cache.py` | Cuando falta espacio en C: | Borra separaciones de stems ya medidas, recortes y renders de prueba. Por defecto solo muestra; `--borrar` para borrar y `--proteger 165 ... --arbol X` para dejar los temas de los sets en curso. |
+| `scripts/bitacora.py` | Al cerrar una tanda de trabajo | `nueva "titulo" --archivo texto.md` agrega la entrada arriba con fecha, numero y separador; `revisar` encuentra separadores que faltan y entradas fuera de orden. |
+| `scripts/ingest_history.py` | Despues de traer historial del CDJ | Pasa lo tocado de `djmdHistory` a `data/tocados` (fuera de git), con las tandas del CDJ. |
+| `scripts/refrescar_energia_setlists.py` | Despues de recalcular energia | Pone en `data/setlists` la energia de la biblioteca de hoy. |
 
 > `scripts/watcher.py` no está en la tabla: es un esqueleto con TODO que no procesa nada (y
 > planeaba `add_content`, prohibido). `importar.py` lo reemplazó (BACKLOG 7.12).
@@ -149,6 +153,13 @@ borrado por pantalla anduvo con el pen el 2026-12-16 (BITACORA de ese dia). `--e
 hace todo y aprieta Cancel: usarlo si cambio algo de la pantalla de Rekordbox. Las piezas: `src/plomo/pen.py` (leer el
 `export.pdb` y compararlo con la compu), `src/plomo/pen_ui.py` (Sync Manager y Devices por OCR) y
 `scripts/historial_cdj.py`.
+
+**Diagnostico y pendiente (desde el 2026-12-18):** cada corrida deja en
+`outputs/pen_diagnostico/<fecha>_<modo>/` lo leido del pen, lo esperado, las capturas con su OCR y
+`veredicto.txt` (OK / FALTA ARREGLAR / PARO): se lee eso antes de mirar capturas a mano.
+`data/pen_pendiente.json` dice que falta llevar y que lista vieja sobra. `marcar_cambio` anota lo
+marcado y `sync_pen.py --pendiente` lo recalcula sin el pen, con la base en solo lectura.
+`--fondo` corre en segundo plano, con un candado contra dos corridas a la vez.
 
 - **Pro DJ Library y MI SONIDO** los lleva el Sync Manager, que Rekordbox 7 abre solo
   al enchufar el pen; el DJ aprieta SYNC. Crea en su carpeta las listas que faltan,

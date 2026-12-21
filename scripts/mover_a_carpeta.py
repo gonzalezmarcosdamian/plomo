@@ -29,7 +29,6 @@ import argparse
 import re
 import subprocess
 import sys
-import time
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -85,7 +84,7 @@ def main() -> None:
     from build_set import db_connect, next_usn, now_str
     from plomo import config
     from plomo.rekordbox_app import esta_abierto
-    from plomo.rekordbox_db import con_fecha_nueva, con_hijas
+    from plomo.rekordbox_db import marcar_cambio
 
     if not a.dry and esta_abierto():
         raise SystemExit("Rekordbox esta abierto: cerralo y volve a correr.")
@@ -148,8 +147,8 @@ def main() -> None:
         con.close()
         return
     con.commit()
-    xml, _ = con_fecha_nueva(xml, con_hijas(xml, {i for i, _, _ in mover}), int(time.time() * 1000))
     xml_path.write_text(xml, encoding="utf-8")
+    marcar_cambio({i for i, _, _ in mover}, xml_path)      # y lo anota en data/pen_pendiente.json
     print(f"  {len(mover)} listas movidas | integridad: {con.execute('PRAGMA quick_check').fetchone()[0]}")
     con.close()
 

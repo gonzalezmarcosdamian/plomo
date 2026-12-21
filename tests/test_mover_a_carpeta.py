@@ -58,3 +58,43 @@ def test_elegir_falla_si_el_nombre_no_esta():
     from mover_a_carpeta import elegir
     with pytest.raises(SystemExit):
         elegir(FILAS, set(), con_pool=False, tambien=["No Existe"])
+
+
+def test_mover_marca_la_lista_y_la_anota_para_el_pen(tmp_path, monkeypatch):
+    """La corrida entera sobre una base y un XML de mentira: cambia de padre, lleva fecha nueva y
+    queda anotada en el pendiente del pen (antes el pendiente seguia diciendo 'al dia')."""
+    import sqlite3
+
+    import build_set
+    import mover_a_carpeta as M
+    from plomo import config, pen_pendiente, rekordbox_app
+
+    base = tmp_path / "base.db"
+    con = sqlite3.connect(base)
+    con.execute("CREATE TABLE djmdPlaylist (ID, Name, Attribute, ParentID, rb_local_deleted, rb_local_synced, "
+                "rb_local_usn, updated_at)")
+    con.executemany("INSERT INTO djmdPlaylist (ID, Name, Attribute, ParentID) VALUES (?,?,?,?)",
+                    [("1", "Sets Armados", 1, "root"), ("2", "0 Fechas", 1, "1"),
+                     ("10", "168. NAVIDAD 2026", 0, "1"), ("11", "150. Otro", 0, "1")])
+    con.commit()
+    con.close()
+    xml = tmp_path / "masterPlaylists6.xml"
+    xml.write_text('<NODE Id="1" ParentId="0" Attribute="1" Timestamp="5" />\n'
+                   '<NODE Id="2" ParentId="1" Attribute="1" Timestamp="5" />\n'
+                   '<NODE Id="A" ParentId="1" Attribute="0" Timestamp="5" />\n'
+                   '<NODE Id="B" ParentId="1" Attribute="0" Timestamp="5" />\n', encoding="utf-8")
+    anotadas = []
+    monkeypatch.setattr(build_set, "db_connect", lambda: sqlite3.connect(base))
+    monkeypatch.setattr(build_set, "next_usn", lambda con: 7)
+    monkeypatch.setattr(config, "REKORDBOX_XML_PATH", xml)
+    monkeypatch.setattr(rekordbox_app, "esta_abierto", lambda: False)
+    monkeypatch.setattr(pen_pendiente, "anotar_marcadas", lambda ids: anotadas.append(set(ids)))
+    monkeypatch.setattr(sys, "argv", ["mover_a_carpeta.py", "0 Fechas", "168"])
+
+    M.main()
+
+    nodos = xml.read_text(encoding="utf-8").splitlines()
+    assert 'Id="A" ParentId="2"' in nodos[2] and 'Timestamp="5"' not in nodos[2]
+    assert nodos[3] == '<NODE Id="B" ParentId="1" Attribute="0" Timestamp="5" />'
+    assert sqlite3.connect(base).execute("SELECT ParentID FROM djmdPlaylist WHERE ID='10'").fetchone() == ("2",)
+    assert anotadas == [{"10"}]
