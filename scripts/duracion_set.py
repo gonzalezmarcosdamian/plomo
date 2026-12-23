@@ -91,14 +91,26 @@ def reescribir_nombre(texto: str, nuevo: str) -> str:
     return volcar({**datos, "name": nuevo}).replace("\n", fin)
 
 
-def calcular(numero: str) -> tuple[list, float, float]:
-    """(temas, tempo, segundos de mezcla) de la receta, con el plan de mezclar.py."""
-    from plomo.mezcla import leer_receta, medir_cacheado
+def segundos_de(temas: list) -> tuple[float, float]:
+    """(tempo, segundos de mezcla) de esos temas, con el plan de mezclar.py."""
+    from plomo.mezcla import medir_cacheado
     from plomo.mezcla_motor import planificar, tempo_mediano
-    temas = leer_receta(numero)
-    estructuras = [medir_cacheado(t) for t in temas]
     tempo = tempo_mediano(temas)
-    return temas, tempo, planificar(temas, estructuras, tempo)[-1].hasta
+    return tempo, planificar(temas, [medir_cacheado(t) for t in temas], tempo)[-1].hasta
+
+
+def calcular(numero: str) -> tuple[list, list, float, float]:
+    """(todos los temas, los que cuentan para el nombre, tempo, segundos de mezcla de esos).
+
+    El tema de entrada (`_entrada_mezclando`, opcional, para entrar mezclando desde el DJ anterior)
+    no cuenta: el nombre dice lo que dura el set desde cero (plomo.textos_set.ids_para_el_nombre)."""
+    from plomo.mezcla import TARGETS, leer_receta
+    from plomo.textos_set import ids_para_el_nombre
+    temas = leer_receta(numero)
+    cuentan = set(ids_para_el_nombre(json.loads((TARGETS / f"set_{numero}.json").read_text(encoding="utf-8"))))
+    medidos = [t for t in temas if t.content_id in cuentan]
+    tempo, segundos = segundos_de(medidos)
+    return temas, medidos, tempo, segundos
 
 
 def nombre_en_rekordbox(numero: str) -> str | None:
@@ -131,7 +143,7 @@ def main() -> None:
     a = ap.parse_args()
     for numero in a.sets:
         ruta = TARGETS / f"set_{numero}.json"
-        temas, tempo, segundos = calcular(numero)
+        temas, medidos, tempo, segundos = calcular(numero)
         viejo = json.loads(ruta.read_text(encoding="utf-8")).get("name", "")
         nuevo = nombre_con_duracion(viejo, segundos)
         if nuevo == viejo:
@@ -142,6 +154,10 @@ def main() -> None:
             estado = f"la receta dice: {viejo}  (--escribir para cambiarlo)"
         print(f"{numero}  {len(temas)} temas a {tempo:.2f} BPM  mezcla {int(segundos // 60)}:{int(segundos % 60):02d}"
               f" ({duracion_texto(segundos)} exacta, el nombre va al cuarto de hora)  ->  {nuevo}\n     {estado}")
+        if len(medidos) < len(temas):
+            _, con_entrada = segundos_de(temas)
+            print(f"     sin contar el tema de entrada ({temas[0].titulo});"
+                  f" entrando con el: {int(con_entrada // 60)}:{int(con_entrada % 60):02d}")
         en_rb = nombre_en_rekordbox(numero)
         if en_rb != nuevo:
             print(f"     Rekordbox: {en_rb or '(no esta)'}")

@@ -1,5 +1,5 @@
 {
-  "name": "165. NAVIDAD 2026 · Progressive bien arriba — 1h50",
+  "name": "165. NAVIDAD 2026 · Progressive bien arriba — 1h45",
   "duration_h": 1.8,
   "bpm_range": [
     100,
@@ -7,8 +7,20 @@
   ],
   "max_per_artist": 4,
   "keep_order": true,
-  "_nota": "v4 (2026-11-27), after de Bibi en Navidad. 22 temas, 2:02:54 mezclados con la tecnica del DJ (mezclar.py). Lentes de Cattaneo (cierre con clasico: Eterno -> Stella, su cierre real de Sunsetstrip; Open Your Eyes entre Magma y Songstar, su pase real del Fayer; Nothing Like It Was) y Digweed (Olimpo -> Amnesia -> Aria, pases del DJ; Jumbo, su 'heroico'); revisor (Olimpo antes que Amnesia). OK de la referencia contra 395 ventanas de pros y sus tandas en las 8 medidas. Criterio en data/set_configs/165_after_bibi.json. 'cambia phantheon lo toque muchas veces': entra Julian Nates - A Better Place (9A, 124). 'open you ice cambialo el breakdown es demasiado largo quiero sostener': entra John Cosani, Mariano Mellino - Eskimo (9A, 123, sostiene). | 2026-12-03: depurado por el DJ en Spotify (23 -> 20); Spotify manda. Renombrado (antes '165. After Bibi · Progressive bien arriba — 2h — Navidad'): la duracion del nombre sigue a la lista depurada (estimada con la proporcion del render del 168).",
+  "_nota": "v7 (2026-12-23): 'dame un tema antes de astronaut, por si tengo que mixear en vez de arrancar de 0 hace toda la ronda': el mismo cambio que el 168 v28. Entra Inner Motion (Kamilo Sanclemente & Jossem) como #1 opcional, antes de Astronauts (ver _entrada_mezclando y la nota v28 del 168). Sale hacia Astronauts 0.72 por stems; juez OK. 21 temas; desde Astronauts la mezcla mide 107:49 y el nombre pasa a 1h45 por el cuarto de hora (decia 1h50, que ya no daba desde antes de este cambio); el nombre no cuenta el tema de entrada; entrando con Inner Motion suma unos 7 minutos. || v4 (2026-11-27), after de Bibi en Navidad. 22 temas, 2:02:54 mezclados con la tecnica del DJ (mezclar.py). Lentes de Cattaneo (cierre con clasico: Eterno -> Stella, su cierre real de Sunsetstrip; Open Your Eyes entre Magma y Songstar, su pase real del Fayer; Nothing Like It Was) y Digweed (Olimpo -> Amnesia -> Aria, pases del DJ; Jumbo, su 'heroico'); revisor (Olimpo antes que Amnesia). OK de la referencia contra 395 ventanas de pros y sus tandas en las 8 medidas. Criterio en data/set_configs/165_after_bibi.json. 'cambia phantheon lo toque muchas veces': entra Julian Nates - A Better Place (9A, 124). 'open you ice cambialo el breakdown es demasiado largo quiero sostener': entra John Cosani, Mariano Mellino - Eskimo (9A, 123, sostiene). | 2026-12-03: depurado por el DJ en Spotify (23 -> 20); Spotify manda. Renombrado (antes '165. After Bibi · Progressive bien arriba — 2h — Navidad'): la duracion del nombre sigue a la lista depurada (estimada con la proporcion del render del 168).",
+  "_entrada_mezclando": {
+    "content_id": "205464452",
+    "titulo": "Inner Motion (Original Mix)",
+    "lugar": 1,
+    "para": "entrar mezclando desde el DJ anterior",
+    "si_se_saltea": "se arranca de cero con Astronauts Nightmares, como hasta la version anterior"
+  },
   "tracks": [
+    {
+      "artist": "Kamilo Sanclemente & Jossem",
+      "title": "Inner Motion (Original Mix)",
+      "content_id": "205464452"
+    },
     {
       "artist": "Kamilo Sanclemente",
       "title": "Astronauts Nightmares (DJ Ruby Extended Remix)",

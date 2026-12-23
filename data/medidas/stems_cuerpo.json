@@ -2794,6 +2794,25 @@
 "bpm": 122.0,
 "key": "7A"
 },
+"216332867": {
+"hat_contra": 1.5886156558990479,
+"hat_abierto": 1.3475242853164673,
+"clap_24": 1.6258870363235474,
+"bajo_octavas": 0.04081632653061224,
+"bajo_mov": 2.1420765027322406,
+"bajo_notas": 6,
+"mel_centroide": 912.1877440537716,
+"mel_1_4k": 0.20556510984897614,
+"mel_ataque": 0.6583547592163086,
+"mel_sincopa": 2.678083896636963,
+"mel_nivel": -8.161188124394247,
+"mayor_menos_menor": -0.054140391758583706,
+"acordes_cambio": 0.044181764125823975,
+"desde": 354.96562358276645,
+"nombre": "Dmitry Molosh - The Moon Lights the Way (Original ",
+"bpm": 122.0,
+"key": "6A"
+},
 "217024777": {
 "hat_contra": 1.7647233236260602,
 "hat_abierto": 1.3660238828188127,
@@ -3775,6 +3794,25 @@
 "key": "6A",
 "bpm": 123.0
 },
+"262755587": {
+"hat_contra": 1.5281014442443848,
+"hat_abierto": 1.417331337928772,
+"clap_24": 1.038558006286621,
+"bajo_octavas": 0.16129032258064516,
+"bajo_mov": 1.3441734417344173,
+"bajo_notas": 8,
+"mel_centroide": 790.5004523717415,
+"mel_1_4k": 0.17700427770614624,
+"mel_ataque": 0.4633786678314209,
+"mel_sincopa": 1.5546051263809204,
+"mel_nivel": -9.388124595757768,
+"mayor_menos_menor": -0.027298821818146246,
+"acordes_cambio": 0.006703317165374756,
+"desde": 391.6829024943311,
+"nombre": "Kamilo Sanclemente - Parallel Moon (Original Mix)",
+"bpm": 123.0,
+"key": "5A"
+},
 "263121440": {
 "hat_contra": 3.1086368484169804,
 "hat_abierto": 1.400729855303764,
@@ -3848,6 +3886,25 @@
 "nombre": "Zuccasam - Away Loss (Original Mix)",
 "key": "7A",
 "bpm": 122.0
+},
+"264835495": {
+"hat_contra": 1.9020922183990479,
+"hat_abierto": 1.5150209665298462,
+"clap_24": 1.072299838066101,
+"bajo_octavas": 0.0,
+"bajo_mov": 5.945355191256831,
+"bajo_notas": 8,
+"mel_centroide": 837.0240475678144,
+"mel_1_4k": 0.24417822062969208,
+"mel_ataque": 0.2639577388763428,
+"mel_sincopa": 4.660976886749268,
+"mel_nivel": -9.789653179059687,
+"mayor_menos_menor": 0.039606778413582844,
+"acordes_cambio": 0.011969208717346191,
+"desde": 275.75410430839,
+"nombre": "Kamilo Sanclemente, M.O. - Perception (Original Mix)",
+"bpm": 122.0,
+"key": "6A"
 },
 "265949686": {
 "hat_contra": 1.549660482812649,

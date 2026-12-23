@@ -1,17 +1,17 @@
 # NAVIDAD 2026 · Árbol
 
-> **Al 23/12:** esta hoja es la del 168 v27 (2h12) y la del 169 v20 (1h43). Los dos cierran en Your Love. Más abajo está el 170, la versión
+> **Al 23/12, noche:** esta hoja es la del 168 v28 (2h11) y la del 169 v21 (1h43), contadas desde Astronauts. Los dos cierran en Your Love. Más abajo está el 170, la versión
 > corta del 168.
 > En Rekordbox y en el pen todo lo de Navidad vive junto, arriba de todo en `0 Fechas`:
 > `0 Fechas / NAVIDAD 2026`, con el 168, este árbol, el pool del 168, el 169, el 165 con su pool, el 166 y el 167, en ese orden.
 
 La receta está en `data/arboles/navidad.json` y se rearma con `python scripts/build_arbol.py navidad --escribir`.
 
-Es el 165 y el 168 v27 cruzados. Arrancan igual, terminan igual (en Your Love) y en el medio se puede pasar de uno
+Es el 165 y el 168 v28 cruzados. Arrancan igual, terminan igual (en Your Love) y en el medio se puede pasar de uno
 al otro en los nudos.
 
 ```
-  0'  1 · TRONCO     Astronauts Nightmares → Simulator Reset → Molicocha
+  0'  1 · TRONCO     (Inner Motion →) Astronauts Nightmares → Simulator Reset → Molicocha
                                     │
  17'          ┌─────────────────────┴─────────────────────┐
        2A · 165 · MAGMA 38'                         2B · 168 · FOGBOWS
@@ -44,16 +44,30 @@ al otro en los nudos.
                      desde 4A: Mui → Your Love
 ```
 
-Las ramas A son tu 165 tal como lo depuraste. Las B son el 168 v27. Cada lista lleva el tema por el que se entra y sus minutos.
+Las ramas A son tu 165 tal como lo depuraste. Las B son el 168 v28. Cada lista lleva el tema por el que se entra y sus minutos.
 
-## Lo último (23/12, tarde)
+## Lo último (23/12, noche)
+
+Pediste "dame un tema antes de astronaut, por si tengo que mixear en vez de arrancar de 0". Entra **Inner Motion**
+(Kamilo Sanclemente & Jossem) al principio del tronco, así que está en el 165, el 168, el 169, el 170 y en todos los
+caminos. Es opcional: si arrancás de cero, empezás con Astronauts como antes.
+
+- Arranca con 30 compases de bombo para entrar mezclando y sale hacia Astronauts a 0.72 por stems. En el render el pase
+  dio bien. Lo tocaste dos veces en el CDJ, la última en septiembre.
+- Suma unos 7 minutos. El nombre de cada set cuenta desde Astronauts, así que no cambia, salvo el del 165: decía 1h50,
+  ya no daba desde antes, y pasa a 1h45. En el 170, si entrás con Inner Motion, salteando Crisopea recuperás 6 minutos.
+- `168 · Opciones` del #1: The Moon Lights the Way (Dmitry Molosh), que pasa mejor a Astronauts (0.64) pero tiene 64
+  compases sin bombo, y Parallel Moon (Kamilo Sanclemente), que arranca con 134 compases de bombo.
+- Todo el 168 se corre un lugar: Virtual Escape es ahora el #10.
+
+## Antes (23/12, tarde)
 
 Corrección mía. Fractured Lens, el que había puesto en lugar de Zero Dark, tenía mal medido el corte: su bombo alterna
 compases fuertes y suaves y la medida se cortaba al principio del tema. De verdad son 25 compases sin bombo, y en el
 tramo de Empathy a Mesopotamia pediste 16 como mucho ("no haya breackdown tan largos"). La medida ya está arreglada; en el
 resto de lo medido solo cambió Ganymede, que no está en ningún set.
 
-- En el #9 del 168 va **Virtual Escape** (Juan Deminicis): 16 compases de corte, energía 6.6, casi sin voz. Entra a 1.36
+- En el #9 del 168 (hoy #10) va **Virtual Escape** (Juan Deminicis): 16 compases de corte, energía 6.6, casi sin voz. Entra a 1.36
   de como termina Shimo Kitazawa (Zero Dark entraba a 1.52) y sale a 0.80 hacia Pantheon.
 - Con Fractured Lens el plan de mezcla lo sacaba al minuto y los sets parecían más cortos. El 168 dura 2h12 ("— 2h15").
 - **170 · versión corta — 1h30**: entra Virtual Escape y sale Pantheon (sigue en el 168), para seguir entrando en su
@@ -206,7 +220,7 @@ Pediste: "cambialos de nuevo los dos ingresados no me cierrran al oido" (los tre
 progressive y melodic house, más bailable (más sub y menos medios que el tema del lugar), breakdowns de 24 compases como mucho.
 
 - **Del 1 al 22 es un set entero, armado sobre la v21.** El tema N va en lugar del tema de la columna "En el 168"
-  (entre paréntesis, su número de hoy): entra desde el tema anterior y sale al siguiente. Magma, Crisopea y Lost in My
+  (entre paréntesis, su número de hoy): entra desde el tema anterior y sale al siguiente. Inner Motion, Magma, Crisopea y Lost in My
   Head no tienen par en el pool: si vas por el pool, ahí seguís de largo. El 8 era la opción para el lugar de Earthrise,
   que salió: ese lugar ya no está (Empathy > Shimo Kitazawa va directo) y Get Lost queda en el pool sin lugar. Podés irte al pool en cualquier lugar y volver al 168 en el próximo, o seguir por el pool.
 - **Del 23 al 38**, una segunda opción para 16 lugares (los de la tercera columna, en ese orden).
@@ -215,28 +229,28 @@ progressive y melodic house, más bailable (más sub y menos medios que el tema 
 
 | N del pool | En el 168 | Camino paralelo (1-22) | Segunda opción (23-38) |
 |---|---|---|---|
-| 1 | Astronauts Nightmares | Lean Robotti - Reload | Aera - Reverse The Process (Aera Remix) |
-| 2 | Simulator Reset | ShemoW & Redspace - Meglomania | |
-| 3 | Molicocha | Simos Tagias - Opus | KYOTTO - Knock Knock |
-| 4 | Fogbows | Guy J - Piece of Cake | Dowden - Feather |
-| 5 | Love Made Me Do It | Guy J - Karma | Zankee Gulati - Goofball |
-| 6 | Looking For You | Dave Seaman & AIKON - Promise You | Paul Ikky - Zero Point |
-| 7 | Empathy | Gai Barone - Macula (Hernan Cattaneo & Simply City Remix) | |
+| 1 | Astronauts Nightmares (#2) | Lean Robotti - Reload | Aera - Reverse The Process (Aera Remix) |
+| 2 | Simulator Reset (#3) | ShemoW & Redspace - Meglomania | |
+| 3 | Molicocha (#4) | Simos Tagias - Opus | KYOTTO - Knock Knock |
+| 4 | Fogbows (#5) | Guy J - Piece of Cake | Dowden - Feather |
+| 5 | Love Made Me Do It (#6) | Guy J - Karma | Zankee Gulati - Goofball |
+| 6 | Looking For You (#7) | Dave Seaman & AIKON - Promise You | Paul Ikky - Zero Point |
+| 7 | Empathy (#8) | Gai Barone - Macula (Hernan Cattaneo & Simply City Remix) | |
 | 8 | (Earthrise, salió) | Nico Sparvieri - Get Lost | Eloy - Like Waves To The Sea (Henry Saiz Remix) |
-| 9 | Shimo Kitazawa (#8) | Tantum - Unblur | Tali Muss & Mayro - Dimension Of Space |
-| 10 | Virtual Escape (#9) | Jonathan Kaspar - Take Control | DJ Ruby - Goldrake |
-| 11 | Pantheon (#10) | BOg - Underwater (Hernan Cattaneo & Marcelo Vasami Remix) | Quivver - Another Storm (Mike Rish Remix) |
-| 12 | Inferno (#12) | Rauschhaus & GRAZZE - Canacona | David Hasert - Birdhouse |
-| 13 | Mesopotamia (#13) | Roy Rosenfeld - New Life | DAVI - Forbidden City (Khen Remix) |
-| 14 | Pulente (#14) | Stereo MC's - Relocate (Rodriguez Jr. Remix) | |
-| 15 | Evo (#16) | Juan Deminicis - Sacred Fire | Steve Parry - Turn Up The Juice |
-| 16 | Grey Area (#18) | Jamie Stevens - Crosses (Tantum Remix) | Simos Tagias - Daydreamer |
-| 17 | Tangiers (#19) | Gorje Hewek & Lost Desert - Fluminnese (Dub) | |
-| 18 | Mantra (#20) | Kamilo Sanclemente - The Background | Paul Thomas - Celeste |
-| 19 | Permission (#21) | Spencer Brown - Thanks, Guy | Robag Wruhme - Ratibor Numida |
-| 20 | Starglow (#22) | Blancah - Walk In Clouds (Fur Coat Remix) | |
-| 21 | Through The Clouds (#23) | Dilby - Darkest Night | |
-| 22 | Your Love (#24) | BTYW - Spacetime (Ezequiel Arias Remix) | Kostya Outta - Flow |
+| 9 | Shimo Kitazawa (#9) | Tantum - Unblur | Tali Muss & Mayro - Dimension Of Space |
+| 10 | Virtual Escape (#10) | Jonathan Kaspar - Take Control | DJ Ruby - Goldrake |
+| 11 | Pantheon (#11) | BOg - Underwater (Hernan Cattaneo & Marcelo Vasami Remix) | Quivver - Another Storm (Mike Rish Remix) |
+| 12 | Inferno (#13) | Rauschhaus & GRAZZE - Canacona | David Hasert - Birdhouse |
+| 13 | Mesopotamia (#14) | Roy Rosenfeld - New Life | DAVI - Forbidden City (Khen Remix) |
+| 14 | Pulente (#15) | Stereo MC's - Relocate (Rodriguez Jr. Remix) | |
+| 15 | Evo (#17) | Juan Deminicis - Sacred Fire | Steve Parry - Turn Up The Juice |
+| 16 | Grey Area (#19) | Jamie Stevens - Crosses (Tantum Remix) | Simos Tagias - Daydreamer |
+| 17 | Tangiers (#20) | Gorje Hewek & Lost Desert - Fluminnese (Dub) | |
+| 18 | Mantra (#21) | Kamilo Sanclemente - The Background | Paul Thomas - Celeste |
+| 19 | Permission (#22) | Spencer Brown - Thanks, Guy | Robag Wruhme - Ratibor Numida |
+| 20 | Starglow (#23) | Blancah - Walk In Clouds (Fur Coat Remix) | |
+| 21 | Through The Clouds (#24) | Dilby - Darkest Night | |
+| 22 | Your Love (#25) | BTYW - Spacetime (Ezequiel Arias Remix) | Kostya Outta - Flow |
 
 - El pool se armó contra el 168 v16. Con los cambios de la v18 se renderizaron los cruces con Sun Will Rise, Inferno y Evo
   (Macula y Dimension Of Space; Underwater, New Life, Another Storm y Forbidden City; Relocate, Crosses y Daydreamer): todos
@@ -257,6 +271,8 @@ progressive y melodic house, más bailable (más sub y menos medios que el tema 
   final del 168: llega a 126 con Permission y cierra con Starglow.
 
 ## Cuánto dura cada camino
+
+Desde Astronauts, como los nombres de los sets. Entrando con Inner Motion, un tema y unos 7 minutos más (así los mide `build_arbol.py`).
 
 | Camino | Temas | Duración |
 |---|---|---|

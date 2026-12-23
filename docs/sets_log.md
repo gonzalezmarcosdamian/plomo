@@ -3749,34 +3749,35 @@ Linea Zero y Kashmir. OK de la referencia (pros y sus tandas) y sin rachas de ba
 **Criterio:** `data/set_configs/164_organic_session06.json` (vuelta_2).
 
 
-## Set 165. 165. After Bibi · Progressive bien arriba — 1h50 — Navidad
-**Armado:** 2026-12-03  
+## Set 165. 165. NAVIDAD 2026 · Progressive bien arriba — 1h45
+**Armado:** 2026-12-23  
 **Duracion:** 1.8h  
-**Tracks:** 20  
+**Tracks:** 21  
 **BPM range:** 100-140  
 
 | # | Artist | Title | BPM | E |
 |---|--------|-------|-----|---|
-| 1 | Kamilo Sanclemente | Astronauts Nightmares (DJ Ruby Extended Remix) | 123 | 7.4 |
-| 2 | Julian Nates | Simulator Reset (Original Mix) | 123 | 5.3 |
-| 3 | Melodiam (AR) | Molicocha (Extended Mix) | 123 | 6.1 |
-| 4 | Golan Zocher, Ojeni, NETAAA | Magma (COQUEIT Extended Mix) | 124 | 6.2 |
-| 5 | Andy Woldman | Roots (Extended Mix) | 125 | 4.8 |
-| 6 | Agustin Pietrocola | Sizer (Original Mix) | 123 | 5.2 |
-| 7 | Ruben Karapetyan | State of Progression (Dilby Extended Remix) | 125 | 5.6 |
-| 8 | Julian Nates | A Better Place (Original Mix) | 124 | 5.2 |
-| 9 | Second Sine | Motor City (Sebastian Haas Remix)  | 123 | 6.1 |
-| 10 | TPS | Control (Kostya Outta Remix) | 123 | 5.4 |
-| 11 | Tom Pavicich | Olimpo (Ignacio Berardi Remix) | 123 | 7.9 |
-| 12 | Rockka | Amnesia (Fuenka Remix) | 123 | 7.2 |
-| 13 | Gonzalo Cotroneo | Thrill (Extended Mix) | 122 | 7.2 |
-| 14 | Andre Moret | Aria (Gorkiz Remix) | 125 | 5.8 |
-| 15 | Ezequiel Arias | Eterno (Extended Mix) | 124 | 5.9 |
-| 16 | Molac | Crisopea (Ilias Katelanos & Plecta Remix) | 124 | 5.2 |
-| 17 | Paul Thomas | Jumbo (Jamie Stevens Remix) | 124 | 6.1 |
-| 18 | Lloyd Barwood | Nothing Like It Was (Original Mix) | 125 | 5.4 |
-| 19 | Jody Wisternoff, PROFF, James Grant, Siobhan Wilson, Takeshi Furukawa | Mui (Ezequiel Arias Extended Mix) | 125 | 5.5 |
-| 20 | D-Nox | Your Love (Extended Mix) | 124 | 5.6 |
+| 1 | Kamilo Sanclemente & Jossem | Inner Motion (Original Mix) | 123 | 7.1 |
+| 2 | Kamilo Sanclemente | Astronauts Nightmares (DJ Ruby Extended Remix) | 123 | 7.4 |
+| 3 | Julian Nates | Simulator Reset (Original Mix) | 123 | 5.3 |
+| 4 | Melodiam (AR) | Molicocha (Extended Mix) | 123 | 6.1 |
+| 5 | Golan Zocher, Ojeni, NETAAA | Magma (COQUEIT Extended Mix) | 124 | 6.2 |
+| 6 | Andy Woldman | Roots (Extended Mix) | 125 | 4.8 |
+| 7 | Agustin Pietrocola | Sizer (Original Mix) | 123 | 5.2 |
+| 8 | Ruben Karapetyan | State of Progression (Dilby Extended Remix) | 125 | 5.6 |
+| 9 | Julian Nates | A Better Place (Original Mix) | 124 | 5.2 |
+| 10 | Second Sine | Motor City (Sebastian Haas Remix)  | 123 | 6.1 |
+| 11 | TPS | Control (Kostya Outta Remix) | 123 | 5.4 |
+| 12 | Tom Pavicich | Olimpo (Ignacio Berardi Remix) | 123 | 7.9 |
+| 13 | Rockka | Amnesia (Fuenka Remix) | 123 | 7.2 |
+| 14 | Gonzalo Cotroneo | Thrill (Extended Mix) | 122 | 7.2 |
+| 15 | Andre Moret | Aria (Gorkiz Remix) | 125 | 5.8 |
+| 16 | Ezequiel Arias | Eterno (Extended Mix) | 124 | 5.9 |
+| 17 | Molac | Crisopea (Ilias Katelanos & Plecta Remix) | 124 | 5.2 |
+| 18 | Paul Thomas | Jumbo (Jamie Stevens Remix) | 124 | 6.1 |
+| 19 | Lloyd Barwood | Nothing Like It Was (Original Mix) | 125 | 5.4 |
+| 20 | Jody Wisternoff, PROFF, James Grant, Siobhan Wilson, Takeshi Furukawa | Mui (Ezequiel Arias Extended Mix) | 125 | 5.5 |
+| 21 | D-Nox | Your Love (Extended Mix) | 124 | 5.6 |
 
 
 ## Set 166. 166. After Bibi · Progressive más arriba — 1h30 — Navidad
@@ -3829,89 +3830,92 @@ Linea Zero y Kashmir. OK de la referencia (pros y sus tandas) y sin rachas de ba
 ## Set 168. 168. NAVIDAD 2026 — 2h15
 **Armado:** 2026-12-23  
 **Duracion:** 2.0h  
-**Tracks:** 24  
+**Tracks:** 25  
 **BPM range:** 100-140  
 
 | # | Artist | Title | BPM | E |
 |---|--------|-------|-----|---|
-| 1 | Kamilo Sanclemente | Astronauts Nightmares (DJ Ruby Extended Remix) | 123 | 7.4 |
-| 2 | Julian Nates | Simulator Reset (Original Mix) | 123 | 5.3 |
-| 3 | Melodiam (AR) | Molicocha (Extended Mix) | 123 | 6.1 |
-| 4 | Maze 28 | Fogbows | 122 | 6.3 |
-| 5 | Moshic | Love Made Me Do It (Guy J Remix) | 124 | 5.7 |
-| 6 | Kamilo Sanclemente, Mauro Aguirre | Looking For You (Extended Mix) | 123 | 6.9 |
-| 7 | Emi Galvan | Empathy (Extended Mix) | 123 | 6.0 |
-| 8 | Mariano Mellino | Shimo Kitazawa (Original Mix) | 123 | 5.8 |
-| 9 | Juan Deminicis | Virtual Escape (Original Mix) | 121 | 6.6 |
-| 10 | Shayan Pasha, Redspace | Pantheon (Original Mix) | 121 | 5.9 |
-| 11 | Golan Zocher, Ojeni, NETAAA | Magma (COQUEIT Extended Mix) | 124 | 6.2 |
-| 12 | NUFECTS | Inferno (Extended Mix) | 123 | 5.9 |
-| 13 | Rauschhaus, Peer Kusiv | Mesopotamia (Extended Mix) | 123 | 5.3 |
-| 14 | This Guy Ben | Pulente (Extended Mix) | 124 | 6.4 |
-| 15 | COQUEIT | Crisopea (Original Mix) | 123 | 5.8 |
-| 16 | Guy J | Evo (Original Mix) | 123 | 5.5 |
-| 17 | COQUEIT | Lost in My Head (Original Mix) | 122 | 6.2 |
-| 18 | Simon Vuarambon | Grey Area (Original Mix) | 123 | 5.7 |
-| 19 | Kamilo Sanclemente | Tangiers (Original Mix) | 123 | 6.9 |
-| 20 | Durante, Mayro | Mantra (Extended Mix) | 124 | 6.0 |
-| 21 | Albuquerque | Permission (Original Mix) | 126 | 5.0 |
-| 22 | Hana, Durante | Starglow (Extended Mix) | 124 | 5.9 |
-| 23 | Kostya Outta | Through The Clouds (Original Mix) | 124 | 5.0 |
-| 24 | D-Nox | Your Love (Extended Mix) | 124 | 5.6 |
+| 1 | Kamilo Sanclemente & Jossem | Inner Motion (Original Mix) | 123 | 7.1 |
+| 2 | Kamilo Sanclemente | Astronauts Nightmares (DJ Ruby Extended Remix) | 123 | 7.4 |
+| 3 | Julian Nates | Simulator Reset (Original Mix) | 123 | 5.3 |
+| 4 | Melodiam (AR) | Molicocha (Extended Mix) | 123 | 6.1 |
+| 5 | Maze 28 | Fogbows | 122 | 6.3 |
+| 6 | Moshic | Love Made Me Do It (Guy J Remix) | 124 | 5.7 |
+| 7 | Kamilo Sanclemente, Mauro Aguirre | Looking For You (Extended Mix) | 123 | 6.9 |
+| 8 | Emi Galvan | Empathy (Extended Mix) | 123 | 6.0 |
+| 9 | Mariano Mellino | Shimo Kitazawa (Original Mix) | 123 | 5.8 |
+| 10 | Juan Deminicis | Virtual Escape (Original Mix) | 121 | 6.6 |
+| 11 | Shayan Pasha, Redspace | Pantheon (Original Mix) | 121 | 5.9 |
+| 12 | Golan Zocher, Ojeni, NETAAA | Magma (COQUEIT Extended Mix) | 124 | 6.2 |
+| 13 | NUFECTS | Inferno (Extended Mix) | 123 | 5.9 |
+| 14 | Rauschhaus, Peer Kusiv | Mesopotamia (Extended Mix) | 123 | 5.3 |
+| 15 | This Guy Ben | Pulente (Extended Mix) | 124 | 6.4 |
+| 16 | COQUEIT | Crisopea (Original Mix) | 123 | 5.8 |
+| 17 | Guy J | Evo (Original Mix) | 123 | 5.5 |
+| 18 | COQUEIT | Lost in My Head (Original Mix) | 122 | 6.2 |
+| 19 | Simon Vuarambon | Grey Area (Original Mix) | 123 | 5.7 |
+| 20 | Kamilo Sanclemente | Tangiers (Original Mix) | 123 | 6.9 |
+| 21 | Durante, Mayro | Mantra (Extended Mix) | 124 | 6.0 |
+| 22 | Albuquerque | Permission (Original Mix) | 126 | 5.0 |
+| 23 | Hana, Durante | Starglow (Extended Mix) | 124 | 5.9 |
+| 24 | Kostya Outta | Through The Clouds (Original Mix) | 124 | 5.0 |
+| 25 | D-Nox | Your Love (Extended Mix) | 124 | 5.6 |
 
 
 ## Set 169. 169. NAVIDAD 2026 · tramo oscuro — 1h45
 **Armado:** 2026-12-23  
 **Duracion:** 1.8h  
-**Tracks:** 19  
+**Tracks:** 20  
 **BPM range:** 120-126  
 
 | # | Artist | Title | BPM | E |
 |---|--------|-------|-----|---|
-| 1 | Kamilo Sanclemente | Astronauts Nightmares (DJ Ruby Extended Remix) | 123 | 7.4 |
-| 2 | Julian Nates | Simulator Reset (Original Mix) | 123 | 5.3 |
-| 3 | Melodiam (AR) | Molicocha (Extended Mix) | 123 | 6.1 |
-| 4 | Maze 28 | Fogbows | 122 | 6.3 |
-| 5 | Moshic | Love Made Me Do It (Guy J Remix) | 124 | 5.7 |
-| 6 | Kamilo Sanclemente, Mauro Aguirre | Looking For You (Extended Mix) | 123 | 6.9 |
-| 7 | Emi Galvan | Empathy (Extended Mix) | 123 | 6.0 |
-| 8 | Drunken Kong, D-SHIFT | Future Heights (Mariano Mellino Remix) | 123 | 5.2 |
-| 9 | Paul Thomas, Maze 28 | Abundance (Original Mix) | 123 | 7.1 |
-| 10 | Agustin Pietrocola | Sizer (Original Mix) | 123 | 5.2 |
-| 11 | Rabiee Ahmad, Hassan Tariq Khan | In Another Time (Original Mix) | 122 | 7.5 |
-| 12 | Hobin Rude | Fading Silhouettes (Pierre Sebastiano Remix) | 122 | 8.0 |
-| 13 | Ruben Karapetyan | Midnight Current (Original Mix) | 121 | 6.2 |
-| 14 | Gonzalo Cotroneo | Thrill (Extended Mix) | 122 | 7.2 |
-| 15 | Andre Moret | Aria (Gorkiz Remix) | 125 | 5.8 |
-| 16 | Albuquerque | Permission (Original Mix) | 126 | 5.0 |
-| 17 | Hana, Durante | Starglow (Extended Mix) | 124 | 5.9 |
-| 18 | Kostya Outta | Through The Clouds (Original Mix) | 124 | 5.0 |
-| 19 | D-Nox | Your Love (Extended Mix) | 124 | 5.6 |
+| 1 | Kamilo Sanclemente & Jossem | Inner Motion (Original Mix) | 123 | 7.1 |
+| 2 | Kamilo Sanclemente | Astronauts Nightmares (DJ Ruby Extended Remix) | 123 | 7.4 |
+| 3 | Julian Nates | Simulator Reset (Original Mix) | 123 | 5.3 |
+| 4 | Melodiam (AR) | Molicocha (Extended Mix) | 123 | 6.1 |
+| 5 | Maze 28 | Fogbows | 122 | 6.3 |
+| 6 | Moshic | Love Made Me Do It (Guy J Remix) | 124 | 5.7 |
+| 7 | Kamilo Sanclemente, Mauro Aguirre | Looking For You (Extended Mix) | 123 | 6.9 |
+| 8 | Emi Galvan | Empathy (Extended Mix) | 123 | 6.0 |
+| 9 | Drunken Kong, D-SHIFT | Future Heights (Mariano Mellino Remix) | 123 | 5.2 |
+| 10 | Paul Thomas, Maze 28 | Abundance (Original Mix) | 123 | 7.1 |
+| 11 | Agustin Pietrocola | Sizer (Original Mix) | 123 | 5.2 |
+| 12 | Rabiee Ahmad, Hassan Tariq Khan | In Another Time (Original Mix) | 122 | 7.5 |
+| 13 | Hobin Rude | Fading Silhouettes (Pierre Sebastiano Remix) | 122 | 8.0 |
+| 14 | Ruben Karapetyan | Midnight Current (Original Mix) | 121 | 6.2 |
+| 15 | Gonzalo Cotroneo | Thrill (Extended Mix) | 122 | 7.2 |
+| 16 | Andre Moret | Aria (Gorkiz Remix) | 125 | 5.8 |
+| 17 | Albuquerque | Permission (Original Mix) | 126 | 5.0 |
+| 18 | Hana, Durante | Starglow (Extended Mix) | 124 | 5.9 |
+| 19 | Kostya Outta | Through The Clouds (Original Mix) | 124 | 5.0 |
+| 20 | D-Nox | Your Love (Extended Mix) | 124 | 5.6 |
 
 
 ## Set 170. 170. NAVIDAD 2026 · versión corta — 1h30
 **Armado:** 2026-12-23  
 **Duracion:** 1.5h  
-**Tracks:** 17  
+**Tracks:** 18  
 **BPM range:** 100-140  
 
 | # | Artist | Title | BPM | E |
 |---|--------|-------|-----|---|
-| 1 | Kamilo Sanclemente | Astronauts Nightmares (DJ Ruby Extended Remix) | 123 | 7.4 |
-| 2 | Julian Nates | Simulator Reset (Original Mix) | 123 | 5.3 |
-| 3 | Melodiam (AR) | Molicocha (Extended Mix) | 123 | 6.1 |
-| 4 | Maze 28 | Fogbows | 122 | 6.3 |
-| 5 | Emi Galvan | Empathy (Extended Mix) | 123 | 6.0 |
-| 6 | Mariano Mellino | Shimo Kitazawa (Original Mix) | 123 | 5.8 |
-| 7 | Juan Deminicis | Virtual Escape (Original Mix) | 121 | 6.6 |
-| 8 | Golan Zocher, Ojeni, NETAAA | Magma (COQUEIT Extended Mix) | 124 | 6.2 |
-| 9 | NUFECTS | Inferno (Extended Mix) | 123 | 5.9 |
-| 10 | Rauschhaus, Peer Kusiv | Mesopotamia (Extended Mix) | 123 | 5.3 |
-| 11 | This Guy Ben | Pulente (Extended Mix) | 124 | 6.4 |
-| 12 | COQUEIT | Crisopea (Original Mix) | 123 | 5.8 |
-| 13 | Guy J | Evo (Original Mix) | 123 | 5.5 |
-| 14 | COQUEIT | Lost in My Head (Original Mix) | 122 | 6.2 |
-| 15 | Simon Vuarambon | Grey Area (Original Mix) | 123 | 5.7 |
-| 16 | Kostya Outta | Through The Clouds (Original Mix) | 124 | 5.0 |
-| 17 | D-Nox | Your Love (Extended Mix) | 124 | 5.6 |
+| 1 | Kamilo Sanclemente & Jossem | Inner Motion (Original Mix) | 123 | 7.1 |
+| 2 | Kamilo Sanclemente | Astronauts Nightmares (DJ Ruby Extended Remix) | 123 | 7.4 |
+| 3 | Julian Nates | Simulator Reset (Original Mix) | 123 | 5.3 |
+| 4 | Melodiam (AR) | Molicocha (Extended Mix) | 123 | 6.1 |
+| 5 | Maze 28 | Fogbows | 122 | 6.3 |
+| 6 | Emi Galvan | Empathy (Extended Mix) | 123 | 6.0 |
+| 7 | Mariano Mellino | Shimo Kitazawa (Original Mix) | 123 | 5.8 |
+| 8 | Juan Deminicis | Virtual Escape (Original Mix) | 121 | 6.6 |
+| 9 | Golan Zocher, Ojeni, NETAAA | Magma (COQUEIT Extended Mix) | 124 | 6.2 |
+| 10 | NUFECTS | Inferno (Extended Mix) | 123 | 5.9 |
+| 11 | Rauschhaus, Peer Kusiv | Mesopotamia (Extended Mix) | 123 | 5.3 |
+| 12 | This Guy Ben | Pulente (Extended Mix) | 124 | 6.4 |
+| 13 | COQUEIT | Crisopea (Original Mix) | 123 | 5.8 |
+| 14 | Guy J | Evo (Original Mix) | 123 | 5.5 |
+| 15 | COQUEIT | Lost in My Head (Original Mix) | 122 | 6.2 |
+| 16 | Simon Vuarambon | Grey Area (Original Mix) | 123 | 5.7 |
+| 17 | Kostya Outta | Through The Clouds (Original Mix) | 124 | 5.0 |
+| 18 | D-Nox | Your Love (Extended Mix) | 124 | 5.6 |
 

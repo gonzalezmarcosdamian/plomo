@@ -192,3 +192,33 @@ def test_rango_de_rol_contra_los_lugares_de_hoy():
     assert "#8-#13" in h
     assert T.rango_de_rol("168 #4-#7 (v24): Fogbows", {"168": [4, 5, 6, 7]}) == []
     assert T.rango_de_rol("165 #4-#10", {}) == []
+
+
+# --- el tema de entrada no cuenta para el nombre (2026-12-23) -------------------------------------
+
+def _receta(ids, entrada=None):
+    r = {"tracks": [{"content_id": c} for c in ids]}
+    if entrada is not None:
+        r["_entrada_mezclando"] = entrada
+    return r
+
+
+def test_sin_tema_de_entrada_cuentan_todos():
+    assert T.ids_para_el_nombre(_receta(["1", "2", "3"])) == ["1", "2", "3"]
+
+
+def test_el_tema_de_entrada_no_cuenta_para_el_nombre():
+    # Inner Motion antes de Astronauts: es para entrar mezclando; desde cero el set arranca en el #2
+    r = _receta(["205464452", "117129270", "206315618"], {"content_id": "205464452", "lugar": 1})
+    assert T.ids_para_el_nombre(r) == ["117129270", "206315618"]
+
+
+def test_una_entrada_que_ya_no_esta_primera_no_saca_a_nadie():
+    # si el tema se movio o salio, la marca quedo vieja: se cuentan todos en vez de sacar otro
+    r = _receta(["117129270", "205464452"], {"content_id": "205464452", "lugar": 1})
+    assert T.ids_para_el_nombre(r) == ["117129270", "205464452"]
+
+
+def test_los_ids_se_comparan_como_texto():
+    r = _receta([205464452, 117129270], {"content_id": "205464452", "lugar": 1})
+    assert T.ids_para_el_nombre(r) == ["117129270"]

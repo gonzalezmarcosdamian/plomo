@@ -9,6 +9,44 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-12-23 (3) — 168 v28, 165 v7, 169 v21 y 170 v3: Inner Motion antes de Astronauts, para entrar mezclando
+
+Pedido del DJ: "dame un tema antes de astronaut, por si tengo que mixear en vez de arrancar de 0 hace toda la ronda".
+
+**Qué entró.** Inner Motion (Kamilo Sanclemente & Jossem, 205464452, 6A, 123 BPM, E7.1, Progressive House) como #1
+opcional del 168 v28, el 165 v7, el 169 v21, el 170 v3 y el tronco del árbol (rama 1), porque los cuatro sets y el árbol
+arrancan con Astronauts Nightmares. Cada receta lo marca en `_entrada_mezclando`: es para entrar mezclando desde el DJ
+anterior; si se arranca de cero, se empieza con Astronauts como hasta ahora.
+
+**Cómo se eligió.**
+- 64 temas de la biblioteca: Progressive House o Melodic H&T, 121 a 124.5 BPM, a un paso de 6A en la rueda, energía 6.6
+  a 7.8. Afuera quedaron los de los sets de Navidad, los del árbol y lo que alguna vez salió del 168.
+- De esos, 10 con más señales: estrellas en Rekordbox, artistas y sellos de su sonido, tocados en el CDJ y bombo desde
+  el arranque. Se separaron sus stems para medir cómo pasa cada uno a Astronauts.
+- Inner Motion sale hacia Astronauts a 0.72 (In The Ocean 0.48 "muy bien", Sirio 1.18 "nada que ver"). Tiene 30
+  compases de bombo desde el compás 0, su corte más largo es de 48 compases (dato: no cae en un tramo marcado) y su
+  cuerpo se parece al arranque del set (1.00). Lo tocó dos veces en el CDJ, la última el 2026-09-18. Juez OK en los
+  cuatro sets. Render: golpe 0 ms, 1.0 dB.
+- The Moon Lights the Way (Dmitry Molosh) pasa mejor (0.64) pero tiene 64 compases sin bombo; Perception (Kamilo) 0.77;
+  Parallel Moon (Kamilo) 0.78, con 134 compases de bombo de entrada. Seriously (Dabeat y Kamilo), con 4 estrellas, da
+  1.23: zona de Sirio.
+
+**Opciones.** `168 · Opciones` del #1: The Moon Lights the Way y Parallel Moon.
+
+**Duraciones.** Inner Motion suma unos 7 minutos a cada set. El nombre no lo cuenta: dice lo que dura el set desde
+cero. Para eso está `plomo.textos_set.ids_para_el_nombre`, con test, y la usan `duracion_set.py` y `revisar_set.py`;
+antes el revisor frenaba al 170 por durar más que su hora y media. Desde Astronauts: 168 131:57, 169 103:51, 170 92:30
+y 165 107:49. El nombre del 165 pasa de 1h50, que ya no daba desde antes, a 1h45. En el 170, entrando con Inner Motion,
+saltear Crisopea (el extra, ahora #13) recupera unos 6 minutos.
+
+**Kamilo.** Queda en 4 en el 168, el tope de `repeticion.max_por_artista_en_set`.
+
+**Corrimientos.** Todo el 168 se corre un lugar. Las Opciones y lo ofrecido los corrió `cambiar_tema.py`; los textos del
+pool, el doc del árbol y los roles de las ramas 2B, 3B y 4B se corrigieron a mano. El agregado en la punta del árbol
+también fue a mano: `cambiar_tema.py` no agrega en una punta.
+
+---
+
 ## 2026-12-23 (2) — 168 v27, 169 v20 (sin cambios) y 170 v2: Virtual Escape en lugar del #9, cuyo corte estaba mal medido
 
 El DJ, mientras lo corregía: "hace sync al pen y spoty cuando tengas todo listo".

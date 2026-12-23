@@ -102,7 +102,7 @@
   },
   {
    "set": "168",
-   "lugar": 16,
+   "lugar": 17,
    "content_id": "60950819",
    "titulo": "Luciano Lozz, Mathzz - Plasma",
    "fecha": "2026-12-16",
@@ -110,11 +110,12 @@
    "elegido": false,
    "nota": "por Metro en 12A",
    "en_lugar_de": "108314087",
-   "_corregido_v24": "2026-12-17: se habia renumerado como si fuera del lugar de Inferno. Fue ofrecido por Metro, que era el #15 de la v16; ese lugar lo ocuparon Wanderlust (v17) y Evo (v18 en adelante), y en la v24 es el #16"
+   "_corregido_v24": "2026-12-17: se habia renumerado como si fuera del lugar de Inferno. Fue ofrecido por Metro, que era el #15 de la v16; ese lugar lo ocuparon Wanderlust (v17) y Evo (v18 en adelante), y en la v24 es el #16",
+   "_renumerado_v28": "era el #16; desde la v28 es el #17 (entra Inner Motion de #1 (agregado))"
   },
   {
    "set": "168",
-   "lugar": 12,
+   "lugar": 13,
    "content_id": "20894273",
    "titulo": "Maze 28 - Red Lights From Afar",
    "fecha": "2026-12-16",
@@ -122,11 +123,12 @@
    "elegido": false,
    "en_lugar_de": "12342979",
    "_renumerado": "2026-12-17: Magma entro de #12 en la v22 y este lugar paso a ser el que dice 'lugar'",
-   "_renumerado_v24": "era el #13 en la v23; desde la v24 (sin Earthrise) es el #12"
+   "_renumerado_v24": "era el #13 en la v23; desde la v24 (sin Earthrise) es el #12",
+   "_renumerado_v28": "era el #12; desde la v28 es el #13 (entra Inner Motion de #1 (agregado))"
   },
   {
    "set": "168",
-   "lugar": 12,
+   "lugar": 13,
    "content_id": "217936146",
    "titulo": "Alex O'Rion, Antrim - Round Trip",
    "fecha": "2026-12-16",
@@ -134,11 +136,12 @@
    "elegido": false,
    "en_lugar_de": "12342979",
    "_renumerado": "2026-12-17: Magma entro de #12 en la v22 y este lugar paso a ser el que dice 'lugar'",
-   "_renumerado_v24": "era el #13 en la v23; desde la v24 (sin Earthrise) es el #12"
+   "_renumerado_v24": "era el #13 en la v23; desde la v24 (sin Earthrise) es el #12",
+   "_renumerado_v28": "era el #12; desde la v28 es el #13 (entra Inner Motion de #1 (agregado))"
   },
   {
    "set": "168",
-   "lugar": 12,
+   "lugar": 13,
    "content_id": "144054289",
    "titulo": "Anton Golubev - Gathering (Sofia Deren Remix)",
    "fecha": "2026-12-16",
@@ -146,11 +149,12 @@
    "elegido": false,
    "en_lugar_de": "12342979",
    "_renumerado": "2026-12-17: Magma entro de #12 en la v22 y este lugar paso a ser el que dice 'lugar'",
-   "_renumerado_v24": "era el #13 en la v23; desde la v24 (sin Earthrise) es el #12"
+   "_renumerado_v24": "era el #13 en la v23; desde la v24 (sin Earthrise) es el #12",
+   "_renumerado_v28": "era el #12; desde la v28 es el #13 (entra Inner Motion de #1 (agregado))"
   },
   {
    "set": "168",
-   "lugar": 16,
+   "lugar": 17,
    "content_id": "35086372",
    "titulo": "FAERO, Tom Pavicich - The Landing (Club Mix)",
    "fecha": "2026-12-16",
@@ -158,11 +162,12 @@
    "elegido": false,
    "en_lugar_de": "56389471",
    "_renumerado": "2026-12-17: Magma entro de #12 (v22) y Crisopea de #16 (v23); este lugar es el de Evo, que paso a ser el #17",
-   "_renumerado_v24": "era el #17 en la v23; desde la v24 (sin Earthrise) es el #16"
+   "_renumerado_v24": "era el #17 en la v23; desde la v24 (sin Earthrise) es el #16",
+   "_renumerado_v28": "era el #16; desde la v28 es el #17 (entra Inner Motion de #1 (agregado))"
   },
   {
    "set": "168",
-   "lugar": 16,
+   "lugar": 17,
    "content_id": "235920832",
    "titulo": "D-Nox, Elan Myles - Everglades",
    "fecha": "2026-12-16",
@@ -170,97 +175,127 @@
    "elegido": false,
    "en_lugar_de": "56389471",
    "_renumerado": "2026-12-17: Magma entro de #12 (v22) y Crisopea de #16 (v23); este lugar es el de Evo, que paso a ser el #17",
-   "_renumerado_v24": "era el #17 en la v23; desde la v24 (sin Earthrise) es el #16"
+   "_renumerado_v24": "era el #17 en la v23; desde la v24 (sin Earthrise) es el #16",
+   "_renumerado_v28": "era el #16; desde la v28 es el #17 (entra Inner Motion de #1 (agregado))"
   },
   {
    "set": "168",
-   "lugar": 9,
+   "lugar": 10,
    "content_id": "168675804",
    "titulo": "Tobi Amuchastegui - Astral Dust (Original Mix)",
    "fecha": "2026-12-23",
    "version": "v26",
    "elegido": false,
-   "en_lugar_de": "120436217"
+   "en_lugar_de": "120436217",
+   "_renumerado_v28": "era el #9; desde la v28 es el #10 (entra Inner Motion de #1 (agregado))"
   },
   {
    "set": "168",
-   "lugar": 9,
+   "lugar": 10,
    "content_id": "178572778",
    "titulo": "Shai T - Where The Heart Is (Original Mix)",
    "fecha": "2026-12-23",
    "version": "v26",
    "elegido": false,
-   "en_lugar_de": "120436217"
+   "en_lugar_de": "120436217",
+   "_renumerado_v28": "era el #9; desde la v28 es el #10 (entra Inner Motion de #1 (agregado))"
   },
   {
    "set": "168",
-   "lugar": 10,
+   "lugar": 11,
    "content_id": "147366659",
    "titulo": "Digital Mess - Raspberry Porridge (Cosmonaut Extended Remix)",
    "fecha": "2026-12-23",
    "version": "v26",
    "elegido": false,
-   "en_lugar_de": "252930393"
+   "en_lugar_de": "252930393",
+   "_renumerado_v28": "era el #10; desde la v28 es el #11 (entra Inner Motion de #1 (agregado))"
   },
   {
    "set": "168",
-   "lugar": 10,
+   "lugar": 11,
    "content_id": "163084511",
    "titulo": "Juan Pablo Torrez, Kamilo Sanclemente - Deep Truth (Hernan Cattaneo & Marcelo Vasami Extended Mix)",
    "fecha": "2026-12-23",
    "version": "v26",
    "elegido": false,
-   "en_lugar_de": "252930393"
+   "en_lugar_de": "252930393",
+   "_renumerado_v28": "era el #10; desde la v28 es el #11 (entra Inner Motion de #1 (agregado))"
   },
   {
    "set": "168",
-   "lugar": 22,
+   "lugar": 23,
    "content_id": "66454957",
    "titulo": "Durante & Maz (BR) - Ivory",
    "fecha": "2026-12-23",
    "version": "v26",
    "elegido": false,
-   "en_lugar_de": "163898469"
+   "en_lugar_de": "163898469",
+   "_renumerado_v28": "era el #22; desde la v28 es el #23 (entra Inner Motion de #1 (agregado))"
   },
   {
    "set": "168",
-   "lugar": 22,
+   "lugar": 23,
    "content_id": "214590367",
    "titulo": "Cary Crank & Kadhem - Dusk Till Dawn (feat. Hydrah) [Lian Gold & Erika Krall Remix]",
    "fecha": "2026-12-23",
    "version": "v26",
    "elegido": false,
-   "en_lugar_de": "163898469"
+   "en_lugar_de": "163898469",
+   "_renumerado_v28": "era el #22; desde la v28 es el #23 (entra Inner Motion de #1 (agregado))"
   },
   {
    "set": "168",
-   "lugar": 22,
+   "lugar": 23,
    "content_id": "130309928",
    "titulo": "Ezequiel Arias - Heat Above - Original Mix",
    "fecha": "2026-12-23",
    "version": "v26",
    "elegido": false,
-   "en_lugar_de": "163898469"
+   "en_lugar_de": "163898469",
+   "_renumerado_v28": "era el #22; desde la v28 es el #23 (entra Inner Motion de #1 (agregado))"
   },
   {
    "set": "168",
-   "lugar": 9,
+   "lugar": 10,
    "content_id": "219485196",
    "titulo": "Serge Canteros - Heart Lifter (Original Mix)",
    "fecha": "2026-12-23",
    "version": "v27",
    "elegido": false,
-   "en_lugar_de": "166921916"
+   "en_lugar_de": "166921916",
+   "_renumerado_v28": "era el #9; desde la v28 es el #10 (entra Inner Motion de #1 (agregado))"
   },
   {
    "set": "168",
-   "lugar": 9,
+   "lugar": 10,
    "content_id": "151829306",
    "titulo": "Kelsey Valentine - B Somebody (Original Mix)",
    "fecha": "2026-12-23",
    "version": "v27",
    "elegido": false,
-   "en_lugar_de": "166921916"
+   "en_lugar_de": "166921916",
+   "_renumerado_v28": "era el #9; desde la v28 es el #10 (entra Inner Motion de #1 (agregado))"
+  },
+  {
+   "set": "168",
+   "lugar": 1,
+   "content_id": "216332867",
+   "titulo": "Dmitry Molosh - The Moon Lights the Way (Original Mix)",
+   "fecha": "2026-12-23",
+   "version": "v28",
+   "elegido": false,
+   "en_lugar_de": "205464452"
+  },
+  {
+   "set": "168",
+   "lugar": 1,
+   "content_id": "262755587",
+   "titulo": "Kamilo Sanclemente - Parallel Moon (Original Mix)",
+   "fecha": "2026-12-23",
+   "version": "v28",
+   "elegido": false,
+   "en_lugar_de": "205464452"
   }
  ]
 }

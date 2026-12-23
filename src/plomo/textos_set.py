@@ -390,6 +390,19 @@ def minutos_del_nombre(segundos: float) -> int:
     return int(segundos / (CUARTO_DE_HORA * 60) + 0.5) * CUARTO_DE_HORA
 
 
+def ids_para_el_nombre(receta: Mapping) -> list[str]:
+    """Los temas que cuentan para la duracion del nombre: todos menos el de entrada.
+
+    `_entrada_mezclando` marca un tema opcional antes del arranque, para entrar mezclando desde el DJ
+    anterior ("dame un tema antes de astronaut, por si tengo que mixear en vez de arrancar de 0", el
+    DJ, 2026-12-23). Desde cero el set arranca en el siguiente, y el nombre dice lo que dura asi: el
+    170 es la version de 1h30 con o sin ese tema. Si la marca quedo vieja (el tema ya no es el
+    primero) se cuentan todos, para no sacar a otro."""
+    ids = [str(t["content_id"]) for t in receta["tracks"]]
+    entrada = str((receta.get("_entrada_mezclando") or {}).get("content_id", ""))
+    return ids[1:] if entrada and ids and ids[0] == entrada else ids
+
+
 def _difiere(dicho_s: int, truncado: bool, medido_s: float) -> bool:
     """Con tolerancia de 1 minuto. '2h11' trunca los segundos, como duracion_set; '2h15' tambien
     vale si es la duracion redondeada que lleva el nombre."""

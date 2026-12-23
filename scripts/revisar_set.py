@@ -467,7 +467,8 @@ def medidor_de_duracion(f: Fuentes, avisos: list[str]) -> Callable[[str], float 
             return None
         if n not in cache:
             try:
-                cache[n] = _duracion_de(_ids(f.recetas[n]["tracks"]))
+                # sin el tema de entrada (_entrada_mezclando): el nombre dice lo que dura desde cero
+                cache[n] = _duracion_de(T.ids_para_el_nombre(f.recetas[n]))
             except (SystemExit, Exception) as err:       # noqa: BLE001 - cualquier falla se informa
                 cache[n] = None
                 avisos.append(f"la duracion del {n} no se pudo medir ({err}): los textos con minutos quedan sin chequear")

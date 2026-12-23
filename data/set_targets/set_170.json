@@ -7,14 +7,26 @@
  ],
  "max_per_artist": 4,
  "keep_order": true,
- "_nota": "v2 (2026-12-23): sale Fractured Lens (corte por bombo mal medido, ver la v27 del 168) y entra Virtual Escape (#7). Con Fractured Lens el plan de mezcla lo sacaba al minuto: la v1 duraba de verdad 1h38, no 1h33. Para seguir en 1h30 sale Pantheon, que sigue en el 168: Virtual Escape > Magma mide 1.08. 17 temas, 92:30 de mezcla; sin el extra, unos 6 minutos menos. El extra sigue siendo Crisopea, ahora #12. Juez OK. Tambien se midieron: sin Inferno (92:48, el juez de los pros se va de rango), sin Virtual Escape (93:00, Shimo Kitazawa > Pantheon 1.76) y sin Lost in My Head (93:00, Evo > Grey Area 1.30). || v1 (2026-12-23): 'y luego hacer la mejor version de 1.5 horas tocadas , con un tema extra'. El 168 v26 en 1h30, en su orden: 18 temas, 92:45 de mezcla; sin el extra, unos 6 minutos menos. El extra es Crisopea (#13): si se saltea, Pulente pasa directo a Evo (1.23 por stems), el pase que tenia el 168 antes del 17/12; con Crisopea, Crisopea > Evo mide 3.08. Como se eligio: de todas las versiones del 168 que dan 87-93 min sin pases nuevos de mas de 2 pasos de rueda, la que mas pases ya tocados en el CDJ y del 168 conserva y deja adentro lo que el DJ nombro: los 3 primeros ('me gustan los 3 primeros temas'), Fogbows ('temazo'), Empathy, Shimo Kitazawa, Magma, Mesopotamia, Evo ('evo temazo'), Grey Area ('deja solo gray area'), Crisopea y Lost in My Head ('sumalos ambos'), Through The Clouds ('no saque') y Your Love. De Shimo Kitazawa a Grey Area es el 168 entero, con Fractured Lens y Pantheon (los nuevos del 23/12). Afuera: Love Made Me Do It, Looking For You, Tangiers, Mantra, Permission y Starglow. Pases que el 168 no tiene: Fogbows > Empathy (8A > 9A, 1.77; hoy Looking For You > Empathy 1.72) y Grey Area > Through The Clouds (3B > 3A, 1.75; Grey Area > Your Love directo daba 2.70). Juez OK.",
+ "_nota": "v3 (2026-12-23): 'dame un tema antes de astronaut, por si tengo que mixear en vez de arrancar de 0 hace toda la ronda': el mismo cambio que el 168 v28. Entra Inner Motion (Kamilo Sanclemente & Jossem) como #1 opcional, antes de Astronauts (ver _entrada_mezclando y la nota v28 del 168). Sale hacia Astronauts 0.72 por stems; juez OK. 18 temas. Desde Astronauts la mezcla sigue en 92:30 y el nombre en 1h30: el nombre no cuenta el tema de entrada. Entrando con Inner Motion suma unos 7 minutos; salteando el extra, Crisopea (ahora el #13), se recuperan unos 6. Sigue siendo la version de hora y media. || v2 (2026-12-23): sale Fractured Lens (corte por bombo mal medido, ver la v27 del 168) y entra Virtual Escape (#7). Con Fractured Lens el plan de mezcla lo sacaba al minuto: la v1 duraba de verdad 1h38, no 1h33. Para seguir en 1h30 sale Pantheon, que sigue en el 168: Virtual Escape > Magma mide 1.08. 17 temas, 92:30 de mezcla; sin el extra, unos 6 minutos menos. El extra sigue siendo Crisopea, ahora #12. Juez OK. Tambien se midieron: sin Inferno (92:48, el juez de los pros se va de rango), sin Virtual Escape (93:00, Shimo Kitazawa > Pantheon 1.76) y sin Lost in My Head (93:00, Evo > Grey Area 1.30). || v1 (2026-12-23): 'y luego hacer la mejor version de 1.5 horas tocadas , con un tema extra'. El 168 v26 en 1h30, en su orden: 18 temas, 92:45 de mezcla; sin el extra, unos 6 minutos menos. El extra es Crisopea (#13): si se saltea, Pulente pasa directo a Evo (1.23 por stems), el pase que tenia el 168 antes del 17/12; con Crisopea, Crisopea > Evo mide 3.08. Como se eligio: de todas las versiones del 168 que dan 87-93 min sin pases nuevos de mas de 2 pasos de rueda, la que mas pases ya tocados en el CDJ y del 168 conserva y deja adentro lo que el DJ nombro: los 3 primeros ('me gustan los 3 primeros temas'), Fogbows ('temazo'), Empathy, Shimo Kitazawa, Magma, Mesopotamia, Evo ('evo temazo'), Grey Area ('deja solo gray area'), Crisopea y Lost in My Head ('sumalos ambos'), Through The Clouds ('no saque') y Your Love. De Shimo Kitazawa a Grey Area es el 168 entero, con Fractured Lens y Pantheon (los nuevos del 23/12). Afuera: Love Made Me Do It, Looking For You, Tangiers, Mantra, Permission y Starglow. Pases que el 168 no tiene: Fogbows > Empathy (8A > 9A, 1.77; hoy Looking For You > Empathy 1.72) y Grey Area > Through The Clouds (3B > 3A, 1.75; Grey Area > Your Love directo daba 2.70). Juez OK.",
+ "_entrada_mezclando": {
+  "content_id": "205464452",
+  "titulo": "Inner Motion (Original Mix)",
+  "lugar": 1,
+  "para": "entrar mezclando desde el DJ anterior",
+  "si_se_saltea": "se arranca de cero con Astronauts Nightmares, como hasta la version anterior"
+ },
  "_extra": {
   "content_id": "167579272",
   "titulo": "Crisopea (Original Mix)",
-  "lugar": 12,
-  "si_se_saltea": "Pulente > Evo, 1.23 por stems; la mezcla baja unos 6 minutos (de 1h32 a 1h26)"
+  "lugar": 13,
+  "si_se_saltea": "Pulente > Evo, 1.23 por stems; la mezcla baja unos 6 minutos, entres o no con Inner Motion"
  },
  "tracks": [
+  {
+   "artist": "Kamilo Sanclemente & Jossem",
+   "title": "Inner Motion (Original Mix)",
+   "content_id": "205464452"
+  },
   {
    "artist": "Kamilo Sanclemente",
    "title": "Astronauts Nightmares (DJ Ruby Extended Remix)",
