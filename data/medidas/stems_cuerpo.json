@@ -1661,6 +1661,25 @@
 "key": "9A",
 "bpm": 123.61
 },
+"166921916": {
+"hat_contra": 1.5743281841278076,
+"hat_abierto": 1.5562418699264526,
+"clap_24": 1.2383992671966553,
+"bajo_octavas": 0.010526315789473684,
+"bajo_mov": 4.18732782369146,
+"bajo_notas": 10,
+"mel_centroide": 648.7114978390614,
+"mel_1_4k": 0.14010442793369293,
+"mel_ataque": 0.415419340133667,
+"mel_sincopa": 1.5250234603881836,
+"mel_nivel": -16.466248688669815,
+"mayor_menos_menor": 0.06335198239413842,
+"acordes_cambio": 0.07238525152206421,
+"desde": 263.49061224489793,
+"nombre": "Juan Deminicis - Virtual Escape (Original Mix)",
+"bpm": 121.0,
+"key": "6A"
+},
 "167579272": {
 "hat_contra": 1.3646255731582642,
 "hat_abierto": 1.1758005619049072,
@@ -1679,6 +1698,25 @@
 "nombre": "COQUEIT - Crisopea (Original Mix)",
 "bpm": 123.0,
 "key": "3A"
+},
+"167801376": {
+"hat_contra": 2.1703662872314453,
+"hat_abierto": 1.3750998973846436,
+"clap_24": 1.2038565874099731,
+"bajo_octavas": 0.0,
+"bajo_mov": 2.124661246612466,
+"bajo_notas": 11,
+"mel_centroide": 767.6088727888805,
+"mel_1_4k": 0.23245404660701752,
+"mel_ataque": 0.16104364395141602,
+"mel_sincopa": 0.9957225918769836,
+"mel_nivel": -7.513430571482185,
+"mayor_menos_menor": 0.05646436685652634,
+"acordes_cambio": 0.025282680988311768,
+"desde": 247.55374149659863,
+"nombre": "Benja Molina - Aura (Original Mix)",
+"bpm": 123.0,
+"key": "6A"
 },
 "168098836": {
 "hat_contra": 1.39594933209077,
@@ -2302,6 +2340,25 @@
 "bpm": 122.0,
 "key": "7A"
 },
+"203049137": {
+"hat_contra": 1.3102641105651855,
+"hat_abierto": 1.4564707279205322,
+"clap_24": 1.136921763420105,
+"bajo_octavas": 0.00625,
+"bajo_mov": 6.994535519125683,
+"bajo_notas": 11,
+"mel_centroide": 308.18503975646047,
+"mel_1_4k": 0.03887518122792244,
+"mel_ataque": 0.2822052240371704,
+"mel_sincopa": 0.8390321731567383,
+"mel_nivel": -19.36885136715045,
+"mayor_menos_menor": -0.007116218847791289,
+"acordes_cambio": 0.007949769496917725,
+"desde": 239.55736961451248,
+"nombre": "Gai Barone, Cary Crank - You Are Becoming (Extended Mix)",
+"bpm": 122.0,
+"key": "6A"
+},
 "20406985": {
 "hat_contra": 1.5421908813164202,
 "hat_abierto": 1.3671340781467236,
@@ -2604,6 +2661,25 @@
 "nombre": "Double Touch - Come With Me (Original Mix)",
 "key": "7A",
 "bpm": 122.0
+},
+"212738391": {
+"hat_contra": 1.169951319694519,
+"hat_abierto": 0.8041974306106567,
+"clap_24": 1.1663883924484253,
+"bajo_octavas": 0.0379746835443038,
+"bajo_mov": 3.511111111111111,
+"bajo_notas": 9,
+"mel_centroide": 378.8045954258674,
+"mel_1_4k": 0.05743981897830963,
+"mel_ataque": 0.5689976215362549,
+"mel_sincopa": 1.4501479864120483,
+"mel_nivel": -6.262074749365393,
+"mayor_menos_menor": 0.03141971946972877,
+"acordes_cambio": 0.009658455848693848,
+"desde": 217.2253968253968,
+"nombre": "Lonya, Magit Cacoon - Shma IL (WhoMadeWho Remix)",
+"bpm": 120.0,
+"key": "8A"
 },
 "213298326": {
 "hat_contra": 2.3703865259031565,

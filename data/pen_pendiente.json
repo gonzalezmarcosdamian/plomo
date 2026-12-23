@@ -1,24 +1,24 @@
 {
- "resumen": "pen: al dia; pen leido el 21/12 15:22",
- "cambio": "2026-12-21 15:22:13",
+ "resumen": "pen: al dia; pen leido el 23/12 13:00",
+ "cambio": "2026-12-23 13:00:34",
  "como": "sync_pen sync: pen leido",
  "desde": null,
  "pen_leido": {
-  "cuando": "2026-12-21 15:22:09",
+  "cuando": "2026-12-23 13:00:31",
   "leido": true,
-  "origen": "sync_pen sync, sync 1",
-  "archivo": "outputs/pen_diagnostico/2026-12-21_152035_sync/pen_02_sync_1.json"
+  "origen": "sync_pen sync, borrado 2",
+  "archivo": "outputs/pen_diagnostico/2026-12-23_125316_sync/pen_04_borrado_2.json"
  },
  "llevar": [],
  "borrar": [],
  "repetidas": [],
  "marcadas": [],
  "ultima_corrida": {
-  "carpeta": "outputs/pen_diagnostico/2026-12-21_152035_sync",
+  "carpeta": "outputs/pen_diagnostico/2026-12-23_125316_sync",
   "modo": "sync",
-  "inicio": "2026-12-21 15:20:35",
+  "inicio": "2026-12-23 12:53:16",
   "estado": "termino",
-  "fin": "2026-12-21 15:22:13",
-  "veredicto": "OK: el pen igual a la compu (305 listas)"
+  "fin": "2026-12-23 13:00:34",
+  "veredicto": "OK: el pen igual a la compu (306 listas)"
  }
 }

@@ -3827,9 +3827,9 @@ Linea Zero y Kashmir. OK de la referencia (pros y sus tandas) y sin rachas de ba
 
 
 ## Set 168. 168. NAVIDAD 2026 — 2h15
-**Armado:** 2026-12-21  
+**Armado:** 2026-12-23  
 **Duracion:** 2.0h  
-**Tracks:** 25  
+**Tracks:** 24  
 **BPM range:** 100-140  
 
 | # | Artist | Title | BPM | E |
@@ -3842,8 +3842,8 @@ Linea Zero y Kashmir. OK de la referencia (pros y sus tandas) y sin rachas de ba
 | 6 | Kamilo Sanclemente, Mauro Aguirre | Looking For You (Extended Mix) | 123 | 6.9 |
 | 7 | Emi Galvan | Empathy (Extended Mix) | 123 | 6.0 |
 | 8 | Mariano Mellino | Shimo Kitazawa (Original Mix) | 123 | 5.8 |
-| 9 | Jamie Stevens | Zero Dark (Original Mix) | 122 | 5.3 |
-| 10 | Jeremy Olander, Kamaliza | Zanzibar (Sthlm Edit) | 122 | 4.4 |
+| 9 | Juan Deminicis | Virtual Escape (Original Mix) | 121 | 6.6 |
+| 10 | Shayan Pasha, Redspace | Pantheon (Original Mix) | 121 | 5.9 |
 | 11 | Golan Zocher, Ojeni, NETAAA | Magma (COQUEIT Extended Mix) | 124 | 6.2 |
 | 12 | NUFECTS | Inferno (Extended Mix) | 123 | 5.9 |
 | 13 | Rauschhaus, Peer Kusiv | Mesopotamia (Extended Mix) | 123 | 5.3 |
@@ -3855,16 +3855,15 @@ Linea Zero y Kashmir. OK de la referencia (pros y sus tandas) y sin rachas de ba
 | 19 | Kamilo Sanclemente | Tangiers (Original Mix) | 123 | 6.9 |
 | 20 | Durante, Mayro | Mantra (Extended Mix) | 124 | 6.0 |
 | 21 | Albuquerque | Permission (Original Mix) | 126 | 5.0 |
-| 22 | Ezequiel Arias | Estimulo (Extended Mix) | 125 | 2.2 |
+| 22 | Hana, Durante | Starglow (Extended Mix) | 124 | 5.9 |
 | 23 | Kostya Outta | Through The Clouds (Original Mix) | 124 | 5.0 |
 | 24 | D-Nox | Your Love (Extended Mix) | 124 | 5.6 |
-| 25 | Kasey Taylor, Stereo Underground | Lose Your Mind (Original Mix) | 123 | 5.6 |
 
 
 ## Set 169. 169. NAVIDAD 2026 · tramo oscuro — 1h45
-**Armado:** 2026-12-21  
+**Armado:** 2026-12-23  
 **Duracion:** 1.8h  
-**Tracks:** 20  
+**Tracks:** 19  
 **BPM range:** 120-126  
 
 | # | Artist | Title | BPM | E |
@@ -3885,8 +3884,34 @@ Linea Zero y Kashmir. OK de la referencia (pros y sus tandas) y sin rachas de ba
 | 14 | Gonzalo Cotroneo | Thrill (Extended Mix) | 122 | 7.2 |
 | 15 | Andre Moret | Aria (Gorkiz Remix) | 125 | 5.8 |
 | 16 | Albuquerque | Permission (Original Mix) | 126 | 5.0 |
-| 17 | Ezequiel Arias | Estimulo (Extended Mix) | 125 | 2.2 |
+| 17 | Hana, Durante | Starglow (Extended Mix) | 124 | 5.9 |
 | 18 | Kostya Outta | Through The Clouds (Original Mix) | 124 | 5.0 |
 | 19 | D-Nox | Your Love (Extended Mix) | 124 | 5.6 |
-| 20 | Kasey Taylor, Stereo Underground | Lose Your Mind (Original Mix) | 123 | 5.6 |
+
+
+## Set 170. 170. NAVIDAD 2026 · versión corta — 1h30
+**Armado:** 2026-12-23  
+**Duracion:** 1.5h  
+**Tracks:** 17  
+**BPM range:** 100-140  
+
+| # | Artist | Title | BPM | E |
+|---|--------|-------|-----|---|
+| 1 | Kamilo Sanclemente | Astronauts Nightmares (DJ Ruby Extended Remix) | 123 | 7.4 |
+| 2 | Julian Nates | Simulator Reset (Original Mix) | 123 | 5.3 |
+| 3 | Melodiam (AR) | Molicocha (Extended Mix) | 123 | 6.1 |
+| 4 | Maze 28 | Fogbows | 122 | 6.3 |
+| 5 | Emi Galvan | Empathy (Extended Mix) | 123 | 6.0 |
+| 6 | Mariano Mellino | Shimo Kitazawa (Original Mix) | 123 | 5.8 |
+| 7 | Juan Deminicis | Virtual Escape (Original Mix) | 121 | 6.6 |
+| 8 | Golan Zocher, Ojeni, NETAAA | Magma (COQUEIT Extended Mix) | 124 | 6.2 |
+| 9 | NUFECTS | Inferno (Extended Mix) | 123 | 5.9 |
+| 10 | Rauschhaus, Peer Kusiv | Mesopotamia (Extended Mix) | 123 | 5.3 |
+| 11 | This Guy Ben | Pulente (Extended Mix) | 124 | 6.4 |
+| 12 | COQUEIT | Crisopea (Original Mix) | 123 | 5.8 |
+| 13 | Guy J | Evo (Original Mix) | 123 | 5.5 |
+| 14 | COQUEIT | Lost in My Head (Original Mix) | 122 | 6.2 |
+| 15 | Simon Vuarambon | Grey Area (Original Mix) | 123 | 5.7 |
+| 16 | Kostya Outta | Through The Clouds (Original Mix) | 124 | 5.0 |
+| 17 | D-Nox | Your Love (Extended Mix) | 124 | 5.6 |
 

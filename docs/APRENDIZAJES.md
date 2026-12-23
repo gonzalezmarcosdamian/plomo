@@ -8,6 +8,22 @@ peor que ninguno, porque se aplica con confianza.
 
 ---
 
+## Una medida entre dos puntas usa el mismo umbral en las dos (2026-12-23)
+
+**Qué pasó.** El corte por bombo mide la corrida más larga sin bombo entre que entra el bajo y el último bombo. "Sin bombo"
+era un compás con menos de 2 de 4 golpes, pero "el último bombo" era el último compás con 3 de 4. En un tema cuyo bombo
+alterna compases fuertes y suaves (Fractured Lens), el último compás con 3 de 4 era el 36 de 275: la medida se cortaba ahí,
+daba 1 compás, y el tema entró a un tramo con tope 16 teniendo un breakdown de 25. El mismo número falso hacía que el plan de
+mezcla lo sacara al minuto, así que el set parecía 6 minutos más corto. Se vio recién porque el render de sus dos pases dio REVISAR.
+**Por qué.** Cada umbral tenía sentido por separado: 3 de 4 sirve para la mezcla (dónde termina el groove lleno) y 2 de 4
+sirve para el corte. Juntos dejaban un hueco donde un compás no cuenta ni como bombo ni como corte. Y un resultado "perfecto"
+(0 cortes en un tema de 9 minutos) no levantó sospechas: parecía una virtud.
+**Cómo se aplica.** Cuando una medida va de un punto a otro, los dos puntos y lo que se cuenta en el medio se definen con el
+mismo criterio (`corte_bombo.fin_del_bombo`). Un valor extremo a favor (0 cortes, 100% de algo) se mira antes de usarlo como
+argumento: de 803 temas, los 6 con corte 0 eran los sospechosos, y dos estaban mal medidos.
+
+---
+
 ## Una automatización que anda a veces: mirar qué apretó, no qué contestó (2026-12-21)
 
 **Qué pasó.** El sync al pen fallaba un día sí y uno no desde el 16/12, y cada vez se le encontró una causa distinta (la

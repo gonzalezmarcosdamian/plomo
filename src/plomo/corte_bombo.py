@@ -38,10 +38,21 @@ def resumen(sin_bombo: list[bool], desde: int, hasta: int) -> dict:
             "corridas": [list(x) for x in largas], "compases": len(sin_bombo)}
 
 
+def fin_del_bombo(bombo, ultimo_fuerte: int) -> int:
+    """El ultimo compas con bombo, con el mismo umbral que dice "sin bombo" (< 0.5).
+
+    `ultimo_fuerte` es el de plomo.mezcla (bombo en 3 de 4 tiempos), que sirve para la mezcla pero no
+    para esto: en un tema cuyo bombo alterna compases fuertes y suaves queda al principio. Fractured
+    Lens (2026-12-23) daba el 36 de 275 y el corte medido hasta ahi fue 1, con un breakdown de 24."""
+    con_bombo = [i for i, x in enumerate(bombo) if x >= 0.5]
+    return max(ultimo_fuerte, con_bombo[-1]) if con_bombo else ultimo_fuerte
+
+
 def medir(con, cid: str) -> dict:
     from plomo import mezcla
     e = mezcla.medir(mezcla._tema(con, cid))
-    return resumen([bool(x < 0.5) for x in e.bombo], e.crudo["bass_in"], e.crudo["ultimo_bombo"])
+    return resumen([bool(x < 0.5) for x in e.bombo], e.crudo["bass_in"],
+                   fin_del_bombo(e.bombo, e.crudo["ultimo_bombo"]))
 
 
 def leer(cache: Path = CACHE) -> dict:

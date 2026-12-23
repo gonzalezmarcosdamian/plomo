@@ -9,6 +9,41 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-12-23 (2) — 168 v27, 169 v20 (sin cambios) y 170 v2: Virtual Escape en lugar del #9, cuyo corte estaba mal medido
+
+El DJ, mientras lo corregía: "hace sync al pen y spoty cuando tengas todo listo".
+
+**Corrección: el corte de Fractured Lens estaba mal medido**
+
+- El render de Shimo > Fractured Lens y Fractured Lens > Pantheon dio REVISAR. Causa: el que sale tiene un bombo que alterna
+  compases fuertes y suaves; `corte_bombo` medía hasta el último compás con 3 de 4 golpes (el 36 de 275) y contaba "sin
+  bombo" con menos de 2 de 4. Corte medido: 1. Corte real: 25 compases (111-136), arriba del tope 16 del tramo de Empathy
+  a Mesopotamia. El plan de mezcla lo sacaba al minuto, así que el 168 (2h06) y el 170 (1h33) medían de menos.
+- Arreglo: `corte_bombo.fin_del_bombo` (el último compás con bombo, con el mismo umbral) y `tests/test_corte_bombo.py`.
+  Se volvieron a medir los 803 temas guardados: cambiaron dos, Fractured Lens y Ganymede (35, en ningún set). De los temas
+  de los tres sets, ninguno más tenía el final del bombo mal detectado. Magma tiene 40 en el tramo, pero lo eligió el DJ
+  sabiéndolo (v22).
+
+**168 v27 y 170 v2**
+
+- #9 del 168: sale Fractured Lens y entra Virtual Escape (Juan Deminicis; 6A, 121, E6.6; corte 16; casi sin voz): entra
+  a 1.36 de como termina Shimo Kitazawa (Zero Dark 1.52) y sale a 0.80 hacia Pantheon. De 234 candidatos medidos de nuevo,
+  el único con corte de 16 o menos que entraba más cerca era Olin (1.03), que termina a 2.18 de Pantheon. Juez OK.
+- 168: 24 temas, 131:57 de mezcla, el nombre vuelve a "— 2h15". 169: no cambia (no tiene este tramo).
+- 170: entra Virtual Escape (#7) y sale Pantheon para seguir en 1h30 (Virtual Escape > Magma 1.08). 17 temas, 92:30; el
+  extra sigue siendo Crisopea (#12), sin él unos 6 minutos menos. Juez OK.
+- Árbol: rama 3B con Virtual Escape. Render de Shimo > Virtual Escape > Pantheon y Virtual Escape > Magma: ok.
+- `168 · Opciones` del #9: Heart Lifter (Serge Canteros) y B Somebody (Kelsey Valentine). Astral Dust y Where The Heart Is
+  no se repiten: ya se ofrecieron para ese lugar (opciones_spotify corta).
+- Spotify: el 168 renombrado y 24/24, el 170 17/17; la lista de Opciones, con sus doce.
+- Rekordbox (`pasar_a_rekordbox.py 168 169 170 --arbol navidad --pool 168`): 12 listas iguales a las recetas, 3 temas con
+  cues nuevos, 0 loops; el puente se renombró a Pantheon > Inferno. El 170 se movió a `0 Fechas / NAVIDAD 2026`, después
+  del 169 (regla nueva en `ordenar_playlists.py`).
+- Pen (`sync_pen.py`): llegaron las 7 que faltaban, 306 listas iguales a la compu. El puente viejo Zanzibar > Inferno
+  se borró de la Device Library; en la OneLibrary no se vio en pantalla en dos sesiones y quedó para borrar a mano.
+
+---
+
 ## 2026-12-23 (1) — 168 v26, 169 v20 y el 170 (versión corta de 1h30), en Spotify
 
 El DJ: "quiero dos cosas, cambiar zero dark, zanzibar y estimulo, lose your mind desestimarlo no va" y "y luego hacer

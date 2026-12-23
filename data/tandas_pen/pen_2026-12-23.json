@@ -1,0 +1,182 @@
+{
+ "fuente": "D:/PIONEER/rekordbox/export.pdb (tablas 11-12, historial del CDJ), leido el 2026-12-23 con scripts/historial_cdj.py",
+ "contexto": "HISTORY 001: 20 temas de 159. Work · Organic con brillo — 2h — 2026-10-25 (#1 a #13), sin #11 Dichotomy (Original Mix). Es lo que sono, no una opinion suya: lo salteado se pregunta, no es un veto.",
+ "historias": [
+  {
+   "nombre_en_pen": "HISTORY 001",
+   "temas": [
+    {
+     "pos": 1,
+     "title": "Aura (Original Mix)",
+     "content_id": "184188342",
+     "artist": "Jordi Ruz, Artic White",
+     "ambiguo": null,
+     "pos_en_set": 1
+    },
+    {
+     "pos": 2,
+     "title": "Bambook",
+     "content_id": "244737150",
+     "artist": "Eli Nissan",
+     "ambiguo": null,
+     "pos_en_set": 2
+    },
+    {
+     "pos": 3,
+     "title": "Karnaval (Roy Rosenfeld Remix) ",
+     "content_id": "250268880",
+     "artist": "Eli Nissan",
+     "ambiguo": null,
+     "pos_en_set": 3
+    },
+    {
+     "pos": 4,
+     "title": "Blazing Ice",
+     "content_id": "198986596",
+     "artist": "Sébastien Léger",
+     "ambiguo": null,
+     "pos_en_set": 4
+    },
+    {
+     "pos": 5,
+     "title": "Earthbound (Andre Moret Remix)",
+     "content_id": "39057490",
+     "artist": "Taylan",
+     "ambiguo": null,
+     "pos_en_set": 5
+    },
+    {
+     "pos": 6,
+     "title": "The Moon Lights the Way (Original Mix)",
+     "content_id": "216332867",
+     "artist": "Dmitry Molosh",
+     "ambiguo": null,
+     "pos_en_set": 6
+    },
+    {
+     "pos": 7,
+     "title": "The Future is in the Past (Original Mix)",
+     "content_id": "35383160",
+     "artist": "Guy Mantzur, Kamilo Sanclemente",
+     "ambiguo": null,
+     "pos_en_set": 7
+    },
+    {
+     "pos": 8,
+     "title": "Lava (Original Mix)",
+     "content_id": "241869933",
+     "artist": "Sebastien Leger",
+     "ambiguo": null,
+     "pos_en_set": 8
+    },
+    {
+     "pos": 9,
+     "title": "Balaphonia (Original Mix)",
+     "content_id": "55023300",
+     "artist": "Kamilo Sanclemente, Sebastian Valencia (COL)",
+     "ambiguo": null,
+     "pos_en_set": 9
+    },
+    {
+     "pos": 10,
+     "title": "Summer Oclock (Original Mix) ",
+     "content_id": "46457686",
+     "artist": "Shai T",
+     "ambiguo": null,
+     "pos_en_set": 10
+    },
+    {
+     "pos": 11,
+     "title": "Winged (Original Mix)",
+     "content_id": "237240379",
+     "artist": "Nicolas Viana",
+     "ambiguo": null,
+     "pos_en_set": 12
+    },
+    {
+     "pos": 12,
+     "title": "State of Progression (Original Mix)",
+     "content_id": "130625045",
+     "artist": "Ruben Karapetyan",
+     "ambiguo": null,
+     "pos_en_set": 13
+    },
+    {
+     "pos": 13,
+     "title": "Astronauts Nightmares (DJ Ruby Extended Remix)",
+     "content_id": "117129270",
+     "artist": "Kamilo Sanclemente",
+     "ambiguo": null,
+     "pos_en_set": null
+    },
+    {
+     "pos": 14,
+     "title": "Driftline (Extended Mix)",
+     "content_id": "220209023",
+     "artist": "Julian Nates, ANUQRAM",
+     "ambiguo": null,
+     "pos_en_set": null
+    },
+    {
+     "pos": 15,
+     "title": "Vibes of the Life (Extended)",
+     "content_id": "230459220",
+     "artist": "Jiminy Hop, Audiense",
+     "ambiguo": null,
+     "pos_en_set": null
+    },
+    {
+     "pos": 16,
+     "title": "Droplets (Taylan Remix)",
+     "content_id": "6719392",
+     "artist": "Wailey",
+     "ambiguo": null,
+     "pos_en_set": null
+    },
+    {
+     "pos": 17,
+     "title": "Big World (Extended Mix)",
+     "content_id": "132442267",
+     "artist": "Nora En Pure",
+     "ambiguo": null,
+     "pos_en_set": null
+    },
+    {
+     "pos": 18,
+     "title": "One World (Extended Mix)",
+     "content_id": "130869533",
+     "artist": "Andre Moret",
+     "ambiguo": null,
+     "pos_en_set": null
+    },
+    {
+     "pos": 19,
+     "title": "Prismatik (Original Mix)",
+     "content_id": "53801929",
+     "artist": "Matthew Sona",
+     "ambiguo": null,
+     "pos_en_set": null
+    },
+    {
+     "pos": 20,
+     "title": "Lose Your Love (Extended Mix)",
+     "content_id": "109902162",
+     "artist": "Rony Seikaly, Nico de Andrea",
+     "ambiguo": null,
+     "pos_en_set": null
+    }
+   ],
+   "set": {
+    "id": "3820145040",
+    "nombre": "159. Work · Organic con brillo — 2h — 2026-10-25",
+    "salteados": [
+     {
+      "pos": 11,
+      "title": "Dichotomy (Original Mix)"
+     }
+    ]
+   },
+   "amplia_una_guardada": true
+  }
+ ]
+}

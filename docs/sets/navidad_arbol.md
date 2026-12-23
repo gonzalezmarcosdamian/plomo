@@ -1,14 +1,13 @@
 # NAVIDAD 2026 · Árbol
 
-> **Al 23/12:** esta hoja es la del 168 v26 (2h06) y la del 169 v20 (1h43), que por ahora están solo en Spotify: Rekordbox
-> y el pen siguen con la versión del 21/12 hasta que las pases. Los dos cierran en Your Love. Más abajo está el 170, la versión
+> **Al 23/12:** esta hoja es la del 168 v27 (2h12) y la del 169 v20 (1h43). Los dos cierran en Your Love. Más abajo está el 170, la versión
 > corta del 168.
 > En Rekordbox y en el pen todo lo de Navidad vive junto, arriba de todo en `0 Fechas`:
 > `0 Fechas / NAVIDAD 2026`, con el 168, este árbol, el pool del 168, el 169, el 165 con su pool, el 166 y el 167, en ese orden.
 
 La receta está en `data/arboles/navidad.json` y se rearma con `python scripts/build_arbol.py navidad --escribir`.
 
-Es el 165 y el 168 v26 cruzados. Arrancan igual, terminan igual (en Your Love) y en el medio se puede pasar de uno
+Es el 165 y el 168 v27 cruzados. Arrancan igual, terminan igual (en Your Love) y en el medio se puede pasar de uno
 al otro en los nudos.
 
 ```
@@ -26,7 +25,7 @@ al otro en los nudos.
                 Olimpo  ←──────────────────── Inferno
               │                                            │
        3A · 165 · OLIMPO 33'                        3B · 168 · SHIMO KITAZAWA
-       Olimpo · Amnesia · Thrill · Aria ·           Shimo Kitazawa · Fractured Lens ·
+       Olimpo · Amnesia · Thrill · Aria ·           Shimo Kitazawa · Virtual Escape ·
        Eterno · Crisopea                            Pantheon · Magma · Inferno ·
                                                     Mesopotamia
                                                     (si venís de 2A: Pantheon → Inferno)
@@ -45,9 +44,24 @@ al otro en los nudos.
                      desde 4A: Mui → Your Love
 ```
 
-Las ramas A son tu 165 tal como lo depuraste. Las B son el 168 v26. Cada lista lleva el tema por el que se entra y sus minutos.
+Las ramas A son tu 165 tal como lo depuraste. Las B son el 168 v27. Cada lista lleva el tema por el que se entra y sus minutos.
 
-## Lo último (23/12)
+## Lo último (23/12, tarde)
+
+Corrección mía. Fractured Lens, el que había puesto en lugar de Zero Dark, tenía mal medido el corte: su bombo alterna
+compases fuertes y suaves y la medida se cortaba al principio del tema. De verdad son 25 compases sin bombo, y en el
+tramo de Empathy a Mesopotamia pediste 16 como mucho ("no haya breackdown tan largos"). La medida ya está arreglada; en el
+resto de lo medido solo cambió Ganymede, que no está en ningún set.
+
+- En el #9 del 168 va **Virtual Escape** (Juan Deminicis): 16 compases de corte, energía 6.6, casi sin voz. Entra a 1.36
+  de como termina Shimo Kitazawa (Zero Dark entraba a 1.52) y sale a 0.80 hacia Pantheon.
+- Con Fractured Lens el plan de mezcla lo sacaba al minuto y los sets parecían más cortos. El 168 dura 2h12 ("— 2h15").
+- **170 · versión corta — 1h30**: entra Virtual Escape y sale Pantheon (sigue en el 168), para seguir entrando en su
+  horario. 17 temas. Virtual Escape > Magma mide 1.08. El extra sigue siendo **Crisopea**; sin él, unos 6 minutos menos.
+- `168 · Opciones` del #9: Heart Lifter (Serge Canteros) y B Somebody (Kelsey Valentine). Astral Dust y Where The Heart
+  Is ya se habían ofrecido para ese lugar y no se repiten.
+
+## Antes (23/12, mañana)
 
 Dijiste: "quiero dos cosas, cambiar zero dark, zanzibar y estimulo, lose your mind desestimarlo no va" y "y luego hacer la
 mejor version de 1.5 horas tocadas , con un tema extra".
@@ -210,7 +224,7 @@ progressive y melodic house, más bailable (más sub y menos medios que el tema 
 | 7 | Empathy | Gai Barone - Macula (Hernan Cattaneo & Simply City Remix) | |
 | 8 | (Earthrise, salió) | Nico Sparvieri - Get Lost | Eloy - Like Waves To The Sea (Henry Saiz Remix) |
 | 9 | Shimo Kitazawa (#8) | Tantum - Unblur | Tali Muss & Mayro - Dimension Of Space |
-| 10 | Fractured Lens (#9) | Jonathan Kaspar - Take Control | DJ Ruby - Goldrake |
+| 10 | Virtual Escape (#9) | Jonathan Kaspar - Take Control | DJ Ruby - Goldrake |
 | 11 | Pantheon (#10) | BOg - Underwater (Hernan Cattaneo & Marcelo Vasami Remix) | Quivver - Another Storm (Mike Rish Remix) |
 | 12 | Inferno (#12) | Rauschhaus & GRAZZE - Canacona | David Hasert - Birdhouse |
 | 13 | Mesopotamia (#13) | Roy Rosenfeld - New Life | DAVI - Forbidden City (Khen Remix) |
@@ -230,7 +244,7 @@ progressive y melodic house, más bailable (más sub y menos medios que el tema 
 - Con Earthrise (v21) se volvieron a renderizar Macula > Earthrise > Unblur y Earthrise > Dimension Of Space: bien.
 - Ratibor Numida marcó un golpe de 50 ms entrando a Walk In Clouds: revisá su grilla antes de tocarlo.
 - El 10, el 11 y el 20 se eligieron para los temas que estaban en esos lugares hasta el 23/12. Los cruces del pool con
-  Fractured Lens, Pantheon y Starglow todavía no se renderizaron: se hacen antes de pasarlo a Rekordbox.
+  Virtual Escape, Pantheon y Starglow se renderizaron el 23/12 antes de pasarlo a Rekordbox.
 
 ## Qué cambia en cada nudo
 
@@ -247,17 +261,17 @@ progressive y melodic house, más bailable (más sub y menos medios que el tema 
 | Camino | Temas | Duración |
 |---|---|---|
 | A · A · A (= el 165) | 20 | 1h48 |
-| B · B · B (= el 168) | 24 | 2h06 (medida con la mezcla entera) |
+| B · B · B (= el 168) | 24 | 2h12 (medida con la mezcla entera) |
 | A · A · B | 28 | 2h33 |
 | A · B · A (entra por Inferno) | 22 | 2h02 |
 | A · B · B (entra por Inferno) | 23 | 2h05 |
 | B · A · A (con Shimo Kitazawa antes de Olimpo) | 18 | 1h39 |
-| B · A · A tarde (de Shimo Kitazawa a Inferno y Olimpo) | 22 | 2h02 |
+| B · A · A tarde (de Shimo Kitazawa a Inferno y Olimpo) | 22 | 2h01 |
 | B · A · B | 26 | 2h23 |
-| B · B · A | 23 | 2h10 |
+| B · B · A | 23 | 2h09 |
 | A · A, atajo Aria → Permission | 18 | 1h36 |
 | B · A, atajo Aria → Permission | 16 | 1h26 |
-| A Better Place → Shimo Kitazawa (saltea Magma) | 24 | 2h11 |
+| A Better Place → Shimo Kitazawa (saltea Magma) | 24 | 2h09 |
 
 ## Los puentes
 
@@ -265,7 +279,7 @@ progressive y melodic house, más bailable (más sub y menos medios que el tema 
 `Control > Inferno`, `Shimo Kitazawa > Olimpo`, `Inferno > Olimpo`, `Aria > Permission`, `Tangiers > Jumbo`,
 `Jumbo > Pulente` y, desde la v22, el que saltea Magma si ya sonó en 2A: desde el 23/12 es `Pantheon > Inferno`
 (0.80 por stems; antes salía de Zanzibar). Los cuatro primeros se renderizaron el 16/12, los dos de Inferno con la v18:
-todos ok. Los otros tres son del 11/12 y dieron ok. La lista del puente se renombra en Rekordbox al pasar la v26.
+todos ok. Los otros tres son del 11/12 y dieron ok. La lista del puente se renombró en Rekordbox al pasar la v27.
 
 ## Qué no se cruza
 
