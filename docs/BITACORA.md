@@ -9,6 +9,50 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-12-23 (4) — 171 · estilo Maze: otro set de Navidad, con la forma del 46 y música nueva
+
+Pedido del DJ: "quiero un set mas el 46 me gustaba estilo maze, dame un alternativo para navidad mirando esa estructura
+buscando nueva musica poniendolo en spoty y pen como nuevo set de navidad 2 horas".
+
+**Qué era el 46.** El 46 de las recetas es "Hernan Cattaneo — Warung Last Set Style" (13 temas). No hay un 46 de Maze:
+las listas de Maze son la 43, la 146 y la 147. Se le preguntó y eligió: la forma del 46 con el sonido de Maze, para el
+horario de 3 a 5 como el 168, y la música "nueva y lo bueno de ese set". Del 46 tocó 12 de 13 temas entre junio y agosto.
+
+**La forma del 46.** La rueda sube de a un paso de 4A a 12A, la energía crece hasta Back To The Roots, el pico, cerca del
+80% del set, y cierra con Dizzy Moments y Psychodelia a 125.
+
+**Lo del 46 que quedó.** Cinco temas: Alnilam y Soul on Fire en la subida, y el final tal cual, que tocó tres veces
+(Back To The Roots > Dizzy Moments > Psychodelia). Afuera el techno, el afro y el organic, que no van en peak time.
+
+**La música nueva.** 31 temas del radar del 2026-12-12, del mundo Maze (Maze 28, Ricky Ryan, Cendryma, Rockka, Hobin Rude,
+Gai Barone, Gorkiz, Mike Rish, Dowden, Rauschhaus con Cary Crank, GMJ), importados hoy con `importar.py`. Antes se
+chequeó que ninguno estuviera en la biblioteca. Los otros 49 del radar siguen en la carpeta, sin importar. Cinco de los
+31 vienen con género Organic House y quedaron afuera del set.
+
+**El orden.** El selector (`data/set_configs/171_navidad_estilo_maze.json`) no tenía solución con una rampa de BPM de
+121 a 125, porque solo el cierre está a 125; el 46 tampoco tenía rampa. Sin la rampa, la rueda bajaba de 7A a 4A antes
+de subir, y se ordenó a mano con la escalera del 46, que sube de 3A a 12A sin volver.
+
+**v1.** 20 temas y 122:11 de mezcla. Pases renderizados sin golpes, revisor sin hallazgos. Subió a Spotify y a Rekordbox,
+pero no al pen: antes de mostrarla se midió por stems y no daba.
+
+**Stems contra la v1.** 14 de sus 19 pases daban arriba de 1.1 y cuatro arriba de 2. Redub > The Motion Between Us daba
+6.00, el peor medido hasta hoy (el mismo pase que el render había marcado para mirar), y Gyroz daba 2.2 de los dos lados.
+Se separaron los stems de siete candidatos nuevos más y se buscó la mejor escalera: el mismo orden de tonos, Alnilam, Soul
+on Fire y el final del 46 fijos, hasta tres temas por tono antes del pico y el tope de 4 por artista.
+
+**v2 (la que queda).** 19 temas y 118:25 de mezcla ("— 2h"). Salen Redub, Quintessence, Gyroz, Filter Flow, Beauty in
+Silence, Tunnel Vision y Free Spirit; entran Urania (remix de Gai Barone), Prowess, Ember, Concentrate, Malacarne y
+Altered Sky. Ningún pase arriba de 2 (el peor, Collision > Deriva, 1.56) y 11 arriba de 1.1, como el 168 que le gusta (10
+de 24). Gai Barone queda en 4, el tope; Maze 28 en 2, y abre el set con The Observer. Juez OK; la rueda queda quieta en
+el 61% de los pases, por la escalera. Pases renderizados sin golpes; uno para mirar, Concentrate > Malacarne (pozo de
+2.1 dB). Revisor sin hallazgos.
+
+**Dónde está.** Spotify, Rekordbox en `0 Fechas / NAVIDAD 2026` después del 170 (regla nueva en `ordenar_playlists.py`),
+y el pen (307 listas iguales). Cues v8 en los 19, también en los del 46, que tenían cues viejos. Sin escuchar.
+
+---
+
 ## 2026-12-23 (3) — 168 v28, 165 v7, 169 v21 y 170 v3: Inner Motion antes de Astronauts, para entrar mezclando
 
 Pedido del DJ: "dame un tema antes de astronaut, por si tengo que mixear en vez de arrancar de 0 hace toda la ronda".

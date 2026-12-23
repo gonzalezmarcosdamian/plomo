@@ -46,7 +46,7 @@ ORDEN: dict[str, object] = {
     "0 Fechas": ["NAVIDAD 2026"],
     # en el orden en que se usa esa noche: el set, el arbol para cambiar de rama, la reserva del set,
     # la variante oscura, la version corta del 168 (170, 2026-12-23), y despues el 165 con su reserva y los cortos
-    "NAVIDAD 2026": ["168.", "NAVIDAD 2026 · Árbol", "168 · Pool", "169.", "170.", "165.", "165 · Pool", "166.",
+    "NAVIDAD 2026": ["168.", "NAVIDAD 2026 · Árbol", "168 · Pool", "169.", "170.", "171.", "165.", "165 · Pool", "166.",
                      "167."],
 }
 MOVER = {"Sessions": ("Sets Armados", "root")}       # carpeta: (de donde, a donde)

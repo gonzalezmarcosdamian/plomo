@@ -1,0 +1,112 @@
+{
+  "name": "171. NAVIDAD 2026 · estilo Maze — 2h",
+  "duration_h": 2.0,
+  "bpm_range": [
+    119,
+    126
+  ],
+  "max_per_artist": 4,
+  "keep_order": true,
+  "_nota": "v2 (2026-12-23): correccion mia antes de que el DJ la escuche. Medidos por stems, 14 de los 19 pases de la v1 daban arriba de 1.1 y 4 arriba de 2; Redub > The Motion Between Us daba 6.00 (el mismo pase que el render marco para mirar) y Gyroz daba 2.2 de los dos lados. Se separaron los stems de 7 nuevos mas y se busco la mejor escalera: el mismo orden de tonos del 46 (de 3A a 12A, sin volver), Alnilam, Soul on Fire y el final del 46 fijos, hasta tres temas en 9A antes del pico y 4 por artista como mucho. Salen Redub, Quintessence, Gyroz, Filter Flow, Beauty in Silence, Tunnel Vision, Free Spirit; entran Urania (Gai Barone Remix), Prowess, Ember, Concentrate (Kostya Outta & Alisha Remix), Malacarne, Altered Sky. 19 temas; ningun pase arriba de 2 (el peor 1.56), 11 arriba de 1.1 (el 168, que le gusta, tiene 10 de 24). Juez OK; la rueda quieta en el 61% de los pases, por la escalera. Gai Barone queda en 4, el tope; Maze 28 en 2 (abre con The Observer). || v1 (2026-12-23): 'quiero un set mas el 46 me gustaba estilo maze, dame un alternativo para navidad mirando esa estructura buscando nueva musica poniendolo en spoty y pen como nuevo set de navidad 2 horas'. En las preguntas eligio: modelo el 46 con estilo Maze, de 3 a 5 como el 168, y la musica 'nueva y lo bueno de ese set'. La forma del 46: la rueda sube de a un paso de 3A a 12A, la energia crece hasta Back To The Roots, el pico, y cierra con el final del 46 (Back To The Roots > Dizzy Moments > Psychodelia, tocado 3 veces). Del 46 quedan cinco: Alnilam, Soul on Fire y ese final; afuera el techno, el afro y el organic. Los otros 15 son nuevos: del radar del 2026-12-12, importados hoy (31 del mundo Maze; los 5 con genero Organic House quedaron afuera por ser peak time). El selector (data/set_configs/171_navidad_estilo_maze.json) bajaba la rueda de 7A a 4A antes de subir: se ordeno a mano con la escalera del 46. Maze 28 queda en 4, el tope por artista (The Observer, Lost Souls, Tunnel Vision y Free Spirit), el tope. Juez OK; la rueda quieta en el 58% de los pases, por la escalera.",
+  "_identidad": "La forma del 46 (Warung Last Set Style, que el DJ toco casi entero) con el sonido de Maze 28: la rueda sube de a un paso, la energia crece sin apuro hasta Back To The Roots y cierra con el final del 46. Alternativo al 168 para el mismo horario de Navidad, de 3 a 5, con musica nueva.",
+  "_momentos": [
+    "Back To The Roots > Dizzy Moments > Psychodelia: el final del 46, tocado 3 veces"
+  ],
+  "tracks": [
+    {
+      "artist": "Maze 28",
+      "title": "The Observer (Original Mix)",
+      "content_id": "77382191"
+    },
+    {
+      "artist": "Artic White",
+      "title": "The Motion Between Us (Original Mix)",
+      "content_id": "106082196"
+    },
+    {
+      "artist": "Rockka",
+      "title": "Collision (Original Mix)",
+      "content_id": "237305384"
+    },
+    {
+      "artist": "Gai Barone",
+      "title": "Deriva (Original Mix)",
+      "content_id": "243603835"
+    },
+    {
+      "artist": "Gai Barone, Mike Griego",
+      "title": "Regurgitating (Original Mix)",
+      "content_id": "249659966"
+    },
+    {
+      "artist": "Morttagua, Gaby Endo",
+      "title": "Urania (Gai Barone Remix)",
+      "content_id": "38402295"
+    },
+    {
+      "artist": "Kiaro (AM), Futura City",
+      "title": "Delta (Rauschhaus & Shayan Pasha Remix)",
+      "content_id": "8193426"
+    },
+    {
+      "artist": "Simos Tagias, Tonaco",
+      "title": "Alnilam (Original Mix)",
+      "content_id": "233732660"
+    },
+    {
+      "artist": "Ricky Ryan, Maze 28",
+      "title": "Lost Souls (Original Mix)",
+      "content_id": "248253620"
+    },
+    {
+      "artist": "Hobin Rude",
+      "title": "Behind Closed Doors (Original Mix)",
+      "content_id": "32399722"
+    },
+    {
+      "artist": "Hot Tuneik, Sarah Chilanti",
+      "title": "Soul on Fire (Original Mix)",
+      "content_id": "150544681"
+    },
+    {
+      "artist": "Gorkiz, Andre Moret",
+      "title": "Prowess (Original Mix)",
+      "content_id": "150772000"
+    },
+    {
+      "artist": "Gorkiz",
+      "title": "Ember (Original Mix)",
+      "content_id": "197999333"
+    },
+    {
+      "artist": "Rauschhaus, Cary Crank",
+      "title": "Concentrate (Kostya Outta & Alisha Remix)",
+      "content_id": "155792208"
+    },
+    {
+      "artist": "Gai Barone",
+      "title": "Malacarne (Original Mix)",
+      "content_id": "126690440"
+    },
+    {
+      "artist": "Cendryma",
+      "title": "Altered Sky (Original Mix)",
+      "content_id": "174004824"
+    },
+    {
+      "artist": "Makebo & Amonita",
+      "title": "Back To The Roots (Extended Mix)",
+      "content_id": "29273403"
+    },
+    {
+      "artist": "Guy J",
+      "title": "Dizzy Moments",
+      "content_id": "204313298"
+    },
+    {
+      "artist": "Ezequiel Arias",
+      "title": "Psychodelia (Extended Mix)",
+      "content_id": "63212918"
+    }
+  ]
+}

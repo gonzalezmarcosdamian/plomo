@@ -3919,3 +3919,32 @@ Linea Zero y Kashmir. OK de la referencia (pros y sus tandas) y sin rachas de ba
 | 17 | Kostya Outta | Through The Clouds (Original Mix) | 124 | 5.0 |
 | 18 | D-Nox | Your Love (Extended Mix) | 124 | 5.6 |
 
+
+## Set 171. 171. NAVIDAD 2026 · estilo Maze — 2h
+**Armado:** 2026-12-23  
+**Duracion:** 2.0h  
+**Tracks:** 19  
+**BPM range:** 119-126  
+
+| # | Artist | Title | BPM | E |
+|---|--------|-------|-----|---|
+| 1 | Maze 28 | The Observer (Original Mix) | 120 | 6.1 |
+| 2 | Artic White | The Motion Between Us (Original Mix) | 123 | 6.3 |
+| 3 | Rockka | Collision (Original Mix) | 122 | 5.7 |
+| 4 | Gai Barone | Deriva (Original Mix) | 122 | 6.6 |
+| 5 | Gai Barone, Mike Griego | Regurgitating (Original Mix) | 122 | 5.4 |
+| 6 | Morttagua, Gaby Endo | Urania (Gai Barone Remix) | 121 | 4.5 |
+| 7 | Kiaro (AM), Futura City | Delta (Rauschhaus & Shayan Pasha Remix) | 122 | 8.1 |
+| 8 | Simos Tagias, Tonaco | Alnilam (Original Mix) | 122 | 6.1 |
+| 9 | Ricky Ryan, Maze 28 | Lost Souls (Original Mix) | 121 | 6.9 |
+| 10 | Hobin Rude | Behind Closed Doors (Original Mix) | 122 | 5.8 |
+| 11 | Hot Tuneik, Sarah Chilanti | Soul on Fire (Original Mix) | 120 | 7.2 |
+| 12 | Gorkiz, Andre Moret | Prowess (Original Mix) | 122 | 6.4 |
+| 13 | Gorkiz | Ember (Original Mix) | 121 | 5.2 |
+| 14 | Rauschhaus, Cary Crank | Concentrate (Kostya Outta & Alisha Remix) | 122 | 6.2 |
+| 15 | Gai Barone | Malacarne (Original Mix) | 122 | 6.5 |
+| 16 | Cendryma | Altered Sky (Original Mix) | 122 | 6.0 |
+| 17 | Makebo & Amonita | Back To The Roots (Extended Mix) | 122 | 8.4 |
+| 18 | Guy J | Dizzy Moments | 125 | 5.9 |
+| 19 | Ezequiel Arias | Psychodelia (Extended Mix) | 125 | 5.9 |
+
