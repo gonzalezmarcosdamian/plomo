@@ -1,0 +1,109 @@
+{
+ "name": "170. NAVIDAD 2026 · versión corta — 1h30",
+ "duration_h": 1.5,
+ "bpm_range": [
+  100,
+  140
+ ],
+ "max_per_artist": 4,
+ "keep_order": true,
+ "_nota": "v1 (2026-12-23): 'y luego hacer la mejor version de 1.5 horas tocadas , con un tema extra'. El 168 v26 en 1h30, en su orden: 18 temas, 92:45 de mezcla; sin el extra, unos 6 minutos menos. El extra es Crisopea (#13): si se saltea, Pulente pasa directo a Evo (1.23 por stems), el pase que tenia el 168 antes del 17/12; con Crisopea, Crisopea > Evo mide 3.08. Como se eligio: de todas las versiones del 168 que dan 87-93 min sin pases nuevos de mas de 2 pasos de rueda, la que mas pases ya tocados en el CDJ y del 168 conserva y deja adentro lo que el DJ nombro: los 3 primeros ('me gustan los 3 primeros temas'), Fogbows ('temazo'), Empathy, Shimo Kitazawa, Magma, Mesopotamia, Evo ('evo temazo'), Grey Area ('deja solo gray area'), Crisopea y Lost in My Head ('sumalos ambos'), Through The Clouds ('no saque') y Your Love. De Shimo Kitazawa a Grey Area es el 168 entero, con Fractured Lens y Pantheon (los nuevos del 23/12). Afuera: Love Made Me Do It, Looking For You, Tangiers, Mantra, Permission y Starglow. Pases que el 168 no tiene: Fogbows > Empathy (8A > 9A, 1.77; hoy Looking For You > Empathy 1.72) y Grey Area > Through The Clouds (3B > 3A, 1.75; Grey Area > Your Love directo daba 2.70). Juez OK.",
+ "_extra": {
+  "content_id": "167579272",
+  "titulo": "Crisopea (Original Mix)",
+  "lugar": 13,
+  "si_se_saltea": "Pulente > Evo, 1.23 por stems; la mezcla baja unos 6 minutos (de 1h33 a 1h26)"
+ },
+ "tracks": [
+  {
+   "artist": "Kamilo Sanclemente",
+   "title": "Astronauts Nightmares (DJ Ruby Extended Remix)",
+   "content_id": "117129270"
+  },
+  {
+   "artist": "Julian Nates",
+   "title": "Simulator Reset (Original Mix)",
+   "content_id": "206315618"
+  },
+  {
+   "artist": "Melodiam (AR)",
+   "title": "Molicocha (Extended Mix)",
+   "content_id": "263165508"
+  },
+  {
+   "artist": "Maze 28",
+   "title": "Fogbows",
+   "content_id": "116807064"
+  },
+  {
+   "artist": "Emi Galvan",
+   "title": "Empathy (Extended Mix)",
+   "content_id": "142248341"
+  },
+  {
+   "artist": "Mariano Mellino",
+   "title": "Shimo Kitazawa (Original Mix)",
+   "content_id": "156657583"
+  },
+  {
+   "artist": "Barry Jamieson",
+   "title": "Fractured Lens (Lemon8 Remix)",
+   "content_id": "120436217"
+  },
+  {
+   "artist": "Shayan Pasha, Redspace",
+   "title": "Pantheon (Original Mix)",
+   "content_id": "252930393"
+  },
+  {
+   "artist": "Golan Zocher, Ojeni, NETAAA",
+   "title": "Magma (COQUEIT Extended Mix)",
+   "content_id": "200451700"
+  },
+  {
+   "artist": "NUFECTS",
+   "title": "Inferno (Extended Mix)",
+   "content_id": "12342979"
+  },
+  {
+   "artist": "Rauschhaus, Peer Kusiv",
+   "title": "Mesopotamia (Extended Mix)",
+   "content_id": "183884287"
+  },
+  {
+   "artist": "This Guy Ben",
+   "title": "Pulente (Extended Mix)",
+   "content_id": "126903064"
+  },
+  {
+   "artist": "COQUEIT",
+   "title": "Crisopea (Original Mix)",
+   "content_id": "167579272"
+  },
+  {
+   "artist": "Guy J",
+   "title": "Evo (Original Mix)",
+   "content_id": "56389471"
+  },
+  {
+   "artist": "COQUEIT",
+   "title": "Lost in My Head (Original Mix)",
+   "content_id": "163317399"
+  },
+  {
+   "artist": "Simon Vuarambon",
+   "title": "Grey Area (Original Mix)",
+   "content_id": "237573926"
+  },
+  {
+   "artist": "Kostya Outta",
+   "title": "Through The Clouds (Original Mix)",
+   "content_id": "251497279"
+  },
+  {
+   "artist": "D-Nox",
+   "title": "Your Love (Extended Mix)",
+   "content_id": "208007595"
+  }
+ ]
+}

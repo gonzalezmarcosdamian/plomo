@@ -171,6 +171,76 @@
    "en_lugar_de": "56389471",
    "_renumerado": "2026-12-17: Magma entro de #12 (v22) y Crisopea de #16 (v23); este lugar es el de Evo, que paso a ser el #17",
    "_renumerado_v24": "era el #17 en la v23; desde la v24 (sin Earthrise) es el #16"
+  },
+  {
+   "set": "168",
+   "lugar": 9,
+   "content_id": "168675804",
+   "titulo": "Tobi Amuchastegui - Astral Dust (Original Mix)",
+   "fecha": "2026-12-23",
+   "version": "v26",
+   "elegido": false,
+   "en_lugar_de": "120436217"
+  },
+  {
+   "set": "168",
+   "lugar": 9,
+   "content_id": "178572778",
+   "titulo": "Shai T - Where The Heart Is (Original Mix)",
+   "fecha": "2026-12-23",
+   "version": "v26",
+   "elegido": false,
+   "en_lugar_de": "120436217"
+  },
+  {
+   "set": "168",
+   "lugar": 10,
+   "content_id": "147366659",
+   "titulo": "Digital Mess - Raspberry Porridge (Cosmonaut Extended Remix)",
+   "fecha": "2026-12-23",
+   "version": "v26",
+   "elegido": false,
+   "en_lugar_de": "252930393"
+  },
+  {
+   "set": "168",
+   "lugar": 10,
+   "content_id": "163084511",
+   "titulo": "Juan Pablo Torrez, Kamilo Sanclemente - Deep Truth (Hernan Cattaneo & Marcelo Vasami Extended Mix)",
+   "fecha": "2026-12-23",
+   "version": "v26",
+   "elegido": false,
+   "en_lugar_de": "252930393"
+  },
+  {
+   "set": "168",
+   "lugar": 22,
+   "content_id": "66454957",
+   "titulo": "Durante & Maz (BR) - Ivory",
+   "fecha": "2026-12-23",
+   "version": "v26",
+   "elegido": false,
+   "en_lugar_de": "163898469"
+  },
+  {
+   "set": "168",
+   "lugar": 22,
+   "content_id": "214590367",
+   "titulo": "Cary Crank & Kadhem - Dusk Till Dawn (feat. Hydrah) [Lian Gold & Erika Krall Remix]",
+   "fecha": "2026-12-23",
+   "version": "v26",
+   "elegido": false,
+   "en_lugar_de": "163898469"
+  },
+  {
+   "set": "168",
+   "lugar": 22,
+   "content_id": "130309928",
+   "titulo": "Ezequiel Arias - Heat Above - Original Mix",
+   "fecha": "2026-12-23",
+   "version": "v26",
+   "elegido": false,
+   "en_lugar_de": "163898469"
   }
  ]
 }

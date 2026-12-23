@@ -9,6 +9,41 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-12-23 (1) — 168 v26, 169 v20 y el 170 (versión corta de 1h30), en Spotify
+
+El DJ: "quiero dos cosas, cambiar zero dark, zanzibar y estimulo, lose your mind desestimarlo no va" y "y luego hacer
+la mejor version de 1.5 horas tocadas , con un tema extra".
+
+**168 v26, 169 v20 y el árbol, solo en Spotify**
+
+- Sale Lose Your Mind del 168, del 169 y de 5 · Cierre. Veto de este set en energia_percibida.json (en el 165 sigue
+  siendo pool).
+- #9 Fractured Lens (Barry Jamieson, Lemon8 Remix; 9B, 125, E7.4; sin corte por bombo) en lugar de Zero Dark, #10
+  Pantheon (Shayan Pasha, Redspace; 7A, 121, E5.9; corte 16) en lugar de Zanzibar, #22 Starglow (Hana, Durante; 4A, 124,
+  E5.9; corte 24) en lugar de Estimulo, también en el 169 (#17). No son vetos.
+- Cómo se eligió: genero, key, BPM y energía al menos como los vecinos (los tres que salieron eran los de menos energía
+  del set: 5.3, 4.4 y 2.2, y los de más voz en los stems; lectura mía). En el tramo de Empathy a Mesopotamia, corte
+  <= 16: de 256 candidatos medidos, 6. Después stems: Shimo > Fractured Lens 1.05 (Zero Dark entraba a 1.52),
+  Fractured Lens > Pantheon 1.18, Pantheon > Magma 1.11, Permission > Starglow 0.81, Starglow > Through The Clouds 0.99.
+  Ningún par con corte corto bajaba de 1.1 en los tres pases. Juez OK en los dos sets.
+- El puente del árbol que saltea Magma pasa a Pantheon > Inferno (0.80).
+- 168: 24 temas, 2h06 de mezcla, el nombre pasa a "168. NAVIDAD 2026 — 2h". 169: 19 temas, 1h43.
+- `168 · Opciones` con 12: 1-2 por Fractured Lens (Astral Dust, Where The Heart Is), 3-4 por Pantheon (Raspberry
+  Porridge, Deep Truth), 10-12 por Starglow (Ivory, Dusk Till Dawn, Heat Above).
+
+**170. NAVIDAD 2026 · versión corta — 1h30 (nuevo, solo en Spotify)**
+
+- 18 temas, 1h32 de mezcla. El extra es Crisopea (#13): si se saltea, Pulente pasa directo a Evo (1.23), el pase del
+  168 antes del 17/12, y la mezcla baja unos 6 minutos.
+- Se eligió entre todas las versiones del 168 en su orden que dan 87-93 min sin pases nuevos de más de 2 pasos de rueda:
+  la que más pases ya tocados en el CDJ y del 168 conserva, con todo lo que el DJ nombró adentro. Quedó el 168 de Shimo
+  Kitazawa a Grey Area entero; afuera Love Made Me Do It, Looking For You, Tangiers, Mantra, Permission y Starglow.
+  Pases nuevos: Fogbows > Empathy (1.77) y Grey Area > Through The Clouds (1.75). Juez OK.
+
+Pendiente: la escucha del DJ, los renders de los pases nuevos (en curso) y, al cerrar, Rekordbox y el pen.
+
+---
+
 ## 2026-12-21 (6) — Pen al dia con el 168 v25 y el 169 v19
 
 **El DJ:** "ahi enchufrfe".
