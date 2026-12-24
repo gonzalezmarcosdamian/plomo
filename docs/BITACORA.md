@@ -37,7 +37,10 @@ en adelante, el #N+4. Las segundas opciones siguen con la numeración del pool, 
 "— 1h45": era la versión de hora y media, y con este tema ya no entra en ese nombre.
 
 **Dónde está.** Recetas del 168, el 170 y el árbol, y Spotify: 26 de 26 en el 168, y 19 de 19 en el 170, con su nombre nuevo. Los dos pases
-nuevos renderizaron sin problemas. Rekordbox y el pen esperan el OK del DJ.
+nuevos renderizaron sin problemas. Con su OK ("si todo hasat el final") pasaron a Rekordbox (todo igual a las
+recetas, la rama 3B con 7 temas, el 170 renombrado) y al pen (308 listas iguales; la lista vieja del 170 de 1h30 se
+borró). La hoja del árbol (`docs/sets/navidad_arbol.md`) quedó con la v29, la tabla del pool corrida y las
+duraciones de los caminos que pasan por Friendly Fire.
 
 ---
 

@@ -3828,9 +3828,9 @@ Linea Zero y Kashmir. OK de la referencia (pros y sus tandas) y sin rachas de ba
 
 
 ## Set 168. 168. NAVIDAD 2026 — 2h15
-**Armado:** 2026-12-23  
+**Armado:** 2026-12-24  
 **Duracion:** 2.0h  
-**Tracks:** 25  
+**Tracks:** 26  
 **BPM range:** 100-140  
 
 | # | Artist | Title | BPM | E |
@@ -3849,17 +3849,18 @@ Linea Zero y Kashmir. OK de la referencia (pros y sus tandas) y sin rachas de ba
 | 12 | Golan Zocher, Ojeni, NETAAA | Magma (COQUEIT Extended Mix) | 124 | 6.2 |
 | 13 | NUFECTS | Inferno (Extended Mix) | 123 | 5.9 |
 | 14 | Rauschhaus, Peer Kusiv | Mesopotamia (Extended Mix) | 123 | 5.3 |
-| 15 | This Guy Ben | Pulente (Extended Mix) | 124 | 6.4 |
-| 16 | COQUEIT | Crisopea (Original Mix) | 123 | 5.8 |
-| 17 | Guy J | Evo (Original Mix) | 123 | 5.5 |
-| 18 | COQUEIT | Lost in My Head (Original Mix) | 122 | 6.2 |
-| 19 | Simon Vuarambon | Grey Area (Original Mix) | 123 | 5.7 |
-| 20 | Kamilo Sanclemente | Tangiers (Original Mix) | 123 | 6.9 |
-| 21 | Durante, Mayro | Mantra (Extended Mix) | 124 | 6.0 |
-| 22 | Albuquerque | Permission (Original Mix) | 126 | 5.0 |
-| 23 | Hana, Durante | Starglow (Extended Mix) | 124 | 5.9 |
-| 24 | Kostya Outta | Through The Clouds (Original Mix) | 124 | 5.0 |
-| 25 | D-Nox | Your Love (Extended Mix) | 124 | 5.6 |
+| 15 | Jody Wisternoff, James Grant, Kiskadee, Ren Ocean | Friendly Fire (Ezequiel Arias Extended Mix) | 124 | 5.2 |
+| 16 | This Guy Ben | Pulente (Extended Mix) | 124 | 6.4 |
+| 17 | COQUEIT | Crisopea (Original Mix) | 123 | 5.8 |
+| 18 | Guy J | Evo (Original Mix) | 123 | 5.5 |
+| 19 | COQUEIT | Lost in My Head (Original Mix) | 122 | 6.2 |
+| 20 | Simon Vuarambon | Grey Area (Original Mix) | 123 | 5.7 |
+| 21 | Kamilo Sanclemente | Tangiers (Original Mix) | 123 | 6.9 |
+| 22 | Durante, Mayro | Mantra (Extended Mix) | 124 | 6.0 |
+| 23 | Albuquerque | Permission (Original Mix) | 126 | 5.0 |
+| 24 | Hana, Durante | Starglow (Extended Mix) | 124 | 5.9 |
+| 25 | Kostya Outta | Through The Clouds (Original Mix) | 124 | 5.0 |
+| 26 | D-Nox | Your Love (Extended Mix) | 124 | 5.6 |
 
 
 ## Set 169. 169. NAVIDAD 2026 · tramo oscuro — 1h45
@@ -3892,10 +3893,10 @@ Linea Zero y Kashmir. OK de la referencia (pros y sus tandas) y sin rachas de ba
 | 20 | D-Nox | Your Love (Extended Mix) | 124 | 5.6 |
 
 
-## Set 170. 170. NAVIDAD 2026 · versión corta — 1h30
-**Armado:** 2026-12-23  
+## Set 170. 170. NAVIDAD 2026 · versión corta — 1h45
+**Armado:** 2026-12-24  
 **Duracion:** 1.5h  
-**Tracks:** 18  
+**Tracks:** 19  
 **BPM range:** 100-140  
 
 | # | Artist | Title | BPM | E |
@@ -3911,13 +3912,14 @@ Linea Zero y Kashmir. OK de la referencia (pros y sus tandas) y sin rachas de ba
 | 9 | Golan Zocher, Ojeni, NETAAA | Magma (COQUEIT Extended Mix) | 124 | 6.2 |
 | 10 | NUFECTS | Inferno (Extended Mix) | 123 | 5.9 |
 | 11 | Rauschhaus, Peer Kusiv | Mesopotamia (Extended Mix) | 123 | 5.3 |
-| 12 | This Guy Ben | Pulente (Extended Mix) | 124 | 6.4 |
-| 13 | COQUEIT | Crisopea (Original Mix) | 123 | 5.8 |
-| 14 | Guy J | Evo (Original Mix) | 123 | 5.5 |
-| 15 | COQUEIT | Lost in My Head (Original Mix) | 122 | 6.2 |
-| 16 | Simon Vuarambon | Grey Area (Original Mix) | 123 | 5.7 |
-| 17 | Kostya Outta | Through The Clouds (Original Mix) | 124 | 5.0 |
-| 18 | D-Nox | Your Love (Extended Mix) | 124 | 5.6 |
+| 12 | Jody Wisternoff, James Grant, Kiskadee, Ren Ocean | Friendly Fire (Ezequiel Arias Extended Mix) | 124 | 5.2 |
+| 13 | This Guy Ben | Pulente (Extended Mix) | 124 | 6.4 |
+| 14 | COQUEIT | Crisopea (Original Mix) | 123 | 5.8 |
+| 15 | Guy J | Evo (Original Mix) | 123 | 5.5 |
+| 16 | COQUEIT | Lost in My Head (Original Mix) | 122 | 6.2 |
+| 17 | Simon Vuarambon | Grey Area (Original Mix) | 123 | 5.7 |
+| 18 | Kostya Outta | Through The Clouds (Original Mix) | 124 | 5.0 |
+| 19 | D-Nox | Your Love (Extended Mix) | 124 | 5.6 |
 
 
 ## Set 171. 171. NAVIDAD 2026 · estilo Maze — 2h

@@ -1,15 +1,15 @@
 # NAVIDAD 2026 · Árbol
 
-> **Al 23/12, noche:** esta hoja es la del 168 v28 (2h11) y la del 169 v21 (1h43), contadas desde Astronauts. Los dos cierran en Your Love. Más abajo está el 170, la versión
+> **Al 24/12:** esta hoja es la del 168 v29 (2h18, contada desde Astronauts) y la del 169 v21. Los dos cierran en Your Love. Más abajo está el 170, la versión
 > corta del 168.
 > En Rekordbox y en el pen todo lo de Navidad vive junto, arriba de todo en `0 Fechas`:
 > `0 Fechas / NAVIDAD 2026`, con el 168, este árbol, el pool del 168, el 169, el 170, el 171, el 172, el 165 con su pool, el 166 y el 167, en ese orden.
 > El **171 · estilo Maze** (2h) es otro set para el mismo horario, aparte del árbol: la forma del 46 con el sonido de Maze 28. Le gustó entero (24/12) y queda como está.
-> El **172 · estilo Maze bien arriba** (2h) es su versión de 3 a 5: los del 171 que miden arriba, temas del mismo mundo con más energía y más sub, Grey Area al principio y un cierre que no baja (Back To The Roots > Peace Within > Abundance).
+> El **172 · estilo Maze bien arriba** (2h) es su versión de 3 a 5: los del 171 que miden arriba, temas del mismo mundo con más energía y más sub, Grey Area al principio y un cierre que no baja (Back To The Roots > Peace Within y el de Paul Thomas con Maze 28).
 
 La receta está en `data/arboles/navidad.json` y se rearma con `python scripts/build_arbol.py navidad --escribir`.
 
-Es el 165 y el 168 v28 cruzados. Arrancan igual, terminan igual (en Your Love) y en el medio se puede pasar de uno
+Es el 165 y el 168 v29 cruzados. Arrancan igual, terminan igual (en Your Love) y en el medio se puede pasar de uno
 al otro en los nudos.
 
 ```
@@ -29,7 +29,7 @@ al otro en los nudos.
        3A · 165 · OLIMPO 33'                        3B · 168 · SHIMO KITAZAWA
        Olimpo · Amnesia · Thrill · Aria ·           Shimo Kitazawa · Virtual Escape ·
        Eterno · Crisopea                            Pantheon · Magma · Inferno ·
-                                                    Mesopotamia
+                                                    Mesopotamia · Friendly Fire
                                                     (si venís de 2A: Pantheon → Inferno)
               │                                            │
  ~90'  NUDO 2   Jumbo ──────────→ Pulente    (del 165 al 168)
@@ -46,9 +46,22 @@ al otro en los nudos.
                      desde 4A: Mui → Your Love
 ```
 
-Las ramas A son tu 165 tal como lo depuraste. Las B son el 168 v28. Cada lista lleva el tema por el que se entra y sus minutos.
+Las ramas A son tu 165 tal como lo depuraste. Las B son el 168 v29. Cada lista lleva el tema por el que se entra y sus minutos.
 
-## Lo último (23/12, noche)
+## Lo último (24/12)
+
+Preguntaste dónde entraba en el 168 **Friendly Fire** (Ezequiel Arias Extended Mix), de Jody Wisternoff, James Grant,
+Kiskadee y Ren Ocean, que salió el 19/12 en Anjunadeep. De tres opciones elegiste agregarlo sin sacar a nadie: va entre
+Mesopotamia y Pulente, en el 168, en el 170 y en el árbol.
+
+- Entra desde Mesopotamia en 0.93 y sale hacia Pulente en 1.04 por stems (Mesopotamia > Pulente daba 0.97). El tono baja
+  de a un paso, 7A > 5A > 4A, en lugar del salto 7A > 4A. Los dos pases dieron bien en el render.
+- En el árbol va al final de la rama 3B. Todos los caminos que pasan de 3B a 4B lo tocan; los que llegan a Pulente desde
+  Jumbo (4A) no.
+- El 168 da 2h18 y su nombre sigue en "— 2h15". El 170 pasa a 1h38 y su nombre a "— 1h45".
+- También está en el 172, entre Deriva y Margaret.
+
+## Antes (23/12, noche)
 
 Pediste "dame un tema antes de astronaut, por si tengo que mixear en vez de arrancar de 0". Entra **Inner Motion**
 (Kamilo Sanclemente & Jossem) al principio del tronco, así que está en el 165, el 168, el 169, el 170 y en todos los
@@ -244,15 +257,15 @@ progressive y melodic house, más bailable (más sub y menos medios que el tema 
 | 11 | Pantheon (#11) | BOg - Underwater (Hernan Cattaneo & Marcelo Vasami Remix) | Quivver - Another Storm (Mike Rish Remix) |
 | 12 | Inferno (#13) | Rauschhaus & GRAZZE - Canacona | David Hasert - Birdhouse |
 | 13 | Mesopotamia (#14) | Roy Rosenfeld - New Life | DAVI - Forbidden City (Khen Remix) |
-| 14 | Pulente (#15) | Stereo MC's - Relocate (Rodriguez Jr. Remix) | |
-| 15 | Evo (#17) | Juan Deminicis - Sacred Fire | Steve Parry - Turn Up The Juice |
-| 16 | Grey Area (#19) | Jamie Stevens - Crosses (Tantum Remix) | Simos Tagias - Daydreamer |
-| 17 | Tangiers (#20) | Gorje Hewek & Lost Desert - Fluminnese (Dub) | |
-| 18 | Mantra (#21) | Kamilo Sanclemente - The Background | Paul Thomas - Celeste |
-| 19 | Permission (#22) | Spencer Brown - Thanks, Guy | Robag Wruhme - Ratibor Numida |
-| 20 | Starglow (#23) | Blancah - Walk In Clouds (Fur Coat Remix) | |
-| 21 | Through The Clouds (#24) | Dilby - Darkest Night | |
-| 22 | Your Love (#25) | BTYW - Spacetime (Ezequiel Arias Remix) | Kostya Outta - Flow |
+| 14 | Pulente (#16) | Stereo MC's - Relocate (Rodriguez Jr. Remix) | |
+| 15 | Evo (#18) | Juan Deminicis - Sacred Fire | Steve Parry - Turn Up The Juice |
+| 16 | Grey Area (#20) | Jamie Stevens - Crosses (Tantum Remix) | Simos Tagias - Daydreamer |
+| 17 | Tangiers (#21) | Gorje Hewek & Lost Desert - Fluminnese (Dub) | |
+| 18 | Mantra (#22) | Kamilo Sanclemente - The Background | Paul Thomas - Celeste |
+| 19 | Permission (#23) | Spencer Brown - Thanks, Guy | Robag Wruhme - Ratibor Numida |
+| 20 | Starglow (#24) | Blancah - Walk In Clouds (Fur Coat Remix) | |
+| 21 | Through The Clouds (#25) | Dilby - Darkest Night | |
+| 22 | Your Love (#26) | BTYW - Spacetime (Ezequiel Arias Remix) | Kostya Outta - Flow |
 
 - El pool se armó contra el 168 v16. Con los cambios de la v18 se renderizaron los cruces con Sun Will Rise, Inferno y Evo
   (Macula y Dimension Of Space; Underwater, New Life, Another Storm y Forbidden City; Relocate, Crosses y Daydreamer): todos
@@ -279,17 +292,17 @@ Desde Astronauts, como los nombres de los sets. Entrando con Inner Motion, un te
 | Camino | Temas | Duración |
 |---|---|---|
 | A · A · A (= el 165) | 20 | 1h48 |
-| B · B · B (= el 168) | 24 | 2h12 (medida con la mezcla entera) |
+| B · B · B (= el 168) | 25 | 2h18 (medida con la mezcla entera) |
 | A · A · B | 28 | 2h33 |
-| A · B · A (entra por Inferno) | 22 | 2h02 |
-| A · B · B (entra por Inferno) | 23 | 2h05 |
+| A · B · A (entra por Inferno) | 23 | 2h08 |
+| A · B · B (entra por Inferno) | 24 | 2h10 |
 | B · A · A (con Shimo Kitazawa antes de Olimpo) | 18 | 1h39 |
 | B · A · A tarde (de Shimo Kitazawa a Inferno y Olimpo) | 22 | 2h01 |
 | B · A · B | 26 | 2h23 |
-| B · B · A | 23 | 2h09 |
+| B · B · A | 24 | 2h15 |
 | A · A, atajo Aria → Permission | 18 | 1h36 |
 | B · A, atajo Aria → Permission | 16 | 1h26 |
-| A Better Place → Shimo Kitazawa (saltea Magma) | 24 | 2h09 |
+| A Better Place → Shimo Kitazawa (saltea Magma) | 25 | 2h15 |
 
 ## Los puentes
 
