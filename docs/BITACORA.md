@@ -9,6 +9,40 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-12-24 (1) — 172 · estilo Maze bien arriba: la versión de 3 a 5 del 171, con Grey Area
+
+Pedido del DJ: "del 171 hace la version mas arriba posible para tocar de 3 a 5", y mientras se armaba: "me gusto lo que
+esta pero necesito que auditimeos y vayamos bien arriba energeticamente" / "grey area puede andar".
+
+**El 171 queda como está.** Le gustó la v2 entera: va como `_veredicto` en su receta. Lo de ir bien arriba es otro set al
+lado, como el 170 del 168, y no se toca el que gustó.
+
+**La auditoría.** Tres medidas por tema: la energía de la base, lo bailable que sale de sus veredictos de groove (más sub,
+menos medios y aire) y el breakdown más largo por bombo. Treinta y tres temas no tenían receta de audio y se calcularon
+con `indexar_forma.py`. Del 171 miden abajo The Motion Between Us, Collision, Regurgitating, Urania, Alnilam, Behind Closed
+Doors, Ember, Altered Sky y el cierre del 46 (Dizzy Moments y Psychodelia, con poco sub y mucho aire).
+
+**Los candidatos.** 58 temas del mismo mundo (los artistas y sellos del 171) con más energía y sub. Afuera lo que él sacó o
+vetó (Travessia, Perfect Dream, Sonora Stone, Nanda, Deep Waters, Power Surge, Feel Happy, Low Era, Placebo) y lo que anotó
+como muy oscuro (Atom, Faisal). Se separaron los stems de 21 candidatos.
+
+**El orden.** La misma escalera del 171 (de 3A a 11A sin volver), medida por stems, con un costo por tema que castiga la
+energía por debajo de 7, el poco sub, el exceso de medios y los breakdowns de más de 32 compases. Se probaron tres pesos de
+energía: el más bajo dejaba afuera a Delta y metía temas flojos; el más alto metía los breakdowns de 56 y 64 compases de
+Ocaris y Once We Were. Quedó el del medio. El buscador ahora mide cada pase una vez y guarda solo el mejor orden interno de
+cada grupo de tono: la primera versión tardaba más de diez minutos y esta, un segundo.
+
+**v1.** 19 temas, 115:15 de mezcla ("— 2h"). Del 171 quedan The Observer, Deriva, Delta, Lost Souls, Soul on Fire y Back
+To The Roots; entran Touch The Sky, Grey Area, Solar Vein, Spitfire, Margaret, Everlong, Karnaval, Override, Cressida, Waves
+Around the Surface, Aura, Peace Within y Abundance. Energía mediana 6.9, la del 150 (el 171 da 6.1). Grey Area entra por
+su palabra aunque mide abajo, al principio por tono. Ningún pase arriba de 2: el peor es Grey Area > Solar Vein (1.74) y
+hay tres arriba de 1.1. Cierra arriba con Back To The Roots > Peace Within > Abundance, por su nota de Placebo ("quiere
+terminar mas arriba"). Juez OK; los pases renderizados sin problemas.
+
+**Dónde está.** Spotify y Rekordbox, en `0 Fechas / NAVIDAD 2026` después del 171, con cues en los 19. El pen no estaba enchufado: queda anotado en `data/pen_pendiente.json` y se lleva con `sync_pen.py` cuando lo enchufe.
+
+---
+
 ## 2026-12-23 (4) — 171 · estilo Maze: otro set de Navidad, con la forma del 46 y música nueva
 
 Pedido del DJ: "quiero un set mas el 46 me gustaba estilo maze, dame un alternativo para navidad mirando esa estructura

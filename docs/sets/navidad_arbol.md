@@ -3,8 +3,9 @@
 > **Al 23/12, noche:** esta hoja es la del 168 v28 (2h11) y la del 169 v21 (1h43), contadas desde Astronauts. Los dos cierran en Your Love. Más abajo está el 170, la versión
 > corta del 168.
 > En Rekordbox y en el pen todo lo de Navidad vive junto, arriba de todo en `0 Fechas`:
-> `0 Fechas / NAVIDAD 2026`, con el 168, este árbol, el pool del 168, el 169, el 170, el 171, el 165 con su pool, el 166 y el 167, en ese orden.
-> El **171 · estilo Maze** (2h) es otro set para el mismo horario, aparte del árbol: la forma del 46 con el sonido de Maze 28.
+> `0 Fechas / NAVIDAD 2026`, con el 168, este árbol, el pool del 168, el 169, el 170, el 171, el 172, el 165 con su pool, el 166 y el 167, en ese orden.
+> El **171 · estilo Maze** (2h) es otro set para el mismo horario, aparte del árbol: la forma del 46 con el sonido de Maze 28. Le gustó entero (24/12) y queda como está.
+> El **172 · estilo Maze bien arriba** (2h) es su versión de 3 a 5: los del 171 que miden arriba, temas del mismo mundo con más energía y más sub, Grey Area al principio y un cierre que no baja (Back To The Roots > Peace Within > Abundance).
 
 La receta está en `data/arboles/navidad.json` y se rearma con `python scripts/build_arbol.py navidad --escribir`.
 

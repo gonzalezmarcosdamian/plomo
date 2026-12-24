@@ -1,0 +1,113 @@
+{
+  "name": "172. NAVIDAD 2026 · estilo Maze bien arriba — 2h",
+  "duration_h": 2.0,
+  "bpm_range": [
+    120,
+    125
+  ],
+  "max_per_artist": 4,
+  "keep_order": true,
+  "_nota": "v1 (2026-12-24): pedido del DJ, textual: 'del 171 hace la version mas arriba posible para tocar de 3 a 5' / 'me gusto lo que esta pero necesito que auditimeos y vayamos bien arriba energeticamente' / 'grey area puede andar'. Auditoria del 171 con tres medidas: la energia de la base, lo bailable de sus veredictos de groove (sub de la mitad para arriba, poco medio y aire) y el breakdown mas largo por bombo. Del 171 quedan The Observer, Deriva, Delta (Rauschhaus & Shayan Pasha Remix), Lost Souls, Soul on Fire, Back To The Roots. Salen por poca energia, poco sub o mucho aire: The Motion Between Us, Collision, Regurgitating, Urania (Gai Barone Remix), Alnilam, Behind Closed Doors, Ember, Altered Sky, Dizzy Moments, Psychodelia (el cierre del 46 sigue en el 171). Salen porque por stems entraban peor que los nuevos: Prowess, Concentrate (Kostya Outta & Alisha Remix), Malacarne. Entran del mismo mundo (los mismos artistas y sellos), con mas energia y mas sub: Touch The Sky, Grey Area, Solar Vein, Spitfire, Margaret, Everlong (Ruben Karapetyan Remix), Karnaval (Guy Mantzur Remix), Override, Cressida (Tonaco Remix), Waves Around the Surface, Aura (Agustin Pietrocola Remix), Peace Within, Abundance. Grey Area entra por su palabra aunque mide abajo; por tono va al principio. Afuera lo que el saco o veto (Travessia, Perfect Dream, Sonora Stone, Nanda, Deep Waters, Power Surge, Feel Happy, Low Era, Placebo) y lo que anoto como muy oscuro. El orden sale de la misma escalera del 171 (de 3A a 11A sin volver) medida por stems, con un costo por tema que castiga la energia por debajo de 7, el poco sub, el exceso de medios y los breakdowns de mas de 32 compases. Energia mediana 6.9, como el 150 que toco (el 171 da 6.1). Pases: ninguno arriba de 2, el peor Grey Area > Solar Vein con 1.74, tres arriba de 1.1. Juez OK. Cierra arriba: Back To The Roots > Peace Within > Abundance (su nota de Placebo: 'quiere terminar mas arriba').",
+  "_identidad": "La version bien arriba del 171 para el horario de 3 a 5 de Navidad: el mismo sonido de Maze 28 y la misma rueda que sube de a un paso, pero sin los temas de poca energia, con mas sub y cerrando arriba en vez de con el final del 46.",
+  "_momentos": [
+    "Back To The Roots > Peace Within > Abundance: el pico y un cierre que no baja",
+    "The Observer > Touch The Sky > Grey Area: la entrada, con Grey Area por pedido del DJ"
+  ],
+  "tracks": [
+    {
+      "artist": "Maze 28",
+      "title": "The Observer (Original Mix)",
+      "content_id": "77382191"
+    },
+    {
+      "artist": "Marsh, Simon Doty",
+      "title": "Touch The Sky (Extended Mix)",
+      "content_id": "175806155"
+    },
+    {
+      "artist": "Simon Vuarambon",
+      "title": "Grey Area (Original Mix)",
+      "content_id": "237573926"
+    },
+    {
+      "artist": "Influence (IN), SHERRNX",
+      "title": "Solar Vein (Original Mix)",
+      "content_id": "262598413"
+    },
+    {
+      "artist": "Cary Crank, OBL",
+      "title": "Spitfire (Original Mix) ",
+      "content_id": "65473191"
+    },
+    {
+      "artist": "Gai Barone",
+      "title": "Deriva (Original Mix)",
+      "content_id": "243603835"
+    },
+    {
+      "artist": "Gorje Hewek, Moya (US) & Dulus",
+      "title": "Margaret (Extended Mix)",
+      "content_id": "89193557"
+    },
+    {
+      "artist": "Emi Galvan",
+      "title": "Everlong (Ruben Karapetyan Remix)",
+      "content_id": "68108434"
+    },
+    {
+      "artist": "Kiaro (AM), Futura City",
+      "title": "Delta (Rauschhaus & Shayan Pasha Remix)",
+      "content_id": "8193426"
+    },
+    {
+      "artist": "Eli Nissan",
+      "title": "Karnaval (Guy Mantzur Remix) ",
+      "content_id": "169903760"
+    },
+    {
+      "artist": "Ricky Ryan, Maze 28",
+      "title": "Lost Souls (Original Mix)",
+      "content_id": "248253620"
+    },
+    {
+      "artist": "Cendryma",
+      "title": "Override (Original Mix)",
+      "content_id": "244252789"
+    },
+    {
+      "artist": "Chaum, Hobin Rude",
+      "title": "Cressida (Tonaco Remix)",
+      "content_id": "146500059"
+    },
+    {
+      "artist": "Hot Tuneik, Sarah Chilanti",
+      "title": "Soul on Fire (Original Mix)",
+      "content_id": "150544681"
+    },
+    {
+      "artist": "Rockka",
+      "title": "Waves Around the Surface (Original Mix)",
+      "content_id": "3903399"
+    },
+    {
+      "artist": "Fernando Ferreyra, Mariano Favre",
+      "title": "Aura (Agustin Pietrocola Remix)",
+      "content_id": "146917742"
+    },
+    {
+      "artist": "Makebo & Amonita",
+      "title": "Back To The Roots (Extended Mix)",
+      "content_id": "29273403"
+    },
+    {
+      "artist": "Amber Long, Hot Tuneik",
+      "title": "Peace Within (Original Mix)",
+      "content_id": "73970961"
+    },
+    {
+      "artist": "Paul Thomas, Maze 28",
+      "title": "Abundance (Original Mix)",
+      "content_id": "142322723"
+    }
+  ]
+}
