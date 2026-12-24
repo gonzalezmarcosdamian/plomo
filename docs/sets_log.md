@@ -3952,7 +3952,7 @@ Linea Zero y Kashmir. OK de la referencia (pros y sus tandas) y sin rachas de ba
 ## Set 172. 172. NAVIDAD 2026 · estilo Maze bien arriba — 2h
 **Armado:** 2026-12-24  
 **Duracion:** 2.0h  
-**Tracks:** 19  
+**Tracks:** 20  
 **BPM range:** 120-125  
 
 | # | Artist | Title | BPM | E |
@@ -3963,17 +3963,18 @@ Linea Zero y Kashmir. OK de la referencia (pros y sus tandas) y sin rachas de ba
 | 4 | Influence (IN), SHERRNX | Solar Vein (Original Mix) | 122 | 6.5 |
 | 5 | Cary Crank, OBL | Spitfire (Original Mix)  | 124 | 6.6 |
 | 6 | Gai Barone | Deriva (Original Mix) | 122 | 6.6 |
-| 7 | Gorje Hewek, Moya (US) & Dulus | Margaret (Extended Mix) | 122 | 6.8 |
-| 8 | Emi Galvan | Everlong (Ruben Karapetyan Remix) | 123 | 7.8 |
-| 9 | Kiaro (AM), Futura City | Delta (Rauschhaus & Shayan Pasha Remix) | 122 | 8.1 |
-| 10 | Eli Nissan | Karnaval (Guy Mantzur Remix)  | 122 | 7.0 |
-| 11 | Ricky Ryan, Maze 28 | Lost Souls (Original Mix) | 121 | 6.9 |
-| 12 | Cendryma | Override (Original Mix) | 122 | 6.9 |
-| 13 | Chaum, Hobin Rude | Cressida (Tonaco Remix) | 122 | 6.7 |
-| 14 | Hot Tuneik, Sarah Chilanti | Soul on Fire (Original Mix) | 120 | 7.2 |
-| 15 | Rockka | Waves Around the Surface (Original Mix) | 123 | 7.5 |
-| 16 | Fernando Ferreyra, Mariano Favre | Aura (Agustin Pietrocola Remix) | 123 | 6.7 |
-| 17 | Makebo & Amonita | Back To The Roots (Extended Mix) | 122 | 8.4 |
-| 18 | Amber Long, Hot Tuneik | Peace Within (Original Mix) | 122 | 7.3 |
-| 19 | Paul Thomas, Maze 28 | Abundance (Original Mix) | 123 | 7.1 |
+| 7 | Jody Wisternoff, James Grant, Kiskadee, Ren Ocean | Friendly Fire (Ezequiel Arias Extended Mix) | 124 | 5.2 |
+| 8 | Gorje Hewek, Moya (US) & Dulus | Margaret (Extended Mix) | 122 | 6.8 |
+| 9 | Emi Galvan | Everlong (Ruben Karapetyan Remix) | 123 | 7.8 |
+| 10 | Kiaro (AM), Futura City | Delta (Rauschhaus & Shayan Pasha Remix) | 122 | 8.1 |
+| 11 | Eli Nissan | Karnaval (Guy Mantzur Remix)  | 122 | 7.0 |
+| 12 | Ricky Ryan, Maze 28 | Lost Souls (Original Mix) | 121 | 6.9 |
+| 13 | Cendryma | Override (Original Mix) | 122 | 6.9 |
+| 14 | Chaum, Hobin Rude | Cressida (Tonaco Remix) | 122 | 6.7 |
+| 15 | Hot Tuneik, Sarah Chilanti | Soul on Fire (Original Mix) | 120 | 7.2 |
+| 16 | Rockka | Waves Around the Surface (Original Mix) | 123 | 7.5 |
+| 17 | Fernando Ferreyra, Mariano Favre | Aura (Agustin Pietrocola Remix) | 123 | 6.7 |
+| 18 | Makebo & Amonita | Back To The Roots (Extended Mix) | 122 | 8.4 |
+| 19 | Amber Long, Hot Tuneik | Peace Within (Original Mix) | 122 | 7.3 |
+| 20 | Paul Thomas, Maze 28 | Abundance (Original Mix) | 123 | 7.1 |
 

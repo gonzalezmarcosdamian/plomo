@@ -1,0 +1,50 @@
+{
+ "fuente": "D:/PIONEER/rekordbox/export.pdb (tablas 11-12, historial del CDJ), leido el 2026-12-24 con scripts/historial_cdj.py",
+ "contexto": "HISTORY 001: 3 temas de 159. Work · Organic con brillo — 2h — 2026-10-25 (#1 a #4), sin #2 Bambook, #3 Karnaval (Roy Rosenfeld Remix) . Es lo que sono, no una opinion suya: lo salteado se pregunta, no es un veto.",
+ "historias": [
+  {
+   "nombre_en_pen": "HISTORY 001",
+   "temas": [
+    {
+     "pos": 1,
+     "title": "Aura (Original Mix)",
+     "content_id": "184188342",
+     "artist": "Jordi Ruz, Artic White",
+     "ambiguo": null,
+     "pos_en_set": 1
+    },
+    {
+     "pos": 2,
+     "title": "Blazing Ice",
+     "content_id": "198986596",
+     "artist": "Sébastien Léger",
+     "ambiguo": null,
+     "pos_en_set": 4
+    },
+    {
+     "pos": 3,
+     "title": "Ganymede (Original Mix) ",
+     "content_id": "233643423",
+     "artist": "Ra Duh",
+     "ambiguo": null,
+     "pos_en_set": null
+    }
+   ],
+   "set": {
+    "id": "3820145040",
+    "nombre": "159. Work · Organic con brillo — 2h — 2026-10-25",
+    "salteados": [
+     {
+      "pos": 2,
+      "title": "Bambook"
+     },
+     {
+      "pos": 3,
+      "title": "Karnaval (Roy Rosenfeld Remix) "
+     }
+    ]
+   },
+   "amplia_una_guardada": true
+  }
+ ]
+}

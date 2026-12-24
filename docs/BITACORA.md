@@ -9,6 +9,36 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-12-24 (2) — 172 · entra Friendly Fire (Ezequiel Arias), el lanzamiento nuevo, como #7
+
+Pedido del DJ: "hay un nuevo lanzamiento de eze arias?" y después "bajalo analizalo y metelo en el set , donde entraria ?".
+
+**El lanzamiento.** En Muzpa figura como Ezequiel Arias, no como Eze Arias: buscado por "Eze Arias", el radar
+(`muzpa_new_releases.py --terms`) daba 0 temas desde 2025. Coqueit, en la misma corrida, devolvía los suyos, así que la
+sesión andaba y el problema era el nombre. Con "Ezequiel Arias" aparecieron 15 de 2026: 14 ya estaban en la biblioteca y
+uno es nuevo, Friendly Fire (Ezequiel Arias Extended Mix), de Jody Wisternoff, James Grant, Kiskadee y Ren Ocean
+(Anjunadeep, 19/12, 124 BPM, 5A).
+
+**La importación.** `importar.py --batch` lo bajó, pero Rekordbox no abrió el diálogo de importar en 60 s, con el pen
+todavía enchufado después del sync. El segundo intento, sin cambiar nada, anduvo: cues v8, E 5.2, ContentID 101964478.
+Después: stems de cuerpo y final, receta con `indexar_forma.py` y corte por bombo.
+
+**Dónde entra.** Va en el 172, porque el 171 le gustó entero y está cerrado. Se midió el parecido por stems en los 20
+lugares. El mejor es el #7, entre Deriva y Margaret: entra en 0.98 y sale en 0.81, y el pase Deriva > Margaret que
+reemplaza daba 0.95. Por tono va 5A > 5A > 6B. El #3 (entre Touch The Sky y Grey Area) y el #17 (entre Aura y Back To
+The Roots) medían parecido pero saltaban dos o más pasos de tono. `cambiar_tema.py 172 --agrega 101964478 --en 7` salió
+sin avisos y con el juez OK.
+
+**Lo que mide.** Es el tema más bajo del 172 por la medida: E 5.2, sub 41, medio y aire 22, cerca de Grey Area. El
+corte por bombo más largo es de 19 compases. Como la energía de la base no predice su oído, lo que decida al escucharlo
+manda.
+
+**Dónde está.** 172 v2, con 20 temas y 2h01 de mezcla (el nombre sigue en "— 2h"). Está en Spotify (20/20), en
+Rekordbox (todo igual a la receta, 20 con cues, sin loops) y en el pen (308 listas iguales). Los dos pases nuevos
+renderizaron sin problemas y `revisar_set.py 172` no encontró nada. Todavía no lo escuchó.
+
+---
+
 ## 2026-12-24 (1) — 172 · estilo Maze bien arriba: la versión de 3 a 5 del 171, con Grey Area
 
 Pedido del DJ: "del 171 hace la version mas arriba posible para tocar de 3 a 5", y mientras se armaba: "me gusto lo que

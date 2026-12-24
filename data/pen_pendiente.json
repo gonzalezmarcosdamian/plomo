@@ -1,31 +1,24 @@
 {
- "resumen": "pen: llevar 1 (desde 24/12 14:22); pen leido el 23/12 18:20",
- "cambio": "2026-12-24 14:22:04",
- "como": "sync_pen --pendiente: master.db en solo lectura contra el pen leido el 2026-12-23 18:20:04",
- "desde": "2026-12-24 14:22:04",
+ "resumen": "pen: al dia; pen leido el 24/12 20:16",
+ "cambio": "2026-12-24 20:16:34",
+ "como": "sync_pen sync: pen leido",
+ "desde": null,
  "pen_leido": {
-  "cuando": "2026-12-23 18:20:04",
+  "cuando": "2026-12-24 20:16:33",
   "leido": true,
   "origen": "sync_pen sync, sync 1",
-  "archivo": "outputs/pen_diagnostico/2026-12-23_181841_sync/pen_02_sync_1.json"
+  "archivo": "outputs/pen_diagnostico/2026-12-24_201514_sync/pen_02_sync_1.json"
  },
- "llevar": [
-  {
-   "lista": "Pro DJ Library / Sets Armados / 0 Fechas / NAVIDAD 2026 / 172. NAVIDAD 2026 · estilo Maze bien arriba — 2h",
-   "id": "3868929247",
-   "por": "falta",
-   "desde": "2026-12-24 14:22:04"
-  }
- ],
+ "llevar": [],
  "borrar": [],
  "repetidas": [],
  "marcadas": [],
  "ultima_corrida": {
-  "carpeta": "outputs/pen_diagnostico/2026-12-23_181841_sync",
+  "carpeta": "outputs/pen_diagnostico/2026-12-24_201514_sync",
   "modo": "sync",
-  "inicio": "2026-12-23 18:18:41",
+  "inicio": "2026-12-24 20:15:14",
   "estado": "termino",
-  "fin": "2026-12-23 18:20:07",
-  "veredicto": "OK: el pen igual a la compu (307 listas)"
+  "fin": "2026-12-24 20:16:34",
+  "veredicto": "OK: el pen igual a la compu (308 listas)"
  }
 }

@@ -18,6 +18,25 @@
 "key": "6A",
 "bpm": 124.0
 },
+"101964478": {
+"hat_contra": 2.0131521224975586,
+"hat_abierto": 1.3583654165267944,
+"clap_24": 1.137912631034851,
+"bajo_octavas": 0.0,
+"bajo_mov": 0.5161290322580645,
+"bajo_notas": 5,
+"mel_centroide": 677.5280450706355,
+"mel_1_4k": 0.09144609421491623,
+"mel_ataque": 0.2533133029937744,
+"mel_sincopa": 1.1643916368484497,
+"mel_nivel": -10.697532192215478,
+"mayor_menos_menor": -0.18654372592501212,
+"acordes_cambio": 0.09221750497817993,
+"desde": 294.99274376417236,
+"nombre": "Jody Wisternoff, James G - Friendly Fire (Ezequiel Arias Exte",
+"bpm": 124.0,
+"key": "5A"
+},
 "102288890": {
 "hat_contra": 2.349947676578038,
 "hat_abierto": 1.5875642137509165,
