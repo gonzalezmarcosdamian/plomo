@@ -9,6 +9,38 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-12-24 (3) — 168 v29 y 170 v4 · Friendly Fire como #15, entre Mesopotamia y Pulente
+
+Pedido del DJ: "y en el 168 donde entra? candidatos a salir o donde colocarlo?". Se le dieron tres opciones y eligió la 3.
+
+**Las opciones.** Friendly Fire se midió por stems en los 25 lugares del 168, para agregarlo o para cambiarlo por otro. En
+el 168 encaja mejor que en el 172: la energía mediana del 168 es 5.9, y por perfil se parece a Looking For You, Empathy y
+Pulente.
+
+1. En lugar de Mantra, antes de Permission: 1.20 y 0.69, contra 1.18 y 1.61 de hoy; tono 4A > 5A > 6A. Era la recomendada.
+2. En lugar de Pulente: 0.93 y 1.01, contra 0.97 y 0.84. Pulente lo salteó en una tanda del CDJ, que no es veto.
+3. Agregarlo sin sacar a nadie, como #15 entre Mesopotamia y Pulente: 0.93 y 1.04 (Mesopotamia > Pulente daba 0.97).
+
+**Lo que se hizo (la 3).** En la v29 del 168 entra Friendly Fire entre Mesopotamia y Pulente, y los que venían después bajan un lugar. El tono pasa de
+7A > 4A a 7A > 5A > 4A. El juez lo da fuera de los pros y dentro de lo que él toca, por la escalera de tono para abajo
+(7A > 5A > 4A > 3A): es un dato, no bloquea. El 170 (v4) lleva el mismo cambio como #12, con el juez OK.
+
+**El árbol.** El tema cae justo en el salto de la rama 3B a la 4B, así que va a mano. Va al final de la 3B, después de
+Mesopotamia. Así, todos los caminos que pasan de 3B a 4B suenan como el 168, y los que llegan a Pulente desde Jumbo (4A) no
+pasan por él. Ningún índice de los caminos de la 4B se corre. `build_arbol.py navidad` da los 12 caminos ok, con el BBB en
+26 temas y 2h24.
+
+**El pool.** La tabla de `como_se_lee` se corrió: del 12 al 13 del pool, el #N+1 del 168; el 14, el #16; el 15, el #18; del 16
+en adelante, el #N+4. Las segundas opciones siguen con la numeración del pool, como cuando entró Inner Motion.
+
+**Duraciones.** El 168 da 2h18 sin el tema de entrada y su nombre sigue en "— 2h15". El 170 pasa a 1h38 y su nombre a
+"— 1h45": era la versión de hora y media, y con este tema ya no entra en ese nombre.
+
+**Dónde está.** Recetas del 168, el 170 y el árbol, y Spotify: 26 de 26 en el 168, y 19 de 19 en el 170, con su nombre nuevo. Los dos pases
+nuevos renderizaron sin problemas. Rekordbox y el pen esperan el OK del DJ.
+
+---
+
 ## 2026-12-24 (2) — 172 · entra Friendly Fire (Ezequiel Arias), el lanzamiento nuevo, como #7
 
 Pedido del DJ: "hay un nuevo lanzamiento de eze arias?" y después "bajalo analizalo y metelo en el set , donde entraria ?".

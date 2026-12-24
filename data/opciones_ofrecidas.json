@@ -102,7 +102,7 @@
   },
   {
    "set": "168",
-   "lugar": 17,
+   "lugar": 18,
    "content_id": "60950819",
    "titulo": "Luciano Lozz, Mathzz - Plasma",
    "fecha": "2026-12-16",
@@ -111,7 +111,8 @@
    "nota": "por Metro en 12A",
    "en_lugar_de": "108314087",
    "_corregido_v24": "2026-12-17: se habia renumerado como si fuera del lugar de Inferno. Fue ofrecido por Metro, que era el #15 de la v16; ese lugar lo ocuparon Wanderlust (v17) y Evo (v18 en adelante), y en la v24 es el #16",
-   "_renumerado_v28": "era el #16; desde la v28 es el #17 (entra Inner Motion de #1 (agregado))"
+   "_renumerado_v28": "era el #16; desde la v28 es el #17 (entra Inner Motion de #1 (agregado))",
+   "_renumerado_v29": "era el #17; desde la v29 es el #18 (entra Friendly Fire de #15 (agregado))"
   },
   {
    "set": "168",
@@ -154,7 +155,7 @@
   },
   {
    "set": "168",
-   "lugar": 17,
+   "lugar": 18,
    "content_id": "35086372",
    "titulo": "FAERO, Tom Pavicich - The Landing (Club Mix)",
    "fecha": "2026-12-16",
@@ -163,11 +164,12 @@
    "en_lugar_de": "56389471",
    "_renumerado": "2026-12-17: Magma entro de #12 (v22) y Crisopea de #16 (v23); este lugar es el de Evo, que paso a ser el #17",
    "_renumerado_v24": "era el #17 en la v23; desde la v24 (sin Earthrise) es el #16",
-   "_renumerado_v28": "era el #16; desde la v28 es el #17 (entra Inner Motion de #1 (agregado))"
+   "_renumerado_v28": "era el #16; desde la v28 es el #17 (entra Inner Motion de #1 (agregado))",
+   "_renumerado_v29": "era el #17; desde la v29 es el #18 (entra Friendly Fire de #15 (agregado))"
   },
   {
    "set": "168",
-   "lugar": 17,
+   "lugar": 18,
    "content_id": "235920832",
    "titulo": "D-Nox, Elan Myles - Everglades",
    "fecha": "2026-12-16",
@@ -176,7 +178,8 @@
    "en_lugar_de": "56389471",
    "_renumerado": "2026-12-17: Magma entro de #12 (v22) y Crisopea de #16 (v23); este lugar es el de Evo, que paso a ser el #17",
    "_renumerado_v24": "era el #17 en la v23; desde la v24 (sin Earthrise) es el #16",
-   "_renumerado_v28": "era el #16; desde la v28 es el #17 (entra Inner Motion de #1 (agregado))"
+   "_renumerado_v28": "era el #16; desde la v28 es el #17 (entra Inner Motion de #1 (agregado))",
+   "_renumerado_v29": "era el #17; desde la v29 es el #18 (entra Friendly Fire de #15 (agregado))"
   },
   {
    "set": "168",
@@ -224,36 +227,39 @@
   },
   {
    "set": "168",
-   "lugar": 23,
+   "lugar": 24,
    "content_id": "66454957",
    "titulo": "Durante & Maz (BR) - Ivory",
    "fecha": "2026-12-23",
    "version": "v26",
    "elegido": false,
    "en_lugar_de": "163898469",
-   "_renumerado_v28": "era el #22; desde la v28 es el #23 (entra Inner Motion de #1 (agregado))"
+   "_renumerado_v28": "era el #22; desde la v28 es el #23 (entra Inner Motion de #1 (agregado))",
+   "_renumerado_v29": "era el #23; desde la v29 es el #24 (entra Friendly Fire de #15 (agregado))"
   },
   {
    "set": "168",
-   "lugar": 23,
+   "lugar": 24,
    "content_id": "214590367",
    "titulo": "Cary Crank & Kadhem - Dusk Till Dawn (feat. Hydrah) [Lian Gold & Erika Krall Remix]",
    "fecha": "2026-12-23",
    "version": "v26",
    "elegido": false,
    "en_lugar_de": "163898469",
-   "_renumerado_v28": "era el #22; desde la v28 es el #23 (entra Inner Motion de #1 (agregado))"
+   "_renumerado_v28": "era el #22; desde la v28 es el #23 (entra Inner Motion de #1 (agregado))",
+   "_renumerado_v29": "era el #23; desde la v29 es el #24 (entra Friendly Fire de #15 (agregado))"
   },
   {
    "set": "168",
-   "lugar": 23,
+   "lugar": 24,
    "content_id": "130309928",
    "titulo": "Ezequiel Arias - Heat Above - Original Mix",
    "fecha": "2026-12-23",
    "version": "v26",
    "elegido": false,
    "en_lugar_de": "163898469",
-   "_renumerado_v28": "era el #22; desde la v28 es el #23 (entra Inner Motion de #1 (agregado))"
+   "_renumerado_v28": "era el #22; desde la v28 es el #23 (entra Inner Motion de #1 (agregado))",
+   "_renumerado_v29": "era el #23; desde la v29 es el #24 (entra Friendly Fire de #15 (agregado))"
   },
   {
    "set": "168",
