@@ -9,6 +9,37 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-12-24 (4) — 173 · versión media, sacada del 168, con Your Love de cierre
+
+Pedido del DJ: "Arma un set 1 hora 45 del 168". Antes había preguntado si Friendly Fire podía ser cierre y cuántos temas
+saltear para tocar el 168 en 1,3 o 1,4 horas. Al preguntarle con qué cierra, contestó "no te sesges", y eligió una lista
+nueva al lado del 170.
+
+**El cierre.** Cierra Your Love. Hay tres razones. La primera es la regla que él decidió el 2026-09-23: el cierre no
+baja del inicio, y Your Love tiene energía 5.6 contra 5.2 de Friendly Fire. La segunda es que es su favorito ("tremendo").
+La tercera es que la pista lo conoce, y Friendly Fire salió el 19/12. Por stems, Friendly Fire entraría mejor después de
+Through The Clouds (0.75 contra 1.44), pero eso no pesa más que su escucha. Friendly Fire queda en el medio, donde mide bien.
+
+**La búsqueda.** Se probaron todas las formas de sacar temas del 168, en su orden, que dieran entre 1h41 y 1h49. Las
+mejores sacaban Magma o el pase Empathy > Shimo Kitazawa, que él pidió ("sonaba bien esa transicion"). Por eso quedaron
+fijos el arranque, el cierre, sus favoritos (Fogbows, Evo, Your Love), Grey Area, Magma, Empathy > Shimo Kitazawa y
+Friendly Fire. De las dos mejores con esos fijos, una sacaba Crisopea, que él pidió ("sumalos ambos"), y quedaba fuera de
+los pros. La otra saca Pulente, que salteó en una tanda del CDJ (no es veto), y el juez da OK.
+
+**El golpe de Magma.** La primera versión sacaba Virtual Escape. En el render, Shimo Kitazawa > Magma dio un golpe de
+10 ms (REVISAR), como el que había dado Zanzibar > Magma el 18/12. Desde Virtual Escape, Pantheon y Molicocha, Magma entra
+a 2-3 ms. Con Virtual Escape adentro y sin Inferno ese pase desaparece, la mezcla dura lo mismo y el juez da OK con más
+margen. Magma > Mesopotamia dio bien en el render (0 ms).
+
+**El 173.** "173. NAVIDAD 2026 · versión media — 1h45": el 168 v29 sin Pantheon, Inferno, Pulente, Mantra, Permission y
+Starglow. Son 19 temas desde Astronauts y 1h47 de mezcla, más Inner Motion opcional para entrar mezclando (unos 7 minutos
+más). Los pases nuevos por stems son Virtual Escape > Magma (1.09), Magma > Mesopotamia (1.10), Friendly Fire > Crisopea
+(1.01) y Tangiers > Through The Clouds (0.92). Ojo con los nombres: el 170 también se llama "— 1h45", pero mide 1h38.
+
+**Dónde está.** En Spotify, 20/20. En Rekordbox va en `0 Fechas / NAVIDAD 2026`, después del 170, y de ahí al pen.
+
+---
+
 ## 2026-12-24 (3) — 168 v29 y 170 v4 · Friendly Fire como #15, entre Mesopotamia y Pulente
 
 Pedido del DJ: "y en el 168 donde entra? candidatos a salir o donde colocarlo?". Se le dieron tres opciones y eligió la 3.

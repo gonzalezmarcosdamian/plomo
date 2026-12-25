@@ -1,0 +1,131 @@
+{
+ "name": "173. NAVIDAD 2026 · versión media — 1h45",
+ "duration_h": 1.75,
+ "bpm_range": [
+  100,
+  140
+ ],
+ "max_per_artist": 4,
+ "keep_order": true,
+ "_nota": "v1 (2026-12-24): pedido del DJ, textual: 'Arma un set 1 hora 45 del 168'. Al preguntarle con que cierra: 'no te sesges'; lista nueva al lado del 170. Es el 168 de hoy (24/12, con Friendly Fire) en su orden, sin seis temas: Pantheon, Inferno, Pulente, Mantra, Permission y Starglow. Cierra Your Love, por la regla que decidio el DJ el 2026-09-23 (el cierre no baja del inicio: Your Love E5.6, Friendly Fire E5.2), porque es su favorito y porque la pista lo conoce; Friendly Fire queda en el medio, entre Mesopotamia y Crisopea. Se busco entre todas las formas de sacar temas del 168 que dieran cerca de una hora cuarenta y cinco, con fijos el arranque, el cierre, sus favoritos (Fogbows, Evo, Your Love), Grey Area (la deja el DJ), Magma (lo pidio el), Empathy > Shimo Kitazawa ('sonaba bien esa transicion') y Friendly Fire (lo eligio el). Las mejores sin esos fijos sacaban Magma o Empathy. De las dos mejores con fijos, una sacaba Crisopea (la pidio el, 'sumalos ambos') y quedaba fuera de los pros; esta saca Pulente (lo salteo en una tanda del CDJ, no es veto) y el juez da OK. La primera version sacaba Virtual Escape en lugar de Inferno, y en el render Shimo Kitazawa > Magma dio un golpe de 10 ms (REVISAR; Magma entra a 2-3 ms desde Virtual Escape, Pantheon y Molicocha): con Virtual Escape adentro y sin Inferno no hay ese pase, la mezcla dura lo mismo y el juez da OK con mas margen. Pases nuevos por stems: Virtual Escape > Magma 1.09 (6A > 9A, ya renderizado en el 170), Magma > Mesopotamia 1.10 (9A > 7A), Friendly Fire > Crisopea 1.01 (5A > 3A), Tangiers > Through The Clouds 0.92 (4A > 3A). 20 temas contando Inner Motion, que es opcional; 1h47 de mezcla desde Astronauts, y con Inner Motion unos 7 minutos mas.",
+ "_identidad": "El 168 en una hora cuarenta y cinco: el mismo arranque, la rama de Fogbows entera, el tramo sin breakdowns largos de Empathy a Mesopotamia y el mismo cierre en Your Love. Lo que sale es lo que no escucho o no dijo nada, y Pulente, que salteo en el CDJ.",
+ "_entrada_mezclando": {
+  "content_id": "205464452",
+  "titulo": "Inner Motion (Original Mix)",
+  "lugar": 1,
+  "para": "entrar mezclando desde el DJ anterior",
+  "si_se_saltea": "se arranca de cero con Astronauts Nightmares, como hasta la version anterior"
+ },
+ "_tramo_sin_breakdown": {
+  "despues_de": "142248341",
+  "despues_de_titulo": "Empathy",
+  "antes_de": "183884287",
+  "antes_de_titulo": "Mesopotamia",
+  "tope": 16,
+  "textual": "necesito que cambies de desde in the ocean hasta mesopotamia, de nuevo , sin tocar mesopotamia, quiero que no haya breackdown tan largos, energeticamente estan bien, pero cambialos",
+  "fecha": "2026-12-15",
+  "como_se_lee": "El tramo son los temas entre Empathy y Mesopotamia, sin contar a ninguno de los dos (In The Ocean era el primero despues de Empathy). Va por content_id para que no se corra cuando entra o sale un tema. cambiar_tema.py avisa si un tema que entra en este tramo tiene un corte por bombo de mas compases que el tope; en el resto del set el corte es un dato (los pros pasan 16 compases sin bombo en el 89% de sus temas y el DJ en el 93%)."
+ },
+ "tracks": [
+  {
+   "artist": "Kamilo Sanclemente & Jossem",
+   "title": "Inner Motion (Original Mix)",
+   "content_id": "205464452"
+  },
+  {
+   "artist": "Kamilo Sanclemente",
+   "title": "Astronauts Nightmares (DJ Ruby Extended Remix)",
+   "content_id": "117129270"
+  },
+  {
+   "artist": "Julian Nates",
+   "title": "Simulator Reset (Original Mix)",
+   "content_id": "206315618"
+  },
+  {
+   "artist": "Melodiam (AR)",
+   "title": "Molicocha (Extended Mix)",
+   "content_id": "263165508"
+  },
+  {
+   "artist": "Maze 28",
+   "title": "Fogbows",
+   "content_id": "116807064"
+  },
+  {
+   "artist": "Moshic",
+   "title": "Love Made Me Do It (Guy J Remix)",
+   "content_id": "138530727"
+  },
+  {
+   "artist": "Kamilo Sanclemente, Mauro Aguirre",
+   "title": "Looking For You (Extended Mix)",
+   "content_id": "89039390"
+  },
+  {
+   "artist": "Emi Galvan",
+   "title": "Empathy (Extended Mix)",
+   "content_id": "142248341"
+  },
+  {
+   "artist": "Mariano Mellino",
+   "title": "Shimo Kitazawa (Original Mix)",
+   "content_id": "156657583"
+  },
+  {
+   "artist": "Juan Deminicis",
+   "title": "Virtual Escape (Original Mix)",
+   "content_id": "166921916"
+  },
+  {
+   "artist": "Golan Zocher, Ojeni, NETAAA",
+   "title": "Magma (COQUEIT Extended Mix)",
+   "content_id": "200451700"
+  },
+  {
+   "artist": "Rauschhaus, Peer Kusiv",
+   "title": "Mesopotamia (Extended Mix)",
+   "content_id": "183884287"
+  },
+  {
+   "artist": "Jody Wisternoff, James Grant, Kiskadee, Ren Ocean",
+   "title": "Friendly Fire (Ezequiel Arias Extended Mix)",
+   "content_id": "101964478"
+  },
+  {
+   "artist": "COQUEIT",
+   "title": "Crisopea (Original Mix)",
+   "content_id": "167579272"
+  },
+  {
+   "artist": "Guy J",
+   "title": "Evo (Original Mix)",
+   "content_id": "56389471"
+  },
+  {
+   "artist": "COQUEIT",
+   "title": "Lost in My Head (Original Mix)",
+   "content_id": "163317399"
+  },
+  {
+   "artist": "Simon Vuarambon",
+   "title": "Grey Area (Original Mix)",
+   "content_id": "237573926"
+  },
+  {
+   "artist": "Kamilo Sanclemente",
+   "title": "Tangiers (Original Mix)",
+   "content_id": "145310718"
+  },
+  {
+   "artist": "Kostya Outta",
+   "title": "Through The Clouds (Original Mix)",
+   "content_id": "251497279"
+  },
+  {
+   "artist": "D-Nox",
+   "title": "Your Love (Extended Mix)",
+   "content_id": "208007595"
+  }
+ ]
+}

@@ -2,8 +2,10 @@
 
 > **Al 24/12:** esta hoja es la del 168 v29 (2h18, contada desde Astronauts) y la del 169 v21. Los dos cierran en Your Love. Más abajo está el 170, la versión
 > corta del 168.
+> El **173 · versión media** (1h47 desde Astronauts, nombre "— 1h45") es el 168 en su orden sin Pantheon, Inferno, Pulente, Mantra,
+> Permission y Starglow. Cierra en Your Love, como el 168. Está aparte del árbol.
 > En Rekordbox y en el pen todo lo de Navidad vive junto, arriba de todo en `0 Fechas`:
-> `0 Fechas / NAVIDAD 2026`, con el 168, este árbol, el pool del 168, el 169, el 170, el 171, el 172, el 165 con su pool, el 166 y el 167, en ese orden.
+> `0 Fechas / NAVIDAD 2026`, con el 168, este árbol, el pool del 168, el 169, el 170, el 173, el 171, el 172, el 165 con su pool, el 166 y el 167, en ese orden.
 > El **171 · estilo Maze** (2h) es otro set para el mismo horario, aparte del árbol: la forma del 46 con el sonido de Maze 28. Le gustó entero (24/12) y queda como está.
 > El **172 · estilo Maze bien arriba** (2h) es su versión de 3 a 5: los del 171 que miden arriba, temas del mismo mundo con más energía y más sub, Grey Area al principio y un cierre que no baja (Back To The Roots > Peace Within y el de Paul Thomas con Maze 28).
 
