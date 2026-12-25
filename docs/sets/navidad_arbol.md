@@ -2,7 +2,7 @@
 
 > **Al 24/12:** esta hoja es la del 168 v29 (2h18, contada desde Astronauts) y la del 169 v21. Los dos cierran en Your Love. Más abajo está el 170, la versión
 > corta del 168.
-> El **173 · versión media** (1h47 desde Astronauts, nombre "— 1h45") es el 168 en su orden sin Pantheon, Inferno, Pulente, Mantra,
+> El **173 · versión media** (1h47, nombre "— 1h45", arranca de cero en Astronauts, sin Inner Motion) es el 168 en su orden sin Pantheon, Inferno, Pulente, Mantra,
 > Permission y Starglow. Cierra en Your Love, como el 168. Está aparte del árbol.
 > En Rekordbox y en el pen todo lo de Navidad vive junto, arriba de todo en `0 Fechas`:
 > `0 Fechas / NAVIDAD 2026`, con el 168, este árbol, el pool del 168, el 169, el 170, el 173, el 171, el 172, el 165 con su pool, el 166 y el 167, en ese orden.

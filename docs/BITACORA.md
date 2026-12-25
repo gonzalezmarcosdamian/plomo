@@ -9,6 +9,19 @@ es aprendizaje. Si solo explica una fecha, es bitácora.
 
 ---
 
+## 2026-12-24 (5) — 173 v2 · arranca en Astronauts, sin Inner Motion
+
+Pedido del DJ, textual: "editao quiero arrancar on astronauts".
+
+Se saca Inner Motion del 173. Era el tema opcional para entrar mezclando desde el DJ anterior. Ahora el set arranca de cero
+con Astronauts Nightmares. Quedan 19 temas y 1h47 de mezcla, la misma de antes, porque la duración ya se contaba desde
+Astronauts. El nombre sigue en "— 1h45". El resto del set no cambia, y el 168 y el árbol tampoco: el pedido fue solo para
+este set.
+
+**Dónde está.** En Spotify, 19/19. En Rekordbox y en el pen.
+
+---
+
 ## 2026-12-24 (4) — 173 · versión media, sacada del 168, con Your Love de cierre
 
 Pedido del DJ: "Arma un set 1 hora 45 del 168". Antes había preguntado si Friendly Fire podía ser cierre y cuántos temas

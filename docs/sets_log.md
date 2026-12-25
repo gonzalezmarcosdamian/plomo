@@ -3984,29 +3984,28 @@ Linea Zero y Kashmir. OK de la referencia (pros y sus tandas) y sin rachas de ba
 ## Set 173. 173. NAVIDAD 2026 · versión media — 1h45
 **Armado:** 2026-12-24  
 **Duracion:** 1.75h  
-**Tracks:** 20  
+**Tracks:** 19  
 **BPM range:** 100-140  
 
 | # | Artist | Title | BPM | E |
 |---|--------|-------|-----|---|
-| 1 | Kamilo Sanclemente & Jossem | Inner Motion (Original Mix) | 123 | 7.1 |
-| 2 | Kamilo Sanclemente | Astronauts Nightmares (DJ Ruby Extended Remix) | 123 | 7.4 |
-| 3 | Julian Nates | Simulator Reset (Original Mix) | 123 | 5.3 |
-| 4 | Melodiam (AR) | Molicocha (Extended Mix) | 123 | 6.1 |
-| 5 | Maze 28 | Fogbows | 122 | 6.3 |
-| 6 | Moshic | Love Made Me Do It (Guy J Remix) | 124 | 5.7 |
-| 7 | Kamilo Sanclemente, Mauro Aguirre | Looking For You (Extended Mix) | 123 | 6.9 |
-| 8 | Emi Galvan | Empathy (Extended Mix) | 123 | 6.0 |
-| 9 | Mariano Mellino | Shimo Kitazawa (Original Mix) | 123 | 5.8 |
-| 10 | Juan Deminicis | Virtual Escape (Original Mix) | 121 | 6.6 |
-| 11 | Golan Zocher, Ojeni, NETAAA | Magma (COQUEIT Extended Mix) | 124 | 6.2 |
-| 12 | Rauschhaus, Peer Kusiv | Mesopotamia (Extended Mix) | 123 | 5.3 |
-| 13 | Jody Wisternoff, James Grant, Kiskadee, Ren Ocean | Friendly Fire (Ezequiel Arias Extended Mix) | 124 | 5.2 |
-| 14 | COQUEIT | Crisopea (Original Mix) | 123 | 5.8 |
-| 15 | Guy J | Evo (Original Mix) | 123 | 5.5 |
-| 16 | COQUEIT | Lost in My Head (Original Mix) | 122 | 6.2 |
-| 17 | Simon Vuarambon | Grey Area (Original Mix) | 123 | 5.7 |
-| 18 | Kamilo Sanclemente | Tangiers (Original Mix) | 123 | 6.9 |
-| 19 | Kostya Outta | Through The Clouds (Original Mix) | 124 | 5.0 |
-| 20 | D-Nox | Your Love (Extended Mix) | 124 | 5.6 |
+| 1 | Kamilo Sanclemente | Astronauts Nightmares (DJ Ruby Extended Remix) | 123 | 7.4 |
+| 2 | Julian Nates | Simulator Reset (Original Mix) | 123 | 5.3 |
+| 3 | Melodiam (AR) | Molicocha (Extended Mix) | 123 | 6.1 |
+| 4 | Maze 28 | Fogbows | 122 | 6.3 |
+| 5 | Moshic | Love Made Me Do It (Guy J Remix) | 124 | 5.7 |
+| 6 | Kamilo Sanclemente, Mauro Aguirre | Looking For You (Extended Mix) | 123 | 6.9 |
+| 7 | Emi Galvan | Empathy (Extended Mix) | 123 | 6.0 |
+| 8 | Mariano Mellino | Shimo Kitazawa (Original Mix) | 123 | 5.8 |
+| 9 | Juan Deminicis | Virtual Escape (Original Mix) | 121 | 6.6 |
+| 10 | Golan Zocher, Ojeni, NETAAA | Magma (COQUEIT Extended Mix) | 124 | 6.2 |
+| 11 | Rauschhaus, Peer Kusiv | Mesopotamia (Extended Mix) | 123 | 5.3 |
+| 12 | Jody Wisternoff, James Grant, Kiskadee, Ren Ocean | Friendly Fire (Ezequiel Arias Extended Mix) | 124 | 5.2 |
+| 13 | COQUEIT | Crisopea (Original Mix) | 123 | 5.8 |
+| 14 | Guy J | Evo (Original Mix) | 123 | 5.5 |
+| 15 | COQUEIT | Lost in My Head (Original Mix) | 122 | 6.2 |
+| 16 | Simon Vuarambon | Grey Area (Original Mix) | 123 | 5.7 |
+| 17 | Kamilo Sanclemente | Tangiers (Original Mix) | 123 | 6.9 |
+| 18 | Kostya Outta | Through The Clouds (Original Mix) | 124 | 5.0 |
+| 19 | D-Nox | Your Love (Extended Mix) | 124 | 5.6 |
 
